@@ -20,20 +20,20 @@ const META = {
   'zh-hk': {
     title: '付款方式 · 銀行電匯 / 微信 / 支付寶 / PayPal / 跨境匯款 | ZprintPro 智印港',
     description:
-      '智印港 提供 5 大付款通道：銀行電匯 (DBS HK)、微信、支付寶、PayPal (跨境卡支付)、支付寶閃速收款 (跨境匯款)。30 秒 AI 報價後可選任一通道付款，72 小時全球交付。',
+      '智印港 接受 5 種付款通道：銀行電匯 (DBS HK)、微信、支付寶、PayPal、支付寶閃速收款。所有訂單經 WhatsApp／電郵人工報價與確認，確認後按指定通道付款，收款後安排生產；交期以報價確認。',
     canonical: 'https://zprintpro.com/payment-methods/',
   },
   en: {
     title: 'Payment Methods · Bank Wire / WeChat Pay / Alipay / PayPal / Flash Collect | ZprintPro',
     description:
-      'ZprintPro accepts 5 payment channels: Bank Wire (DBS HK), WeChat Pay, Alipay, PayPal (cross-border card payment), and Alipay Flash Collect (cross-border remittance). Pick any channel after your 30s instant quote; 72h global delivery.',
+      'ZprintPro accepts 5 payment channels: Bank Wire (DBS HK), WeChat Pay, Alipay, PayPal and Alipay Flash Collect. Every order is quoted and confirmed by our team via WhatsApp or email; pay through the agreed channel and production starts after payment is received. Lead time confirmed at quote.',
     canonical: 'https://zprintpro.com/en/payment-methods/',
   },
   ja: {
     title:
       '支払い方法 · 銀行振込 / WeChat Pay / Alipay / PayPal / クロスボーダー送金 | ZprintPro',
     description:
-      'ZprintPro は 5 つの支払い方法をご提供：銀行振込（DBS HK）、WeChat Pay、Alipay、PayPal（クロスボーダーカード）、フラッシュ送金（クロスボーダー送金）。30 秒見積もり後いずれかの方法で決済、72 時間グローバル配送。',
+      'ZprintPro は 5 つのお支払い方法をご用意しています：銀行振込（DBS HK）、WeChat Pay、Alipay、PayPal、フラッシュ送金。すべてのご注文は WhatsApp またはメールでお見積もり・ご確認のうえ確定し、ご指定の方法でお支払い後、入金確認を経て製造を開始します。納期は見積もりでご確認ください。',
     canonical: 'https://zprintpro.com/ja/payment-methods/',
   },
 };
@@ -544,13 +544,13 @@ const SECTIONS = {
     heroBadge: '5 大通道 · 全球適用',
     h1: '付款方式一覽',
     subtitle:
-      '智印港 提供 5 種付款通道，覆蓋中國大陸 / 香港本地 / 跨境（歐美、日本、澳洲）三大客群。選擇最適合你的方式，付款後 72 小時內全球交付。',
+      '智印港 提供 5 種付款通道，覆蓋中國大陸 / 香港本地 / 跨境（歐美、日本、澳洲）三大客群。所有訂單經 WhatsApp／電郵人工報價與確認，確認後按指定通道付款，收款後安排生產。',
     badge1: '30 秒 AI 報價',
-    badge2: '全球 72 小時交付',
+    badge2: '交期以報價確認',
     badge3: '100% 合規收款',
-    onlineLabel: '線上支付',
+    onlineLabel: '付款通道',
     onlineTitle: '5 大常用付款通道',
-    onlineDesc: '從下單到收錢再到收貨，全程在線透明，無需面對面。',
+    onlineDesc: '報價與訂單由專人確認；付款按確認後的通道完成，收到款項後安排生產。',
     qrShowLabel: '點擊顯示收款碼',
     bankAccountLabel: '帳戶資料 (HKD / USD 兩種)',
     bank: {
@@ -593,7 +593,7 @@ const SECTIONS = {
       bullets: [
         '微信掃一掃即可支付',
         '支援綁定信用卡 / 銀行卡',
-        '即時到賬，訂單立即進入生產',
+        '確認收款後安排生產',
         '適合中小額訂單（HK$5,000 以下）',
       ],
       qrLabel: '微信掃碼聯繫',
@@ -607,7 +607,7 @@ const SECTIONS = {
       bullets: [
         '內地用戶：支付寶掃碼',
         '香港用戶：AlipayHK 掃碼',
-        '即時到賬，訂單自動觸發生產',
+        '確認收款後安排生產',
         'HK$ 自動按匯率換算',
       ],
       qrLabel: '支付寶 / AlipayHK 掃碼',
@@ -650,7 +650,7 @@ const SECTIONS = {
     steps: [
       { title: '30 秒 AI 報價', desc: '提交尺寸、材質、數量、需求，AI 即時生成含稅報價單。' },
       { title: '選擇付款通道', desc: '於結帳頁選擇適合你的通道，掃碼/匯款/PayPal 任一完成付款。' },
-      { title: '進入生產 → 全球 72 小時交付', desc: '款項確認後立即排版生產，DHL/FedEx 直達全球。' },
+      { title: '進入生產 → 按報價交期交付', desc: '款項確認後安排生產，DHL/FedEx 直達全球。' },
     ],
     faqTitle: '常見問題',
     faqs: [
@@ -670,13 +670,13 @@ const SECTIONS = {
     heroBadge: '5 Channels · Worldwide',
     h1: 'Payment Methods',
     subtitle:
-      'ZprintPro accepts 5 payment channels covering Mainland China, Hong Kong, and cross-border clients (US/UK/AU/JP/EU). Pick the one that fits — 72h global delivery after payment.',
+      'ZprintPro offers 5 payment channels covering Mainland China, Hong Kong, and cross-border clients (US/UK/AU/JP/EU). Every order is quoted and confirmed by our team; pay through the agreed channel and production starts after payment is received.',
     badge1: '30s AI Quote',
-    badge2: '72h Global Delivery',
+    badge2: 'Lead Time at Quote',
     badge3: '100% Compliant Receipt',
-    onlineLabel: 'Online Channels',
+    onlineLabel: 'Payment Channels',
     onlineTitle: '5 Standard Payment Methods',
-    onlineDesc: 'End-to-end online: order, pay, produce, deliver — no in-person meeting required.',
+    onlineDesc: 'Quotes and orders are confirmed by our team; pay through the agreed channel and production starts once payment is received.',
     qrShowLabel: 'Click to show QR code',
     bankAccountLabel: 'Account Details (HKD / USD)',
     bank: {
@@ -776,7 +776,7 @@ const SECTIONS = {
     steps: [
       { title: '30s AI Quote', desc: 'Submit specs, quantity, and needs — AI generates tax-inclusive quote instantly.' },
       { title: 'Choose Payment Channel', desc: 'Pick the channel that fits; scan / wire / PayPal — pay in minutes.' },
-      { title: 'Produce & Global 72h Delivery', desc: 'Payment confirmed → production starts → DHL/FedEx ships worldwide.' },
+      { title: 'Produce → Delivery per Quoted Lead Time', desc: 'Production is scheduled once payment is confirmed; DHL/FedEx ships worldwide.' },
     ],
     faqTitle: 'Frequently Asked Questions',
     faqs: [
@@ -796,13 +796,13 @@ const SECTIONS = {
     heroBadge: '5 つの決済方法 · 全世界対応',
     h1: 'お支払い方法一覧',
     subtitle:
-      'ZprintPro は中国本土・香港・クロスボーダー（米英豪日欧）の 5 つの決済方法をご提供。最適な方法をお選びいただければ、ご入金後 72 時間以内にグローバル配送いたします。',
+      'ZprintPro は中国本土・香港・クロスボーダー（米英豪日欧）の 5 つのお支払い方法をご用意しています。すべてのご注文は担当者がお見積もりとご確認を行い、ご指定の方法でお支払い後、入金確認を経て製造を開始します。',
     badge1: '30 秒 AI 見積もり',
-    badge2: '72 時間グローバル配送',
+    badge2: '納期は見積もりで確認',
     badge3: '100% コンプライアンス',
-    onlineLabel: 'オンライン決済',
-    onlineTitle: '5 つの主要決済方法',
-    onlineDesc: '注文から入金、製造、配送までオンライン完結。対面不要。',
+    onlineLabel: 'お支払い方法',
+    onlineTitle: '5 つの主要なお支払い方法',
+    onlineDesc: 'お見積もりとご注文は担当者が確認します。ご確認後の方法でお支払いいただき、入金確認後に製造を開始します。',
     qrShowLabel: 'QRコードを表示',
     bankAccountLabel: '口座情報（HKD / USD）',
     bank: {
@@ -904,7 +904,7 @@ const SECTIONS = {
     steps: [
       { title: '30 秒 AI 見積もり', desc: 'サイズ・素材・数量・要件を送信 → AI が即時税込見積もり作成。' },
       { title: '決済方法を選択', desc: 'お好みの方法でスキャン / 振込 / PayPal — 数分で完了。' },
-      { title: '製造開始 → 72 時間グローバル配送', desc: '入金確認後すぐ製造、DHL/FedEx で世界中に発送。' },
+      { title: '製造開始 → 見積もり納期でお届け', desc: '入金確認後に製造を手配し、DHL/FedEx で世界中に発送します。' },
     ],
     faqTitle: 'よくあるご質問',
     faqs: [

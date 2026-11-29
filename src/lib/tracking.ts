@@ -52,6 +52,7 @@ export type TrackingEventType =
   | 'quote-submit-success'
   | 'quote-submit-error'
   | 'whatsapp-click'
+  | 'email-click'
   | 'phone-click';
 
 export interface TrackingEvent {
@@ -268,3 +269,7 @@ export const trackWhatsappClick = (source: string, productSlug?: string) =>
 /** Phone 链接点击 (header / footer / sticky) */
 export const trackPhoneClick = (source: string) =>
   track({ event: 'phone-click', label: source });
+
+/** Email (mailto) 链接点击 (contact / footer / quote fallback) — 意向微转化，不得计作询盘 */
+export const trackEmailClick = (source: string) =>
+  track({ event: 'email-click', label: source });

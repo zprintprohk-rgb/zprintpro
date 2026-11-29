@@ -143,6 +143,9 @@ export async function trackQuoteRequest(input: QuoteTrackingInput): Promise<void
     const payload = {
       source: input.source,
       locale: input.locale,
+      // 2026-11-30 K3 北极星重定基：只有报价表单提交算询盘（status='new'）；
+      // WhatsApp／PDP／footer 等点击一律标 'micro_click'（意向微转化），不得计入询盘数。
+      status: input.source === 'quote-form' ? 'new' : 'micro_click',
       landing_page: pageUrl,
       referrer: referrer,
       utm_source: effSource,
