@@ -43,8 +43,8 @@ function getLocaleBrand(safeLocale: 'zh-hk' | 'en' | 'ja'): {
   if (safeLocale === 'zh-hk') {
     return {
       siteName: '智印港',
-      ogTitle: '智印港 | 香港印刷服務 — 全球 72 小時交貨',
-      ogDesc: '香港印刷定制服務, 貼紙/包裝盒/紙袋/海報/書刊。30 秒 AI 報價, 順豐本地 + DHL 全球 2-4 天。',
+      ogTitle: '智印港 | 香港印刷服務 — 全球交付 · 交期以報價確認',
+      ogDesc: '香港印刷定制服務, 貼紙/包裝盒/紙袋/海報/書刊。30 秒 AI 報價, 順豐本地 + DHL 全球 2-4 天（交期以報價確認）。',
       twitterTitle: '智印港 | 香港印刷服務',
       authorName: '智印港',
       ogLocale: 'zh_HK',
@@ -53,8 +53,8 @@ function getLocaleBrand(safeLocale: 'zh-hk' | 'en' | 'ja'): {
   if (safeLocale === 'ja') {
     return {
       siteName: 'ジープリント',
-      ogTitle: 'ZprintPro | 印刷サービス — グローバル 72 時間配送',
-      ogDesc: 'カスタマイズ印刷サービス, ステッカー/パッケージ/紙袋/ポスター/書籍。30 秒 AI 見積もり, DHL グローバル 2-4 日。',
+      ogTitle: 'ZprintPro | 印刷サービス — グローバル配送・納期は見積もりで確認',
+      ogDesc: 'カスタマイズ印刷サービス, ステッカー/パッケージ/紙袋/ポスター/書籍。30 秒 AI 見積もり, DHL グローバル 2-4 日（納期は見積もりで確認）。',
       twitterTitle: 'ZprintPro | 印刷サービス',
       authorName: 'ZprintPro',
       ogLocale: 'ja_JP',
@@ -63,8 +63,8 @@ function getLocaleBrand(safeLocale: 'zh-hk' | 'en' | 'ja'): {
   // en
   return {
     siteName: 'ZprintPro',
-    ogTitle: 'ZprintPro | Custom Printing Service Online — Global 72h Delivery',
-    ogDesc: 'Custom printing for US/UK/AU. Stickers, packaging, bags, books. AI instant quote, 72h global delivery from Shenzhen factory.',
+    ogTitle: 'ZprintPro | Custom Printing Service Online — Global Delivery, Lead Time at Quote',
+    ogDesc: 'Custom printing for US/UK/AU. Stickers, packaging, bags, books. AI instant quote, global delivery from Shenzhen factory; lead time confirmed at quote.',
     twitterTitle: 'ZprintPro | Custom Printing Service Online',
     authorName: 'ZprintPro',
     ogLocale: 'en_US',

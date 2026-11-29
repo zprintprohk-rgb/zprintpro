@@ -145,7 +145,7 @@ export default function CategoryPage({
     },
     'stickers': {
       'zh-hk': '香港小批量貼紙印刷定製 — 防水貼紙 / 透明貼紙 / 異形貼紙 / 標籤貼紙',
-      'en': 'Small Batch Sticker Printing Free Shipping · 10 MOQ Die-Cut Vinyl Waterproof · Made for USA Small Business',
+      'en': 'Small Batch Sticker Printing Free Shipping $99+ · 10 MOQ Die-Cut Vinyl Waterproof · Made for USA Small Business',
       'ja': 'ダイカットステッカー 防水印刷 — 防水 / 透明 / ダイカット / 商品ラベル',
     },
     'posters': {

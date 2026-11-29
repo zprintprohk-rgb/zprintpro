@@ -93,7 +93,7 @@ export function getCategoryHowToSteps(
         { name: '印刷生產', text: '使用 Heidelberg 四色印刷機在 深圳自有工廠進行專業印刷。' },
         { name: '後加工處理', text: '根據訂單需求進行裁切、覆膜、燙金、UV、擊凸等後加工工藝。' },
         { name: '質檢包裝', text: '每批次產品經專業質檢員檢查色彩、裁切、材質，合格後防水包裝出廠。' },
-        { name: '跨境配送', text: 'DHL/FedEx 國際快遞，72 小時全球送達。香港地區跨境專線直達。' },
+        { name: '跨境配送', text: 'DHL/FedEx 國際快遞，交期以報價確認。香港地區跨境專線直達。' },
       ]
     },
     en: {
@@ -105,7 +105,7 @@ export function getCategoryHowToSteps(
         { name: 'Printing Production', text: '4-color presses at our Asia factory.' },
         { name: 'Finishing', text: 'Cutting, lamination, foil stamping, spot UV, embossing as required.' },
         { name: 'Quality Control', text: 'QC specialists check color accuracy, cutting precision, and material quality.' },
-        { name: 'Global Shipping', text: 'DHL/FedEx express, 72-hour delivery. Cross-border express to HK.' },
+        { name: 'Global Shipping', text: 'DHL/FedEx express; lead time confirmed at quote. Cross-border express to HK.' },
       ]
     },
     ja: {
@@ -117,7 +117,7 @@ export function getCategoryHowToSteps(
         { name: '印刷生産', text: 'アジア自社工場で輸入4色印刷機によるプロ印刷。' },
         { name: '後加工', text: '断裁、ラミネート、箔押し、UV、エンボスなど。' },
         { name: '品質検査', text: '専門検査員が各ロットの色精度、断裁、素材をチェック。' },
-        { name: '国際配送', text: 'DHL/FedEx、72時間。日本全国へ国際速達直送。' },
+        { name: '国際配送', text: 'DHL/FedEx、納期は見積もりで確認。日本全国へ国際速達直送。' },
       ]
     }
   };

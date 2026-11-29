@@ -28,6 +28,7 @@ const translations = {
     shipping: '運費',
     shippingNote: '結算時計算',
     checkout: '前往結算',
+    checkoutNotice: '線上結算尚未開通：下單以 WhatsApp 或書面報價確認為準。',
     continue: '繼續購物',
     options: '規格',
   },
@@ -47,6 +48,7 @@ const translations = {
     shipping: 'Shipping',
     shippingNote: 'Calculated at checkout',
     checkout: 'Proceed to Checkout',
+    checkoutNotice: 'Online checkout is not yet enabled: orders are confirmed via WhatsApp or a written quotation.',
     continue: 'Continue Shopping',
     options: 'Options',
   },
@@ -66,6 +68,7 @@ const translations = {
     shipping: '送料',
     shippingNote: '決済時に計算',
     checkout: 'レジへ進む',
+    checkoutNotice: 'オンライン決済は未開通です。ご注文は WhatsApp または書面のお見積もりで確定します。',
     continue: '買い物を続ける',
     options: '仕様',
   },
@@ -102,7 +105,12 @@ export default function CartClient({ params }: CartPageProps) {
   return (
     <main className="min-h-screen bg-gray-50 py-12">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-[#333333] mb-8">{t.title}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-[#333333] mb-4">{t.title}</h1>
+
+        {/* 2026-11-30 K3 批准：保留 cart/checkout，顶部加真实成交口径提示 */}
+        <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          {t.checkoutNotice}
+        </div>
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Cart Items */}

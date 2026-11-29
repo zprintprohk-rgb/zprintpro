@@ -1956,7 +1956,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-a4-flyers-zh-hk.webp', en: 'zprintpro-flyers-a4-flyers-en.webp', ja: 'zprintpro-flyers-a4-flyers-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港A4傳單印刷印刷 157g銅版紙 覆膜（啞膜／光膜可選）',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港A4傳單印刷 157g銅版紙 覆膜（啞膜／光膜可選）',
       en: 'Flyer Printing & Leaflet Design | A4 Flyers | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | A4チラシ | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -7134,7 +7134,9 @@ export function getProductImageAlt(product: Product, locale: string): string {
   const sku = getSkuSeo(product.slug);
   const candidate = sku?.imageAlt?.[locale as 'zh-hk' | 'en' | 'ja'];
   if (candidate && isValidImageAlt(candidate)) {
-    return candidate;
+    // 2026-11-30 P0-5: sku-seo-data 派生层残留「印刷印刷」重复词，渲染层先收口
+    // （源 CSV 待下一批按 SOP-5 重新生成，禁手改生成文件）
+    return locale === 'zh-hk' ? candidate.replace(/印刷印刷/g, '印刷') : candidate;
   }
   // 降级: 走短名（避免 product.name 出现 3x 重复）+ description 截断
   const shortName = (product.name.split('|')[0] || product.name).trim();

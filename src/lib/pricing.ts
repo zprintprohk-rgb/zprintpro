@@ -349,7 +349,11 @@ const INDEPENDENT_PRICES: Record<string, Record<'en' | 'ja', { min: number; max:
     'ja': { min: 46, max: 87, unit: '枚' },
   },
   'small-batch-stickers': {
-    'en': { min: 0.55, max: 1.1, unit: 'pc' },
+    // 2026-11-30 P0-5 真值收口（K3 批准按品类拆 72h/交期口径）：
+    // 以 PDP 同页价格表为唯一真值 —— 10 pcs：纸/Kraft $0.45、Vinyl $0.60、烫金/全息 $0.90；
+    // 50 pcs：$0.40 / $0.55 / $0.85。原 min 0.55 是「Vinyl 50 pcs」档，被误当全站 from 价，
+    // 与同页 10 pcs 表及标题 from $0.45 冲突（11-29 k3-review FAIL）。
+    'en': { min: 0.45, max: 0.90, unit: 'pc' },
     'ja': { min: 69, max: 138, unit: '枚' },
   },
   'die-cut-stickers': {
@@ -763,10 +767,9 @@ export function convertPriceRangeString(priceRange: string, locale: Locale, cate
 export function convertToFromPrice(priceRange: string, locale: Locale, categorySlug?: string, productSlug?: string): string {
   const converted = convertPriceRangeString(priceRange, locale, categorySlug, productSlug);
   const from = converted.replace(/-[\d.,]+(?=\/|$)/, '');
-  /* K3 2026-11-27 D1 方案B（只改標籤不改價）: small-batch-stickers en 地板價 $0.55 = 50pcs 檔
-     （10pcs 檔實價 $0.60，同頁 PDP 價格表可見），From 價帶檔期標注避免誤讀為 10pcs 價。
-     只影響 en；zh-hk 錨為 10張檔、ja 錨為 10枚檔（¥69〜），無此問題。 */
-  if (productSlug === 'small-batch-stickers' && locale === 'en') return `${from} (50+)`;
+  /* 2026-11-30 P0-5: 原 11-27 D1「只改標籤不改價」的 (50+) 後綴已撤。
+     K3 2026-11-30 批准真值收口後，small-batch en from 價 = 10 pcs 紙/Kraft $0.45
+     （同頁價格表首行），再加 (50+) 會把 MOQ 10 誤讀成 50。 */
   return from;
 }
 

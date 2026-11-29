@@ -11,7 +11,7 @@ interface WhyChooseUsProps {
 const translations = {
   'zh-hk': {
     eyebrow: '為何選擇智印港',
-    titleLead: '15,000+ 客戶的',
+    titleLead: '全球客戶的',
     titleEm: '信賴之選',
     subtitle: '多年本地印刷經驗，從落單到收貨，每一步都有專人把關。',
     momentEyebrow: '即日急件時刻',
@@ -27,7 +27,7 @@ const translations = {
       { icon: Clock, title: '快速列印', subtitle: '3-5日交貨', description: '標準訂單 3-5 個工作天完成；即日急件 18:00 截單，翌日中午 12:00 前送達（指定品類及數量適用，附加費另計）' },
       { icon: Truck, title: '快速發貨', subtitle: '滿$500免運', description: '訂單滿 HK$500，全港免費送貨上門' },
       { icon: Headphones, title: '24小時支持', subtitle: '全天候服務', description: 'WhatsApp 及電郵全天候受理查詢，深夜落單同樣有人跟進。' },
-      { icon: Shield, title: '準時交貨', subtitle: '99.5%準時率', description: '嚴格生產排期管理，長期保持 99.5% 準時交貨紀錄' },
+      { icon: Shield, title: '準時交貨', subtitle: '按報價交期', description: '嚴格生產排期管理，交期以報價確認' },
       { icon: Award, title: '品質保證', subtitle: '品質缺陷保障', description: '品質問題免費重印或全額退款' },
       { icon: CreditCard, title: '安全支付', subtitle: '多種支付方式', description: '支持信用卡、PayPal、銀行轉帳等多種支付方式' },
     ],
@@ -35,7 +35,7 @@ const translations = {
   en: {
     eyebrow: 'Why Choose ZprintPro',
     titleLead: 'Trusted by ',
-    titleEm: '15,000+ Customers',
+    titleEm: 'Global Customers',
     subtitle: 'over a decade of local printing experience, with dedicated care at every step from order to delivery.',
     momentEyebrow: 'Same-Day Rush Deadline',
     momentSegs: [
@@ -51,15 +51,15 @@ const translations = {
       { icon: Clock, title: 'Fast Printing', subtitle: '3-5 Day Delivery', description: 'Standard 3-5 business days; same-day rush: order by 6pm, delivered by noon next day (selected items and quantities; surcharge applies)' },
       { icon: Truck, title: 'Fast Shipping', subtitle: 'Free over $500', description: 'Free door-to-door shipping on orders over $500' },
       { icon: Headphones, title: '24/7 Support', subtitle: 'Always Available', description: 'Professional customer service team online 24/7' },
-      { icon: Shield, title: 'On-Time Delivery', subtitle: '99.5% On-Time', description: 'Strict production scheduling maintains our 99.5% on-time delivery record' },
+      { icon: Shield, title: 'On-Time Delivery', subtitle: 'Scheduled Production', description: 'Strict production scheduling; lead time confirmed at quote' },
       { icon: Award, title: 'Quality Guarantee', subtitle: 'Quality Defects Covered', description: 'Free reprint or full refund for print quality defects' },
       { icon: CreditCard, title: 'Secure Payment', subtitle: 'Multiple Options', description: 'Support credit card, PayPal, bank transfer and more' },
     ],
   },
   ja: {
     eyebrow: 'ZprintProを選ぶ理由',
-    titleLead: '15,000人以上のお客様に',
-    titleEm: '信頼されています',
+    titleLead: '世界中のお客様に',
+    titleEm: '選ばれています',
     subtitle: '多年の現地印刷経験。発注から納品まで、各ステップで専任スタッフがしっかりサポートします。',
     momentEyebrow: '即日印刷の締切',
     momentSegs: [
@@ -74,7 +74,7 @@ const translations = {
       { icon: Clock, title: '迅速な印刷', subtitle: '3-5日で納品', description: '標準 3-5 営業日；即日印刷：18:00 締切、翌日 12 時着（対象品目・数量条件あり・割増料金）' },
       { icon: Truck, title: '迅速な発送', subtitle: '全国配送対応', description: '送料はお見積り時に確認' },
       { icon: Headphones, title: '24時間サポート', subtitle: '年中無休', description: 'WhatsApp・メールで24時間受付。深夜のご注文も専任スタッフがフォローします' },
-      { icon: Shield, title: '定時納品', subtitle: '99.5%定時率', description: '厳格な生産スケジュール管理で、99.5%の定時納品率を維持' },
+      { icon: Shield, title: '定時納品', subtitle: '納期は見積もりで確認', description: '厳格な生産スケジュール管理のもと、納期は見積もりで確認します' },
       { icon: Award, title: '品質保証', subtitle: '品質不良対応', description: '印刷品質不良は無料再印刷または全額返金' },
       { icon: CreditCard, title: '安全な支払い', subtitle: '複数の支払方法', description: 'クレジットカード、PayPal、銀行振込などに対応' },
     ],

@@ -24,7 +24,7 @@ interface FooterProps {
 
 const translations = {
   'zh-hk': {
-    companyDesc: '智印港 是全球智能印刷訂製平台，提供AI智能報價與在線文件上傳；訂單經 WhatsApp／電郵人工報價與確認，支援銀行電匯、微信、支付寶、PayPal 收款。從貼紙到包裝，30秒報價，72小時全球交付。',
+    companyDesc: '智印港 是全球智能印刷訂製平台，提供AI智能報價與在線文件上傳；訂單經 WhatsApp／電郵人工報價與確認，支援銀行電匯、微信、支付寶、PayPal 收款。從貼紙到包裝，30秒報價，交期以報價確認。',
     serviceArea: '全球跨境印刷服務',
     phone: '+86 198 8085 1334',
     email: 'zprintpro@outlook.com',
@@ -88,7 +88,7 @@ const translations = {
     supportJA: '中国本土 24時間対応 · 香港現地サポート',
   },
   en: {
-    companyDesc: 'ZprintPro is a global smart printing platform offering AI instant quotes and online file upload. Every order is quoted and confirmed by our team via WhatsApp or email; payment via bank wire, WeChat Pay, Alipay or PayPal. From stickers to packaging, get a quote in 30 seconds, delivered globally in 72 hours.',
+    companyDesc: 'ZprintPro is a global smart printing platform offering AI instant quotes and online file upload. Every order is quoted and confirmed by our team via WhatsApp or email; payment via bank wire, WeChat Pay, Alipay or PayPal. From stickers to packaging, get a quote in 30 seconds; lead time confirmed at quote.',
     serviceArea: 'Global cross-border printing services',
     phone: '+86 198 8085 1334',
     email: 'zprintpro@outlook.com',
@@ -149,7 +149,7 @@ const translations = {
     supportJA: '中国本土 24時間対応 · 香港現地サポート',
   },
   ja: {
-    companyDesc: 'ZprintProはグローバルスマート印刷プラットフォームです。AI即時見積とオンラインファイルアップロードを提供し、ご注文は WhatsApp またはメールで担当者がお見積もり・ご確認のうえ確定します。お支払いは銀行振込・微信支付・支付宝・PayPal に対応。ステッカーからパッケージングまで、30秒で見積もり、72時間でグローバル配送。',
+    companyDesc: 'ZprintProはグローバルスマート印刷プラットフォームです。AI即時見積とオンラインファイルアップロードを提供し、ご注文は WhatsApp またはメールで担当者がお見積もり・ご確認のうえ確定します。お支払いは銀行振込・微信支付・支付宝・PayPal に対応。ステッカーからパッケージングまで、30秒で見積もり、納期は見積もりで確認。',
     serviceArea: 'グローバル越境印刷サービス',
     phone: '+86 198 8085 1334',
     email: 'zprintpro@outlook.com',

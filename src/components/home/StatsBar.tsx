@@ -10,26 +10,26 @@ interface StatsBarProps {
 const translations = {
   'zh-hk': {
     stats: [
-      { value: '15,000+', label: '滿意客戶' },
+      { value: '10 張', label: '起印量' },
       { value: '50+', label: '印刷產品' },
-      { value: '99.5%', label: '準時交貨率' },
-      { value: '4.9/5', label: '客戶評分' },
+      { value: 'ISO 12647-2', label: '色彩管理' },
+      { value: '30 秒', label: 'AI 報價' },
     ],
   },
   en: {
     stats: [
-      { value: '15,000+', label: 'Happy Customers' },
+      { value: '10 pcs', label: 'MOQ' },
       { value: '50+', label: 'Products' },
-      { value: '99.5%', label: 'On-Time Rate' },
-      { value: '4.9/5', label: 'Rating' },
+      { value: 'ISO 12647-2', label: 'Colour Management' },
+      { value: '30s', label: 'AI Quote' },
     ],
   },
   ja: {
     stats: [
-      { value: '15,000+', label: '満足のお客様' },
+      { value: '10枚〜', label: '最小ロット' },
       { value: '50+', label: '製品' },
-      { value: '99.5%', label: '定時率' },
-      { value: '4.9/5', label: '評価' },
+      { value: 'ISO 12647-2', label: '色管理' },
+      { value: '30秒', label: 'AI見積' },
     ],
   },
 };

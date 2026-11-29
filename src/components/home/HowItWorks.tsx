@@ -60,7 +60,7 @@ const STEPS: Record<Locale, Step[]> = {
     {
       num: 5,
       title: 'Free US Shipping on $99+',
-      desc: 'DHL Express 5-7 days, door-to-door. No surprise tariffs.',
+      desc: 'DHL Express 5-7 days, door-to-door; lead time confirmed at quote. No surprise tariffs.',
       icon: '📦',
       tip: 'DDP customs-friendly · FedEx Ground option',
     },
@@ -95,7 +95,7 @@ const STEPS: Record<Locale, Step[]> = {
     {
       num: 5,
       title: '港九新界 $500+ 免費速遞',
-      desc: '順豐本地 / DHL 全球 5-7 天，滿 $500 免運。',
+      desc: '順豐本地 / DHL 全球 5-7 天，滿 $500 免運；交期以報價確認。',
       icon: '📦',
       tip: '即日急件可選 · DDP 關稅預付',
     },
@@ -130,7 +130,7 @@ const STEPS: Record<Locale, Step[]> = {
     {
       num: 5,
       title: '日本全国配送対応',
-      desc: 'DHL 5-7 日でお届け。送料はお見積り時に確認。',
+      desc: 'DHL 5-7 日でお届け（納期は見積もりで確認）。送料はお見積り時に確認。',
       icon: '📦',
       tip: '沖縄・北海道も同料金 · DDP 関税先払い',
     },

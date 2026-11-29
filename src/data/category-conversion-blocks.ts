@@ -236,15 +236,15 @@ categoryConversionBlocks['stickers:en'] = {
   "category": "stickers",
   "locale": "en",
   "title": "Small Batch Label Printing & Custom Stickers HK | ZprintPro",
-  "metaDescription": "Small batch sticker printing from US$0.32/pc (waterproof PVC), 10 pcs MOQ, 2-3 day turnaround. Custom labels, transparent, foil, die-cut & removable stickers. Free 1-hour digital proof, DHL 2-4 day US delivery, 30-second AI quote.",
+  "metaDescription": "Small batch sticker printing from US$0.45/pc on paper or kraft (vinyl from US$0.60), 10 pcs MOQ, digital turnaround confirmed at quote. Custom labels, transparent, foil, die-cut & removable stickers. Free digital proof, DHL 2-4 day US delivery, 30-second AI quote.",
   "quickAnswers": [
     {
       "q": "What's the minimum order for custom stickers in Hong Kong?",
-      "a": "Our MOQ starts at just 10 pcs — perfect for small batch label printing — with prices from US$0.55 per sticker and 1-2 day digital turnaround, so startups can trial a design with no inventory pressure."
+      "a": "Our MOQ starts at just 10 pcs — perfect for small batch label printing — with prices from US$0.45/pc on paper or kraft and US$0.60/pc on vinyl at 10 pcs, so startups can trial a design with no inventory pressure. Lead time confirmed at quote."
     },
     {
       "q": "How fast is small batch label printing turnaround?",
-      "a": "Standard turnaround is 2-3 working days for custom stickers, with average sticker shipping in 2.3 days."
+      "a": "Small digital runs typically ship in 1-2 business days after artwork approval; standard runs take 3-5 working days. Final lead time is confirmed at quote."
     },
     {
       "q": "How much do 1000 custom stickers cost in Hong Kong?",
@@ -265,16 +265,16 @@ categoryConversionBlocks['stickers:en'] = {
       "label": "Orders completed"
     },
     {
-      "stat": "2.3 days",
-      "label": "Avg. sticker shipping"
+      "stat": "3-5 days",
+      "label": "Standard production"
     },
     {
       "stat": "10 pcs",
       "label": "MOQ from 10 pcs"
     },
     {
-      "stat": "2–3 days",
-      "label": "Standard turnaround"
+      "stat": "1-2 days",
+      "label": "Digital runs (quote-confirmed)"
     }
   ],
   "comparisonTable": {
@@ -363,11 +363,11 @@ categoryConversionBlocks['stickers:en'] = {
     },
     {
       "q": "What sticker materials are available for small batch orders?",
-      "a": "We offer PVC, transparent, matte silver, gloss, matte, waterproof, removable, foil-stamped, and spot-UV finishes — all available from 10 pcs with 2–3 day turnaround."
+      "a": "We offer PVC, transparent, matte silver, gloss, matte, waterproof, removable, foil-stamped, and spot-UV finishes — all available from 10 pcs, with lead time confirmed at quote."
     },
     {
       "q": "How long does small batch label printing take in Hong Kong?",
-      "a": "Standard production takes 2–3 working days after artwork confirmation. Average sticker shipping is 2.3 days, and DHL worldwide delivery takes 2–4 days."
+      "a": "Small digital runs typically ship in 1-2 business days after artwork confirmation; standard runs take 3-5 working days. Final lead time is confirmed at quote, and DHL worldwide delivery takes 2–4 days."
     },
     {
       "q": "What are the most popular sticker sizes in Hong Kong?",

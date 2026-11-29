@@ -28,17 +28,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'zh-hk': {
       title: '印刷服務 | 貼紙・宣傳單張・包裝盒・紙袋・名片訂製 | 智印港',
       description:
-        '智印港提供香港一站式印刷服務：貼紙、宣傳單張、包裝盒、紙袋、海報、利是封等。30秒AI報價，免費設計，100起訂，72小時出貨，順豐直送港九新界。立即WhatsApp報價！',
+        '智印港提供香港一站式印刷服務：貼紙、宣傳單張、包裝盒、紙袋、海報、利是封等。30秒AI報價，免費設計，100起訂，交期以報價確認，順豐直送港九新界。立即WhatsApp報價！',
     },
     en: {
       title: 'Printing Services: Stickers, Flyers, Packaging | ZprintPro',
       description:
-        'Custom stickers & flyers from 10 pcs, packaging & paper bags for US small business. Free shipping $99+, free design & mockup, 72-hour turnaround. Get your 30-second quote!',
+        'Custom stickers & flyers from 10 pcs, packaging & paper bags for US small business. Free shipping $99+, free design & mockup, 72-hour turnaround on eligible items. Get your 30-second quote!',
     },
     ja: {
       title: '印刷サービス | ステッカー・チラシ・パッケージ・紙袋 | ZprintPro',
       description:
-        'ステッカー、チラシ、パッケージ、紙袋のオリジナル印刷。無料デザイン、ステッカー・チラシは10枚〜、72時間出荷、日本全国へ2-4日配送。30秒オンライン見積もり！',
+        'ステッカー、チラシ、パッケージ、紙袋のオリジナル印刷。無料デザイン、ステッカー・チラシは10枚〜、72時間以内出荷（条件付き・見積もりで確認）、日本全国へ2-4日配送。30秒オンライン見積もり！',
     },
   };
 
@@ -68,7 +68,7 @@ const serviceCards: ServiceCard[] = [
       en: 'Waterproof, clear, foil & security labels for packaging and branding.',
       ja: '防水・透明・箔押し・セキュリティラベルなど、パッケージやブランディングに。',
     },
-    meta: { 'zh-hk': '10 張起訂 · 72h 出貨', en: 'Stickers from 10 pcs · 72h turnaround', ja: '10枚〜 · 72時間出荷' },
+    meta: { 'zh-hk': '10 張起訂 · 交期以報價確認', en: 'Stickers from 10 pcs · Lead time at quote', ja: '10枚〜 · 納期は見積もりで確認' },
   },
   {
     href: (l) => `/${l}/category/flyers/`,
@@ -78,7 +78,7 @@ const serviceCards: ServiceCard[] = [
       en: 'A5/A4 flyers, folded leaflets & thick cardstock for promos, openings and events.',
       ja: 'A5/A4チラシ、折りリーフレット、厚紙チラシ。販促・開業・イベント配布に。',
     },
-    meta: { 'zh-hk': '10 張起訂 · 72h 出貨', en: 'Flyers from 10 pcs · 72h turnaround', ja: '10枚〜 · 72時間出荷' },
+    meta: { 'zh-hk': '10 張起訂 · 交期以報價確認', en: 'Flyers from 10 pcs · Lead time at quote', ja: '10枚〜 · 納期は見積もりで確認' },
   },
   {
     href: (l) => `/${l}/category/packaging/`,
@@ -98,7 +98,7 @@ const serviceCards: ServiceCard[] = [
       en: 'Kraft, white card & gift bags for retail stores, events and giveaways.',
       ja: 'クラフト紙袋、白カード紙袋、ギフトバッグ。店舗・イベント・ノベルティに。',
     },
-    meta: { 'zh-hk': '100 個起訂 · 72h 出貨', en: 'From 100 pcs · 72h turnaround', ja: '100個〜 · 72時間出荷' },
+    meta: { 'zh-hk': '100 個起訂 · 交期以報價確認', en: 'From 100 pcs · Lead time at quote', ja: '100個〜 · 納期は見積もりで確認' },
   },
   {
     // 2026-09-30 D1 批: 名片·咭片承接落地页 (K3 §0.0 解禁块 选项 (c) 拍板)
@@ -174,11 +174,11 @@ const steps: Array<{ num: string; title: L3; desc: L3 }> = [
   },
   {
     num: '04',
-    title: { 'zh-hk': '72 小時出貨', en: '72-Hour Turnaround', ja: '72時間出荷' },
+    title: { 'zh-hk': '72 小時出貨（符合條件品類）', en: '72-Hour Turnaround (Eligible Items)', ja: '72時間出荷（対象品目）' },
     desc: {
-      'zh-hk': '順豐直送香港 1-2 天，全球速遞 2-4 天。',
-      en: 'Ships in 72 hours; DHL 2-4 day delivery to the US and worldwide.',
-      ja: '72時間で出荷、日本全国へ2-4日でお届け。',
+      'zh-hk': '符合條件的品類最快 72 小時出貨；順豐直送香港 1-2 天，全球速遞 2-4 天，交期以報價確認。',
+      en: 'Ships within 72 hours on eligible items; DHL 2-4 day delivery to the US and worldwide, lead time confirmed at quote.',
+      ja: '対象品目は72時間以内に出荷；日本全国へ2-4日、納期は見積もりで確認。',
     },
   },
 ];
@@ -256,9 +256,9 @@ const categories: Array<{ slug: string; name: L3 }> = [
 const heroBadges: Record<string, string[]> = {
   // 2026-09-19: 本頁涵蓋貼紙/傳單(10) + 包裝盒/紙袋(100+), 故徽章改用「小批量友善」
   //   而唔寫死單一 MOQ 數字, 避免任何品類對不上。
-  'zh-hk': ['30 秒 AI 報價', '免費設計', '小批量友善', '72 小時出貨'],
-  en: ['Free Shipping $99+', 'Free Design & Mockup', 'Low MOQ Welcome', '72h Turnaround'],
-  ja: ['無料デザイン', '小ロット対応', '72時間出荷', '日本全国配送'],
+  'zh-hk': ['30 秒 AI 報價', '免費設計', '小批量友善', '交期以報價確認'],
+  en: ['Free Shipping $99+', 'Free Design & Mockup', 'Low MOQ Welcome', 'Lead Time at Quote'],
+  ja: ['無料デザイン', '小ロット対応', '納期は見積もりで確認', '日本全国配送'],
 };
 
 export default function ServicesPage({ params }: Props) {

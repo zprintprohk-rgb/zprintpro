@@ -315,8 +315,8 @@ const homeMetadata: Record<Locale, { title: string; description: string; keyword
     // §13.13 三 Locale 鐵律: en/ja 標題 100% 過濾 Shenzhen/China/中國/智印港
     title: '智印港 | 香港印刷公司 | 急件印刷·即日交貨 | 貼紙/單張/包裝盒',
     // 2026-11-27 Q4 批: description 首句補「香港印刷公司」精確詞（GSC 香港印刷 i83 c2 r11.5, 首頁 title 已含, desc 補強）
-    description: '智印港是香港印刷公司 — 專注急件印刷及即日交貨服務。提供高質素貼紙、傳單印刷、包裝盒印刷、紙袋、海報等。線上30秒獲取初步報價，複雜需求由專人人工核價。全港免費送貨，最快即日交付，72小時快速交貨。',
-    keywords: '香港印刷,急件印刷,即日印刷,貼紙印刷,傳單印刷印刷,包裝盒印刷,數碼印刷,30秒報價,人工核價,免費送貨,紙袋印刷,海報印刷,香港印刷公司,印刷急單,小批量印刷,ZprintPro,智印港',
+    description: '智印港是香港印刷公司 — 專注急件印刷及即日交貨服務。提供高質素貼紙、傳單印刷、包裝盒印刷、紙袋、海報等。線上30秒獲取初步報價，複雜需求由專人人工核價。全港免費送貨，最快即日交付，交期以報價確認。',
+    keywords: '香港印刷,急件印刷,即日印刷,貼紙印刷,傳單印刷,包裝盒印刷,數碼印刷,30秒報價,人工核價,免費送貨,紙袋印刷,海報印刷,香港印刷公司,印刷急單,小批量印刷,ZprintPro,智印港',
   },
   en: {
     // 2026-07-09 P0.1: en-US market local optimization (PM × UX × SEO research, 3-perspective analysis)
@@ -411,7 +411,7 @@ const categorySeoData: Record<string, {
       // 2026-09-30 A1/A4/B4 批: zh 去英文前缀主词前置「貼紙印刷」; ja 日文主词前置「シール印刷」; en 补 Label
       'zh-hk': '貼紙印刷 10張起・防水透明異形貼紙・免費設計燙金 | 智印港',
       // 2026-11-13 weekly-meta 批: en 104→55 超带瘦身（Label/Free Proof/US Shipping 降层 keywords+desc）
-      en: 'Small Batch Sticker Printing US$0.32 · 10 MOQ | ZprintPro',
+      en: 'Small Batch Sticker Printing US$0.45 · 10 MOQ | ZprintPro',
       // 2026-11-13 weekly-meta 批: ja 83→56 超带瘦身（ja 带钱词 ステッカー印刷 前置; 透明/ダイカット 留 keywords）
       ja: 'ステッカー印刷 10枚〜 オリジナル 防水 短納期 | ZprintPro',
     },
@@ -423,7 +423,7 @@ const categorySeoData: Record<string, {
     },
     descriptions: {
       'zh-hk': '貼紙印刷 10 張起印，HK$0.22 起/張（大量檔）。防水抗 UV / 透明 / 燙金 / 異形裁切 / 啞膠亮膜，餐廳、品牌、電商跨境通用。免費設計打稿 4 小時，最快即日交貨，港九新界滿 HK$500 免費順豐速遞，DHL 全球 2-4 天配送。WhatsApp 30 秒即時報價，FSC 認證。',
-      'en': 'Small batch sticker printing from US$0.32, 10 MOQ — custom waterproof, clear & die-cut stickers. Free proof in 4 hours, free shipping $99+, DHL 2-4 day USA delivery.',
+      'en': 'Small batch sticker printing from US$0.45/pc on paper or kraft (vinyl from US$0.60), 10 MOQ — custom waterproof, clear & die-cut stickers. Free digital proof, free shipping $99+, DHL 2-4 day USA delivery.',
       'ja': 'small batch ステッカー印刷・PVC シール・ダイカット 10 枚から、¥8〜。防水・透明・金箔ステッカーを小ロット対応、小売・飲食・EC ブランド向け。無料デザイン校正 4 時間、最短即日発送、日本全国 DHL 2-4 日配送、沖縄・北海道対応。30 秒 AI 無料見積もり、国際認証品質。',
     },
   },
@@ -1175,10 +1175,10 @@ export function generatePrintShopSchema(locale: Locale = 'zh-hk'): SchemaOrgData
       ],
     },
     'description': locale === 'ja'
-      ? 'アジア実体の国際印刷サービス。ステッカー・フライヤー・パッケージ・紙袋・ラベルを高品質で世界中へ。30秒AI見積もり、72時間国際配送、日本語サポート対応。'
+      ? 'アジア実体の国際印刷サービス。ステッカー・フライヤー・パッケージ・紙袋・ラベルを高品質で世界中へ。30秒AI見積もり、国際配送（納期は見積もりで確認）、日本語サポート対応。'
       : locale === 'en'
-        ? 'Asia-based international printing service. Stickers, flyers, packaging, paper bags, labels — high quality, worldwide shipping. 30-second AI quote, 72-hour international delivery.'
-        : '深圳實體的國際印刷服務 — 為香港市場提供高質素貼紙、傳單印刷、包裝盒印刷、紙袋、標籤貼紙等。線上30秒獲取初步報價，複雜需求由專人人工核價。跨境配送，72小時快速交付。',
+        ? 'Asia-based international printing service. Stickers, flyers, packaging, paper bags, labels — high quality, worldwide shipping. 30-second AI quote, international delivery with lead time confirmed at quote.'
+        : '深圳實體的國際印刷服務 — 為香港市場提供高質素貼紙、傳單印刷、包裝盒印刷、紙袋、標籤貼紙等。線上30秒獲取初步報價，複雜需求由專人人工核價。跨境配送，交期以報價確認。',
   };
 }
 

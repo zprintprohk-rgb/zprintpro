@@ -22,19 +22,19 @@ const TEXT: Record<Locale, string> = {
     '智印港 是面向香港及全球市場的國際印刷服務品牌，由亞洲生產基地提供專業印刷與品控。' +
     '服務覆蓋香港（順豐本地派送）、美國、英國、澳大利亞、日本（DHL Express 全球 2-4 日送達）等市場。' +
     '支持多語言客服和本地化支付。' +
-    '無論您在香港、紐約、倫敦、悉尼還是東京，都能享受 智印港 的專業印刷服務與 72 小時全球交付承諾。',
+    '無論您在香港、紐約、倫敦、悉尼還是東京，都能享受 智印港 的專業印刷服務，交期以報價確認。',
   en:
     'ZprintPro is headquartered in Shenzhen, China, providing cross-border printing services to the US and global markets. ' +
     'US delivery via DHL Express (2-4 days); worldwide shipping to 100+ countries. ' +
     'Our services cover the United States, the United Kingdom, Australia, and Japan, ' +
     'with multilingual customer support and localized payment options. ' +
-    'Whether you are in New York, Los Angeles, London, Sydney, or Tokyo, you can enjoy ZprintPro’s professional printing service and 72-hour global delivery commitment.',
+    'Whether you are in New York, Los Angeles, London, Sydney, or Tokyo, you can enjoy ZprintPro’s professional printing service, with lead time confirmed at quote.',
   ja:
     'ZprintPro（智印港）は中国深圳に本社を置く国際印刷サービスブランドで、香港を含む世界市場向けにカスタマイズされた印刷ソリューションを提供しております。' +
     '越境EC形式でサービスを提供し、香港向けは順豐速運で 48 時間配達、海外は DHL Express で 2-4 日配送しております。' +
     'サービス対象地域はアメリカ（United States）、イギリス（United Kingdom）、オーストラリア（Australia）、日本（Japan）で、' +
     '多言語カスタマーサポートと現地決済に対応しています。' +
-    '香港、ニューヨーク、ロンドン、シドニー、東京のいずれにお住まいでも、ZprintPro の専門印刷サービスと 72 時間グローバル配送をお受け取りいただけます。',
+    '香港、ニューヨーク、ロンドン、シドニー、東京のいずれにお住まいでも、ZprintPro の専門印刷サービスをご利用いただけます。配送納期は見積もりで確認いたします。',
 };
 
 export function GeoFooterText({ locale }: GeoFooterTextProps) {

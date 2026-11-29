@@ -45,7 +45,7 @@ const translations = {
     contactUs: '聯繫我們 →',
     whatsapp: 'WhatsApp 查詢',
     qrScan: '掃碼即時查詢',
-    trustBadge: '已有 15,000+ 客戶選擇智印港',
+    trustBadge: '小批量起印・香港及全球交付',
     // 2026-07-27 v21: 移动端折叠按钮
     expandBtn: '展開',
     collapseBtn: '收起',
@@ -62,7 +62,7 @@ const translations = {
     contactUs: 'Contact Us →',
     whatsapp: 'WhatsApp Inquiry',
     qrScan: 'Scan to Chat',
-    trustBadge: 'Trusted by 15,000+ customers',
+    trustBadge: 'Low MOQ · Global Delivery',
     // 2026-07-27 v21: 移动端折叠按钮
     expandBtn: 'Expand',
     collapseBtn: 'Collapse',
@@ -79,7 +79,7 @@ const translations = {
     contactUs: 'お問い合わせ →',
     whatsapp: 'WhatsApp 問い合わせ',
     qrScan: 'QRで即時問い合わせ',
-    trustBadge: '15,000人以上のお客様に選ばれています',
+    trustBadge: '少ロット対応・世界配送',
     // 2026-07-27 v21: 移动端折叠按钮
     expandBtn: '開く',
     collapseBtn: '閉じる',

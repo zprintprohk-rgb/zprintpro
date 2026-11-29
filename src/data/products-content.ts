@@ -10861,7 +10861,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p>智印港 所有紙張均通過 <strong>FSC 森林管理委員會認證</strong>，可持續採購。環保系列額外採用再生紙與大豆油墨（環保選項，落單時註明），可完全降解。學校如有 ESG 採購要求，我們可提供完整的紙材溯源報告與碳足印估算，助您的教材採購符合聯合國 SDGs 永續發展目標。智印港 已連續 3 年獲頒「綠色印刷夥伴」認證。</p>
 
 <h3>智印港 (ZprintPro) SaaS 印刷服務</h3>
-<p>智印港 (ZprintPro) 為香港本地印刷 SaaS 平台，教科書與教輔材料印刷只是其中一個專業模組。智印港 亦提供相鄰類目（貼紙、紙袋、傳單印刷、書本等）的學校品牌物料整合印刷，方便教務處統一採購。我們支援 30 秒 AI 報價、72 小時全球交付、AI 文件預檢、印刷工藝線上配置、紙材樣本索取、學校採購帳期（NET 30）等一站式服務。從詢價到收貨，智印港 全程以教育機構的實際需求為核心設計。</p>
+<p>智印港 (ZprintPro) 為香港本地印刷 SaaS 平台，教科書與教輔材料印刷只是其中一個專業模組。智印港 亦提供相鄰類目（貼紙、紙袋、傳單印刷、書本等）的學校品牌物料整合印刷，方便教務處統一採購。我們支援 30 秒 AI 報價、交期以報價確認、AI 文件預檢、印刷工藝線上配置、紙材樣本索取、學校採購帳期（NET 30）等一站式服務。從詢價到收貨，智印港 全程以教育機構的實際需求為核心設計。</p>
 
 <h3>アジア自社工場での直接確認（事前予約製）</h3>
 <p>智印港 のアジア自社工場（広東省深圳市龍崗区平湖街道嘉城路1号）は事前予約製で見學を受け付けており、教科書の校正刷り見本、紙質の触感比較、製本仕様の実物展示、専門スタッフによるレイアウト相談を提供しています（日本語スタッフ同席可・要 1 週間前予約）。日本向けの學校・塾・教育機関のお客様には、DHL 国際速達便で日本全国（沖縄・離島含む）へ 2-5 営業日で配送し、教育機関の受領時間に柔軟に対応的收貨時間。智印港 アジア平湖廠房每月舉辦 4 場教育印刷免費線上講座。</p>
@@ -11000,7 +11000,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p>All ZprintPro paper is <strong>FSC (Forest Stewardship Council) certified</strong> for sustainable sourcing. Our eco line additionally uses recycled paper and soy-based inks — fully biodegradable and non-toxic — compliant with Education Bureau paper standards. For schools with ESG procurement requirements, we provide complete paper traceability reports and carbon footprint estimates to help your procurement align with UN SDGs.</p>
 
 <h3>ZprintPro SaaS Printing Service</h3>
-<p>ZprintPro is a global printing SaaS platform. Textbook printing is one specialized module. We support 30-second AI quoting, 72-hour global delivery, AI file pre-check, online print configuration, paper sample request, and school procurement accounts (NET 30). From inquiry to delivery, ZprintPro is designed around the actual needs of education institutions.</p>
+<p>ZprintPro is a global printing SaaS platform. Textbook printing is one specialized module. We support 30-second AI quoting, lead time confirmed at quote, AI file pre-check, online print configuration, paper sample request, and school procurement accounts (NET 30). From inquiry to delivery, ZprintPro is designed around the actual needs of education institutions.</p>
 
 <h3>Our Production Facility</h3>
 <p>ZprintPro operates from a modern production facility in Shenzhen (Longgang District, Guangdong Province), equipped with Heidelberg offset presses, FSC-certified paper supply, and ISO 12647 color management. We provide textbook-quality printing for educational institutions, with sample proofs and material specifications available by request via email. US delivery is via DHL / FedEx with delivery timing confirmed at quote, and school delivery windows arranged per order.</p>
@@ -11140,7 +11140,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p>ZprintPro（ジープリント）の全紙材は <strong>FSC（森林管理協議会）認証</strong>を取得、持続可能な調達を実現。エコシリーズは再生紙・大豆インクを採用（環境配慮オプション、ご注文時に指定）、完全生分解性。學校の ESG 調達要件に合わせ、紙材の出所証明とカーボンフットプリント試算書もご提供し、教材購入が国連 SDGs（持続可能な開発目標）に沿うよう支援します。</p>
 
 <h3>ジープリント（ZprintPro）SaaS 印刷サービス</h3>
-<p>ジープリント（ZprintPro）は越境印刷 SaaS プラットフォームです。教科書・教材印刷はその専門モジュールの一つに過ぎず、30 秒 AI 見積もり、72 時間世界配送、AI ファイル事前チェック、印刷仕様のオンライン設定、紙サンプル請求、學校調達アカウント（NET 30 月締）まで一気通貫でサポート。お見積もりから納品まで、教育機関の実態に即した設計で運用しています。</p>
+<p>ジープリント（ZprintPro）は越境印刷 SaaS プラットフォームです。教科書・教材印刷はその専門モジュールの一つに過ぎず、30 秒 AI 見積もり、納期は見積もりで確認、AI ファイル事前チェック、印刷仕様のオンライン設定、紙サンプル請求、學校調達アカウント（NET 30 月締）まで一気通貫でサポート。お見積もりから納品まで、教育機関の実態に即した設計で運用しています。</p>
 
 <h3>アジア自社工場での直接確認（事前予約製）</h3>
 <p>ジープリント（ZprintPro）のアジア自社工場（広東省深圳市龍崗区平湖街道嘉城路1号）は事前予約製で見學を受け付けており、教科書の校正刷り、紙質の触感比較、製本仕様の実物展示、専門スタッフによるレイアウト相談を提供しています（日本語スタッフ同席可・要 1 週間前予約）。日本向けの學校・塾・教育機関のお客様には、DHL 国際速達便で日本全国（沖縄・離島含む）へ 2-5 営業日で配送、納品時間も柔軟に対応します。</p>

@@ -194,7 +194,7 @@ const translations = {
 
   en: {
     metaTitle: 'About ZprintPro | Premium Printing Service From Hong Kong to USA / UK / AU',
-    metaDesc: 'Premium printing service from Hong Kong to US, UK, AU, CA. FSC certified, over a decade experience, global clients. 72-hour worldwide delivery from our Hong Kong factory.',
+    metaDesc: 'Premium printing service from Hong Kong to US, UK, AU, CA. FSC certified, over a decade experience, global clients. Global delivery from our Hong Kong factory; lead time confirmed at quote.',
     h1: 'About ZprintPro',
     subtitle: 'Premium printing service shipping to 50+ countries from Hong Kong since 2012',
     storyTitle: 'Our Story',

@@ -201,6 +201,22 @@
 
 **未决**：仍为 49 条真值 FAIL（G1 硬前提）+ K3 三件裁决（72h / QuoteForm 强声明 / cart 去留）。
 
+### 6.8 P0-5 真值收口第一批（2026-11-30，K3 三项裁决 + en small-batch + 品类/首页 chrome）
+
+**K3 裁决**：① 72h 按品类拆（真能 72h 保留，其余交期以报价确认）；② QuoteForm 无证据声明先撤/改条件句，2 小时排班能保证可保留；③ cart/checkout 保留并加提示。
+
+**已改（27 文件，+117/−112）**：
+- 72h：`layout.tsx` OG / `seo.ts` / `schema-extensions.ts` / `Footer.tsx` / `GeoFooterText.tsx` / `contact` / `services` / 教科书正文三语 → 全部改「交期以報價確認」；services 保留「符合條件品類最快 72 小時出貨」条件句；HeroBanner en 袋子 slide 去 72h。
+- QuoteForm：socialProof 三语去 `15,000+ / 4.9★ / 100+ countries`，改「免費報價・無隱藏收費｜PDF/AI 免費預檢」；`2 小時` 按 K3 保留。
+- cart：保留全部代码，`CartClient` 顶部加三语「線上結算尚未開通…」提示。
+- en small-batch：`INDEPENDENT_PRICES` en 0.55→0.45 / 1.10→0.90；删 `(50+)` 后缀；direct answer 改 $0.45 纸 / $0.60 vinyl @10、50 pcs $0.40/$0.55；`1-2 working day` 改「after artwork approval, confirmed at quote」。
+- sticker 品类：H1 `Free Shipping $99+`；`From 50 pcs`→`10 pcs`；title/meta `US$0.32`→`US$0.45`；`2.3 days`→`1-2 business days (digital) / 3-5 days (standard)`；PillarDecisionCard `50 個起印`→`10 個起印`。
+- 首页 chrome：三语 hero slide href 去 locale 前缀（修 `/zh-hk/zh-hk/`）；StatsBar 去 15,000+/99.5%/4.9；WhyChooseUs/HotProducts/CategorySidebar/EmailPopup 去 15,000；MobileValueStrip `一張起印`→`10 張起印`、`100 pcs`→`10 pcs`；`getProductImageAlt` 渲染层修 `印刷印刷`；contact ja 去双品牌与 15,000。
+
+**验收**：`tsc` 0；`next build` Compiled successfully / exit 0；品牌 A 类 0；GSC leak 0；本地 SSR：EN PDP `US$0.55/pc (50+)`=0、`1-2 working day`=0；EN sticker `US$0.32`=0、`From 50 pcs`=0、`2.3 days`=0；zh 首页 15,000/印刷印刷/双 locale=0；ja contact 双品牌/15,000/72時間=0；services `72 小時出貨`=4 全部条件句。
+
+**未做**：G1 design-file-specs（需先部署+7 天基线）；食品包装（等合规/价格真值）；blog-data 17 处 15,000（文章级下批）；sku-seo CSV 源 alt（渲染层已收口）；其他品类 H1 的 Free Shipping（下批统一 `$99+`）。
+
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。

@@ -2801,9 +2801,9 @@ const stickersContent: Record<string, CategoryLocaleContent> = {
           ],
         },
         {
-          heading: '2. Ultra-Low MOQ, From 50 pcs',
+          heading: '2. Ultra-Low MOQ, From 10 pcs',
           points: [
-            '50 pcs minimum (digital printing) — perfect for startup brand prototyping and limited events.',
+            '10 pcs minimum (digital printing) — perfect for startup brand prototyping and limited events.',
             'Variable data printing supported — each sticker can feature different serial numbers, barcodes, or names (personalized labels).',
             'Precision die-cutting with fully customizable shapes: round, irregular, laser-cut openwork.',
           ],

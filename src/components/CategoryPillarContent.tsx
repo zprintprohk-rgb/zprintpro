@@ -136,7 +136,7 @@ export function CategoryPillarContent({ locale, categorySlug }: CategoryPillarCo
                   <path d="M5 6h6M5 9h4" stroke="#fff" strokeWidth="1.5" strokeLinecap="round"/>
                 </svg>
               </span>
-              <DecisionCard text={categorySlug === 'stickers' ? (isZh ? '50 個起印・HK$0.45/張起' : isJa ? '50 個起印・HK$0.45/張起' : 'From 50 pcs · HK$0.45/pc') : (isZh ? '100 張起印・無開版費' : isJa ? '100枚から・版代ゼロ' : 'From 100 pcs · No setup fees')} />
+              <DecisionCard text={categorySlug === 'stickers' ? (isZh ? '10 個起印・HK$0.45/張起' : isJa ? '10 枚〜・HK$0.45/枚〜' : 'From 10 pcs · HK$0.45/pc') : (isZh ? '100 張起印・無開版費' : isJa ? '100枚から・版代ゼロ' : 'From 100 pcs · No setup fees')} />
             </div>
             {/* Price 價格 */}
             <div className="group bg-white border border-[#E5E7EB] rounded-2xl p-4 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-[3px] hover:border-[#d6e0f5] hover:shadow-[0_10px_30px_rgba(17,24,39,0.06)]">
