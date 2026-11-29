@@ -723,9 +723,9 @@ export const generalProductFAQs: FAQItem[] = [
       'ja': '印刷の最小注文数はいくつですか？',
     },
     answer: {
-      'zh-hk': '智印港大部分產品最低 50–100 個 / 本 / 張起訂，具體以產品頁報價為準。即日小批量急件可低至 10 張起。大量訂單享階梯折扣，請聯絡客服獲取專屬報價。',
-      'en': 'Most ZprintPro products start from 50–100 units/copies. Specific minimums are shown on each product page. Same-day small-batch rush orders are available from 10 copies. Bulk orders enjoy tiered discounts—contact us for a custom quote.',
-      'ja': 'ZprintPro のほとんどの商品は 50〜100 個/部/枚からの最小注文です。詳細は各商品ページをご覧ください。即日少量急ぎは10枚から対応。大量注文は段階割引あり、お気軽にお問い合わせください。',
+      'zh-hk': '智印港大部分產品最低 50–100 個 / 本 / 張起訂，具體以產品頁報價為準。傳單、貼紙等標準件 10 張起印，交期 3–5 個工作天；即日急件需 100 張或以上並於 HKT 11:00 前確認稿件（A4 上限 200 張／A5 上限 400 張）；標準件每日 18:00 截單、順豐翌日中午前送達。大量訂單享階梯折扣，請聯絡客服獲取專屬報價。',
+      'en': 'Most ZprintPro products start from 50–100 units/copies. Specific minimums are shown on each product page. Flyers and stickers start at 10 copies with 3–5 working days production; same-day rush needs 100 copies or more with artwork confirmed before 11:00 HKT (A4 max 200 / A5 max 400); standard orders cut off at 18:00 daily for next-day noon delivery. Bulk orders enjoy tiered discounts—contact us for a custom quote.',
+      'ja': 'ZprintPro のほとんどの商品は 50〜100 個/部/枚からの最小注文です。詳細は各商品ページをご覧ください。チラシ・ステッカーは10枚から（標準納期3〜5営業日）。当日特急は100枚以上かつ11時（HKT）までにデータ確定が必要です（A4上限200枚・A5上限400枚）。標準便は毎日18時締切、翌日12時前にお届けします。大量注文は段階割引あり、お気軽にお問い合わせください。',
     },
   },
   {
