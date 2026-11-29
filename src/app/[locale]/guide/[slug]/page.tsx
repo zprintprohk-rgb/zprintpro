@@ -24,6 +24,8 @@ import { createMetadata } from '@/lib/metadata';
 import { getProductMainImage } from '@/lib/product-image';
 import { JsonLd } from '@/components/JsonLd';
 import { InternalLink } from '@/components/internal-link';
+// 2026-11-30 P0-4: 渲染层统一改写裸 wa.me（预填主题 + #src 归因；不改内容源）
+import { decorateWhatsAppLinks } from '@/lib/whatsapp-content';
 
 // 2026-10-15 A2 CPU 治理: 未知 slug 一律静态 404 (dynamicParams=false),
 // 不再为扫描器/猜测 URL 做动态渲染 (此前免费层 10ms CPU 下致 1102/500)
@@ -91,6 +93,12 @@ export default function GuidePage({
     : (cluster as ClusterArticle).content[safeLocale];
   // 集群正文沿用 blog 層的 /{locale}/ 佔位符口徑（與 blog/[slug] L860 一致）
   const content = rawContent.replace(/\/{locale}\//g, `/${safeLocale}/`);
+  // 2026-11-30 P0-4: 支柱/集群正文裸 wa.me 统一补预填与归因（渲染层，不改内容源）
+  const decoratedContent = decorateWhatsAppLinks(content, {
+    locale: safeLocale as 'zh-hk' | 'en' | 'ja',
+    source: `guide-${slug}`,
+    topic: pageTitle,
+  });
   const lastUpdated = pillar
     ? pillar.lastUpdated
     : (cluster as ClusterArticle).lastUpdated;
@@ -206,7 +214,7 @@ export default function GuidePage({
               </p>
               <div
                 className="prose prose-blue max-w-none text-gray-600 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: content }}
+                dangerouslySetInnerHTML={{ __html: decoratedContent }}
               />
             </div>
           </article>

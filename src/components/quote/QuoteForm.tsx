@@ -20,6 +20,11 @@ const quoteSchema = z.object({
   category: z.string().optional(),
   quantity: z.string().optional(),
   size: z.string().optional(),
+  // 2026-11-30 P0-4: 合格询盘四要素（联系方式/品类/数量+单位/交貨地）在首轮齐，
+  // 减少客服二次追问；期望日期与檔案狀態用于报价优先级。均为选填，不增加提交门槛。
+  deliveryCity: z.string().optional(),
+  expectedDate: z.string().optional(),
+  fileStatus: z.string().optional(),
   message: z.string().min(1, '請輸入留言內容'),
 });
 
@@ -57,6 +62,9 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
       category: prefillCategory,
       quantity: prefillProduct?.minQuantity ? String(prefillProduct.minQuantity) : '',
       size: '',
+      deliveryCity: '',
+      expectedDate: '',
+      fileStatus: '',
       message: prefillProduct
         ? (locale === 'zh-hk'
             ? `我想查詢 ${prefillProduct.name} 的報價，請提供更多詳情。`
@@ -108,6 +116,17 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
       quantityPlaceholder: '例如：500張、1000個',
       size: '尺寸規格',
       sizePlaceholder: '例如：A4、90×54mm',
+      deliveryCity: '交貨地 / 配送城市',
+      deliveryCityPlaceholder: '例如：香港九龍、美國紐約',
+      expectedDate: '期望收貨日期',
+      expectedDatePlaceholder: '例如：2026-12-15 或 12 月中',
+      fileStatus: '檔案狀態',
+      fileStatusPlaceholder: '請選擇檔案狀態',
+      fileStatusOptions: [
+        { value: 'print-ready', label: '已有印刷檔（AI / PDF）' },
+        { value: 'need-design', label: '需要設計協助' },
+        { value: 'reference-only', label: '只有參考圖 / 相片' },
+      ],
       message: '留言內容',
       messagePlaceholder: '請詳細說明印刷需求：例如品類、紙質、工藝要求、交貨時間等...',
       attachment: '附件上傳',
@@ -156,6 +175,17 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
       quantityPlaceholder: 'e.g. 500 pcs, 1000 pcs',
       size: 'Size / Specs',
       sizePlaceholder: 'e.g. A4, 90×54mm',
+      deliveryCity: 'Delivery City / Destination',
+      deliveryCityPlaceholder: 'e.g. Kowloon, Hong Kong; New York, USA',
+      expectedDate: 'Expected Delivery Date',
+      expectedDatePlaceholder: 'e.g. 2026-12-15 or mid-December',
+      fileStatus: 'Artwork Status',
+      fileStatusPlaceholder: 'Select artwork status',
+      fileStatusOptions: [
+        { value: 'print-ready', label: 'Print-ready file (AI / PDF)' },
+        { value: 'need-design', label: 'Need design help' },
+        { value: 'reference-only', label: 'Reference images only' },
+      ],
       message: 'Message',
       messagePlaceholder: 'Please describe your printing needs: product type, paper, finishing, delivery time...',
       attachment: 'Attachment Upload',
@@ -202,6 +232,17 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
       quantityPlaceholder: '例：500枚、1000個',
       size: 'サイズ・仕様',
       sizePlaceholder: '例：A4、90×54mm',
+      deliveryCity: '納品先・配送地域',
+      deliveryCityPlaceholder: '例：香港九龍、東京都',
+      expectedDate: '納品希望日',
+      expectedDatePlaceholder: '例：2026-12-15、12月中旬',
+      fileStatus: 'データ状況',
+      fileStatusPlaceholder: 'データ状況を選択',
+      fileStatusOptions: [
+        { value: 'print-ready', label: '入稿データあり（AI / PDF）' },
+        { value: 'need-design', label: 'デザイン相談希望' },
+        { value: 'reference-only', label: '参考画像のみ' },
+      ],
       message: 'メッセージ',
       messagePlaceholder: '印刷のご要望を詳しくご記入ください：製品、紙質、加工、納期など...',
       attachment: 'ファイル添付',
@@ -232,6 +273,11 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
   }[locale];
 
   const t = labels;
+
+  // 2026-11-30 P0-4: 把选项 value 映射回本地化标签，写进 message / 通知邮件
+  const fileStatusLabel = (value?: string) =>
+    value ? t.fileStatusOptions.find((option) => option.value === value)?.label || '' : '';
+  const fieldSeparator = locale === 'en' ? ': ' : '：';
 
   // P0-2 修復（2026-07-17）：成功頁 WhatsApp 加速 + 失敗降級文案
   const ops = {
@@ -266,6 +312,16 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
     const productName =
       data.category || prefillCategory ||
       (locale === 'ja' ? '一般お問い合わせ' : locale === 'en' ? 'General Inquiry' : '一般查詢');
+    // 2026-11-30 P0-4: 把交貨地 / 期望日期 / 檔案狀態并入留言，确保客服首轮即可报价
+    const extraLines = [
+      data.deliveryCity ? `${t.deliveryCity}${fieldSeparator}${data.deliveryCity}` : '',
+      data.expectedDate ? `${t.expectedDate}${fieldSeparator}${data.expectedDate}` : '',
+      data.fileStatus ? `${t.fileStatus}${fieldSeparator}${fileStatusLabel(data.fileStatus)}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    const fullMessage = [data.message, extraLines].filter(Boolean).join('\n');
+
     const sheet: QuoteSheetContext = {
       ref: generateQuoteRef(),
       name: data.name || undefined,
@@ -274,7 +330,7 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
       productName,
       size: data.size || undefined,
       quantity: data.quantity || undefined,
-      message: data.message,
+      message: fullMessage,
       source: 'quote-form',
     };
     setLastSheet(sheet);
@@ -320,7 +376,7 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
         product_name: productName,
         quantity: quantityNum,
         size: data.size || null,
-        design_notes: `[${sheet.ref}] ${data.message}${fileNote}${utmNote}`,
+        design_notes: `[${sheet.ref}] ${fullMessage}${fileNote}${utmNote}`,
         user_agent: navigator.userAgent,
         referrer: document.referrer || null,
       });
@@ -340,14 +396,14 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
           category: data.category || undefined,
           quantity: data.quantity || undefined,
           size: data.size || undefined,
-          message: `[${sheet.ref}] ${data.message}${fileNote}`,
+          message: `[${sheet.ref}] ${fullMessage}${fileNote}`,
         }).catch(() => { /* 度量失败不影响主流程 */ });
       });
 
       // 2026-07-20 P0-3 fix v3: 自有 API 路由 + Resend 发信 (FormSubmit → outlook 被微软静默丢弃, 已证实)
       // fire-and-forget, 失败不影响主流程 (Supabase 已落库)
       try {
-        await fetch('/api/quote-notify/', {
+        const notifyRes = await fetch('/api/quote-notify/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -358,11 +414,23 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
             product: productName,
             quantity: data.quantity || '',
             size: data.size || '',
-            message: data.message + fileNote,
+            delivery: data.deliveryCity || '',
+            expected: data.expectedDate || '',
+            artwork: fileStatusLabel(data.fileStatus),
+            message: fullMessage + fileNote,
             locale,
             referrer: document.referrer || '',
           }),
         });
+        // 2026-11-30 P0-4: 通知结果不再静默吞掉 —— key 未配置/发信失败可在控制台定位
+        if (!notifyRes.ok) {
+          console.warn('[quote-notify] HTTP', notifyRes.status);
+        } else {
+          const notifyJson = await notifyRes.json().catch(() => null);
+          if (notifyJson && notifyJson.skipped) {
+            console.warn('[quote-notify] skipped:', notifyJson.skipped);
+          }
+        }
       } catch {
         // 通知失败不影响询盘主流程
       }
@@ -540,6 +608,42 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
               placeholder={t.sizePlaceholder}
               className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#2873F5] focus:ring-2 focus:ring-[#2873F5]/20 outline-none transition-all text-base"
             />
+          </div>
+
+          {/* 2026-11-30 P0-4: 合格询盘四要素之「交貨地」+ 报价优先级「期望日期」「檔案狀態」 */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.deliveryCity}</label>
+            <input
+              {...form.register('deliveryCity')}
+              type="text"
+              placeholder={t.deliveryCityPlaceholder}
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#2873F5] focus:ring-2 focus:ring-[#2873F5]/20 outline-none transition-all text-base"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.expectedDate}</label>
+            <input
+              {...form.register('expectedDate')}
+              type="text"
+              placeholder={t.expectedDatePlaceholder}
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#2873F5] focus:ring-2 focus:ring-[#2873F5]/20 outline-none transition-all text-base"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.fileStatus}</label>
+            <select
+              {...form.register('fileStatus')}
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#2873F5] focus:ring-2 focus:ring-[#2873F5]/20 outline-none transition-all text-base bg-white"
+            >
+              <option value="">{t.fileStatusPlaceholder}</option>
+              {t.fileStatusOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       </div>

@@ -19,6 +19,8 @@ import { products, getProductTitle, getProductDescription, getProductDisplayTitl
 import { getTopSkuByCategory, getRelatedByCategory, inferBlogCategory } from '@/lib/popularity';
 import { convertPriceRangeString } from '@/lib/pricing';
 import { getProductMainImage } from '@/lib/product-image';
+// 2026-11-30 P0-4: 渲染层统一改写裸 wa.me（预填主题 + #src 归因；不改 JSON 内容）
+import { decorateWhatsAppLinks } from '@/lib/whatsapp-content';
 
 // 2026-07-04 修复:博客正文从 posts 对象空 content (commit 98abbb2) 改为从 src/data/blog-data 读真实内容
 import blogContentsZhHk from '@/data/blog-data/zh-hk.json';
@@ -973,6 +975,14 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  // 2026-11-30 P0-4: blog / buying-guide 正文共 354 条锚点（365 处字符串），渲染层统一补预填与归因，
+  // 不逐条改 blog-data JSON（避免污染内容资产 + 漏改）。
+  const decoratedContent = decorateWhatsAppLinks(post.content, {
+    locale: locale as 'zh-hk' | 'en' | 'ja',
+    source: `blog-${params.slug}`,
+    topic: post.title,
+  });
+
   // 1) 智能推断 finalBlogCat (按 K3 14:20 拍板: 跟 blog 标题核心产品类目相同)
   // - post.title: 已经 getPostData 处理好的 locale-specific string
   // - post.category: getPostData 返回的 category (可能是 product slug 'paper-bags' 或中文 '印刷知識' 或 legacy 字符串)
@@ -1128,7 +1138,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               {/* 2026-09-11: 分类 pill/H1/作者 meta 已上移到 Hero (避免 H1 重复, SEO 单 H1) */}
               <div
                 className="blog-content max-w-none text-gray-600 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: decoratedContent }}
               />
 
               {/* G3.4 (v9.2.3): 文末品牌署名块 — GEO 按 locale 分層 (zh-hk=智印港 / en,ja=ZprintPro; ジープリント 不字面同现) */}

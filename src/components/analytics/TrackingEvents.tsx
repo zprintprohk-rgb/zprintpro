@@ -75,10 +75,47 @@ export function TrackingEvents() {
       const target = (e.target as HTMLElement).closest('a[href*="wa.me/8619880851334"]');
       if (!target) return;
       const anchor = target as HTMLAnchorElement;
+
+      // 2026-11-30 P0-4: 内容链接由渲染层写入 #src= / data-cf-source，
+      // 优先取它作为事件来源，避免全部落成 unknown。
+      const hashSrc = (() => {
+        const m = /[#&]src=([^&#]+)/.exec(anchor.href);
+        if (!m) return '';
+        try {
+          return decodeURIComponent(m[1]);
+        } catch {
+          return m[1];
+        }
+      })();
+      const source = anchor.dataset.cfSource || hashSrc || 'unknown';
+
       trackEvent('whatsapp_click', {
         page: pathname,
-        source: anchor.dataset.cfSource || 'unknown',
+        source,
       });
+
+      // 2026-11-30 P0-4: 仅渲染层改写的内容链接写 quote_requests（status=micro_click）。
+      // 组件级 CTA 已各自调用 trackQuoteRequestFromWhatsApp，这里不重复写，避免双计。
+      if (anchor.dataset.zpContentLink === '1') {
+        const locale = pathname?.startsWith('/en')
+          ? 'en'
+          : pathname?.startsWith('/ja')
+            ? 'ja'
+            : 'zh-hk';
+        import('@/lib/quote-tracking')
+          .then(({ trackQuoteRequest }) =>
+            trackQuoteRequest({
+              source: 'whatsapp-cta',
+              locale,
+              pageUrl: window.location.href,
+              productName: anchor.dataset.zpTopic || undefined,
+              message: `content-link:${source}`,
+            })
+          )
+          .catch(() => {
+            // 归因失败不影响跳转
+          });
+      }
     };
 
     // 2. Email click (mailto:zprintpro@outlook.com)

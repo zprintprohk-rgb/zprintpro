@@ -36,10 +36,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'invalid json' }, { status: 400 });
   }
 
-  const { ref, name, phone, email, product, quantity, size, message, locale, referrer } = body;
+  const { ref, name, phone, email, product, quantity, size, delivery, expected, artwork, message, locale, referrer } = body;
   if (!phone || !email) {
     return NextResponse.json({ ok: false, error: 'phone/email required' }, { status: 400 });
   }
+
+  // 2026-11-30 P0-4: 通知邮件字段转义（客户输入不直接注入 HTML）
+  const esc = (value: unknown) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
 
   // 2026-10-14: 收件人可配置 (CF 环境变量 RESEND_NOTIFY_TO, 逗号分隔),
   // 默认 Outlook + Gmail 双收冗余 — 任一邮箱故障/垃圾箱不再丢询盘
@@ -49,17 +57,20 @@ export async function POST(req: NextRequest) {
     .filter(Boolean);
 
   const html = `
-    <h2>新詢盤 [${ref || ''}] ${product || ''}</h2>
+    <h2>新詢盤 [${esc(ref)}] ${esc(product)}</h2>
     <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-      <tr><td><b>姓名</b></td><td>${name || '(未填)'}</td></tr>
-      <tr><td><b>電話</b></td><td>${phone}</td></tr>
-      <tr><td><b>電郵</b></td><td>${email}</td></tr>
-      <tr><td><b>產品</b></td><td>${product || ''}</td></tr>
-      <tr><td><b>數量</b></td><td>${quantity || '(未填)'}</td></tr>
-      <tr><td><b>尺寸</b></td><td>${size || '(未填)'}</td></tr>
-      <tr><td><b>語言</b></td><td>${locale || ''}</td></tr>
-      <tr><td><b>來源頁</b></td><td>${referrer || '(直接訪問)'}</td></tr>
-      <tr><td><b>留言</b></td><td>${(message || '').replace(/\n/g, '<br>')}</td></tr>
+      <tr><td><b>姓名</b></td><td>${esc(name) || '(未填)'}</td></tr>
+      <tr><td><b>電話</b></td><td>${esc(phone)}</td></tr>
+      <tr><td><b>電郵</b></td><td>${esc(email)}</td></tr>
+      <tr><td><b>產品</b></td><td>${esc(product)}</td></tr>
+      <tr><td><b>數量</b></td><td>${esc(quantity) || '(未填)'}</td></tr>
+      <tr><td><b>尺寸</b></td><td>${esc(size) || '(未填)'}</td></tr>
+      <tr><td><b>交貨地</b></td><td>${esc(delivery) || '(未填)'}</td></tr>
+      <tr><td><b>期望日期</b></td><td>${esc(expected) || '(未填)'}</td></tr>
+      <tr><td><b>檔案狀態</b></td><td>${esc(artwork) || '(未填)'}</td></tr>
+      <tr><td><b>語言</b></td><td>${esc(locale)}</td></tr>
+      <tr><td><b>來源頁</b></td><td>${esc(referrer) || '(直接訪問)'}</td></tr>
+      <tr><td><b>留言</b></td><td>${esc(message).replace(/\n/g, '<br>')}</td></tr>
     </table>
     <p style="color:#666;font-size:12px">ZprintPro 询盘通知 · ${new Date().toISOString()}</p>`;
 

@@ -178,6 +178,29 @@
 **线上验收（5/5 PASS）**：`/zh-hk/payment-methods/` `人工報價與確認`=6／`線上支付`·`全程在線`·`即時到賬`=0；`/en/` `quoted and confirmed`=6／`Online Channels`·`End-to-end online`·`secure settlement`=0；`/ja/` `入金確認を経て製造`=4／`オンライン決済`=0；首页 footer zh/en `安全結算`·`secure settlement`=0；PDP quote-only `?text=` 命中 9、纸袋 PDP `線上結算尚未開通`=1。`tsc` 0=0、编码/门童 PASS。
 
 **报表口径提醒**：本批之前的 `quote_requests` 行把 WhatsApp 点击记为 `status='new'`，历史区间与真实询盘混算，统计须标 `CONFLATED_BEFORE_2026-11-30`。
+### 6.7 P0-4 询盘承接 2.0 与内容链接归因（2026-11-30，本地完成待推）
+
+**依据**：战略文件 §0.3 第 2–3 项（承接 / 送达与归因）；P0 审计第 14 项（213 处裸 `wa.me`，实测按 `<a href>` 计为 **354** 条）。
+
+**已改（本地 commit 待窗口，未 push）**：
+| 文件 | 改动 |
+|---|---|
+| `src/lib/whatsapp-content.ts`（新） | 渲染层统一改写：裸链补三语预填（文章/指南主题 + 来源）、已有 `?text=` 只补 `#src=`、附加 `data-zp-content-link`/`data-cf-source`/`data-zp-topic`；幂等、纯函数 |
+| `src/app/[locale]/blog/[slug]/page.tsx`、`guide/[slug]/page.tsx` | 两处渲染点接入（`blog-<slug>` / `guide-<slug>`） |
+| `src/components/analytics/TrackingEvents.tsx` | 点击来源取 `#src=`/`data-cf-source`；仅内容链接写 `quote_requests`（`status='micro_click'`），防与组件级双计 |
+| `src/components/quote/QuoteForm.tsx` | 三语新增选填「交貨地 / 期望日期 / 檔案狀態」；并入 message/design_notes/quote_requests/通知邮件；通知失败不再静默 |
+| `src/app/api/quote-notify/route.ts` | 邮件新增三行；全字段 HTML 转义 |
+
+**覆盖**：blog-data 104×3 + buying-guides 42 = **354 条锚点**，7 条原有预填、347 条补预填，354 条全部补 `src`。
+
+**验收（本地）**：`tsc` 0；`next build` Compiled successfully / 5/5 静态页 / exit 0；改写器单测 **19/19**（真实三语 JSON：链接数不变、0 裸链、全有 src、二次渲染不变）；brand/encoding/gsc-leak/content guard exit 0；dev 渲染 zh/en/ja blog 200 + bare=0；headless DOM 三语 quote 三字段各 1。
+
+**送达/归因实测**：`GET /api/quote-notify/` 405；honeypot 200 skipped=bot；正常字段 200 `{"ok":true}`（RESEND 已配置）；`quote_requests` anon INSERT `status='micro_click'` **201**（留 1 行 `source='p0-4-verification'` 测试行，不计询盘，待 K3 删/忽略）。
+
+**未动**：cart/checkout/Airwallex、全站 72h 承诺、QuoteForm 15,000+/4.9★/2 小時、价格/MOQ/交期真值、blog-data JSON 正文、middleware/redirect/sitemap。
+
+**未决**：仍为 49 条真值 FAIL（G1 硬前提）+ K3 三件裁决（72h / QuoteForm 强声明 / cart 去留）。
+
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。

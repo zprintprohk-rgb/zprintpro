@@ -1,3 +1,15 @@
+## 🔒 持有中 — 2026-11-30 03:04 DSH 主會話（P0-4：询盘承接 2.0 + 内容链接归因）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | DSH 主会话（lead，K3 指令「继续下一步最优推荐方案执行」） |
+| **意图** | ① blog/guide 渲染层统一改写 365 条裸 wa.me（预填主题 + #src + data 属性，幂等，不改 JSON 内容）；② 内容链接点击归因写入 quote_requests（micro_click）；③ QuoteForm 补交貨地/期望日期/檔案狀態三字段（三语，进 message + 通知邮件） |
+| **写入范围** | `src/lib/whatsapp-content.ts`（新）/ `src/app/[locale]/blog/[slug]/page.tsx` / `src/app/[locale]/guide/[slug]/page.tsx` / `src/components/analytics/TrackingEvents.tsx` / `src/components/quote/QuoteForm.tsx` / `src/app/api/quote-notify/route.ts` / `docs/2026-11-30-p0-4-*.md` / `.hermes/logs/` / 本文件 |
+| **不碰** | 支付模块（cart/checkout/Airwallex）、全站 72h 承诺、QuoteForm 15,000+/4.9★/2 小時强声明、价格/MOQ 真值、blog-data JSON 正文、middleware/redirect/sitemap |
+| **前置检查** | `git status --porcelain -- src/` = 0；`.hermes/locks/lane.lock` 无；peer 最后 src 写入 2026-11-30 02:41（>15 min 静默）→ 双条件满足 |
+| **预计时长** | 90 min |
+| **释放条件** | 报告落盘 + 本地 commit 后追加「✅ 已释放」；或超时 90 min 无写入 |
+
 ## ✅ 已釋放 — 2026-11-29 13:05 人手會話（ZP-blog-deepfix 首輪：food-packaging-printing-guide 深度復活）
 
 
