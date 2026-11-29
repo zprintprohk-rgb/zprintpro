@@ -132,6 +132,15 @@
 **未动（留待标题窗）**：`same-day-flyers` SKU 的 title/H1「即日傳單印刷 A4/A5 雙面 10張起」（正文已明写 100 张条件；标题改名会影响 GSC 主词「即日傳單印刷」，需单变量授权）；ja 同文 title「4-6時間特急、10枚〜」。
 
 **验证**：`tsc` 0=0；encoding PASS；断言（计数 3/3、残留 0、JSON 可解析、字节形状）全过。
+**线上验收（2026-11-29 15:1x，部署 `77c21a7a` success）**：
+| 探针 | 结果 |
+|---|---|
+| `/zh-hk/services/rush-printing-delivery/` | `100 張或以上`=5、`HKT 11:00`=5、`18:00`=34、`10 張起印`=10 → **两档条款并存属实** ✅ |
+| `/zh-hk/blog/same-day-flyers-printing-hong-kong-guide/` | 旧句「4-6 小時特急填補空檔」=**0** ✅ |
+| `/ja/blog/same-day-flyers-printing-hong-kong-guide/` | 旧句「当日 4-6 時間で受け取り可能」=**0** ✅ |
+| `/zh-hk/product/roll-up-banners/`（FAQ 组渲染页） | 新句「標準件 10 張起印」=4，旧句「即日小批量急件可低至 10 張起」=**0** ✅ |
+| 三语易拉宝文章 title（上一批） | `1 MOQ` / `1セットから` / `報價 1 個起` 全部**已上线** ✅ |
+
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。
