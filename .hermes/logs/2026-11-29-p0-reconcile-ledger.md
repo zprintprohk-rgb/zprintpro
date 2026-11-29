@@ -230,13 +230,14 @@
 
 **G1 已部署并线上复验（2026-11-30 04:3x）**：`bf54ae48`（独立 commit，仅 4 文件）：zh-hk `design-file-specs` title → `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港`（当量 54），desc 同步；**附带修复** zh legacyPosts 重复 key（英文条目覆盖中文）导致 meta description 长期英文的 bug。线上实测：新 title 命中、新中文 desc 命中 6、旧标题 **0**、`Master bleed settings` **0**；en/ja 未动。T0=2026-11-30，复测 12-07 / 12-14 / 12-28。
 
-**下一批真值（本地 commits `627b3f63` + `ed81fafb` + `4db5e882` + `ab1a1086`，未 push）**：
+**下一批真值（已 push `f8a6f39a`，CF 构建中）**：
 - 品类 H1 `Free Shipping` → `Free Shipping $99+` ×11（paper-bags/menus/posters/banners/books/school/envelopes/greeting/doujin/wedding/place-cards）。
 - greeting cards H1 `Same Day 24h Rush USA` → `Rush Available`；doujin H1 `Comiket 24h 特急` → `Comiket 特急（報價確認）`（对齐 products.ts 同人誌描述）。
+- H1 MOQ 对 products.ts：paper-bags `100 MOQ`→`10 MOQ`；place-cards en/ja `100`→`50`（SKU minQuantity=50）。
 - ja `poster-printing-price-guide` 撤 `100 以上の国と地域で 15,000 以上の顧客` 声明 → `世界各国のお客様`。
 - `zprintpro-sku-seo-data.csv` 源修 `傳單印刷印刷`×10 / `禮盒印刷印刷`×1，并按关键词列去重（消除 `傳單印刷,傳單印刷`），`csv-to-sku-seo.mjs --apply` 两次重生成（断言 A–E PASS，key 数守恒 84，`title` diff=0），`sku-seo-data.ts` `印刷印刷`=0。
 - `products.ts` alt 去 `傳單/海報/畫冊印刷印刷` ×8；移除临时渲染层 sanitizer（源已清）。
-- 本地 `tsc` 0、`next build` PASS；待下一个合规 push 窗口（≥30 min）部署 + 线上复验。
+- 本地 `tsc` 0、`next build` PASS；线上复验待构建完成后做（11 H1 `$99+`、greeting/doujin 无 24h、paper-bags 10 MOQ、place-cards 50、ja 无 15,000 顾客、A4 传单 alt 无 `印刷印刷`）。
 - 注：`check-sku-csv-sync` 报 DRIFTED 是 `place-cards` TS-only 存量（非本批新增）；生成器断言 C 保留 TS-only key，且 `sku-seo-data.ts` title diff=0，故本批安全。
 
 ## 7. 下一步（按文件优先级）
