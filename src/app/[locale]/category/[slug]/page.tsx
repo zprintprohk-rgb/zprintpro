@@ -192,10 +192,10 @@ export default function CategoryPage({
     // 加 NAP-脱钩 sharp hook: 10本起 / A5+B5 / Comiket 24h特急 / 3 周邊類型
     // 2026-09-23 SKU 压缩: can-badge 下架 (非业务范围) → H1 去 亞克力/缶バッジ/Can Badge
     'japan-doujin': {
-      'zh-hk': '同人周邊印刷 10本起 · A5/B5 同人誌 / 明信片套裝 / 環保托特袋 Comiket 24h 特急',
+      'zh-hk': '同人周邊印刷 10本起 · A5/B5 同人誌 / 明信片套裝 / 環保托特袋 Comiket 特急（報價確認）',
       en: 'Small Batch Doujinshi Printing Free Shipping $99+ · 10 MOQ Booklets Postcards Tote Bags · USA Anime Fans',
       // 2026-09-30 D3 批: ja H1 去「USA コミッション」残留, コミケ+印刷 同现强化
-      ja: '同人誌印刷 10部〜 コミケ 24時間特急 · A5/B5 / ポストカード / エコトート',
+      ja: '同人誌印刷 10部〜 コミケ 特急（見積確認） · A5/B5 / ポストカード / エコトート',
     },
     'wedding-invitations': {
       'zh-hk': '香港燙金喜帖印刷定製 — 中式龍鳳 / 西式燙金 / Save the Date / 教堂婚禮',
