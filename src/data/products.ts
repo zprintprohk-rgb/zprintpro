@@ -2060,7 +2060,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-a5-flyers-zh-hk.webp', en: 'zprintpro-flyers-a5-flyers-en.webp', ja: 'zprintpro-flyers-a5-flyers-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港A5傳單印刷印刷 128g銅版紙 覆膜（啞膜／光膜可選）',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港A5傳單印刷 128g銅版紙 覆膜（啞膜／光膜可選）',
       en: 'Flyer Printing & Leaflet Design | A5 Flyers | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | A5チラシ | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -2143,7 +2143,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-double-sided-flyers-zh-hk.webp', en: 'zprintpro-flyers-double-sided-flyers-en.webp', ja: 'zprintpro-flyers-double-sided-flyers-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港雙面傳單印刷印刷 157g銅版紙 覆膜（啞膜／光膜可選）',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港雙面傳單印刷 157g銅版紙 覆膜（啞膜／光膜可選）',
       en: 'Flyer Printing & Leaflet Design | Double-sided Flyers | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | 両面チラシ | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -2224,7 +2224,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-folded-leaflets-zh-hk.webp', en: 'zprintpro-flyers-folded-leaflets-en.webp', ja: 'zprintpro-flyers-folded-leaflets-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港摺疊傳單印刷印刷 157g 壓線',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港摺疊傳單印刷 157g 壓線',
       en: 'Flyer Printing & Leaflet Design | Folded Leaflets | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | 折りたたみパンフレット | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -2306,7 +2306,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-thick-paper-flyers-zh-hk.webp', en: 'zprintpro-flyers-thick-paper-flyers-en.webp', ja: 'zprintpro-flyers-thick-paper-flyers-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港厚紙傳單印刷印刷 200g 覆膜（啞膜／光膜可選）',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港厚紙傳單印刷 200g 覆膜（啞膜／光膜可選）',
       en: 'Flyer Printing & Leaflet Design | Thick Paper Flyers | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | 厚紙チラシ | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -2387,7 +2387,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-eco-flyers-zh-hk.webp', en: 'zprintpro-flyers-eco-flyers-en.webp', ja: 'zprintpro-flyers-eco-flyers-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港環保傳單印刷印刷 FSC認證再生紙 無覆膜（環保）或水性光油',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港環保傳單印刷 FSC認證再生紙 無覆膜（環保）或水性光油',
       en: 'Flyer Printing & Leaflet Design | Eco Flyers | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | エコチラシ | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -2445,7 +2445,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-flyers-same-day-flyers-zh-hk.webp', en: 'zprintpro-flyers-same-day-flyers-en.webp', ja: 'zprintpro-flyers-same-day-flyers-ja.webp' },
     alt: {
-      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港即日傳單印刷印刷 157g銅版紙 無覆膜或啞膜（加時）',
+      'zh-hk': '傳單印刷 / 折頁 / 彩頁 | 香港即日傳單印刷 157g銅版紙 無覆膜或啞膜（加時）',
       en: 'Flyer Printing & Leaflet Design | Same-day Flyers | Professional Flyers Online',
       ja: 'チラシ印刷 / 折込フライヤー | 即日チラシ | 高画質オフセット・短納期対応 | ZprintPro'
     },
@@ -2506,7 +2506,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-posters-a2-posters-zh-hk.webp', en: 'zprintpro-posters-a2-posters-en.webp', ja: 'zprintpro-posters-a2-posters-ja.webp' },
     alt: {
-      'zh-hk': '海報印刷 / A1/A2 / 防水海報 | 香港A2海報印刷印刷 157g 銅版紙（可升 200g／相紙） PP 裱貼',
+      'zh-hk': '海報印刷 / A1/A2 / 防水海報 | 香港A2海報印刷 157g 銅版紙（可升 200g／相紙） PP 裱貼',
       en: 'Poster Printing A1/A2 / Waterproof | A2 Posters | Professional Posters Online',
       ja: 'ポスター印刷 / A1/A2 / 防水 | A2ポスター | 屋内屋外対応・大判印刷 | ZprintPro'
     },
@@ -5122,7 +5122,7 @@ export const products: Product[] = [
   seoImages: {
     filename: { 'zh-hk': 'zprintpro-books-catalog-printing-zh-hk.webp', en: 'zprintpro-books-catalog-printing-en.webp', ja: 'zprintpro-books-catalog-printing-ja.webp' },
     alt: {
-      'zh-hk': '香港畫冊印刷印刷 內頁157g–200g銅版紙 覆膜（啞膜／光膜）',
+      'zh-hk': '香港畫冊印刷 內頁157g–200g銅版紙 覆膜（啞膜／光膜）',
       en: 'Catalog Printing | Professional Books Online',
       ja: 'カタログ印刷 | 無線綴じ・中綴じ対応 | ZprintPro'
     },
@@ -7134,9 +7134,7 @@ export function getProductImageAlt(product: Product, locale: string): string {
   const sku = getSkuSeo(product.slug);
   const candidate = sku?.imageAlt?.[locale as 'zh-hk' | 'en' | 'ja'];
   if (candidate && isValidImageAlt(candidate)) {
-    // 2026-11-30 P0-5: sku-seo-data 派生层残留「印刷印刷」重复词，渲染层先收口
-    // （源 CSV 待下一批按 SOP-5 重新生成，禁手改生成文件）
-    return locale === 'zh-hk' ? candidate.replace(/印刷印刷/g, '印刷') : candidate;
+    return candidate;
   }
   // 降级: 走短名（避免 product.name 出现 3x 重复）+ description 截断
   const shortName = (product.name.split('|')[0] || product.name).trim();

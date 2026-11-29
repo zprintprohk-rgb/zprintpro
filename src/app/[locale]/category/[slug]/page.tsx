@@ -121,7 +121,7 @@ export default function CategoryPage({
     },
     'paper-bags': {
       'zh-hk': '香港牛皮紙袋訂製 — 牛皮紙袋 / 白卡紙袋 / 精品紙袋 / 環保紙袋',
-      'en': 'Custom Paper Bags Free Shipping · 100 MOQ FSC Kraft Eco-Friendly',
+      'en': 'Custom Paper Bags Free Shipping $99+ · 100 MOQ FSC Kraft Eco-Friendly',
       'ja': '紙袋印刷 カスタム — クラフト / ホワイトカード / エコ / ギフト',
     },
 'flyers': {
@@ -134,7 +134,7 @@ export default function CategoryPage({
     'menus': {
       'zh-hk': '香港菜單印刷 — PVC菜單 / 紙質菜單 / 精裝菜單 / 一次性菜單',
       // 2026-09-30 B4 批: en H1 补「Menu Printing」头词 + MOQ 100→10 对齐 products.ts (pvc-menus minQuantity=10)
-      'en': 'Menu Printing Free Shipping · 10 MOQ Waterproof PVC + Hardcover · Made for USA Restaurants',
+      'en': 'Menu Printing Free Shipping $99+ · 10 MOQ Waterproof PVC + Hardcover · Made for USA Restaurants',
       'ja': 'メニュー印刷 カスタム — PVC / 紙 / ハードカバー / 使い捨て',
     },
     'red-packets': {
@@ -150,29 +150,29 @@ export default function CategoryPage({
     },
     'posters': {
       'zh-hk': '香港 A2 海報印刷 — A1/A2 海報 / 戶外海報 / 展覽海報 / 大圖輸出',
-      'en': 'Custom Posters Free Shipping · A1/A2 Outdoor Waterproof 1 MOQ · USA Trade Show',
+      'en': 'Custom Posters Free Shipping $99+ · A1/A2 Outdoor Waterproof 1 MOQ · USA Trade Show',
       'ja': 'ポスター印刷 カスタム — A1/A2 / 屋外 / 展示 / 大判出力',
     },
     'banners': {
       'zh-hk': '香港摺頁印刷 — 易拉寶 / 戶外橫幅 / 摺頁印刷 / 展覽橫幅 / 車身廣告',
-      'en': 'Custom Banners Free Shipping · 1 MOQ Roll-Up X-Stand Waterproof UV · USA Trade Show',
+      'en': 'Custom Banners Free Shipping $99+ · 1 MOQ Roll-Up X-Stand Waterproof UV · USA Trade Show',
       'ja': 'バナー印刷 カスタム — ロールアップ / 屋外 / 展示 / 車両広告',
     },
     'books': {
       'zh-hk': '香港小冊子印刷 — 騎馬釘 / 膠裝書 / 精裝書 / 螺旋裝 / 兒童繪本',
-      'en': 'Saddle Stitch Booklet Printing Free Shipping · 10 MOQ · Perfect Bound & Hardcover · USA',
+      'en': 'Saddle Stitch Booklet Printing Free Shipping $99+ · 10 MOQ · Perfect Bound & Hardcover · USA',
       'ja': '冊子印刷 カスタム — 中綴じ / 無線綴じ / 上製本 / スパイラル / 絵本',
     },
     'educational': {
       // 2026-09-30 A3 批: H1 主词前置 證書印刷/certificate printing/証明書印刷; en 去 MOQ 单数谎言 (证书100/作业簿10)
       // 2026-09-30 A3.2 批: 四窗口 GSC 实证 zh 需求头=學校印刷(70 imps)/en=school printing(作业簿教科書页1-2)/ja=教科書印刷(118 imps) → H1 换头词, 证书系降为品类词
       'zh-hk': '香港學校印刷 — 證書 / 作業簿 / 教材 / 學業簿',
-      'en': 'School Printing Free Shipping · Exercise Books / Textbooks / Certificates Bulk · USA Schools',
+      'en': 'School Printing Free Shipping $99+ · Exercise Books / Textbooks / Certificates Bulk · USA Schools',
       ja: '教科書印刷 カスタム — 証明書 / ワークブック / 教科書 / 学用品',
     },
     'envelopes': {
       'zh-hk': '香港信封印刷定製 — 牛皮信封 / 開窗信封 / 彩色信封 / 企業LOGO信封',
-      en: 'Custom Envelopes Free Shipping · 100 MOQ Kraft Window Colored Corporate Logo',
+      en: 'Custom Envelopes Free Shipping $99+ · 100 MOQ Kraft Window Colored Corporate Logo',
       ja: '封筒印刷 カスタム — クラフト / 窓付き / カラー / 企業ブランディング',
     },
     'calendars': {
@@ -184,7 +184,7 @@ export default function CategoryPage({
     'greeting-cards': {
       'zh-hk': '香港燙金賀卡印刷定製 — 聖誕卡 / 新年卡 / 婚禮感謝卡 / 燙金UV賀卡',
       // 2026-09-19 全站起訂量修正: 賀卡 100 → 10 張 (紙品線)
-      'en': 'Greeting Cards Free Shipping · 10 MOQ Foil UV Christmas Wedding · Same Day 24h Rush USA',
+      'en': 'Greeting Cards Free Shipping $99+ · 10 MOQ Foil UV Christmas Wedding · Same Day 24h Rush USA',
       'ja': 'グリーティングカード・年賀状印刷 — 箔押し / UV / クリスマス / 婚禮',
     },
     // 2026-07-09 PM+UX+SEO 复盘: japan-doujin 是 14 类目里唯一缺 customH1 的,
@@ -193,18 +193,18 @@ export default function CategoryPage({
     // 2026-09-23 SKU 压缩: can-badge 下架 (非业务范围) → H1 去 亞克力/缶バッジ/Can Badge
     'japan-doujin': {
       'zh-hk': '同人周邊印刷 10本起 · A5/B5 同人誌 / 明信片套裝 / 環保托特袋 Comiket 24h 特急',
-      en: 'Small Batch Doujinshi Printing Free Shipping · 10 MOQ Booklets Postcards Tote Bags · USA Anime Fans',
+      en: 'Small Batch Doujinshi Printing Free Shipping $99+ · 10 MOQ Booklets Postcards Tote Bags · USA Anime Fans',
       // 2026-09-30 D3 批: ja H1 去「USA コミッション」残留, コミケ+印刷 同现强化
       ja: '同人誌印刷 10部〜 コミケ 24時間特急 · A5/B5 / ポストカード / エコトート',
     },
     'wedding-invitations': {
       'zh-hk': '香港燙金喜帖印刷定製 — 中式龍鳳 / 西式燙金 / Save the Date / 教堂婚禮',
-      'en': 'Custom Foil Wedding Invitations Free Shipping · 50 MOQ Foil Embossed Save the Date · USA Wedding',
+      'en': 'Custom Foil Wedding Invitations Free Shipping $99+ · 50 MOQ Foil Embossed Save the Date · USA Wedding',
       'ja': '結婚式招待状 箔押し印刷 カスタム — 中式 / 西式 / 教会 / 集团婚禮 10部〜',
     },
     'place-cards': {
       'zh-hk': '香港婚宴枱卡印刷定製 — 枱卡 / 酒水牌 / 座位卡 / 餐廳枱卡 / 燙金',
-      'en': 'Custom Place Cards Free Shipping · 100 MOQ Foil Wedding Drink Tokens Seat Cards · USA Wedding',
+      'en': 'Custom Place Cards Free Shipping $99+ · 100 MOQ Foil Wedding Drink Tokens Seat Cards · USA Wedding',
       'ja': '席札印刷 カスタム — 席札 / ドリンクトークン / 結婚式 / 箔押し 100部〜',
     },
   };
