@@ -324,7 +324,7 @@ const homeMetadata: Record<Locale, { title: string; description: string; keyword
     // - Removed "Shenzhen factory" from description (NAP vs SEO decoupled, US buyers dislike)
     // - Added 5 sharp hooks: USA-targeted, Free Shipping $99+, Free Proof, 5-7 day DHL, quality-certified
     // - Title 94 → 60 chars (Google SERP no truncation)
-    title: 'Custom Printing Service USA · Free Shipping + Free Proof | ZprintPro',
+    title: 'Custom Printing Service USA · Free Shipping $99+ · Free Proof | ZprintPro',
     description: 'Custom printing service for USA businesses. Stickers, packaging boxes, paper bags, flyers, posters. 30-second AI quote. Free US shipping on $99+. Free design proof in 4h. 5-7 day DHL delivery.',
     keywords: 'custom printing service USA, online printing USA, custom stickers wholesale, packaging boxes supplier USA, paper bags wholesale, 30 second print quote, custom labels USA, rush printing USA, sticker printing USA, eco friendly printing USA, made for US businesses, custom printing DHL express',
   },
@@ -436,7 +436,7 @@ const categorySeoData: Record<string, {
       // 2026-09-19 全站起訂量修正: 100張起/100 MOQ/100枚〜 → 10 (真實口徑)
       // 2026-11-13 weekly-meta 批: zh 59→56 最小 churn（去 /A3, A3 词留 keywords）
       'zh-hk': 'A5 宣傳單張印刷 10張起・A4/A5 雙面 | HK$0.18 起 | 智印港',
-      en: 'Custom Flyer Printing from $0.06 | 10 MOQ + Free Shipping | ZprintPro',
+      en: 'Custom Flyer Printing from $0.06 | 10 MOQ + Free Shipping $99+ | ZprintPro',
       ja: 'A5 チラシ印刷 10枚〜・両面カラー・即日対応 | ZprintPro',
     },
     keywords: {
@@ -534,7 +534,7 @@ const categorySeoData: Record<string, {
 'japan-doujin': {
     titles: {
       'zh-hk': '同人周邊印刷 10本起 · 同人誌/明信片/托特袋 Comiket 24h特急 | 智印港',
-      en: 'Small Batch Doujinshi Printing Free Shipping · 10 MOQ Booklets/Postcards/Totes | ZprintPro',
+      en: 'Small Batch Doujinshi Printing · 10 MOQ Booklets/Postcards/Totes | ZprintPro',
       // 2026-09-30 D3 批: 去「USA コミッション」生硬残留, コミケ 头词与 印刷 同现强化
       ja: '同人誌印刷 コミケ24時間特急・ポストカード/エコトート 10部〜 | ZprintPro',
     },

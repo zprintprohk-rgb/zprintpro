@@ -162,7 +162,7 @@ export const SHARP_HOOKS_MAP_EN: Record<string, string> = {
   packaging:    'Instant AI Quote',
   posters:      'No Setup Fee',
   'paper-bags': 'Eco-Friendly',
-  banners:      'Free Shipping',
+  banners:      'Free Shipping $99+',
   envelopes:    '100 MOQ',
   calendars:    '2027 Edition',
   'red-packets':'Gold Foil',
@@ -174,7 +174,7 @@ export const SHARP_HOOKS_MAP_EN: Record<string, string> = {
 
 export const DEFAULT_HOOK_EN: Record<string, string> = {
   stickers:     'No Minimum',
-  flyers:       'Free Shipping',
+  flyers:       'Free Shipping $99+',
   packaging:    'No Setup Fee',
   posters:      'Fast Turnaround',
   'paper-bags': 'Eco-Friendly',
@@ -262,7 +262,7 @@ function getHookZh(catSlug: string, productSlug?: string): string {
 }
 
 function getHookEn(catSlug: string): string {
-  return SHARP_HOOKS_MAP_EN[catSlug] || DEFAULT_HOOK_EN[catSlug] || 'Free Shipping';
+  return SHARP_HOOKS_MAP_EN[catSlug] || DEFAULT_HOOK_EN[catSlug] || 'Free Shipping $99+';
 }
 
 function getHookJa(catSlug: string): string {
