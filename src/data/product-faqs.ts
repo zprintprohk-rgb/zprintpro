@@ -1091,8 +1091,8 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: 'カタログ印刷は何冊から？料金は？',
       },
       answer: {
-        'zh-hk': '畫冊 10 本起印、HK$24 起/本（A4、騎馬釘計）。膠裝/精裝另計，3-5 個工作天交貨，提交檔案後 1 小時免費打稿。',
-        en: 'Catalog printing from $4.60/book at 10 MOQ (A4 saddle stitch), factory-direct from our Shenzhen plant. Perfect bound and hardcover options, 3-5 business days plus DHL 2-4 day US delivery.',
+        'zh-hk': '畫冊柯式 100 本起、HK$24 起/本（A4、騎馬釘計）；數碼快印 1 本起，單價以報價確認。膠裝/精裝另計，3-5 個工作天交貨，提交檔案後 1 小時免費打稿。',
+        en: 'Catalog printing from $4.60/book (A4 saddle stitch, 100-copy offset tier); digital orders start at 1 copy with the unit price confirmed at quote, factory-direct from our Shenzhen plant. Perfect bound and hardcover options, 3-5 business days plus DHL 2-4 day US delivery.',
         ja: '10冊〜¥644〜（A4中綴じ）。無線綴じ・上製本も対応、3-5営業日＋DHLで日本へ2-4日。',
       },
     },
