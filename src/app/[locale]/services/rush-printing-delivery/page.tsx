@@ -34,7 +34,7 @@ type Props = {
 // 2026-08-26 K3 拍板 (gap-closure-card §2 Step 3): 3 locale 全换定稿
 // zh-hk: 含 18:00 截單 + 順豐翌日中午 + WhatsApp 30 秒 (150-160 字符)
 // en/ja: 不带 Shenzhen/Hong Kong 硬塞前缀 (per §13.10)
-// 2026-09-19 全站起訂量修正: 三語 meta 同步 10 口徑 (傳單/貼紙 10 起; 紙袋 100 起另述);
+// 2026-09-19 全站起訂量修正: 三語 meta 同步 10 口徑 (傳單/貼紙 10 起; 紙袋 10 起另述);
 //   並修一處既有矛盾 —— zh-hk desc 原寫「下午 3 時前落單即日交貨」, 與 title「18:00 截單・翌日 12:00」自相矛盾,
 //   站上 timeline / FAQ / rush-data 一律 18:00 截單, 故統一為 18:00。
 const metaMap: Record<string, { title: string; desc: string; keywords: string }> = {
@@ -50,7 +50,7 @@ const metaMap: Record<string, { title: string; desc: string; keywords: string }>
   },
   ja: {
     title: '即日印刷・特急印刷 激安・DHL全国・翌日届 10枚〜 | ZprintPro',
-    desc: '即日印刷・特急印刷 18:00 締切、翌日 12 時前配送。特急対象：チラシ 50–1000 枚・冊子 10–500 部・折りたたみリーフレット 50–500 部など（割増料金）。WhatsApp 30 秒見積もり、2 時間以内にメール返信。',
+    desc: '即日印刷・特急印刷 18:00 締切、翌日 12 時前配送。特急対象：チラシ 50–1000 枚・冊子 10–500 部・折りたたみリーフレット 50–500 部・紙袋10個から（翌日12時前、後加工の状況による）など（割増料金）。WhatsApp 30 秒見積もり、2 時間以内にメール返信。',
     keywords: '即日印刷,特急印刷,当日特急,チラシ印刷 即日,18:00締切,徹夜印刷,翌日12時,CMYK フルカラー,チラシ 10 枚,ステッカー 10 枚,ポスター,紙袋,冊子,ロールアップバナー,緊急印刷,自社工場',
   },
 };
@@ -105,21 +105,21 @@ export default function RushDeliveryPage({ params }: Props) {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: locale === 'zh-hk' ? [
-            { '@type': 'Question', name: '即日印刷最快幾耐到？', acceptedAnswer: { '@type': 'Answer', text: '兩檔急件，24 小時內送到：100 張或以上傳單 HKT 11:00 前確認稿件，可當天交付（即日取，A4 上限 200 張／A5 上限 400 張）；其他急件每日 18:00 前落單並確認稿件，通宵印刷，順豐翌日中午 12:00 前送到。急件適用：傳單 50–1000 張、小冊子 10–500 本、摺頁 50–500 份等，附加費另計。' } },
+            { '@type': 'Question', name: '即日印刷最快幾耐到？', acceptedAnswer: { '@type': 'Answer', text: '兩檔急件，24 小時內送到：100 張或以上傳單 HKT 11:00 前確認稿件，可當天交付（即日取，A4／A5 上限 1,000 張）；其他急件每日 18:00 前落單並確認稿件，通宵印刷，順豐翌日中午 12:00 前送到。急件適用：傳單 50–1000 張、小冊子 10–500 本、摺頁 50–500 份、紙袋 10 個起（翌日中午檔，視乎後工序）等，附加費另計。' } },
             { '@type': 'Question', name: '即日同普通件價錢差幾多？', acceptedAnswer: { '@type': 'Answer', text: '即日急件優先排產會有附加費，實際差價視乎品類同數量，WhatsApp 30 秒攞精準報價最準。' } },
             { '@type': 'Question', name: '過咗 18:00 仲得唔得？', acceptedAnswer: { '@type': 'Answer', text: '過咗截單時間可以 WhatsApp 我哋盡力協調，視乎排產情況安排，唔一定保證翌日中午前到。' } },
             { '@type': 'Question', name: '點樣收貨？', acceptedAnswer: { '@type': 'Answer', text: '順豐送貨上門，全港配送，我哋冇門市自取，落單時確認收貨地址即可。' } },
             { '@type': 'Question', name: '要準備咩文件？', acceptedAnswer: { '@type': 'Answer', text: 'PDF 或 AI 檔，300dpi，預留 3mm 出血位。唔熟排版可以 WhatsApp 我哋，免費幫你檢查稿件。' } },
             { '@type': 'Question', name: '落單後可唔可以改稿？', acceptedAnswer: { '@type': 'Answer', text: '上機印刷前都可以免費改稿，開印後就冇得改，所以落單後請盡快確認最終版本。' } },
           ] : locale === 'en' ? [
-            { '@type': 'Question', name: 'How fast is same-day delivery?', acceptedAnswer: { '@type': 'Answer', text: 'Two rush tiers, delivered within 24 hours. Tier 1: 100+ flyers with artwork confirmed before 11AM HKT — same-day delivery (A4 max 200 / A5 max 400). Tier 2: order before 6PM with artwork confirmed — overnight print, SF Express delivers before noon next day. Rush eligible: flyers 50–1000 pcs, booklets 10–500, folded leaflets 50–500 (surcharge applies).' } },
+            { '@type': 'Question', name: 'How fast is same-day delivery?', acceptedAnswer: { '@type': 'Answer', text: 'Two rush tiers, delivered within 24 hours. Tier 1: 100+ flyers with artwork confirmed before 11AM HKT — same-day delivery (A4/A5 up to 1,000 copies). Tier 2: order before 6PM with artwork confirmed — overnight print, SF Express delivers before noon next day. Rush eligible: flyers 50–1000 pcs, booklets 10–500, folded leaflets 50–500 (surcharge applies).' } },
             { '@type': 'Question', name: 'How much more is rush vs standard?', acceptedAnswer: { '@type': 'Answer', text: 'Rush priority production has a surcharge. Delta depends on product and quantity. 30-second WhatsApp quote is the fastest way.' } },
             { '@type': 'Question', name: 'Can I order after 6PM?', acceptedAnswer: { '@type': 'Answer', text: 'After cut-off please WhatsApp us, we will try to coordinate. Next-day-noon delivery is not guaranteed.' } },
             { '@type': 'Question', name: 'How do I receive?', acceptedAnswer: { '@type': 'Answer', text: 'SF Express door-to-door or SF Express delivery. No storefront self-pickup, choose your delivery method at order time.' } },
             { '@type': 'Question', name: 'What files do I need?', acceptedAnswer: { '@type': 'Answer', text: 'PDF or AI, 300dpi, 3mm bleed. Not sure about layout? WhatsApp us for free file check.' } },
             { '@type': 'Question', name: 'Can I change artwork after ordering?', acceptedAnswer: { '@type': 'Answer', text: 'Free revisions before printing. Once on press, no changes. Please confirm final version promptly.' } },
           ] : [
-            { '@type': 'Question', name: '当日印刷の最速納期は？', acceptedAnswer: { '@type': 'Answer', text: '特急は2段階、どちらも24時間以内にお届け。1段目：チラシ100枚以上・データを11時（HKT）までに確定で当日仕上げ（A4上限200枚・A5上限400枚）。2段目：毎日18時までのご注文で徹夜印刷、SF翌朝12時前配送。特急対象：チラシ 50–1000 枚・冊子 10–500 部・折りたたみリーフレット 50–500 部など（割増料金）。' } },
+            { '@type': 'Question', name: '当日印刷の最速納期は？', acceptedAnswer: { '@type': 'Answer', text: '特急は2段階、どちらも24時間以内にお届け。1段目：チラシ100枚以上・データを11時（HKT）までに確定で当日仕上げ（A4・A5 上限 1,000 枚）。2段目：毎日18時までのご注文で徹夜印刷、SF翌朝12時前配送。特急対象：チラシ 50–1000 枚・冊子 10–500 部・折りたたみリーフレット 50–500 部など（割増料金）。' } },
             { '@type': 'Question', name: '通常印刷との価格差は？', acceptedAnswer: { '@type': 'Answer', text: '特急割増料金あり。差額は商品と数量により異なります。WhatsApp 30秒見積もりで確定。' } },
             { '@type': 'Question', name: '18時過ぎでも対応できますか？', acceptedAnswer: { '@type': 'Answer', text: '締切後は WhatsApp でご相談ください。状況により対応、翌日午前中配送は保証できません。' } },
             { '@type': 'Question', name: '配送方法は？', acceptedAnswer: { '@type': 'Answer', text: 'SF配送または提携先受取。店舗受取はございません、ご注文時にお選びください。' } },
@@ -151,10 +151,10 @@ export default function RushDeliveryPage({ params }: Props) {
           <svg className="w-5 h-5 text-[#2873F5] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           <p className="text-[15px] md:text-base leading-relaxed text-[#1D3465]">
             {locale === 'zh-hk'
-              ? '即日印刷：兩檔急件，24 小時內送到——100 張或以上傳單 HKT 11:00 前確認稿件，當天交付（即日取，A4 上限 200 張／A5 上限 400 張）；每日 18:00 前落單並確認稿件，通宵印刷，順豐翌日中午 12:00 前送到。傳單／貼紙 10 張起印。急件適用：傳單 50–1000 張、小冊子 10–500 本、摺頁 50–500 份等，附加費另計；包裝盒、紙袋等需後加工品類不適用。'
+              ? '即日印刷：兩檔急件，24 小時內送到——100 張或以上傳單 HKT 11:00 前確認稿件，當天交付（即日取，A4／A5 上限 1,000 張）；每日 18:00 前落單並確認稿件，通宵印刷，順豐翌日中午 12:00 前送到。傳單／貼紙 10 張起印。急件適用：傳單 50–1000 張、小冊子 10–500 本、摺頁 50–500 份等，附加費另計；紙袋 10 個起可安排翌日中午檔（視乎後工序）；包裝盒等重後加工品類不適用當日交付。'
               : locale === 'ja'
-                ? '即日印刷：特急は2段階・24時間以内にお届け。チラシ100枚以上・データ11時（HKT）確定で当日仕上げ（A4上限200枚・A5上限400枚）。毎日18時までのご注文で徹夜印刷、SF翌日12時前にお届け。チラシ・ステッカーは10枚〜。特急対象：チラシ 50–1000 枚・冊子 10–500 部・折りたたみリーフレット 50–500 部など（割増料金）。化粧箱・紙袋など後加工が必要な商品は対象外です。その他はお見積もりにてご確認ください。'
-                : 'Same-day printing: two rush tiers, delivered within 24 hours — 100+ flyers with artwork confirmed before 11AM HKT are delivered same day (A4 max 200 / A5 max 400); order before 6PM with artwork confirmed for overnight printing and SF Express delivery before noon next day. Flyers & stickers from 10 pcs. Rush eligible: flyers 50–1000 pcs, booklets 10–500, folded leaflets 50–500 (surcharge). Packaging boxes and paper bags requiring post-press finishing are not eligible; confirm other items by quote.'}
+                ? '即日印刷：特急は2段階・24時間以内にお届け。チラシ100枚以上・データ11時（HKT）確定で当日仕上げ（A4・A5 上限 1,000 枚）。毎日18時までのご注文で徹夜印刷、SF翌日12時前にお届け。チラシ・ステッカーは10枚〜。特急対象：チラシ 50–1000 枚・冊子 10–500 部・折りたたみリーフレット 50–500 部など（割増料金）。紙袋は10個から翌日12時前の特急に対応できます（後加工の状況による）。化粧箱など後加工の比重が大きい商品は当日仕上げの対象外です。その他はお見積もりにてご確認ください。'
+                : 'Same-day printing: two rush tiers, delivered within 24 hours — 100+ flyers with artwork confirmed before 11AM HKT are delivered same day (A4/A5 up to 1,000 copies); order before 6PM with artwork confirmed for overnight printing and SF Express delivery before noon next day. Flyers & stickers from 10 pcs. Rush eligible: flyers 50–1000 pcs, booklets 10–500, folded leaflets 50–500 (surcharge). Paper bags can take the next-day-noon tier from 10 pcs (subject to post-press finishing); packaging boxes and other finishing-heavy items are not eligible for same-day pickup — confirm other items by quote.'}
           </p>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function RushDeliveryPage({ params }: Props) {
           <li><a href="/zh-hk/category/posters/" className="text-[#2873F5] hover:underline">海報印刷</a> · A1/A2 即日速遞，順豐港九新界翌日中午到</li>
           <li><a href="/zh-hk/category/flyers/" className="text-[#2873F5] hover:underline">宣傳單張</a> · A4/A5 10 張起印，即日截單翌日達</li>
           <li><a href="/zh-hk/category/stickers/" className="text-[#2873F5] hover:underline">貼紙印刷</a> · 防水 Vinyl 10 張起，連工藝完成 24 小時</li>
-          <li><a href="/zh-hk/category/paper-bags/" className="text-[#2873F5] hover:underline">紙袋印刷</a> · 100 個起，活動 / 展會批量趕工</li>
+          <li><a href="/zh-hk/category/paper-bags/" className="text-[#2873F5] hover:underline">紙袋印刷</a> · 10 個起，活動 / 展會批量趕工</li>
           <li><a href="/zh-hk/category/calendars/" className="text-[#2873F5] hover:underline">月曆印刷</a> · 2027 掛曆 9 月開學季企業定制起量</li>
         </ul>
       </section>

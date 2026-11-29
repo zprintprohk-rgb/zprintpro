@@ -2099,7 +2099,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
   <li><strong>HP Indigo デジタル印刷</strong>：A4 サイズで 1 枚から対応、Delta E≤3 の高精度色再現</li>
   <li><strong>4 色 CMYK 印刷</strong>：500 枚以上はオフセット機で大量印刷、コスト削減</li>
   <li><strong>可変データ印刷</strong>：1 枚ごとに違う QR コード・番号・名前印刷、限定商品・イベント名札に最適</li>
-  <li><strong>即日仕上げ対応</strong>：100 枚以上は午前 11 時（HKT）までにデータ確定で当日仕上げ（A4 上限 200 枚・A5 上限 400 枚、自社工場受取・特急料金）</li>
+  <li><strong>即日仕上げ対応</strong>：100 枚以上は午前 11 時（HKT）までにデータ確定で当日仕上げ（A4・A5 上限 1,000 枚、自社工場受取・特急料金）</li>
   <li><strong>短納期特急</strong>：データ完成が前提、納期は見積もりで確認</li>
 </ul>
 
@@ -4276,7 +4276,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ul>
   <li>A4（210×297mm）是香港最通用規格，雙面印刷時正反對位精度 ±0.5mm</li>
   <li>彩色印刷請使用 CMYK 色彩模式，預留 3mm 出血位</li>
-  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4 上限 200 張／A5 上限 400 張）</li>
+  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4／A5 上限 1,000 張）</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
@@ -4411,7 +4411,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <h3>スピード納品と緊急対応</h3>
 <p>ZprintPro は急ぎの A4 チラシ印刷に業界最速で対応。</p>
 <ul>
-  <li><strong>当日仕上げ（即日納品）</strong>：100 枚以上、午前 11 時（HKT）データ確定で当日仕上げ（A4 上限 200 枚・A5 上限 400 枚、要事前相談）</li>
+  <li><strong>当日仕上げ（即日納品）</strong>：100 枚以上、午前 11 時（HKT）データ確定で当日仕上げ（A4・A5 上限 1,000 枚、要事前相談）</li>
   <li><strong>特急 1〜2 営業日</strong>：500 枚以上、特急料金で対応</li>
   <li><strong>イベント・キャンペーン対応</strong>：開店祝い・新作発表・セミナー案内など直前発注も相談可能</li>
   <li><strong>日本向け配送 2〜4 日</strong>：DHL/FedEx 直送、沖縄・離島も別途見積もりで対応</li>
@@ -4624,7 +4624,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li>A4（210×297mm）是香港最通用規格，雙面印刷時正反對位精度 ±0.5mm</li>
   <li>彩色印刷請使用 CMYK 色彩模式，預留 3mm 出血位</li>
-  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4 上限 200 張／A5 上限 400 張）</li>
+  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4／A5 上限 1,000 張）</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
@@ -4730,7 +4730,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li>A4（210×297mm）是香港最通用規格，雙面印刷時正反對位精度 ±0.5mm</li>
   <li>彩色印刷請使用 CMYK 色彩模式，預留 3mm 出血位</li>
-  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4 上限 200 張／A5 上限 400 張）</li>
+  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4／A5 上限 1,000 張）</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
@@ -4836,7 +4836,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li>A4（210×297mm）是香港最通用規格，雙面印刷時正反對位精度 ±0.5mm</li>
   <li>彩色印刷請使用 CMYK 色彩模式，預留 3mm 出血位</li>
-  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4 上限 200 張／A5 上限 400 張）</li>
+  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4／A5 上限 1,000 張）</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
@@ -4942,7 +4942,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li>A4（210×297mm）是香港最通用規格，雙面印刷時正反對位精度 ±0.5mm</li>
   <li>彩色印刷請使用 CMYK 色彩模式，預留 3mm 出血位</li>
-  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4 上限 200 張／A5 上限 400 張）</li>
+  <li>即日急件支援當天交付：100 張或以上、上午 11 時（HKT）前確認稿件（A4／A5 上限 1,000 張）</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
@@ -5048,7 +5048,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li>A4（210×297mm）與 A5（148×210mm）雙面，128g 光／啞粉紙為急件基準</li>
   <li>彩色印刷請使用 CMYK 色彩模式，預留 3mm 出血位</li>
-  <li>10–99 張為數碼小批量、常規 3–5 個工作天；100 張起才入即日急件檔，須 HKT 11:00 前確認稿件（A4 上限 200 張／A5 上限 400 張）</li>
+  <li>10–99 張為數碼小批量、常規 2 個工作天；100 張起才入即日急件檔，須 HKT 11:00 前確認稿件（A4／A5 上限 1,000 張）</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
@@ -5059,14 +5059,14 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 
 <p><em>智印港 (ZprintPro) 為彩龍印刷旗下國際印刷服務品牌，深圳平湖廠房，DHL Express / FedEx 全球配送（運費與時效以報價確認）。FSC 認證紙材、ISO 12647 色彩管理、品質管理。</em></p>
 <h3>常見問題 (FAQ)</h3>
-<details class="my-2"><summary><strong>智印港 的最低起印量是多少？</strong></summary><p>即日傳單 10 張起印；10–99 張屬數碼小批量、常規 3–5 個工作天；100 張起才入即日急件檔（HKT 11:00 前確認稿件，A4 上限 200 張／A5 上限 400 張）。</p></details>
-<details class="my-2"><summary><strong>印刷交貨期需要多久？特急最快幾耐？</strong></summary><p>10–99 張常規 3–5 個工作天；100 張起可即日急件，須 HKT 11:00 前確認稿件（A4 上限 200 張／A5 上限 400 張），取件／送達時段以報價確認。</p></details>
+<details class="my-2"><summary><strong>智印港 的最低起印量是多少？</strong></summary><p>即日傳單 10 張起印；10–99 張屬數碼小批量、常規 2 個工作天；100 張起才入即日急件檔（HKT 11:00 前確認稿件，A4／A5 上限 1,000 張）。</p></details>
+<details class="my-2"><summary><strong>印刷交貨期需要多久？特急最快幾耐？</strong></summary><p>10–99 張常規 2 個工作天；100 張起可即日急件，須 HKT 11:00 前確認稿件（A4／A5 上限 1,000 張），取件／送達時段以報價確認。</p></details>
 <details class="my-2"><summary><strong>智印港支援哪些材質和工藝？</strong></summary><p>急件基準為 128g 光面／啞面粉紙、A4／A5 雙面四色；157g／250g 可升級。傳單常用工藝包括四色柯式／數碼印刷、對摺／三摺摺頁、局部 UV 與標準刀模裁切，免費數碼打樣確認。</p></details>
 <details class="my-2"><summary><strong>香港本地配送怎麼安排？免運費嗎？</strong></summary><p>港九新界滿 HK$500 免費順豐（1–2 個工作天）；未達門檻或即日配送以報價確認。海外訂單透過 DHL Express / FedEx，主要市場約 2–4 個工作天（運費與時效以報價確認）。</p></details>
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Same-day Flyers for Urgent Marketing Needs</h3>
-<p>ZprintPro Same-day Flyers are built for businesses facing urgent deadlines. 10–99 pcs run 3–5 business days on 128gsm gloss or matte stock with high-speed 4-color digital printing; from 100 pcs, artwork confirmed by 11am HKT can go into same-day production (A4 max 200, A5 max 400). Ideal for emergency events, flash sales, press releases, and last-minute meeting materials. Rush handling keeps priority processing, while color calibration and bleed checks still apply.</p>
+<p>ZprintPro Same-day Flyers are built for businesses facing urgent deadlines. 10–99 pcs run 3–5 business days on 128gsm gloss or matte stock with high-speed 4-color digital printing; from 100 pcs, artwork confirmed by 11am HKT can go into same-day production (A4/A5 up to 1,000 copies). Ideal for emergency events, flash sales, press releases, and last-minute meeting materials. Rush handling keeps priority processing, while color calibration and bleed checks still apply.</p>
 
 <h3>Material & GSM Specifications</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -5110,17 +5110,17 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p>ZprintPro ensures top-notch quality with FSC-certified paper and quality-managed manufacturing standards. Our ISO 12647 color management guarantees accurate color reproduction. With DHL Express global shipping, your flyers will reach international destinations within 2-4 days. Get a 30-second AI quote with no signup required.</p>
 
 <h3>Frequently Asked Questions</h3>
-<details class="my-2"><summary><strong>What is the minimum order quantity (MOQ)?</strong></summary><p>10 flyers. 10–99 pcs run 3–5 business days; from 100 pcs same-day rush applies when artwork is confirmed by 11am HKT (A4 max 200, A5 max 400). Get an instant AI quote in 30 seconds with no signup required.</p></details>
-<details class="my-2"><summary><strong>What is the production lead time? Do you offer rush service?</strong></summary><p>10–99 pcs take 3–5 business days. From 100 pcs, same-day production is available when artwork is confirmed by 11am HKT (A4 max 200, A5 max 400); pickup/courier timing is confirmed at quote. Worldwide delivery via DHL Express / FedEx takes about 2–4 business days.</p></details>
+<details class="my-2"><summary><strong>What is the minimum order quantity (MOQ)?</strong></summary><p>10 flyers. 10–99 pcs run 3–5 business days; from 100 pcs same-day rush applies when artwork is confirmed by 11am HKT (A4/A5 up to 1,000 copies). Get an instant AI quote in 30 seconds with no signup required.</p></details>
+<details class="my-2"><summary><strong>What is the production lead time? Do you offer rush service?</strong></summary><p>10–99 pcs take 3–5 business days. From 100 pcs, same-day production is available when artwork is confirmed by 11am HKT (A4/A5 up to 1,000 copies); pickup/courier timing is confirmed at quote. Worldwide delivery via DHL Express / FedEx takes about 2–4 business days.</p></details>
 <details class="my-5"><summary><strong>What materials and finishes do you offer?</strong></summary><p>Materials include coated paper, matte paper, uncoated paper, kraft paper, and more. Finishes: 4-color CMYK or digital printing, folding (half-fold / tri-fold), spot UV, and standard die-cutting.</p></details>
 <details class="my-2"><summary><strong>Do you offer international shipping?</strong></summary><p>Yes, ZprintPro offers DHL Express global shipping with delivery within 2-4 days.</p></details>
 <details class="my-2"><summary><strong>How do you ensure quality?</strong></summary><p>ZprintPro maintains quality with FSC-certified paper, quality-managed manufacturing, and ISO 12647 color management. We also offer free digital color proofing before production.</p></details>`,
-    longDescriptionJa: `短納期チラシをZprintProでご注文。128gグロス/マットコート紙+高速4色デジタル印刷。10〜99枚は3〜5営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4上限200枚・A5上限400枚）。緊急イベント・フラッシュセール・プレスリリース・直前会議資料様に最適。アジア自社工場印刷、国際検品体製・日本語サポート対応で日本市場に最適化されています。Illustrator / PDF / 高解像度 PNG / JPG に対応、スタッフが無料でデータチェックを行い、CMYK変換・色校正も承ります。大量印刷はさらにお得、数量に応じた段階割引をご用意。ご興味の方はサンプル請求（無料）または詳細をご覧ください。納期は商品・数量・加工により異なり、見積もり時に確定。JPY決済・国内検品・特定商取引法に基づく表記。
+    longDescriptionJa: `短納期チラシをZprintProでご注文。128gグロス/マットコート紙+高速4色デジタル印刷。10〜99枚は2営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4・A5 上限 1,000 枚）。緊急イベント・フラッシュセール・プレスリリース・直前会議資料様に最適。アジア自社工場印刷、国際検品体製・日本語サポート対応で日本市場に最適化されています。Illustrator / PDF / 高解像度 PNG / JPG に対応、スタッフが無料でデータチェックを行い、CMYK変換・色校正も承ります。大量印刷はさらにお得、数量に応じた段階割引をご用意。ご興味の方はサンプル請求（無料）または詳細をご覧ください。納期は商品・数量・加工により異なり、見積もり時に確定。JPY決済・国内検品・特定商取引法に基づく表記。
 
 <p><em>ジープリント（ZprintPro）は彩龍印刷が運営する国際印刷ブランドで、アジア自社工場から DHL Express / FedEx で全世界 2-4 日配送。日本向けは国際速達便で 2-4 日お届け。FSC 認証紙、ISO 12647 カラー管理、品質管理。</em></p>
 <h3>よくある質問 (FAQ)</h3>
-<details class="my-2"><summary><strong>ZprintPro の最小注文数量は？</strong></summary><p>即日チラシは10枚から。10〜99枚は3〜5営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4上限200枚・A5上限400枚）。30秒 AI 見積もり、登録不要で即時価格取得。</p></details>
-<details class="my-2"><summary><strong>印刷の納期は？急ぎ対応は最短何日？</strong></summary><p>10〜99枚は3〜5営業日で完成。100枚からは11時（HKT）までにデータ確定で当日生産（A4上限200枚・A5上限400枚）、校正 PDF 承認後に出荷。DHL / FedEx 国際速達便で日本全国 2-4 日配送。</p></details>
+<details class="my-2"><summary><strong>ZprintPro の最小注文数量は？</strong></summary><p>即日チラシは10枚から。10〜99枚は2営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4・A5 上限 1,000 枚）。30秒 AI 見積もり、登録不要で即時価格取得。</p></details>
+<details class="my-2"><summary><strong>印刷の納期は？急ぎ対応は最短何日？</strong></summary><p>10〜99枚は2営業日で完成。100枚からは11時（HKT）までにデータ確定で当日生産（A4・A5 上限 1,000 枚）、校正 PDF 承認後に出荷。DHL / FedEx 国際速達便で日本全国 2-4 日配送。</p></details>
 <details class="my-2"><summary><strong>対応素材と加工は？</strong></summary><p>素材はアート紙、マット紙、上質紙、クラフト紙など。チラシの加工は4色オフセット・デジタル印刷、二つ折り／三つ折り、スポット UV、標準型抜き裁断等多種対応、無料サンプル。</p></details>
 <details class="my-2"><summary><strong>国際配送は？DHL 速達？</strong></summary><p>香港本地は港九新界で HK$500 以上なら SF Express 無料（1〜2営業日）。海外は DHL Express / FedEx で主要市場へ約 2〜4 営業日（送料・時効は見積りで確認）。</p></details>
 <details class="my-2"><summary><strong>印刷品質に問題があった場合は？</strong></summary><p>ジープリントは品質保証——色違いは無料再印刷、品質問題は全額返金。FSC 認証紙、ISO 12647 カラー管理、ハイデルベルグ印刷機で品質保証。無料 AI データチェックとプルーフ確認付き。</p></details>

@@ -1368,8 +1368,8 @@ export const products: Product[] = [
     optimizedAt: '2026-07-23',
     optimizationRound: 3,    category: 'paper-bags',
     category_slug: 'paper-bags',
-    name: '牛皮紙袋 | 紙袋 / 牛皮紙袋 / 手提袋', nameEn: 'Kraft Paper Bags | Paper Bags & Kraft Bags', nameJa: 'クラフト紙袋 | 紙袋 / クラフト紙袋 / ハンドル', title_zh: '牛皮紙袋印刷訂製 100個起印 免費刀模 FSC認證 · 服裝品牌跨境電商適配 | 智印港',
-    description: '牛皮紙袋印刷訂製 100 個起，HK$8 起/個。牛皮紙 120–200g 級，多尺寸多規格，免費刀模設計，支援燙金／局部 UV。標準生產 3-5 個工作天，港九新界滿 $500 順豐免運，零售餐飲活動品牌推廣。 適配行業:服裝品牌、買手店、餐廳外賣、咖啡店、手搖飲品、婚慶喜帖、跨境電商 Etsy、禮品店', descriptionEn: 'Eco-friendly kraft paper, natural and rustic, loved by consumers. Perfect for clothing stores, gift shops, coffee shops., quality management system. Eco-friendly kraft · 100 MOQ · Twisted/ribbon handle options · Free shipping over $99 USA. Perfect for retail, bakery, fashion brands. Best for:apparel brands, boutique stores, restaurant takeout, cafe & bubble tea, wedding favors, cross-border Etsy, gift shops, eco-conscious DTC brands', descriptionJa: '環境に優しいクラフト紙、質朴で自然、消費者に人気。衣料品店、ギフトショップ、コーヒーショップに最適。。エコクラフト紙・100枚から・紐/リボン手提げ選択可・全国送料込み。小売・ベーカリー・アパレルブランドに最適。 適用業界:アパレルブランド、セレクトショップ、飲食テイクアウト、カフェ・タピオカ、ブライダル、越境EC Etsy、ギフトショップ、エコDTCブランド', description_zh: '環保牛皮紙材質，質樸自然，深受消費者喜愛。適合服裝店、禮品店、咖啡店。多種尺寸可選，可定製Logo印刷。 2026 旺季: ESG 環保品牌、有機食品品牌、文創市集限定、減塑徵費合規。',
+    name: '牛皮紙袋 | 紙袋 / 牛皮紙袋 / 手提袋', nameEn: 'Kraft Paper Bags | Paper Bags & Kraft Bags', nameJa: 'クラフト紙袋 | 紙袋 / クラフト紙袋 / ハンドル', title_zh: '牛皮紙袋印刷訂製 10個起印 免費刀模 FSC認證 · 服裝品牌跨境電商適配 | 智印港',
+    description: '牛皮紙袋印刷訂製 10 個起，HK$8 起/個。牛皮紙 120–200g 級，多尺寸多規格，免費刀模設計，支援燙金／局部 UV。標準生產 3-5 個工作天，港九新界滿 $500 順豐免運，零售餐飲活動品牌推廣。 適配行業:服裝品牌、買手店、餐廳外賣、咖啡店、手搖飲品、婚慶喜帖、跨境電商 Etsy、禮品店', descriptionEn: 'Eco-friendly kraft paper, natural and rustic, loved by consumers. Perfect for clothing stores, gift shops, coffee shops., quality management system. Eco-friendly kraft · 10 MOQ · Twisted/ribbon handle options · Free shipping over $99 USA. Perfect for retail, bakery, fashion brands. Best for:apparel brands, boutique stores, restaurant takeout, cafe & bubble tea, wedding favors, cross-border Etsy, gift shops, eco-conscious DTC brands', descriptionJa: '環境に優しいクラフト紙、質朴で自然、消費者に人気。衣料品店、ギフトショップ、コーヒーショップに最適。。エコクラフト紙・10枚から・紐/リボン手提げ選択可・全国送料込み。小売・ベーカリー・アパレルブランドに最適。 適用業界:アパレルブランド、セレクトショップ、飲食テイクアウト、カフェ・タピオカ、ブライダル、越境EC Etsy、ギフトショップ、エコDTCブランド', description_zh: '環保牛皮紙材質，質樸自然，深受消費者喜愛。適合服裝店、禮品店、咖啡店。多種尺寸可選，可定製Logo印刷。 2026 旺季: ESG 環保品牌、有機食品品牌、文創市集限定、減塑徵費合規。',
     features: [
       '牛皮紙質感，環保形象鮮明',
       '可選棉繩／紙繩手挽與底部加固',
@@ -1393,7 +1393,7 @@ export const products: Product[] = [
     weight_score: 98,
     isHot: true,
     isNew: false,
-    minQuantity: 100,
+    minQuantity: 10,
     images: ['/images/products/kraft-paper-bags.jpg'],
   imagesByLocale: {
     'zh-hk': [
@@ -1489,7 +1489,7 @@ export const products: Product[] = [
     weight_score: 95,
     isHot: true,
     isNew: false,
-    minQuantity: 100,
+    minQuantity: 10,
     images: ['/images/products/seedream-webp/zprintpro-paper-bags-white-card-bags-zh-hk-1.webp'],
   imagesByLocale: {
     'zh-hk': [
@@ -1560,8 +1560,8 @@ export const products: Product[] = [
     optimizationRound: 2,
     category: 'paper-bags',
     category_slug: 'paper-bags',
-    name: '禮品紙袋 | 紙袋 / 牛皮紙袋 / 手提袋', nameEn: 'Gift Bags | Paper Bags & Kraft Bags', nameJa: 'ギフト紙袋 | 紙袋 / クラフト紙袋 / ハンドル', title_zh: '禮品紙袋印刷訂製 高檔禮品袋 100個起印 燙金LOGO | 智印港',
-    description: '禮品紙袋印刷訂製，100個起印，HK$3.5起/個。棉繩緞帶手挽，燙金UV壓凹工藝，支援多尺寸客製LOGO。適合品牌活動週年慶贈品，順豐本地速遞。 適配行業: 婚慶、珠寶鐘錶、茶飲食品、服裝、禮品、品牌活動、酒店迎賓. 適配行業: 婚慶/珠寶鐘錶/茶飲食品/服裝/禮品店/品牌活動/酒店迎賓.', descriptionEn: 'Exquisite design with foil stamping, UV and other processes. Essential for gifting, elevates gift quality., quality management system. Custom printed gift bags · 100 MOQ · Foil logo option · Wedding favor, retail, event bags. Free design mockup. Best for: Wedding, Jewelry & Watches, Tea & Beverage, Apparel, Gifts, Brand events, Hotel hospitality. Best for: weddings / jewelry & watches / tea & F&B / apparel / gift shops / brand events / hotel welcome.', descriptionJa: '精巧なデザイン、箔押し・UVなどの加工付き。ギフトに必須、ギフトの質を向上。。オリジナルギフト紙袋・100枚から・箔押し選択可。ウェディング・小売・イベント用。校正無料。 適用業界: ウェディング、宝飾・腕時計、茶・飲料、アパレル、ギフト、ブランドイベント、ホテル. 適合業種: 婚礼 / 宝飾時計 / お茶飲食 / アパレル / ギフトショップ / ブランドイベント / ホテル歓迎.', description_zh: '精美設計，配合燙金、UV等工藝。送禮必備，提升禮品檔次。 適配行業: 婚慶、珠寶鐘錶、茶飲食品、服裝、禮品、品牌活動、酒店迎賓. 適配行業: 婚慶/珠寶鐘錶/茶飲食品/服裝/禮品店/品牌活動/酒店迎賓.',
+    name: '禮品紙袋 | 紙袋 / 牛皮紙袋 / 手提袋', nameEn: 'Gift Bags | Paper Bags & Kraft Bags', nameJa: 'ギフト紙袋 | 紙袋 / クラフト紙袋 / ハンドル', title_zh: '禮品紙袋印刷訂製 高檔禮品袋 10個起印 燙金LOGO | 智印港',
+    description: '禮品紙袋印刷訂製，10個起印，HK$3.5起/個。棉繩緞帶手挽，燙金UV壓凹工藝，支援多尺寸客製LOGO。適合品牌活動週年慶贈品，順豐本地速遞。 適配行業: 婚慶、珠寶鐘錶、茶飲食品、服裝、禮品、品牌活動、酒店迎賓. 適配行業: 婚慶/珠寶鐘錶/茶飲食品/服裝/禮品店/品牌活動/酒店迎賓.', descriptionEn: 'Exquisite design with foil stamping, UV and other processes. Essential for gifting, elevates gift quality., quality management system. Custom printed gift bags · 10 MOQ · Foil logo option · Wedding favor, retail, event bags. Free design mockup. Best for: Wedding, Jewelry & Watches, Tea & Beverage, Apparel, Gifts, Brand events, Hotel hospitality. Best for: weddings / jewelry & watches / tea & F&B / apparel / gift shops / brand events / hotel welcome.', descriptionJa: '精巧なデザイン、箔押し・UVなどの加工付き。ギフトに必須、ギフトの質を向上。。オリジナルギフト紙袋・10枚から・箔押し選択可。ウェディング・小売・イベント用。校正無料。 適用業界: ウェディング、宝飾・腕時計、茶・飲料、アパレル、ギフト、ブランドイベント、ホテル. 適合業種: 婚礼 / 宝飾時計 / お茶飲食 / アパレル / ギフトショップ / ブランドイベント / ホテル歓迎.', description_zh: '精美設計，配合燙金、UV等工藝。送禮必備，提升禮品檔次。 適配行業: 婚慶、珠寶鐘錶、茶飲食品、服裝、禮品、品牌活動、酒店迎賓. 適配行業: 婚慶/珠寶鐘錶/茶飲食品/服裝/禮品店/品牌活動/酒店迎賓.',
     features: [
       '禮贈場景導向，工藝層次豐富',
       '可搭燙金、局部 UV、緞帶手挽',
@@ -1584,7 +1584,7 @@ export const products: Product[] = [
     weight_score: 92,
     isHot: true,
     isNew: false,
-    minQuantity: 100,
+    minQuantity: 10,
     images: ['/images/products/gift-bags.jpg'],
   imagesByLocale: {
     'zh-hk': [
@@ -1655,8 +1655,8 @@ export const products: Product[] = [
     optimizationRound: 1,
     category: 'paper-bags',
     category_slug: 'paper-bags',
-    name: '環保紙袋 | 紙袋 / 牛皮紙袋 / 手提袋', nameEn: 'Eco Paper Bags | Paper Bags & Kraft Bags', nameJa: 'エコ紙袋 | 紙袋 / クラフト紙袋 / ハンドル', title_zh: '環保紙袋印刷訂製 FSC再生認證 100個起印 | 智印港',
-    description: '環保紙袋印刷訂製 100 個起，HK$8 起/個。可選 FSC 認證牛皮紙或再生紙，大豆油墨印刷，袋底可加印認證標示。適合 ESG 品牌碳審計、減塑徵費合規。標準生產 3-5 個工作天，港九新界滿 $500 順豐免運。 適配行業: ESG認證品牌、環保美妝、有機食品、公平貿易、咖啡店、買手店、服裝品牌、禮品店.', descriptionEn: 'FSC-certified eco-friendly paper, sustainable development. Perfect for environmentally conscious brands., quality management system. 100% recycled paper · 100 MOQ · FSC-certified · Sustainable packaging for eco-conscious brands. Typical uses: ESG brands, eco beauty, organic food, fair trade, Cafés, Boutiques, Apparel, Gift shops.', descriptionJa: 'FSC認証の環境に優しい紙、持続可能な開発。環境に配慮するブランドに最適。。再生紙100%・100枚から・FSC認証。エコロジーブランド向けサステナブルパッケージ。 主な用途: ESG、エコ美容、オーガニック、フェアトレード、カフェ、ブティック、アパレル.', description_zh: 'FSC認證環保紙張，可持續發展。適合注重環保的品牌。 適配行業: ESG認證品牌、環保美妝、有機食品、公平貿易、咖啡店、買手店、服裝品牌、禮品店.',
+    name: '環保紙袋 | 紙袋 / 牛皮紙袋 / 手提袋', nameEn: 'Eco Paper Bags | Paper Bags & Kraft Bags', nameJa: 'エコ紙袋 | 紙袋 / クラフト紙袋 / ハンドル', title_zh: '環保紙袋印刷訂製 FSC再生認證 10個起印 | 智印港',
+    description: '環保紙袋印刷訂製 10 個起，HK$8 起/個。可選 FSC 認證牛皮紙或再生紙，大豆油墨印刷，袋底可加印認證標示。適合 ESG 品牌碳審計、減塑徵費合規。標準生產 3-5 個工作天，港九新界滿 $500 順豐免運。 適配行業: ESG認證品牌、環保美妝、有機食品、公平貿易、咖啡店、買手店、服裝品牌、禮品店.', descriptionEn: 'FSC-certified eco-friendly paper, sustainable development. Perfect for environmentally conscious brands., quality management system. 100% recycled paper · 10 MOQ · FSC-certified · Sustainable packaging for eco-conscious brands. Typical uses: ESG brands, eco beauty, organic food, fair trade, Cafés, Boutiques, Apparel, Gift shops.', descriptionJa: 'FSC認証の環境に優しい紙、持続可能な開発。環境に配慮するブランドに最適。。再生紙100%・10枚から・FSC認証。エコロジーブランド向けサステナブルパッケージ。 主な用途: ESG、エコ美容、オーガニック、フェアトレード、カフェ、ブティック、アパレル.', description_zh: 'FSC認證環保紙張，可持續發展。適合注重環保的品牌。 適配行業: ESG認證品牌、環保美妝、有機食品、公平貿易、咖啡店、買手店、服裝品牌、禮品店.',
     features: [
       '可選 FSC 認證與再生紙材',
       '大豆油墨與環保手挽方案',
@@ -1679,7 +1679,7 @@ export const products: Product[] = [
     weight_score: 90,
     isHot: true,
     isNew: false,
-    minQuantity: 100,
+    minQuantity: 10,
     images: ['/images/products/eco-paper-bags.jpg'],
   imagesByLocale: {
     'zh-hk': [
@@ -1778,7 +1778,7 @@ export const products: Product[] = [
     weight_score: 88,
     isHot: false,
     isNew: false,
-    minQuantity: 100,
+    minQuantity: 10,
     images: ['/images/products/handle-bags.jpg'],
   imagesByLocale: {
     'zh-hk': [
@@ -1872,7 +1872,7 @@ export const products: Product[] = [
     weight_score: 82,
     isHot: false,
     isNew: false,
-    minQuantity: 100,
+    minQuantity: 10,
     images: ['/images/products/large-bags.jpg'],
   imagesByLocale: {
     'zh-hk': [
@@ -1923,13 +1923,13 @@ export const products: Product[] = [
     category: 'flyers',
     category_slug: 'flyers',
     name: 'A4傳單印刷 | 傳單印刷 / 折頁 / A4/A5', nameEn: 'A4 Flyers | A4/A5 Flyers & Leaflets', nameJa: 'A4チラシ | A4/A5 チラシ・フライヤー', title_zh: 'A4傳單印刷 10 張起印 HK$0.3/張 雙面彩印 | 智印港',
-    description: 'A4傳單印刷訂製，10 張起印，HK$0.3起/張。157g銅版紙雙面四色印刷，免費設計打樣。適合餐廳地產活動宣傳，港九新界滿 $500 順豐免運。100 張或以上 HKT 11:00 前確認稿件可即日急件（A4 上限 200 張／A5 上限 400 張），常規訂單 3–5 個工作天。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心. 適配行業：餐飲外賣、零售精品、跨境電商、美妝護膚、教育培訓、婚慶、品牌活動。', descriptionEn: 'Standard A4 size, most common flyer format. 157g glossy paper, 4-color printing, vibrant colors., quality management system Best for: Food delivery, Real estate, Retail, Education, Events, Beauty, Community. Best for: Food & Beverage, Retail, Cross-border E-commerce, Beauty & Skincare, Education & Training, Wedding, Brand Activations.', descriptionJa: '標準A4サイズ、最も一般的なチラシ形式。157gコート紙、4色印刷、鮮やかな色彩。 適用業界: 飲食デリバリー、不動産、小売、教育、イベント、美容、コミュニティ. 適用業界：飲食・ケータリング、小売・ブティック、越境EC、美容・スキンケア、教育・研修、婚礼・冠婚葬祭、ブランドイベント。', description_zh: '標準A4尺寸，最常用的傳單印刷規格。157g銅版紙，四色印刷，色彩鮮豔。適合產品推廣、活動宣傳。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心.',
+    description: 'A4傳單印刷訂製，10 張起印，HK$0.3起/張。157g銅版紙雙面四色印刷，免費設計打樣。適合餐廳地產活動宣傳，港九新界滿 $500 順豐免運。100 張或以上 HKT 11:00 前確認稿件可即日急件（A4／A5 上限 1,000 張），常規訂單 2 個工作天。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心. 適配行業：餐飲外賣、零售精品、跨境電商、美妝護膚、教育培訓、婚慶、品牌活動。', descriptionEn: 'Standard A4 size, most common flyer format. 157g glossy paper, 4-color printing, vibrant colors., quality management system Best for: Food delivery, Real estate, Retail, Education, Events, Beauty, Community. Best for: Food & Beverage, Retail, Cross-border E-commerce, Beauty & Skincare, Education & Training, Wedding, Brand Activations.', descriptionJa: '標準A4サイズ、最も一般的なチラシ形式。157gコート紙、4色印刷、鮮やかな色彩。 適用業界: 飲食デリバリー、不動産、小売、教育、イベント、美容、コミュニティ. 適用業界：飲食・ケータリング、小売・ブティック、越境EC、美容・スキンケア、教育・研修、婚礼・冠婚葬祭、ブランドイベント。', description_zh: '標準A4尺寸，最常用的傳單印刷規格。157g銅版紙，四色印刷，色彩鮮豔。適合產品推廣、活動宣傳。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心.',
     features: [
       '【A4／A5標準尺寸】最常見派發規格，兼容性強',
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【157g–250g紙張】銅版紙或啞粉紙，挺度適中',
       '【210×297mm】香港最通用規格，派發效果佳',
-      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4 上限 200 張／A5 上限 400 張）',
+      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4／A5 上限 1,000 張）',
       '【免費刀模】標準尺寸刀模模板',
       '【覆膜選項】啞膜／光膜提升耐用性'
     ],
@@ -2004,13 +2004,13 @@ export const products: Product[] = [
     category: 'flyers',
     category_slug: 'flyers',
     name: 'A5傳單印刷 | 傳單印刷 / 折頁 / A4/A5', nameEn: 'A5 Flyers | A4/A5 Flyers & Leaflets', nameJa: 'A5チラシ | A4/A5 チラシ・フライヤー', title_zh: 'A5傳單印刷 10 張起印 雙面四色 免費設計 | 智印港',
-    description: 'A5傳單印刷訂製，10 張起印，HK$0.25 起/張。157g銅版紙雙面四色，免費設計排版。適合餐廳地產活動宣傳，港九新界滿 $500 順豐免運。100 張或以上 HKT 11:00 前確認稿件可即日急件（A4 上限 200 張／A5 上限 400 張），常規訂單 3–5 個工作天。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心. 適配行業: 餐飲外賣/零售精品/跨境電商/美妝護膚/教育培訓/婚慶/品牌活動', descriptionEn: 'A5 size, economical, perfect for mass distribution. First choice for food delivery, flash events. Best for: Food delivery, Real estate, Retail, Education, Events, Beauty, Community. Best for: Restaurants & Catering, Retail & Boutique, Cross-border E-commerce, Beauty & Skincare, Education & Training, Wedding & Events, Brand Activations', descriptionJa: 'A5サイズ、経済的、大量配布に最適。フードデリバリー、フラッシュイベントの第一選択。 適用業界: 飲食デリバリー、不動産、小売、教育、イベント、美容、コミュニティ. 適合業種: 飲食・ケータリング、小売・ブティック、越境EC、美容・スキンケア、教育・研修、婚礼・冠婚葬祭、ブランドイベント', description_zh: 'A5尺寸，經濟實惠，適合大量派發。餐飲外賣、快閃活動首選。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心. 適配行業: 餐飲外賣/零售精品/跨境電商/美妝護膚/教育培訓/婚慶/品牌活動',
+    description: 'A5傳單印刷訂製，10 張起印，HK$0.25 起/張。157g銅版紙雙面四色，免費設計排版。適合餐廳地產活動宣傳，港九新界滿 $500 順豐免運。100 張或以上 HKT 11:00 前確認稿件可即日急件（A4／A5 上限 1,000 張），常規訂單 2 個工作天。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心. 適配行業: 餐飲外賣/零售精品/跨境電商/美妝護膚/教育培訓/婚慶/品牌活動', descriptionEn: 'A5 size, economical, perfect for mass distribution. First choice for food delivery, flash events. Best for: Food delivery, Real estate, Retail, Education, Events, Beauty, Community. Best for: Restaurants & Catering, Retail & Boutique, Cross-border E-commerce, Beauty & Skincare, Education & Training, Wedding & Events, Brand Activations', descriptionJa: 'A5サイズ、経済的、大量配布に最適。フードデリバリー、フラッシュイベントの第一選択。 適用業界: 飲食デリバリー、不動産、小売、教育、イベント、美容、コミュニティ. 適合業種: 飲食・ケータリング、小売・ブティック、越境EC、美容・スキンケア、教育・研修、婚礼・冠婚葬祭、ブランドイベント', description_zh: 'A5尺寸，經濟實惠，適合大量派發。餐飲外賣、快閃活動首選。 適配行業: 餐飲外賣、房地產、零售精品、教育培訓、活動展會、美容美髮、社區中心. 適配行業: 餐飲外賣/零售精品/跨境電商/美妝護膚/教育培訓/婚慶/品牌活動',
     features: [
       '【A4／A5標準尺寸】最常見派發規格，兼容性強',
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【157g–250g紙張】銅版紙或啞粉紙，挺度適中',
       '【148×210mm】大量派發成本低40%',
-      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4 上限 200 張／A5 上限 400 張）',
+      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4／A5 上限 1,000 張）',
       '【免費刀模】標準尺寸刀模模板',
       '【覆膜選項】啞膜／光膜提升耐用性'
     ],
@@ -2092,7 +2092,7 @@ export const products: Product[] = [
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【157g–250g紙張】銅版紙或啞粉紙，挺度適中',
       '【雙面對位±0.5mm】正反圖文精準套印',
-      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4 上限 200 張／A5 上限 400 張）',
+      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4／A5 上限 1,000 張）',
       '【免費刀模】標準尺寸刀模模板',
       '【覆膜選項】啞膜／光膜提升耐用性'
     ],
@@ -2174,7 +2174,7 @@ export const products: Product[] = [
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【157g–250g紙張】銅版紙或啞粉紙，挺度適中',
       '【對摺／三摺】壓線處理，摺疊平整不反彈',
-      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4 上限 200 張／A5 上限 400 張）',
+      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4／A5 上限 1,000 張）',
       '【免費刀模】標準尺寸刀模模板',
       '【覆膜選項】啞膜／光膜提升耐用性'
     ],
@@ -2255,7 +2255,7 @@ export const products: Product[] = [
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【157g–250g紙張】銅版紙或啞粉紙，挺度適中',
       '【200g–250g厚紙】挺度高，質感厚實不捲曲',
-      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4 上限 200 張／A5 上限 400 張）',
+      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4／A5 上限 1,000 張）',
       '【免費刀模】標準尺寸刀模模板',
       '【覆膜選項】啞膜／光膜提升耐用性'
     ],
@@ -2337,7 +2337,7 @@ export const products: Product[] = [
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【157g–250g紙張】銅版紙或啞粉紙，挺度適中',
       '【FSC認證再生紙】100%再生纖維，環保形象加分',
-      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4 上限 200 張／A5 上限 400 張）',
+      '【即日急件】100 張或以上 HKT 11:00 前確認稿件可當天交付（A4／A5 上限 1,000 張）',
       '【免費刀模】標準尺寸刀模模板',
       '【環保工藝】無覆膜（環保）或水性光油'
     ],
@@ -2412,13 +2412,13 @@ export const products: Product[] = [
     category: 'flyers',
     category_slug: 'flyers',
     name: '即日傳單印刷 | 傳單印刷 / 折頁 / A4/A5', nameEn: 'Same-day Flyers | A4/A5 Flyers & Leaflets', nameJa: '即日チラシ | A4/A5 チラシ・フライヤー', title_zh: '即日傳單印刷',
-    description: '10 張起印，10–99 張數碼小批量、常規 3–5 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件，A4 上限 200 張／A5 上限 400 張）。A4／A5 雙面，128g 光／啞粉紙。', descriptionEn: 'From 10 pcs. Orders of 10–99 pieces run 3–5 business days; orders of 100 pieces or more qualify for same-day rush when artwork is confirmed by 11am HKT (A4 max 200, A5 max 400). A4/A5 double-sided on 128gsm gloss or matte.', descriptionJa: '10枚から。10〜99枚は3〜5営業日、100枚以上は11時（HKT）までにデータ確定で当日特急対応（A4上限200枚・A5上限400枚）。A4/A5両面、128gグロス/マットコート紙。', description_zh: '10 張起印，10–99 張數碼小批量、常規 3–5 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件，A4 上限 200 張／A5 上限 400 張）。A4／A5 雙面，128g 光／啞粉紙。',
+    description: '10 張起印，10–99 張數碼小批量、常規 2 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件，A4／A5 上限 1,000 張）。A4／A5 雙面，128g 光／啞粉紙。', descriptionEn: 'From 10 pcs. Orders of 10–99 pieces run 3–5 business days; orders of 100 pieces or more qualify for same-day rush when artwork is confirmed by 11am HKT (A4/A5 up to 1,000 copies). A4/A5 double-sided on 128gsm gloss or matte.', descriptionJa: '10枚から。10〜99枚は3〜5営業日、100枚以上は11時（HKT）までにデータ確定で当日特急対応（A4・A5 上限 1,000 枚）。A4/A5両面、128gグロス/マットコート紙。', description_zh: '10 張起印，10–99 張數碼小批量、常規 2 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件，A4／A5 上限 1,000 張）。A4／A5 雙面，128g 光／啞粉紙。',
     features: [
       '【A4／A5標準尺寸】最常見派發規格，兼容性強',
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【128g 光／啞粉紙】急件基準，157g／250g 可升級',
       '【HKT 11:00 截稿】100 張或以上可即日投產',
-      '【A4 上限 200 張／A5 上限 400 張】急件產能',
+      '【A4／A5 上限 1,000 張】急件產能',
       '【滿 HK$500 免費順豐】港九新界',
       '【DHL／FedEx】主要市場約 2–4 個工作天'
     ],

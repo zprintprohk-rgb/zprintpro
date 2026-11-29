@@ -337,7 +337,7 @@ export const packagingBoxesFAQs: FAQItem[] = [
     answer: {
       'zh-hk': '唔做。智印港專注紙質食品包裝——食品紙盒、食品紙袋、防油紙卡（食品級紙材可選）。膠袋同真空袋唔喺我哋服務範圍；如你需要紙質食品包裝方案，起印量按盒型而定、免費 2 小時打稿、WhatsApp 即時報價。',
       'en': 'No — we specialise in paper food packaging: food-safe paper boxes, paper bags and greaseproof paper cards (food-grade paper options). Plastic and vacuum bags are outside our scope. If you need a paper food packaging solution, the MOQ is 100 with a free 2-hour proof and an instant WhatsApp quote.',
-      'ja': 'いいえ。当社は紙製の食品パッケージ（食品用紙箱・紙袋・耐油紙カード、食品グレード素材対応）に特化しています。ビニール袋・真空パックは対応範囲外です。紙製の食品パッケージをご希望でしたら、100 個から、無料 2 時間校正、WhatsApp で即時お見積もり。',
+      'ja': 'いいえ。当社は紙製の食品パッケージ（食品用紙箱・紙袋・耐油紙カード、食品グレード素材対応）に特化しています。ビニール袋・真空パックは対応範囲外です。紙製の食品パッケージをご希望でしたら、10 個から、無料 2 時間校正、WhatsApp で即時お見積もり。',
     },
   },
   {
@@ -475,9 +475,9 @@ export const paperBagsFAQs: FAQItem[] = [
       'ja': '紙袋印刷の最小ロットはいくつからですか？',
     },
     answer: {
-      'zh-hk': '智印港提供環保紙袋、牛皮紙袋等定制服務，最低100個起訂。無論是禮品紙袋、品牌紙袋或餐飲外賣紙袋，均可小量定製。詳情請參閱《品牌包裝完全指南》。',
+      'zh-hk': '智印港提供環保紙袋、牛皮紙袋等定制服務，最低10個起訂。無論是禮品紙袋、品牌紙袋或餐飲外賣紙袋，均可小量定製。詳情請參閱《品牌包裝完全指南》。',
       'en': 'ZprintPro offers custom paper bag printing from 100 units minimum. Whether gift bags, branded shopping bags, or F&B takeaway bags, we support small orders. See our Brand Packaging Guide for details.',
-      'ja': 'ZprintProでは100個からの紙袋印刷に対応しています。ギフト袋、ブランド紙袋、飲食テイクアウト袋など、小ロットから承ります。詳しくは「ブランド包装完全ガイド」をご覧ください。',
+      'ja': 'ZprintProでは10個からの紙袋印刷に対応しています。ギフト袋、ブランド紙袋、飲食テイクアウト袋など、小ロットから承ります。詳しくは「ブランド包装完全ガイド」をご覧ください。',
     },
   },
   {
@@ -723,9 +723,9 @@ export const generalProductFAQs: FAQItem[] = [
       'ja': '印刷の最小注文数はいくつですか？',
     },
     answer: {
-      'zh-hk': '智印港大部分產品最低 50–100 個 / 本 / 張起訂，具體以產品頁報價為準。傳單、貼紙等標準件 10 張起印，交期 3–5 個工作天；即日急件需 100 張或以上並於 HKT 11:00 前確認稿件（A4 上限 200 張／A5 上限 400 張）；標準件每日 18:00 截單、順豐翌日中午前送達。大量訂單享階梯折扣，請聯絡客服獲取專屬報價。',
-      'en': 'Most ZprintPro products start from 50–100 units/copies. Specific minimums are shown on each product page. Flyers and stickers start at 10 copies with 3–5 working days production; same-day rush needs 100 copies or more with artwork confirmed before 11:00 HKT (A4 max 200 / A5 max 400); standard orders cut off at 18:00 daily for next-day noon delivery. Bulk orders enjoy tiered discounts—contact us for a custom quote.',
-      'ja': 'ZprintPro のほとんどの商品は 50〜100 個/部/枚からの最小注文です。詳細は各商品ページをご覧ください。チラシ・ステッカーは10枚から（標準納期3〜5営業日）。当日特急は100枚以上かつ11時（HKT）までにデータ確定が必要です（A4上限200枚・A5上限400枚）。標準便は毎日18時締切、翌日12時前にお届けします。大量注文は段階割引あり、お気軽にお問い合わせください。',
+      'zh-hk': '智印港大部分產品最低 50–100 個 / 本 / 張起訂，具體以產品頁報價為準。傳單、貼紙等標準件 10 張起印，交期 3–5 個工作天；即日急件需 100 張或以上並於 HKT 11:00 前確認稿件（A4／A5 上限 1,000 張）；標準件每日 18:00 截單、順豐翌日中午前送達。大量訂單享階梯折扣，請聯絡客服獲取專屬報價。',
+      'en': 'Most ZprintPro products start from 50–100 units/copies. Specific minimums are shown on each product page. Flyers and stickers start at 10 copies with 2 working days production; same-day rush needs 100 copies or more with artwork confirmed before 11:00 HKT (A4/A5 up to 1,000 copies); standard orders cut off at 18:00 daily for next-day noon delivery. Bulk orders enjoy tiered discounts—contact us for a custom quote.',
+      'ja': 'ZprintPro のほとんどの商品は 50〜100 個/部/枚からの最小注文です。詳細は各商品ページをご覧ください。チラシ・ステッカーは10枚から（標準納期2営業日）。当日特急は100枚以上かつ11時（HKT）までにデータ確定が必要です（A4・A5 上限 1,000 枚）。標準便は毎日18時締切、翌日12時前にお届けします。大量注文は段階割引あり、お気軽にお問い合わせください。',
     },
   },
   {
@@ -974,9 +974,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '即日チラシ印刷はどのくらい早い？',
       },
       answer: {
-        'zh-hk': '即日傳單 10 張起印、HK$18.4/張（10 張 HK$184）。10–99 張常規 3–5 個工作天；100 張起才入即日急件檔，須 HKT 11:00 前確認稿件（A4 上限 200 張／A5 上限 400 張）。',
-        en: 'Same-day flyers from $2.40/pc at 10 MOQ (HK$184/10). 10–99 pcs run 3–5 business days; from 100 pcs same-day production applies when artwork is confirmed by 11am HKT (A4 max 200, A5 max 400).',
-        ja: '即日チラシは10枚〜¥368〜（HK$184/10枚）。10〜99枚は3〜5営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4上限200枚・A5上限400枚）。',
+        'zh-hk': '即日傳單 10 張起印、HK$18.4/張（10 張 HK$184）。10–99 張常規 2 個工作天；100 張起才入即日急件檔，須 HKT 11:00 前確認稿件（A4／A5 上限 1,000 張）。',
+        en: 'Same-day flyers from $2.40/pc at 10 MOQ (HK$184/10). 10–99 pcs run 3–5 business days; from 100 pcs same-day production applies when artwork is confirmed by 11am HKT (A4/A5 up to 1,000 copies).',
+        ja: '即日チラシは10枚〜¥368〜（HK$184/10枚）。10〜99枚は2営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4・A5 上限 1,000 枚）。',
       },
     },
     {
@@ -1473,9 +1473,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '白カード紙袋の価格は？',
       },
       answer: {
-        'zh-hk': '白卡紙袋 100 個起印，HK$5-12/個（按尺寸與紙重）。標準 3-5 個工作天（檔案確認後）。',
+        'zh-hk': '白卡紙袋 10 個起印，HK$5-12/個（按尺寸與紙重）。標準 3-5 個工作天（檔案確認後）。',
         en: 'White card bags start at 100 MOQ, HK$5-12 per piece depending on size and paper weight. Standard production 3-5 business days after artwork approval.',
-        ja: '白カード紙袋は100個から、HK$5-12/個（サイズ・紙厚による）。標準生産3〜5営業日（データ確定後）。',
+        ja: '白カード紙袋は10個から、HK$5-12/個（サイズ・紙厚による）。標準生産3〜5営業日（データ確定後）。',
       },
     },
     {
@@ -1523,9 +1523,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: 'クラフト紙袋の価格は？',
       },
       answer: {
-        'zh-hk': '牛皮紙袋 100 個起印，HK$3-8/個（按尺寸與紙重），免費刀模。標準 3-5 個工作天（檔案確認後）。',
+        'zh-hk': '牛皮紙袋 10 個起印，HK$3-8/個（按尺寸與紙重），免費刀模。標準 3-5 個工作天（檔案確認後）。',
         en: 'Kraft paper bags start at 100 MOQ, HK$3-8 per piece depending on size and paper weight, free die-cut. Standard production 3-5 business days after artwork approval.',
-        ja: 'クラフト紙袋は100個から、HK$3-8/個（サイズ・紙厚による）、抜き型無料。標準生産3〜5営業日（データ確定後）。',
+        ja: 'クラフト紙袋は10個から、HK$3-8/個（サイズ・紙厚による）、抜き型無料。標準生産3〜5営業日（データ確定後）。',
       },
     },
     {
@@ -1573,9 +1573,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: 'エコ紙袋の価格は？',
       },
       answer: {
-        'zh-hk': '環保紙袋 100 個起印，HK$3-8/個（按尺寸與紙材）。標準 3-5 個工作天（檔案確認後）。',
+        'zh-hk': '環保紙袋 10 個起印，HK$3-8/個（按尺寸與紙材）。標準 3-5 個工作天（檔案確認後）。',
         en: 'Eco paper bags start at 100 MOQ, HK$3-8 per piece depending on size and stock. Standard production 3-5 business days after artwork approval.',
-        ja: 'エコ紙袋は100個から、HK$3-8/個（サイズ・用紙による）。標準生産3〜5営業日（データ確定後）。',
+        ja: 'エコ紙袋は10個から、HK$3-8/個（サイズ・用紙による）。標準生産3〜5営業日（データ確定後）。',
       },
     },
     {
@@ -1623,9 +1623,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: 'ギフト紙袋の価格は？',
       },
       answer: {
-        'zh-hk': '禮品紙袋 100 個起印，HK$10-20/個（按尺寸與工藝）。標準 3-5 個工作天（檔案確認後）。',
+        'zh-hk': '禮品紙袋 10 個起印，HK$10-20/個（按尺寸與工藝）。標準 3-5 個工作天（檔案確認後）。',
         en: 'Gift bags start at 100 MOQ, HK$10-20 per piece depending on size and finishing. Standard production 3-5 business days after artwork approval.',
-        ja: 'ギフト紙袋は100個から、HK$10-20/個（サイズ・加工による）。標準生産3〜5営業日（データ確定後）。',
+        ja: 'ギフト紙袋は10個から、HK$10-20/個（サイズ・加工による）。標準生産3〜5営業日（データ確定後）。',
       },
     },
     {
