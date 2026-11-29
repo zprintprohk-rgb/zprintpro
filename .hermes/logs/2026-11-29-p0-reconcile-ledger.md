@@ -73,7 +73,6 @@
 - 可借鉴的结构要点（来源：文件 §10 归纳）：竞品把「尺寸 → 材质 → 加工 → 数量阶梯 → 交期/送达区域」拆成可核对表；我方差距不在表格多少，而在**同一页内数字不一致**，故本轮优先「页内对账」而非新增表。
 
 ## 6. 部署与线上验收（2026-11-29 12:45 push → 12:52 探针）
-
 | 探针 | 结果 |
 |---|---|
 | `/en/` 内联脚本 | `Disable legacy service worker caching`=**2**，`禁用 SW 缓存`=**0**，`95fae4e`=**0** ✅ |
@@ -103,6 +102,18 @@
 | en/ja 易拉宝文章 | 探针首轮 FAIL —— **原因 = slug 不同**（en/ja 用 `roll-up-banner-printing-guide`，zh 用 `trade-show-banner-printing-guide`），非内容未生效；修正后该页正文已改，**标题** 10→1 在 commit `a9509b00`（待 push 窗口） |
 
 > 三语标题改动（en `1 MOQ` / ja `1セット` / zh `1 個`）已过门童 #27（HARD=0，当量带内），仅因 §0.25 30 min 窗口留在本地。
+
+### 6.3 Q20 线上验收（2026-11-29 13:5x，部署 `8702043` success）
+
+| 探针 | 结果 |
+|---|---|
+| `/zh-hk/about/` | `服務本地及全球客戶`=2、`十五年來`=2、`15+`=2；`1,000+` / `1000+` = **0** ✅ |
+| `/en/about/` `/ja/about/` | `Global` / `グローバル` 在场，旧数字 = **0** ✅ |
+| `/en/product/small-batch-stickers/` | `from $0.45`=6，`from $0.55` = **0** ✅ |
+| `/zh-hk/contact/`（实体不动项回归） | `大有街`=4 ✅（确认未被改动） |
+| 三语易拉宝文章 title | 仍为旧值 —— **根因：博客 title 由 `blog-posts.ts` 渲染，`blog-data/*.json` 的 title 不生效**；已在 `8b464867` 两处同改，待下一个 ≥30min 窗口上线 |
+
+> 技术要点（已入 memory）：博客标题必须 `blog-posts.ts` + `blog-data/*.json` 双改；同一文章三语 slug 可能不同（zh = `trade-show-banner-printing-guide`，en·ja = `roll-up-banner-printing-guide`）；`products.ts` 取字段须大括号配对，不能用 6000 字符窗口（会串到下一个 SKU）。
 
 ## 7. 下一步（按文件优先级）
 
