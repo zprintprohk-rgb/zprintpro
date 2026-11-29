@@ -498,7 +498,7 @@ const categorySeoData: Record<string, {
       // 9 月中前纸袋衝首页 (GSC 8/24 紙袋印刷 pos 12.23/14.77 距首页 2-5 位)
       // 2026-08-26 K3 批 1: 注入「急單 18:00 截單」+ パール/珠光
       'zh-hk': '紙袋印刷 100個起 HK$3-8/個 | 牛皮白卡環保袋 | 智印港',
-      en: 'Paper Bags 100 MOQ $1.84 | Kraft & White Card | ZprintPro',
+      en: 'Paper Bags 10 MOQ $1.84 | Kraft & White Card | ZprintPro',
       ja: '紙袋印刷 100個〜 ¥240〜 | クラフト/白カード | ZprintPro',
     },
     keywords: {
@@ -508,7 +508,7 @@ const categorySeoData: Record<string, {
     },
     descriptions: {
       // 2026-08-26 K3 §6 轨 1 CTR 修复: 起价前置 + 美妝護膚/餐廳外賣机会词 + DHL 全球 + 5 sharp hook (Free Shipping / Free Design / 100 MOQ / Made for USA / Free Proof)
-      'zh-hk': '紙袋印刷 / 印刷紙袋 / 訂做紙袋 HK$3-8/個，100 個起印。FSC 認證牛皮紙袋 + 白卡紙袋 + 精品禮品袋，免費設計打稿即日打樣。美妝護膚、餐廳外賣、服飾、婚慶、烘焙、珠寶品牌適用，港九新界滿 HK$500 免費順豐速遞，DHL 全球 2-4 天。WhatsApp 30 秒即時報價。',
+      'zh-hk': '紙袋印刷 / 印刷紙袋 / 訂做紙袋 HK$3-8/個，10 個起印。FSC 認證牛皮紙袋 + 白卡紙袋 + 精品禮品袋，免費設計打稿即日打樣。美妝護膚、餐廳外賣、服飾、婚慶、烘焙、珠寶品牌適用，港九新界滿 HK$500 免費順豐速遞，DHL 全球 2-4 天。WhatsApp 30 秒即時報價。',
       en: 'Custom paper bags from $1.84, 100 MOQ. FSC-certified kraft, white card & gift bags. Free proof in 4h, free shipping $99+, DHL 2-4 day USA.',
       ja: '紙袋印刷・オリジナル紙袋 100 個から、¥240〜。FSC 認証クラフト紙袋・白カード・ギフト袋。無料デザイン校正・型設計、最短即日発送、日本全国 DHL 2-4 日配送、沖縄・北海道対応。30 秒 AI 無料見積もり。',
     },
