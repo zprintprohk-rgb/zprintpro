@@ -129,8 +129,8 @@ const posts: Record<string, Record<string, { title: string; description: string;
     },
     'hong-kong-printing-guide': { title: 'Custom Sticker & Packaging Printing Guide for US Small Business | MOQ, Materials, FedEx Ground 5-7 Day', description: 'Complete guide to custom stickers, packaging boxes, and labels for US small business. Compare vinyl/PVC/Kraft/clear materials, 50-1000 MOQ, Free shipping over $99, FedEx Ground 5-7 day or DHL Express 2-4 day, factory-direct pricing.', date: '2024-05-20', category: 'Printing Guide', content: '' },
     'design-file-specs': {
-      title: '印刷文件設計規範：出血位、分辨率、色彩模式一次搞懂',
-      description: '從出血位設置到色彩模式轉換，這篇指南將幫助設計師和企業避免最常見的印刷文件錯誤，確保印刷成品完美無瑕。',
+      title: '印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港',
+      description: '上載前 5 分鐘自查：300 DPI、CMYK、3mm 出血、字體轉曲；附 8 項檢查清單與常見退件原因，避免重印。30 秒 AI 報價。',
       date: '2024-05-15', category: '設計技巧',
       content: '',
     },
@@ -169,7 +169,6 @@ const posts: Record<string, Record<string, { title: string; description: string;
     'paper-materials': { title: 'Paper Selection Guide: From Art Paper to Specialty Stock', description: 'Analysis of different paper characteristics.', date: '2024-03-20', category: 'Printing Techniques', content: '' },
     'eco-printing': { title: 'Eco-Friendly Printing: The Future of Sustainable Packaging', description: 'Learn about eco-friendly printing materials.', date: '2024-03-15', category: 'Industry Trends', content: '' },
     'hong-kong-printing-guide': { title: 'Hong Kong Printing Company Guide: HK Island, Kowloon & NT', description: 'Compare printing companies across Hong Kong from pricing to quality to find your ideal partner.', date: '2024-05-20', category: 'Hong Kong Local', content: '' },
-    'design-file-specs': { title: 'Print File Design Specifications: Bleed, Resolution & Color Modes', description: 'Master bleed settings, resolution requirements, and color mode conversions for perfect prints.', date: '2024-05-15', category: 'Design Tips', content: '' },
     'brand-materials-checklist': { title: 'Corporate Brand Materials Checklist: From Cards to Displays', description: 'A complete checklist of printed brand materials for startups and brand refreshes.', date: '2024-05-10', category: 'Branding', content: '' },
     'mtr-advertising-specs': { title: 'MTR Advertising Print Specs: Island, Kwun Tong & Tsuen Wan Lines', description: 'Detailed specifications and strategies for MTR advertising across Hong Kong.', date: '2024-05-05', category: 'Hong Kong Local', content: '' },
     'flyer-printing-guide': {

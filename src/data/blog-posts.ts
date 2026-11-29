@@ -389,7 +389,7 @@ const lpDesignFileSpecs: BlogPostMeta = {
   source: 'legacy',
   date: '2024-05-15',
   title: {
-    'zh-hk': '印刷文件設計規範：出血位、分辨率、色彩模式一次搞懂 | 智印港',
+    'zh-hk': '印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港',
     en: 'Print File Design Specifications | Print Guide | ZprintPro',
     ja: '印刷ファイルデザイン仕様｜香港印刷ガイド | ZprintPro',
   },

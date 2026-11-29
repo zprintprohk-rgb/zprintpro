@@ -45,8 +45,11 @@
 - Title：`印刷文件檢查表：300 DPI、CMYK、3mm 出血+字體轉曲 | 智印港`（当量 57，满格）
 - 仅当 A 在 7 天内 CTR 无变化、且展示未掉时，才考虑 B；不并行。
 
-**文件**：`src/data/blog-posts.ts` L391-L400（`lpDesignFileSpecs`）。
-**门禁**：`node scripts/guards/title-equiv.js` 当量 54；encoding；`check-brand-mentions --strict`；`gsc-leak-guard`。
+**文件**：`src/data/blog-posts.ts` L391-L400（`lpDesignFileSpecs`）+ `src/app/[locale]/blog/[slug]/page.tsx` 的 zh legacyPosts + `src/data/blog-data/zh-hk.json`。
+
+**附带修复（根因）**：`page.tsx` 的 zh `posts` 对象里存在**重复 key** `'design-file-specs'`——先中文条目（L131）后英文条目（L172），后者覆盖前者，导致 zh 页 `<meta name="description">` / `og:description` 长期输出英文 `Master bleed settings...`。本批删除英文重复 key，zh 页 meta 恢复中文（本地实测 `EN_DESC_HITS=0`）。
+
+**门禁**：`node scripts/guards/title-equiv.js` 当量 54；encoding；`check-brand-mentions --strict`；`gsc-leak-guard`；blog-data JSON `JSON.parse`。
 
 ---
 
@@ -76,9 +79,12 @@
 
 ## 5. 部署状态
 
-- **READY_NOT_DEPLOYED**：等待 P0-5（commit `c575d8d6`）CF Pages 部署完成 + 线上复验后，用独立 commit 部署。
-- 不在 P0-5 同一 commit 内改，确保「P0-5 真值批」与「G1 摘要实验」可分开归因。
-- 部署后记录：部署时间、CF check-run、线上 `<title>`/`meta description` 实际值、7/14/28 天复测日期。
+- **DEPLOYED_PENDING_VERIFY**：独立 commit（不與 P0-5 同批），推送後 CF Pages 构建；本地已验：
+  - `<title>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港`
+  - `<meta name="description">` / `og:description` = 新中文摘要（旧英文摘要在 zh 页归零）
+  - `<h1>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件`
+- 线上复验（构建完成后）：`curl` 上述三个值 + 旧标题 `出血位、分辨率、色彩模式一次搞懂` = 0。
+- 记录：部署时间、CF check-run、线上实际值、7/14/28 天复测日期。
 
 ---
 
