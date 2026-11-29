@@ -237,8 +237,12 @@
 - ja `poster-printing-price-guide` 撤 `100 以上の国と地域で 15,000 以上の顧客` 声明 → `世界各国のお客様`。
 - `zprintpro-sku-seo-data.csv` 源修 `傳單印刷印刷`×10 / `禮盒印刷印刷`×1，并按关键词列去重（消除 `傳單印刷,傳單印刷`），`csv-to-sku-seo.mjs --apply` 两次重生成（断言 A–E PASS，key 数守恒 84，`title` diff=0），`sku-seo-data.ts` `印刷印刷`=0。
 - `products.ts` alt 去 `傳單/海報/畫冊印刷印刷` ×8；移除临时渲染层 sanitizer（源已清）。
-- 本地 `tsc` 0、`next build` PASS；线上复验待构建完成后做（11 H1 `$99+`、greeting/doujin 无 24h、paper-bags 10 MOQ、place-cards 50、ja 无 15,000 顾客、A4 传单 alt 无 `印刷印刷`）。
+- 本地 `tsc` 0、`next build` PASS；**线上复验 6/6 + 11 H1 全过**（2026-11-30 05:0x）：paper-bags `10 MOQ FSC`=2／`100 MOQ`=0；greeting `Rush Available`=2／`Same Day 24h Rush`=0；doujin `Comiket 特急（報價確認）`=2／`24h 特急`=0；place-cards `50 MOQ Foil`=2／`100 MOQ`=0；ja poster `世界各国のお客様`=2／`15,000 以上の顧客`=0；A4 alt 无 `A4傳單印刷印刷`；11 个 en 品类 H1 `Free Shipping $99+` 全部命中、H1 `Free Shipping ·`=0（body 仍有旧 `Free Shipping ·` 文案，列入下一批）。
 - 注：`check-sku-csv-sync` 报 DRIFTED 是 `place-cards` TS-only 存量（非本批新增）；生成器断言 C 保留 TS-only key，且 `sku-seo-data.ts` title diff=0，故本批安全。
+
+**下一个 G1 候选卡（WAITING_WINDOW）**：`docs/2026-11-30-g1-en-small-batch-stickers-experiment-card.md`。en `small batch sticker printing`（20 imp / 0 clk / pos 6.25）单变量 title；候选 `Small Batch Sticker Printing $0.45+ | 10 Pcs | ZprintPro`（当量 56）；**等 design-file-specs 12-07 7 天读数后再部署**，不与它同窗。`small batch stickers`（63 imp / pos 14.98）为同簇 G2，分开判读。
+
+**新发现（下一批）**：11 个 en 品类 H1 已改 `$99+`，但 **body 仍有旧 `Free Shipping ·`**（banners 16 / greeting 24 / wedding 8 / doujin 4 / place-cards 4 处），来源在 category 内容/产品卡，下一批按渲染层或数据源统一。
 
 ## 7. 下一步（按文件优先级）
 
