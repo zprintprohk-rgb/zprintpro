@@ -38,6 +38,8 @@
 | 14 | 全站裸 `wa.me` 链 | 233 处引用，**213 处无预填**（blog-data 156 / buying-guides 42 / about 6 / 其他 9） | 无上下文 = 低质量询盘 | ⏳ **待批**：下一批做渲染层统一改写（blog 与 buying-guides 各一处渲染器），不逐条改内容 |
 | 15 | `src/lib/tracking.ts` | 事件类型仅 9 种，无邮件点击 | 邮件归因缺失 | ✅ **本轮新增** `email-click` + `trackEmailClick()`（additive） |
 | 16 | `src/lib/quote-tracking.ts` | WhatsApp / PDP / footer 点击**全部**写入 `quote_requests` 且 `status='new'` → 与询盘同表同状态 | 报表语义错误（点击被当询盘） | ✅ **本轮改**：仅 `source='quote-form'` 写 `status='new'`；其余写 `status='micro_click'`。**历史行不回洗**（见 §4） |
+| 17 | `Footer.tsx` `companyDesc`（三语，全站每页） | `在線文件上傳、安全結算`／`secure settlement`／`…PayPal決済を提供` | 全站级支付暗示 | ✅ **本轮改词**：改为「人工报价与确认 + 支持 4 种收款」 |
+| 18 | **全站 `72 小時全球交付／72h 出貨`** 承诺 | `layout.tsx` OG、`seo.ts`×3、`schema-extensions.ts`×2、`Footer`×3、`services/page.tsx`×8、`GeoFooterText.tsx`×3、`contact`×2 等 | 与自家 3–5 天生产/2 天传单矛盾，属**商业承诺**而非支付口径 | ⏸ **待 K3**：未擅自改；建议按品类拆分（已完成 72h 的品类保留、其余改「交期以報價確認」） |
 
 ---
 
@@ -68,10 +70,13 @@
 | 项 | 结果 |
 |---|---|
 | `npx tsc --noEmit` | **0**（与基线一致） |
-| 编码检查 | 见提交前 `check-encoding` 结果 |
-| 支付页三语残留扫描 | `線上支付`／`全程在線`／`即時到賬`／`72 小時` = 0 |
-| PDP quote-only | 链接含 `?text=` 与 `#src=pdp-quote-only&sku=…&qty=…`（线上抽样待部署后复验） |
-| 未删除项 | cart／checkout／Airwallex／`create-payment-session` **零改动** |
+| 编码／反审门童 | 提交前 PASS（Encoding / Simplified Chinese / DoD 全通过） |
+| `/zh-hk/payment-methods/` | `人工報價與確認`=4、`付款通道`=10；`線上支付`／`全程在線`／`即時到賬` = **0** ✅ |
+| `/en/payment-methods/`、`/ja/payment-methods/` | `quoted and confirmed`=4、`Payment Channels`=2、`お支払い方法`=14；`Online Channels`／`End-to-end online`／`オンライン決済` = **0** ✅（页面自身口径已清） |
+| 残余 `72h` | 来自**全站 chrome**（layout OG / Footer / GeoFooterText），非支付页正文 → 归入第 18 项待 K3 |
+| PDP quote-only 预填 | `/ja/product/doujinshi-printing/` 页面 `wa.me/8619880851334?text=` 命中 9 处 ✅ |
+| PDP 口径说明 | `/zh-hk/product/kraft-paper-bags/` 含 `線上結算尚未開通`=1 ✅ |
+| 未删除项 | cart／checkout／Airwallex／`create-payment-session` **零改动**（`git diff` 未触及） |
 
 ---
 
@@ -80,6 +85,7 @@
 1. 合格询盘定义与去重窗口（30 天建议）。
 2. `cart` / `checkout` 三条路：保留并加口径提示 / 降级为"报价车" / 下线（本轮仅保留）。
 3. `QuoteForm` 的 `15,000+ 企業`、`4.9★`、`2 小時內回覆`：撤除 / 改弱表述 / 提供证据保留。
-4. 是否批准下一批：blog + buying-guides 渲染层统一改写 213 处裸 `wa.me`（含 `#src=` 归因）。
+4. **全站 `72 小時全球交付` 承诺**（18 项）：按品类拆分或统一改「交期以报价确认」——两条路径都会影响营销口径，本轮未动。
+5. 是否批准下一批：blog + buying-guides 渲染层统一改写 213 处裸 `wa.me`（含 `#src=` 归因）。
 
 **数据来源**：`重要文件/…flywheel…md` §0；`src/app/[locale]/payment-methods/page.tsx`；`src/components/product/PdpPurchaseButtons.tsx`；`src/lib/whatsapp.ts`；`src/lib/tracking.ts`；`src/lib/quote-tracking.ts`；`supabase/migrations/008_create_quote_requests.sql`；本轮 `rg` 扫描（233 处 wa.me / 213 裸链）。
