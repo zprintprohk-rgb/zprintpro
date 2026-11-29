@@ -429,7 +429,7 @@ export function ProductPageV9({
       <section className="max-w-[1320px] mx-auto px-6 pt-2 pb-12 grid gap-11 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         {/* 2026-10-13 利是封批修复: v9 线上渲染路径原来 alt=productTitle (短名), 绕过 getProductImageAlt
             全链 GEO alt (CSV→sku-seo-data→isValidImageAlt)。改接真链, productTitle 仅作兜底。 */}
-        <GalleryV9 images={galleryImages} alt={getProductImageAlt(product, locale) || productTitle} />
+        <GalleryV9 images={galleryImages} alt={getProductImageAlt(product, locale) || productTitle} locale={locale} />
 
         <div>
           {/* 即日徽章（沿用現有 RushDeliveryBadge 文案） */}

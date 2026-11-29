@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-11-29",
   "source_window": "2026-10-14..2026-11-10",
   "source_file": "GSC数据/28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-12.xlsx",
   "measurement_scope": "all countries; query, page and country tables are not joined",
@@ -1403,6 +1403,70 @@
         "execution_status": "READY_NOT_DEPLOYED",
         "measurement_reset_after_deploy": true
       }
+    },
+    {
+      "cluster": "food-packaging-zh-hk",
+      "locale": "zh-hk",
+      "money_queries": [
+        "食品包裝印刷",
+        "食品印刷"
+      ],
+      "primary_url": "/zh-hk/blog/food-packaging-printing-guide/",
+      "search_intent": "transactional procurement: material, box type, MOQ, prepress, QC, production vs shipping",
+      "evidence_gap": "2026-11-26 query×page: blog ranks 7.9 (137 imp) and 5.9 (89 imp) for 食品包裝印刷 / 食品印刷 with 0 clicks, while PDP /product/food-boxes/ sits 14.5 / 11.4 = near-page-1 zero-click with the blog as the better-ranked URL. Content gap found 2026-11-29: H2 promised \"8 檔標準尺寸\" but listed box types with zero dimensions; no prepress checklist, no QC gates, no rework-cause table, no production-vs-shipping split.",
+      "target_slug": "food-packaging-printing-guide",
+      "action": "deep_revive_existing_article_only",
+      "status": "remeasure",
+      "last_delivered": "2026-11-29",
+      "recheck_after": "2026-12-13",
+      "source_window": "2026-10-30..2026-11-26",
+      "baseline": {
+        "食品包裝印刷": {
+          "impressions": 132,
+          "clicks": 0,
+          "position": 7.9,
+          "page_note": "blog URL; PDP same query 136 imp / pos 14.5"
+        },
+        "食品印刷": {
+          "impressions": 89,
+          "clicks": 0,
+          "position": 5.9,
+          "page_note": "blog URL; PDP same query 87 imp / pos 11.4"
+        },
+        "包裝食品 裡印": {
+          "impressions": 37,
+          "clicks": 0,
+          "position": 3.8,
+          "page_note": "blog URL; PDP 38 imp / pos 16.6"
+        }
+      },
+      "constraints": [
+        "Numbers in the article must come from products.ts food-boxes (minQuantity 100, price_range HK$2.5-18, 350g 白卡 / 400g 灰底白板, 免費刀模三結構) or pre-existing article claims; no new invented values.",
+        "Do not change title/metaDescription here - CTR/snippet work belongs to the title batch (title-v5 guard + freeze slot).",
+        "en/ja versions still fail 7 / 5 twelve-segment checks; they are a separate bounded task, not a translation of this zh-hk pass."
+      ],
+      "delivery_note": "2026-11-29 run: added box-type/structure table, 8-item prepress checklist, 5 QC gates, 5 rework causes, production-vs-shipping staging table; fixed unsupported \"8 檔標準尺寸\" heading; balanced the orphan </section>; conditionalised 3 residual aggregate-cert phrases (CT-20261113 D6); added real LinkedIn (linkedin.com/company/zprintpro) for E-E-A-T. Case section left as 情境 + 待 008 案例庫校準 (no invented metrics).",
+      "measurement_history": [
+        {
+          "date": "2026-11-29",
+          "window": "2026-10-30..2026-11-26",
+          "source": "GSC数据/gsc-query-page-28d-freshest-api-2026-11-26.csv",
+          "observation": {
+            "食品包裝印刷": {
+              "impressions": 132,
+              "clicks": 0,
+              "position": 7.9
+            },
+            "食品印刷": {
+              "impressions": 89,
+              "clicks": 0,
+              "position": 5.9
+            }
+          },
+          "action": "deep_revive_delivered (content assets + structural fix)",
+          "judgement": "Baseline captured before change; 0-click at pos 3.8-7.9 is a CTR/snippet symptom, not proof the content was weak. Fix here targets citable asset completeness; title/meta and SERP diagnosis are separate."
+        }
+      ]
     }
   ],
   "audit_notes": [

@@ -11,13 +11,18 @@ import Image from 'next/image';
 export function GalleryV9({
   images,
   alt,
+  locale = 'zh-hk',
 }: {
   images: string[];
   alt: string;
+  locale?: string;
 }) {
   const thumbs = images.slice(0, 4);
   const [idx, setIdx] = useState(0);
   const main = thumbs[idx] ?? thumbs[0];
+  // 2026-11-29 修：aria-label 原为繁中硬编码，en/ja 页面出现中文无障碍标签（locale 纯净度违规）
+  const viewLabel = (n: number) =>
+    locale === 'en' ? `View image ${n}` : locale === 'ja' ? `画像 ${n} を表示` : `查看第 ${n} 張圖片`;
 
   return (
     <div>
@@ -31,7 +36,7 @@ export function GalleryV9({
             key={t}
             type="button"
             onClick={() => setIdx(i)}
-            aria-label={`查看第 ${i + 1} 張圖片`}
+            aria-label={viewLabel(i + 1)}
             className={`relative [aspect-ratio:1/1] rounded-[10px] overflow-hidden border-2 bg-[#F3F3F3] transition-colors ${i === idx ? 'border-[#2873F5]' : 'border-[#E5E7EB] hover:border-[#C9D6F2]'}`}
           >
             <Image src={t} alt="" fill className="object-cover" unoptimized loading="lazy" sizes="180px" />
