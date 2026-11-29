@@ -244,6 +244,17 @@
 
 **新发现（下一批）**：11 个 en 品类 H1 已改 `$99+`，但 **body 仍有旧 `Free Shipping ·`**（banners 16 / greeting 24 / wedding 8 / doujin 4 / place-cards 4 处），来源在 category 内容/产品卡，下一批按渲染层或数据源统一。
 
+### 6.10 body Free Shipping 收口 + 食品包装接触口径（2026-11-30 05:1x，已 push `8bce4f51`）
+
+**body Free Shipping 根因**：不是页面数据，是 `src/lib/h1-builder.ts` 的 EN hook —— `banners: 'Free Shipping'` + `getHookEn()` 对未命中品类的 fallback `'Free Shipping'`，产品卡 alt/title 由 `buildProductH1En` 生成。已统一改 `Free Shipping $99+`；另修 `seo.ts` 3 处标题：homepage `Free Shipping $99+ · Free Proof`、flyers `+ Free Shipping $99+`、doujin 标题去掉无条件 `Free Shipping`。本地实测 categories `Free Shipping ·`=0（banners/greeting/wedding/place-cards/posters/books/doujin）。
+
+**食品包装接触口径（K3 2026-11-30 澄清）**：主要纸质产品，食品包装盒绝大部分**非直接接触**；包装纸张食品级；接触处有过膜，**BOPP 膜可直接接触食品**；**证书客户订货时才按材质提供**。已改：
+- `products-content.ts` food-boxes PDP 三语：新增「食品接觸說明」→ 多数非直接接触 / 直接接触用食品级 BOPP / 证书随订单；EN 删「boxes are food-grade for direct contact」绝对句与 `Certified Food Safety` 绝对 bullet；JA 删「食品衛生法・Food-grade 準拠」绝对句。
+- `product-faqs.ts` food-boxes 两条 FAQ 三语同步（非直接接触 / BOPP 直接接触 / 证书随订单）。
+- 未动：food packaging 深度 blog 的 222 处 FDA/GB 细节（下一批按文章级重写，需 K3 具体证书清单/适用市场）。
+
+**状态**：`tsc` 0、`next build` PASS；已 push `8bce4f51`，CF 构建中；线上复验待做（banners/doujin `Free Shipping ·`=0；food-boxes 三语含「非直接接触 / BOPP / 证书随订单」）。
+
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。
