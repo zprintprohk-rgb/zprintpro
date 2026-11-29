@@ -79,12 +79,13 @@
 
 ## 5. 部署状态
 
-- **DEPLOYED_PENDING_VERIFY**：独立 commit `bf54ae48`（不與 P0-5 同批），已 push，CF Pages 构建中；本地已验：
-  - `<title>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港`
-  - `<meta name="description">` / `og:description` = 新中文摘要（旧英文摘要在 zh 页归零）
-  - `<h1>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件`
-- 线上复验（构建完成后）：`curl` 上述三个值 + 旧标题 `出血位、分辨率、色彩模式一次搞懂` = 0。
-- 记录：部署时间、CF check-run、线上实际值、7/14/28 天复测日期。
+- **DEPLOYED_VERIFIED**：独立 commit `bf54ae48`（不與 P0-5 同批），已 push 并线上复验：
+  - `<title>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港`（命中）
+  - `<meta name="description">` / `og:description` = 新中文摘要（命中 6）
+  - 旧标题 `出血位、分辨率、色彩模式一次搞懂` = **0**；旧英文摘要 `Master bleed settings` = **0**
+  - `<h1>` = 新标题（去品牌后缀）
+- **T0 = 2026-11-30**；复测：**2026-12-07（7d）/ 2026-12-14（14d）/ 2026-12-28（28d）**。
+- en/ja 同 slug 未动（en `Print File Design Specifications`、ja `印刷ファイルデザイン仕様` 原样）。
 
 ---
 
