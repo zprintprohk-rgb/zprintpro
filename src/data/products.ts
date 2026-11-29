@@ -979,7 +979,7 @@ export const products: Product[] = [
     },
     price_range: 'HK$38-120/A4',
     basePrice: 38,
-    basePrice_en: 0.55,
+    basePrice_en: 0.45,
     basePrice_ja: 69,
     weight_score: 90,
     isHot: true,

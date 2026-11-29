@@ -44,11 +44,11 @@ const translations = {
     storyTitle: '品牌故事',
     story: `智印港 為香港領先的綜合性印刷服務提供商，專注於為企業、教育機構及個人提供高品質、定制化的印刷解決方案。我們憑藉先進工藝、多元材質與智能技術，覆蓋商務、宣傳、包裝、教育等全場景需求，助力客戶高效傳遞品牌價值，提升市場競爭力。
 
-以「智印未來」為願景，我們通過智能化生產流程、個性化定制與環保材質，為客戶打造差異化、高質感的印刷品，全面提升品牌形象與市場競爭力。十五年來，從商務印品到創意包裝，從校園刊物到企業年報，我們已累計服務超過1000家本地及全球客戶，成為香港企業及機構可信賴的印刷合作夥伴。`,
+以「智印未來」為願景，我們通過智能化生產流程、個性化定制與環保材質，為客戶打造差異化、高質感的印刷品，全面提升品牌形象與市場競爭力。十五年來，從商務印品到創意包裝，從校園刊物到企業年報，我們已服務本地及全球客戶，成為香港企業及機構可信賴的印刷合作夥伴。`,
     advantageTitle: '核心優勢',
     advantages: [
       { title: '品質保證', desc: 'FSC 認證 · 進口四色柯式 + 數碼印刷 + 6 道工序實拍 ([查看工序流 ↓](#factory)) · ICC 色彩管理 Delta E ≤3 · 全球企業客戶信賴。' },
-      { title: '快速交付', desc: '數碼印刷 24h · 柯式印刷 3–5 天 · 順豐本地當日 + DHL/FedEx 全球 2-4 天 · 緊急訂單專人跟進 · 1,000+ 訂單累計 · [WhatsApp 即時查詢 📲](https://wa.me/8619880851334) · [聯絡我們](/contact/) · [查看服務承諾 SLA 適用條款](/zh-hk/faq/)' },
+      { title: '快速交付', desc: '數碼印刷 24h · 柯式印刷 3–5 天 · 順豐本地當日 + DHL/FedEx 全球 2-4 天 · 緊急訂單專人跟進 · 全球訂單累計 · [WhatsApp 即時查詢 📲](https://wa.me/8619880851334) · [聯絡我們](/contact/) · [查看服務承諾 SLA 適用條款](/zh-hk/faq/)' },
       { title: '專業服務', desc: '免費設計諮詢、免費刀模設計、免費色彩校樣。專屬客戶經理一對一跟進，從報價到交付全程無憂。' },
     ],
     teamTitle: '專業團隊',
@@ -63,8 +63,8 @@ const translations = {
       { name: 'FSC 認證', desc: '森林管理委員會認證，環保紙張可追溯來源' },
       { name: '大豆油墨', desc: '採用環保大豆油墨，VOC排放低於行業標準50%' },
     ],
-    stats: { clients: '1000+', years: '15+', products: '79', satisfaction: '98%' },
-    statsLabels: { clients: '累計客戶', years: '行業經驗', products: 'SKU產品', satisfaction: '客戶滿意度' },    processTitle: '印刷流程',
+    stats: { clients: '全球', years: '15+', products: '79', satisfaction: '98%' },
+    statsLabels: { clients: '服務客戶', years: '行業經驗', products: 'SKU產品', satisfaction: '客戶滿意度' },    processTitle: '印刷流程',
 
     processSubtitle: '5 步標準流程，從上傳檔案到全球送達',
 
@@ -219,7 +219,7 @@ Our vision is "Smarter Printing, Brighter Future." Through intelligent productio
       { name: 'FSC Certified', desc: 'Forest Stewardship Council certified, eco paper with traceable sources' },
       { name: 'Soy-based Inks', desc: 'Environmentally friendly soy inks with 50% lower VOC emissions' },
     ],
-    stats: { clients: '1000+', years: '15+', products: '79', satisfaction: '98%' },
+    stats: { clients: 'Global', years: '15+', products: '79', satisfaction: '98%' },
     statsLabels: { clients: 'Clients Served', years: 'Years Experience', products: 'SKU Products', satisfaction: 'Satisfaction Rate' },
     processTitle: 'Our Production Process',
 
@@ -354,8 +354,8 @@ Our vision is "Smarter Printing, Brighter Future." Through intelligent productio
 「智印未来」（より賢いな印刷、より明るい未来）をビジョンに、智能化された生産プロセス、フルオーダーメイド、エコ素材を通じて、他にない高品質な印刷物でブランドイメージと市場競争力を高めます。創立から多年、1000社以上のお客様にサービスを提供し、東京・大阪・名古屋など日本全国、ならびにアジア・米国・欧州・オーストラリアへの迅速配送で、グローバル規模の印刷パートナーとして信頼を集めてまいりました。`,
     advantageTitle: '核心強み',
     advantages: [
-      { title: '品質保証', desc: 'FSC 認証 · 輸入四色オフセット + デジタル印刷 + 6 工程実写 ([工程フローを見る ↓](#factory)) · ICC カラーマネジメント Delta E ≤3 · 1,000+ 法人顧客。' },
-      { title: '迅速な納品', desc: 'デジタル 24h · オフセット 3-5 日 · DHL/FedEx 世界 2-4 日直送 · 50+ ヶ国対応 · 1,000+ 注文実績 · [WhatsApp で即時お問合せ 📲](https://wa.me/8619880851334) · [SLA適用条件を見る](/ja/faq/)' },
+      { title: '品質保証', desc: 'FSC 認証 · 輸入四色オフセット + デジタル印刷 + 6 工程実写 ([工程フローを見る ↓](#factory)) · ICC カラーマネジメント Delta E ≤3 · グローバル法人顧客。' },
+      { title: '迅速な納品', desc: 'デジタル 24h · オフセット 3-5 日 · DHL/FedEx 世界 2-4 日直送 · 50+ ヶ国対応 · グローバル注文実績 · [WhatsApp で即時お問合せ 📲](https://wa.me/8619880851334) · [SLA適用条件を見る](/ja/faq/)' },
       { title: '専門的なサービス', desc: '無料デザイン相談、無料型抜き設計、無料カラープルーフ。専任のアカウントマネージャーが見積もりから納品までワンストップでサポートします。' },
     ],
     teamTitle: '専門チーム',
@@ -370,8 +370,8 @@ Our vision is "Smarter Printing, Brighter Future." Through intelligent productio
       { name: 'FSC 認証', desc: '森林管理協議会認証。環境配慮型紙の溯源が可能。' },
       { name: '大豆インク', desc: '環境配慮型大豆インクを採用。VOC排出量は業界標準の50%以下。' },
     ],
-    stats: { clients: '1000+', years: '15+', products: '79', satisfaction: '98%' },
-    statsLabels: { clients: '累計顧客', years: '業界経験', products: 'SKU製品', satisfaction: '顧客満足度' },
+    stats: { clients: 'グローバル', years: '15+', products: '79', satisfaction: '98%' },
+    statsLabels: { clients: 'サービス顧客', years: '業界経験', products: 'SKU製品', satisfaction: '顧客満足度' },
     processTitle: '印刷の流れ',
 
     processSubtitle: 'アップロードから世界配送まで 5 ステップ標準フロー',
