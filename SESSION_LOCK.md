@@ -1,4 +1,116 @@
+## ✅ 已釋放 — 2026-11-29 13:05 人手會話（ZP-blog-deepfix 首輪：food-packaging-printing-guide 深度復活）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | DSH 主會話（K3 授權「第一次執行」手動首跑，非定時車道） |
+| **意圖** | 復活 zh-hk ood-packaging-printing-guide：補一手資產（盒型/尺寸表、印前檢查表、QC 五關、返工原因、生產→運輸分段）、修 12 段 FAIL 2 項（案例位/ LinkedIn）、清認證口徑殘留、修孤兒 </section> |
+| **寫入範圍** | src/data/blog-data/zh-hk.json（僅 food-packaging-printing-guide 一篇）；.hermes/cron-prompts/blog-money-keyword-queue.json（新增 remeasure 書籤）；.hermes/logs/2026-11-29-ZP-blog-deepfix.md |
+| **不碰** | en/ja blog-data、title/meta 字段、其他車道文件、3 個 peer 未提交的 category-*.ts / product-specs-i18n.ts |
+| **預計時長** | 60-90 min |
+| **前置檢查** | lane.lock 無鎖（2026-11-29 12:39 查）；peer src 最後寫入 2026-11-28 18:22（>15h 靜默）；git status --porcelain -- src/ 僅 3 個 M 檔、無 MM、無 staged 刪除 → 雙條件滿足 |
+| **釋放條件** | 報告落盤 + 本地 commit 後，由本會話在其後追加「✅ 已釋放」行 |
+| **實際釋放** | 2026-11-29 13:05 已釋放。交付 commit `7ae8271d`（zh-hk.json 單篇復寫 + blog queue 書籤 + 報告）；**未 push**（commit 內含 peer 4 檔誤捆，需 peer 或人先行確認）。報告 `.hermes/logs/2026-11-29-ZP-blog-deepfix.md`。寫入期間發現 peer 於 12:40-12:41 活躍（v9 組件／sku-seo-data），條件②在寫入中失效但兩者改動面不重疊，peer 改動完整保留 |
 # SESSION_LOCK — 并发会话写锁（看门狗文件）
+
+## ✅ 已释放 — 2026-11-28 16:4x Kimi Work 人手会话（批 Q17：blog 層驗真 48h/FSC/免運承諾真值化，K3 16:17 批准）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~16:40 持有，lane.lock 無鎖已檢） |
+| **K3 拍板** | 2026-11-28 16:17「下一步建議：執行 Q17 blog 層驗真批（48h/FSC/免運聲明 ~40 處逐條對 products.ts 驗真）…你說 OK 就開工」 |
+| **真值 SSoT** | quote-engine/shipping.ts：港九新界滿 HK$500 順豐免運（非無條件）；美國滿 US$99（HK$775，2026-07-18 K3 拍板）；HK 本地順豐 standard 1-2 天；products.ts 僅 4 SKU 有 turnaround 字段（5-7 工作天），**無任何 SKU 有 48h 交期**；FSC 真值僅牛皮紙袋+環保紙袋 2 SKU |
+| **交付结果** | 主批 commit `ec714edf`（5 文件 +120/−120）+ **補漏批** `550b312b`（2 文件 +12/−12，meta 描述層：首驗發現 blog-data 外第二戰場——blog/[slug]/page.tsx fallback meta 3 處 + blog-posts.ts ja meta 8 處「全国送料無料」/48h，已同口徑清掃，線上驗證歸零）。**zh-hk.json**：FSC boilerplate 11 處+散點 24 處改「指定品項可選」；免運 31 處補「滿 HK$500」門檻（含 22 處「順豐本地港九新界免運」）；48h 6 處改條件句（畫冊限簡單裝訂少量/教科書需商議產能/海報視乎倉期）。**en.json**：「4-day USA production」×2 →「for US orders」（實體真值深圳平湖廠房）；免運補 over $99 門檻 3 處；海報 24-48h 加 subject to capacity。**ja.json**：「全国送料無料」**59 處** →「全国配送対応（送料は見積時確認）」；FSC boilerplate 9 處+散點；48h 月曆/畫冊/海報條件句。**blog-posts.ts** 12 處、**buying-guides.ts** 2 處。保留：已帶門檻/附加費/產能條件/教育語境/紙袋類真 FSC 語境。JSON 三語校驗通過、tsc 0、content-guard red=0、品牌 0、編碼全過。線上驗證：textbook 48h 條件句 / certificate FSC 指定品項 / ja catalog 送料見積 / meta 全國送料無料歸零——全部 ✓。日誌：`.hermes/logs/2026-11-28-q17-blog-layer-truth-batch.md` |
+| **欠账留批** | ① **sku-seo-data.ts 日本免運 31 處 + products-content.ts 75 處免運 + product-faqs.ts 16 處 + 組件層**——PDP/SEO 層同款承諾，口徑已定（日本免運無真值→見積確認；HK 滿 $500；US 滿 US$99），建議 Q18 批處理，等 K3 一句話開工；② sku-seo-data.ts 另有「15年以上の印刷実績」無來源年限×N 處，可併入 Q18；③ pillar 正文存量大數字（Q16 留批）待 K3；④ ja 「会」策略黑話 1 處存量（門童 yellow）；⑤ cluster-content.ts 死文件刪除（P17 留批）。 |
+
+## ✅ 已释放 — 2026-11-28 15:5x Kimi Work 人手会话（批 P17：支柱頁拆通配 301 回歸 /guide/ 200，K3 15:51 拍板選項 a）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~15:55 持有） |
+| **K3 拍板** | 2026-11-28 15:51「拍板選項 (a) 拆通配 301，3 支柱 + 9 集群回歸 /guide/ 200（需同步 sitemap、內鏈、GSC 重新提交），說 OK 我連 sitemap/內鏈/GSC 一起做完一次 push 上線」 |
+| **交付结果** | ① next.config.js：刪 PILLAR_GHOST_301×2 對 + 刪 /guide/:slug+ 通配 301；新增 9 集群 /blog/<slug>→/guide/<slug>/ 301（程序抽 pillar-content.ts 真值，勿手搓）；裸 /guide→/blog 保留；GHOST_BLOG_301/SKU_CUT_301 未動。② guide/[slug]/page.tsx：新增 9 集群渲染（content /{locale}/ 替換、canonical=/guide/、breadcrumb 含支柱父級、集群卡內鏈→/guide/）；generateStaticParams 3+9=12；**刪除硬編碼 pillarQuotations 偽統計塊**（Q16 殘留毒源，防進 schema）。③ blog/[slug]/page.tsx：allSlugs 移除 9 集群（不再生成靜態頁，防雙 URL 重複內容；config 301 先行攔截，getPostData 集群分支留死代碼兜底）。④ generate-sitemap.js：12 /guide/ slug × 3 語 = 36 條收錄（博客 sitemap 減 27 條集群），已重跑 735 URL。⑤ blog-data 三語 JSON 內鏈 blog/flyer-sizes-compared→guide/（3 文件各 1 處）。⑥ cluster-content.ts（舊元數據死文件，全倉零 import）未動，僅記錄。tsc 0 / content-guard red=0 exit0 / 品牌 0 / 編碼 12 文件全過。commit `51e33bf8` 已 push（`ef6b4a1c..51e33bf8`）。詳見 `.hermes/logs/2026-11-28-p17-guide-301-restore.md` |
+| **欠账留批** | ① 線上驗證窗：push 後 ~240s 驗 3 支柱 + ≥2 集群 /guide/ 200、/blog/<cluster> 301 鏈、canonical；CF 邊緣緩存滯後需 5-8 分鐘。② /blog/sticker-guide/ legacy 博文與支柱 /guide/sticker-guide/ 關鍵詞重疊（兩頁並存），是否合併待 K3。③ GSC：36 條新 /guide/ URL 舊站點地圖重爬觀察窗 7/14 天（展示/點擊基線）。④ blog 層驗真批（Q17 候選，欠賬沿用 Q16 清單）。⑤ pillar 存量 shadow 大數字待 K3 裁決。 |
+
+## ✅ 已释放 — 2026-11-28 14:0x Kimi Work 人手会话（批 Q16：pillar-content 無來源數字批，86 操作）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~13:50 持有） |
+| **K3 拍板** | 2026-11-28 11:33「把门童标记的 4,700/400,000/25,000/68%/500家/95% 等数字全部撤下或改描述性文案，一个 push 上线」 |
+| **释放结果** | pillar-content.ts 單文件 86 操作：45 引用塊真值化（刪 24 偽 cite / 重寫 21 去數字）+ 正文 26 處描述性化 + 色彩集群 12 處（含 ja 簡體「婴」→ ベビー，門童 red 硬拦項）+ 「即日取貨」×6 → 順豐送貨上門 + 觀塘倉庫 ×3 → 深圳平湖廠房。tsc 0 / 門童 red=0 / 品牌 0；殘留 29 項歸零斷言全過。commit `10c162be` 已 push（`3c27ce43..10c162be`，今日第 14 次 push）。線上驗證：**集群 6 個已真實上線**（/blog/<slug>/，回購意願在線/觀塘歸零）；**3 支柱頁線上不可達**——next.config.js 2026-07-15 通配 301 把全部 /guide/* 送 /blog/*（本次驗證發現的存量架構問題，非 Q16 引入，待 K3 拍板）。詳見 `.hermes/logs/2026-11-28-q16-pillar-no-source-numbers.md` |
+| **欠账留批** | 🔴 **新增 P0 待拍板**：支柱頁 301 斷路——(a) 拆通配讓支柱回歸 /guide/ 200 + sitemap/內鏈/GSC 同步；(b) 維持現狀；(c) 支柱內容合併進 blog 後停用 pillar 路由。① blog 層驗真（48h/FSC/「順豐免運費」~40 處 + 95% 準時承諾句，建議 Q17）；② ja 殘留 48h 鏡像；③「自取」類與 P0-ENTITY-001 實體拍板捆綁；④ csv-to-sku-seo.mjs 吞 place-cards 註釋待修；⑤ disposable-menus 孤兒塊；⑥婚慶簇反向鏈路 GSC 觀察窗；⑦ pillar 存量 shadow 大數字（1,000+ 張/5,000 張/10,000/16,000——正文工藝語境，待 K3 決定是否描述性化）。 |
+
+## ✅ 已释放 — 2026-11-28 13:4x Kimi Work 人手会话（批 Q14d：港鐵站第二輪殘留 ×5 + pillar 虛構數據）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~13:15 持有） |
+| **K3 拍板** | 同 Q14c（11:04「全部去掉」）——線上驗收發現 product-faqs ×5 + pillar-content 貼紙指南殘留 |
+| **释放结果** | product-faqs：未滿額港鐵站交收→運費以報價確認 ×4、貼紙即日取 FAQ→順豐上門 ×1。pillar-content 貼紙指南：虛構 blockquote（觀塘生產基地/96.8%/4.2h/28 站點）→ 深圳平湖廠房+兩檔 24h；觀塘工廠自取流程 → 順豐上門滿 $500 免運。commit `3c27ce43` 已 push（`0745cf41..3c27ce43`，今日第 13 次 push），tsc/門童全綠。 |
+| **欠账留批** | pillar-content 貼紙指南殘留無來源數據（4,700 初創/400,000/25,000/68%·22% 佔比/500 家品牌/95% 準時率——門童 shadow 已標）；blog 層驗真；ja 48h 鏡像；自取類捆綁 P0-ENTITY；csv-to-sku-seo.mjs 吞註釋待修。 |
+
+## ✅ 已释放 — 2026-11-28 13:0x Kimi Work 人手会话（批 Q14c+Q15：港鐵站撤下 8 處 + 運營聲明驗真 26 處）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~12:40 持有） |
+| **K3 拍板** | 2026-11-28 11:04「港鐵站交收沒有這個，全部去掉，也沒有上門取貨的急件服務」+ 驗真批 echo 批准 |
+| **释放结果** | Q14c：港鐵站交收全站撤下 ×8（rush-data/RushHero/RushDeliveryFAQ×3/RushDeliveryGrid×3語/page.tsx JSON-LD×2），速遞費 HK$50/80 無來源→以報價確認。Q15：免運統一為「滿 $500 順豐免運」（SSoT=products.ts L1659）×4；48 小時交期無字段真值→以報價確認 ×15；FSC 強聲明→可選口徑 ×5；30% 加急費 ×2；FAQ「即日適用大部分 SKU」矛盾修正。CSV 源頭同步 + regen（生成器吞 place-cards 註釋已恢復並標記待修）。tsc 0 / 門童 0 red；commit `0745cf41` 已 push（`541f35c8..0745cf41`，今日第 12 次 push）。詳見 `.hermes/logs/2026-11-28-q14c-q15-mtr-removal-ops-truth.md`。 |
+| **欠账留批** | ① blog 層驗真（48h/FSC/順豐免運費 ~40 處 + 95% 準時承諾句）；② ja 殘留 48h 鏡像；③「自取」類與 P0-ENTITY-001 實體拍板捆綁；④ csv-to-sku-seo.mjs 吞註釋待修；⑤ disposable-menus 孤兒塊；⑥婚慶簇反向鏈路 GSC 觀察窗。 |
+
+## ✅ 已释放 — 2026-11-28 12:3x Kimi Work 人手会话（批 Q14：引擎工藝價同步 + 即日雙檔 24 小時口徑）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~12:00 持有） |
+| **K3 拍板** | 2026-11-28 10:54「同步新價，都說得很明確了」+「即日肯定要保留，但也要增加 24 小時送……給到最優方案」 |
+| **释放结果** | ① **引擎 FINISHING_COSTS 同步**：spot-uv 80→300 / 啞膜·光膜 50→150 / 圓角 30→50 / 新增 die-cut 檔 200 起（暫無公式消費，供將來接線）；燙金 300 / 擊凸 400 維持。煙霧測試 7 工藝起步價與頁面標籤 100% 對齊（300/300/400/50/150/150/200）。② **即日雙檔口徑**：rush 頁 FAQ+JSON-LD+AEO 三語 + a1 直答塊統一為「兩檔急件，24 小時內送到」（100 張+ 傳單 11:00 前即日取 / 18:00 截單翌日中午前=18h 內），保留「即日」大詞；順帶修復 JSON-LD 與可見 FAQ 原文不一致（順豐速遞上門 vs 港鐵站交收）。rush 頁 title/meta（K3 卡 grep 釘死）不動。驗證 tsc 0 / 門童 0 red；commit `541f35c8` 已 push（`fdfec49f..541f35c8`，今日第 11 次 push）。詳見 `.hermes/logs/2026-11-28-q14-engine-price-sync-and-rush-24h.md`。 |
+| **欠账留批** | ① 引擎 die-cut 檔待將來公式接線；② **運營聲明驗真批**（免運/FSC/畫冊·學校·畢業冊 48h）——下批執行；③ disposable-menus 孤兒塊；④婚慶簇反向鏈路 GSC 觀察窗。 |
+
+## ✅ 已释放 — 2026-11-28 11:5x Kimi Work 人手会话（批 Q13：P0-RUSH-002 即日/交期口徑統一 16 處）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~11:40 持有） |
+| **K3 拍板** | 2026-11-28 10:31「按 2026-11-28-three-site-homepage-flywheel 文件 按優先級順序 繼續下一步 的最優推薦方案執行」（引擎同步維持雙軌=不動實際報價，屬經營決策不擅自執行） |
+| **释放结果** | SSoT = 即日傳單 SKU（100 張+ HKT 11:00 前確認稿件可即日，A4≤200/A5≤400，常規 3–5 工作天）。16 處收斂：A4/A5 傳單 zh「48小時交貨」（無來源）→ SSoT 條件句 ×2；傳單 features 無條件【即日可取】→ 條件化 ×6；內容塊「4 小時取件」（全站無來源）→ 當天交付口徑 ×5；ja 1〜50 枚 / 500 枚未満當日仕上げ（閾值矛盾）→ 100 枚+ ×2；FAQ 急件收費「4 小時取件加收 HK$80–150」（無引擎來源）→ 以報價確認 ×1。**Q13b 派生層同步**（`fdfec49f`）：CSV 源頭 a4/a5-flyers description 對齊 → csv-to-sku-seo regen 83 塊，期間生成器誤吞 place-cards K3 註釋已恢復；線上實測舊 meta=0、新口徑全生效。驗證 tsc 0 / encoding 0 / brand PASS / content-guard 0 red / 門童 0 red。詳見 `.hermes/logs/2026-11-28-q13-rush-sla-truth-batch.md`。 |
+| **欠账留批** | ① K3 決策：rush 服務頁兩層模型標注（即日取 11:00 vs 翌日達 18:00，頁面標題「即日」一詞易混淆）+ ProductPageV9「1-5 張最快即日」閾值與 SSoT 矛盾；② 引擎 FINISHING_COSTS 與標籤價不一致；③ 運營聲明驗真批（免運/FSC/畫冊·學校·畢業冊 48 小時聲明）；④ disposable-menus 孤兒塊；⑤ 婚慶簇反向鏈路 GSC 觀察窗。 |
+
+## ✅ 已释放 — 2026-11-28 11:3x Kimi Work 人手会话（批 Q12：K3 新價重標 62 格 + MOQ/Turnaround 验真 54 格）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~10:20 持有） |
+| **K3 拍板** | 2026-11-28 10:15「Spot UV / 覆膜 / 圓角 / 模切 → HK$300 / 150 / 50 / 200 起，這個值重新定，以後全部按這個價標」+ 同條批准 MOQ/Turnaround 驗真批（09:13 授權可立即上線） |
+| **释放结果** | ① **Q12a**（commit `fb010b0e`）：62 格重標 — Spot UV `HK$300 起` / 覆膜 `HK$150 起` / 圓角 `HK$50 起` / 模切 `HK$200 起`（燙金 300 / 擊凸 400 維持 Q11），組合=新值求和（箔+UV 600 起 / UV+擊凸 700 起 / 覆膜+UV 450 起 / 覆膜+箔 450 起 / 覆膜+擊凸 550 起 / 圓角+UV 350 起 / 圓角+箔 350 起）。**只重標顯示格（products-content.ts），引擎 FINISHING_COSTS 未動** — 引擎 spot-uv 實算 HK$80 起 vs 標籤 HK$300 起存在矛盾，列 K3 決策項。② **Q12b**（commit `05e00db2`）：17 塊 en 表 54 格驗真 — MOQ 對齊 products.ts SSoT（紅包 Custom 200→**100** ×12 格 / 日曆 50·25→**1** ×7 格 / 菜單 50·100→**10** ×8 格）；Turnaround `3-5 days`/`5-7 days`/`7-10 business days` 全無 products.ts 字段真值（全站僅 4 SKU 有 turnaround 字段）→ `Confirmed at quote` ×27 格（§0.23 不編造天數）。日曆 50→1 方向證據：zh 正文自述「1 本起印，適合打樣；50 本以上設批量檔」→ field=1 為真值、50 為批量檔門檻。FAQ 手風琴答案已是條件句（"confirmed at quote"）無需動。驗證 tsc 0 / encoding 0 / brand-mentions PASS / content-guard 0 red / 門童 0 red，兩批均已 push（`baba15d6..fb010b0e` / `fb010b0e..05e00db2`）。詳見 `.hermes/logs/2026-11-28-q12-price-and-moq-truth-batch.md`。 |
+| **欠账留批** | ① **引擎 FINISHING_COSTS 與標籤價不一致**（spot-uv 引擎 80 vs 標籤 300 等）——K3 拍板是否同步引擎計算價（動引擎=改實際報價，經營決策）；② 引擎 FINISHING_COSTS Record 缺 `die-cut` 項（模切價僅頭部文檔，未參與 calculateFinishingCost）；③ `disposable-menus` 內容塊無對應產品=孤兒（客戶不可見，建議下批刪或掛產品）；④ 運營聲明（MOQ/48h/FSC/免運門檻）逐條對 products.ts 驗真——本批只驗了 17 塊表格；⑤ 婚慶簇反向鏈路（指南 blog → place-cards PDP）留 GSC 觀察窗後做。 |
+
+## ✅ 已释放 — 2026-11-28 11:0x Kimi Work 人手会话（批 Q11：全站價格符號系統真值化 161 格）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~10:00 持有） |
+| **K3 拍板** | 2026-11-28 09:59「OK 就开工」（09:13 授權可立即上線） |
+| **释放结果** | `products-content.ts` 161 格 `$`/`$$`/`$$$` 價位符號（30 塊 × en/ja）→ 報價引擎真值或以報價為準：燙金 `HK$300 起`（150 起步+鋅版 150）/ 擊凸 `HK$400 起` / spot-UV `HK$80 起` / 覆膜 `HK$50 起` / 圓角 `HK$30 起` / 模切 `HK$100 起`（finishings.ts 頭部文檔），組合=各工藝最小值之和（箔+UV 380 起）；**58+13 格無引擎真值**（VOID/可變 QR/手挽/磁吸/Unit Price 分檔等）改 `At quote`/`見積り確認`/`以報價為準`（§0.23 不編造）。**發現問題比原報告大**：原報告稱「`$$` 殘留」，實為 161 格的相對價位符號系統，且 18 格佔據 **Unit Price 列**（無來源「價格」直接違反 §0.23）。驗證 tsc 0 / encoding 0 / brand-mentions PASS / content-guard 0；commit `baba15d6` 已 push（`b2e77b7a..baba15d6`），線上實測 en/ja 多頁 0 殘留、真值/以報價為準全部生效。詳見 `.hermes/logs/2026-11-28-price-symbol-truth-batch-q11.md`。 |
+| **欠账留批** | ① 同表 MOQ/Turnaround 列逐條驗真（如菜單 50 / 3-5 days 未對 products.ts）；② 運營聲明逐條驗真；③ 引擎模切價入 FINISHING_COSTS Record（現僅頭部文檔，未參與 calculateFinishingCost）。 |
+
+## ✅ 已释放 — 2026-11-28 10:3x Kimi Work 人手会话（批 Q10：place-cards 三語內容批 + FAQ 掛載）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~09:50 持有） |
+| **K3 拍板** | 2026-11-28 09:48「OK 就开工」（09:13 授權可立即上線） |
+| **释放结果** | ① `sku-seo-data.ts` place-cards 三語 body 落地（採購證據型：材質 300g 三款紙 / 尺寸 A6·A5 對摺·站立式 / 工藝燙金·壓紋·模切 / 價格 HK$2-9 張 50 起 / US$0.26 / ¥39 全回 PC-101 真值，數字審計全過）；② 內鏈閉環：喜帖 PDP（承接分工句）+ 枱卡指南 blog × 三語；③ `product-faqs.ts` 掛 `skuMoneyFAQs['place-cards']` 帶錢問答 ×3（AEO 首句直答，交收時效以報價確認為準，無檔期承諾）+ 註冊 `placeCardsFAQs`（修復原誤回退 educational FAQ = §5.1 承接錯位）；④ 驗證 tsc 0 / encoding 0 / brand-mentions PASS / content-guard 0；commit `b2e77b7a` 已 push（`ad93fb14..b2e77b7a`），線上三語實測 body+FAQ 手風琴+內鏈+FAQPage schema 全部生效。詳見 `.hermes/logs/2026-11-28-place-cards-content-batch-q10.md`。 |
+| **欠账留批** | ① foil-stickers 等 `$$` 佔位符加價表殘留；② MOQ/48h/FSC 運營聲明逐條驗真；③ 婚慶簇下一主承接動作（指南 blog × PDP 雙向鏈路 GSC 觀察窗）。 |
+
+## ✅ 已释放 — 2026-11-28 10:0x Kimi Work 人手会话（批 Q9：place-cards 三語 title/SEO 條目補位）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（锁自 ~09:30 持有） |
+| **K3 拍板** | 2026-11-28 09:28「按 apply-title-batch 安全路径给 place-cards 补一条过 50-57 校验的三语 title 批，你说 OK 就执行」+ 09:13「可立即上线」 |
+| **释放结果** | `sku-seo-data.ts` 新增 `place-cards` 條目（84=83+1）：三語 title/description/h1/keywords/imageAlt。title 當量 zh-hk **57** / en **56** / ja **52** 全過 50-57；數字全回 PC-101 真值（MOQ 50 / basePrice 2 / 0.26 / 39）；四道閘門+無來源數字獨立複核 PASS（`.hermes/_tmp-verify-place-cards-titles.js`）；tsc 0 / encoding 0 / brand-mentions PASS / content-guard 通過 / pre-commit 門童 0 red。commit `ad93fb14` 已 push（`0e3c25d2..ad93fb14`），**線上三語實測新 title 全部生效**，修復原兜底 title 三語 malformed（zh 空分段 / en `CardsPrinting` 黏連 / ja 空分段）。body 有意留空（單變量），83 存量條目零改動。 |
+| **欠账留批** | ① body 長文內容塊 + FAQ 掛載（可對接 blog `wedding-table-card-printing-guide` 回鏈）；② foil-stickers 等 `$$` 佔位符殘留；③ MOQ/48h/FSC 運營聲明逐條驗真。 |
 
 ## ✅ 已释放 — 2026-11-28 09:4x Kimi Work 人手会话（P0 商业真值与实体修复批）
 
@@ -9,16 +121,14 @@
 | **释放结果** | locale 混语修复 44+1 处（products.ts `适配行业` 按字段归属 + PDP `結算` 字典化）；P0 五 SKU（small-batch/catalog/calendars/roll-up/saddle）价格/交期/MOQ/折扣档全口径对齐 products.ts 与 pricing.ts 真值，撤下无来源客户计数、SGS/FDA 强声明、`$$` 占位；共享模板修复 65+49+51+7+33 处；Footer zh-hk 加「香港服務點」標籤（不換地址 per K3 10-10）；llms.txt 強聲明條件化並重生成（diff 5 行）。驗證全綠（encoding/tsc/brand-mentions/content-guard/殘留 grep）。**只本地 commit 不 push**（今日已兩次推送，下一窗口上線）。詳見 `.hermes/logs/2026-11-28-p0-commercial-truth-execution.md`。 |
 | **阻断留批** | ① gen-llms.ts 形狀斷言（place-cards 空類目）致三語 llms 無法重生成（存量，自 10-12 滯後）；② scenario-links 存量 FAIL 6 處；③ 14 處「已為 N 間」無來源計數待下批。 |
 
-## 🔒 持有中 — 2026-11-28 08:59 Kimi Work 人手会话（P0 商业真值与实体修复批，锁自 08:55 刷新）
+## ✅ 已释放 — 2026-11-28 09:5x Kimi Work 人手会话（批 Q8：place-cards 席位卡 SKU 補位 + 真值清零批）
 
 | 项 | 值 |
 |---|---|
-| **持有者** | Kimi Work 主会话（首席 SEO/AEO/GEO 数据战略分析师执行） |
-| **K3 拍板** | 2026-11-28 08:55「按最优推荐方案继续下一步……有利于 zprintpro.com 三语言站点 SEO/AEO/GEO 首页第一页目标，可以立即或下一 push 窗口上线」 |
-| **写入范围** | P0 报告锁定之商业真值与实体源文件：`Footer.tsx`、`rush` 服务数据源、small-batch／catalog／calendars／roll-up／ja saddle 相关数据与 FAQ、locale 模板混语、`llms*.txt`；执行日志与账卡；本锁 |
-| **禁止范围** | 不动 middleware 301、不改 Cloudflare 防火墙、不改定时 wrapper、不批量改 title、不删除贺卡资产、不按 UA 输出不同内容、不自动 canonical/301；无 K3 新证据不新增价格承诺 |
-| **双条件核验** | ① 开工 `src/` 无未提交改动、无 staged 删除、`lane.lock` 不存在、顶部全部释放；② 最近对端车道写入为 11-27 19:31，距今 >13h |
-| **TTL** | 30 min，预计分批刷新；今日已有 00:26／00:35 两次 push，本批默认先不抢第三次 CF build |
+| **持有者** | Kimi Work 主会话（锁自 08:59 持有，续批执行中） |
+| **K3 拍板** | 2026-11-28 09:13「place-cards 三選一採補 1 個 SKU」（K3 自提，與執行層最優推薦一致）+「可立即或下一 push 窗口上线」 |
+| **释放结果** | ① 新增 `place-cards` 婚宴枱卡/席位卡 SKU（PC-101，slug `place-cards`，HK$2-9/張 50 起，圖復用 seedream 12 張），填滿 10-12 退役後空類目；② 三語 `llms-{zh-hk,en,ja}.txt` 重生成成功（84 SKU = 83+1 對齊真值），6 週滯後解除，gen-llms.ts 斷言全過；③ 撤下 34 處無來源客戶計數/SGS 聲明（紙袋 5/海報 5/利是封 6/餐牌 5/信封 5/教育 3），`grep "已為 [0-9]"` = 0；④ scenario-links 規則 D 加拍板承接白名單（japan-doujin→doujinshi、business-cards→premium-greeting-cards、banners→outdoor-vinyl-banners），複跑 **209 pass / 0 fail PASS**。驗證全綠：tsc 0 / encoding 0 / brand-mentions PASS / content-guard exit 0。commit `0e3c25d2` 已連同 `3a0eaf7d` 一起 push（`53d6d1b5..0e3c25d2`，K3 09:13 明示授權立即上線）。詳見 `.hermes/logs/2026-11-28-place-cards-sku-and-truth-batch.md`。 |
+| **欠账留批** | ① 新 SKU 的 products-content/FAQ/pricing/sku-seo-data 未掛載（同族最小 SKU 亦僅 products.ts 條目），SEO title 未過 title-equiv 50-57 校驗，走後續 title 批安全路徑；② foil-stickers 等 `$$` 佔位符加價表殘留待清；③ MOQ/48h/FSC 等運營聲明未逐條驗真。 |
 
 ## ✅ 已释放 — 2026-11-28 00:2x Kimi Work 人手会话（批 Q7：膠裝書直答塊 + catalog 導流鏈）
 
