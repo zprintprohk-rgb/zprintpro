@@ -1065,9 +1065,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '食品パッケージ印刷の流れは？',
       },
       answer: {
-        'zh-hk': '食品包裝盒 100 個起印、HK$2.5 起/個。流程：提交檔案 → 1 小時免費數碼打稿 → 確認 → 生產交期以報價為準。食品級紙材選項（以訂單確認），免費刀模線模板。',
-        en: 'Food boxes from $0.74/pc at 100 MOQ. Process: submit files, free digital proof in 1 hour, approve, then production lead time is confirmed per order. Food-grade board options with free dieline templates.',
-        ja: '食品包装箱は100個〜¥101〜。入稿→1時間無料デジタル校正→確認→生産リードタイムはご注文時に確認。食品グレード素材対応、型紙無料。',
+        'zh-hk': '食品包裝盒 100 個起印、HK$2.5 起/個。流程：提交檔案 → 1 小時免費數碼打稿 → 確認 → 生產交期以報價為準。食品級紙材；大部分盒型為非直接接觸，如需直接接觸可選食品級 BOPP 覆膜；材質證書隨訂單提供。免費刀模線模板。',
+        en: 'Food boxes from $0.74/pc at 100 MOQ. Process: submit files, free digital proof in 1 hour, approve, then production lead time is confirmed per order. Food-grade board; most box styles are indirect-contact, and food-grade BOPP lamination is available for direct contact. Material certificates are provided with your order. Free dieline templates.',
+        ja: '食品包装箱は100個〜¥101〜。入稿→1時間無料デジタル校正→確認→生産リードタイムはご注文時に確認。食品グレード紙材を使用し、ほとんどの箱型は間接接触です。直接接触が必要な場合は食品グレード BOPP ラミネートをご利用いただけます。材質証明書はご注文時にご提供します。型紙無料。',
       },
     },
     {
@@ -1077,9 +1077,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '食品包装箱の素材は食品に安全？',
       },
       answer: {
-        'zh-hk': '採用食品級白卡/牛皮紙，可選防油淋膜，合規要求以訂單確認。',
-        en: 'Food-grade white card and kraft boards with optional grease-resistant coating; compliance documentation is confirmed per order.',
-        ja: '食品グレードの白卡/クラフト紙、防油コーティング可。適合性はご注文時に確認。',
+        'zh-hk': '採用食品級白卡/牛皮紙；大部分盒型為非直接接觸，如需直接接觸可選食品級 BOPP 覆膜（BOPP 膜可直接接觸食品）。可選防油淋膜；材質證書隨訂單提供。',
+        en: 'Food-grade white card and kraft boards. Most box styles are indirect-contact; for direct contact, choose food-grade BOPP lamination (BOPP film can contact food directly). Grease-resistant coating is optional; material certificates are provided with your order.',
+        ja: '食品グレードの白カード/クラフト紙を使用。ほとんどの箱型は間接接触で、直接接触が必要な場合は食品グレード BOPP ラミネートをご利用いただけます（BOPP フィルムは食品に直接接触可能）。防油コーティング可。材質証明書はご注文時にご提供します。',
       },
     },
   ],

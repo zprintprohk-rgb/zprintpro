@@ -6073,6 +6073,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
   'food-boxes': {
     longDescription: `<h3>材質與紙張對比</h3>
 <p>本類產品常用 3 種紙材，分別適用不同預算與使用場景：</p>
+<p><strong>食品接觸說明：</strong>大部分食品包裝盒為非直接接觸（食品由內袋／內襯分隔）；如需直接接觸，可選食品級 BOPP 覆膜（BOPP 膜可直接接觸食品）。紙材為食品級，材質證書隨訂單提供。</p>
 <table>
   <thead><tr><th>紙材</th><th>特性</th><th>適用場景</th></tr></thead>
   <tbody>
@@ -6119,7 +6120,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Food Boxes for Global Brands</h3>
-<p>ZprintPro food packaging boxes are designed for bakeries, tea brands, health supplement companies, and gift food producers across the US, UK, Australia, and global markets. Choose from 350g-400g food-grade white card or kraft with optional PE or PLA eco inner lining. Our boxes are food-grade for direct pastry, tea, and supplement contact; compliance documentation confirmed per order. Optional window design (PET clear film or die-cut) and foil-stamped logos elevate shelf appeal.</p>
+<p>ZprintPro food packaging boxes are designed for bakeries, tea brands, health supplement companies, and gift food producers across the US, UK, Australia, and global markets. Choose from 350g-400g food-grade white card or kraft with optional PE, PLA or BOPP inner lining. Most box styles are indirect-contact (food is separated by an inner bag or liner); where direct contact is required, food-grade BOPP lamination is available (BOPP film can contact food directly). Material certificates are provided with your order. Optional window design (PET clear film or die-cut) and foil-stamped logos elevate shelf appeal.</p>
 
 <h3>Material & Safety Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -6161,7 +6162,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 
 <h3>Why Choose ZprintPro?</h3>
 <ul>
-  <li><strong>Certified Food Safety:</strong> Food-grade materials, heavy-metal-free inks.</li>
+  <li><strong>Food-Grade Material Options:</strong> Food-grade board and BOPP/PE lining options; material certificates are provided with your order. Most boxes are indirect-contact; direct contact uses food-grade BOPP lamination.</li>
   <li><strong>Low MOQ with Volume Discount:</strong> 100-box minimum, 15% off at 1,000+, 25% off at 5,000+.</li>
   <li><strong>Free Dieline Design:</strong> Custom box structure and dieline included. We handle tuck-end, auto-lock, and rigid box designs.</li>
   <li><strong>Eco Options Available:</strong> PLA eco lining, FSC-certified kraft, and soy-based inks for ESG-conscious brands.</li>
@@ -6171,7 +6172,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p>Food packaging boxes are the silent salesperson on the shelf. ZprintPro serves pastry shops (cookie and cake boxes), tea brands (loose-leaf and bagged tea packaging), health supplement companies (powder and capsule boxes), confectionery brands (chocolate and candy gift boxes), and gift food producers (holiday and corporate gift sets). For US-based food businesses, our food-grade materials and 100-MOQ are ideal for small-batch artisan production. For international clients in the UK, Australia, Korea, Singapore, and UAE, DHL Express delivers in 2-4 days.</p>
 
 <h3>Frequently Asked Questions</h3>
-<details class="my-2"><summary><strong>Are the boxes food-safe?</strong></summary><p>Yes. All materials are food-grade. Inks are heavy-metal-free and water-based, preventing odor transfer or chemical leaching into food.</p></details>
+<details class="my-2"><summary><strong>Are the boxes food-safe?</strong></summary><p>Food-grade board and lining options are available. Most box styles are indirect-contact (food is separated by an inner bag or liner); for direct contact, choose food-grade BOPP lamination (BOPP film can contact food directly). Material certificates are provided with your order.</p></details>
 <details class="my-2"><summary><strong>What is the minimum order quantity?</strong></summary><p>100 boxes. Volume discounts start at 1,000 boxes (15% off) and 5,000 boxes (25% off). For sample orders under 50, rush fees apply.</p></details>
 <details class="my-2"><summary><strong>Can I get a window in the box?</strong></summary><p>Yes. PET clear film windows and die-cut window openings are available. Window size and position are customizable. Add 1 day to production.</p></details>
 <details class="my-2"><summary><strong>Do you offer eco-friendly materials?</strong></summary><p>Yes. PLA eco lining (eco option), FSC-certified kraft, recycled paperboard, and soy-based inks are all available. We can also calculate carbon footprint per order.</p></details>
@@ -6184,7 +6185,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p>Quality-managed production.</p>
 `,
     longDescriptionJa: `<h3>食品グレード材質対比</h3>
-<p>食品パッケージは 4 種類の食品安全素材から選択、食品衛生法・Food-grade 準拠。</p>
+<p>食品パッケージは食品グレードの紙材と BOPP／PE ラミネートから選択できます。ほとんどの箱型は間接接触（内袋・内装で食品を分離）です。直接接触が必要な場合は、食品グレード BOPP ラミネートをご利用いただけます（BOPP フィルムは食品に直接接触可能）。材質証明書はご注文時にご提供します。</p>
 <table>
   <thead>
     <tr><th>素材</th><th>克重</th><th>食品安全</th><th>適用場景</th></tr>
