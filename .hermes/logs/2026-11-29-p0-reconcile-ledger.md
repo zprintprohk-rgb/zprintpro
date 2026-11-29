@@ -159,6 +159,25 @@
 
 **验收（2026-11-30 03:5x，CF success `5f0deda6`）**：7/7 PASS —— 纸袋 zh PDP `10 個起`=31／`100 個起`=0；纸袋品类页 42；纸袋 en PDP `100 MOQ`=0；即日服务页 zh `1,000 張`=5／`上限 200/400`=0；ja/en 各 4-5；传单 PDP `2 個工作天`=11／`常規訂單 3–5`=0。
 `tsc` 0=0 · 编码 PASS · 生成器镜像 `0 漂移`（仅剩 place-cards 3 行 K3 注释差异 = 已知吞注释 bug，未 regen 故无丢失）。
+### 6.6 P0 询盘链路与客户可见支付口径（2026-11-30，真实成交模型重定基后第一批）
+
+**依据**：战略文件 §0（K3 2026-11-30 重定基）——定制品未启用在线支付；主链路 = 询盘 → 人工报价 → 人工确认 → 线下收款；北极星 = 每周合格询盘数。
+
+**已改（commit `ebb86f65` + `9627a379`，CF success）**：
+| 文件/页面 | 改动 |
+|---|---|
+| `payment-methods/page.tsx`（三语，17 处） | meta desc / hero subtitle / 信任徽章 / `線上支付`→`付款通道` / `全程在線透明` / `即時到賬訂單自動投產`×2 / 流程卡「全球 72 小時交付」 → 全部改为「人工报价与确认→按确认通道付款→收款后安排生产；交期以报价确认」 |
+| `components/product/PdpPurchaseButtons.tsx` | quoteOnly 裸 `wa.me` → `getWhatsAppLinkProps`（预填 品类名／MOQ 数量／SKU／`src=pdp-quote-only`）；购物车/立即購買下加一行「線上結算尚未開通：下單以 WhatsApp 或書面報價確認為準」 |
+| `components/layout/Footer.tsx`（三语） | `在線文件上傳、安全結算`／`secure settlement`／`PayPal決済を提供` → 人工报价确认 + 4 种收款 |
+| `lib/tracking.ts` | 新增 `email-click` 事件类型 + `trackEmailClick()`（此前无邮件归因） |
+| `lib/quote-tracking.ts` | `quote_requests.status`：仅 `quote-form` 写 `new`；WhatsApp／PDP／footer 等点击写 `micro_click`（点击与询盘分离） |
+| `docs/2026-11-30-p0-inquiry-chain-and-payment-wording-audit.md` | 新增逐文件/逐页面审计清单（18 项） |
+
+**未动（纪律）**：cart／checkout／Airwallex／`create-payment-session` **零改动**；`help-center` 付款 FAQ、`QuoteForm` 强声明（15,000+/4.9★/2 小時回覆）、全站 `72 小時全球交付` 承诺均**未擅自改**，进审计清单待 K3。
+
+**线上验收（5/5 PASS）**：`/zh-hk/payment-methods/` `人工報價與確認`=6／`線上支付`·`全程在線`·`即時到賬`=0；`/en/` `quoted and confirmed`=6／`Online Channels`·`End-to-end online`·`secure settlement`=0；`/ja/` `入金確認を経て製造`=4／`オンライン決済`=0；首页 footer zh/en `安全結算`·`secure settlement`=0；PDP quote-only `?text=` 命中 9、纸袋 PDP `線上結算尚未開通`=1。`tsc` 0=0、编码/门童 PASS。
+
+**报表口径提醒**：本批之前的 `quote_requests` 行把 WhatsApp 点击记为 `status='new'`，历史区间与真实询盘混算，统计须标 `CONFLATED_BEFORE_2026-11-30`。
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。
