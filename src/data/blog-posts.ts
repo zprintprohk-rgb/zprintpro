@@ -2093,9 +2093,9 @@ const lpRollUpBannerPrintingGuide: BlogPostMeta = {
   source: 'daily',
   date: '2026-09-20',
   title: {
-    'zh-hk': "易拉架印刷完全指南：尺寸・材質・報價 10 個起 | 智印港",
-    en: "Roll-Up Banner Printing: 10 MOQ From HK$85 | ZprintPro",
-    ja: "ロールアップバナー印刷 10セットから 屋外対応 | ZprintPro",
+    'zh-hk': "易拉架印刷完全指南：尺寸・材質・報價 1 個起 | 智印港",
+    en: "Roll-Up Banner Printing: 1 MOQ From HK$85 | ZprintPro",
+    ja: "ロールアップバナー印刷 1セットから 屋外対応 | ZprintPro",
   },
   excerpt: {
     'zh-hk': "易拉架印刷 10 套起印, 每套 HK$85-300, 尺寸 850×2000 至 1200×3000mm, 防水帆布／網孔布／旗幟布, 打孔／穿杆袋, 標準交期 5-7 個工作天, 10 套 65 折, 提交檔案後 1 小時內免費數碼打稿.",
