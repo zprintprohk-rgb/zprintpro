@@ -217,6 +217,8 @@
 
 **未做**：G1 design-file-specs（需先部署+7 天基线）；食品包装（等合规/价格真值）；blog-data 17 处 15,000（文章级下批）；sku-seo CSV 源 alt（渲染层已收口）；其他品类 H1 的 Free Shipping（下批统一 `$99+`）。
 
+**G1 卡**：`docs/2026-11-30-g1-design-file-specs-experiment-card.md`（zh-hk 685 imp / 0 click / pos 6.07；单变量 title+desc，候选 title 当量 54；Phase 2 可下载检查表另开变量；READY_NOT_DEPLOYED）。
+
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。
