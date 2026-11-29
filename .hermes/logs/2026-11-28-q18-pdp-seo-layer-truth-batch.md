@@ -76,6 +76,21 @@ en `keywords` 內 61 個 `... free shipping` **保留**：屬搜索定位詞（�
 
 （見 §5 部署回執；驗證點：`/ja/product/waterproof-stickers/` 無 `全国送料無料` 且有 `全国配送対応`；`/zh-hk/product/a1-posters/` 見 `滿 HK$500`；`/ja/services/rush-printing-delivery/` 無 `MTR駅受取`；`/zh-hk/` 首屏見 `$500+ 免費速遞`）
 
+### 4.1 線上探針結果（11-28 23:0x，CF Pages success 後）
+
+5/5 PASS（`/ja/product/waterproof-stickers/` 全国配送対応=13·全国送料無料=0 / `/zh-hk/product/a1-posters/` 滿 HK$500=4·無門檻句歸零 / `/ja/services/rush-printing-delivery/` MTR駅受取=0 / `/zh-hk/` $500+=8 / `/ja/product/small-batch-stickers/` 全国配送対応=13·全国送料無料=0·MTR駅受取=0）。
+
+### 4.2 全站 15 年限聲明收口盤點（11-29 補漏依據）
+
+| 位置 | 形態 | 處置 |
+|---|---|---|
+| blog-data/ja.json | `④15年以上のオフセット印刷経験…` | ✅ 11-29 補漏 → 長年（已批同類口徑） |
+| blog-data/zh-hk.json ×4（帶空格 `15 年以上`，首掃正則漏） | 內容層年限聲明 | ✅ 11-29 補漏 → 多年 |
+| TrustBadgeBlock / contact trustYears / ProductWhyChooseUs / QuoteForm ×4 | 信任位 | 保留（§13.14 K3 拍板信任位口徑） |
+| about/page.tsx `十五年來…服務超過1000家` | 關於頁叙事+無來源客戶數 | 🔴 不動，待 K3（與 P0-ENTITY-001 實體拍板捆綁） |
+
+> 教訓：中文掃描正則須含帶空格變體（`15 年以上`）；「免運」須負向斷言排除「避免運輸」。
+
 ## 5. Commit / Push
 
 - commit / push 見 `git log`（本批 1 commit）
