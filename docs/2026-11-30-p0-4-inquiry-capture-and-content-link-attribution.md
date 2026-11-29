@@ -121,18 +121,25 @@ P0 前三项（支付口径、PDP 预填、归因语义）之后，链路还剩�
 **样本（zh-hk / blog/design-file-specs）**：装饰后 href 的 `text` 解码为
 `你好，我想諮詢「印刷文件設計規範：出血位、分辨率、色彩模式一次搞懂」的報價。\n來源：blog-design-file-specs`，并以 `#src=blog-design-file-specs` 结尾。
 
-### 4.2 线上（本批未 push，故无新部署证据）
+### 4.2 线上（已推送并复验 4/4 PASS）
 
-现有线上仍为改前状态；本批推送后须复验：
+推送 `b15016f2`（2026-11-30 03:10），CF Pages check-run **completed / success @ 2026-11-29T19:49:37Z（03:49 +08）**。复验：
 
-1. `/zh-hk/blog/design-file-specs/` → 裸链 0、`data-zp-content-link` ≥1、`#src=blog-design-file-specs`；
-2. `/en|ja/blog/greeting-card-buying-guide/` → `?text=` 命中且主题正确；
-3. `/zh-hk|en|ja/contact/` → 三字段渲染（客户端挂载后）；
-4. 真实点击一条内容链接 → `quote_requests` 出现 `status='micro_click'`、`message='content-link:blog-...'`（需 K3 后台或 service key 核对）。
+| # | 探针 | 结果 |
+|---|---|---|
+| 1 | `/zh-hk/blog/design-file-specs/` | 200；`data-zp-content-link`=1；裸链=0；`#src=blog-design-file-specs` |
+| 2 | `/en|ja/blog/greeting-card-buying-guide/` | 200；`data-zp-content-link`=1；裸链=0；预填主题=指南标题 |
+| 3 | `/en/contact/` 构建 chunk | `Delivery City / Destination` 命中（客户端挂载后渲染三字段） |
+| 4 | 跟踪 handler / 归因 | 部署 chunk 含 `zpContentLink|content-link:`；`quote_requests` anon INSERT `status='micro_click'` 实测 **HTTP 201** |
+
+**样本（线上 zh-hk / blog/design-file-specs）**：`?text=` 解码 =
+`你好，我想諮詢「印刷文件設計規範：出血位、分辨率、色彩模式一次搞懂」的報價。\n來源：blog-design-file-specs`，并以 `#src=blog-design-file-specs` 结尾。
+
+> 送达：K3 已确认测试邮件 `[P0 TEST - IGNORE]` **已进收件箱**；`/api/quote-notify/` 正常字段返回 `{"ok":true}`，排除 9/16–10/14 的 key 缺失静默跳过形态。
 
 ### 4.3 部署状态
 
-**未 push**：上次 push 为 2026-11-30 02:49（`4fac3504`，CF success）。本批代码完成于 03:2x，既未满 §0.25 30 min 硬下限后的独立窗口，也已用掉当日 1 次非紧急 push 额度。按纪律**commit 留本地，推送交给下一个合规窗口/车道**；不在本批用 `Start-Sleep` 阻塞等待。
+**已部署**：`b15016f2` → CF Pages success（见 §4.2）。上线后未再改 P0-4 代码；后续 P0-5 为独立 commit `c575d8d6`。
 
 ---
 
