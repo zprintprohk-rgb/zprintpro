@@ -217,7 +217,27 @@
 
 **未做**：G1 design-file-specs（需先部署+7 天基线）；食品包装（等合规/价格真值）；blog-data 17 处 15,000（文章级下批）；sku-seo CSV 源 alt（渲染层已收口）；其他品类 H1 的 Free Shipping（下批统一 `$99+`）。
 
-**G1 卡**：`docs/2026-11-30-g1-design-file-specs-experiment-card.md`（zh-hk 685 imp / 0 click / pos 6.07；单变量 title+desc，候选 title 当量 54；Phase 2 可下载检查表另开变量；READY_NOT_DEPLOYED）。
+**G1 卡**：`docs/2026-11-30-g1-design-file-specs-experiment-card.md`（zh-hk 685 imp / 0 click / pos 6.07；单变量 title+desc，候选 title 当量 54；Phase 2 可下载检查表另开变量）。
+
+### 6.9 P0-5 线上复验 + G1 部署 + 下一批真值（2026-11-30 04:0x–04:3x）
+
+**P0-5 线上 5/5 PASS**（CF 部署后实测）：
+- EN PDP：`US$0.55/pc (50+)`=0、`1-2 working day`=0、`US$0.45/pc`=10。
+- zh 首页：`15,000`=0、`印刷印刷`=0、`zh-hk/zh-hk`=0、`99.5`=0、`4.9/5`=0。
+- EN sticker 品类：`US$0.32`=0、`From 50 pcs`=0、`2.3 days`=0、`US$0.45`=18。
+- zh services：`72 小時出貨`=4（全部「符合條件品類」条件句）、`交期以報價確認`=22。
+- cart 三语提示：部署 chunk 命中 zh `線上結算尚未開通` / en `Online checkout is not yet enabled` / ja `オンライン決済は未開通`。
+
+**G1 已部署**：`bf54ae48`（独立 commit，仅 4 文件）：zh-hk `design-file-specs` title → `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港`（当量 54），desc 同步；**附带修复** zh legacyPosts 重复 key（英文条目覆盖中文）导致 meta description 长期英文的 bug。本地实测 title/desc/H1 一致、`Master bleed settings`=0；en/ja 未动。CF 构建中，线上复验待做（旧标题命中应为 0）。
+
+**下一批真值（本地 commit `627b3f63`，未 push）**：
+- 品类 H1 `Free Shipping` → `Free Shipping $99+` ×11（paper-bags/menus/posters/banners/books/school/envelopes/greeting/doujin/wedding/place-cards）。
+- ja `poster-printing-price-guide` 撤 `100 以上の国と地域で 15,000 以上の顧客` 声明 → `世界各国のお客様`。
+- `zprintpro-sku-seo-data.csv` 源修 `傳單印刷印刷`×10 / `禮盒印刷印刷`×1，`csv-to-sku-seo.mjs --apply` 重生成（断言 A–E PASS，8 块字节级变化，key 数守恒），`sku-seo-data.ts` `印刷印刷`=0。
+- `products.ts` alt 去 `傳單/海報/畫冊印刷印刷` ×8；移除临时渲染层 sanitizer（源已清）。
+- 本地 `tsc` 0；待下一个合规 push 窗口部署 + 线上复验。
+
+## 7. 下一步（按文件优先级）
 
 ## 7. 下一步（按文件优先级）
 

@@ -79,7 +79,7 @@
 
 ## 5. 部署状态
 
-- **DEPLOYED_PENDING_VERIFY**：独立 commit（不與 P0-5 同批），推送後 CF Pages 构建；本地已验：
+- **DEPLOYED_PENDING_VERIFY**：独立 commit `bf54ae48`（不與 P0-5 同批），已 push，CF Pages 构建中；本地已验：
   - `<title>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港`
   - `<meta name="description">` / `og:description` = 新中文摘要（旧英文摘要在 zh 页归零）
   - `<h1>` = `印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件`
