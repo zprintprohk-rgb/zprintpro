@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T10:18:01.685Z",
+ "generated_at": "2026-11-28T14:53:54.860Z",
  "online": true,
  "site": "https://zprintpro.com",
  "segments": [
@@ -92,7 +92,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "11 个块，长度 425/194/293/242/…",
+   "evidence": "11 个块，长度 480/194/293/242/…",
    "reason": ""
   },
   {
@@ -290,7 +290,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "3 个块，长度 230/227/193",
+   "evidence": "3 个块，长度 230/227/253",
    "reason": ""
   },
   {
@@ -488,7 +488,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "19 个块，长度 516/229/270/275/…",
+   "evidence": "19 个块，长度 508/229/270/275/…",
    "reason": ""
   },
   {
@@ -983,7 +983,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "10 个块，长度 220/483/401/94/…",
+   "evidence": "10 个块，长度 233/483/401/94/…",
    "reason": ""
   },
   {
@@ -1082,7 +1082,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "17 个块，长度 244/483/358/178/…",
+   "evidence": "17 个块，长度 257/483/358/178/…",
    "reason": ""
   },
   {
@@ -1379,7 +1379,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "18 个块，长度 325/162/164/189/…",
+   "evidence": "18 个块，长度 330/162/164/189/…",
    "reason": ""
   },
   {
@@ -1667,7 +1667,7 @@
    "seg": 1,
    "name": "倒金字塔首段",
    "status": "PASS",
-   "evidence": "首段 133 字 | \"印刷スペック 3 次元対照: サイズ (A1-A6 標準 + 業務汎用) + 色 (CMYK 印刷 / RGB モニター…\"",
+   "evidence": "首段 147 字 | \"印刷スペック 3 次元対照: サイズ (A1-A6 標準 + 業務汎用) + 色 (CMYK 印刷 / RGB モニター…\"",
    "reason": ""
   },
   {
@@ -1874,7 +1874,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "14 个块，长度 168/493/339/121/…",
+   "evidence": "14 个块，长度 168/496/339/121/…",
    "reason": ""
   },
   {
@@ -1973,7 +1973,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "15 个块，长度 211/468/295/148/…",
+   "evidence": "15 个块，长度 219/471/295/148/…",
    "reason": ""
   },
   {
@@ -2171,7 +2171,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "4 个块，长度 58/52/52/468",
+   "evidence": "4 个块，长度 58/62/52/471",
    "reason": ""
   },
   {
@@ -2270,7 +2270,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "20 个块，长度 298/105/110/151/…",
+   "evidence": "20 个块，长度 297/105/110/151/…",
    "reason": ""
   },
   {
@@ -2369,7 +2369,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "4 个块，长度 67/68/56/468",
+   "evidence": "4 个块，长度 67/68/56/471",
    "reason": ""
   },
   {
@@ -2468,7 +2468,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "4 个块，长度 154/145/165/468",
+   "evidence": "4 个块，长度 154/145/165/471",
    "reason": ""
   },
   {
@@ -2558,7 +2558,7 @@
    "seg": 1,
    "name": "倒金字塔首段",
    "status": "PASS",
-   "evidence": "首段 65 字 | \"印刷規格 3 維度對照: 尺寸 (A1-A6 標準 + 業務常見) + 色彩 (CMYK 印刷 / RGB 螢幕 / P…\"",
+   "evidence": "首段 77 字 | \"印刷規格 3 維度對照: 尺寸 (A1-A6 標準 + 業務常見) + 色彩 (CMYK 印刷 / RGB 螢幕 / P…\"",
    "reason": ""
   },
   {
@@ -2666,7 +2666,7 @@
    "seg": 2,
    "name": "快速答案块",
    "status": "PASS",
-   "evidence": "4 个块，长度 85/66/54/468",
+   "evidence": "4 个块，长度 85/66/54/471",
    "reason": ""
   },
   {
@@ -2756,7 +2756,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=193454",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=193460",
    "reason": ""
   },
   {
@@ -2765,7 +2765,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=182515",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=182537",
    "reason": ""
   },
   {
@@ -2783,7 +2783,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=192729",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=192755",
    "reason": ""
   },
   {
@@ -2792,7 +2792,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=219336",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=219340",
    "reason": ""
   },
   {
@@ -2801,7 +2801,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=187704",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=187710",
    "reason": ""
   },
   {
@@ -2810,7 +2810,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=175621",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=175627",
    "reason": ""
   },
   {
@@ -2819,7 +2819,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=196174",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=196206",
    "reason": ""
   },
   {
@@ -2828,7 +2828,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=171052",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=171058",
    "reason": ""
   },
   {
@@ -2837,7 +2837,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=212904",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=213008",
    "reason": ""
   },
   {
@@ -2846,7 +2846,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=211720",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=211876",
    "reason": ""
   },
   {
@@ -2855,7 +2855,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=191456",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=191570",
    "reason": ""
   },
   {
@@ -2864,7 +2864,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=230158",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=230152",
    "reason": ""
   },
   {
@@ -2873,7 +2873,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=255739",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=255717",
    "reason": ""
   },
   {
@@ -2882,7 +2882,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=225850",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=225844",
    "reason": ""
   },
   {
@@ -2891,7 +2891,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=208595",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=208589",
    "reason": ""
   },
   {
@@ -2900,7 +2900,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=227924",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=227918",
    "reason": ""
   },
   {
@@ -2909,7 +2909,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=185786",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=186092",
    "reason": ""
   },
   {
@@ -2918,7 +2918,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=187474",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=187500",
    "reason": ""
   },
   {
@@ -2927,7 +2927,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=184175",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=184201",
    "reason": ""
   },
   {
@@ -2954,7 +2954,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=216356",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=216366",
    "reason": ""
   },
   {
@@ -2981,7 +2981,7 @@
    "seg": 12,
    "name": "Schema 块",
    "status": "PASS",
-   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=197079",
+   "evidence": "generated=[WebSite,Article,BreadcrumbList,SpeakableSpecification,FAQPage,HowTo] 内嵌=[] blocks=6+0 len=197099",
    "reason": ""
   },
   {

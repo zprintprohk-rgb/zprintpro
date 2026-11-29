@@ -1,0 +1,236 @@
+{
+  "date": "2026-11-29",
+  "lane": "ZP-k3-review",
+  "generated_at": "2026-11-29T12:05:01+08:00",
+  "generated_note": "generated_at = lane run start; all HTTP fetches happened after 12:05 +08:00 and before host finalize",
+  "scope": "re-probe of the same 12 URLs used on 2026-11-28 (31 cluster-level FAILs, expanded here into 58 assertions) + deployment check + 6 new surface findings",
+  "method": "single-session HTTPS GET via web_fetch (text), GitHub REST API for HEAD/check-runs/commit file list, local git refs + reflog + wrapper log for commit/push attribution; no shell, no build, no canonical/hreflang header inspection",
+  "deployment": {
+    "origin_main_head": "1e3815935a9f3616bd548a114612571b3051f391",
+    "local_head": "1e3815935a9f3616bd548a114612571b3051f391",
+    "head_committed_at": "2026-11-29T03:50:36Z (11:50:36 +08:00)",
+    "cloudflare_pages": {
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T03:54:37Z (11:54:37 +08:00)",
+      "check_run_id": 141219976974,
+      "head_sha": "1e3815935a9f3616bd548a114612571b3051f391"
+    },
+    "verdict": "DEPLOY_CONFIRMED_BY_API_AND_CONTENT",
+    "boundary": "check-run proves a Cloudflare Pages deployment for this SHA; no direct read of the production deployment id or alias. Live pages still show the pre-18:17 doujin state because the 2026-11-28 daily category edits were never committed (see finding NF-01), not because the build is stale."
+  },
+  "summary": {
+    "assertions_this_run": 58,
+    "pass": 9,
+    "fail": 49,
+    "baseline_cluster_fails_rechecked": 31,
+    "baseline_cluster_fails_still_failing": 31,
+    "flipped_fail_to_pass": 0,
+    "flipped_pass_to_fail": 0,
+    "new_surface_findings": 6,
+    "http_200": 12,
+    "urls_checked": 12,
+    "note": "31 is the cluster-level FAIL count registered on 2026-11-28; this run expands the same 12 URLs into 58 concrete assertions (9 PASS / 49 FAIL). No 2026-11-28 FAIL cluster flipped to PASS; the prior 18 PASS clusters were spot-checked with no regression."
+  },
+  "urls": [
+    {
+      "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "SB-01", "assertion": "10 pcs price table vs cart total agree", "verdict": "FAIL", "observed": "table 10 pcs = $0.60; cart = $0.55 x 10 = $5.50 (MOQ 10)"},
+        {"id": "SB-02", "assertion": "no unconditional 1-2 working day turnaround", "verdict": "FAIL", "observed": "Direct Answer still says '1-2 working day turnaround'; lower FAQ says 'typically ships in 1-2 business days, confirmed at quote'"},
+        {"id": "SB-03", "assertion": "MOQ 10 consistent", "verdict": "PASS", "observed": "Minimum order 10pc; cart MOQ 10"},
+        {"id": "SB-04", "assertion": "real WhatsApp number with quote context", "verdict": "PASS", "observed": "wa.me/8619880851334 with size/qty/material/shape/turnaround prefill"},
+        {"id": "SB-05", "assertion": "Best-for + checkout surface present", "verdict": "PASS", "observed": "'Best for: Indie IP, Doujin creators...' and 'cart -> checkout' present"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/en/category/stickers/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "SC-01", "assertion": "H1 does not promise Free Shipping unconditionally", "verdict": "FAIL", "observed": "H1: 'Small Batch Sticker Printing Free Shipping - 10 MOQ ...' (no $99 threshold)"},
+        {"id": "SC-02", "assertion": "no unsourced '15,000+ customers'", "verdict": "FAIL", "observed": "'Trusted by 15,000+ customers' still present"},
+        {"id": "SC-03", "assertion": "no unsourced 2.3-day average shipping", "verdict": "FAIL", "observed": "'average sticker shipping in 2.3 days' still present"},
+        {"id": "SC-04", "assertion": "MOQ statements agree with 10 pcs", "verdict": "FAIL", "observed": "'Ultra-Low MOQ, From 50 pcs' still present next to 10 MOQ"},
+        {"id": "SC-05", "assertion": "no Chinese material string on EN page", "verdict": "FAIL", "observed": "roll-stickers card still '[\u6750\u8cea] \u9285\u677f\u7d19\uff08\u71b1\u878d\u81a0\uff09...'"},
+        {"id": "SC-06", "assertion": "no HK$200-350 anchor on EN page", "verdict": "FAIL", "observed": "'1000 pcs ... roughly HK$200-350' still present"},
+        {"id": "SC-07", "assertion": "category title price anchor agrees with SKU prices", "verdict": "FAIL", "observed": "title tag 'US$0.32 - 10 MOQ' while PDP anchors are $0.55 (50+) / $0.60 (10 pcs)"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "JP-01", "assertion": "no Chinese feature bullets on ja PDP", "verdict": "FAIL", "observed": "5 Chinese bullets still visible: Comiket \u524d\u7279\u6025\u5bfe\u5fdc\u53ef\u8b70 / 10 \u672c\u8d77\u5370 / \u6df1\u5733\u81ea\u71df\u5de5\u5ee0 / FSC \u8a8d\u8a3c\u7d19\u6750 / \u7e41\u9ad4\u4e2d\u6587\u30fb\u65e5\u672c\u8a9e\u96d9\u8a9e\u652f\u63f4"},
+        {"id": "JP-02", "assertion": "no 1 copy JPY 7,500 claim", "verdict": "FAIL", "observed": "FAQ still '同人誌は1部￥7,500〜（10部から）'"},
+        {"id": "JP-03", "assertion": "no unconditional DHL 2-4 days to Japan", "verdict": "FAIL", "observed": "'DHL \u4e16\u754c\u914d\u9001 2-4 \u65e5' and 'DHL Express \u3067 2-4 \u55b6\u696d\u65e5' still present"},
+        {"id": "JP-04", "assertion": "no Chinese unit '\u6ce8\u6587' on ja page", "verdict": "FAIL", "observed": "'10\u6ce8\u6587\u301c\u304b\u3089\u3001\u00a57,500\u301c/\u6ce8\u6587\u301c' still present"},
+        {"id": "JP-05", "assertion": "no unconditional 3-7 business-day production", "verdict": "FAIL", "observed": "'\u6a19\u6e96 3-7\u55b6\u696d\u65e5\u3067\u88fd\u9020' still in steps and FAQ"},
+        {"id": "JP-06", "assertion": "ja PDP H1/title no longer carries 24h rush", "verdict": "PASS", "observed": "H1 '\u540c\u4eba\u8a8c\u5370\u5237 \u30b3\u30df\u30b1\u30fb\u5373\u58f2\u4f1a\u5bfe\u5fdc'; title '\u30b3\u30df\u30b1\u5bfe\u5fdc 10\u518a\u301c \u5c0f\u30ed\u30c3\u30c8 \u77ed\u7d0d\u671f'. Attribution note: the 24h string lives on the ja CATEGORY title/H1 ('\u30b3\u30df\u30b1 24\u6642\u9593\u7279\u6025') which still FAILs (D2 frozen); this is not a FAIL-to-PASS flip of a 2026-11-28 cluster, it corrects the page attribution."}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/category/japan-doujin/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "ZD-01", "assertion": "no '5 books rush 3 days'", "verdict": "FAIL", "observed": "'\u540c\u4eba\u8a8c 5 \u672c\u52a0\u6025 3 \u5929\u51fa\u8ca8' still present in Local Service"},
+        {"id": "ZD-02", "assertion": "specs turnaround no unconditional 5d / rush 2-3d", "verdict": "FAIL", "observed": "'\u4ea4\u671f: \u540c\u4eba\u8a8c\u5e38\u898f 5 \u5929 / \u8cbc\u7d19 3-5 \u5929 / \u6d77\u5831 3 \u5929 / \u52a0\u6025 2-3 \u5929' still present"},
+        {"id": "ZD-03", "assertion": "no DHL 2-4 working days to Japan", "verdict": "FAIL", "observed": "'DHL Express 2-4 \u5de5\u4f5c\u5929\u5230\u65e5\u672c / EMS 5-7 \u5929 / \u9806\u8c50\u570b\u969b 4-6 \u5929' still present"},
+        {"id": "ZD-04", "assertion": "no JPY price/Chinese unit on zh card", "verdict": "FAIL", "observed": "'\u00a57,500\u301c/\u6ce8\u6587\u301c\u8d77' and '10 \u6ce8\u6587\u301c' still present"},
+        {"id": "ZD-05", "assertion": "no unsourced 15,000+ customers", "verdict": "FAIL", "observed": "'\u5df2\u6709 15,000+ \u5ba2\u6236\u9078\u64c7\u667a\u5370\u6e2f' still present"},
+        {"id": "ZD-06", "assertion": "FAQ turnaround is conditional (changed surface)", "verdict": "PASS", "observed": "FAQ now '\u5e38\u898f 5-7 \u500b\u5de5\u4f5c\u5929\u751f\u7522\uff0cComiket \u524d\u7279\u6025\u5c0d\u61c9\uff08\u6309\u7a3f\u4ef6\u8207\u6392\u671f\u5831\u50f9\u78ba\u8a8d\uff09'"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/ja/category/japan-doujin/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "JD-01", "assertion": "no '5 copies rush 3 days / 10 copies 2 days'", "verdict": "FAIL", "observed": "'\u540c\u4eba\u8a8c5\u90e8\u6025\u884c3\u65e5\u300110\u90e8\u6025\u884c2\u65e5\u51fa\u8377' still present"},
+        {"id": "JD-02", "assertion": "specs turnaround conditional", "verdict": "FAIL", "observed": "'\u7d0d\u671f: \u540c\u4eba\u8a8c\u901a\u5e385\u65e5/\u30b9\u30c6\u30c3\u30ab\u30fc3-5\u65e5/\u30dd\u30b9\u30bf\u30fc3\u65e5/\u6025\u884c2-3\u65e5' still present"},
+        {"id": "JD-03", "assertion": "no unconditional DHL 2-4 days", "verdict": "FAIL", "observed": "'\u8d8a\u5883\u914d\u9001 DHL Express 2-4\u65e5...' and FAQ '2-4\u55b6\u696d\u65e5' still present"},
+        {"id": "JD-04", "assertion": "no 1 copy JPY 7,500", "verdict": "FAIL", "observed": "FAQ '\u540c\u4eba\u8a8c\u306f1\u90e8\u00a57,500\u301c\uff0810\u90e8\u304b\u3089\uff09' still present"},
+        {"id": "JD-05", "assertion": "no unsourced 15,000 customers", "verdict": "FAIL", "observed": "'15,000\u4eba\u4ee5\u4e0a\u306e\u304a\u5ba2\u69d8\u306b\u9078\u3070\u308c\u3066\u3044\u307e\u3059' still present"},
+        {"id": "JD-06", "assertion": "no '3-7 business days' production claim", "verdict": "FAIL", "observed": "'\u6a19\u6e96\u306f3-7\u55b6\u696d\u65e5\u3067\u88fd\u9020\u3057\u307e\u3059' still present"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/en/category/japan-doujin/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "ED-01", "assertion": "no 'Books 5 days standard / Rush 2-3 days'", "verdict": "FAIL", "observed": "Specifications table still 'Books 5 days standard / Stickers 3-5 days / Posters 3 days / Rush 2-3 days'"},
+        {"id": "ED-02", "assertion": "no unconditional DHL 2-4 days", "verdict": "FAIL", "observed": "'DHL Express 2-4 days to Japan / EMS 5-7 / SF 4-6' still present"},
+        {"id": "ED-03", "assertion": "no Chinese unit/JPY on EN card", "verdict": "FAIL", "observed": "'[MOQ] 10 \u6ce8\u6587\u301c' and 'From \u00a57,500\u301c/\u6ce8\u6587\u301c' still present"},
+        {"id": "ED-04", "assertion": "no unconditional Free Shipping in H1", "verdict": "FAIL", "observed": "H1/title 'Small Batch Doujinshi Printing Free Shipping - 10 MOQ ...' (no threshold)"},
+        {"id": "ED-05", "assertion": "no unsourced 15,000+ customers", "verdict": "FAIL", "observed": "'Trusted by 15,000+ customers' still present"},
+        {"id": "ED-06", "assertion": "no unsourced 95%+ color accuracy", "verdict": "FAIL", "observed": "'95%+ color accuracy' still present"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/product/a1-posters/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "A1-01", "assertion": "title 4-hour proof claim agrees with body", "verdict": "FAIL", "observed": "title '... 1\u5f35\u8d77\u5370 4\u5c0f\u6642\u6253\u7a3f' while body says proof/dispatch timing confirmed at quote"},
+        {"id": "A1-02", "assertion": "one price model per page", "verdict": "FAIL", "observed": "cart HK$20 / hero HK$29-45 / ladder 45->29 / direct answer HK$16 bulk still co-exist (K3 D1 open)"},
+        {"id": "A1-03", "assertion": "A1 FAQ does not answer A2 MOQ", "verdict": "FAIL", "observed": "FAQ still 'A2\u6d77\u5831\u5370\u5237\u670d\u52d9\uff0c\u6700\u4f4e10\u5f35\u8d77\u8a02' on A1 page"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "A2-01", "assertion": "direct answer price and cart agree", "verdict": "PASS", "observed": "HK$16.00 x 10 = HK$160.00; MOQ 10; ladder starts at 16"},
+        {"id": "A2-02", "assertion": "WhatsApp prefill carries the right SKU/size", "verdict": "FAIL", "observed": "A2 page CTAs prefill '\u5c3a\u5bf8\u3010A1\u3011' (copy of A1 context)"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/product/foil-wedding-invitations/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "WI-01", "assertion": "no absolute all-paper FSC certification claim", "verdict": "FAIL", "observed": "'\u667a\u5370\u6e2f\u6240\u6709\u7d19\u5f35\u5747\u901a\u904e FSC \u68ee\u6797\u7ba1\u7406\u59d4\u54e1\u6703\u8a8d\u8b49' still present"},
+        {"id": "WI-02", "assertion": "no unconditional 3-5 days to US / 2-4 days to Japan", "verdict": "FAIL", "observed": "'3-5 \u500b\u5de5\u4f5c\u5929\u5230\u7f8e\u570b\u30012-4 \u5929\u5230\u65e5\u672c' still present"},
+        {"id": "WI-03", "assertion": "HK$25-95 and cart agree", "verdict": "PASS", "observed": "HK$25-95/set; cart HK$25.00 x 50 = HK$1,250.00"},
+        {"id": "WI-04", "assertion": "WhatsApp CTA carries quote context", "verdict": "FAIL", "observed": "main 'WhatsApp \u5373\u6642\u67e5\u8a62' href has empty text= (no size/qty/material)"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/en/product/catalog-printing/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "CA-01", "assertion": "no Chinese spec bullets on EN PDP", "verdict": "FAIL", "observed": "7 Chinese bullets still visible (【157g-200g\u9285\u7248\u7d19...】 ... 【\u7bc0\u6176\u6a94\u671f...】)"},
+        {"id": "CA-02", "assertion": "no unconditional 4-hour digital proof", "verdict": "FAIL", "observed": "'Free digital proof within 4 hours' still in step 3"},
+        {"id": "CA-03", "assertion": "no unconditional DHL 2-4 days", "verdict": "FAIL", "observed": "'DHL worldwide in 2-4 days' still present"},
+        {"id": "CA-04", "assertion": "no 'most products 50-100' against 10 MOQ", "verdict": "FAIL", "observed": "'Most ZprintPro products start from 50-100 units/copies' still present"},
+        {"id": "CA-05", "assertion": "cart total agrees with unit price", "verdict": "PASS", "observed": "$4.60 x 10 = $46.00; MOQ 10"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/blog/book-buying-guide/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "BK-01", "assertion": "no unconditional 3-5 day shipping / DHL 2-4 days", "verdict": "FAIL", "observed": "'\u66f8\u520a\u4e00\u822c 3-5 \u500b\u5de5\u4f5c\u5929\u51fa\u8ca8...DHL \u5168\u7403\u914d\u9001 2-4 \u5929' still present in body, FAQ and CTA"},
+        {"id": "BK-02", "assertion": "book price ladder matches product truth", "verdict": "PASS", "observed": "saddle stitch HK$6-32, perfect bound HK$16-80, hardcover HK$40-240 as carried from 2026-11-26 fix"}
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/",
+      "http": 200,
+      "evidence_time": "2026-11-29 after 12:05:01 +08:00 (single session fetch)",
+      "assertions": [
+        {"id": "HM-01", "assertion": "hero CTA path has one locale segment", "verdict": "FAIL", "observed": "both hero buttons href '/zh-hk/zh-hk/services/rush-printing-delivery/'"},
+        {"id": "HM-02", "assertion": "no unsourced 15,000+ customers", "verdict": "FAIL", "observed": "'\u5df2\u6709 15,000+ \u5ba2\u6236\u9078\u64c7\u667a\u5370\u6e2f' still present"},
+        {"id": "HM-03", "assertion": "global transit claim consistent with site truth", "verdict": "FAIL", "observed": "step 5 still 'DHL \u5168\u7403 5-7 \u5929' while site elsewhere says 2-4 days / quote-confirmed"},
+        {"id": "HM-04", "assertion": "no '\u96d9\u9eb5' typo", "verdict": "FAIL", "observed": "A4 flyer card title still 'HK$0.3/\u5f35 \u96d9\u9eb5\u5f69\u5370'"},
+        {"id": "HM-05", "assertion": "no duplicated '\u5370\u5237\u5370\u5237'", "verdict": "FAIL", "observed": "magnetic box image/title still '\u78c1\u5438\u7ffb\u84cb\u79ae\u76d2\u5370\u5237\u5370\u5237'"},
+        {"id": "HM-06", "assertion": "no duplicated brand in card titles", "verdict": "FAIL", "observed": "multiple cards still '\u667a\u5370\u6e2f \u00b7 ... \u00b7 \u667a\u5370\u6e2f'"}
+      ]
+    }
+  ],
+  "deployment_checks": [
+    {"id": "DEP-01", "assertion": "origin/main HEAD equals local main HEAD", "verdict": "PASS", "observed": "both 1e3815935a9f3616bd548a114612571b3051f391 (2026-11-29T03:50:36Z)"},
+    {"id": "DEP-02", "assertion": "Cloudflare Pages deployment for HEAD succeeded", "verdict": "PASS", "observed": "check-run 141219976974 completed/success at 2026-11-29T03:54:37Z"},
+    {"id": "DEP-03", "assertion": "all 12 target URLs return HTTP 200", "verdict": "PASS", "observed": "12/12 HTTP 200 in this session"},
+    {"id": "DEP-04", "assertion": "live content corresponds to HEAD (not merely git push)", "verdict": "PASS", "observed": "live pages show the committed HEAD state; the doujin category delta is absent because 3 files were never committed (NF-01), which is consistent with HEAD rather than contradicting it"}
+  ],
+  "new_findings": [
+    {
+      "id": "NF-01",
+      "severity": "P0",
+      "title": "2026-11-28 daily claimed 5 files but only 2 were committed; 3 category files are still uncommitted, so live doujin is unchanged",
+      "evidence": [
+        "GitHub API commit fe772cfd (cron ZP-daily-content 2026-11-28 18:23) files = src/data/products.ts + src/data/sku-seo-data.ts only (stats 16/8/8)",
+        "wrapper log: '[lane-git] src commit \u5b8c\u6210: cron(ZP-daily-content): lane \u4ea7\u7269\u81ea\u52a8\u63d0\u4ea4 2026-11-28 18:23 (2 \u6587\u4ef6)'",
+        "2026-11-28-q18 report \u00a75: '\u672a\u4ee3\u6301/\u672a\u63d0\u4ea4\u8f66\u9053\u9057\u7559\u7684 3 \u4e2a M \u6587\u4ef6 (category-seo-content.ts / product-specs-i18n.ts / category-conversion-blocks.ts)'",
+        "worktree: category-seo-content.ts L4011/L4188 contain the new conditional text; live pages still show the old text"
+      ],
+      "impact": "doujin 4-URL live surface still fails 10/10 of the 11-28 baseline; the '15/15 static cleared' claim applies to the worktree only, not to production"
+    },
+    {
+      "id": "NF-02",
+      "severity": "P1",
+      "title": "EN stickers category title anchor US$0.32 conflicts with SKU prices",
+      "observed": "title tag 'Small Batch Sticker Printing US$0.32 - 10 MOQ | ZprintPro' while cards/PDP show $0.55 (50+) and $0.60 (10 pcs)"
+    },
+    {
+      "id": "NF-03",
+      "severity": "P1",
+      "title": "A2 PDP WhatsApp CTAs prefill the A1 size",
+      "observed": "A2 page CTA text contains '\u5c3a\u5bf8\u3010A1\u3011...' on all quote CTAs"
+    },
+    {
+      "id": "NF-04",
+      "severity": "P2",
+      "title": "Foil wedding invitation PDP main WhatsApp CTA has no prefill context",
+      "observed": "href 'https://wa.me/8619880851334?text=' (empty) despite on-page SKU/size/MOQ"
+    },
+    {
+      "id": "NF-05",
+      "severity": "P2",
+      "title": "ja waterproof sticker page still shows unconditional free shipping as '\u9001\u6599\u7121\u6599\u5168\u570b\u914d\u9001'",
+      "observed": "spec strip 'SKU ST-001 ... \u9001\u6599\u7121\u6599\u5168\u570b\u914d\u9001' while Q18 assertion only covered the exact string '\u5168\u570b\u9001\u6599\u7121\u6599' (which is 0)"
+    },
+    {
+      "id": "NF-06",
+      "severity": "P1",
+      "title": "ja waterproof sticker page still renders the literal placeholder '{PRODUCT_NAME}' and an unsourced '5,000+ corporate clients' claim",
+      "observed": "/ja/product/waterproof-stickers/ body: '\u672c\u30b5\u30fc\u30d3\u30b9\u306e {PRODUCT_NAME} \u306f\u3001\u56fd\u5185\u5916 5,000 \u793e\u4ee5\u4e0a\u306e\u6cd5\u4eba\u53d6\u5f15\u5b9f\u7e3e\u304c\u3042\u308a...' (literal brace token; also Chinese '\u9069\u7528\u5834\u666f' table header elsewhere on the same page)",
+      "note": "not part of the 12-URL baseline; found while checking the Q18 deployment marker"
+    }
+  ],
+  "not_applicable": [
+    "canonical / hreflang / JSON-LD: web_fetch returns text, not <head>; NOT_APPLICABLE this run",
+    "tsc / encoding / build / content guards: pwsh blocked in this lane sandbox per environment note; this lane wrote zero src",
+    "GEO citation: no fixed engine answer text + citation URL; NO_COMPARABLE_BASELINE",
+    "GSC day-over-day: no 2026-11-29 export; latest is 2026-11-28 (data window 28d 2026-10-29..2026-11-25), background only"
+  ]
+}
