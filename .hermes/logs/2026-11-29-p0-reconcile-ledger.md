@@ -84,6 +84,20 @@
 - **反向撞车（本批 13:00 commit 04d3d007）**：`src/data/category-seo-content.ts` 同文件内含 `ZP-blog-deepfix` 车道的在制改动（如「DHL 2-4 工作天」→「DHL Express，时效以报价确认」），因整文件暂存被一并提交。判定：内容与真值口径一致、无破坏性，**不回滚**（避免毁对方在制），后续人手批改为「按 hunk 暂存」（`git add -p`）或先对该文件开独立副本。
 - **自损事故（同批自查发现）**：本批首次提交用短锁声明覆盖了 `SESSION_LOCK.md` 历史 914 行 → 已从 `HEAD~1` 全量恢复并置顶追加，补记纪律「只追加不覆盖」（commit `8c42e9ff`）。
 
+### 6.2 Q19-B 线上验收（2026-11-29 13:2x，部署 `b487c0d` success）
+
+| 探针 | 结果 |
+|---|---|
+| `/zh-hk/product/roll-up-banners/` | `1 套起印`=2，`10/100 套起印`=**0** ✅ |
+| `/zh-hk/blog/trade-show-banner-printing-guide/` | `1 套起印`=8，旧值=**0** ✅ |
+| `/zh-hk/product/catalog-printing/` | `數碼快印第 1 本起`=2、`柯式 100 本起`=6 ✅ |
+| `/ja/product/catalog-printing/` | `デジタルは1冊から`=5、`オフセットは100冊から`=2 ✅ |
+| `/en/product/catalog-printing/` | `1 copy`=4 ✅ |
+| `/zh-hk/product/small-batch-stickers/` | `10 張起印`=21（无需改，已一致）✅ |
+| en/ja 易拉宝文章 | 探针首轮 FAIL —— **原因 = slug 不同**（en/ja 用 `roll-up-banner-printing-guide`，zh 用 `trade-show-banner-printing-guide`），非内容未生效；修正后该页正文已改，**标题** 10→1 在 commit `a9509b00`（待 push 窗口） |
+
+> 三语标题改动（en `1 MOQ` / ja `1セット` / zh `1 個`）已过门童 #27（HARD=0，当量带内），仅因 §0.25 30 min 窗口留在本地。
+
 ## 7. 下一步（按文件优先级）
 
 1. 12-01 盘点日：11-25→12-01 vs 11-03→11-09（A 段）描述性报表，标注 December rollout 覆盖；需 K3 导出 query×page（第三次提出）与 国家×日期 / 设备×日期。
