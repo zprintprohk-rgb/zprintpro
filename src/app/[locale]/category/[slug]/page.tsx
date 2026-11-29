@@ -121,7 +121,7 @@ export default function CategoryPage({
     },
     'paper-bags': {
       'zh-hk': '香港牛皮紙袋訂製 — 牛皮紙袋 / 白卡紙袋 / 精品紙袋 / 環保紙袋',
-      'en': 'Custom Paper Bags Free Shipping $99+ · 100 MOQ FSC Kraft Eco-Friendly',
+      'en': 'Custom Paper Bags Free Shipping $99+ · 10 MOQ FSC Kraft Eco-Friendly',
       'ja': '紙袋印刷 カスタム — クラフト / ホワイトカード / エコ / ギフト',
     },
 'flyers': {
@@ -204,8 +204,8 @@ export default function CategoryPage({
     },
     'place-cards': {
       'zh-hk': '香港婚宴枱卡印刷定製 — 枱卡 / 酒水牌 / 座位卡 / 餐廳枱卡 / 燙金',
-      'en': 'Custom Place Cards Free Shipping $99+ · 100 MOQ Foil Wedding Drink Tokens Seat Cards · USA Wedding',
-      'ja': '席札印刷 カスタム — 席札 / ドリンクトークン / 結婚式 / 箔押し 100部〜',
+      'en': 'Custom Place Cards Free Shipping $99+ · 50 MOQ Foil Wedding Drink Tokens Seat Cards · USA Wedding',
+      'ja': '席札印刷 カスタム — 席札 / ドリンクトークン / 結婚式 / 箔押し 50部〜',
     },
   };
   const pageH1 = customH1Map[slug]?.[locale] || categoryName;
