@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-29T18:08:16+08:00",
+  "owner": "ZP-cron-watchdog (lane ZP-cron-watchdog, prompt-driven round)",
+  "note": "首轮建档：此前无此文件，故 recurrence_count 从 1 起算；历史同签名可在 .hermes/logs/cron-watchdog-alerts.md 查到，但不追溯计数（无状态档即无机器计数）。signature = <lane>|<verdict>|<scheduler_result>。",
+  "anomalies": {
+    "ZP-weekly-meta|PARTIAL|0": {
+      "lane": "ZP-weekly-meta",
+      "verdict": "PARTIAL",
+      "first_seen": "2026-11-29T18:07:08+08:00",
+      "last_seen": "2026-11-29T18:07:08+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-04T19:23:00+08:00",
+      "evidence": [
+        "lane-status.json @2026-11-29T10:07:03Z: day 2026-11-27 status=PARTIAL (Expected 19:23)",
+        "cron-ZP-weekly-meta.log: run end 2026/11/27 19:32:09.30 exit=0; dsh exit=0; [lane-git] push 完成",
+        "lane-runs: ZP-weekly-meta-20261127T193209-1272 verdict=PARTIAL pushed=true head=a9f7c72d",
+        "report .hermes/logs/2026-11-27-ZP-weekly-meta.md exists, first block has VERDICT/CONSUMED/DELIVERED/NEXT",
+        "cron-watchdog-alerts.md 2026-11-28 18:07:10: same lane PARTIAL recorded (historical reference, not counted)"
+      ],
+      "result": "PARTIAL 已有真实交付（当日报告齐四字段 + 已 push head a9f7c72d），非空转；按 lane-status recovery_plan=modify_payload：下轮（12-04 19:23）只处理该报告 NEXT（28d 经营判决行 + 11-18 desc 批 14d 读数），禁止重做 DELIVERED。",
+      "status": "open"
+    },
+    "ZP-blog-deepfix|PARTIAL|0": {
+      "lane": "ZP-blog-deepfix",
+      "verdict": "PARTIAL",
+      "first_seen": "2026-11-29T18:07:08+08:00",
+      "last_seen": "2026-11-29T18:07:08+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-05T20:17:00+08:00",
+      "evidence": [
+        "lane-status.json @2026-11-29T10:07:03Z: day 2026-11-28 status=PARTIAL (Expected 20:17)",
+        "cron-ZP-blog-deepfix.log: run end 2026/11/28 20:22:58.52 exit=0; dsh exit=0; [lane-git] push 完成",
+        "lane-runs: ZP-blog-deepfix-20261128T202258-24640 verdict=PARTIAL pushed=true head=ef51b830",
+        "report .hermes/logs/2026-11-28-ZP-blog-deepfix.md exists, first block has VERDICT/CONSUMED/DELIVERED/NEXT",
+        "manual round 2026-11-29-ZP-blog-deepfix.md (12:45, local commit 7ae8271d, NOT pushed, no bus record) excluded from natural-round verdict"
+      ],
+      "result": "PARTIAL 已有真实交付（三语 blog-data 已 commit+push，head ef51b830），非空转；下轮（12-05 20:17）接该报告 NEXT ①–⑤（正文深处认证残留 / 部署后三语 curl / title-meta 批 / D6 统计批 / 7-14-28d 复测），禁止重做 DELIVERED。",
+      "status": "open"
+    },
+    "ZP-k3-review|PARTIAL|0": {
+      "lane": "ZP-k3-review",
+      "verdict": "PARTIAL",
+      "first_seen": "2026-11-29T18:07:08+08:00",
+      "last_seen": "2026-11-29T18:07:08+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-11-30T12:05:00+08:00",
+      "evidence": [
+        "lane-status.json @2026-11-29T10:07:03Z: day 2026-11-29 status=PARTIAL (Expected 12:05)",
+        "cron-ZP-k3-review.log: run end 2026/11/29 12:12:22.34 exit=0; dsh exit=0; 距上次 push 1306s (<30min) -> 只 commit 不 push",
+        "lane-runs: ZP-k3-review-20261129T121222-24004 verdict=PARTIAL pushed=false head=be599117",
+        "report .hermes/logs/2026-11-29-ZP-k3-review.md exists (33153 B, mtime 12:12:11), first block has VERDICT/CONSUMED/DELIVERED/NEXT"
+      ],
+      "result": "PARTIAL 已有真实交付（报告 + independent-verify-2026-11-29.json，commit-only 未 push 属 §0.25 30min 窗口正常行为），非空转；下轮（11-30 12:05）用同一 12 URL 复探并在新 HEAD 确认 4 URL 生效，禁止重做 DELIVERED。",
+      "status": "open"
+    }
+  }
+}

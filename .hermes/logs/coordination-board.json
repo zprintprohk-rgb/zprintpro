@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T12:05:11+0800",
+  "generated_at": "2026-11-29T18:17:03+0800",
   "run_date": "2026-11-29",
   "board_path": ".hermes/logs/coordination-board.json",
   "policy": {
@@ -482,7 +482,7 @@
     {
       "task_id": "GSC-FIX-2026-11-29-87656b1b2c",
       "source": "latest_gsc_delta",
-      "cluster": "食品包裝印刷",
+      "cluster": "food-packaging-zh-hk",
       "query": [
         "食品包裝印刷"
       ],
@@ -502,13 +502,13 @@
         }
       },
       "owner_lane": "ZP-weekly-meta",
-      "status": "READY",
+      "status": "MEASURE_HOLD",
       "priority": 95.125,
       "upstream_inputs": [
         ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
         ".hermes/cron-prompts/blog-money-keyword-queue.json"
       ],
-      "approval_gate": "Proposal only until real SERP features/title/snippet and commercial truth are verified; no automatic title/meta rewrite. Current SERP status: SERP_UNAVAILABLE; do not infer live displayed titles/snippets.",
+      "approval_gate": "Retest is not due until 2026-12-13; do not overlay snippet/title/content variables. Proposal only until real SERP features/title/snippet and commercial truth are verified; no automatic title/meta rewrite. Current SERP status: SERP_UNAVAILABLE; do not infer live displayed titles/snippets.",
       "write_scope": [
         ".hermes/logs/",
         "docs/"
@@ -516,16 +516,16 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-11-29",
+        "next_check": "2026-12-13",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-11-29",
+      "retry_at": "2026-12-13",
       "exit_criteria": "Record SERP/snippet evidence and one bounded proposal, or HOLD with an explicit blocker; deployment is a separate task.",
-      "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
       "two_window_direction": "NOT_CONSECUTIVE",
       "idempotency": "2026-11-19|食品包裝印刷|FIX"
     },
@@ -3987,9 +3987,7 @@
       "GSC-MEASURE-2026-11-29-c3807750ae",
       "GSC-MEASURE-2026-11-29-cdc0931dc4"
     ],
-    "ZP-weekly-meta": [
-      "GSC-FIX-2026-11-29-87656b1b2c"
-    ],
+    "ZP-weekly-meta": [],
     "ZP-daily-content": [
       "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
       "FIX-20261126-DOUJIN-SEMANTIC-FIX",
@@ -4457,58 +4455,7 @@
         "idempotency": "2026-11-19|證書印刷|MEASURE"
       }
     ],
-    "ZP-weekly-meta": [
-      {
-        "task_id": "GSC-FIX-2026-11-29-87656b1b2c",
-        "source": "latest_gsc_delta",
-        "cluster": "食品包裝印刷",
-        "query": [
-          "食品包裝印刷"
-        ],
-        "baseline": {
-          "status": "AVAILABLE",
-          "scope": "all-country GSC query rows; no query/page/country join inferred",
-          "window": "2026-10-14..2026-11-10",
-          "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
-          "rows": {
-            "食品包裝印刷": {
-              "impressions": 125,
-              "clicks": 0,
-              "ctr_pct": 0.0,
-              "position": 7.93,
-              "export_date": "2026-11-19"
-            }
-          }
-        },
-        "owner_lane": "ZP-weekly-meta",
-        "status": "READY",
-        "priority": 95.125,
-        "upstream_inputs": [
-          ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
-          ".hermes/cron-prompts/blog-money-keyword-queue.json"
-        ],
-        "approval_gate": "Proposal only until real SERP features/title/snippet and commercial truth are verified; no automatic title/meta rewrite. Current SERP status: SERP_UNAVAILABLE; do not infer live displayed titles/snippets.",
-        "write_scope": [
-          ".hermes/logs/",
-          "docs/"
-        ],
-        "production_deploy": null,
-        "online_verify": null,
-        "retest": {
-          "next_check": "2026-11-29",
-          "required_windows": [
-            "7d",
-            "14d",
-            "28d"
-          ]
-        },
-        "retry_at": "2026-11-29",
-        "exit_criteria": "Record SERP/snippet evidence and one bounded proposal, or HOLD with an explicit blocker; deployment is a separate task.",
-        "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "two_window_direction": "NOT_CONSECUTIVE",
-        "idempotency": "2026-11-19|食品包裝印刷|FIX"
-      }
-    ],
+    "ZP-weekly-meta": [],
     "ZP-daily-content": [
       {
         "task_id": "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
@@ -4796,11 +4743,11 @@
     },
     {
       "lane": "ZP-k3-review",
-      "state": "Running",
+      "state": "Ready",
       "last": "2026-11-29 12:05:01",
       "next": "2026-11-30 12:05:00",
-      "last_task_result": 267009,
-      "status": "BLOCKED_INFRA",
+      "last_task_result": 0,
+      "status": "OBSERVED",
       "natural_recovery": "NOT_PROVEN",
       "evidence": ".hermes/tmp/scheduler-inspection-20261114.json"
     }
