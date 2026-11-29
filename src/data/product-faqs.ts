@@ -1524,7 +1524,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
       },
       answer: {
         'zh-hk': '牛皮紙袋 10 個起印，HK$3-8/個（按尺寸與紙重），免費刀模。標準 3-5 個工作天（檔案確認後）。',
-        en: 'Kraft paper bags start at 100 MOQ, HK$3-8 per piece depending on size and paper weight, free die-cut. Standard production 3-5 business days after artwork approval.',
+        en: 'Kraft paper bags start at 10 MOQ, HK$3-8 per piece depending on size and paper weight, free die-cut. Standard production 3-5 business days after artwork approval.',
         ja: 'クラフト紙袋は10個から、HK$3-8/個（サイズ・紙厚による）、抜き型無料。標準生産3〜5営業日（データ確定後）。',
       },
     },
@@ -1574,7 +1574,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
       },
       answer: {
         'zh-hk': '環保紙袋 10 個起印，HK$3-8/個（按尺寸與紙材）。標準 3-5 個工作天（檔案確認後）。',
-        en: 'Eco paper bags start at 100 MOQ, HK$3-8 per piece depending on size and stock. Standard production 3-5 business days after artwork approval.',
+        en: 'Eco paper bags start at 10 MOQ, HK$3-8 per piece depending on size and stock. Standard production 3-5 business days after artwork approval.',
         ja: 'エコ紙袋は10個から、HK$3-8/個（サイズ・用紙による）。標準生産3〜5営業日（データ確定後）。',
       },
     },
