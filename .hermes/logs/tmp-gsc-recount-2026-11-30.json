@@ -1,0 +1,35 @@
+{
+ "24h": {
+  "file": "24\u5c0f\u65f6\u4e09\u7ad9\u70b9\u6c47\u603b\u6570\u636ezprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+  "sheet": "\u56fe\u8868",
+  "rows": 24,
+  "clicks": 16.0,
+  "impressions": 1204.0,
+  "ctr": 0.013289,
+  "pos_imp_weighted": 21.1145,
+  "first": "2026-11-27T01:00:00",
+  "last": "2026-11-28T00:00:00"
+ },
+ "7d": {
+  "file": "7\u5929\u4e09\u7ad9\u70b9\u6c47\u603b\u6570\u636ezprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+  "sheet": "\u56fe\u8868",
+  "rows": 7,
+  "clicks": 127.0,
+  "impressions": 10253.0,
+  "ctr": 0.012387,
+  "pos_imp_weighted": 25.3679,
+  "first": "2026-11-19",
+  "last": "2026-11-25"
+ },
+ "28d": {
+  "file": "28\u5929\u4e09\u7ad9\u70b9\u6c47\u603b\u6570\u636ezprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+  "sheet": "\u56fe\u8868",
+  "rows": 28,
+  "clicks": 544.0,
+  "impressions": 33312.0,
+  "ctr": 0.01633,
+  "pos_imp_weighted": 18.319,
+  "first": "2026-10-29",
+  "last": "2026-11-25"
+ }
+}

@@ -1,58 +1,114 @@
 {
-  "version": 1,
-  "updated_at": "2026-11-29T18:08:16+08:00",
+  "version": 2,
+  "updated_at": "2026-11-30T18:10:00+08:00",
   "owner": "ZP-cron-watchdog (lane ZP-cron-watchdog, prompt-driven round)",
-  "note": "首轮建档：此前无此文件，故 recurrence_count 从 1 起算；历史同签名可在 .hermes/logs/cron-watchdog-alerts.md 查到，但不追溯计数（无状态档即无机器计数）。signature = <lane>|<verdict>|<scheduler_result>。",
+  "note": "v1 首轮建档 2026-11-29。v2 校准计数口径：signature = <lane>|<verdict>|<scheduler_result>；仅当**新的自然轮**复现同签名才 recurrence_count+1，同一轮被下一轮看门狗再次观察只更新 last_seen/evidence/next_check。watch_items = 已确认但尚未构成 lane verdict 的残留；closed = 已闭合不再计数。",
   "anomalies": {
     "ZP-weekly-meta|PARTIAL|0": {
       "lane": "ZP-weekly-meta",
       "verdict": "PARTIAL",
       "first_seen": "2026-11-29T18:07:08+08:00",
-      "last_seen": "2026-11-29T18:07:08+08:00",
+      "last_seen": "2026-11-30T18:07:34+08:00",
       "recurrence_count": 1,
       "next_check": "2026-12-04T19:23:00+08:00",
       "evidence": [
-        "lane-status.json @2026-11-29T10:07:03Z: day 2026-11-27 status=PARTIAL (Expected 19:23)",
-        "cron-ZP-weekly-meta.log: run end 2026/11/27 19:32:09.30 exit=0; dsh exit=0; [lane-git] push 完成",
-        "lane-runs: ZP-weekly-meta-20261127T193209-1272 verdict=PARTIAL pushed=true head=a9f7c72d",
-        "report .hermes/logs/2026-11-27-ZP-weekly-meta.md exists, first block has VERDICT/CONSUMED/DELIVERED/NEXT",
-        "cron-watchdog-alerts.md 2026-11-28 18:07:10: same lane PARTIAL recorded (historical reference, not counted)"
+        "lane-status.json @2026-11-30T10:07:34Z: day 2026-11-27 status=PARTIAL (expected 19:23); scheduler Last=2026-11-27 19:23:00 Result=0 Next=2026-12-04 19:23",
+        "cron-ZP-weekly-meta.log: run end 2026/11/27 19:32:09.30 exit=0; dsh exit=0",
+        "lane-runs: ZP-weekly-meta-20261127T193209-1272 verdict=PARTIAL dsh=0 wrapper=0 pushed=true head=a9f7c72d",
+        "report .hermes/logs/2026-11-27-ZP-weekly-meta.md exists, first block VERDICT/CONSUMED/DELIVERED/NEXT + 数据来源 + RETRY_OF",
+        "2026-11-30 18:07 round: re-observed, no new natural run due (Next 12-04) -> count not incremented"
       ],
-      "result": "PARTIAL 已有真实交付（当日报告齐四字段 + 已 push head a9f7c72d），非空转；按 lane-status recovery_plan=modify_payload：下轮（12-04 19:23）只处理该报告 NEXT（28d 经营判决行 + 11-18 desc 批 14d 读数），禁止重做 DELIVERED。",
+      "result": "PARTIAL 有真实交付（报告 + gsc-fix-decision.json + geo-probe.json，已 push a9f7c72d），非空转；下轮 12-04 19:23 只做 28d 经营判决行（11-08 批 82.1% 门）+ 11-18 desc 批 14d 读数，禁止重做 DELIVERED。",
       "status": "open"
     },
     "ZP-blog-deepfix|PARTIAL|0": {
       "lane": "ZP-blog-deepfix",
       "verdict": "PARTIAL",
       "first_seen": "2026-11-29T18:07:08+08:00",
-      "last_seen": "2026-11-29T18:07:08+08:00",
+      "last_seen": "2026-11-30T18:07:34+08:00",
       "recurrence_count": 1,
       "next_check": "2026-12-05T20:17:00+08:00",
       "evidence": [
-        "lane-status.json @2026-11-29T10:07:03Z: day 2026-11-28 status=PARTIAL (Expected 20:17)",
-        "cron-ZP-blog-deepfix.log: run end 2026/11/28 20:22:58.52 exit=0; dsh exit=0; [lane-git] push 完成",
-        "lane-runs: ZP-blog-deepfix-20261128T202258-24640 verdict=PARTIAL pushed=true head=ef51b830",
-        "report .hermes/logs/2026-11-28-ZP-blog-deepfix.md exists, first block has VERDICT/CONSUMED/DELIVERED/NEXT",
-        "manual round 2026-11-29-ZP-blog-deepfix.md (12:45, local commit 7ae8271d, NOT pushed, no bus record) excluded from natural-round verdict"
+        "lane-status.json @2026-11-30T10:07:34Z: day 2026-11-28 status=PARTIAL (expected 20:17); scheduler Last=2026-11-28 20:17:00 Result=0 Next=2026-12-05 20:17",
+        "cron-ZP-blog-deepfix.log: run end 2026/11/28 20:22:58.52 exit=0; dsh exit=0",
+        "lane-runs: ZP-blog-deepfix-20261128T202258-24640 verdict=PARTIAL pushed=true head=ef51b830 (files: blog-data zh-hk/en/ja)",
+        "report .hermes/logs/2026-11-28-ZP-blog-deepfix.md exists, four fields present",
+        "manual round 2026-11-29-ZP-blog-deepfix.md (12:45) excluded from natural-round verdict; its commit 7ae8271d is now ancestor of origin/main (closed, see closed[])"
       ],
-      "result": "PARTIAL 已有真实交付（三语 blog-data 已 commit+push，head ef51b830），非空转；下轮（12-05 20:17）接该报告 NEXT ①–⑤（正文深处认证残留 / 部署后三语 curl / title-meta 批 / D6 统计批 / 7-14-28d 复测），禁止重做 DELIVERED。",
+      "result": "PARTIAL 有真实交付（三语 blog-data 已 push ef51b830）；下轮 12-05 20:17 接 11-28 NEXT ①–⑤（行级认证残留 / 部署后三语 curl / title-meta 批 / D6 统计批 / 7-14-28d 复测），禁止重做 DELIVERED。",
       "status": "open"
     },
     "ZP-k3-review|PARTIAL|0": {
       "lane": "ZP-k3-review",
       "verdict": "PARTIAL",
       "first_seen": "2026-11-29T18:07:08+08:00",
-      "last_seen": "2026-11-29T18:07:08+08:00",
-      "recurrence_count": 1,
-      "next_check": "2026-11-30T12:05:00+08:00",
+      "last_seen": "2026-11-30T18:07:34+08:00",
+      "recurrence_count": 2,
+      "next_check": "2026-12-01T12:05:00+08:00",
       "evidence": [
-        "lane-status.json @2026-11-29T10:07:03Z: day 2026-11-29 status=PARTIAL (Expected 12:05)",
-        "cron-ZP-k3-review.log: run end 2026/11/29 12:12:22.34 exit=0; dsh exit=0; 距上次 push 1306s (<30min) -> 只 commit 不 push",
-        "lane-runs: ZP-k3-review-20261129T121222-24004 verdict=PARTIAL pushed=false head=be599117",
-        "report .hermes/logs/2026-11-29-ZP-k3-review.md exists (33153 B, mtime 12:12:11), first block has VERDICT/CONSUMED/DELIVERED/NEXT"
+        "lane-status.json @2026-11-30T10:07:34Z: day 2026-11-30 status=PARTIAL (expected 12:05); scheduler Last=2026-11-30 12:05:01 Result=0 Next=2026-12-01 12:05",
+        "cron-ZP-k3-review.log: 12:05:01 -> dsh exit=0 -> run end 2026/11/30 12:18:28.57 exit=0; preflight 锁已释放",
+        "lane-runs: ZP-k3-review-20261130T121828-21628 verdict=PARTIAL dsh=0 wrapper=0 pushed=true head=85f88e93",
+        "report .hermes/logs/2026-11-30-ZP-k3-review.md (41539 B) four fields + 数据来源 + RETRY_OF; independent-verify-2026-11-30.json (21485 B) in place",
+        "new natural round 2026-11-30 reproduced same signature -> recurrence 1 -> 2"
       ],
-      "result": "PARTIAL 已有真实交付（报告 + independent-verify-2026-11-29.json，commit-only 未 push 属 §0.25 30min 窗口正常行为），非空转；下轮（11-30 12:05）用同一 12 URL 复探并在新 HEAD 确认 4 URL 生效，禁止重做 DELIVERED。",
+      "result": "PARTIAL 有真实交付（33 PASS / 25 FAIL / 0 未验，24 条转 PASS；报告 + verify JSON + 账本 G1 一条，已 push 85f88e93），非空转；下轮 12-01 12:05 复探 T1–T3 落地与残基，禁止重做 11-30 DELIVERED。",
       "status": "open"
     }
+  },
+  "watch_items": {
+    "ZP-k3-review|UNPUSHED_DOCS": {
+      "lane": "ZP-k3-review",
+      "kind": "post_push_residue",
+      "first_seen": "2026-11-30T12:19:01+08:00",
+      "last_seen": "2026-11-30T18:07:34+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-01T12:05:00+08:00",
+      "evidence": [
+        "git rev-parse HEAD = a737f73121691380aa6910d564f500ce5f1fb4d3",
+        "git rev-parse origin/main = 85f88e934b6429cbd19da58999b09df04d4d61d9",
+        "git log origin/main..HEAD = 6c5ee176 (independent-verify JSON alignment, 12:18:48) + a737f731 (report retest window, 12:19:01); docs/.hermes only, zero src",
+        "git status --porcelain -- src/ = 0 lines"
+      ],
+      "result": "仅 docs/JSON 残留，属 §0.25 30min 内 commit-only 的正常形态；须随下一 push 窗口带出（12-01 k3 或人手批），不单独为 2 个 docs commit 触发 push（build quota）。",
+      "action": "retry_at_next_push_window",
+      "status": "open"
+    },
+    "ZP-daily-content|NF-01-WHITELIST": {
+      "lane": "ZP-daily-content",
+      "kind": "systemic_precondition",
+      "first_seen": "2026-11-29T18:20:56+08:00",
+      "last_seen": "2026-11-30T18:11:00+08:00",
+      "recurrence_count": 2,
+      "next_check": "2026-11-30T18:17:00+08:00",
+      "evidence": [
+        "scripts/lane-git-commit.py L47-58 ALLOWED_PATHS 不含 src/data/category-seo-content.ts / category-conversion-blocks.ts / src/components/ / src/app/[locale]/product/",
+        "2026-11-29-ZP-daily-content.md NF-01: 11-28 交付 5 文件实际只提交 2 个，根因为白名单与 write_scope 错位；11-29 仍 0 src",
+        "2026-11-30-ZP-k3-review.md §8 T1/T2/T3 write_scope：T1 仅 src/lib/seo.ts 在名单内，T2/T3 大部不在",
+        "verified: src/lib/seo.ts L500/L502 zh 100個起 + ja 100個〜; src/data/category-seo-content.ts 26x 100 個起; old WA 85290616204 in src/components/{WhatsAppFloat,CategorySidebar,HotProducts,QuoteCalculator}.tsx",
+        "risk: 只提交 seo.ts 会产生 title 10 個起 / 正文 26x100 個起 的新矛盾（比现状更差）"
+      ],
+      "result": "未解；daily 18:17 轮将再次被 host 收尾截断。建议 K3/admin 二选一：精确追加本次 3 单路径（仍走 encoding/tsc/门童），或本轮整单不做等人工 git add。属 11-29 同一诉求复发，不新开单。",
+      "action": "request_human",
+      "status": "open"
+    }
+  },
+  "closed": [
+    {
+      "signature": "ZP-blog-deepfix|MANUAL_ROUND_UNPUSHED",
+      "closed_at": "2026-11-30T18:10:00+08:00",
+      "evidence": "git merge-base --is-ancestor 7ae8271d origin/main = exit 0; commit 2026-11-29 12:44 food-packaging first round now in origin",
+      "note": "11-29 watchdog NEXT③ 的未 push 手动轮已闭合，不再计数"
+    }
+  ],
+  "last_round": {
+    "date": "2026-11-30",
+    "scheduled_at": "18:07",
+    "script_exit": 1,
+    "script_exit_semantics": "3 new alerts appended (design), not a crash",
+    "alerts": 3,
+    "verdict": "PARTIAL",
+    "lane_status": "ATTENTION (problems=3, bus=164)",
+    "report": ".hermes/logs/2026-11-30-ZP-cron-watchdog.md"
   }
 }
