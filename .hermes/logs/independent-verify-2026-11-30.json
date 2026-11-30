@@ -5,7 +5,7 @@
  "retry_of": "ZP-k3-review-20261129T121222-24004",
  "generated_at": "2026-11-30T12:05:03+08:00",
  "probe_window": "2026-11-30 12:05-12:30 +08:00 (after run start; single session)",
- "method": "HTTPS GET via web_fetch (text) for all 12 URLs; W3C html2txt render used as a second renderer for the 4 doujin URLs where direct text was tail-truncated; GitHub REST API for HEAD, commit file lists and Cloudflare Pages check-run; no shell, no build, no canonical/hreflang header inspection",
+ "method": "Layer 1: HTTPS GET via web_fetch (text) for the same 12 URLs; W3C html2txt as a second renderer for the 4 doujin URLs where text was tail-truncated. Layer 2: direct HTML fetch via Node (TLS OK) for 38 URLs, visible-text extraction (script/style/svg stripped) with exact-token counts plus head/href inspection. GitHub REST API for HEAD, commit file lists and Cloudflare Pages check-runs. No shell build, no test inquiry.",
  "deployment": {
   "origin_main_head": "8bce4f5111eaa51abdf608a31b15802dab24a7c5",
   "origin_head_committed_at": "2026-11-30T05:13:16+08:00",
@@ -581,37 +581,37 @@
  },
  "new_findings_2026_11_30": [
   {
-   "id": "N1",
+   "id": "NF-07",
    "severity": "P0",
    "title": "Paper-bags 10 MOQ only half-applied",
    "evidence": "title 紙袋印刷 100個起; body 6× 100 個起 (Specs / industry cards / buying guide) vs 9× 10 個起; src/lib/seo.ts:500/502 still 100"
   },
   {
-   "id": "N2",
+   "id": "NF-08",
    "severity": "P0",
    "title": "Legacy WhatsApp 85290616204 on 10 pages",
    "evidence": "CategorySidebar / HotProducts CTA on home + 8 category/product pages; official number is wa.me/8619880851334; ledger EXP-1119-GUARD-BLINDSPOTS already logged the bare number as a guard blind spot"
   },
   {
-   "id": "N3",
+   "id": "NF-09",
    "severity": "P1",
    "title": "payment-methods zh canonical + hreflang + brand",
    "evidence": "canonical https://zprintpro.com/payment-methods/ (301); 0 alternate hreflang; title | ZprintPro 智印港 (double brand)"
   },
   {
-   "id": "N4",
+   "id": "NF-10a",
    "severity": "P1",
    "title": "ja waterproof PDP literal {PRODUCT_NAME}",
    "evidence": "visible body text"
   },
   {
-   "id": "N5",
+   "id": "NF-10b",
    "severity": "P2",
    "title": "zh contact title double brand",
    "evidence": "聯絡我們 · 免費獲取報價 | 智印港 ZprintPro"
   },
   {
-   "id": "N6",
+   "id": "NF-10c",
    "severity": "P2",
    "title": "zh about hreflang points to /about/ (301)",
    "evidence": "hreflang=zh-Hant-HK href=https://zprintpro.com/about/"
@@ -641,5 +641,12 @@
   "window_24h": "2026-11-27..2026-11-28",
   "new_reading_generated": false,
   "decision_gate": "2026-12-04 is the first 28d 82.1% window; no SCALE/HOLD/FIX/STOP today"
+ },
+ "meta": {
+  "pages_fetched": 38,
+  "layer1_assertions": 58,
+  "layer2_token_assertions": 122,
+  "layer2_structural_checks": 6,
+  "legacy_phone_pages": 10
  }
 }
