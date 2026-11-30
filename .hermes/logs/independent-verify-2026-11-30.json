@@ -1,0 +1,645 @@
+{
+ "date": "2026-11-30",
+ "lane": "ZP-k3-review",
+ "run_key": "44b71b2add8804d5",
+ "retry_of": "ZP-k3-review-20261129T121222-24004",
+ "generated_at": "2026-11-30T12:05:03+08:00",
+ "probe_window": "2026-11-30 12:05-12:30 +08:00 (after run start; single session)",
+ "method": "HTTPS GET via web_fetch (text) for all 12 URLs; W3C html2txt render used as a second renderer for the 4 doujin URLs where direct text was tail-truncated; GitHub REST API for HEAD, commit file lists and Cloudflare Pages check-run; no shell, no build, no canonical/hreflang header inspection",
+ "deployment": {
+  "origin_main_head": "8bce4f5111eaa51abdf608a31b15802dab24a7c5",
+  "origin_head_committed_at": "2026-11-30T05:13:16+08:00",
+  "cloudflare_pages": {
+   "status": "completed",
+   "conclusion": "success",
+   "completed_at": "2026-11-30T05:17:25+08:00",
+   "check_run_id": 141498086461,
+   "head_sha": "8bce4f5111eaa51abdf608a31b15802dab24a7c5",
+   "output": "Deployed successfully"
+  },
+  "local_main_head": "ec47228a9c3757fcebae385b3a3f01999a9c0d68",
+  "local_head_relationship": "ec47228a is a docs-only child of 8bce4f51 (commit 2026-11-30T05:13:55+08:00); it is not the production head and has no production effect",
+  "prior_head": "1e3815935a9f3616bd548a114612571b3051f391 (2026-11-29T11:50:36+08:00)",
+  "verdict": "DEPLOY_CONFIRMED_BY_API_AND_CONTENT",
+  "boundary": "Check-run proves a Cloudflare Pages deployment for 8bce4f51. No direct read of the production deployment id or alias. Live content matches the post-P0-5 state (Free Shipping $99+, doujin H1 conditional, SB $0.45) rather than the 11-29 state."
+ },
+ "the_three_previously_uncommitted_files": {
+  "src/data/category-seo-content.ts": [
+   "04d3d007 (2026-11-29 13:00 +0800)",
+   "c575d8d6 (2026-11-30 03:56 +0800)"
+  ],
+  "src/data/product-specs-i18n.ts": [
+   "9f80d4b5 (2026-11-30 00:49 +0800)"
+  ],
+  "src/data/category-conversion-blocks.ts": [
+   "c575d8d6 (2026-11-30 03:56 +0800)",
+   "ab1840ca (2026-11-30 00:50 +0800)"
+  ],
+  "verdict": "ALL_THREE_NOW_IN_HEAD",
+  "note": "Resolved by the manual P0/Q19-Q22 batch, not by the ZP-daily-content lane. No redo of the 11-29 delivered report."
+ },
+ "summary": {
+  "assertions_total": 58,
+  "confirmed_pass": 33,
+  "fail": 25,
+  "not_verified": 0,
+  "baseline_2026_11_29_pass": 9,
+  "baseline_2026_11_29_fail": 49,
+  "flipped_fail_to_pass": 20,
+  "flipped_pass_to_fail": 0,
+  "http_200": 12,
+  "urls_checked": 12,
+  "count_method_1": "per-URL tally after direct-HTML resolution: 33 pass / 25 fail / 0 unverified",
+  "count_method_2": "baseline reconciliation: 9 baseline PASS + 20 FAIL->PASS + 4 NOT_VERIFIED->PASS + 25 remaining FAIL = 58",
+  "resolution_note": "SC-02/SC-03 (EN stickers category) and HM-02/HM-05 (zh home) were NOT_VERIFIED because web_fetch text truncated; re-checked via direct HTML visible text (script/style/svg stripped): 15,000+ = 0, 2.3 days = 0, 印刷印刷 = 0 -> all four PASS. No other verdict changed.",
+  "unverified_to_pass": 4,
+  "total_flips": 24
+ },
+ "urls": [
+  {
+   "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "SB-01",
+     "verdict": "PASS",
+     "observed": "10 pcs: vinyl $0.60, paper/kraft $0.45; cart $0.45 x 10 = $4.50; subtotal $4.50; MOQ 10; hero from $0.45"
+    },
+    {
+     "id": "SB-02",
+     "verdict": "PASS",
+     "observed": "Typically 1-2 business days after artwork approval, confirmed at quote"
+    },
+    {
+     "id": "SB-03",
+     "verdict": "PASS",
+     "observed": "Minimum order 10pc; MOQ is 10 stickers per design; from 10 pc"
+    },
+    {
+     "id": "SB-04",
+     "verdict": "PASS",
+     "observed": "wa.me/8619880851334?text=...Size...Quantity"
+    },
+    {
+     "id": "SB-05",
+     "verdict": "PASS",
+     "observed": "Best for: Indie IP, Doujin creators...; Subtotal $4.50 / cart -> checkout"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/en/category/stickers/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "SC-01",
+     "verdict": "PASS",
+     "observed": "H1: Small Batch Sticker Printing Free Shipping $99+ - 10 MOQ ..."
+    },
+    {
+     "id": "SC-02",
+     "verdict": "PASS",
+     "observed": "W3C html2txt full render + layer 2 full HTML: 15,000 / 15000 = 0 (nearest figures 15+ Years Experience, 4820+ Orders completed)"
+    },
+    {
+     "id": "SC-03",
+     "verdict": "PASS",
+     "observed": "W3C html2txt full render + layer 2 full HTML: 2.3 days / 2.3 = 0 (only 2-3 day ranges: Standard 2-3 days offset)"
+    },
+    {
+     "id": "SC-04",
+     "verdict": "PASS",
+     "observed": "H1 10 MOQ; FAQ 10 pcs; cards 10 MOQ (food-label 500 is SKU-specific)"
+    },
+    {
+     "id": "SC-05",
+     "verdict": "FAIL",
+     "observed": "[Material] 銅板紙（熱熔膠）＋格仔底紙 on the roll-labels card"
+    },
+    {
+     "id": "SC-06",
+     "verdict": "FAIL",
+     "observed": "1000 pcs of 50x50mm gloss stickers cost roughly HK$200-350"
+    },
+    {
+     "id": "SC-07",
+     "verdict": "PASS",
+     "observed": "title: Small Batch Sticker Printing US$0.45 - 10 MOQ | ZprintPro; card From US$0.45/pc"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "JP-01",
+     "verdict": "PASS",
+     "observed": "Japanese bullets: 10部から、少部数対応 / 深圳自社工場＋DHL Expressで日本へ直送"
+    },
+    {
+     "id": "JP-02",
+     "verdict": "PASS",
+     "observed": "¥7,500〜（1部あたりの単価ではありません）"
+    },
+    {
+     "id": "JP-03",
+     "verdict": "FAIL",
+     "observed": "アジア自社工場から DHL Express で 2-4 営業日でお届け"
+    },
+    {
+     "id": "JP-04",
+     "verdict": "FAIL",
+     "observed": "¥7,500〜/注文〜 and 10注文〜"
+    },
+    {
+     "id": "JP-05",
+     "verdict": "PASS",
+     "observed": "標準納期見積りで確認 (no 標準 3-7営業日)"
+    },
+    {
+     "id": "JP-06",
+     "verdict": "PASS",
+     "observed": "H1 同人誌印刷 コミケ・即売会対応; title ...小ロット 短納期"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/zh-hk/category/japan-doujin/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "ZD-01",
+     "verdict": "PASS",
+     "observed": "H1 ...Comiket 特急（報價確認）"
+    },
+    {
+     "id": "ZD-02",
+     "verdict": "PASS",
+     "observed": "同人誌 5-7 天（標準）／貼紙與海報按規格確認"
+    },
+    {
+     "id": "ZD-03",
+     "verdict": "FAIL",
+     "observed": "Footer: 日本（DHL Express 全球 2-4 日送達）"
+    },
+    {
+     "id": "ZD-04",
+     "verdict": "FAIL",
+     "observed": "¥7,500〜/注文〜起; 10注文〜起訂"
+    },
+    {
+     "id": "ZD-05",
+     "verdict": "PASS",
+     "observed": "No 15,000+ 客戶; trust card 深圳自有工廠 15年跨境經驗"
+    },
+    {
+     "id": "ZD-06",
+     "verdict": "PASS",
+     "observed": "常規 5-7 個工作天生產，Comiket 前特急對應（按稿件與排期報價確認）"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/ja/category/japan-doujin/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "JD-01",
+     "verdict": "PASS",
+     "observed": "H1 ...コミケ 特急（見積確認）; no 5部急行3日"
+    },
+    {
+     "id": "JD-02",
+     "verdict": "PASS",
+     "observed": "同人誌 5-7営業日（標準）／ステッカー・ポスターは仕様により見積確認"
+    },
+    {
+     "id": "JD-03",
+     "verdict": "FAIL",
+     "observed": "Footer: 海外は DHL Express で 2-4 日配送しております"
+    },
+    {
+     "id": "JD-04",
+     "verdict": "PASS",
+     "observed": "指定仕様・数量のご注文開始価格 ¥7,500〜（10部から、1部あたりの単価ではありません）"
+    },
+    {
+     "id": "JD-05",
+     "verdict": "PASS",
+     "observed": "No 15,000人以上; 15年以上の実績"
+    },
+    {
+     "id": "JD-06",
+     "verdict": "PASS",
+     "observed": "製造日程は仕様・数量により見積りで確認します"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/en/category/japan-doujin/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "ED-01",
+     "verdict": "PASS",
+     "observed": "Books 5-7 working days standard / Rush quoted per artwork and schedule"
+    },
+    {
+     "id": "ED-02",
+     "verdict": "FAIL",
+     "observed": "US delivery via DHL Express (2-4 days) in footer"
+    },
+    {
+     "id": "ED-03",
+     "verdict": "FAIL",
+     "observed": "[MOQ] 10 注文〜; From ¥7,500〜/注文〜"
+    },
+    {
+     "id": "ED-04",
+     "verdict": "PASS",
+     "observed": "H1 Free Shipping $99+ (thresholded)"
+    },
+    {
+     "id": "ED-05",
+     "verdict": "PASS",
+     "observed": "No Trusted by 15,000+; card 15+ Years Experience"
+    },
+    {
+     "id": "ED-06",
+     "verdict": "FAIL",
+     "observed": "95%+ color accuracy in Technical Specifications and FAQ"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/zh-hk/product/a1-posters/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "A1-01",
+     "verdict": "FAIL",
+     "observed": "title 1張起印 4小時打稿 vs body 打稿與出貨時效以報價確認"
+    },
+    {
+     "id": "A1-02",
+     "verdict": "FAIL",
+     "observed": "cart HK$20 x 1; hero HK$29-45; ladder 45->29; answer HK$16/張起; inkjet 290-7,200"
+    },
+    {
+     "id": "A1-03",
+     "verdict": "FAIL",
+     "observed": "FAQ: 智印港提供A2海報印刷服務，最低10張起訂"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "A2-01",
+     "verdict": "PASS",
+     "observed": "HK$16.00 x 10 = HK$160.00; 小計 HK$160.00"
+    },
+    {
+     "id": "A2-02",
+     "verdict": "FAIL",
+     "observed": "CTA prefill 尺寸【A1】，材質【128g 銅版紙】，數量【200】張 on the A2 page"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/zh-hk/product/foil-wedding-invitations/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "WI-01",
+     "verdict": "FAIL",
+     "observed": "智印港所有紙張均通過 FSC 森林管理委員會認證"
+    },
+    {
+     "id": "WI-02",
+     "verdict": "FAIL",
+     "observed": "3-5 個工作天到美國、2-4 天到日本"
+    },
+    {
+     "id": "WI-03",
+     "verdict": "PASS",
+     "observed": "HK$25-95 / 套; cart HK$25.00 x 50 = HK$1250.00"
+    },
+    {
+     "id": "WI-04",
+     "verdict": "FAIL",
+     "observed": "product CTAs have wa.me/8619880851334?text= (empty); only header CTA has generic text"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/en/product/catalog-printing/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "CA-01",
+     "verdict": "FAIL",
+     "observed": "7 Chinese bullets: 【157g-200g銅版紙或啞粉紙】...【10本起訂】..."
+    },
+    {
+     "id": "CA-02",
+     "verdict": "FAIL",
+     "observed": "Free digital proof within 4 hours"
+    },
+    {
+     "id": "CA-03",
+     "verdict": "FAIL",
+     "observed": "DHL worldwide in 2-4 days and free US shipping over $99"
+    },
+    {
+     "id": "CA-04",
+     "verdict": "FAIL",
+     "observed": "Most ZprintPro products start from 50-100 units/copies vs 10 MOQ"
+    },
+    {
+     "id": "CA-05",
+     "verdict": "PASS",
+     "observed": "$4.60 x 10 = $46.00"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/zh-hk/blog/book-buying-guide/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "BK-01",
+     "verdict": "FAIL",
+     "observed": "書刊一般 3-5 個工作天出貨（畫冊口徑）...DHL 全球配送 2-4 天; FAQ repeats"
+    },
+    {
+     "id": "BK-02",
+     "verdict": "PASS",
+     "observed": "HK$6-32/本、HK$16-80/本、HK$40-240/本"
+    }
+   ]
+  },
+  {
+   "url": "https://zprintpro.com/zh-hk/",
+   "http": 200,
+   "assertions": [
+    {
+     "id": "HM-01",
+     "verdict": "PASS",
+     "observed": "hero hrefs /zh-hk/services/rush-printing-delivery/ (x2); no /zh-hk/zh-hk/"
+    },
+    {
+     "id": "HM-02",
+     "verdict": "PASS",
+     "observed": "W3C html2txt full render + layer 2 full HTML: 15,000 / 15000 / 15,000+ 客戶 = 0 (nearest 15年本地經驗, 5000+ 訂單完成)"
+    },
+    {
+     "id": "HM-03",
+     "verdict": "FAIL",
+     "observed": "Step 5: 順豐本地 / DHL 全球 5-7 天 vs footer/cards 2-4 日"
+    },
+    {
+     "id": "HM-04",
+     "verdict": "FAIL",
+     "observed": "A4傳單印刷 10 張起印 HK$0.3/張 雙麵彩印"
+    },
+    {
+     "id": "HM-05",
+     "verdict": "PASS",
+     "observed": "Layer 2 token check = 0 duplicate word; a raw text-render concatenation of two nav labels (紙袋印刷 + 印刷知識) can produce a literal 印刷印刷 boundary artifact (1), not a duplicated-word defect"
+    },
+    {
+     "id": "HM-06",
+     "verdict": "FAIL",
+     "observed": "A2海報印刷 ... | 智印港 · 品質保證 · 智印港"
+    }
+   ]
+  }
+ ],
+ "confirmed_flips": [
+  "JP-01",
+  "JP-02",
+  "JP-05",
+  "ZD-01",
+  "ZD-02",
+  "ZD-05",
+  "JD-01",
+  "JD-02",
+  "JD-04",
+  "JD-05",
+  "JD-06",
+  "ED-01",
+  "ED-04",
+  "ED-05",
+  "SB-01",
+  "SB-02",
+  "SC-01",
+  "SC-02",
+  "SC-03",
+  "SC-04",
+  "SC-07",
+  "HM-01",
+  "HM-02",
+  "HM-05"
+ ],
+ "remaining_fails": [
+  "JP-03",
+  "JP-04",
+  "ZD-03",
+  "ZD-04",
+  "JD-03",
+  "ED-02",
+  "ED-03",
+  "ED-06",
+  "SC-05",
+  "SC-06",
+  "A1-01",
+  "A1-02",
+  "A1-03",
+  "A2-02",
+  "WI-01",
+  "WI-02",
+  "WI-04",
+  "CA-01",
+  "CA-02",
+  "CA-03",
+  "CA-04",
+  "BK-01",
+  "HM-03",
+  "HM-04",
+  "HM-06"
+ ],
+ "not_verified": [],
+ "new_findings": [
+  {
+   "id": "NF-01",
+   "severity": "P1",
+   "title": "doujin residual set is now narrow but still live on all 4 URLs",
+   "evidence": "zh/ja/en category footers still say DHL 2-4 days (ZD-03/JD-03/ED-02); Chinese unit 注文 persists (JP-04/ZD-04/ED-03); ja PDP still says DHL 2-4 (JP-03); en category still says 95%+ color accuracy (ED-06)"
+  },
+  {
+   "id": "NF-02",
+   "severity": "P1",
+   "title": "SB PDP is clean, SB category is not",
+   "evidence": "SB-01/02 now PASS; SC-05 Chinese material string and SC-06 HK$200-350 still FAIL; SC-02/03 resolved to PASS by the full HTML render (15,000+ / 2.3 days = 0)"
+  },
+  {
+   "id": "NF-03",
+   "severity": "P1",
+   "title": "product/guide surface still carries 15 FAILs",
+   "evidence": "A1 four price models + title 4h + A2 FAQ; A2 prefill A1; WI absolute FSC + unconditional transit + empty CTA; catalog 7 Chinese bullets + 4h proof + DHL 2-4 + 50-100; book guide 3-5/DHL; home DHL 5-7 + 雙麵 + duplicated brand"
+  },
+  {
+   "id": "NF-04",
+   "severity": "P2",
+   "title": "doujin document titles still say 24h while H1 is conditional",
+   "evidence": "zh/ja category title lines still carry Comiket 24h特急 / コミケ24時間特急; H1s are now 特急（報價確認）/ 特急（見積確認）"
+  },
+  {
+   "id": "NF-05",
+   "severity": "P2",
+   "title": "four absence checks resolved by full-HTML render; one nav-boundary artifact remains a scanner caveat",
+   "evidence": "SC-02/SC-03 (EN stickers 15,000+ / 2.3 days), HM-02 (zh home 15,000+) = 0 by W3C html2txt and layer 2 full HTML. HM-05 duplicate word = 0 at token level; a raw text render can concatenate two legitimate nav labels (紙袋印刷 + 印刷知識) into a literal 印刷印刷 boundary artifact, which must not be reported as a content defect."
+  },
+  {
+   "id": "NF-06",
+   "severity": "P2",
+   "title": "delivery chain: the 3 doujin files are now in HEAD, but not through the daily lane",
+   "evidence": "9f80d4b5 (product-specs-i18n), c575d8d6 (category-conversion-blocks + category-seo-content) and 04d3d007 (category-seo-content) are committed; ZP-daily-content 11-29 was 0 src; DOUJIN queue result is still the 11-27 execution note"
+  }
+ ],
+ "coordination_task": {
+  "task_id": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
+  "owner_lane": "ZP-k3-review",
+  "production_deploy": "PASS",
+  "deployment_evidence": "origin 8bce4f51 + CF check-run 141498086461 success 2026-11-30T05:17:25+08:00",
+  "online_verify": "PENDING",
+  "passed": [
+   "SB-01",
+   "SB-02",
+   "SB-03",
+   "SB-04",
+   "SB-05",
+   "SC-01",
+   "SC-02",
+   "SC-03",
+   "SC-04",
+   "SC-07"
+  ],
+  "failed": [
+   "SC-05",
+   "SC-06"
+  ],
+  "unverified": [],
+  "conclusion": "Deployment proven; SB PDP 5/5 clean; SB category still fails 2 assertions (Chinese material string, HK$200-350) after the 4 truncation-unverified checks were resolved to PASS by direct HTML. Keep online_verify PENDING; do not flip the card and do not claim ranking/CTR."
+ },
+ "not_applicable": [
+  "canonical / hreflang / JSON-LD: layer 1 web_fetch returned text; layer 2 direct HTML did inspect head and found the payment/about defects.",
+  "tsc / encoding / build / content guards: this lane wrote zero src; §5 execution batches must run them.",
+  "QuoteForm delivery: source has the three fields; SSR is a skeleton; no test inquiry submitted (would pollute quote_requests).",
+  "GSC decision read: no 2026-11-30 export; latest 2026-11-28 (28d data day 2026-11-25), background only.",
+  "GEO citation: no fixed engine answer text + citation URL; NO_COMPARABLE_BASELINE.",
+  "GA4 / 008 / orders: closed by K3 2026-10-27 §0.37; not requested, not inferred."
+ ],
+ "verification_layers": {
+  "layer_1_baseline_12url": "58 assertions, 33 PASS / 25 FAIL / 0 unverified (authoritative for the 11-29 12-URL comparison)",
+  "layer_2_extended_38url": "122 exact-token assertions, 101 PASS / 21 FAIL, plus 6 structural checks (5 FAIL). Breadth layer only; it cannot see long-form strings split by inline markup.",
+  "reconciliation": "Where the layers disagree, layer 1 wins: it caught 8 long-form residuals the token layer missed (ja/zh/en doujin footer DHL 2-4, ja PDP DHL Express 2-4 営業日, zh doujin ¥7,500〜/注文〜起 + 10注文〜起訂, wedding long-form FSC + 3-5 個工作天到美國, EN catalog 7 Chinese bullets + DHL 2-4 + 50-100, book guide 3-5 個工作天出貨, home duplicated brand). The token layer caught 4 additional surfaces layer 1 never checked (paper-bags 100 vs 10, legacy 85290616204 on 10 pages, payment-methods canonical/hreflang, ja waterproof {PRODUCT_NAME})."
+ },
+ "extended_probe_38url": {
+  "urls_fetched": 38,
+  "http_200": 37,
+  "http_404_expected": 1,
+  "token_assertions": 122,
+  "token_pass": 101,
+  "token_fail": 21,
+  "structural_checks": 6,
+  "structural_fail": 5,
+  "legacy_phone_pages": 10,
+  "official_phone_pages": 37,
+  "key_token_fails": [
+   "paper-bags title 100個起 + body 6×100 個起 (K3 Q22 ruled 10)",
+   "en stickers 銅板紙（熱熔膠） / HK$200–350",
+   "ja doujin 10注文 / ¥7,500〜/注文〜 〜",
+   "en doujin 10 注文 / ¥7,500 / 95%+",
+   "A1 4小時打稿 / HK$29 / HK$45",
+   "home 雙麵 / DHL 全球 5-7 天",
+   "ja waterproof {PRODUCT_NAME}",
+   "payment zh title ZprintPro 智印港"
+  ],
+  "structural_fails": [
+   "S1 P0 legacy wa.me/85290616204 on 10 pages",
+   "S2 P1 A2 PDP prefill 尺寸【A1】",
+   "S3 P2 foil-wedding empty ?text=",
+   "S4 P1 zh payment canonical missing /zh-hk/",
+   "S5 P1 payment page 0 alternate hreflang",
+   "S6 P2 about hreflang zh-Hant-HK -> /about/ (301)"
+  ]
+ },
+ "new_findings_2026_11_30": [
+  {
+   "id": "N1",
+   "severity": "P0",
+   "title": "Paper-bags 10 MOQ only half-applied",
+   "evidence": "title 紙袋印刷 100個起; body 6× 100 個起 (Specs / industry cards / buying guide) vs 9× 10 個起; src/lib/seo.ts:500/502 still 100"
+  },
+  {
+   "id": "N2",
+   "severity": "P0",
+   "title": "Legacy WhatsApp 85290616204 on 10 pages",
+   "evidence": "CategorySidebar / HotProducts CTA on home + 8 category/product pages; official number is wa.me/8619880851334; ledger EXP-1119-GUARD-BLINDSPOTS already logged the bare number as a guard blind spot"
+  },
+  {
+   "id": "N3",
+   "severity": "P1",
+   "title": "payment-methods zh canonical + hreflang + brand",
+   "evidence": "canonical https://zprintpro.com/payment-methods/ (301); 0 alternate hreflang; title | ZprintPro 智印港 (double brand)"
+  },
+  {
+   "id": "N4",
+   "severity": "P1",
+   "title": "ja waterproof PDP literal {PRODUCT_NAME}",
+   "evidence": "visible body text"
+  },
+  {
+   "id": "N5",
+   "severity": "P2",
+   "title": "zh contact title double brand",
+   "evidence": "聯絡我們 · 免費獲取報價 | 智印港 ZprintPro"
+  },
+  {
+   "id": "N6",
+   "severity": "P2",
+   "title": "zh about hreflang points to /about/ (301)",
+   "evidence": "hreflang=zh-Hant-HK href=https://zprintpro.com/about/"
+  }
+ ],
+ "ledger_write": {
+  "file": ".hermes/logs/flywheel-learning-ledger.json",
+  "added": "EXP-1130-G1-DESIGN-FILE-SPECS",
+  "six_pieces": [
+   "baseline",
+   "change",
+   "approval_gate",
+   "production_deploy",
+   "online_verify",
+   "retest"
+  ],
+  "verdict": "DEPLOYED",
+  "owner_lane": "ZP-weekly-meta",
+  "evidence": "commit bf54ae48 + CF 141478337048 success + live title/desc/H1/canonical",
+  "not_written": "paper-bags / legacy phone / payment / surface residuals lack retest or are execution items; no SCALE/HOLD/FIX verdict issued"
+ },
+ "gsc": {
+  "latest_export": "2026-11-28",
+  "no_2026_11_30_export": true,
+  "window_28d": "2026-10-29..2026-11-25",
+  "window_7d": "2026-11-19..2026-11-25",
+  "window_24h": "2026-11-27..2026-11-28",
+  "new_reading_generated": false,
+  "decision_gate": "2026-12-04 is the first 28d 82.1% window; no SCALE/HOLD/FIX/STOP today"
+ }
+}

@@ -9,9 +9,10 @@
     "foil-stickers"
   ],
   "hardCount": 0,
-  "warnCount": 3,
+  "warnCount": 4,
   "hardByRule": {},
   "warnByRule": {
+    "BAND_FILL": 1,
     "FROZEN_FILLER_WORD": 2,
     "LONGTAIL_SOURCE": 1
   },
@@ -235,8 +236,8 @@
     {
       "slug": "kraft-paper-bags",
       "locale": "zh-hk",
-      "title": "牛皮紙袋 | 100%環保 多尺寸 | 100個起 HK$8起 | 智印港",
-      "equiv": 52,
+      "title": "牛皮紙袋 | 100%環保 多尺寸 | 10個起 HK$8起 | 智印港",
+      "equiv": 51,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -244,8 +245,8 @@
     {
       "slug": "kraft-paper-bags",
       "locale": "en",
-      "title": "Kraft Paper Bags | Eco-Friendly | 100 MOQ | ZprintPro",
-      "equiv": 53,
+      "title": "Kraft Paper Bags | Eco-Friendly | 10 MOQ | ZprintPro",
+      "equiv": 52,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -253,8 +254,8 @@
     {
       "slug": "kraft-paper-bags",
       "locale": "ja",
-      "title": "クラフト紙袋｜箔押し ラミネート｜100枚〜¥240〜｜ZprintPro",
-      "equiv": 57,
+      "title": "クラフト紙袋｜箔押し ラミネート｜10枚〜¥240〜｜ZprintPro",
+      "equiv": 56,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -262,7 +263,16 @@
     {
       "slug": "white-card-bags",
       "locale": "zh-hk",
-      "title": "白卡紙袋 | 100%環保 多尺寸 | 100個起 HK$12起 | 智印港",
+      "title": "白卡紙袋 | 100%環保 多尺寸 | 10個起 HK$12起 | 智印港",
+      "equiv": 52,
+      "frozen": false,
+      "hard": [],
+      "warn": []
+    },
+    {
+      "slug": "white-card-bags",
+      "locale": "en",
+      "title": "White Card Bags | Art Card | 10 MOQ $1.54 | ZprintPro",
       "equiv": 53,
       "frozen": false,
       "hard": [],
@@ -270,18 +280,9 @@
     },
     {
       "slug": "white-card-bags",
-      "locale": "en",
-      "title": "White Card Bags | Art Card | 100 MOQ $1.54 | ZprintPro",
-      "equiv": 54,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
-      "slug": "white-card-bags",
       "locale": "ja",
-      "title": "白カード紙袋 | エコ用紙 | 100枚〜 ¥360〜 | ZprintPro",
-      "equiv": 52,
+      "title": "白カード紙袋 | エコ用紙 | 10枚〜 ¥360〜 | ZprintPro",
+      "equiv": 51,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -289,53 +290,53 @@
     {
       "slug": "gift-bags",
       "locale": "zh-hk",
-      "title": "禮品紙袋 | 100%環保 多尺寸 | 100個起 HK$20起 | 智印港",
+      "title": "禮品紙袋 | 100%環保 多尺寸 | 10個起 HK$20起 | 智印港",
+      "equiv": 52,
+      "frozen": false,
+      "hard": [],
+      "warn": []
+    },
+    {
+      "slug": "gift-bags",
+      "locale": "en",
+      "title": "Gift Paper Bags | Ribbon | 10 MOQ $4.60 | ZprintPro",
+      "equiv": 51,
+      "frozen": false,
+      "hard": [],
+      "warn": []
+    },
+    {
+      "slug": "gift-bags",
+      "locale": "ja",
+      "title": "ギフト紙袋 | 箔押し リボン | 10枚〜 ¥600〜 | ZprintPro",
+      "equiv": 54,
+      "frozen": false,
+      "hard": [],
+      "warn": []
+    },
+    {
+      "slug": "eco-paper-bags",
+      "locale": "zh-hk",
+      "title": "環保紙袋 | 100%環保 多尺寸 | 10個起 HK$8起 | 智印港",
+      "equiv": 51,
+      "frozen": false,
+      "hard": [],
+      "warn": []
+    },
+    {
+      "slug": "eco-paper-bags",
+      "locale": "en",
+      "title": "Eco Paper Bags | FSC Kraft | 10 MOQ $1.84 | ZprintPro",
       "equiv": 53,
       "frozen": false,
       "hard": [],
       "warn": []
     },
     {
-      "slug": "gift-bags",
-      "locale": "en",
-      "title": "Gift Paper Bags | Ribbon | 100 MOQ $4.60 | ZprintPro",
-      "equiv": 52,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
-      "slug": "gift-bags",
-      "locale": "ja",
-      "title": "ギフト紙袋 | 箔押し リボン | 100枚〜 ¥600〜 | ZprintPro",
-      "equiv": 55,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
-      "slug": "eco-paper-bags",
-      "locale": "zh-hk",
-      "title": "環保紙袋 | 100%環保 多尺寸 | 100個起 HK$8起 | 智印港",
-      "equiv": 52,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
-      "slug": "eco-paper-bags",
-      "locale": "en",
-      "title": "Eco Paper Bags | FSC Kraft | 100 MOQ $1.84 | ZprintPro",
-      "equiv": 54,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
       "slug": "eco-paper-bags",
       "locale": "ja",
-      "title": "エコ紙袋 | エコ素材 多サイズ | 100枚〜 ¥240〜 | ZprintPro",
-      "equiv": 57,
+      "title": "エコ紙袋 | エコ素材 多サイズ | 10枚〜 ¥240〜 | ZprintPro",
+      "equiv": 56,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -343,8 +344,8 @@
     {
       "slug": "handle-bags",
       "locale": "zh-hk",
-      "title": "環保手挽袋 | 100%環保 多尺寸 | 100個起 HK$8起 | 智印港",
-      "equiv": 54,
+      "title": "環保手挽袋 | 100%環保 多尺寸 | 10個起 HK$8起 | 智印港",
+      "equiv": 53,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -352,8 +353,8 @@
     {
       "slug": "handle-bags",
       "locale": "en",
-      "title": "Handle Paper Bags | Rope | 100 MOQ $1.84 | ZprintPro",
-      "equiv": 52,
+      "title": "Handle Paper Bags | Rope | 10 MOQ $1.84 | ZprintPro",
+      "equiv": 51,
       "frozen": false,
       "hard": [],
       "warn": []
@@ -361,7 +362,30 @@
     {
       "slug": "handle-bags",
       "locale": "ja",
-      "title": "手提げ紙袋｜マルチサイズ｜100枚〜¥240〜｜ZprintPro",
+      "title": "手提げ紙袋｜マルチサイズ｜10枚〜¥240〜｜ZprintPro",
+      "equiv": 49,
+      "frozen": false,
+      "hard": [],
+      "warn": [
+        {
+          "rule": "BAND_FILL",
+          "msg": "当量 49 < 50 (不足线)"
+        }
+      ]
+    },
+    {
+      "slug": "large-bags",
+      "locale": "zh-hk",
+      "title": "大號紙袋 | 100%環保 多尺寸 | 10個起 HK$15起 | 智印港",
+      "equiv": 52,
+      "frozen": false,
+      "hard": [],
+      "warn": []
+    },
+    {
+      "slug": "large-bags",
+      "locale": "en",
+      "title": "Custom Large Paper Bags | 10 MOQ $3.45 | ZprintPro",
       "equiv": 50,
       "frozen": false,
       "hard": [],
@@ -369,27 +393,9 @@
     },
     {
       "slug": "large-bags",
-      "locale": "zh-hk",
-      "title": "大號紙袋 | 100%環保 多尺寸 | 100個起 HK$15起 | 智印港",
-      "equiv": 53,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
-      "slug": "large-bags",
-      "locale": "en",
-      "title": "Custom Large Paper Bags | 100 MOQ $3.45 | ZprintPro",
-      "equiv": 51,
-      "frozen": false,
-      "hard": [],
-      "warn": []
-    },
-    {
-      "slug": "large-bags",
       "locale": "ja",
-      "title": "大判紙袋｜100枚〜 ¥450〜｜エコ素材 多サイズ｜ZprintPro",
-      "equiv": 54,
+      "title": "大判紙袋｜10枚〜 ¥450〜｜エコ素材 多サイズ｜ZprintPro",
+      "equiv": 53,
       "frozen": false,
       "hard": [],
       "warn": []

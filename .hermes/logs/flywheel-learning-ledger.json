@@ -640,6 +640,49 @@
    "verdict": "FIX",
    "created_at": "2026-11-19T23:25:00+08:00",
    "note": "两条守卫盲区已入 error-patterns（SIMPLIFIED_SCAN_NAME_ONLY_BLIND_SPOT：scan-simplified 只扫名称 vs products.ts 简体 ×17 实锤；PHONE_GUARD_LITERAL_WITHOUT_PLUS_BLIND_SPOT：裸号 85290616204 ×6 组件存活）；guard 升级与 6 处硬编码回白名单待批（prep pack A10/A11）。"
+  },
+  {
+   "id": "EXP-1130-G1-DESIGN-FILE-SPECS",
+   "cluster": "design-file-specs",
+   "locale": "zh-hk",
+   "words": ["印刷文件規範", "出血", "300dpi"],
+   "baseline": {
+    "imp": 685,
+    "clk": 0,
+    "ctr_pct": 0,
+    "pos": 6.07,
+    "data_day": "2026-11-26",
+    "source": "重要文件/gsc-2026-11-28-four-window-analysis.json (28d 2026-10-30..2026-11-26)"
+   },
+   "change": {
+    "commit": "bf54ae48",
+    "date": "2026-11-30",
+    "what": "zh-hk blog design-file-specs 单变量 SERP title + meta description（当量 54）；附带修 zh legacyPosts 重复 key 导致 meta description 长期英文"
+   },
+   "approval_gate": "K3 2026-11-30 批准「继续下一步最优顺序」第 4 项（G1 单变量）；docs/2026-11-30-g1-design-file-specs-experiment-card.md",
+   "production_deploy": {
+    "commit": "bf54ae48",
+    "cf_check_run": "141478337048",
+    "cf_status": "success",
+    "deployed_at": "2026-11-29T20:11:01Z"
+   },
+   "online_verify": {
+    "status": "PASS",
+    "date": "2026-11-30",
+    "verified_by": "ZP-k3-review",
+    "evidence": ".hermes/logs/independent-verify-2026-11-30.json",
+    "assertions": "title 新标题命中；meta/og:description 新中文摘要；旧标题 0；Master bleed settings 0；canonical=/zh-hk/blog/design-file-specs/；H1=新标题"
+   },
+   "retest": {
+    "first": "2026-12-07",
+    "decision_grade_by": "2026-12-28",
+    "note": "7d 只验技术/早方向；14d 看方向；28d 才判 CTR/点击；不与 P0-5 同窗归因"
+   },
+   "verdict": "DEPLOYED",
+   "owner_lane": "ZP-weekly-meta",
+   "do_not_touch": ["H1 之外的正文", "en/ja 同 slug", "canonical", "slug"],
+   "confounders": ["同窗口 P0-5/Q22 多批上线（价格/MOQ/交期/首页 chrome）；本页正文未被同批修改，但全站 CTR 受 SERP 整体影响，归因只到本页 title/desc"],
+   "created_at": "2026-11-30T12:20:00+08:00"
   }
  ],
  "retest_gate_2026_11_14": {
@@ -880,7 +923,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-11-27T14:50:00+08:00",
+ "updated_at": "2026-11-30T12:20:00+08:00",
  "update_log": [
   {
    "at": "2026-11-19T23:25:00+08:00",
