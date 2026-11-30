@@ -926,6 +926,23 @@
  "updated_at": "2026-11-30T12:20:00+08:00",
  "update_log": [
   {
+   "at": "2026-11-30T18:25:00+08:00",
+   "by": "ds-gui-session-1130-duplicate-delivery",
+   "summary": "重复投递并发事故 + blog-data doujin 价格口径批归属。① 同一 schedule occurrence（18:17）被 GUI 提醒会话与 Windows 车道 headless 并行执行；GUI 会话无 preflight、无 lane.lock，18:21:50/18:21:56 写的 src/data/blog-data/{en,zh-hk}.json 被车道 host 收尾 18:22:09 commit 49e82f74 连同其自身 seo.ts 一并卷入并 push（3aa9895b），车道报告 DELIVERED 只声明 seo.ts → 报告与提交不一致、归属缺失。② 被卷入内容 = DOUJIN 卡 approval_gate ① + audit B10–B13：en/zh 4 篇 doujin blog 共 8 处 ¥7,500 字面改「按規格與數量報價確認 / confirmed in your quote」（ja 4 处订单起价合规不动；未改 title/meta；未新增任何数字）。③ 静态验收：JSON.parse OK（键数 102/101/101 不变）、en/zh ¥7,500=0、blog-data-integrity 0、check-regression-guard --commit red 0、tsc --noEmit exit 0；线上 4 URL 仍旧串（CF build 未完成）→ online_verify PENDING，由 12-01 k3 翻转。④ GSC：最新仅 11-28 三档（无 11-29/11-30），双方法复算 MATCH（24h 16/1,204/1.3289%/21.1145；7d 127/10,253/1.2387%/25.3679；28d 544/33,312/1.6330%/18.3190），window_math 判 7D-only → 不出 SCALE/HOLD/FIX/STOP。⑤ 带钱词 11-28 分层：G1 24 行 8clk/707imp、G2 8 行 2/363、G3 13 行 4/927、G4 32 行 2/2,619、缺行 18 = NO_VISIBLE_QUERY_ROW_NOT_ZERO。⑥ 未提升任何 experiment verdict（无 online_verify 不进学习）；PROPOSE_ONLY：提醒投递会话默认只读证据模式，host 收尾对白名单内未声明文件应记 UNATTRIBUTED_FILE 而非静默全卷。",
+   "evidence": [
+    ".hermes/logs/ZP-daily-content-2026-11-30-blogdata-attribution-addendum.md",
+    ".hermes/logs/2026-11-30-ZP-daily-content.md",
+    "commit 49e82f74 / 3aa9895b",
+    ".hermes/logs/lane-runs.jsonl (ZP-daily-content-20261130T182254-22780)",
+    ".hermes/logs/tmp-gsc-recount-2026-11-30.json",
+    ".hermes/logs/gsc-2026-11-28-four-window-analysis.json",
+    ".hermes/logs/gsc-2026-11-28-money-keyword-baseline-delta.json",
+    ".hermes/logs/audit-20261126-doujin-semantic-sweep.md"
+   ],
+   "data_source": "GSC 2026-11-28 三档（图表 sheet 权威）+ openpyxl 独立复算；src/data/blog-data/{en,zh-hk}.json 8 处定向替换；门禁 4 件实跑",
+   "calibrated_at": "2026-11-30T18:25:00+08:00"
+  },
+  {
    "at": "2026-11-19T23:25:00+08:00",
    "by": "manual-session-1119-round7",
    "summary": "回写 11-19 五轮证据：SMALLBATCH 线上验收补齐/貼紙六窗破30线/FOODBOX SERP 取证→PROPOSED/一致性闸门 4 红/季节审计/contact 部署/守卫盲区 2 条/调度双故障模式。未触碰 APPROVED 门；verdict 均为合法枚举。",
