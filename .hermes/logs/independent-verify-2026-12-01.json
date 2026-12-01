@@ -1,0 +1,830 @@
+{
+ "lane": "ZP-k3-review",
+ "date": "2026-12-01",
+ "role": "independent review lane (read-only production verification; no src writes)",
+ "run": {
+  "context": ".hermes/logs/run-context-ZP-k3-review.json",
+  "generated_at": "2026-12-01 12:05:02",
+  "idempotency_key": "c800838a0b4842c5",
+  "preflight": "ok (10/10)",
+  "retry_of": "ZP-k3-review-20261130T121828-21628",
+  "retry_kind": "FOLLOW_UP_PARTIAL"
+ },
+ "deployment": {
+  "head": "3aa9895b3fd30f762bd8671d0cf1bd6fa15ecdde",
+  "head_time": "2026-11-30T18:22:28+08:00",
+  "cf_check_run": "141783148207",
+  "cf_status": "completed/success",
+  "cf_time": "2026-11-30T18:25:26+08:00",
+  "note": "GitHub REST API commits?per_page=5 + commits/3aa9895b/check-runs. No 2026-12-01 commit exists; live state == 11-30 state.",
+  "docs_commits_now_ancestors": [
+   "6c5ee176",
+   "a737f731"
+  ],
+  "docs_commit_note": "watchdog 11-30 W1 (two unpushed docs commits) is closed: both are ancestors of 3aa9895b."
+ },
+ "data_supply": {
+  "latest_gsc_export": "2026-11-28 (24h/7d/28d)",
+  "latest_28d_data_day": "2026-11-26",
+  "new_export_for_2026_12_01": false,
+  "post_change_28d_pct": 64.3,
+  "decision_grade": "7D_ONLY",
+  "business_verdict_issued": false,
+  "reason": "No 11-29/11-30/12-01 export; 28d window is 64.3% post-change, below the 82% gate."
+ },
+ "assertions": [
+  {
+   "id": "DEP-01",
+   "group": "deployment",
+   "url": "https://api.github.com/repos/zprintprohk-rgb/zprintpro/commits?per_page=5",
+   "check": "origin/main HEAD",
+   "expected": "single HEAD containing 3aa9895b",
+   "observed": "3aa9895b (2026-11-30T18:22:28+08:00)",
+   "verdict": "PASS"
+  },
+  {
+   "id": "DEP-02",
+   "group": "deployment",
+   "url": "https://api.github.com/repos/zprintprohk-rgb/zprintpro/commits/3aa9895b/check-runs",
+   "check": "Cloudflare Pages deployment",
+   "expected": "success",
+   "observed": "141783148207 completed/success 2026-11-30T18:25:26+08:00 'Deployed successfully'",
+   "verdict": "PASS"
+  },
+  {
+   "id": "DEP-03",
+   "group": "deployment",
+   "url": "https://api.github.com/repos/zprintprohk-rgb/zprintpro/commits?per_page=5",
+   "check": "watchdog W1 two docs commits",
+   "expected": "ancestors of HEAD",
+   "observed": "85f88e93 -> 6c5ee176 -> a737f731 -> 49e82f74 -> 3aa9895b",
+   "verdict": "PASS"
+  },
+  {
+   "id": "PB-ZH-TITLE",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "check": "<title> MOQ",
+   "expected": "10個起",
+   "observed": "紙袋印刷 10個起 HK$3-8/個 | 牛皮白卡環保袋 | 智印港",
+   "verdict": "PASS"
+  },
+  {
+   "id": "PB-EN-TITLE",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/en/category/paper-bags/",
+   "check": "<title> MOQ",
+   "expected": "10 MOQ",
+   "observed": "Paper Bags 10 MOQ $1.84 | Kraft & White Card | ZprintPro",
+   "verdict": "PASS"
+  },
+  {
+   "id": "PB-JA-TITLE",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/ja/category/paper-bags/",
+   "check": "<title> MOQ",
+   "expected": "10個〜",
+   "observed": "紙袋印刷 10個〜 ¥240〜 | クラフト/白カード | ZprintPro",
+   "verdict": "PASS"
+  },
+  {
+   "id": "PB-ZH-BODY",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "check": "visible body residual '100 個起/100個起'",
+   "expected": "0",
+   "observed": "5: 技術參數『100 個起訂（數碼印刷）』; 行業卡『100 個起 · FSC 認證』; 行業卡『100 個起 · 多色可選』; 統計卡『100個起』; FAQ『MOQ 約 100-250 個起』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "PB-EN-BODY",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/en/category/paper-bags/",
+   "check": "visible body residual '100 pcs'",
+   "expected": "0",
+   "observed": "4: heading 'Low MOQ Flexibility — From 100 pcs'; bullet '100 pcs minimum (digital printing)'; 'Minimum Order 100 pcs'; quick spec 'From 100'",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "PB-JA-BODY",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/ja/category/paper-bags/",
+   "check": "visible body residual '100個/100枚'",
+   "expected": "0",
+   "observed": "5: 技術仕様『100個から』; 業界カード『100枚から・FSC認証』; 業界カード『100枚から・マルチカラー』; 統計『100個〜』; 選び方『100枚からの小ロット対応』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "PB-ZH-FAQ",
+   "group": "T1-paper-bags",
+   "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "check": "FAQ MOQ answer",
+   "expected": "10 個起",
+   "observed": "『MOQ 約 100-250 個起，以報價為準』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-01",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-02",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/en/category/paper-bags/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-03",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/ja/category/paper-bags/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-04",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/zh-hk/category/stickers/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-05",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/en/category/stickers/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-06",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/zh-hk/category/japan-doujin/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-07",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/en/category/japan-doujin/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WA-OLD-08",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/zh-hk/category/wedding-invitations/",
+   "check": "old WhatsApp 85290616204",
+   "expected": "0",
+   "observed": "Category Sidebar CTA = wa.me/85290616204",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A2-PREFILL",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+   "check": "WhatsApp prefill size",
+   "expected": "尺寸【A2】",
+   "observed": "尺寸【A1】/材質【128g 銅版紙】/數量【200】 on an A2 page",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "WI-CTA",
+   "group": "T2-wa-surface",
+   "url": "https://zprintpro.com/zh-hk/category/wedding-invitations/",
+   "check": "main WhatsApp text= non-empty",
+   "expected": "non-empty",
+   "observed": "wa.me/8619880851334?text= (empty) in inquiry block; also empty in the bottom CTA",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "ZD-03",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/zh-hk/category/japan-doujin/",
+   "check": "unconditional DHL 2-4 in shared footer/brand copy",
+   "expected": "0",
+   "observed": "品牌段『DHL Express 全球 2-4 日送達』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "ZD-04",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/zh-hk/category/japan-doujin/",
+   "check": "'注文' unit + ¥7,500 on zh page",
+   "expected": "0",
+   "observed": "『[起訂] 10 注文〜』『¥7,500〜/注文〜起』『10注文〜起訂』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "JP-03",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+   "check": "unconditional DHL 2-4 business days",
+   "expected": "0",
+   "observed": "FAQ『アジア自社工場から DHL Express で 2-4 営業日でお届け』; ブロック『DHL 世界配送 2-4 日』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "JP-04",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+   "check": "'注文' as unit",
+   "expected": "0",
+   "observed": "『¥7,500〜/注文〜』『最小注文数10注文〜』『10注文〜から』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "ED-03",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/en/category/japan-doujin/",
+   "check": "'注文' unit + ¥7,500 on en page",
+   "expected": "0",
+   "observed": "『[MOQ] 10 注文〜』『From ¥7,500〜/注文〜』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "ED-06",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/en/category/japan-doujin/",
+   "check": "unsourced '95%+ color accuracy'",
+   "expected": "0",
+   "observed": "Technical Specifications: 'ICC profile (GRACoL / Fogra) + Heidelberg color separation, 95%+ color accuracy.' plus FAQ",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "ED-02",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/en/category/japan-doujin/",
+   "check": "footer 'US delivery via DHL Express (2-4 days)'",
+   "expected": "0",
+   "observed": "not observed in the fetched segment (page truncated); no commit touched this file since 11-30",
+   "verdict": "PENDING"
+  },
+  {
+   "id": "JD-03",
+   "group": "T3-doujin",
+   "url": "https://zprintpro.com/ja/category/japan-doujin/",
+   "check": "footer 'DHL Express で 2-4 日配送'",
+   "expected": "0",
+   "observed": "page not fetched this run; no commit touched this file since 11-30",
+   "verdict": "PENDING"
+  },
+  {
+   "id": "BLOG-7500-01",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/zh-hk/blog/comiket-printing-prep-guide/",
+   "check": "'¥7,500' on zh post",
+   "expected": "0",
+   "observed": "0; price table cell = 『按規格報價』; quick answer = 『按規格與數量報價確認』",
+   "verdict": "PASS"
+  },
+  {
+   "id": "BLOG-7500-02",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/en/blog/comiket-printing-prep-guide/",
+   "check": "'¥7,500' on en post",
+   "expected": "0",
+   "observed": "0; table cell = 'quoted per order'; quick answer = 'priced per specification and quantity'",
+   "verdict": "PASS"
+  },
+  {
+   "id": "BLOG-7500-03",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+   "check": "'¥7,500' on zh post",
+   "expected": "0",
+   "observed": "0; quick answer + pricing section use 『按規格與數量報價確認』",
+   "verdict": "PASS"
+  },
+  {
+   "id": "BLOG-7500-04",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/en/blog/doujin-circle-printing-guide/",
+   "check": "'¥7,500' on en post",
+   "expected": "0",
+   "observed": "0; quick answer + pricing section use 'priced per specification and quantity — confirmed in your quote'",
+   "verdict": "PASS"
+  },
+  {
+   "id": "BLOG-RUSH-01",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/en/blog/comiket-printing-prep-guide/",
+   "check": "hard 24h rush commitment",
+   "expected": "0 (quote-confirmed only)",
+   "observed": "table row 'Comiket 24h rush'; body 'production starts within 24 hours of artwork submission'",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BLOG-RUSH-02",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/zh-hk/blog/comiket-printing-prep-guide/",
+   "check": "hard 24h rush commitment",
+   "expected": "0",
+   "observed": "品項表『Comiket 24h 特急』; 正文『交稿後 24 小時內起貨』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BLOG-RUSH-03",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+   "check": "hard 24h rush commitment",
+   "expected": "0",
+   "observed": "交期表『特急 24 小時（檔案完成為前提）』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BLOG-RUSH-04",
+   "group": "blog-doujin-batch",
+   "url": "https://zprintpro.com/en/blog/doujin-circle-printing-guide/",
+   "check": "hard 24h rush commitment",
+   "expected": "0",
+   "observed": "Lead time table 'Rush | 24 hours (finished file required)'",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "SC-05",
+   "group": "sb-verify",
+   "url": "https://zprintpro.com/en/category/stickers/",
+   "check": "Chinese material string on EN page",
+   "expected": "0",
+   "observed": "Roll Labels card: 『[Material] 銅板紙（熱熔膠）＋格仔底紙』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "SC-06",
+   "group": "sb-verify",
+   "url": "https://zprintpro.com/en/category/stickers/",
+   "check": "unsourced HK$200-350 price example",
+   "expected": "0",
+   "observed": "FAQ: '1000 pcs of 50×50mm gloss stickers cost roughly HK$200–350' (zh page: HK$200-350)",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "SB-PDP-5",
+   "group": "sb-verify",
+   "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "check": "PDP 5-point truth set",
+   "expected": "5/5",
+   "observed": "not re-probed this run; no commit touched the PDP since the 11-30 5/5 PASS",
+   "verdict": "PENDING"
+  },
+  {
+   "id": "PM-TITLE",
+   "group": "payment-methods",
+   "url": "https://zprintpro.com/zh-hk/payment-methods/",
+   "check": "single-brand title",
+   "expected": "zh-hk = 智印港 only",
+   "observed": "『付款方式 · 銀行電匯 / 微信 / 支付寶 / PayPal / 跨境匯款 | ZprintPro 智印港』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "PM-ABS",
+   "group": "payment-methods",
+   "url": "https://zprintpro.com/zh-hk/payment-methods/",
+   "check": "absolute compliance claim",
+   "expected": "no unsourced 100% claim",
+   "observed": "hero badge 『🔒 100% 合規收款』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "PM-CANONICAL",
+   "group": "payment-methods",
+   "url": "https://zprintpro.com/zh-hk/payment-methods/",
+   "check": "canonical contains /zh-hk/",
+   "expected": "self-canonical",
+   "observed": "head not retrievable with available tools (no shell/Node); not re-asserted",
+   "verdict": "PENDING"
+  },
+  {
+   "id": "PM-HREFLANG",
+   "group": "payment-methods",
+   "url": "https://zprintpro.com/zh-hk/payment-methods/",
+   "check": "alternate hreflang count",
+   "expected": "3",
+   "observed": "head not retrievable with available tools; not re-asserted",
+   "verdict": "PENDING"
+  },
+  {
+   "id": "NF-ZH-2.3DAYS",
+   "group": "extra-findings",
+   "url": "https://zprintpro.com/zh-hk/category/stickers/",
+   "check": "unsourced '平均出貨 2.3 天'",
+   "expected": "0",
+   "observed": "FAQ Q2: 『常規 2-3 天交貨，平均出貨 2.3 天…累計 4820+ 訂單實證』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "NF-EN-SB-CARD-PRICE",
+   "group": "extra-findings",
+   "url": "https://zprintpro.com/en/category/stickers/",
+   "check": "card price vs title/PDP",
+   "expected": "US$0.45 (title) / US$0.55 at 10 pcs (PDP)",
+   "observed": "Waterproof card 'From $0.05/pc · batch $9' (10 pcs × $0.05 = $0.50, not $9)",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "NF-JA-MOQ-FAQ",
+   "group": "extra-findings",
+   "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+   "check": "FAQ MOQ vs 10-copy truth",
+   "expected": "10部〜",
+   "observed": "FAQ: 『ほとんどの商品は 50〜100 個/部/枚からの最小注文です』",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "NF-ZH-95PCT",
+   "group": "extra-findings",
+   "url": "https://zprintpro.com/zh-hk/category/japan-doujin/",
+   "check": "unsourced '95%+' color accuracy",
+   "expected": "0",
+   "observed": "FAQ: 『色彩還原度達 95%+』",
+   "verdict": "FAIL"
+  }
+ ],
+ "summary": {
+  "total": 47,
+  "PASS": 10,
+  "FAIL": 32,
+  "PENDING": 5,
+  "by_group": {
+   "deployment": {
+    "PASS": 3,
+    "FAIL": 0,
+    "PENDING": 0
+   },
+   "T1-paper-bags": {
+    "PASS": 3,
+    "FAIL": 4,
+    "PENDING": 0
+   },
+   "T2-wa-surface": {
+    "PASS": 0,
+    "FAIL": 10,
+    "PENDING": 0
+   },
+   "T3-doujin": {
+    "PASS": 0,
+    "FAIL": 6,
+    "PENDING": 2
+   },
+   "blog-doujin-batch": {
+    "PASS": 4,
+    "FAIL": 4,
+    "PENDING": 0
+   },
+   "sb-verify": {
+    "PASS": 0,
+    "FAIL": 2,
+    "PENDING": 1
+   },
+   "payment-methods": {
+    "PASS": 0,
+    "FAIL": 2,
+    "PENDING": 2
+   },
+   "extra-findings": {
+    "PASS": 0,
+    "FAIL": 4,
+    "PENDING": 0
+   }
+  },
+  "adjusted_after_supplement": {
+   "PASS": 10,
+   "FAIL": 36,
+   "PENDING": 1,
+   "note": "4 of the 5 PENDING items (ED-02, JD-03, payment canonical, payment hreflang) are upgraded to FAIL by the raw HTML layer; 1 SB unverified remains."
+  }
+ },
+ "lane_task_adjudication": {
+  "task_id": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
+  "owner_lane": "ZP-k3-review",
+  "deployment_evidence": "PASS (3aa9895b + CF 141783148207)",
+  "online_verify": "PENDING",
+  "blocking_checks": [
+   "SC-05",
+   "SC-06"
+  ],
+  "note": "SC-05/SC-06 both still live; the task must not be flipped to PASS. This lane does not write the board."
+ },
+ "limitations": [
+  "pwsh blocked in this lane sandbox by design; no Node/curl/tsc/gates were run.",
+  "Only rendered text/title were asserted; <head> canonical/hreflang/JSON-LD were not re-fetched (no shell). The 11-30 head-level evidence is retained but not re-asserted.",
+  "The wrapper log file contains invalid-UTF-8 lines; only grep-level reading was possible.",
+  "Two doujin residuals (ED-02 footer, JD-03 ja footer) were not re-fetched this run.",
+  "No GSC export for 2026-11-29/30 or 12-01; no ranking/CTR claim is made.",
+  "supplemental_raw_head layer checked canonical/hreflang and raw href; payment-methods and ED-02/JD-03 are no longer PENDING."
+ ],
+ "generated_by": "ZP-k3-review lane, 2026-12-01 run (report .hermes/logs/2026-12-01-ZP-k3-review.md)",
+ "supplemental_raw_head": {
+  "method": "Node fetch 23 URLs; visible text (script/style/svg stripped) + raw href/head",
+  "total": 37,
+  "pass": 13,
+  "fail": 24,
+  "checks": {
+   "total": 37,
+   "pass": 13,
+   "fail": 24,
+   "fails": [
+    {
+     "page": "zhpb",
+     "token": "100 個起",
+     "expect": 0,
+     "actual": 6,
+     "ok": false
+    },
+    {
+     "page": "japb",
+     "token": "100 個から",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "jad",
+     "token": "DHL Express で 2-4 営業日",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "jad",
+     "token": "10注文",
+     "expect": 0,
+     "actual": 2,
+     "ok": false
+    },
+    {
+     "page": "jad",
+     "token": "¥7,500〜/注文〜 〜",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "zhd",
+     "token": "DHL Express 全球 2-4 日送達",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "zhd",
+     "token": "10注文〜起訂",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "jadc",
+     "token": "DHL Express で 2-4 日配送",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "end",
+     "token": "DHL Express (2-4 days)",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "end",
+     "token": "10 注文",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "end",
+     "token": "¥7,500",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "end",
+     "token": "95%+",
+     "expect": 0,
+     "actual": 2,
+     "ok": false
+    },
+    {
+     "page": "ens",
+     "token": "銅板紙（熱熔膠）",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "ens",
+     "token": "HK$200–350",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "cat",
+     "token": "DHL worldwide in 2-4 days",
+     "expect": 0,
+     "actual": 2,
+     "ok": false
+    },
+    {
+     "page": "cat",
+     "token": "銅版紙",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "book",
+     "token": "3-5 個工作天出貨",
+     "expect": 0,
+     "actual": 2,
+     "ok": false
+    },
+    {
+     "page": "wp",
+     "token": "{PRODUCT_NAME}",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "home",
+     "token": "雙麵",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "home",
+     "token": "DHL 全球 5-7 天",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "a1",
+     "token": "4小時打稿",
+     "expect": 0,
+     "actual": 1,
+     "ok": false
+    },
+    {
+     "page": "raw",
+     "token": "legacy WhatsApp 85290616204 on 9 pages",
+     "expect": 0,
+     "actual": 9,
+     "ok": false,
+     "note": "zhpb,enpb,japb,home,zhs,ens,zhd,jadc,end"
+    },
+    {
+     "page": "raw",
+     "token": "A2 PDP prefill 尺寸【A1】",
+     "expect": 0,
+     "actual": 8,
+     "ok": false
+    },
+    {
+     "page": "raw",
+     "token": "foil PDP empty ?text=",
+     "expect": 0,
+     "actual": 3,
+     "ok": false
+    }
+   ]
+  },
+  "t1_t2_t3": {
+   "T1": "paper-bags metadata 10 live; body 6×100 + 1 stat + ja 100 remains -> half-delivered",
+   "T2": {
+    "legacy_phone_raw_pages": 9,
+    "legacy_pages": [
+     "zhpb",
+     "enpb",
+     "japb",
+     "home",
+     "zhs",
+     "ens",
+     "zhd",
+     "jadc",
+     "end"
+    ],
+    "a2_prefill_a1": 8,
+    "foil_empty_text": 3,
+    "verdict": "NOT_DONE"
+   },
+   "T3": "8 doujin residuals still live (footer DHL 2-4 ×3, 注文 unit ×2, ja PDP DHL, EN 95%+)"
+  },
+  "paper_bags": {
+   "zh_title": "紙袋印刷 10個起 HK$3-8/個 | 牛皮白卡環保袋 | 智印港",
+   "en_title": "Paper Bags 10 MOQ $1.84 | Kraft & White Card | ZprintPro",
+   "ja_title": "紙袋印刷 10個〜 ¥240〜 | クラフト/白カード | ZprintPro",
+   "zh_desc_has_10": true,
+   "en_desc_has_10": true,
+   "ja_desc_has_10": true,
+   "body_zh_100": 6,
+   "body_zh_stat_100": 1,
+   "body_ja_100": 1,
+   "body_ja_100_from": 1,
+   "verdict": "METADATA_10_LIVE / BODY_100_REMAINS"
+  },
+  "head": {
+   "payCanonical": "https://zprintpro.com/payment-methods/",
+   "payAlts": 0,
+   "aboutAltZh": "https://zprintpro.com/about/",
+   "contactTitle": "聯絡我們 · 免費獲取報價 | 智印港 ZprintPro"
+  },
+  "findings": [
+   {
+    "id": "P0-1",
+    "title": "host commit whitelist blocks T1 body/T2/T3/payment (3rd consecutive day)",
+    "evidence": "scripts/lane-git-commit.py ALLOWED_PATHS lacks category-seo-content.ts / category-conversion-blocks.ts / products-content.ts / product-faqs.ts / ProductPageV9.tsx / CategorySidebar.tsx / HotProducts.tsx / WhatsAppFloat.tsx / payment-methods/page.tsx; daily 11-30 and watchdog 11-30 both escalate"
+   },
+   {
+    "id": "P0-2",
+    "title": "paper-bags body still 100 vs title 10",
+    "evidence": "zh 6× 100 個起 + 1× 100個起 stat; ja 1× 100個〜 + 1× 100 個から; 9× 10 個起"
+   },
+   {
+    "id": "P0-3",
+    "title": "legacy WhatsApp 85290616204 still in actual <a href> on 9 probed pages",
+    "evidence": [
+     "zhpb",
+     "enpb",
+     "japb",
+     "home",
+     "zhs",
+     "ens",
+     "zhd",
+     "jadc",
+     "end"
+    ]
+   },
+   {
+    "id": "P1-1",
+    "title": "A2 PDP prefill still 尺寸【A1】; foil PDP 3 empty ?text=",
+    "evidence": "raw hrefs"
+   },
+   {
+    "id": "P1-2",
+    "title": "doujin 4 URL 8 residuals still live",
+    "evidence": "JP-03/04, ZD-03/04, JD-03, ED-02/03/06"
+   },
+   {
+    "id": "P1-3",
+    "title": "payment-methods zh canonical missing locale, 0 alternate hreflang, double brand",
+    "evidence": {
+     "payCanonical": "https://zprintpro.com/payment-methods/",
+     "payAlts": 0,
+     "aboutAltZh": "https://zprintpro.com/about/",
+     "contactTitle": "聯絡我們 · 免費獲取報價 | 智印港 ZprintPro"
+    }
+   },
+   {
+    "id": "P1-4",
+    "title": "lane-status refresh exit=1 semantics + k3 STALE/267009 in-flight pseudo-state",
+    "evidence": "preflight detail; lane-status 12:1x"
+   },
+   {
+    "id": "P2-1",
+    "title": "A1 4h + five prices; contact double brand; about hreflang /about/; home 雙麵/DHL 5-7; catalog Chinese bullets + DHL 2-4; book 3-5; wedding FSC/transit; ja waterproof placeholder",
+    "evidence": "checks"
+   },
+   {
+    "id": "P2-2",
+    "title": "daily 11-30 reverse findings: PB-001 first quantity tier 100 vs minQuantity 10; en price $1.84 vs basePrice_en 1.02; guard #24 silent skip on seo.ts category keys",
+    "evidence": ".hermes/logs/2026-11-30-ZP-daily-content.md §7"
+   }
+  ],
+  "gsc": {
+   "latest_export": "2026-11-28",
+   "no_2026_12_01_export": true,
+   "decision_gate": "2026-12-04 28d 82.1%",
+   "new_reading": false
+  },
+  "ledger": {
+   "write": false,
+   "reason": "no six-piece item today; G1 stays DEPLOYED with 7d retest 2026-12-07; paper-bags metadata lacks baseline query row",
+   "g1": "EXP-1130-G1-DESIGN-FILE-SPECS"
+  },
+  "note": "Independent second layer; supersedes the 4 PENDING/NOT_VERIFIED items in layer 1 (ED-02, JD-03, payment canonical/hreflang). Layer 1 47-assertion detail is preserved above."
+ }
+}
