@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "guard": "#25 title-band-guard",
+  "rule": "MIN=50 WARN>57 HARD>=58 (半角当量, SSoT title-equiv.js)",
+  "slotCount": 252,
+  "existingIssues": [
+    {
+      "slug": "handle-bags",
+      "locale": "ja",
+      "title": "手提げ紙袋｜マルチサイズ｜10枚〜¥240〜｜ZprintPro",
+      "equiv": 49,
+      "band": "FILL"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-04",
+ "lane": "ZP-k3-review",
+ "verdict": "BLOCKED",
+ "generated_at": "2026-12-04T19:47+08:00",
+ "blocked_reasons": [
+  "No 2026-12-03 or 2026-12-04 scheduled runs: lane-runs has no 12-03/12-04 records; cron-execution-report ends 12-02 18:17; no 12-03/12-04 reports.",
+  "dsh QUOTA Insufficient Balance: 2026-12-01 daily and 2026-12-02 k3/daily runs failed (dsh_exit=1); wrapper log shows QUOTA on 12-02 12:05.",
+  "No 2026-12-04 GSC export: latest is 2026-11-28; the 28d 82.1% decision gate cannot be read.",
+  "Host commit whitelist still missing 9 paths; content fixes cannot land."
+ ],
+ "run_context": {
+  "path": ".hermes/logs/run-context-ZP-k3-review.json",
+  "generated_at": "2026-12-02 12:05:01",
+  "stale": true,
+  "no_12_04_context": true,
+  "key": "26bb16c31dcc92dc",
+  "preflight": "ok (but 12-02)"
+ },
+ "lane_status": {
+  "generated_at": "2026-12-02T10:07:04.860Z",
+  "generated_local": "2026-12-02 18:07",
+  "bus_records": 168,
+  "problems": [
+   "ZP-daily-content scheduler LastTaskResult=1",
+   "ZP-weekly-meta 2026-11-27 -> PARTIAL",
+   "ZP-blog-deepfix 2026-11-28 -> PARTIAL",
+   "ZP-k3-review 2026-12-02 -> FAILED",
+   "ZP-k3-review scheduler LastTaskResult=1"
+  ]
+ },
+ "scheduler_gap": {
+  "k3_last": "2026-12-02 12:05:01",
+  "k3_result": 1,
+  "k3_next": "2026-12-03 12:05:00",
+  "daily_last": "2026-12-02 18:17:08",
+  "daily_result": 1,
+  "daily_next": "2026-12-03 18:17:00",
+  "weekly_last": "2026-11-27 19:23:00",
+  "weekly_next": "2026-12-04 19:23:00",
+  "blog_last": "2026-11-28 20:17:00",
+  "blog_next": "2026-12-05 20:17:00",
+  "watchdog_last": "2026-12-02 18:07:01",
+  "watchdog_result": 267009,
+  "no_12_03_04_runs": true
+ },
+ "failures": [
+  {
+   "run_id": "ZP-daily-content-20261201T182044-12532",
+   "lane": "ZP-daily-content",
+   "dsh_exit": 1,
+   "verdict": "FAILED",
+   "reason": "QUOTA Insufficient Balance"
+  },
+  {
+   "run_id": "ZP-k3-review-20261202T120516-44132",
+   "lane": "ZP-k3-review",
+   "dsh_exit": 1,
+   "verdict": "FAILED",
+   "reason": "QUOTA Insufficient Balance"
+  },
+  {
+   "run_id": "ZP-daily-content-20261202T181708-20360",
+   "lane": "ZP-daily-content",
+   "dsh_exit": 1,
+   "verdict": "FAILED",
+   "reason": "QUOTA Insufficient Balance"
+  }
+ ],
+ "deployment": {
+  "head": "9b15b3a3",
+  "head_time": "2026-12-01T12:12:41+08:00",
+  "no_commit_since": true,
+  "production_unchanged_since_12_01": true
+ },
+ "gsc": {
+  "latest_export": "2026-11-28",
+  "no_12_03_12_04_export": true,
+  "latest_28d_window": "2026-10-29..2026-11-26",
+  "latest_28d_post_change_pct": 64.3,
+  "decision_gate": "2026-12-04 28d 82.1%",
+  "gate_readable": false
+ },
+ "whitelist": {
+  "file": "scripts/lane-git-commit.py",
+  "missing_paths": [
+   "src/data/category-seo-content.ts",
+   "src/data/category-conversion-blocks.ts",
+   "src/data/product-faqs.ts",
+   "src/data/products-content.ts",
+   "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+   "src/components/category/CategorySidebar.tsx",
+   "src/components/home/HotProducts.tsx",
+   "src/components/WhatsAppFloat.tsx",
+   "src/app/[locale]/payment-methods/page.tsx"
+  ],
+  "count": 9
+ },
+ "live_spot_check": [
+  {
+   "url": "/zh-hk/category/paper-bags/",
+   "status": 200,
+   "residuals": {
+    "100 個起": 6,
+    "title_moq": 10
+   }
+  },
+  {
+   "url": "/zh-hk/category/stickers/",
+   "status": 200,
+   "residuals": {
+    "銅板紙（熱熔膠）": 1,
+    "legacy_phone_visible": 0
+   }
+  },
+  {
+   "url": "/ja/product/doujinshi-printing/",
+   "status": 200,
+   "residuals": {
+    "10注文": 2
+   }
+  },
+  {
+   "url": "/zh-hk/payment-methods/",
+   "status": 200,
+   "residuals": {
+    "canonical": "https://zprintpro.com/payment-methods/",
+    "alts": 0
+   }
+  },
+  {
+   "url": "/en/category/stickers/",
+   "status": 200,
+   "residuals": {
+    "銅板紙（熱熔膠）": 1,
+    "HK$200–350": 1
+   }
+  }
+ ],
+ "ledger": {
+  "write": false,
+  "reason": "BLOCKED: no new deploy/retest; G1 7d due 12-07, no 12-04 read"
+ },
+ "next_tasks": [
+  "ops-20261205-restore-scheduler-and-quota (K3-admin/host)",
+  "k3-20261205-gsc-export-28d (K3 data supply)",
+  "host-20261205-whitelist-9-paths (K3-admin/host)"
+ ]
+}

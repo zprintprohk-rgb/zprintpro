@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "lane": "ZP-weekly-meta",
+  "date": "2026-12-04",
+  "verdict": "PARTIAL",
+  "run_mode": "manual_session_via_dsh_schedule",
+  "run_mode_note": "Windows ZP-weekly-meta wrapper did not start by 19:47 (+08:00): lane.lock absent, run-context still 2026-11-27, cron log ends 2026-11-27. This run executed the lane prompt from the DSH scheduled message; no preflight, no lock, no src writes.",
+  "previous_run": {
+    "run_id": "ZP-weekly-meta-20261127T193209-1272",
+    "date": "2026-11-27",
+    "verdict": "PARTIAL",
+    "report": ".hermes/logs/2026-11-27-ZP-weekly-meta.md",
+    "pushed": true
+  },
+  "data_supply": {
+    "latest_export": "GSC数据/28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+    "latest_export_mtime": "2026-11-28T03:39:35+08:00",
+    "data_day": "2026-11-26",
+    "export_age_days_at_review": 6,
+    "data_age_days_at_review": 8,
+    "freshness_threshold_hours": 72,
+    "status": "STALE_NO_DECISION_WINDOW",
+    "decision_window_due": "2026-12-04",
+    "decision_window_due_note": "window_math row 2026-12-04 = 28d 82.1% for the 2026-11-08 batch",
+    "decision_window_available": false,
+    "reason": "No GSC export dated 2026-12-01..2026-12-04 exists; the latest export is 2026-11-28 (data day 2026-11-26). The planned 28d business read cannot be produced.",
+    "ledger_data_supply_stale": true,
+    "ledger_data_supply_value": "BROKEN_DAY6 / latest_xlsx 2026-11-07 (updated_at 2026-11-19; stale field, not used as current truth)"
+  },
+  "gsc": {
+    "source_24h": "GSC数据/24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+    "source_7d": "GSC数据/7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+    "source_28d": "GSC数据/28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+    "24h": {"clicks": 16, "impressions": 1204, "ctr_pct": 1.33, "position": 21.11},
+    "7d": {"window": "2026-11-19..2026-11-26", "clicks": 127, "impressions": 10253, "ctr_pct": 1.239, "position": 25.37,
+           "prior_7d_2026_11_25_export": {"clicks": 130, "impressions": 10102, "ctr_pct": 1.287, "position": 24.74}},
+    "28d": {"window": "2026-10-29..2026-11-26", "clicks": 544, "impressions": 33312, "ctr_pct": 1.633, "position": 18.32,
+            "prior_28d_2026_11_25_export": {"clicks": 544, "impressions": 32483, "ctr_pct": 1.675, "position": 18.13}},
+    "quality_baseline_2026_10_30": {"clicks": 496, "impressions": 21127, "ctr_pct": 2.35, "position": 13.56},
+    "country_28d": {
+      "HK": {"clicks": 398, "impressions": 17346, "ctr_pct": 2.294, "position": 15.10},
+      "JP": {"clicks": 48, "impressions": 4485, "ctr_pct": 1.070, "position": 23.78},
+      "US": {"clicks": 24, "impressions": 5825, "ctr_pct": 0.412, "position": 30.22}
+    },
+    "country_7d": {
+      "HK": {"clicks": 97, "impressions": 4493, "ctr_pct": 2.16, "position": 18.34},
+      "JP": {"clicks": 7, "impressions": 1111, "ctr_pct": 0.63, "position": 23.14},
+      "US": {"clicks": 2, "impressions": 3187, "ctr_pct": 0.063, "position": 42.08}
+    },
+    "food_packaging_query": {
+      "28d": {"impressions": 167, "clicks": 0, "position": 9.78},
+      "7d": {"impressions": 60, "clicks": 0, "position": 13.77},
+      "prior_28d_2026_11_25": {"impressions": 156, "clicks": 0, "position": 9.28},
+      "prior_7d_2026_11_25": {"impressions": 58, "clicks": 0, "position": 11.59}
+    }
+  },
+  "query_page": {
+    "source": "GSC数据/gsc-query-page-28d-freshest-api-2026-11-26.csv",
+    "rows": 2274,
+    "impressions": 18335,
+    "clicks": 63,
+    "coverage_impressions_pct": 55.04,
+    "coverage_clicks_pct": 11.58,
+    "verdict": "CANNIBALIZATION_NOT_MEASURABLE",
+    "reason": "The table does not reconcile with the same 28d workbook (18,335/63 vs 33,312/544). Page shares are directional only; do not use for cannibalization decisions.",
+    "directional_examples": {
+      "食品包裝印刷": {"pages": 3, "total_impressions": 283, "top_share_pct": 48.1,
+        "rows": [{"page": "/zh-hk/product/food-boxes/", "impressions": 136, "clicks": 0, "position": 14.5},
+                 {"page": "/zh-hk/blog/food-packaging-printing-guide/", "impressions": 132, "clicks": 0, "position": 7.9},
+                 {"page": "/zh-hk/category/packaging/", "impressions": 15, "clicks": 0, "position": 38.3}]},
+      "海報印刷": {"pages": 9, "total_impressions": 463, "top_share_pct": 21.6},
+      "印海報": {"pages": 8, "total_impressions": 420, "top_share_pct": 17.0},
+      "貼紙印刷": {"pages": 6, "total_impressions": 384, "top_share_pct": 28.0},
+      "書刊印刷": {"pages": 4, "total_impressions": 383, "top_share_pct": 32.0}
+    }
+  },
+  "experiments": [
+    {"id": "EXP-FOODBOX-OPP01", "decision": "HOLD", "reason": "11-18 desc 7d clean (8/7d) but 0 clicks; 28d only 8/28 (28.6%); SERP/snippet body missing; QP partial", "next_check": "2026-12-18 (14d direction) / 2027-01-04 (28d)"},
+    {"id": "EXP-1108-SMALLBATCH-SNIPPET", "decision": "HOLD", "reason": "No snippet change deployed; truth fix window not decision-grade; 14d not complete at data day 11-26", "next_check": "next export with data day >= 2026-11-27"},
+    {"id": "EXP-GEO-S1", "decision": "BLOCKED", "reason": "No fixed-engine answers/citation URLs for the 12-question set", "next_check": "fixed-engine probe availability"},
+    {"id": "EXP-1130-G1-DESIGN-FILE-SPECS", "decision": "HOLD", "reason": "Deployed 2026-11-30; latest data day 2026-11-26 = 0 post-change days", "next_check": "2026-12-07 (7d) / 2026-12-14 (14d) / 2027-01-04 (28d)"},
+    {"id": "11-08-batch (8 experiments)", "decision": "HOLD", "reason": "28d post-change 18/28 = 64.3% < 82% gate; no 2026-12-04 export", "next_check": "first export with data day >= 2026-12-07"},
+    {"id": "11-27-manual-batches Q1/Q2/Q4/Q5-A/Q6/Q7", "decision": "HOLD", "reason": "Deployed 2026-11-27; latest data day 2026-11-26 = 0 post-change days; 7d gates not started", "next_check": "2026-12-07 (7d), 2026-12-14 (14d), 2026-12-28 (28d)"}
+  ],
+  "ctr_snippet": {
+    "proposal_count": 0,
+    "decision": "HOLD",
+    "candidate": {
+      "query": "食品包裝印刷",
+      "locale": "zh-hk",
+      "url": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+      "current_title": "食品包裝印刷完全指南：材質、安全、法規與設計實務 | 智印港",
+      "prior_proposed_title": "食品包裝印刷 訂製100個起 HK$2.5/個起 材質·法規 | 智印港",
+      "prior_equiv": 55
+    },
+    "missing_evidence": [
+      "same-window complete query×page join (current table 55% imps / 12% clicks)",
+      "fresh SERP snapshot (last real capture 2026-11-19; 2026-11-27 fetch failed)",
+      "Google displayed title/snippet body",
+      "title unfreeze for this page (not granted)"
+    ]
+  },
+  "geo": {
+    "probe_set": "fixed 12 (zh-hk 4 / en 4 / ja 4)",
+    "engine": "UNAVAILABLE_IN_LANE",
+    "comparable_answers": 0,
+    "no_comparable_baseline": 12,
+    "citation_rate": null,
+    "adjacent_s2": {"clusters": 7, "runs": "double-run 2026-11-20..2026-11-26", "citation_urls": "PARTIAL", "used_as_baseline": false}
+  },
+  "aeo": {
+    "zh_hk_food_blog": {"first_screen_5q": "PASS (price/MOQ/lead time/files/proofing/delivery)", "live_http": 200},
+    "en_small_batch_pdp": {"first_screen_5q": "PASS", "live_http": 200, "residual_fix": "sheet-vs-piece price table + duplicate FAQ blocks"},
+    "ja_doujin_pdp": {"first_screen_5q": "FAIL_INHERITED", "evidence": "2026-12-01 k3: 8 residuals FAIL (¥7,500/注文, 24h, DHL 2-4)"},
+    "schema": "FAQPage emitted from visible FAQ data at source (product/[slug]/page.tsx L243-252; product-faqs.ts L874); Rich Results Test not run; no new FAQ schema proposed"
+  },
+  "scheduler": {
+    "weekly_wrapper_ran_today": false,
+    "weekly_last_scheduler_run": "2026-11-27 19:23:00 (Result 0)",
+    "weekly_next_scheduled": "2026-12-04 19:23:00",
+    "run_context_generated_at": "2026-11-27 19:23:00",
+    "lane_status_generated_at": "2026-12-02 18:07:04",
+    "dsh_headless_failures": [
+      "2026-12-01 18:20:44 ZP-daily-content FAILED dsh_exit=1",
+      "2026-12-02 12:05:16 ZP-k3-review FAILED dsh_exit=1",
+      "2026-12-02 18:17:08 ZP-daily-content FAILED dsh_exit=1"
+    ],
+    "missing_runs": ["2026-12-03", "2026-12-04"],
+    "state": "DEAD_LETTER_CANDIDATE / request_human"
+  },
+  "next": [
+    "2026-12-05 20:17 ZP-blog-deepfix natural run; do not substitute",
+    "2026-12-07 first 7d technical read: 11-27 batches need data day >= 2026-12-04; 11-30 design-file-specs needs data day >= 2026-12-07 (first readable export about 2026-12-10)",
+    "2026-12-11 next weekly: re-read a fresh GSC export; if data day >= 2026-12-01, produce the first 28d decision-grade row (82% gate)",
+    "K3-admin: repair dsh headless credential before 2026-12-07",
+    "Ops: pull complete 28d query×page (paginated) and the 2026-12-04 GSC xlsx export"
+  ]
+}

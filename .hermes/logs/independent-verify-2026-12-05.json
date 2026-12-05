@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-05",
+ "lane": "ZP-k3-review",
+ "verdict": "BLOCKED",
+ "generated_at": "2026-12-05T15:51+08:00",
+ "blocked_reasons": [
+  "Windows trigger layer 0/3: 12-03 machine off; 12-04 0/2; 12-05 12:05 k3 missed.",
+  "DSH catch-up runs have no preflight/lock/lane-runs record; 12-04 reports are uncommitted.",
+  "No 2026-12-04/12-05 GSC export; 28d 82.1% gate unreadable.",
+  "Host whitelist still missing 9 paths; content fixes cannot land.",
+  "dsh QUOTA was the direct failure cause on 12-01/12-02; headless smoke still pending."
+ ],
+ "summary": {
+  "windows_trigger": "0/3 (12-03 machine off; 12-04 0/2; 12-05 12:05 k3 missed)",
+  "dsh_catchup": "12-04 19:47 delivered 4 lanes; 12-05 15:51 delivered k3",
+  "no_lane_runs": "lane-runs last = 12-02 daily FAILED; no 12-03/04/05 records",
+  "gsc_gate": "latest export 2026-11-28; 12-04/12-05 export missing; 28d 82.1% gate unreadable",
+  "whitelist_missing": 9,
+  "head": "9b15b3a3 (2026-12-01 12:12)"
+ },
+ "batch_12_04": {
+  "k3": {
+   "verdict": "BLOCKED",
+   "report": ".hermes/logs/2026-12-04-ZP-k3-review.md"
+  },
+  "daily": {
+   "verdict": "BLOCKED",
+   "report": ".hermes/logs/2026-12-04-ZP-daily-content.md",
+   "delivered": "gsc-2026-12-04-recount.json (11-28 batch recalculation)"
+  },
+  "weekly": {
+   "verdict": "PARTIAL",
+   "report": ".hermes/logs/2026-12-04-ZP-weekly-meta.md",
+   "hold": "all HOLD; no new 28d window"
+  },
+  "watchdog": {
+   "verdict": "PARTIAL",
+   "report": ".hermes/logs/2026-12-04-ZP-cron-watchdog.md",
+   "findings": [
+    "WINDOWS_LAYER_ZERO_RUNS",
+    "OVERDUE_BATCH_DELIVERY",
+    "SCHEDULER_LEG_UNOBSERVABLE",
+    "machine off 12-02 22:39 -> 12-04 02:12"
+   ]
+  },
+  "run_mode": "DSH scheduled message catch-up; no preflight/lock/bus record; uncommitted"
+ },
+ "gsc": {
+  "latest_export": "2026-11-28",
+  "no_12_01_to_12_05_export": true,
+  "latest_28d_window": "2026-10-29..2026-11-25",
+  "latest_28d_post_change_pct": 64.3,
+  "gate": "2026-12-04 28d 82.1%",
+  "gate_readable": false,
+  "recount": ".hermes/logs/gsc-2026-12-04-recount.json (recalculation of 11-28, not new data)"
+ },
+ "whitelist": {
+  "file": "scripts/lane-git-commit.py",
+  "count": 9,
+  "paths": [
+   "src/data/category-seo-content.ts",
+   "src/data/category-conversion-blocks.ts",
+   "src/data/product-faqs.ts",
+   "src/data/products-content.ts",
+   "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+   "src/components/category/CategorySidebar.tsx",
+   "src/components/home/HotProducts.tsx",
+   "src/components/WhatsAppFloat.tsx",
+   "src/app/[locale]/payment-methods/page.tsx"
+  ]
+ },
+ "scheduler_recommendation": {
+  "script": "scripts/switch-zp-trigger-to-dsh-20261201.ps1",
+  "exists": true,
+  "default": "audit-only",
+  "action": "K3-admin audit then -Apply after DSH tasks verified; keep Windows tasks disabled, not deleted",
+  "evidence": ".hermes/logs/2026-12-04-ZP-cron-watchdog.md §7; DSH schedule_list lastDelivery 2026-12-04 19:47"
+ },
+ "ledger": {
+  "updated_at": "2026-12-04T19:52:00+08:00",
+  "updated_by": "ZP-daily-content GUI reminder session (update_log head append; no verdict change)",
+  "this_lane_write": false,
+  "reason": "BLOCKED; no new deploy/online_verify/retest; G1 7d due 12-07"
+ },
+ "next_tasks": [
+  "ops-20261205-switch-trigger-to-dsh (K3-admin)",
+  "k3-20261206-export-gsc-12-04 (K3)",
+  "host-20261206-whitelist-9-paths (K3-admin)"
+ ]
+}

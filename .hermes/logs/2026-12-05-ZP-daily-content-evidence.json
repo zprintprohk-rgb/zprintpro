@@ -1,0 +1,267 @@
+{
+  "schema": "zp-lane-evidence-v1",
+  "generated_at": "2026-12-05T18:17:02+08:00",
+  "generated_note": "timestamp = run start from run-context; file written later in the same run, exact wall clock unavailable (pwsh blocked)",
+  "lane": "ZP-daily-content",
+  "day": "2026-12-05",
+  "run": {
+    "idempotency_key": "174114636c9694b1",
+    "preflight": "ok (10/10 checks); run-context generated 2026-12-05 18:17:02",
+    "lock": ".hermes/locks/lane.lock pid 31768 acquired 2026-12-05 18:17:02",
+    "bus_record": "NOT_YET_WRITTEN; host finalize appends lane-runs.jsonl after lane exit",
+    "trigger_provenance": "wrapper-driven (fresh preflight + lock + host finalize chain). Windows Task Scheduler vs DSH schedule cannot be distinguished in this sandbox (pwsh blocked), so no natural-trigger success is claimed.",
+    "verdict": "PARTIAL",
+    "src_writes": 0
+  },
+  "data_supply": {
+    "status": "STALE_NO_NEW_EXPORT",
+    "latest_export_date": "2026-11-28",
+    "latest_data_day_28d": "2026-11-25",
+    "windows": {
+      "24h": "2026-11-27..2026-11-28",
+      "7d": "2026-11-19..2026-11-25",
+      "28d": "2026-10-29..2026-11-25"
+    },
+    "no_export_after": "2026-11-28 (checked through 2026-12-05)",
+    "staleness_lower_bound_days": 7,
+    "freshness_gate_hours": 72,
+    "gate_status": "BREACHED",
+    "today_reading_allowed": false,
+    "action": "carry the 2026-11-28 batch as background only; no new baseline; no SCALE/HOLD/FIX/STOP",
+    "index_json": {
+      "path": "GSC数据/index.json",
+      "lastBuild": "2026-11-05T07:38:00+08:00",
+      "note": "index build itself is about 30 days old; its internal freshnessStatus FRESH is not a current measurement"
+    }
+  },
+  "decision_windows": [
+    {
+      "window": "2026-12-04",
+      "kind": "28d decision-grade (82.1% post-change)",
+      "status": "MISSED_UNDER_LEDGER_CONVENTION",
+      "reason": "requires an export dated 2026-12-04 (data day about 2026-12-01); no such export exists and the dilution table is keyed by export date, so this window is not recoverable under the current convention; latest export is 2026-11-28"
+    },
+    {
+      "window": "2026-12-07",
+      "kind": "G1 design-file-specs 7d retest",
+      "status": "AT_RISK",
+      "reason": "needs data day on/after 2026-12-04; latest data day is 2026-11-25 (source: 2026-12-05-ZP-k3-review.md section 2)"
+    },
+    {
+      "window": "2026-12-10",
+      "kind": "28d clean (100% post-change)",
+      "status": "NEXT_POSSIBLE",
+      "reason": "per flywheel-learning-ledger window_math.dilution_table; still requires a fresh export on/after 2026-12-10"
+    }
+  ],
+  "baseline_reference": {
+    "batch": "2026-11-28",
+    "data_day": "2026-11-25",
+    "source": ".hermes/logs/gsc-2026-12-04-recount.json",
+    "remeasured_today": false,
+    "purpose": "background reference only; explicitly not today's reading",
+    "windows": {
+      "24h": {
+        "clicks": 16,
+        "impressions": 1204,
+        "ctr_pct": 1.3289,
+        "position_impression_weighted": 21.1145
+      },
+      "7d": {
+        "clicks": 127,
+        "impressions": 10253,
+        "ctr_pct": 1.2387,
+        "position_impression_weighted": 25.3679
+      },
+      "28d": {
+        "clicks": 544,
+        "impressions": 33312,
+        "ctr_pct": 1.6330,
+        "position_impression_weighted": 18.319
+      }
+    },
+    "money_bands": {
+      "G1": {"rows": 24, "clicks": 8, "impressions": 707, "ctr_pct": 1.1315, "pos": 8.527},
+      "G2": {"rows": 8, "clicks": 2, "impressions": 363, "ctr_pct": 0.551, "pos": 13.8845},
+      "G3": {"rows": 13, "clicks": 4, "impressions": 927, "ctr_pct": 0.4315, "pos": 21.7429},
+      "G4": {"rows": 32, "clicks": 2, "impressions": 2619, "ctr_pct": 0.0764, "pos": 34.5378},
+      "TOTAL": {"rows": 77, "clicks": 16, "impressions": 4616, "ctr_pct": 0.3466, "pos": 26.3602}
+    },
+    "missing_rows_count": 18,
+    "reconciliation": "3/3 windows, 6/6 dimension comparisons match (chart vs country vs device); page-sheet excess remains unexplained and is not used"
+  },
+  "retry_queue_disposition": [
+    {
+      "kind": "RETRY_OF",
+      "run_id": "ZP-daily-content-20261202T181708-20360",
+      "prior_reason": "dsh exited 1; QUOTA Insufficient Balance; candidate_files empty",
+      "disposition": "INFRA_RECOVERED_TODAY",
+      "evidence": "this run has fresh preflight 10/10, lane.lock held by the lane, and model output; wrapper log shows QUOTA failures only on 2026-12-01 and 2026-12-02",
+      "content_part": "unfinished content batch is still blocked by whitelist + data supply + acceptance lane; 0 src delivered"
+    },
+    {
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-01",
+      "prior_status": "FAILED",
+      "disposition": "REPORT_EXISTS_NO_REDO",
+      "evidence": ".hermes/logs/2026-12-01-ZP-daily-content.md is VERDICT PARTIAL with zero src and the same blockers; the dsh exit 1 was a runtime failure after the content disposition was already recorded"
+    },
+    {
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-02",
+      "prior_status": "FAILED",
+      "disposition": "NO_CONTENT_ARTIFACT_TO_REBUILD",
+      "evidence": "only .hermes/logs/2026-12-02-ZP-daily-content.failure.md (AUTO-FILL) exists; no delivered files; retry maps to today's still-blocked content batch"
+    }
+  ],
+  "ready_tasks_audit": [
+    {
+      "task_id": "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+      "priority": 92,
+      "owner_lane": "ZP-daily-content",
+      "status": "READY",
+      "approval_gate_recorded": "K3 2026-11-19/11-21 approved wording plus k3-review 2026-11-25 widening; price double-value excluded; title frozen",
+      "approval_gate_satisfied_field": "ABSENT (grep over .hermes/logs on 2026-12-05 finds the field in no queue/board task; 12-04 report counted 70/70 tasks without it)",
+      "write_scope_outside_allowed_paths": [
+        "src/data/product-faqs.ts",
+        "src/data/pillar-content.ts",
+        "src/data/products-content.ts",
+        "src/data/category-conversion-blocks.ts",
+        "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx"
+      ],
+      "consumable": false,
+      "reason": "the locally fixable residual is not present in the two allowed files (blog-posts.ts and blog-data/en.json); editing the main surface would be dropped by the host whitelist"
+    },
+    {
+      "task_id": "FIX-20261126-DOUJIN-SEMANTIC-FIX",
+      "priority": 90,
+      "owner_lane": "ZP-daily-content",
+      "status": "READY",
+      "approval_gate_recorded": "K3 2026-11-26 02:29 decision record, executable class only; cart price x10 (D-2) excluded",
+      "approval_gate_satisfied_field": "ABSENT",
+      "write_scope_outside_allowed_paths": [
+        "src/data/products-content.ts",
+        "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx"
+      ],
+      "in_whitelist_but_excluded": "src/lib/pricing.ts is inside ALLOWED_PATHS, but its cart multiplier change is D-2 and explicitly excluded by K3",
+      "consumable": false,
+      "reason": "no clean in-whitelist slice; the blog-data part was already delivered on 2026-11-30 and must not be redone"
+    },
+    {
+      "task_id": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+      "priority": 88,
+      "owner_lane": "ZP-daily-content",
+      "status": "READY",
+      "approval_gate_recorded": "K3 2026-11-26 02:29 approved the plan and schedule; batch 2 first page food-boxes; Variant A",
+      "approval_gate_satisfied_field": "ABSENT",
+      "write_scope_outside_allowed_paths": [
+        "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+        "src/data/product-faqs.ts",
+        "src/data/products-content.ts",
+        "src/data/category-conversion-blocks.ts"
+      ],
+      "consumable": false,
+      "reason": "direct-answer blocks live entirely in ProductPageV9.tsx, which is outside ALLOWED_PATHS; batch 1 pages also wait on price truth"
+    }
+  ],
+  "acceptance_lane": {
+    "sibling": "ZP-k3-review",
+    "status_2026_12_05": "BLOCKED",
+    "evidence": ".hermes/logs/2026-12-05-ZP-k3-review.md",
+    "consequence": "online_verify for SB / G1 / DOUJIN cannot be flipped by the daily lane (single-variable and no-self-approval rules); overlaying a new batch before verification is refused"
+  },
+  "whitelist_audit": {
+    "source": "scripts/lane-git-commit.py L47-58, read 2026-12-05",
+    "allowed_paths": [
+      "src/data/blog-data/",
+      "src/data/blog-posts.ts",
+      "src/data/products.ts",
+      "src/data/sku-seo-data.ts",
+      "src/app/[locale]/blog/[slug]/page.tsx",
+      "src/lib/",
+      ".hermes/logs/",
+      ".hermes/reports/",
+      "docs/",
+      "scripts/"
+    ],
+    "required_missing": [
+      "src/data/category-seo-content.ts",
+      "src/data/category-conversion-blocks.ts",
+      "src/data/product-faqs.ts",
+      "src/data/products-content.ts",
+      "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+      "src/components/category/CategorySidebar.tsx",
+      "src/components/home/HotProducts.tsx",
+      "src/components/WhatsAppFloat.tsx",
+      "src/app/[locale]/payment-methods/page.tsx"
+    ],
+    "missing_count": 9,
+    "consecutive_check": "5th re-read since first raised 2026-11-29 (11-30, 12-01, 12-04, 12-05)",
+    "owner": "K3-admin / host",
+    "self_expansion_refused": true,
+    "reason": "contract section 7.4.3 forbids a lane from widening its own write permission"
+  },
+  "live_spot_check": {
+    "checked_after": "2026-12-05T18:17:02+08:00",
+    "method": "one web_fetch per URL; HTML text; pages truncated near the end, so occurrence counts are lower bounds, not a census",
+    "purpose": "existence proof of the truth inconsistency that the closed whitelist prevents fixing; NOT independent deployment acceptance",
+    "urls": [
+      {
+        "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+        "http_status": 200,
+        "headline_moq_claim": "10個起 (title and H1)",
+        "residual_100_quotes": [
+          "MOQ 約 100-250 個起，以報價為準。",
+          "起訂量 100 個起訂（數碼印刷）",
+          "100個起 / 小批量都訂，新品牌無負擔",
+          "100 個起 · FSC 認證",
+          "100 個起 · 多色可選"
+        ],
+        "residual_count_lower_bound": 5
+      },
+      {
+        "url": "https://zprintpro.com/en/category/paper-bags/",
+        "http_status": 200,
+        "headline_moq_claim": "10 MOQ (title and H1)",
+        "residual_100_quotes": [
+          "Low MOQ Flexibility — From 100 pcs",
+          "100 pcs minimum (digital printing)",
+          "Minimum Order 100 pcs (digital printing)"
+        ],
+        "residual_count_lower_bound": 3,
+        "cross_check": "2026-12-01 k3-review recorded en 4 hits; this fetch is truncated and finds 3, so no decline is claimed"
+      }
+    ],
+    "old_whatsapp_number": {
+      "number": "85290616204",
+      "where": "Category Sidebar WhatsApp CTA",
+      "locales_seen": ["zh-hk", "en"],
+      "correct_number": "8619880851334"
+    },
+    "truth_anchor": {
+      "source": "src/data/products.ts PB-001",
+      "minQuantity": 10,
+      "title_zh": "牛皮紙袋印刷訂製 10個起印 免費刀模 FSC認證",
+      "quantities_first_tier": 100,
+      "note": "first quote tier 100 vs MOQ 10 is the separate D1 decision still waiting for K3"
+    },
+    "blocked_by": [
+      "src/data/category-seo-content.ts is outside ALLOWED_PATHS",
+      "src/components/category/CategorySidebar.tsx is outside ALLOWED_PATHS"
+    ],
+    "en_title_price_note": "en title still $1.84 while products.ts basePrice_en is 1.02; this is carry-over D4, unresolved by K3, not a new finding"
+  },
+  "writes": [
+    ".hermes/logs/2026-12-05-ZP-daily-content.md",
+    ".hermes/logs/2026-12-05-ZP-daily-content-evidence.json"
+  ],
+  "not_written": [
+    "src/** (zero writes)",
+    ".hermes/logs/strategy-task-queue.json",
+    ".hermes/logs/coordination-board.json",
+    ".hermes/logs/lane-status.json / lane-status.md",
+    ".hermes/logs/lane-runs.jsonl",
+    ".hermes/logs/flywheel-learning-ledger.json (read-only; no experiment advanced)",
+    "any historical lane report"
+  ]
+}

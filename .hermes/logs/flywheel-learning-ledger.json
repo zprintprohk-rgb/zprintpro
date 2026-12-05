@@ -923,8 +923,26 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-11-30T12:20:00+08:00",
+ "updated_at": "2026-12-04T19:52:00+08:00",
  "update_log": [
+  {
+   "at": "2026-12-04T19:52:00+08:00",
+   "by": "ZP-daily-content GUI reminder session (no fresh preflight, no lane.lock, read-only evidence mode)",
+   "summary": "运行面双断 + GSC 证据更新 + 0 可消费 READY + 无 verdict 变更。① 12-03/12-04 无调度器运行记录（lane-runs 最后一条 12-02 18:17 FAILED；cron-execution-report 停 12-02；wrapper 无 run start）；12-01 daily / 12-02 k3 / 12-02 daily 三次失败同因 = dsh QUOTA Insufficient Balance。② 最新 GSC 仍 11-28 三档，数据日 11-25（图表 sheet 实读，28 行 10-29..11-25），至 12-04 19:47 = 160.1h，超 72h 门 88.1h；无 12-01/02/03/04 导出。③ 双方法复算 3/3 窗一致（图表行合计 vs 国家/设备 sheet）：24h 16/1,204/1.3289%/21.1145；7d 127/10,253/1.2387%/25.3679；28d 544/33,312/1.6330%/18.3190。④ 带钱词 11-28 分层复核：G1 24 行 707imp/8clk、G2 8 行 363/2、G3 13 行 927/4、G4 32 行 2,619/2；缺行 18 = NO_VISIBLE_QUERY_ROW_NOT_ZERO（含简繁成对：书籍印刷 G1 有行 5imp，書籍印刷 缺行，两者不可合并）。⑤ 28d 12-04 82.1% 判决门不可读：该行假设 12-04 导出（数据日约 12-01）；用 11-28 导出只有 64.3% → BACKGROUND_ONLY，不发行 SCALE/HOLD/FIX/STOP，也不改任何 experiment verdict。⑥ 0 个 READY 可消费：3 张 READY 卡的 write_scope 均不完整（主体在 host ALLOWED_PATHS 外），且队列无 approval_gate_satisfied 字段；k3-review 验收车道同日 BLOCKED → 单变量纪律禁止叠加新批。⑦ 本轮零 src、零共享队列/看板/历史报告改写；只新增本报告 + gsc-2026-12-04-recount.json + 本条 update_log。",
+   "evidence": [
+    ".hermes/logs/2026-12-04-ZP-daily-content.md",
+    ".hermes/logs/gsc-2026-12-04-recount.json",
+    ".hermes/logs/2026-12-04-ZP-k3-review.md",
+    ".hermes/logs/lane-runs.jsonl (last: ZP-daily-content-20261202T181708-20360 FAILED)",
+    ".hermes/logs/cron-ZP-daily-content.log (QUOTA: Insufficient Balance x2)",
+    "GSC数据/*2026-11-28.xlsx (24h/7d/28d)",
+    ".hermes/logs/gsc-2026-11-28-four-window-analysis.json",
+    ".hermes/logs/gsc-2026-11-28-money-table.json",
+    "scripts/lane-git-commit.py L45-58 (ALLOWED_PATHS)"
+   ],
+   "data_source": "GSC 2026-11-28 三档（图表 sheet 权威）+ openpyxl 独立复算（图表 vs 国家/设备维度）；结果总线 lane-runs.jsonl + wrapper 日志；strategy-task-queue.json；lane-git-commit.py 白名单实读",
+   "calibrated_at": "2026-12-04T19:52:00+08:00"
+  },
   {
    "at": "2026-11-30T18:25:00+08:00",
    "by": "ds-gui-session-1130-duplicate-delivery",

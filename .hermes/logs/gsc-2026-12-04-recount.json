@@ -1,0 +1,347 @@
+{
+ "generated_at": "2026-12-04T19:5x+08:00",
+ "lane": "ZP-daily-content",
+ "batch": "2026-11-28 (24h/7d/28d)",
+ "method": {
+  "m1": "openpyxl chart-sheet row sums; CTR=clicks/impressions; position=impression-weighted over rows with pos>0 and imp>0",
+  "m2": "openpyxl country sheet and device sheet sums (independent dimension aggregation)",
+  "authority": "chart sheet (图表) is KPI authority; query/page sheets are top-1000 visible samples",
+  "missing_rule": "NO_VISIBLE_QUERY_ROW_NOT_ZERO; never treated as zero"
+ },
+ "windows": {
+  "24h": {
+   "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+   "rows": 24,
+   "start": "2026-11-27",
+   "end": "2026-11-28",
+   "clicks": 16.0,
+   "impressions": 1204.0,
+   "ctr": 0.01328904,
+   "position_impression_weighted": 21.1145,
+   "query_sheet": {
+    "rows": 274,
+    "clicks": 5.0,
+    "impressions": 632.0
+   },
+   "page_sheet": {
+    "rows": 250,
+    "clicks": 16.0,
+    "impressions": 1356.0
+   },
+   "country_sheet": {
+    "rows": 50,
+    "clicks": 16.0,
+    "impressions": 1204.0
+   },
+   "device_sheet": {
+    "rows": 3,
+    "clicks": 16.0,
+    "impressions": 1204.0
+   }
+  },
+  "7d": {
+   "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+   "rows": 7,
+   "start": "2026-11-19",
+   "end": "2026-11-25",
+   "clicks": 127.0,
+   "impressions": 10253.0,
+   "ctr": 0.01238662,
+   "position_impression_weighted": 25.3679,
+   "query_sheet": {
+    "rows": 1000,
+    "clicks": 17.0,
+    "impressions": 5619.0
+   },
+   "page_sheet": {
+    "rows": 439,
+    "clicks": 129.0,
+    "impressions": 11333.0
+   },
+   "country_sheet": {
+    "rows": 118,
+    "clicks": 127.0,
+    "impressions": 10253.0
+   },
+   "device_sheet": {
+    "rows": 3,
+    "clicks": 127.0,
+    "impressions": 10253.0
+   }
+  },
+  "28d": {
+   "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-28.xlsx",
+   "rows": 28,
+   "start": "2026-10-29",
+   "end": "2026-11-25",
+   "clicks": 544.0,
+   "impressions": 33312.0,
+   "ctr": 0.01633045,
+   "position_impression_weighted": 18.319,
+   "query_sheet": {
+    "rows": 1000,
+    "clicks": 69.0,
+    "impressions": 14595.0
+   },
+   "page_sheet": {
+    "rows": 576,
+    "clicks": 554.0,
+    "impressions": 39285.0
+   },
+   "country_sheet": {
+    "rows": 170,
+    "clicks": 544.0,
+    "impressions": 33312.0
+   },
+   "device_sheet": {
+    "rows": 3,
+    "clicks": 544.0,
+    "impressions": 33312.0
+   }
+  }
+ },
+ "reconciliation": {
+  "24h": {
+   "m1_clicks": 16.0,
+   "m1_imp": 1204.0,
+   "m2_country_clicks": 16.0,
+   "m2_country_imp": 1204.0,
+   "m2_device_clicks": 16.0,
+   "m2_device_imp": 1204.0,
+   "match": true,
+   "page_sheet_delta_clicks": 0.0,
+   "page_sheet_delta_imp": 152.0
+  },
+  "7d": {
+   "m1_clicks": 127.0,
+   "m1_imp": 10253.0,
+   "m2_country_clicks": 127.0,
+   "m2_country_imp": 10253.0,
+   "m2_device_clicks": 127.0,
+   "m2_device_imp": 10253.0,
+   "match": true,
+   "page_sheet_delta_clicks": 2.0,
+   "page_sheet_delta_imp": 1080.0
+  },
+  "28d": {
+   "m1_clicks": 544.0,
+   "m1_imp": 33312.0,
+   "m2_country_clicks": 544.0,
+   "m2_country_imp": 33312.0,
+   "m2_device_clicks": 544.0,
+   "m2_device_imp": 33312.0,
+   "match": true,
+   "page_sheet_delta_clicks": 10.0,
+   "page_sheet_delta_imp": 5973.0
+  }
+ },
+ "comparisons": {
+  "7d_vs_baseline_week_2026_11_03_11_09": {
+   "clk": [
+    158,
+    127.0
+   ],
+   "imp": [
+    7528,
+    10253.0
+   ],
+   "ctr": [
+    0.02098831,
+    0.01238662
+   ],
+   "pos": [
+    13.9523,
+    25.3679
+   ]
+  },
+  "28d_vs_prev_export_2026_11_25": {
+   "clk": [
+    544,
+    544.0
+   ],
+   "imp": [
+    32483,
+    33312.0
+   ],
+   "ctr": [
+    0.016747,
+    0.01633045
+   ],
+   "pos": [
+    18.13,
+    18.319
+   ]
+  },
+  "24h_vs_7d_daily_avg": {
+   "clk_per_day": [
+    16,
+    18.14
+   ],
+   "ctr": [
+    0.01328904,
+    0.01238662
+   ],
+   "pos": [
+    21.1145,
+    25.3679
+   ]
+  },
+  "within_7d_segments": {
+   "11_20_22": {
+    "clk": 39,
+    "imp": 5105,
+    "ctr": 0.00763957,
+    "pos": 33.6884
+   },
+   "11_23_25": {
+    "clk": 75,
+    "imp": 4062,
+    "ctr": 0.01846381,
+    "pos": 17.5491
+   }
+  }
+ },
+ "money_bands": {
+  "G1": {
+   "rows": 24,
+   "clicks": 8.0,
+   "impressions": 707.0,
+   "ctr_pct": 1.1315,
+   "pos": 8.527
+  },
+  "G2": {
+   "rows": 8,
+   "clicks": 2.0,
+   "impressions": 363.0,
+   "ctr_pct": 0.551,
+   "pos": 13.8845
+  },
+  "G3": {
+   "rows": 13,
+   "clicks": 4.0,
+   "impressions": 927.0,
+   "ctr_pct": 0.4315,
+   "pos": 21.7429
+  },
+  "G4": {
+   "rows": 32,
+   "clicks": 2.0,
+   "impressions": 2619.0,
+   "ctr_pct": 0.0764,
+   "pos": 34.5378
+  },
+  "TOTAL": {
+   "rows": 77,
+   "clicks": 16.0,
+   "impressions": 4616.0,
+   "ctr_pct": 0.3466,
+   "pos": 26.3602
+  }
+ },
+ "missing_rows": [
+  {
+   "market": "zh-hk",
+   "query": "宣传单张",
+   "posBase": ""
+  },
+  {
+   "market": "zh-hk",
+   "query": "書籍印刷",
+   "posBase": 57.5
+  },
+  {
+   "market": "en",
+   "query": "sticker printing",
+   "posBase": 57
+  },
+  {
+   "market": "en",
+   "query": "custom packaging",
+   "posBase": ""
+  },
+  {
+   "market": "en",
+   "query": "custom packaging boxes",
+   "posBase": ""
+  },
+  {
+   "market": "en",
+   "query": "book printing china",
+   "posBase": ""
+  },
+  {
+   "market": "en",
+   "query": "booklet printing",
+   "posBase": ""
+  },
+  {
+   "market": "en",
+   "query": "saddle stitch booklet printing",
+   "posBase": 9.71
+  },
+  {
+   "market": "en",
+   "query": "flyer printing",
+   "posBase": ""
+  },
+  {
+   "market": "en",
+   "query": "poster printing",
+   "posBase": 20.5
+  },
+  {
+   "market": "en",
+   "query": "calendar printing",
+   "posBase": ""
+  },
+  {
+   "market": "en",
+   "query": "gift box printing",
+   "posBase": ""
+  },
+  {
+   "market": "ja",
+   "query": "小ロット ステッカー",
+   "posBase": ""
+  },
+  {
+   "market": "ja",
+   "query": "ステッカー印刷",
+   "posBase": ""
+  },
+  {
+   "market": "ja",
+   "query": "シール印刷",
+   "posBase": ""
+  },
+  {
+   "market": "ja",
+   "query": "ポスター印刷",
+   "posBase": ""
+  },
+  {
+   "market": "ja",
+   "query": "チラシ印刷",
+   "posBase": ""
+  },
+  {
+   "market": "ja",
+   "query": "カレンダー印刷",
+   "posBase": ""
+  }
+ ],
+ "anomalies": [
+  "page sheet totals exceed chart totals (24h +0 clk/+152 imp; 7d +2/+1,080; 28d +10/+5,973) while country and device sheets match the chart exactly. KPI stays on chart; page-sheet excess unexplained, not used.",
+  "query sheet is capped at 1,000 rows for 7d/28d (1000 exactly), so its sums are partial and must not be used as totals.",
+  "missing rows include simplified/traditional pairs that are distinct queries (书籍印刷 has a G1 row at 5 imp; 書籍印刷 is missing). They must not be merged."
+ ],
+ "decision_gate": {
+  "export_date": "2026-11-28",
+  "data_day": "2026-11-25",
+  "age_hours_at_2026_12_04_1947": 160.1,
+  "28d_post_change_pct_using_11_28_export": 64.3,
+  "28d_decision_grade_requires": "an export dated 2026-12-04 (data day ~12-01, 82.1% post-change)",
+  "verdict": "BACKGROUND_ONLY / NOT_DECISION_GRADE; no SCALE/HOLD/FIX/STOP issued"
+ },
+ "missing_rows_count": 18
+}
