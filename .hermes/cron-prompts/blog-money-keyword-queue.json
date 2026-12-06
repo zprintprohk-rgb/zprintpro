@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-06T09:50:00+08:00",
   "source_window": "2026-10-14..2026-11-10",
   "source_file": "GSC数据/28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-12.xlsx",
   "measurement_scope": "all countries; query, page and country tables are not joined",
@@ -1467,6 +1467,54 @@
           "judgement": "Baseline captured before change; 0-click at pos 3.8-7.9 is a CTR/snippet symptom, not proof the content was weak. Fix here targets citable asset completeness; title/meta and SERP diagnosis are separate."
         }
       ]
+    },
+    {
+      "cluster": "catalog-en",
+      "locale": "en",
+      "money_queries": [
+        "china catalog printing",
+        "catalogue printing china",
+        "catalog printing china"
+      ],
+      "primary_url": "/en/blog/catalog-printing-china-supplier-guide/",
+      "search_intent": "supplier selection and production control for catalogues sourced from China: proof gates, QC, binding by page count, export packing and freight terms",
+      "evidence_gap": "2026-11-26 query x page: the page carries 354 impressions / 0 clicks across 67 query rows at average position 23.9, led by \"china catalog printing\" 55 imp @15.4 and \"catalogue printing china\" 42 imp @14.3. Before this round the article carried unsourced 15-30% discount tiers, 128gsm offset stock, fabricated buyer cases, reprint promises and a 111-character title.",
+      "target_slug": "catalog-printing-china-supplier-guide",
+      "action": "deep_revive_existing_article_only",
+      "status": "remeasure",
+      "last_delivered": "2026-12-06",
+      "recheck_after": "2026-12-13",
+      "source_window": "2026-10-30..2026-11-26",
+      "baseline": {
+        "china catalog printing": {
+          "impressions": 55,
+          "clicks": 0,
+          "position": 15.4
+        },
+        "catalogue printing china": {
+          "impressions": 42,
+          "clicks": 0,
+          "position": 14.3
+        },
+        "catalog printing china": {
+          "impressions": 14,
+          "clicks": 0,
+          "position": 14.6
+        }
+      },
+      "constraints": [
+        "Keep the catalogue MOQ at 10 copies (products.ts BK-001; K3 2026-10-30 D4).",
+        "Do not publish per-tier prices or discount percentages that are not in products.ts or a decision record.",
+        "Proof, production days and freight remain confirmed at quote (CT-20261113-D1-D6 D4).",
+        "Do not create a synonym article; catalog-printing-guide keeps the specification angle."
+      ],
+      "learning": {
+        "last_failure_mode": "unsourced_commercial_claims_and_missing_procurement_assets",
+        "next_run_constraints": [
+          "Read 2026-12-13 before any further change; do not add a second variable in the same window.",
+          "zh-hk and ja versions of this slug remain un-revived; treat as separate bounded tasks."
+        ]
+      }
     }
   ],
   "audit_notes": [

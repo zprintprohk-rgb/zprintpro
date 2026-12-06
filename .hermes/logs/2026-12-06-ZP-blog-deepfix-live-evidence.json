@@ -1,0 +1,40 @@
+{
+  "url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+  "checked_at": "2026-12-06T09:43:00+08:00",
+  "http_status": 200,
+  "html_bytes": 218458,
+  "title": "China Catalogue Printing Supplier Guide 2026 | ZprintPro",
+  "h1": "China Catalogue Printing Supplier Guide 2026",
+  "description": "Vet a China catalogue printing supplier: 10-copy minimum, binding by page count, 3mm bleed checks, proof and QC gates, plus a production-versus-freight split.",
+  "canonical": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+  "jsonld_blocks": 6,
+  "jsonld_parse_failures": 0,
+  "jsonld_types": [
+    "WebSite",
+    "SearchAction",
+    "Article",
+    "Person",
+    "Organization",
+    "ImageObject",
+    "WebPage",
+    "BreadcrumbList",
+    "ListItem",
+    "SpeakableSpecification",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "HowTo",
+    "HowToStep"
+  ],
+  "faq_questions": 6,
+  "date_modified": "2026-12-06",
+  "date_published": "2026-08-24",
+  "h2_count": 12,
+  "table_count": 4,
+  "checks": {
+    "new_assets_live": true,
+    "old_unsourced_gone": true,
+    "gsc_terms_absent": true,
+    "hreflang_alternates": 4
+  }
+}

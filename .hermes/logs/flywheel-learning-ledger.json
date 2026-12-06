@@ -374,7 +374,7 @@
     "新建同义长文（首页零点击是摘要问题，不是内容量问题）"
    ],
    "note": "真值修复 ff97d235（11-13）独立线上验收已补齐 11-19（CF a9f218f0=success + PDP 断言全过：10 stickers per design/$0.55 条件化/被禁残留 0 命中，记录 .hermes/logs/verify-2026-11-19-smallbatch-truth-residual.md）；复测窗 7d≈11-21 导出、14d 11-27、28d 12-04；en 簇恶化轨迹始于 11-10 窗（早于修复）→ 窗口成熟前 NOT_MEASURABLE 不判因果。新增待批：ja meta 残留 S1（prep pack A1）。",
-   "updated_at": "2026-11-19T23:25:00+08:00"
+   "updated_at": "2026-12-06T01:44:49.334Z"
   },
   {
    "id": "EXP-STICKER-THIRD-WINDOW",
@@ -683,8 +683,66 @@
    "do_not_touch": ["H1 之外的正文", "en/ja 同 slug", "canonical", "slug"],
    "confounders": ["同窗口 P0-5/Q22 多批上线（价格/MOQ/交期/首页 chrome）；本页正文未被同批修改，但全站 CTR 受 SERP 整体影响，归因只到本页 title/desc"],
    "created_at": "2026-11-30T12:20:00+08:00"
-  }
- ],
+  },
+    {
+      "id": "EXP-1206-CATALOG-EN-SUPPLIER",
+      "cluster": "catalog-en",
+      "locale": "en",
+      "words": [
+        "china catalog printing",
+        "catalogue printing china",
+        "catalog printing china"
+      ],
+      "baseline": {
+        "imp": 354,
+        "clk": 0,
+        "pos": 23.9,
+        "data_day": "2026-11-26",
+        "scope": "page-level, all 67 query rows on /en/blog/catalog-printing-china-supplier-guide/, 28d window 2026-10-30..2026-11-26",
+        "source": "GSC数据/gsc-query-page-28d-freshest-api-2026-11-26.csv"
+      },
+      "change": {
+        "commit": "48664710",
+        "date": "2026-12-06",
+        "what": "Deep revive: supplier audit (10 questions), page-count x binding table, prepress checklist, proof/QC gates, rework-cause table, production-vs-freight split, neutral REACH/FDA note; removed unsourced discount tiers, 128gsm stock, fabricated buyer cases and reprint promises"
+      },
+      "approval_gate": "重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md §8 assigns this page the supplier-selection upgrade; truth limited to products.ts BK-001 + CT-20261113-D1-D6 D4/D6",
+      "production_deploy": {
+        "commit": "48664710",
+        "pushed_at": "2026-12-06 09:21 +08",
+        "remote_head": "48664710",
+        "online_verify": "PASS: HTTP 200, title/H1/description/canonical, Article+FAQPage+BreadcrumbList+HowTo in generated region, 6 FAQ questions, new assets live, old 15-30%/128gsm 0 hits"
+      },
+      "online_verify": {
+        "checked_at": "2026-12-06 09:43 +08",
+        "url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+        "status": 200,
+        "evidence": ".hermes/logs/2026-12-06-ZP-blog-deepfix-live-evidence.json + .hermes/logs/2026-12-06-ZP-blog-deepfix.md §5"
+      },
+      "retest": {
+        "first": "2026-12-13",
+        "decision_grade_by": "2027-01-03",
+        "windows": [
+          "7d",
+          "14d",
+          "28d"
+        ],
+        "note": "same query x same page, 28d aggregation; 7d technical only, 14d direction, 28d decision"
+      },
+      "verdict": "MEASURE",
+      "owner_lane": "ZP-blog-deepfix",
+      "do_not_touch": [
+        "title (changed this round, frozen until the 7d read)",
+        "canonical",
+        "301",
+        "zh-hk/ja versions of the same slug"
+      ],
+      "confounders": [
+        "same commit changes title/description (snippet variable) together with body, so 7d cannot separate the effects",
+        "latest available 28d GSC data day is 2026-11-26, 10 days before deploy"
+      ]
+    }
+  ],
  "retest_gate_2026_11_14": {
   "attempted_at": "2026-11-14T20:13:00+08:00",
   "owner_lane": "ZP-gsc-feedback",
@@ -923,8 +981,26 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-04T19:52:00+08:00",
+ "updated_at": "2026-12-05T18:45:00+08:00",
  "update_log": [
+  {
+   "at": "2026-12-05T18:45:00+08:00",
+   "by": "ZP-daily-content duplicate reminder delivery (post-run; no preflight, no lock, read-only verification)",
+   "summary": "同一 occurrence（key 174114636c9694b1）重复投递：18:17:02–18:21:28 的 schtasks 车道已收尾 PARTIAL（dsh_exit=0、verdict=PARTIAL、pushed=true、head=fdd6eed3），bus 行 key_consumed=true，锁已释放；本轮提醒投递 ≥18:40 到达 → 按契约 §二 ALREADY_DONE，不重跑 A–E 生产动作。独立四方核验：bus 行 + wrapper run end exit=0 + 当日报告四字段 + 报告与 HEAD 无 diff。GSC 仍最新 11-28 三档（数据日 11-25，档龄 ≥7 日，72h 门 BREACHED，index.json lastBuild 2026-11-05）→ 不重算、不出 SCALE/HOLD/FIX/STOP。3 张 READY 卡仍 0 可消费（approval_gate_satisfied 0 命中 + 9 条 ALLOWED_PATHS 0/9 + k3-review 15:53 BLOCKED）。观察：fdd6eed3 的 28 文件全在 .hermes/ 但 26 个非本轮产物被 host 扫入（UNATTRIBUTED_FILE 缺陷第 2 次实证）。本轮零 src、不改官方报告、不改任何 experiment verdict；只新增 addendum + 本条 update_log。",
+   "evidence": [
+    ".hermes/logs/2026-12-05-ZP-daily-content-reminder-addendum.md",
+    ".hermes/logs/2026-12-05-ZP-daily-content.md",
+    ".hermes/logs/2026-12-05-ZP-daily-content-evidence.json",
+    ".hermes/logs/lane-runs.jsonl (ZP-daily-content-20261205T182128-33388 PARTIAL)",
+    ".hermes/logs/cron-ZP-daily-content.log (run end 2026/12/05 18:21:28 exit=0)",
+    "commit fdd6eed3 (28 files, all .hermes/, src=0)",
+    "GSC数据/ glob + GSC数据/index.json (lastBuild 2026-11-05)",
+    "scripts/lane-git-commit.py L47-58",
+    ".hermes/logs/2026-12-05-ZP-k3-review.md (BLOCKED)"
+   ],
+   "data_source": "lane-runs.jsonl 12-05 行 + wrapper 日志 + 官方报告/证据 JSON 只读复核 + git show fdd6eed3 + GSC数据目录实查 + strategy-task-queue/coordination-board（approval_gate_satisfied 0 命中）",
+   "calibrated_at": "2026-12-05T18:45:00+08:00"
+  },
   {
    "at": "2026-12-04T19:52:00+08:00",
    "by": "ZP-daily-content GUI reminder session (no fresh preflight, no lane.lock, read-only evidence mode)",
