@@ -1556,12 +1556,12 @@ const lpCatalogPrintingChinaSupplierGuide: BlogPostMeta = {
   date: '2026-08-24',
   title: {
     'zh-hk': '中國目錄印刷供應商指南：4 裝訂 + 4 紙質 + bulk/whol | 智印港',
-    en: 'Catalog Printing China Supplier Guide: 4 Binding + 4 Paper',
+    en: 'China Catalogue Printing Supplier Guide 2026 | ZprintPro',
     ja: 'カタログ印刷中国サプライヤーガイド: 4 製本 + 4 | ZprintPro',
   },
   excerpt: {
     'zh-hk': '中國目錄印刷供應商怎麼揀？4 種裝訂 (騎馬釘/膠裝/線裝/精裝) + 4 種紙質 (157g 銅版/128g 書紙/200g 啞粉/250g 咭紙) + bulk/wholesale 100/500/1000/5000 階梯 15-30% 折扣.',
-    en: 'How to choose a catalog printing China supplier? 4 binding types (saddle-stitch / perfect / spiral / case-bound) + 4 paper stocks (157gsm coated / 128gsm offset / 200gsm matte / 250gsm artboard) + bulk wholesale 100/500/1000/5000 tier 15-30% discount.',
+    en: 'How to vet a China catalogue printing supplier: 10-copy minimum, page-count binding ranges, 3mm bleed file checks, proof and QC gates, and the production-versus-freight split.',
     ja: 'カタログ印刷中国サプライヤーの選び方? 4 製本タイプ (中綴じ/無線綴じ/糸かがり/上製本) + 4 紙質 (157g コート/128g 書籍/200g マット/250g カード) + 大量卸売 100/500/1000/5000 段階 15-30% 割引.',
   },
   targetKeywords: {
