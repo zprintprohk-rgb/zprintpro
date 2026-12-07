@@ -7,6 +7,16 @@
 4. **降级与停止**：协同板构建失败必须 BLOCKED；可选输入缺失标 `available:false` 并保留最近真实日期，不伪造今日数据。SERP 不可达写 `SERP_UNAVAILABLE`，不得猜真实展示标题或摘要。
 <!-- COORDINATED-FLYWHEEL-2026-11-14 END -->
 
+<!-- QUERY-PAGE-AUTO-2026-12-07 BEGIN -->
+# 2026-12-07 query×page 自动读取 + PDP 优先（本车道每轮必跑）
+
+1. **STEP 0.6（新）**：跑 `python scripts/gsc-query-page-daily.py`（内部：GSC API dimensions=query,page 28d → slot audit → 日期化 CSV/JSON/digest）。仅当输出含 `DIGEST: QUERY_PAGE = OK` 才视为拿到联接；否则写 `CANNIBALIZATION_NOT_MEASURABLE` 并记录原因（NO_PROXY_OR_KEY / EMPTY_RESPONSE / FETCH_FAILED）。
+2. **消费 `docs/assets/<date>/slot-audit-digest.md`**：`BLOG_SWALLOWS` 的词 → 派 FIX 候选（owner=ZP-daily-content；approval_gate=内容层可执行／title 变更 WAITING_K3）；`SPLIT` 的词 → 报主承接裁决（WAITING_K3）；`INTENDED_HOLDS` 只保护不动作。
+3. **纪律**：先强化 PDP（首屏四件套／FAQPage／内链）再对 blog 去目标；不删 blog、不做 blog→PDP canonical/301；每次修复单变量 + 7d 轻判、14d 方向、28d 经营判决。
+4. **判据**：BLOG_SWALLOWS 数量下降、INTENDED_HOLDS 上升、23 带钱词平均位次改善；不以点击数单独归因（§0.37）。
+> 队列 SSoT：`.hermes/logs/pdp-first-fix-queue-20261207.json`；报告：`重要文件/2026-12-07-query-page-pdp-first-flywheel.md`
+<!-- QUERY-PAGE-AUTO-2026-12-07 END -->
+
 <!-- TRUTH-CTR-MEASUREMENT-2026-11-13 BEGIN -->
 # 2026-11-13 当前执行块：真实数据日期、晚到补消费与 CTR 分流
 

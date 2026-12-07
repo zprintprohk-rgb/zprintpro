@@ -290,3 +290,11 @@ design/*.jpg
 
 # IndexNow key ���ܲ���� (K3 9/14 �İ�)
 .hermes/secrets/indexnow-key.json
+
+# ── 凭据文件兜底 (2026-12-07): 一律放仓外 (C:\Users\Administrator\secrets\), 以下防手滑 ──
+gsc-key*.json
+ga4-key*.json
+*-service-account*.json
+service-account*.json
+*-sa.json
+secrets/

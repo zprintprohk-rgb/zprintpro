@@ -35,10 +35,45 @@ DEFAULT_CSV = ROOT / "gsc_data.csv"
 # (WinError 10060), 导致 cron 永久 fallback 旧快照。本机 Clash/mihomo mixed port = 127.0.0.1:7892
 # (已实测连通, 404 = 到达 Google 服务器)。google-auth 底层走 requests, 认 HTTP(S)_PROXY 环境变量。
 # 可用 GSC_PROXY 环境变量覆盖; 不需要代理的机器设 GSC_PROXY=off 即可。
-_proxy = os.environ.get("GSC_PROXY", "http://127.0.0.1:7892")
+def _pick_proxy() -> str:
+    """Pick a reachable local proxy. Priority: GSC_PROXY env > .env GSC_PROXY > 7892 > 7890 > direct('off')."""
+    import socket
+
+    candidates = []
+    if os.environ.get("GSC_PROXY"):
+        candidates.append(os.environ["GSC_PROXY"])
+    else:
+        env_file = ROOT / ".env"
+        if env_file.exists():
+            try:
+                for line in env_file.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+                    line = line.strip()
+                    if line.startswith("GSC_PROXY="):
+                        candidates.append(line.split("=", 1)[1].strip().strip('"').strip("'"))
+            except OSError:
+                pass
+        candidates += ["http://127.0.0.1:7892", "http://127.0.0.1:7890"]
+
+    for cand in candidates:
+        if not cand or cand.lower() == "off":
+            continue
+        try:
+            hostport = cand.split("://", 1)[-1]
+            host, port = hostport.rsplit(":", 1)
+            with socket.create_connection((host, int(port)), timeout=0.8):
+                return cand
+        except (OSError, ValueError):
+            continue
+    return "off"
+
+
+_proxy = _pick_proxy()
 if _proxy.lower() != "off":
     os.environ.setdefault("HTTPS_PROXY", _proxy)
     os.environ.setdefault("HTTP_PROXY", _proxy)
+    print(f"[gsc] proxy = {_proxy}")
+else:
+    print("[gsc] proxy = off (direct)")
 
 
 def load_env() -> dict:
@@ -58,7 +93,7 @@ def load_env() -> dict:
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
     # 优先级: env var > .env
-    for k in ("GSC_ACCOUNT_EMAIL", "GSC_KEY_FILE", "GSC_SITE_URL"):
+    for k in ("GSC_ACCOUNT_EMAIL", "GSC_KEY_FILE", "GSC_SITE_URL", "GSC_PROXY"):
         if os.environ.get(k):
             env[k] = os.environ[k]
     return env

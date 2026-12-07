@@ -37,6 +37,16 @@ if command -v node &> /dev/null; then
   node scripts/scan-simplified.mjs 2>/dev/null || echo "  (scan-simplified.mjs not found, skipping)"
 fi
 
+# 2.4 凭据泄漏守卫 (门童 #, 2026-12-07): service account / private key / API token 一律不得入库
+echo "2️⃣.4  Secret leak guard..."
+if command -v node &> /dev/null; then
+  node scripts/guards/secret-leak-guard.js
+  if [ $? -ne 0 ]; then
+    echo "❌ Secret leak guard 拦截 (凭据不得入库; 移仓外 + git restore --staged 后重试)"
+    exit 1
+  fi
+fi
+
 # 2.5 blog-data JSON 严格校验 (门童 #15, 用户 2026-09-04 拍板)
 # 事故背书: 9/3-9/4 fix script 把 3 个 blog-data JSON 改坏, 生产连续 5 次 build fail,
 # 本地 12 铁律门童的 lazy try/catch 静默放行 (误报 "0 命中")。

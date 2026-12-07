@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T16:40:00+08:00",
+  "source_of_truth": "docs/assets/2026-12-07/slot-audit-digest.md + 重要文件/2026-12-07-query-page-pdp-first-flywheel.md",
+  "evidence": {
+    "gsc_api_query_page_28d": "docs/assets/2026-12-07/gsc-query-page-28d.csv (2729 rows / 65 clk / 20589 imp)",
+    "site_28d": "542 clk / 36,379 imp / CTR 1.49% (12-06 export)",
+    "previous_28d": "554 clk / 27,879 imp / CTR 1.99% (11-19 export)",
+    "reading": "impressions +30.5% while clicks -2% and CTR 1.99%->1.49% = dilution + answer-consumption, not a ranking collapse"
+  },
+  "rules": {
+    "PDP_FIRST": "每个带钱词只允许一个转化主 URL (PDP 或品类 hub)；blog 只做决策支持，不得持有带钱词首页位。",
+    "SEQUENCE": "先强化 PDP (title/H1/首屏直答/FAQ/schema/内链) → 再对 blog 去目标 (title 去价格钩子)。禁止先削 blog 再补 PDP。",
+    "NO_DELETE": "不删 blog、不做 blog→PDP canonical/301；只做去目标 + 内链 + PDP 强化。",
+    "BLOG_ANCHOR": "blog 首屏快速答案块 + 文末 CTA 各一处精确锚文本 → 转化主 URL。",
+    "PDP_ANSWER": "PDP 首 150 字必须直接回答: 起印量 / 起价 / 交期 / 报价入口；FAQPage schema 与可见 FAQ 一致。"
+  },
+  "tasks": [
+    {
+      "task_id": "PDPFIX-20261207-001-RUSH",
+      "priority": "P0",
+      "keyword": "即日印刷",
+      "evidence": {"blog": "/zh-hk/blog/rush-printing-hk-guide/ pos 9.67", "pdp": "/zh-hk/services/rush-printing-delivery/ pos 57.0", "note": "线上服务页无 HK$ 明价 (curl 实抓)"},
+      "actions": [
+        "PDP: 首屏加直答块 (18:00 截单 / 100 张起 / 傳單 HK$0.55 起 100 张 / 200 张或以下 11:00 前确认即日投产) — 全部用已拍板真值 (A7/B6)",
+        "PDP: 加 FAQPage schema (截单/数量上限/取件方式/附加费) 与可见 FAQ 同文",
+        "BLOG: 首屏快速答案块加锚文本「即日印刷報價」→ 服务页; 文末 CTA 同",
+        "BLOG (第二阶段, PDP 强化上线 7d 后): title 去「幾錢/幾點截單」价格钩子 → 决策支持型"
+      ],
+      "approval_gate": "PDP 直答/FAQ 用 A7/B6 已拍板真值，无需新拍板；blog title 变更处 WAITING_K3 (防排名回撤)",
+      "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/app/[locale]/services/rush-printing-delivery/page.tsx", "src/data/product-faqs.ts (rush)", "src/data/blog-data/zh-hk.json (rush-printing-hk-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-002-BOOKS",
+      "priority": "P0",
+      "keyword": "書刊印刷",
+      "evidence": {"blog": "/zh-hk/blog/book-buying-guide/ pos 36.46 / imp 326", "pdp": "/zh-hk/category/books/ pos 57.85 / imp 116"},
+      "actions": [
+        "hub: /zh-hk/category/books/ 首屏直答 (起印/装订/交期/报价入口) + FAQPage",
+        "blog: 首屏锚文本「書刊印刷」→ /zh-hk/category/books/; 文末 CTA 同",
+        "SPLIT 收敛: 印書/書籍印刷/書刊印刷 三词统一指向 category/books (catalog-printing PDP 不再抢 印書)"
+      ],
+      "approval_gate": "内容层 (hub 直答 + 内链) 可执行；title 变更 WAITING_K3",
+      "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/data/category-seo-content.ts (books)", "src/data/blog-data/zh-hk.json (book-buying-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-003-LEAFLET",
+      "priority": "P1",
+      "keyword": "摺頁印刷",
+      "evidence": {"blog": "/zh-hk/blog/folded-leaflet-printing-guide/ pos 23.48", "pdp": "/zh-hk/product/folded-leaflets/ pos 38.86"},
+      "actions": ["PDP 首屏直答 (10 张起 / HK$0.70 起 / 3-5 工作天 — 已上线口径)", "blog 首屏锚「摺頁印刷」→ PDP", "FAQPage 对齐"],
+      "approval_gate": "同上 (内容层)", "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/data/product-faqs.ts (folded-leaflets)", "src/data/blog-data/zh-hk.json (folded-leaflet-printing-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-004-CERT",
+      "priority": "P1",
+      "keyword": "證書印刷",
+      "evidence": {"blog": "/zh-hk/blog/certificate-printing-guide/ pos 9.54", "pdp": "/zh-hk/product/certificates/ pos 19.2"},
+      "actions": ["PDP 首屏直答 (MOQ/起价/交期)", "blog 首屏锚「證書印刷」→ certificates PDP", "FAQPage 对齐"],
+      "approval_gate": "同上", "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/data/product-faqs.ts (certificates)", "src/data/blog-data/zh-hk.json (certificate-printing-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-005-ROLLUP",
+      "priority": "P1",
+      "keyword": "易拉架印刷",
+      "evidence": {"blog": "/zh-hk/blog/roll-up-banner-printing-guide/ pos 41.37", "pdp": "/zh-hk/product/roll-up-banners/ pos 67.55"},
+      "actions": ["PDP 首屏直答 (10 套起 / HK$85 起 / 5-7 工作天)", "blog 锚「易拉架印刷」→ PDP"],
+      "approval_gate": "同上", "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/data/product-faqs.ts (roll-up-banners)", "src/data/blog-data/zh-hk.json (roll-up-banner-printing-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-006-CATALOG-EN",
+      "priority": "P1",
+      "keyword": "china catalog printing / catalog printing china / catalogs printing china",
+      "evidence": {"blog": "/en/blog/catalog-printing-china-supplier-guide/ pos 15.55", "pdp": "/en/product/catalog-printing/ pos 27.73"},
+      "actions": ["PDP 首屏直答 (MOQ 10 / 起价 USD / 打样 / 生产+运输分开)", "blog 首屏锚「catalog printing China」→ PDP", "两 hub 分工: PDP=交易, guide=选型"],
+      "approval_gate": "同上", "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/data/products.ts (catalog-printing en desc fields only)", "src/data/blog-data/en.json (catalog-printing-china-supplier-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-007-JA-POSTER",
+      "priority": "P1",
+      "keyword": "ポスター印刷",
+      "evidence": {"blog": "/ja/blog/poster-buying-guide/ pos 14.0", "pdp": "/ja/category/posters/ absent (28d 无行)"},
+      "actions": ["ja category/posters 首屏直答 + FAQ (税込価格・枚数・納期)", "blog 锚「ポスター印刷」→ category", "无基线按 NO_CURRENT_BASELINE 处理"],
+      "approval_gate": "同上", "owner_lane": "ZP-daily-content",
+      "write_scope": ["src/data/category-seo-content.ts (posters ja)", "src/data/blog-data/ja.json (poster-buying-guide 首屏/文末 only)"]
+    },
+    {
+      "task_id": "PDPFIX-20261207-008-DOUJIN-ZH",
+      "priority": "P2",
+      "keyword": "同人誌印刷 (zh 面)",
+      "evidence": {"blog": "/zh-hk/blog/doujin-circle-printing-guide/ pos 2.82", "pdp": "ja/product/doujinshi-printing absent for zh query"},
+      "actions": ["判定: zh 用户搜同人誌但站内同人是 ja 资产 → blog 承接合理; 加 zh→ja PDP 或 zh 同人 PDP 决策项 (WAITING_K3)"],
+      "approval_gate": "WAITING_K3 (跨语承接策略)", "owner_lane": "ZP-k3-review"
+    },
+    {
+      "task_id": "PDPFIX-20261207-009-SPLIT-BIGWORDS",
+      "priority": "P1",
+      "keyword": "海報印刷 / 貼紙印刷 / 月曆印刷 / 包裝盒印刷 / 禮盒訂製",
+      "evidence": {"海報印刷": "top=a2 PDP 30.68 vs category 61.46", "貼紙印刷": "top=small-batch PDP 29.72 vs category 41.04", "月曆印刷": "top=custom-calendars 20.22 vs category 42.82", "包裝盒印刷": "top=food-boxes 26.2 vs packaging 62", "禮盒訂製": "top=food-boxes 44.83 vs packaging 52.62"},
+      "actions": ["每词定唯一主承接: 海報→category/posters; 貼紙→category/stickers; 月曆→category/calendars; 包裝/禮盒→category/packaging", "其余 PDP 内链收敛到 hub, 不再抢主词", "hub 首屏直答 + FAQPage"],
+      "approval_gate": "主承接选择属战略裁决 → K3 确认 (默认按上述推荐)", "owner_lane": "ZP-weekly-meta"
+    }
+  ],
+  "success_metrics": {
+    "primary": "BLOG_SWALLOWS 12 → ≤3 (28d), INTENDED_HOLDS 18 → ≥26",
+    "secondary": "带钱词平均位置 (23 词) 改善 ≥2 位; CTR 28d ≥1.8%",
+    "retest": "每次 PDP 强化上线后 7d 轻判, 14d 方向, 28d 经营判决"
+  }
+}
