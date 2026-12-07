@@ -27,6 +27,7 @@
         "BLOG: 首屏快速答案块加锚文本「即日印刷報價」→ 服务页; 文末 CTA 同",
         "BLOG (第二阶段, PDP 强化上线 7d 后): title 去「幾錢/幾點截單」价格钩子 → 决策支持型"
       ],
+      "progress": "BATCH 1 DONE 2026-12-08 00:43 (commit 33e8ca92): 主承接改为可下单 PDP /zh-hk/product/same-day-flyers/ (K3 12-08 拍板); PDP 四源真值对齐 — 标题「即日印刷 傳單 A4/A5 雙面 10張起 HK$18.4/張 | 智印港」51 当量 + 描述/正文/FAQ 统一 3–5 工作天 + A4 上限 200/A5 400 (原 zh 写 2 天/1,000 張, 与 B6/B7 拍板冲突); products.ts/products-content.ts/product-faqs.ts/CSV+sku-seo-data 四源同步; guards: encoding/gsc-leak/title-v5 HARD=0/MOQ gate PASS/tsc 0; push c2bdc476→33e8ca92。待做: 服务页 hub 加 PDP 链接 + blog 首屏锚 (7d 后 title 去目标)。",
       "approval_gate": "PDP 直答/FAQ 用 A7/B6 已拍板真值，无需新拍板；blog title 变更处 WAITING_K3 (防排名回撤)",
       "owner_lane": "ZP-daily-content",
       "write_scope": ["src/app/[locale]/services/rush-printing-delivery/page.tsx", "src/data/product-faqs.ts (rush)", "src/data/blog-data/zh-hk.json (rush-printing-hk-guide 首屏/文末 only)"]

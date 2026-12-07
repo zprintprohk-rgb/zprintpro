@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # keyword -> intended conversion URL (site-relative path)
 MONEY = {
     # ---- zh-hk (K3 keyword list + 23-word SSoT) ----
-    '即日印刷': '/zh-hk/services/rush-printing-delivery/',
+    # 即日印刷: 主承接 = 可下单 PDP（有价+可报价）; services/rush-printing-delivery 为支撑 hub
+    # 2026-12-08 拍板: 大词必须落在能下单的详情页 → 用 same-day-flyers 作 intended
+    '即日印刷': '/zh-hk/product/same-day-flyers/',
     '香港印刷': '/zh-hk/',
     '海報印刷': '/zh-hk/category/posters/',
     '利是封印刷': '/zh-hk/category/red-packets/',
