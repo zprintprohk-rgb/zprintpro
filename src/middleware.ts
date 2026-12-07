@@ -297,7 +297,10 @@ async function thisResponseWithAbHeaders(request: NextRequest) {
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.supabase.co https://plausible.io; frame-src 'self';"
+    // 2026-12-07: 原 CSP 只放行 plausible.io, 把 GA4 全封 (script-src 无 googletagmanager /
+    // connect-src 无 google-analytics) → GA4 属性 537725675 30 天仅 16 sessions。
+    // 现补 GA4 白名单, 与 layout.tsx 的 gtag 注入配套; Plausible 并存。
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.supabase.co https://plausible.io https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; frame-src 'self';"
   );
 
   // 2026-10-15 A2: A/B cookie/header 注入已移除（全客户端化, 见文件头注释）; 安全头保留
