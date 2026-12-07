@@ -59,7 +59,7 @@
         "src/data/category-seo-content.ts (books)",
         "src/data/blog-data/zh-hk.json (book-buying-guide 首屏/文末 only)"
       ],
-      "progress": "HUB DONE 2026-12-08 02:2x: /zh-hk/category/books/ featuredSnippet + h2 改为以「書刊印刷／印書／書籍印刷」开头 (原以小冊子为主词), 直答含 10 本起/100 本起柯式/騎馬釘·膠裝·精裝/內頁 80–157g/封面 250g+/數碼 2–3 天·柯式 5–7 天·精裝 7–10 天/30 秒 AI 報價/免費印前檢查; 三词统一主承接 = category/books。待做: blog/book-buying-guide 首屏锚内链 (buying-guides.ts)。"
+      "progress": "HUB DONE 2026-12-08 (commit 5641cc47 + f84e9db9): /zh-hk/category/books/ (1) 品类标题 主词前置 小冊子印刷→書刊印刷 (equiv 57→55, 仍在 50-57 带); (2) featuredSnippet 重写为書刊印刷/印書/書籍印刷 直答 (10本起/100本起柯式/騎馬釘·膠裝·精裝/內頁80–157g/封面250g+/數碼2–3天·柯式5–7天·精裝7–10天/30秒AI報價/免費印前檢查); (3) h2 同步。线上验证: 品类页 HTML 出现「騎馬釘 8」×2 与「100 本起」×3 = 新 featuredSnippet 已渲染; meta description 本就以「書刊印刷 / 小冊子印刷 10 本起印」开头 (无需改)。待做: blog/book-buying-guide 首屏锚内链 (buying-guides.ts) — 下一批。"
     },
     {
       "task_id": "PDPFIX-20261207-003-LEAFLET",
@@ -192,7 +192,7 @@
       ],
       "approval_gate": "主承接选择属战略裁决 → K3 确认 (默认按上述推荐)",
       "owner_lane": "ZP-weekly-meta",
-      "progress": "HUB TRUTH 2026-12-08 02:2x: posters hub snippet 修正 — A2 改 10 張起 (原 1 張起, 违反 A2 拍板) + 常規 1–2 工作天 (原 3-5 天) + 即日条件化; stickers hub snippet 修正 — 防水 0.22/透明 0.38/可移 0.45/燙金 0.78 起 (原写 防水啞光 0.45 与 SKU 不符); calendars/packaging hub snippet 已 lead 主词 (未改)。待做: PDP→hub 内链收敛 (a2-posters/small-batch-stickers/custom-calendars/food-boxes 页加回 hub 链接)。"
+      "progress": "HUB TRUTH 2026-12-08 (commit 5641cc47): 线上核查后修正任务口径 — **category 页的可见承接面 = 品类标题 + meta description，featuredSnippet 仅 books 页渲染** (posters/stickers HTML 实测无 featuredSnippet 文本, 组件 CategoryPillarContent 对这些品类未渲染)。已核实线上真值: posters meta「A2 10 張起印 HK$16 起/張、A1 1 張起印 HK$20 起/張」✓; stickers meta「10 張起印，HK$0.22 起/張」✓; calendars meta「1 本起印 HK$3-8/本」✓; packaging meta 100 個起 ✓ → **SPLIT 四 hub 的可见真值本已正确**, 原 featuredSnippet 的旧值不对外可见。本批对 posters/stickers featuredSnippet 的修正为「源码真值统一」(无害但暂不渲染)。待做(真正杠杆): ① PDP→hub 内链收敛 (a2-posters/small-batch-stickers/custom-calendars/food-boxes 页加回 hub 链接); ② 若要让 hub 首屏出现直答块, 需给 CategoryPillarContent 在 posters/stickers/calendars/packaging 挂载数据 (组件层, 下一批)。"
     }
   ],
   "success_metrics": {
