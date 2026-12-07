@@ -2412,13 +2412,13 @@ export const products: Product[] = [
     category: 'flyers',
     category_slug: 'flyers',
     name: '即日傳單印刷 | 傳單印刷 / 折頁 / A4/A5', nameEn: 'Same-day Flyers | A4/A5 Flyers & Leaflets', nameJa: '即日チラシ | A4/A5 チラシ・フライヤー', title_zh: '即日傳單印刷',
-    description: '10 張起印，10–99 張數碼小批量、常規 2 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件，A4／A5 上限 1,000 張）。A4／A5 雙面，128g 光／啞粉紙。', descriptionEn: 'From 10 pcs. Orders of 10–99 pieces run 3–5 business days; orders of 100 pieces or more qualify for same-day rush when artwork is confirmed by 11am HKT (A4/A5 up to 1,000 copies). A4/A5 double-sided on 128gsm gloss or matte.', descriptionJa: '10枚から。10〜99枚は3〜5営業日、100枚以上は11時（HKT）までにデータ確定で当日特急対応（A4・A5 上限 1,000 枚）。A4/A5両面、128gグロス/マットコート紙。', description_zh: '10 張起印，10–99 張數碼小批量、常規 2 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件，A4／A5 上限 1,000 張）。A4／A5 雙面，128g 光／啞粉紙。',
+    description: '10 張起印，10–99 張數碼小批量、常規 3–5 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件；A4 上限 200 張、A5 上限 400 張）。A4／A5 雙面，128g 光／啞粉紙；取件與送達時段以報價確認。', descriptionEn: 'From 10 pcs. Orders of 10–99 pieces run 3–5 business days; orders of 100 pieces or more qualify for same-day rush when artwork is confirmed by 11am HKT (rush caps: A4 up to 200, A5 up to 400). A4/A5 double-sided on 128gsm gloss or matte; pickup/delivery timing confirmed at quote.', descriptionJa: '10枚から。10〜99枚は3〜5営業日、100枚以上は11時（HKT）までにデータ確定で当日特急対応（A4 上限 200 枚・A5 上限 400 枚）。A4/A5両面、128gグロス/マットコート紙。受取・配送は見積りで確認。', description_zh: '10 張起印，10–99 張數碼小批量、常規 3–5 個工作天；100 張或以上可即日急件（HKT 11:00 前確認稿件；A4 上限 200 張、A5 上限 400 張）。A4／A5 雙面，128g 光／啞粉紙；取件與送達時段以報價確認。',
     features: [
       '【A4／A5標準尺寸】最常見派發規格，兼容性強',
       '【四色數碼／柯式】色彩鮮豔，適合照片與圖文混排',
       '【128g 光／啞粉紙】急件基準，157g／250g 可升級',
       '【HKT 11:00 截稿】100 張或以上可即日投產',
-      '【A4／A5 上限 1,000 張】急件產能',
+      '【A4 ≤200 張／A5 ≤400 張】即日急件上限',
       '【滿 HK$500 免費順豐】港九新界',
       '【DHL／FedEx】主要市場約 2–4 個工作天'
     ],

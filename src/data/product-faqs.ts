@@ -974,9 +974,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '即日チラシ印刷はどのくらい早い？',
       },
       answer: {
-        'zh-hk': '即日傳單 10 張起印、HK$18.4/張（10 張 HK$184）。10–99 張常規 2 個工作天；100 張起才入即日急件檔，須 HKT 11:00 前確認稿件（A4／A5 上限 1,000 張）。',
-        en: 'Same-day flyers from $2.40/pc at 10 MOQ (HK$184/10). 10–99 pcs run 3–5 business days; from 100 pcs same-day production applies when artwork is confirmed by 11am HKT (A4/A5 up to 1,000 copies).',
-        ja: '即日チラシは10枚〜¥368〜（HK$184/10枚）。10〜99枚は2営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4・A5 上限 1,000 枚）。',
+        'zh-hk': '即日傳單 10 張起印、HK$18.4/張（10 張 HK$184）。10–99 張常規 3–5 個工作天；100 張起才入即日急件檔，須 HKT 11:00 前確認稿件（A4 上限 200 張、A5 上限 400 張）。',
+        en: 'Same-day flyers from $2.40/pc at 10 MOQ (HK$184/10). 10–99 pcs run 3–5 business days; from 100 pcs same-day production applies when artwork is confirmed by 11am HKT (A4 up to 200 / A5 up to 400 copies).',
+        ja: '即日チラシは10枚〜¥368〜（HK$184/10枚）。10〜99枚は3〜5営業日、100枚からは11時（HKT）までにデータ確定で当日生産（A4 上限 200 枚・A5 上限 400 枚）。',
       },
     },
     {
