@@ -721,9 +721,9 @@ const booksContent: Record<string, CategoryLocaleContent> = {
   'zh-hk': {
     // 2026-08-22 v3.13 T16: books 338 imps 结构战 - 5 词对齐 + 5 FAQ
     // 2026-08-24 v3.17 B3 批 1 改写: 4 词 cluster (畫冊印刷 / 產品型錄印刷 / 中國印刷供應商 / 大量印刷) + bulk/wholesale 段
-    featuredSnippet: '騎馬釘小冊子印刷 10 本起 (數碼) / 500 本起柯式, 8-64 頁 (4 的倍數, 超過 64 頁轉膠裝), HK$6 起/本, 30 秒 AI 即時報價, DHL 全球 2-4 天, 免製版費. 自封面 (成本低) vs 加厚封面 250g (+HK$0.15-0.30/本, 品牌 catalog 首選). 對比 Alibaba 黃頁 500+ MOQ + 2 天郵件詢盤 + 3-4 週海運, 我方三錘碾壓. 8-32 頁品牌 catalog + 32-48 頁雜誌/活動場刊 + 48-64 頁 NGO 報告 + 非洲中東東南亞教育局批量採購 (50-200 本試印友好). 10 本起工廠直送價格 30 秒 AI 報價.',
+    featuredSnippet: '書刊印刷／印書／書籍印刷：10 本起（數碼）、100 本起柯式更經濟；騎馬釘 8–64 頁、膠裝 64–200 頁、精裝 200 頁以上；內頁 80–157g 書紙／銅版紙，封面 250g 以上可覆膜或燙金；數碼 2–3 天、柯式 5–7 天、精裝 7–10 天；30 秒 AI 即時報價，滿 HK$500 港九新界順豐，DHL 全球 2–4 天；免製版費，免費印前檢查（出血 3mm、裝訂安全距離 ≥5mm）。',
     lastUpdated: '2026-08-24',
-    h2: '騎馬釘小冊子 / 騎馬釘書刊 / 畫冊印刷 / 產品型錄印刷 / 大量印刷 — 10 本起印, 8-64 頁全規格, 30 秒 AI 報價',
+    h2: '書刊印刷／印書／書籍印刷／騎馬釘小冊子 — 10 本起印, 騎馬釘・膠裝・精裝全裝訂, 30 秒 AI 報價',
     coreAdvantages: {
       title: '核心競爭優勢',
       items: [
@@ -2680,7 +2680,7 @@ export function getDefaultCategoryContent(categorySlug: string, locale: string):
 // =============================================================================
 const stickersContent: Record<string, CategoryLocaleContent> = {
   'zh-hk': {
-    featuredSnippet: '貼紙印刷 10 個起, 防水啞光 HK$0.45/張起, 戶外貼紙 100 個起, 可移貼紙 100 個起, 5-7 天交期, DHL 全球 2-4 天。',
+    featuredSnippet: '貼紙印刷 10 張起：防水貼紙 HK$0.22/張起、透明貼紙 HK$0.38/張起、可移貼紙 HK$0.45/張起、燙金貼紙 HK$0.78/張起；戶外貼紙 100 張以上、可移貼紙 100 張以上；30 秒 AI 報價，滿 HK$500 港九新界順豐，DHL 全球 2–4 天。',
     lastUpdated: '2026-08-21',
     h2: '貼紙印刷 / 戶外貼紙 / 防水貼紙 / 可移貼紙 — 10 個起印 5-7 天交期',
     coreAdvantages: {
@@ -3298,7 +3298,7 @@ const flyersContent: Record<string, CategoryLocaleContent> = {
 // =============================================================================
 const postersContent: Record<string, CategoryLocaleContent> = {
   'zh-hk': {
-    featuredSnippet: '香港海報印刷 1 張起印：A2 157g 銅版紙 HK$16 起/張，A1 HK$20 起/張，標準 3-5 個工作天交貨。室內用銅版紙、半戶外用 PP 合成紙、戶外用 PVC 燈箱布，過膠防 UV 最長 3 年耐候。最大單張 3200×5000mm。',
+    featuredSnippet: '香港海報印刷：A2 10 張起印 HK$16 起/張（10 張 HK$160），A1 1 張起（柯式 HK$20/張起、噴繪基材 HK$45 起/張）；常規 1–2 個工作天（以報價確認），200 張或以下 HKT 11:00 前確認稿件可即日投產。室內銅版紙、半戶外 PP 合成紙、戶外 PVC 燈箱布，過膠防 UV；最大單張 3200×5000mm。',
     lastUpdated: '2026-10-14',
     h2: '香港海報印刷 — 展示環境×材質耐候×尺寸安裝完整指南',
     coreAdvantages: {
