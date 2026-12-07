@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-11-27T23:30:00+08:00",
+ "generated_at": "2026-12-08T06:30:00+08:00",
  "source_of_truth": "docs/2026-10-28-data-driven-next-phase-strategy.md",
  "status_policy": "Only READY tasks with satisfied approval_gate may be consumed by daily-content. WAITING_K3/BLOCKED_INFRA/SCHEDULED must not be rewritten as READY by an executor.",
  "tasks": [
@@ -1876,6 +1876,109 @@
    "next_check": "12-04 7d 復測門（與 Q1/Q2 同窗）：印刷公司首頁 r29.7→≤15 / 香港印刷 r11.5→P1 / guide r31→≤20；達標複製英語站 printing company 系、日語站 印刷會社 系",
    "result": "EXECUTED 2026-11-27 15:2x commit 75c0484c + f7ba33e2 push → live 5/5 PASS：AEO 實體句 ✓ / meta desc 精確詞 ✓ / h1 變體A 印刷公司 ✓ / guide 回鏈 ×2 ✓。反審 0 red；過程事故 2 起已修（註釋品牌字面量觸門童 #3、SESSION_LOCK 歷史誤覆寫 964 行已恢復）。",
    "exit_criteria": "① live 首頁 AEO 句含實體聲明；② meta description 首句含香港印刷公司；③ h1 雙變體含印刷公司系詞；④ guide blog 2 條 → /zh-hk/ 回鏈生效；⑤ tsc 0 + 反審 0 red——五項全過"
+  },
+  {
+   "task_id": "P0-20261208-RUSH-TRUTH",
+   "source_strategy": "2026-12-08-two-week-seo-aeo-geo-strategy",
+   "market": "zh-hk",
+   "target": "/zh-hk/services/rush-printing-delivery/",
+   "evidence": [
+    "docs/assets/2026-12-08/slot-audit-28d.json (即日印刷: blog 31 imp@9.74 vs 服务页 1 imp@57.00)",
+    "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P0-1"
+   ],
+   "score": 95,
+   "score_model": "blog-swallows-p0",
+   "write_scope": [
+    "src/app/[locale]/services/rush-printing-delivery/ (仅该服务页可见真值/答案模块)"
+   ],
+   "approval_gate": "WAITING_K3: 确认 MOQ 与单位、11:00/18:00 适用条件、确稿与付款、A4<=200/A5<=400、当日/翌日边界、是否无自取、附加费、报价入口",
+   "owner_lane": "daily-content (拍板后)",
+   "status": "WAITING_K3",
+   "next_check": "2026-12-15",
+   "result": "",
+   "decision_sheet": "K3 须逐项拍板 rush 服务页真值口径；未拍板前禁止执行层动工"
+  },
+  {
+   "task_id": "P1-20261208-EN-SMALLBATCH-NEARP1",
+   "source_strategy": "2026-12-08-two-week-seo-aeo-geo-strategy",
+   "market": "en",
+   "target": "/en/product/small-batch-stickers/",
+   "evidence": [
+    "docs/assets/2026-12-08/slot-audit-28d.json (small batch sticker printing: 28 imp@6.96, 0 clicks, 主 URL 正确)",
+    "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-1"
+   ],
+   "score": 85,
+   "score_model": "near-p1-intended-holds",
+   "write_scope": [
+    "src/app/[locale]/product/[slug]/ 渲染层 (首屏答案或 description 单变量二选一)"
+   ],
+   "approval_gate": "WAITING_K3: 先由执行层做线上幂等复核 FIX-20261125-SMALLBATCH-WORDING-RESIDUAL；K3 确认单变量面 (首屏答案 OR description) 与真实字段值 (MOQ/单位/材质/proof/production/shipping/RFQ)",
+   "owner_lane": "daily-content (拍板后)",
+   "status": "WAITING_K3",
+   "next_check": "2026-12-15",
+   "result": "",
+   "decision_sheet": "单变量二选一须 K3 点名；禁止两面同改"
+  },
+  {
+   "task_id": "P1-20261208-ZH-REMOVABLE-STICKERS",
+   "source_strategy": "2026-12-08-two-week-seo-aeo-geo-strategy",
+   "market": "zh-hk",
+   "target": "/zh-hk/product/removable-stickers/",
+   "evidence": [
+    "docs/assets/2026-12-08/slot-audit-28d.json (可移貼紙: 82 imp@11.35, 0 clicks)",
+    "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-2"
+   ],
+   "score": 85,
+   "score_model": "near-p1-intended-holds",
+   "write_scope": [
+    "src/app/[locale]/product/[slug]/ 渲染层 (removable-stickers 首屏答案/规格模块)"
+   ],
+   "approval_gate": "WAITING_K3: 补表面材质、使用时长、移除条件、曲面/粗糙面限制、打样口径；禁止出现『绝不残胶』类绝对化承诺",
+   "owner_lane": "daily-content (拍板后)",
+   "status": "WAITING_K3",
+   "next_check": "2026-12-15",
+   "result": ""
+  },
+  {
+   "task_id": "P1-20261208-ZH-CERTIFICATES",
+   "source_strategy": "2026-12-08-two-week-seo-aeo-geo-strategy",
+   "market": "zh-hk",
+   "target": "/zh-hk/product/certificates/",
+   "evidence": [
+    "docs/assets/2026-12-08/slot-audit-28d.json (證書印刷: blog 13 imp@9.54 vs PDP 5 imp@19.20)",
+    "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-3"
+   ],
+   "score": 85,
+   "score_model": "blog-swallows-p1",
+   "write_scope": [
+    "src/app/[locale]/product/[slug]/ 渲染层 (certificates PDP 规格/纸张/数量/工艺/打样)",
+    "src/data/blog/ (certificate blog 仅补精准锚, 不改标题)"
+   ],
+   "approval_gate": "WAITING_K3: 确认 PDP 强化字段 (规格/纸张/数量/工艺/打样) 与 blog 精准锚位置",
+   "owner_lane": "daily-content (拍板后)",
+   "status": "WAITING_K3",
+   "next_check": "2026-12-15",
+   "result": ""
+  },
+  {
+   "task_id": "P1-20261208-ZH-HOME-HKPRINT",
+   "source_strategy": "2026-12-08-two-week-seo-aeo-geo-strategy",
+   "market": "zh-hk",
+   "target": "/zh-hk/",
+   "evidence": [
+    "docs/assets/2026-12-08/slot-audit-28d.json (香港印刷: 21 imp@11.43, 0 clicks)",
+    "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-4"
+   ],
+   "score": 80,
+   "score_model": "near-p1-intended-holds",
+   "write_scope": [
+    "src/app/[locale]/page.tsx 或首页渲染层 (深圳实体/跨境服务/香港交付边界/报价路径核对)"
+   ],
+   "approval_gate": "WAITING_K3: 核对深圳实体表述、跨境服务边界、香港交付承诺边界与报价路径；不大幅改已守住模块",
+   "owner_lane": "daily-content (拍板后)",
+   "status": "WAITING_K3",
+   "next_check": "2026-12-15",
+   "result": ""
   }
  ],
  "last_review": {

@@ -1,3 +1,29 @@
+## 🔒 持有中 — 2026-12-08 06:35 Kimi Work 人手会话（四 hub 首屏直答组件独立批 + P0/P1 任务卡）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话 |
+| **意图** | ① 向 `.hermes/logs/strategy-task-queue.json` 追加 5 张 P0/P1 任务卡（全部 WAITING_K3，不动任何状态）；② 四个 SPLIT hub（posters/stickers/calendars/packaging，zh-hk）首屏直答组件挂载，独立单变量批上线 |
+| **写入范围** | `.hermes/logs/strategy-task-queue.json`、`src/components/category/`（新组件）、`src/app/[locale]/category/[slug]/v9/CategoryPageV9.tsx`（挂载点）、`.hermes/logs/2026-12-08-hub-first-answer-batch.md`、本文件 |
+| **不碰** | title/H1/meta、价格/MOQ/交期、Blog、canonical/301、四个 hub 既有 quickAnswers 数据正文、今日四 PDP 回链、贺卡资产、他人未提交改动；本批 staging 不做 `git add -A` |
+| **双条件核验** | 2026-12-08 06:33 `src/` porcelain 为空、无 staged 删除、lane.lock 无；最近 src 写入 ~97 min 前，`.hermes/logs` ~89 min 前，对端静默 >15 min ✓ |
+| **预计时长** | 60 min；超时且无新写入可按 §0.35.7 接管 |
+| **释放条件** | 报告落盘 + 精确 pathspec commit + push-gate 合规 push + 四 URL 生产探针通过后，在顶部追加释放记录 |
+
+## ✅ 已释放 — 2026-12-08 04:43 Kimi Work 人手会话（query×page 定时闭环 + SPLIT 四 PDP 回链）
+
+> **释放结果**：commit `b2595edd` 已经 safe-push 推送，CF Pages check-run `146967874411` success；四 PDP 生产 URL 均 200，新回链与原报价／WhatsApp CTA 全部实测通过。今日 GSC API 两次 SSL 中断，保留 `NETWORK_FETCH_FAILED`，未使用旧档冒充。新提示词已再生成 wrapper，但尚未经自然调度复跑。最终证据补记与队列进度留在本地，未为其单独再 push；其他会话改动均未夹带。
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话 |
+| **意图** | 固化每轮 query×page 词页归因、更新四车道提示词、补已批准 9 条 host 白名单；仅做 a2-posters／small-batch-stickers／custom-calendars／food-boxes 的 zh-hk PDP→已拍板 hub 回链 |
+| **写入范围** | `.hermes/cron-prompts/` 5 文件、`scripts/gsc-query-page-daily.py`、`scripts/lane-git-commit.py`、`src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx`、本批证据日志与锁文件 |
+| **不碰** | 其他 src 文件、冻结 title、价格／MOQ／交期、贺卡资产、middleware／301、blog 标题、他人未提交改动 |
+| **双条件核验** | 2026-12-08 04:42 `src/` 无 MM、无 staged 删除、无 lane.lock；最近 src 写入 01:51:30，已静默 >15 分钟 |
+| **预计时长** | 45 min；超时且无新写入可按 §0.35.7 接管 |
+| **释放条件** | 目标门禁、精确 pathspec commit、合规 push（窗口允许时）与线上探针完成后，在顶部追加释放记录；不代删他人变更 |
+
 ## ✅ 已釋放 — 2026-11-30 03:35 DSH 主會話（P0-4：询盘承接 2.0 + 内容链接归因）
 
 > **释放记录**：本地 commit `bc8b604d`（9 文件，+554/−19），`tsc` 0 / `next build` success / 19-19 单测 / guards 0；**未 push**（§0.25 每日 1 次非紧急 push 已用，待下一窗口）。

@@ -33,6 +33,7 @@ import { getProductMainImage } from '@/lib/product-image';
 import { localizeSpecValue } from '@/data/product-specs-i18n';
 import { SpecFinderV9, SpecFinderOptions } from './SpecFinderV9';
 import { CategoryProcurementAssets } from '@/components/category/CategoryProcurementAssets';
+import { CategoryHubFirstAnswer } from '@/components/category/CategoryHubFirstAnswer';
 import { TrustBadgeBlock } from './TrustBadgeBlock';
 import { parseInlineLinks } from '@/utils/parseInlineLinks';
 
@@ -470,6 +471,10 @@ export function CategoryPageV9({
               </span>
             ))}
           </div>
+          {/* 2026-12-08 四 SPLIT hub 首屏直答條 (獨立單變量批): 既有 quickAnswers 數據零改寫,
+              從 hero 圖下第 1 區上移至 H1 文字塊內, 僅 posters/stickers/calendars/packaging × zh-hk;
+              與今日四 PDP→hub 回鏈 (b2595edd) 互為獨立批次 */}
+          <CategoryHubFirstAnswer locale={locale} slug={slug} />
         </div>
         <div
           className="relative overflow-hidden h-[240px] md:h-[360px] lg:h-auto lg:aspect-[1320/525]"
