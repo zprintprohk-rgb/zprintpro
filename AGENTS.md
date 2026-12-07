@@ -642,6 +642,8 @@ orchestrator 收到 ack 后:
 - 紧急修复（5xx / 404 / 死链）可即刻推，但须 30 分钟内补 1 段说明
 
 **4. 机器落地（已同步）**
+- **唯一 push 入口 = `node scripts/safe-push.mjs`**（原子: 门禁不过就不推; 禁止 `;` 串联绕过）
+
 - `scripts/push-gate-check.mjs` → `MIN_GAP_MS = 10min`
 - `scripts/check-push-window.mjs` → 默认 `--minutes 10`
 - `scripts/lane-git-commit.py` → 车道 push 阈值 `1800s → 600s`
