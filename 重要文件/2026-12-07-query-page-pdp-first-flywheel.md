@@ -105,6 +105,20 @@
 
 **GA4 边界（§0.37 仍生效）**：GA4 只接「落地页 × 自然流量」用于 SEO 承接判断；**不接订单/询盘/转化归因**，不进拍板队列。
 
+### 5.1 GA4 实际状态（2026-12-07 20:xx 实测，含根因）
+
+| 项 | 实测 | 结论 |
+|---|---|---|
+| 属性 537725675「ZPrintPro Website」 | createTime **2026-05-14**（非新建） | 是老属性，数据非从零开始 |
+| 数据流 | `properties/537725675/dataStreams/14877028345`，measurementId **G-1MXWVY30XV**，defaultUri https://zprintpro.com | 与线上站点上报的 **G-1MXWVY30XV 完全一致** |
+| 30 天数据量 | 仅 14 个有数据日期 / 合计 ~16 sessions（1–2/天） | 与 GSC 28d 542 点击严重不匹配 |
+| **根因** | 站点 CSP `script-src` 无 `googletagmanager.com`、`connect-src` 无 `google-analytics.com`（只放行 plausible.io） | **GA4 全被 CSP 拦截**，gtag 脚本永远加载不了 |
+| 修复 | `src/middleware.ts` CSP 增加 googletagmanager + google-analytics/region1/analytics.google.com/stats.g.doubleclick.net；Plausible 并存 | 2026-12-07 20:15 push `e9d933e5`，20:22 线上头已验证生效 |
+| 验证方法 | K3 用浏览器打开 zprintpro.com → GA4 → 报告 → 实时，应看到 1 个活跃用户；标准报告 T+1 出数 | 实时 API 当前 0（无人浏览，属正常） |
+
+> 结论：GA4「配置」本身没问题（属性/数据流/ID/SA 权限全对），问题在**站点 CSP 把 GA4 封死了**。修复上线后数据开始正常累积；此前 30 天数据不可用于判断。
+> 另：同页还有 Plausible 在跑（CSP 放行 plausible.io），两套并存不冲突；若只要一套，后续可择一关闭。
+
 ## 六、下一步执行顺序（按优先级）
 
 1. **P0 即日印刷**：服务页首屏直答 + FAQPage（用 A7/B6 已拍板真值）+ blog 首屏/文末锚内链；7d 后对 blog title 去价格钩子（WAITING_K3）。

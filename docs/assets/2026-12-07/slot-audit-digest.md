@@ -42,4 +42,13 @@
 - a2印刷 → /zh-hk/product/a2-posters/ (pos 1.0, imps 2)
 - certificate printing → /en/product/certificates/ (pos 38.0, imps 1)
 
+## GA4 自然流量落地页 Top 10（流量口径，不含订单归因）
+
+| 落地页 | sessions | engaged |
+|---|---|---|
+| /en/blog/calendar-sizes-print-reference/?_x_tr_sl=en&_x_tr_tl=th&_x_tr_hl=th&_x_tr_pto=sge | 1.0 | 1.0 |
+| /en/category/japan-doujin/?_x_tr_sl=en&_x_tr_tl=ja&_x_tr_hl=ja&_x_tr_pto=sc | 1.0 | 0.0 |
+| /en/product/waterproof-stickers/ | 1.0 | 1.0 |
+| /zh-hk/product/desk-calendars/ | 1.0 | 0.0 |
+
 > 纪律: BLOG_SWALLOWS 的词只做「blog 去目标 + 内链指 PDP + PDP 强化」三件套；不得删 blog、不得 canonical 到 PDP。

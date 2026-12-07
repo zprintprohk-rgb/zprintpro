@@ -71,6 +71,18 @@ def main() -> int:
     swallow = [r for r in data.get("results", []) if r.get("verdict") == "BLOG_SWALLOWS"]
     holds = [r for r in data.get("results", []) if r.get("verdict") == "INTENDED_HOLDS"]
 
+    # --- optional: GA4 organic landing pages (traffic-only, never order attribution; §0.37) ---
+    ga4_rows = []
+    ga4_csv = outdir / "ga4-organic-landing-28d.csv"
+    rc4, out4 = run([PY, "scripts/fetch-ga4-landing-pages.py", "--days", str(args.days), "--out", str(ga4_csv)])
+    if rc4 == 0 and ga4_csv.exists() and ga4_csv.stat().st_size > 60:
+        import csv as _csv
+        with ga4_csv.open(encoding="utf-8") as f:
+            ga4_rows = list(_csv.DictReader(f))
+        print(f"[ga4] organic landing rows = {len(ga4_rows)}")
+    else:
+        print("[ga4] skipped (config/user/network) — non-fatal")
+
     lines = []
     lines.append(f"# query×page 承接审计 · {args.date} (窗口 {args.days}d)")
     lines.append("")
@@ -92,6 +104,14 @@ def main() -> int:
     for r in sorted(holds, key=lambda x: -(x.get("total_impressions") or 0)):
         lines.append(f"- {r['keyword']} → {r['intended']} (pos {r['pages'][0]['avg_position']}, imps {r['pages'][0]['impressions']:.0f})")
     lines.append("")
+    if ga4_rows:
+        lines.append("## GA4 自然流量落地页 Top 10（流量口径，不含订单归因）")
+        lines.append("")
+        lines.append("| 落地页 | sessions | engaged |")
+        lines.append("|---|---|---|")
+        for r in sorted(ga4_rows, key=lambda x: -float(x.get('sessions') or 0))[:10]:
+            lines.append(f"| {r['landing_page']} | {r['sessions']} | {r['engaged_sessions']} |")
+        lines.append("")
     lines.append("> 纪律: BLOG_SWALLOWS 的词只做「blog 去目标 + 内链指 PDP + PDP 强化」三件套；不得删 blog、不得 canonical 到 PDP。")
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
