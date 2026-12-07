@@ -15,6 +15,7 @@
 7. `重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md`
 8. 前一日 daily / weekly / blog / watchdog 報告與 wrapper 記錄（`.hermes/logs/cron-*.log`、`lane-runs.jsonl`）
 9. 最新 GSC 三檔（24h/7d/28d；以 `.hermes/logs/gsc-*` 最新導出為準，標註數據日期）
+10. 每輪先運行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28`，再讀當日 manifest／CSV／slot audit；按總線契約 §九逐詞核對「實際 top URL → 指定主轉化 URL」。失敗寫 `BLOCKED_DATA_SUPPLY`，不得用舊檔代替；query×page 子集不得與不同窗 property 總量混算。
 
 > 讀不到的文件記 `MISSING_INPUT:<path>`，不得編造。契約衝突時：K3 最新拍板 > AGENTS.md > 本 prompt > 其他技能。
 

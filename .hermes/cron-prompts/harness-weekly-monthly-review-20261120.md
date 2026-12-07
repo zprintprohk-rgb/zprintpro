@@ -5,7 +5,9 @@
 
 ## 0. 共同输入
 
-读取 `AGENTS.md`、结果总线契约、本车道 run-context、lane-status、coordination-board、flywheel-learning-ledger、strategy-task-queue、最近 daily／k3-review／Blog 报告，以及最新完整 GSC 和 `重要文件/2026-11-20-manual-scheduler-rebuild-and-two-week-flywheel.md`。
+读取 `AGENTS.md`、结果总线契约（尤其 §九 query×page 闭环）、本车道 run-context、lane-status、coordination-board、flywheel-learning-ledger、strategy-task-queue、最近 daily／k3-review／Blog 报告，以及最新完整 GSC 和 `重要文件/2026-11-20-manual-scheduler-rebuild-and-two-week-flywheel.md`。
+
+当日 query×page manifest 缺失或非 OK 时先运行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28`；再读当日 CSV／slot audit。复盘按同词、同实际 URL、同主承接 URL、同窗口比较，不能把独立 query 与 page 表拼成联合关系。SPLIT 四 hub、books、rush 的固定映射按契约 §九执行；`NO_DATA` 不等于零需求，缺当日联合档写 `BLOCKED_DATA_SUPPLY`。
 
 先运行既有反馈器：
 `python scripts/strategy-feedback.py --period weekly --date <YYYY-MM-DD> --repo F:\zprintpro-nextjs`。

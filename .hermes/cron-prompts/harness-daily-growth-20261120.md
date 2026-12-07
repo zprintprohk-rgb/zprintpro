@@ -9,6 +9,12 @@
 2. 再读 `重要文件/2026-11-20-manual-scheduler-rebuild-and-two-week-flywheel.md`、最近一轮 daily／weekly／Blog 报告，以及 `SESSION_LOCK.md` 和 `.hermes/locks/lane.lock`。锁冲突、preflight blocked、协同板不可用时停止 src 写入并报告 BLOCKED。
 3.  DONE 不重做；PARTIAL 只做 NEXT／remaining_scope；WAITING_K3、BLOCKED_INFRA、SCHEDULED、MEASURE_HOLD 不得自行转 READY。不得新建 cron、Automation、战略任务或共享规则。
 
+## 0.6 query×page 先行（每轮强制）
+
+1. 运行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28`，再读当日 manifest、CSV、slot audit 与 `.hermes/logs/pdp-first-fix-queue-20261207.json`；严格执行共享契约 §九。
+2. 没有当日 `status=OK` 的 manifest，就不能把旧档派成新优化批。先记录 `BLOCKED_DATA_SUPPLY`；已有独立真值修复可按原批准范围继续，但不得声称由本轮词页数据驱动。
+3. 先写词→实际页→主转化页映射，再选唯一 bounded task。SPLIT 四 hub、books 与 rush 的固定分工以共享契约 §九为准；`INTENDED_HOLDS` 不动，`BLOG_SWALLOWS` 不得先削 Blog。
+
 ## 1. 合并原 GSC-feedback：先供证据，不直接改页
 
 1. 在 `GSC数据/` 选择导出日期最新且窗口完整的 24h／7d／28d 三站点原始档，记录实际窗口起止、导出日、文件 hash；mtime 不是新鲜度。没有新档就写 `available:false`＋最近真实日期，不伪造今日读数。

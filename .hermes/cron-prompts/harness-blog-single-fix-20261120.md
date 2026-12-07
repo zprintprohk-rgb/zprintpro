@@ -9,6 +9,7 @@
 2. 写 `src/data/blog-data/*.json` 前再次检查 `.hermes/locks/lane.lock` 与 `SESSION_LOCK.md`；锁不可判定或冲突就不写 src。
 3. 只选一个 `owner_lane=ZP-blog-deepfix`、READY、证据和 write_scope 完整的 bounded task。DONE 跳过，PARTIAL 只做 remaining，WAITING_K3 不自批。
 4. 先查既有文章、主交易页、git log 和上轮报告。已有内容能覆盖采购问题就 NO_OP；深位词、零点击或 AI 未引用本身都不是写文理由。
+5. 每轮先读当日 query×page manifest／CSV／slot audit；缺失或非 OK 时运行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28` 一次，仍失败则写 `BLOCKED_DATA_SUPPLY`。按共享契约 §九先写词→实际页→主转化页映射；Blog 只补决策证据及首屏／文末精准锚，不抢 SPLIT 四 hub、books 或 rush 主承接。主转化页上线未满 7 天不得削 Blog 标题，禁止删文、canonical 或 301。
 
 ## 1. 信息增益判定
 

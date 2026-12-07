@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-08",
+  "generated_at": "2026-12-08T04:47:35+08:00",
+  "status": "BLOCKED_DATA_SUPPLY",
+  "source_type": "GSC Search Analytics API dimensions=query,page",
+  "requested_window": {
+    "start_date": "2026-11-10",
+    "end_date": "2026-12-07",
+    "days": 28
+  },
+  "files": {
+    "csv": "docs\\assets\\2026-12-08\\gsc-query-page-28d.csv",
+    "audit_json": "docs\\assets\\2026-12-08\\slot-audit-28d.json",
+    "digest": "docs\\assets\\2026-12-08\\slot-audit-digest.md"
+  },
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "coverage_note": "query×page is a joined-dimension subset; no same-window property total was supplied, so no coverage percentage is claimed.",
+  "blocked_reason": "NETWORK_FETCH_FAILED"
+}

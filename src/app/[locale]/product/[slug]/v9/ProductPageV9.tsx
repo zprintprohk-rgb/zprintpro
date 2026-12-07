@@ -37,6 +37,16 @@ import PdpPurchaseButtons from '@/components/product/PdpPurchaseButtons';
 
 const normalizeTitle = (s: string): string => s.replace(/\s+/g, ' ').trim();
 
+// K3 2026-12-08 SPLIT: money-category terms have one canonical conversion hub.
+// PDPs remain order/contact pages; these links clarify comparison scope without
+// changing titles, canonicals, redirects, prices or the Blog layer.
+const ZH_HK_SPLIT_HUB_LINKS: Record<string, { href: string; label: string }> = {
+  'a2-posters': { href: '/zh-hk/category/posters/', label: '查看全部海報款式、尺寸與批量報價' },
+  'small-batch-stickers': { href: '/zh-hk/category/stickers/', label: '比較全部貼紙材質、用途與批量報價' },
+  'custom-calendars': { href: '/zh-hk/category/calendars/', label: '查看全部月曆款式與企業訂製方案' },
+  'food-boxes': { href: '/zh-hk/category/packaging/', label: '比較包裝盒、紙盒與禮盒訂製方案' },
+};
+
 /* C2 (v9.2.3): PDP v9 模板 per-locale 文案表 (zh-hk = 蓝本逐字不变; en 本地化; C3 (2026-09-11): ja 本地化)
    数据源: 现有组件/页面 en/ja 文案 (legacy PDP translations + 首页 Hero en/ja + TrustBadgeBlock en/ja + RegionalContent en/ja + RushDeliveryBadge ja) */
 // specRows/metaRows/factory* 为结构值, 其余为字符串; 统一 any 以保持 ~30 处字符串查找可编译 (值全部为本表字面量)
@@ -308,6 +318,7 @@ export function ProductPageV9({
   const waUrl = buildWhatsAppUrl(waTemplate);
   const quoteUrl = `${localePrefix}/quote/`;
   const rushUrl = `${localePrefix}/services/rush-printing-delivery/`;
+  const splitHubLink = locale === 'zh-hk' ? ZH_HK_SPLIT_HUB_LINKS[product.slug] : undefined;
 
   /* 產品詳情: longDescription 按 <h3> 切分為手風琴（內容逐字節不變）
      修訂輪4 渲染層定向 transform（數據層凍結不動, 僅 v9 門控頁生效, 唐總指令）:
@@ -518,6 +529,15 @@ export function ProductPageV9({
                 數碼急件線最快即日，截單時效與附加費以報價確認；157-200g 銅版／相紙，
                 PP 護膜、泡沫板裱貼、穿繩可選；A1 加大版同線供應。
               </p>
+            </div>
+          )}
+
+          {splitHubLink && (
+            <div className="mt-3 text-[14.5px] leading-[1.7] text-[#475467]" data-split-hub-link={product.slug}>
+              <span>需要比較同類方案？</span>{' '}
+              <a href={splitHubLink.href} className="font-semibold text-[#1D4ED8] underline underline-offset-2">
+                {splitHubLink.label} →
+              </a>
             </div>
           )}
 

@@ -167,3 +167,14 @@ SKU SEO 只改 `zprintpro-sku-seo-data.csv` 后运行 `scripts/csv-to-sku-seo.mj
 6. **不得自批**：账本里的 `approval_gate` 是外部拍板记录。执行层**只能**把 `PROPOSED → APPROVED` 之外的字段填实；`APPROVED` 只能由 K3 拍板后由有权限的人写入。把 `HOLD/MEASURE` 直接改 `SCALE` 视为伪造学习结论。
 7. **无 online_verify 不进学习**：部署但未做线上核验的项停留 `DEPLOYED`；进入 `learning-candidates.jsonl` 仍需 §7.4 的四件齐。
 8. **数据供给阻断时**：`data_supply.status != OK` 时，所有复测项写 `BLOCKED` + `data_supply` 原因与 K3 动作，**不得用旧档重算冒充当日读数**（§0.23 红线）。
+
+## 九、query×page 转化主承接闭环（2026-12-08 起，四条车道共同执行）
+
+> 目标不是“所有词只能 PDP”，而是每个带钱词只有一个可直接询价／WhatsApp／邮件联系的主转化 URL；Blog 只作决策支持。本节优先于各 prompt 中与之冲突的旧选题顺序。
+
+1. **先跑联合档，再派内容卡**：daily 与 k3 每轮执行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28`；weekly／Blog 开工时若当日 manifest 缺失或 `status!=OK`，先执行同一命令一次。随后读取当日 `docs/assets/<YYYY-MM-DD>/gsc-query-page-manifest.json`、`gsc-query-page-28d.csv`、`slot-audit-28d.json` 与 `slot-audit-digest.md`。脚本失败、无凭据或空响应写 `BLOCKED_DATA_SUPPLY`，不得用旧日期文件冒充本轮。
+2. **每轮留机器证据**：报告记录实际请求窗口起止、运行日、CSV sha256、行数、distinct queries、点击／展示与 `coverage_status`。query×page API 是联合维度子集，不等于 property 总量；没有同窗 property 总数就写 `COVERAGE_NOT_COMPARABLE`，不得编覆盖率，也不得把 Excel 独立 query/page sheet 拼成联合关系。
+3. **先形成映射再动手**：每个候选必须写 `keyword → actual top URL → intended conversion URL → verdict → bounded action`。固定主承接：海報→`/zh-hk/category/posters/`；貼紙→`/zh-hk/category/stickers/`；月曆→`/zh-hk/category/calendars/`；包裝／禮盒→`/zh-hk/category/packaging/`；印書／書籍印刷／書刊印刷→`/zh-hk/category/books/`；即日印刷→`/zh-hk/services/rush-printing-delivery/`，`/zh-hk/product/same-day-flyers/` 保留下单路径。
+4. **按 verdict 分工**：`INTENDED_HOLDS` 不重写；`SPLIT` 只做已拍板 PDP→hub 的自然回链与分工提示；`BLOG_SWALLOWS` 先强主转化页并补 Blog 首屏／文末精准锚，主转化页上线满 7 天且已有拍板后才削 Blog 标题钩子；`INTENDED_ABSENT` 先核页面可索引与真实内容；`NO_DATA` 只记缺行，不等于零需求。禁止因多 URL 直接删页、canonical、301、noindex 或新建近义 Blog。
+5. **车道耦合而非重复生产**：daily 每轮最多一个已批准转化页小批；Blog 只补决策证据和指向主转化页的锚；weekly 用同词、同 URL、同聚合范围复测并最多提一个 CTR 变量；k3 独立线上复验，不改 src。任何车道不得把其他车道的交付重写一遍。
+6. **完成判据**：报告必须分别列真实 src／脚本 diff、commit、Cloudflare 部署与线上 URL 探针；只有报告或本地文件不算上线。`BLOG_SWALLOWS 12→≤3、INTENDED_HOLDS 18→≥26` 是以 2026-12-07 为基线的管理目标，不是当前结果，也不构成排名首页承诺。
