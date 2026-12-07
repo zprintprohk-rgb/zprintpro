@@ -645,7 +645,11 @@
    "id": "EXP-1130-G1-DESIGN-FILE-SPECS",
    "cluster": "design-file-specs",
    "locale": "zh-hk",
-   "words": ["印刷文件規範", "出血", "300dpi"],
+   "words": [
+    "印刷文件規範",
+    "出血",
+    "300dpi"
+   ],
    "baseline": {
     "imp": 685,
     "clk": 0,
@@ -680,69 +684,76 @@
    },
    "verdict": "DEPLOYED",
    "owner_lane": "ZP-weekly-meta",
-   "do_not_touch": ["H1 之外的正文", "en/ja 同 slug", "canonical", "slug"],
-   "confounders": ["同窗口 P0-5/Q22 多批上线（价格/MOQ/交期/首页 chrome）；本页正文未被同批修改，但全站 CTR 受 SERP 整体影响，归因只到本页 title/desc"],
+   "do_not_touch": [
+    "H1 之外的正文",
+    "en/ja 同 slug",
+    "canonical",
+    "slug"
+   ],
+   "confounders": [
+    "同窗口 P0-5/Q22 多批上线（价格/MOQ/交期/首页 chrome）；本页正文未被同批修改，但全站 CTR 受 SERP 整体影响，归因只到本页 title/desc"
+   ],
    "created_at": "2026-11-30T12:20:00+08:00"
   },
-    {
-      "id": "EXP-1206-CATALOG-EN-SUPPLIER",
-      "cluster": "catalog-en",
-      "locale": "en",
-      "words": [
-        "china catalog printing",
-        "catalogue printing china",
-        "catalog printing china"
-      ],
-      "baseline": {
-        "imp": 354,
-        "clk": 0,
-        "pos": 23.9,
-        "data_day": "2026-11-26",
-        "scope": "page-level, all 67 query rows on /en/blog/catalog-printing-china-supplier-guide/, 28d window 2026-10-30..2026-11-26",
-        "source": "GSC数据/gsc-query-page-28d-freshest-api-2026-11-26.csv"
-      },
-      "change": {
-        "commit": "48664710",
-        "date": "2026-12-06",
-        "what": "Deep revive: supplier audit (10 questions), page-count x binding table, prepress checklist, proof/QC gates, rework-cause table, production-vs-freight split, neutral REACH/FDA note; removed unsourced discount tiers, 128gsm stock, fabricated buyer cases and reprint promises"
-      },
-      "approval_gate": "重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md §8 assigns this page the supplier-selection upgrade; truth limited to products.ts BK-001 + CT-20261113-D1-D6 D4/D6",
-      "production_deploy": {
-        "commit": "48664710",
-        "pushed_at": "2026-12-06 09:21 +08",
-        "remote_head": "48664710",
-        "online_verify": "PASS: HTTP 200, title/H1/description/canonical, Article+FAQPage+BreadcrumbList+HowTo in generated region, 6 FAQ questions, new assets live, old 15-30%/128gsm 0 hits"
-      },
-      "online_verify": {
-        "checked_at": "2026-12-06 09:43 +08",
-        "url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
-        "status": 200,
-        "evidence": ".hermes/logs/2026-12-06-ZP-blog-deepfix-live-evidence.json + .hermes/logs/2026-12-06-ZP-blog-deepfix.md §5"
-      },
-      "retest": {
-        "first": "2026-12-13",
-        "decision_grade_by": "2027-01-03",
-        "windows": [
-          "7d",
-          "14d",
-          "28d"
-        ],
-        "note": "same query x same page, 28d aggregation; 7d technical only, 14d direction, 28d decision"
-      },
-      "verdict": "MEASURE",
-      "owner_lane": "ZP-blog-deepfix",
-      "do_not_touch": [
-        "title (changed this round, frozen until the 7d read)",
-        "canonical",
-        "301",
-        "zh-hk/ja versions of the same slug"
-      ],
-      "confounders": [
-        "same commit changes title/description (snippet variable) together with body, so 7d cannot separate the effects",
-        "latest available 28d GSC data day is 2026-11-26, 10 days before deploy"
-      ]
-    }
-  ],
+  {
+   "id": "EXP-1206-CATALOG-EN-SUPPLIER",
+   "cluster": "catalog-en",
+   "locale": "en",
+   "words": [
+    "china catalog printing",
+    "catalogue printing china",
+    "catalog printing china"
+   ],
+   "baseline": {
+    "imp": 354,
+    "clk": 0,
+    "pos": 23.9,
+    "data_day": "2026-11-26",
+    "scope": "page-level, all 67 query rows on /en/blog/catalog-printing-china-supplier-guide/, 28d window 2026-10-30..2026-11-26",
+    "source": "GSC数据/gsc-query-page-28d-freshest-api-2026-11-26.csv"
+   },
+   "change": {
+    "commit": "48664710",
+    "date": "2026-12-06",
+    "what": "Deep revive: supplier audit (10 questions), page-count x binding table, prepress checklist, proof/QC gates, rework-cause table, production-vs-freight split, neutral REACH/FDA note; removed unsourced discount tiers, 128gsm stock, fabricated buyer cases and reprint promises"
+   },
+   "approval_gate": "重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md §8 assigns this page the supplier-selection upgrade; truth limited to products.ts BK-001 + CT-20261113-D1-D6 D4/D6",
+   "production_deploy": {
+    "commit": "48664710",
+    "pushed_at": "2026-12-06 09:21 +08",
+    "remote_head": "48664710",
+    "online_verify": "PASS: HTTP 200, title/H1/description/canonical, Article+FAQPage+BreadcrumbList+HowTo in generated region, 6 FAQ questions, new assets live, old 15-30%/128gsm 0 hits"
+   },
+   "online_verify": {
+    "checked_at": "2026-12-06 09:43 +08",
+    "url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+    "status": 200,
+    "evidence": ".hermes/logs/2026-12-06-ZP-blog-deepfix-live-evidence.json + .hermes/logs/2026-12-06-ZP-blog-deepfix.md §5"
+   },
+   "retest": {
+    "first": "2026-12-13",
+    "decision_grade_by": "2027-01-03",
+    "windows": [
+     "7d",
+     "14d",
+     "28d"
+    ],
+    "note": "same query x same page, 28d aggregation; 7d technical only, 14d direction, 28d decision"
+   },
+   "verdict": "MEASURE",
+   "owner_lane": "ZP-blog-deepfix",
+   "do_not_touch": [
+    "title (changed this round, frozen until the 7d read)",
+    "canonical",
+    "301",
+    "zh-hk/ja versions of the same slug"
+   ],
+   "confounders": [
+    "same commit changes title/description (snippet variable) together with body, so 7d cannot separate the effects",
+    "latest available 28d GSC data day is 2026-11-26, 10 days before deploy"
+   ]
+  }
+ ],
  "retest_gate_2026_11_14": {
   "attempted_at": "2026-11-14T20:13:00+08:00",
   "owner_lane": "ZP-gsc-feedback",
@@ -881,8 +892,8 @@
   "next_check": "first export with data day >= 2026-11-14 (C1) or >= 2026-11-16 (C2); 2026-11-21 share check; 2026-12-04 28d business read"
  },
  "data_supply": {
-  "status": "BROKEN_DAY6",
-  "latest_xlsx": "2026-11-07（24h/7d/28d；缺 3mo）",
+  "status": "OK_2026_12_06_EXPORT_FRESH",
+  "latest_xlsx": "2026-12-06（24h/7d/28d × 三站汇总 + 香港/美国/日本 关键词/网页 = 21 份；window 24h 12-05..12-06、7d 11-28..12-04、28d 11-07..12-04）",
   "latest_api": "end1105（数据日 2026-11-04）",
   "detector_latest": "2026-11-03（123.7% 官方值）",
   "index_json": "lastBuild 2026-11-05 / latestFreshData 2026-11-03（未收录 11-07 批，A47）",
@@ -900,8 +911,10 @@
    "EXP-STICKER-THIRD-WINDOW",
    "GEO S1 复测（11-10）"
   ],
-  "updated_at": "2026-11-19T23:25:00+08:00",
-  "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。"
+  "updated_at": "2026-12-06T20:52:39+08:00",
+  "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。",
+  "query_page_join": "ABSENT_2026_12_06（关键词与网页分表不能还原 query×page）",
+  "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。"
  },
  "scheduler_truth": {
   "checked_at": "2026-11-10 01:29",
@@ -981,8 +994,33 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-05T18:45:00+08:00",
+ "updated_at": "2026-12-06T20:52:39+08:00",
  "update_log": [
+  {
+   "at": "2026-12-06T20:52:39+08:00",
+   "by": "ZP-daily-content reminder session (no natural 2026-12-06 run; manual preflight BLOCKED; evidence only, 0 src)",
+   "summary": "2026-12-06 首份新 GSC 三窗已到位并双方法复算通过（图表行 vs 国家/设备；7d 文件 = 28d 图表末 7 行：135/9,740/1.386%/19.8065）。24h 16/1,211/1.3212%/22.6448（仅预警，窗口 12-05..12-06 超出 28d 终点 12-04）；7d 135/9,740/1.3860%/19.8065；28d 542/36,379/1.4899%/19.5437。带钱词 95 词/77 可见行重分层：G1 17 行 359imp/5clk（11-28 为 24/707/8）、G2 12 行 532/1、G3 9 行 465/1、G4 39 行 3,856/3、缺行 18=NO_VISIBLE_QUERY_ROW_NOT_ZERO；同一脚本回算 11-28 档精确复现 12-04/12-05 已发布分层（G1 24/707/8、G2 8/363/2、G3 13/927/4、G4 32/2,619/2）→ 方法与阈值验证通过。G1 内部 267imp（13 词）零点击、仅 92imp（4 词）贡献 5 点击；G1→G2 7 词、G3→G4 6 词、书籍印刷 7.60→无行（记缺行不记改善）。READY 3 张仍 0 可消费（approval_gate_satisfied 0 命中；9 条 ALLOWED_PATHS 0/9；k3-review BLOCKED）；本轮 0 src。判决窗：7d 100% 变更后仅方向；28d 账本 dilution_table 无 12-06 行 → BACKGROUND_ONLY，不改任何 experiment verdict。运行面：lane-status 明列 ZP-daily-content 2026-12-06 -> MISSING；wrapper 无 12-06 run start；手工 preflight 因 process env 缺 DEEPSEEK_API_KEY（Machine 域 PRESENT，len 35）判 blocked，锁未取得、key 未消费。",
+   "evidence": [
+    ".hermes/logs/2026-12-06-ZP-daily-content.md",
+    ".hermes/logs/2026-12-06-ZP-daily-content-evidence.json",
+    ".hermes/logs/gsc-2026-12-06-recount.json",
+    ".hermes/logs/gsc-2026-12-06-money-word-layers.csv",
+    "GSC数据/*2026-12-06.xlsx (21 files)",
+    ".hermes/logs/lane-status.json (2026-12-06T12:50:52Z; daily 12-06 MISSING)",
+    ".hermes/logs/cron-ZP-daily-content.log (last run 2026-12-05 18:21:28)",
+    ".hermes/logs/2026-12-06-ZP-k3-review.md (BLOCKED)",
+    ".hermes/logs/2026-12-06-p0-gsc-supply-reconciliation.md (query×page join not supplied)",
+    "scripts/lane-git-commit.py L47-58"
+   ],
+   "data_source": "GSC 2026-12-06 21 份 XLSX 图表 sheet 权威 + 国家/设备 sheet 双方法 + 28d 图表末 7 行跨文件复核；strategy-task-queue.json；lane-status.json；wrapper 日志；k3-review 12-06；p0 reconciliation 12-06",
+   "calibrated_at": "2026-12-06T20:52:39+08:00",
+   "propose_only": [
+    "G1 保护：a1 印刷 即日（45imp/2clk/5.67）、海報印刷即日（30/1/9.53）、畢業紀念冊香港（13/1/3.85）、a2 海報 印刷 一 張 價格（4/1/1.25）本轮不动。",
+    "G2 主 URL 决策候选：食品包裝印刷 209imp@11.44/0clk、doujinshi printing 65@11.45、即日急件 46@11.80、防水ステッカー 39@11.79、ステッカー印刷 小ロット 32@14.81；需完整 query×page join + K3/owner 决策后才可动。",
+    "G4 深位 39 行/3,856imp/3clk（貼紙印刷 289、月曆印刷 272、海報印刷 249、紙袋印刷 216）是交易页竞争力问题，不是 blog 篇数问题。",
+    "7d 100% 窗只作方向；28d 在 window_math 无 12-06 行前保持 BACKGROUND_ONLY，不发行 SCALE/HOLD/FIX/STOP。"
+   ]
+  },
   {
    "at": "2026-12-05T18:45:00+08:00",
    "by": "ZP-daily-content duplicate reminder delivery (post-run; no preflight, no lock, read-only verification)",

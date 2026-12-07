@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-06",
+ "lane": "ZP-k3-review",
+ "verdict": "BLOCKED",
+ "generated_at": "2026-12-06T12:27+08:00",
+ "blocked_reasons": [
+  "k3 natural round missing 4 days (12-03/12-04/12-05/12-06); scheduler Last 2026-12-05 15:57:03 Result 2147946720 (refused), no wrapper/bus record.",
+  "No 2026-12-04/12-05/12-06 GSC export; latest 2026-11-28 (data day 11-25); 28d 82.1% gate unreadable for 7 days.",
+  "Host whitelist still missing 9 paths; paper-bags body / T2 / T3 / payment cannot land.",
+  "DSH catch-up reports for 12-04/12-05 k3 had no preflight/lock/bus; only the daily 12-05 push committed them."
+ ],
+ "system_partially_alive": {
+  "daily_12_05": {
+   "run_id": "ZP-daily-content-20261205T182128-33388",
+   "trigger": "schtasks",
+   "dsh_exit": 0,
+   "wrapper_exit": 0,
+   "verdict": "PARTIAL",
+   "pushed": true,
+   "head": "fdd6eed3",
+   "report": ".hermes/logs/2026-12-05-ZP-daily-content.md",
+   "src_writes": 0
+  },
+  "blog_12_06": {
+   "run": "2026-12-06 09:21",
+   "verdict": "PARTIAL",
+   "pushed": true,
+   "head": "49fe8ccc",
+   "report": ".hermes/logs/2026-12-06-ZP-blog-deepfix.md",
+   "ledger": "EXP-1206-CATALOG-EN-SUPPLIER (MEASURE)"
+  }
+ },
+ "k3_scheduler": {
+  "last": "2026-12-05 15:57:03",
+  "last_result": 2147946720,
+  "next": "2026-12-06 12:05",
+  "result_meaning": "0x800710E0 = refused / operator or administrator refused the request; not a dsh quota code",
+  "wrapper_12_05": "none (last wrapper run start = 2026-12-02 12:05:16, QUOTA)",
+  "wrapper_12_06": "none by 12:27",
+  "manual_12_05_report": ".hermes/logs/2026-12-05-ZP-k3-review.md (DSH 15:51, committed via fdd6eed3)"
+ },
+ "weekly_scheduler": {
+  "last": "2026-12-04 19:53:03",
+  "last_result": 2147946720,
+  "next": "2026-12-11 19:23",
+  "report_12_04": ".hermes/logs/2026-12-04-ZP-weekly-meta.md (PARTIAL, all HOLD)"
+ },
+ "gsc": {
+  "latest_export": "2026-11-28",
+  "latest_data_day_28d": "2026-11-25",
+  "no_export_after": "2026-11-28 (checked through 2026-12-06)",
+  "staleness_days": 8,
+  "gate": "2026-12-04 28d 82.1%",
+  "gate_readable": false,
+  "weekly_12_04": "all HOLD (no new window)",
+  "next_gate": "2026-12-11 weekly if data day >= 12-01"
+ },
+ "whitelist": {
+  "file": "scripts/lane-git-commit.py",
+  "count": 9,
+  "checked_at": "2026-12-06 12:27",
+  "fifth_check": false,
+  "paths": [
+   "src/data/category-seo-content.ts",
+   "src/data/category-conversion-blocks.ts",
+   "src/data/product-faqs.ts",
+   "src/data/products-content.ts",
+   "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+   "src/components/category/CategorySidebar.tsx",
+   "src/components/home/HotProducts.tsx",
+   "src/components/WhatsAppFloat.tsx",
+   "src/app/[locale]/payment-methods/page.tsx"
+  ],
+  "fifth_day_unresolved": true
+ },
+ "ledger": {
+  "experiments": 23,
+  "updated_at": "2026-12-05T18:45:00+08:00",
+  "latest": "EXP-1206-CATALOG-EN-SUPPLIER (MEASURE, blog lane)",
+  "anomaly": "updated_at not advanced by the 2026-12-06 blog write (49fe8ccc); experiments grew 22->23",
+  "this_lane_write": false
+ },
+ "next_tasks": [
+  "ops-20261207-fix-k3-weekly-trigger (K3-admin)",
+  "k3-20261207-export-gsc-12-04-12-05 (K3)",
+  "host-20261207-whitelist-9-paths (K3-admin)"
+ ]
+}

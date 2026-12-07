@@ -1,0 +1,1781 @@
+{
+  "audit_date": "2026-12-06",
+  "status": "FRESH_GSC_OK_BUT_CURRENT_QUERY_PAGE_JOIN_NOT_SUPPLIED",
+  "expected_new_workbooks": 21,
+  "parsed_new_workbooks": 21,
+  "extra_same_day_workbooks": [],
+  "all_dual_method_match": true,
+  "all_market_query_page_chart_pairs_match": true,
+  "workbook_audits": {
+    "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "31a8626638536d8ab4dca3e02bc67673d39277b66aacc85b329544a823ae9638",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 16.0,
+        "impressions": 1211.0,
+        "ctr": 0.013212221304706853,
+        "position_impression_weighted": 22.64483897605285,
+        "position_denominator_impressions": 1211.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 16.0,
+        "impressions": 1211.0,
+        "ctr": 0.013212221304706853,
+        "position_impression_weighted": 22.64483897605285,
+        "position_denominator_impressions": 1211.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 271,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 1.0,
+          "impressions": 599.0,
+          "ctr": 0.001669449081803005,
+          "position_impression_weighted": 31.30045075125209,
+          "position_denominator_impressions": 599.0
+        },
+        "click_coverage_vs_chart": 0.0625,
+        "impression_coverage_vs_chart": 0.49463253509496286,
+        "chart_minus_visible_clicks": 15.0,
+        "chart_minus_visible_impressions": 612.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      },
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 271,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 16.0,
+          "impressions": 1377.0,
+          "ctr": 0.011619462599854757,
+          "position_impression_weighted": 24.789491648511255,
+          "position_denominator_impressions": 1377.0
+        },
+        "click_coverage_vs_chart": 1.0,
+        "impression_coverage_vs_chart": 1.1370767960363337,
+        "chart_minus_visible_clicks": 0.0,
+        "chart_minus_visible_impressions": -166.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "5e93f85295cb5c010918938db6665077d628242de81609282f7882c53fa25172",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 542.0,
+        "impressions": 36379.0,
+        "ctr": 0.014898705297012012,
+        "position_impression_weighted": 19.543714780505237,
+        "position_denominator_impressions": 36379.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 542.0,
+        "impressions": 36379.0,
+        "ctr": 0.014898705297012012,
+        "position_impression_weighted": 19.543714780505237,
+        "position_denominator_impressions": 36379.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 1000,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 70.0,
+          "impressions": 15971.0,
+          "ctr": 0.004382944086156158,
+          "position_impression_weighted": 30.611314257090978,
+          "position_denominator_impressions": 15971.0
+        },
+        "click_coverage_vs_chart": 0.12915129151291513,
+        "impression_coverage_vs_chart": 0.4390170153110311,
+        "chart_minus_visible_clicks": 472.0,
+        "chart_minus_visible_impressions": 20408.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      },
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 601,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 554.0,
+          "impressions": 41748.0,
+          "ctr": 0.013270096771102807,
+          "position_impression_weighted": 21.109322123215485,
+          "position_denominator_impressions": 41748.0
+        },
+        "click_coverage_vs_chart": 1.022140221402214,
+        "impression_coverage_vs_chart": 1.1475851452761208,
+        "chart_minus_visible_clicks": -12.0,
+        "chart_minus_visible_impressions": -5369.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "cb1a1119d79d24e095b392e02aff8f5e157795ea82b4a99aa3c1ae621925dbb6",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 135.0,
+        "impressions": 9740.0,
+        "ctr": 0.013860369609856264,
+        "position_impression_weighted": 19.80650924024641,
+        "position_denominator_impressions": 9740.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 135.0,
+        "impressions": 9740.0,
+        "ctr": 0.013860369609856264,
+        "position_impression_weighted": 19.80650924024641,
+        "position_denominator_impressions": 9740.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 968,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 21.0,
+          "impressions": 4376.0,
+          "ctr": 0.0047989031078610606,
+          "position_impression_weighted": 30.55401736745887,
+          "position_denominator_impressions": 4376.0
+        },
+        "click_coverage_vs_chart": 0.15555555555555556,
+        "impression_coverage_vs_chart": 0.4492813141683778,
+        "chart_minus_visible_clicks": 114.0,
+        "chart_minus_visible_impressions": 5364.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      },
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 501,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 139.0,
+          "impressions": 10845.0,
+          "ctr": 0.012816966343937298,
+          "position_impression_weighted": 20.836669432918395,
+          "position_denominator_impressions": 10845.0
+        },
+        "click_coverage_vs_chart": 1.0296296296296297,
+        "impression_coverage_vs_chart": 1.1134496919917864,
+        "chart_minus_visible_clicks": -4.0,
+        "chart_minus_visible_impressions": -1105.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "日本24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\日本24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "508d5236af321f2cd798fafd742d1645cc5972f7dc80f13c9734960f8f5b58a1",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 156.0,
+        "ctr": 0.02564102564102564,
+        "position_impression_weighted": 25.306410256410256,
+        "position_denominator_impressions": 156.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 156.0,
+        "ctr": 0.02564102564102564,
+        "position_impression_weighted": 25.306410256410256,
+        "position_denominator_impressions": 156.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 60,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 1.0,
+          "impressions": 88.0,
+          "ctr": 0.011363636363636364,
+          "position_impression_weighted": 35.82943181818182,
+          "position_denominator_impressions": 88.0
+        },
+        "click_coverage_vs_chart": 0.25,
+        "impression_coverage_vs_chart": 0.5641025641025641,
+        "chart_minus_visible_clicks": 3.0,
+        "chart_minus_visible_impressions": 68.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "日本24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\日本24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "a3e01e0a3f11ed7a020a5d312d744f4820ddfbfc47d93954411f177de3e8316d",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 156.0,
+        "ctr": 0.02564102564102564,
+        "position_impression_weighted": 25.306410256410256,
+        "position_denominator_impressions": 156.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 156.0,
+        "ctr": 0.02564102564102564,
+        "position_impression_weighted": 25.306410256410256,
+        "position_denominator_impressions": 156.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 34,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 1.0,
+          "impressions": 90.0,
+          "ctr": 0.011111111111111112,
+          "position_impression_weighted": 35.53288888888889,
+          "position_denominator_impressions": 90.0
+        },
+        "click_coverage_vs_chart": 0.25,
+        "impression_coverage_vs_chart": 0.5769230769230769,
+        "chart_minus_visible_clicks": 3.0,
+        "chart_minus_visible_impressions": 66.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "f4b0774e64409c4a01ad8a6f42b07baeab751fbfc8d5590dfa876287025d389c",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 41.0,
+        "impressions": 4807.0,
+        "ctr": 0.008529228208862077,
+        "position_impression_weighted": 22.573829831495733,
+        "position_denominator_impressions": 4807.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 41.0,
+        "impressions": 4807.0,
+        "ctr": 0.008529228208862077,
+        "position_impression_weighted": 22.573829831495733,
+        "position_denominator_impressions": 4807.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 440,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 4.0,
+          "impressions": 2758.0,
+          "ctr": 0.0014503263234227702,
+          "position_impression_weighted": 33.20348803480783,
+          "position_denominator_impressions": 2758.0
+        },
+        "click_coverage_vs_chart": 0.0975609756097561,
+        "impression_coverage_vs_chart": 0.5737466195132099,
+        "chart_minus_visible_clicks": 37.0,
+        "chart_minus_visible_impressions": 2049.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "9947a1782db2c9b0304cba96a77c6ccfe764a986ca1b10623efa55b860d46f32",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 41.0,
+        "impressions": 4807.0,
+        "ctr": 0.008529228208862077,
+        "position_impression_weighted": 22.573829831495733,
+        "position_denominator_impressions": 4807.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 41.0,
+        "impressions": 4807.0,
+        "ctr": 0.008529228208862077,
+        "position_impression_weighted": 22.573829831495733,
+        "position_denominator_impressions": 4807.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 83,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 4.0,
+          "impressions": 2813.0,
+          "ctr": 0.0014219694276573053,
+          "position_impression_weighted": 33.45148240312833,
+          "position_denominator_impressions": 2813.0
+        },
+        "click_coverage_vs_chart": 0.0975609756097561,
+        "impression_coverage_vs_chart": 0.5851882671104639,
+        "chart_minus_visible_clicks": 37.0,
+        "chart_minus_visible_impressions": 1994.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "日本7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\日本7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "4eca74209ba1e42794dc277c6ba475df3d257c5e06d735f28e9052539fed11f2",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 8.0,
+        "impressions": 1245.0,
+        "ctr": 0.00642570281124498,
+        "position_impression_weighted": 21.406265060240962,
+        "position_denominator_impressions": 1245.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 8.0,
+        "impressions": 1245.0,
+        "ctr": 0.00642570281124498,
+        "position_impression_weighted": 21.406265060240962,
+        "position_denominator_impressions": 1245.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 242,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 2.0,
+          "impressions": 668.0,
+          "ctr": 0.0029940119760479044,
+          "position_impression_weighted": 33.159056886227546,
+          "position_denominator_impressions": 668.0
+        },
+        "click_coverage_vs_chart": 0.25,
+        "impression_coverage_vs_chart": 0.5365461847389559,
+        "chart_minus_visible_clicks": 6.0,
+        "chart_minus_visible_impressions": 577.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "日本7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\日本7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "3452df754a85fbb16267ee16a5de027c225d5d1def01893fcab95679b6bdb1b1",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 8.0,
+        "impressions": 1245.0,
+        "ctr": 0.00642570281124498,
+        "position_impression_weighted": 21.406265060240962,
+        "position_denominator_impressions": 1245.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 8.0,
+        "impressions": 1245.0,
+        "ctr": 0.00642570281124498,
+        "position_impression_weighted": 21.406265060240962,
+        "position_denominator_impressions": 1245.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 57,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 2.0,
+          "impressions": 670.0,
+          "ctr": 0.0029850746268656717,
+          "position_impression_weighted": 33.16961194029851,
+          "position_denominator_impressions": 670.0
+        },
+        "click_coverage_vs_chart": 0.25,
+        "impression_coverage_vs_chart": 0.5381526104417671,
+        "chart_minus_visible_clicks": 6.0,
+        "chart_minus_visible_impressions": 575.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "美国24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\美国24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "05839b646441edf044faac3b12233a0ec282a195fe17c5042a99a2d2bed21323",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 0,
+        "impressions": 115.0,
+        "ctr": 0.0,
+        "position_impression_weighted": 15.369565217391305,
+        "position_denominator_impressions": 115.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 0,
+        "impressions": 115.0,
+        "ctr": 0.0,
+        "position_impression_weighted": 15.369565217391305,
+        "position_denominator_impressions": 115.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 31,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 0,
+          "impressions": 58.0,
+          "ctr": 0.0,
+          "position_impression_weighted": 22.447758620689655,
+          "position_denominator_impressions": 58.0
+        },
+        "click_coverage_vs_chart": null,
+        "impression_coverage_vs_chart": 0.5043478260869565,
+        "chart_minus_visible_clicks": 0,
+        "chart_minus_visible_impressions": 57.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "美国24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\美国24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "5ff448288bfa45cf3da7ab28378353e30901a667750539b9d9cee8738b5c4395",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 0,
+        "impressions": 115.0,
+        "ctr": 0.0,
+        "position_impression_weighted": 15.369565217391305,
+        "position_denominator_impressions": 115.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 0,
+        "impressions": 115.0,
+        "ctr": 0.0,
+        "position_impression_weighted": 15.369565217391305,
+        "position_denominator_impressions": 115.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 14,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 0,
+          "impressions": 58.0,
+          "ctr": 0.0,
+          "position_impression_weighted": 22.448620689655172,
+          "position_denominator_impressions": 58.0
+        },
+        "click_coverage_vs_chart": null,
+        "impression_coverage_vs_chart": 0.5043478260869565,
+        "chart_minus_visible_clicks": 0,
+        "chart_minus_visible_impressions": 57.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "50b0c0c442d387fd38ceaf23e41caa938e58e52cba1cb8a8be56ee06b31c01c8",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 24.0,
+        "impressions": 6144.0,
+        "ctr": 0.00390625,
+        "position_impression_weighted": 29.774576822916668,
+        "position_denominator_impressions": 6144.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 24.0,
+        "impressions": 6144.0,
+        "ctr": 0.00390625,
+        "position_impression_weighted": 29.774576822916668,
+        "position_denominator_impressions": 6144.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 713,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 3.0,
+          "impressions": 3405.0,
+          "ctr": 0.000881057268722467,
+          "position_impression_weighted": 41.47317767988253,
+          "position_denominator_impressions": 3405.0
+        },
+        "click_coverage_vs_chart": 0.125,
+        "impression_coverage_vs_chart": 0.55419921875,
+        "chart_minus_visible_clicks": 21.0,
+        "chart_minus_visible_impressions": 2739.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "25bdd2ffcab5cd601980ef9a87707809264fa01d0e93ee87ebad03bcf647acf6",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 24.0,
+        "impressions": 6144.0,
+        "ctr": 0.00390625,
+        "position_impression_weighted": 29.774576822916668,
+        "position_denominator_impressions": 6144.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 24.0,
+        "impressions": 6144.0,
+        "ctr": 0.00390625,
+        "position_impression_weighted": 29.774576822916668,
+        "position_denominator_impressions": 6144.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 104,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 3.0,
+          "impressions": 3462.0,
+          "ctr": 0.0008665511265164644,
+          "position_impression_weighted": 41.40931831311381,
+          "position_denominator_impressions": 3462.0
+        },
+        "click_coverage_vs_chart": 0.125,
+        "impression_coverage_vs_chart": 0.5634765625,
+        "chart_minus_visible_clicks": 21.0,
+        "chart_minus_visible_impressions": 2682.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "美国7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\美国7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "a0ac96ca3c13f8a099969686e89e76394260046da11029c7cb6969673fea3650",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 1098.0,
+        "ctr": 0.0036429872495446266,
+        "position_impression_weighted": 17.419945355191256,
+        "position_denominator_impressions": 1098.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 1098.0,
+        "ctr": 0.0036429872495446266,
+        "position_impression_weighted": 17.419945355191256,
+        "position_denominator_impressions": 1098.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 202,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 1.0,
+          "impressions": 494.0,
+          "ctr": 0.0020242914979757085,
+          "position_impression_weighted": 28.325809716599192,
+          "position_denominator_impressions": 494.0
+        },
+        "click_coverage_vs_chart": 0.25,
+        "impression_coverage_vs_chart": 0.44990892531876137,
+        "chart_minus_visible_clicks": 3.0,
+        "chart_minus_visible_impressions": 604.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "美国7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\美国7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "4885437c0cae60a5033c91da8b1c0e058ca0c910e5ec8dd0ea5d73a0bc98b8c4",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 1098.0,
+        "ctr": 0.0036429872495446266,
+        "position_impression_weighted": 17.419945355191256,
+        "position_denominator_impressions": 1098.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 4.0,
+        "impressions": 1098.0,
+        "ctr": 0.0036429872495446266,
+        "position_impression_weighted": 17.419945355191256,
+        "position_denominator_impressions": 1098.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 66,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 1.0,
+          "impressions": 504.0,
+          "ctr": 0.001984126984126984,
+          "position_impression_weighted": 28.36452380952381,
+          "position_denominator_impressions": 504.0
+        },
+        "click_coverage_vs_chart": 0.25,
+        "impression_coverage_vs_chart": 0.45901639344262296,
+        "chart_minus_visible_clicks": 3.0,
+        "chart_minus_visible_impressions": 594.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "香港24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\香港24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "ae2d447a982f6363a2f9977d469be46b6f8e7e3db8ad07b0024a83b819923144",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 10.0,
+        "impressions": 669.0,
+        "ctr": 0.014947683109118086,
+        "position_impression_weighted": 22.481464872944695,
+        "position_denominator_impressions": 669.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 10.0,
+        "impressions": 669.0,
+        "ctr": 0.014947683109118086,
+        "position_impression_weighted": 22.481464872944695,
+        "position_denominator_impressions": 669.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 140,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 0,
+          "impressions": 385.0,
+          "ctr": 0.0,
+          "position_impression_weighted": 33.95324675324675,
+          "position_denominator_impressions": 385.0
+        },
+        "click_coverage_vs_chart": 0.0,
+        "impression_coverage_vs_chart": 0.5754857997010463,
+        "chart_minus_visible_clicks": 10.0,
+        "chart_minus_visible_impressions": 284.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "香港24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\香港24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "ecaf489a8012de75bb1a4ba396679b84f3a999e3fcf3b20b763f7dc796158b70",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 24,
+      "data_window_start": "2026-12-05T12:00:00",
+      "data_window_end": "2026-12-06T11:00:00",
+      "chart_kpi": {
+        "clicks": 10.0,
+        "impressions": 669.0,
+        "ctr": 0.014947683109118086,
+        "position_impression_weighted": 22.481464872944695,
+        "position_denominator_impressions": 669.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 10.0,
+        "impressions": 669.0,
+        "ctr": 0.014947683109118086,
+        "position_impression_weighted": 22.481464872944695,
+        "position_denominator_impressions": 669.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 87,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 0,
+          "impressions": 491.0,
+          "ctr": 0.0,
+          "position_impression_weighted": 35.612932790224036,
+          "position_denominator_impressions": 491.0
+        },
+        "click_coverage_vs_chart": 0.0,
+        "impression_coverage_vs_chart": 0.7339312406576981,
+        "chart_minus_visible_clicks": 10.0,
+        "chart_minus_visible_impressions": 178.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "45685048b0a4a773f45ab2862f2e49de12b62c00970c39bf7452cd9d1feb9757",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 406.0,
+        "impressions": 18889.0,
+        "ctr": 0.0214939912118164,
+        "position_impression_weighted": 17.14299327651014,
+        "position_denominator_impressions": 18889.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 406.0,
+        "impressions": 18889.0,
+        "ctr": 0.0214939912118164,
+        "position_impression_weighted": 17.14299327651014,
+        "position_denominator_impressions": 18889.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 700,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 55.0,
+          "impressions": 9048.0,
+          "ctr": 0.00607869142351901,
+          "position_impression_weighted": 28.295019893899205,
+          "position_denominator_impressions": 9048.0
+        },
+        "click_coverage_vs_chart": 0.1354679802955665,
+        "impression_coverage_vs_chart": 0.47900894700619406,
+        "chart_minus_visible_clicks": 351.0,
+        "chart_minus_visible_impressions": 9841.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "06d35997378876f04c6dbaffa0d1a6eb56a60225092f4510b3a9b3377e0e064f",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 28,
+      "data_window_start": "2026-11-07",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 406.0,
+        "impressions": 18889.0,
+        "ctr": 0.0214939912118164,
+        "position_impression_weighted": 17.14299327651014,
+        "position_denominator_impressions": 18889.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 406.0,
+        "impressions": 18889.0,
+        "ctr": 0.0214939912118164,
+        "position_impression_weighted": 17.14299327651014,
+        "position_denominator_impressions": 18889.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 186,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 55.0,
+          "impressions": 12597.0,
+          "ctr": 0.004366118917202509,
+          "position_impression_weighted": 31.793288084464553,
+          "position_denominator_impressions": 12597.0
+        },
+        "click_coverage_vs_chart": 0.1354679802955665,
+        "impression_coverage_vs_chart": 0.6668960770818995,
+        "chart_minus_visible_clicks": 351.0,
+        "chart_minus_visible_impressions": 6292.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "香港7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\香港7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "5dad2932b6efc7bd21fd8ac51f0317fd43b4c29a6f59fe754199434190e8c8c4",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 108.0,
+        "impressions": 5320.0,
+        "ctr": 0.02030075187969925,
+        "position_impression_weighted": 19.67498120300752,
+        "position_denominator_impressions": 5320.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 108.0,
+        "impressions": 5320.0,
+        "ctr": 0.02030075187969925,
+        "position_impression_weighted": 19.67498120300752,
+        "position_denominator_impressions": 5320.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "query": {
+        "present": true,
+        "sheet": "查询数",
+        "visible_rows": 398,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 16.0,
+          "impressions": 2632.0,
+          "ctr": 0.0060790273556231,
+          "position_impression_weighted": 32.43571808510638,
+          "position_denominator_impressions": 2632.0
+        },
+        "click_coverage_vs_chart": 0.14814814814814814,
+        "impression_coverage_vs_chart": 0.49473684210526314,
+        "chart_minus_visible_clicks": 92.0,
+        "chart_minus_visible_impressions": 2688.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    },
+    "香港7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx": {
+      "path": "F:\\zprintpro-nextjs\\GSC数据\\香港7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "sha256": "4441afed374d328c850eff5a97735cf297f181ce8c79bfa7dc947fb5be1f01cd",
+      "sheetnames": [
+        "图表",
+        "查询数",
+        "网页",
+        "国家_地区",
+        "设备",
+        "搜索结果呈现",
+        "过滤器"
+      ],
+      "chart_sheet": "图表",
+      "chart_header_index_zero_based": 0,
+      "chart_row_count": 7,
+      "data_window_start": "2026-11-28",
+      "data_window_end": "2026-12-04",
+      "chart_kpi": {
+        "clicks": 108.0,
+        "impressions": 5320.0,
+        "ctr": 0.02030075187969925,
+        "position_impression_weighted": 19.67498120300752,
+        "position_denominator_impressions": 5320.0
+      },
+      "pandas_chart_kpi": {
+        "clicks": 108.0,
+        "impressions": 5320.0,
+        "ctr": 0.02030075187969925,
+        "position_impression_weighted": 19.67498120300752,
+        "position_denominator_impressions": 5320.0
+      },
+      "dual_method_match": true,
+      "mismatches": [],
+      "page": {
+        "present": true,
+        "sheet": "网页",
+        "visible_rows": 145,
+        "duplicate_key_rows": 0,
+        "visible_kpi": {
+          "clicks": 16.0,
+          "impressions": 3277.0,
+          "ctr": 0.004882514494964907,
+          "position_impression_weighted": 33.91228562709796,
+          "position_denominator_impressions": 3277.0
+        },
+        "click_coverage_vs_chart": 0.14814814814814814,
+        "impression_coverage_vs_chart": 0.6159774436090225,
+        "chart_minus_visible_clicks": 92.0,
+        "chart_minus_visible_impressions": 2043.0,
+        "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+      }
+    }
+  },
+  "market_keyword_page_chart_pair_checks": [
+    {
+      "market": "hk",
+      "window": "24h",
+      "query_file": "香港24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "香港24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "hk",
+      "window": "28d",
+      "query_file": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "hk",
+      "window": "7d",
+      "query_file": "香港7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "香港7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "ja",
+      "window": "24h",
+      "query_file": "日本24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "日本24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "ja",
+      "window": "28d",
+      "query_file": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "ja",
+      "window": "7d",
+      "query_file": "日本7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "日本7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "usa",
+      "window": "24h",
+      "query_file": "美国24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "美国24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "usa",
+      "window": "28d",
+      "query_file": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    },
+    {
+      "market": "usa",
+      "window": "7d",
+      "query_file": "美国7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "page_file": "美国7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "chart_totals_match": true,
+      "mismatches": []
+    }
+  ],
+  "summary_files": {
+    "24h": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "7d": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "28d": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx"
+  },
+  "market_files": {
+    "hk/24h/query": "香港24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "hk/24h/page": "香港24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "hk/7d/query": "香港7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "hk/7d/page": "香港7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "hk/28d/query": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "hk/28d/page": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "usa/24h/query": "美国24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "usa/24h/page": "美国24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "usa/7d/query": "美国7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "usa/7d/page": "美国7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "usa/28d/query": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "usa/28d/page": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "ja/24h/query": "日本24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "ja/24h/page": "日本24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "ja/7d/query": "日本7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "ja/7d/page": "日本7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "ja/28d/query": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "ja/28d/page": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx"
+  },
+  "latest_28d_summary": {
+    "path": "F:\\zprintpro-nextjs\\GSC数据\\28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sha256": "5e93f85295cb5c010918938db6665077d628242de81609282f7882c53fa25172",
+    "sheetnames": [
+      "图表",
+      "查询数",
+      "网页",
+      "国家_地区",
+      "设备",
+      "搜索结果呈现",
+      "过滤器"
+    ],
+    "chart_sheet": "图表",
+    "chart_header_index_zero_based": 0,
+    "chart_row_count": 28,
+    "data_window_start": "2026-11-07",
+    "data_window_end": "2026-12-04",
+    "chart_kpi": {
+      "clicks": 542.0,
+      "impressions": 36379.0,
+      "ctr": 0.014898705297012012,
+      "position_impression_weighted": 19.543714780505237,
+      "position_denominator_impressions": 36379.0
+    },
+    "pandas_chart_kpi": {
+      "clicks": 542.0,
+      "impressions": 36379.0,
+      "ctr": 0.014898705297012012,
+      "position_impression_weighted": 19.543714780505237,
+      "position_denominator_impressions": 36379.0
+    },
+    "dual_method_match": true,
+    "mismatches": [],
+    "query": {
+      "present": true,
+      "sheet": "查询数",
+      "visible_rows": 1000,
+      "duplicate_key_rows": 0,
+      "visible_kpi": {
+        "clicks": 70.0,
+        "impressions": 15971.0,
+        "ctr": 0.004382944086156158,
+        "position_impression_weighted": 30.611314257090978,
+        "position_denominator_impressions": 15971.0
+      },
+      "click_coverage_vs_chart": 0.12915129151291513,
+      "impression_coverage_vs_chart": 0.4390170153110311,
+      "chart_minus_visible_clicks": 472.0,
+      "chart_minus_visible_impressions": 20408.0,
+      "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+    },
+    "page": {
+      "present": true,
+      "sheet": "网页",
+      "visible_rows": 601,
+      "duplicate_key_rows": 0,
+      "visible_kpi": {
+        "clicks": 554.0,
+        "impressions": 41748.0,
+        "ctr": 0.013270096771102807,
+        "position_impression_weighted": 21.109322123215485,
+        "position_denominator_impressions": 41748.0
+      },
+      "click_coverage_vs_chart": 1.022140221402214,
+      "impression_coverage_vs_chart": 1.1475851452761208,
+      "chart_minus_visible_clicks": -12.0,
+      "chart_minus_visible_impressions": -5369.0,
+      "coverage_note": "Visible query/page rows need not equal property totals; anonymous queries and export aggregation can create differences."
+    }
+  },
+  "focus_comparison": [
+    {
+      "query": "宣傳單張",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 29.37,
+      "position_2026_11_28": 45.27,
+      "position_2026_12_06": 48.98,
+      "delta_11_28_to_12_06_positive_worse": 3.7099999999999937,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 135.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "宣傳單張印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 29.02,
+      "position_2026_11_28": 29.79,
+      "position_2026_12_06": 32.46,
+      "delta_11_28_to_12_06_positive_worse": 2.6700000000000017,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 180.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "喜帖印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 16.13,
+      "position_2026_11_28": 40.98,
+      "position_2026_12_06": 39.65,
+      "delta_11_28_to_12_06_positive_worse": -1.3299999999999983,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 43.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "海報印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 14.94,
+      "position_2026_11_28": 28.46,
+      "position_2026_12_06": 34.01,
+      "delta_11_28_to_12_06_positive_worse": 5.549999999999997,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 249.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "印海報",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 12.79,
+      "position_2026_11_28": 27.94,
+      "position_2026_12_06": 35.35,
+      "delta_11_28_to_12_06_positive_worse": 7.41,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 166.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "書刊印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 32.28,
+      "position_2026_11_28": 38.71,
+      "position_2026_12_06": 40.97,
+      "delta_11_28_to_12_06_positive_worse": 2.259999999999998,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 188.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "貼紙印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 40.88,
+      "position_2026_11_28": 30.15,
+      "position_2026_12_06": 34.68,
+      "delta_11_28_to_12_06_positive_worse": 4.530000000000001,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 289.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "即日印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 7.39,
+      "position_2026_11_28": 9.37,
+      "position_2026_12_06": 9.86,
+      "delta_11_28_to_12_06_positive_worse": 0.4900000000000002,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 35.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "即日急件",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 12.86,
+      "position_2026_11_28": 8.98,
+      "position_2026_12_06": 11.8,
+      "delta_11_28_to_12_06_positive_worse": 2.8200000000000003,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 46.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "摺頁印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 31.38,
+      "position_2026_11_28": 17.86,
+      "position_2026_12_06": 24.52,
+      "delta_11_28_to_12_06_positive_worse": 6.66,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 77.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "可移貼紙",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 20.14,
+      "position_2026_11_28": 14.47,
+      "position_2026_12_06": 16.3,
+      "delta_11_28_to_12_06_positive_worse": 1.83,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 112.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "紙盒印刷",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 33.3,
+      "position_2026_11_28": 38.58,
+      "position_2026_12_06": 40.37,
+      "delta_11_28_to_12_06_positive_worse": 1.7899999999999991,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 109.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "禮盒訂製",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 41.93,
+      "position_2026_11_28": 46.7,
+      "position_2026_12_06": 47.19,
+      "delta_11_28_to_12_06_positive_worse": 0.4899999999999949,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 37.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "small batch stickers",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 5.04,
+      "position_2026_11_28": 14.98,
+      "position_2026_12_06": 9.0,
+      "delta_11_28_to_12_06_positive_worse": -5.98,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 37.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "small batch sticker printing",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 5.5,
+      "position_2026_11_28": 6.25,
+      "position_2026_12_06": 7.18,
+      "delta_11_28_to_12_06_positive_worse": 0.9299999999999997,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 28.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "catalog printing china",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 19.38,
+      "position_2026_11_28": 15.67,
+      "position_2026_12_06": 16.58,
+      "delta_11_28_to_12_06_positive_worse": 0.9099999999999984,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 36.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    },
+    {
+      "query": "china catalog printing",
+      "status_2026_12_06": "VISIBLE",
+      "position_2026_10_30": 15.79,
+      "position_2026_11_28": 16.4,
+      "position_2026_12_06": 17.09,
+      "delta_11_28_to_12_06_positive_worse": 0.6900000000000013,
+      "clicks_2026_12_06": 0,
+      "impressions_2026_12_06": 119.0,
+      "ctr_2026_12_06": 0.0,
+      "boundary": "Same property-level rolling-28d query comparison; not a live rank and not a country-filtered USA/HK/Japan value."
+    }
+  ],
+  "market_focus": {
+    "hk": {
+      "source": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "2026-11-07..2026-12-04",
+      "queries": {
+        "宣傳單張": {
+          "key": "宣傳單張",
+          "clicks": 0,
+          "impressions": 135.0,
+          "ctr": 0.0,
+          "position": 48.98
+        },
+        "宣傳單張印刷": {
+          "key": "宣傳單張印刷",
+          "clicks": 0,
+          "impressions": 180.0,
+          "ctr": 0.0,
+          "position": 32.46
+        },
+        "喜帖印刷": {
+          "key": "喜帖印刷",
+          "clicks": 0,
+          "impressions": 42.0,
+          "ctr": 0.0,
+          "position": 40.33
+        },
+        "海報印刷": {
+          "key": "海報印刷",
+          "clicks": 0,
+          "impressions": 249.0,
+          "ctr": 0.0,
+          "position": 34.01
+        },
+        "印海報": {
+          "key": "印海報",
+          "clicks": 0,
+          "impressions": 166.0,
+          "ctr": 0.0,
+          "position": 35.35
+        },
+        "書刊印刷": {
+          "key": "書刊印刷",
+          "clicks": 0,
+          "impressions": 188.0,
+          "ctr": 0.0,
+          "position": 40.97
+        },
+        "貼紙印刷": {
+          "key": "貼紙印刷",
+          "clicks": 0,
+          "impressions": 289.0,
+          "ctr": 0.0,
+          "position": 34.68
+        },
+        "即日印刷": {
+          "key": "即日印刷",
+          "clicks": 0,
+          "impressions": 35.0,
+          "ctr": 0.0,
+          "position": 9.86
+        },
+        "即日急件": {
+          "key": "即日急件",
+          "clicks": 0,
+          "impressions": 46.0,
+          "ctr": 0.0,
+          "position": 11.8
+        },
+        "摺頁印刷": {
+          "key": "摺頁印刷",
+          "clicks": 0,
+          "impressions": 76.0,
+          "ctr": 0.0,
+          "position": 24.63
+        },
+        "可移貼紙": {
+          "key": "可移貼紙",
+          "clicks": 0,
+          "impressions": 110.0,
+          "ctr": 0.0,
+          "position": 16.52
+        },
+        "紙盒印刷": {
+          "key": "紙盒印刷",
+          "clicks": 0,
+          "impressions": 108.0,
+          "ctr": 0.0,
+          "position": 40.67
+        },
+        "禮盒訂製": {
+          "key": "禮盒訂製",
+          "clicks": 0,
+          "impressions": 37.0,
+          "ctr": 0.0,
+          "position": 47.19
+        },
+        "small batch stickers": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "small batch sticker printing": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "catalog printing china": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "china catalog printing": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        }
+      }
+    },
+    "usa": {
+      "source": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "2026-11-07..2026-12-04",
+      "queries": {
+        "宣傳單張": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "宣傳單張印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "喜帖印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "海報印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "印海報": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "書刊印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "貼紙印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "即日印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "即日急件": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "摺頁印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "可移貼紙": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "紙盒印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "禮盒訂製": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "small batch stickers": {
+          "key": "small batch stickers",
+          "clicks": 0,
+          "impressions": 35.0,
+          "ctr": 0.0,
+          "position": 9.23
+        },
+        "small batch sticker printing": {
+          "key": "small batch sticker printing",
+          "clicks": 0,
+          "impressions": 23.0,
+          "ctr": 0.0,
+          "position": 6.87
+        },
+        "catalog printing china": {
+          "key": "catalog printing china",
+          "clicks": 0,
+          "impressions": 36.0,
+          "ctr": 0.0,
+          "position": 16.58
+        },
+        "china catalog printing": {
+          "key": "china catalog printing",
+          "clicks": 0,
+          "impressions": 68.0,
+          "ctr": 0.0,
+          "position": 18.4
+        }
+      }
+    },
+    "ja": {
+      "source": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "2026-11-07..2026-12-04",
+      "queries": {
+        "宣傳單張": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "宣傳單張印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "喜帖印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "海報印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "印海報": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "書刊印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "貼紙印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "即日印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "即日急件": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "摺頁印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "可移貼紙": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "紙盒印刷": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "禮盒訂製": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "small batch stickers": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "small batch sticker printing": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "catalog printing china": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        },
+        "china catalog printing": {
+          "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+        }
+      }
+    }
+  },
+  "query_page_join": {
+    "fresh_2026_12_06_join_supplied": false,
+    "latest_existing_query_page_csv": "F:\\zprintpro-nextjs\\GSC数据\\gsc-query-page-28d-freshest-api-2026-11-26.csv",
+    "latest_existing_query_country_csv": "F:\\zprintpro-nextjs\\GSC数据\\gsc-query-country-28d-end1123-api-2026-11-26.csv",
+    "limitation": "Separate keyword and page workbooks cannot reconstruct query×page attribution. Existing API query×page remains an older window unless a new joined export is supplied."
+  },
+  "historical_24h_policy": "The new 2026-12-06 24h workbook is a real newly supplied snapshot. Older missing snapshots remain MISSING_NO_BACKFILL.",
+  "business_boundary": "GSC search performance is not enquiries, orders or revenue. No online payment; WhatsApp/email to manual quote, confirmation and offline payment."
+}

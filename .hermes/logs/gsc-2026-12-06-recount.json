@@ -1,0 +1,2602 @@
+{
+ "export_date": "2026-12-06",
+ "source_dir": "GSC数据/",
+ "method": "chart-sheet daily rows (authority) vs country_sheet vs device_sheet; weighted position = sum(pos*imp)/sum(imp)",
+ "windows": {
+  "24h": {
+   "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 24,
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6448
+   },
+   "country": {
+    "rows": 77,
+    "header": [
+     "国家/地区",
+     "点击次数",
+     "展示",
+     "点击率",
+     "排名"
+    ],
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6429
+   },
+   "device": {
+    "rows": 3,
+    "header": [
+     "设备",
+     "点击次数",
+     "展示",
+     "点击率",
+     "排名"
+    ],
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6439
+   },
+   "dual_method_clicks_match": true,
+   "dual_method_impressions_match": true
+  },
+  "7d": {
+   "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 7,
+    "start": "2026-11-28",
+    "end": "2026-12-04",
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8065
+   },
+   "country": {
+    "rows": 138,
+    "header": [
+     "国家/地区",
+     "点击次数",
+     "展示",
+     "点击率",
+     "排名"
+    ],
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8187
+   },
+   "device": {
+    "rows": 3,
+    "header": [
+     "设备",
+     "点击次数",
+     "展示",
+     "点击率",
+     "排名"
+    ],
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8202
+   },
+   "dual_method_clicks_match": true,
+   "dual_method_impressions_match": true
+  },
+  "28d": {
+   "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.5437
+   },
+   "country": {
+    "rows": 175,
+    "header": [
+     "国家/地区",
+     "点击次数",
+     "展示",
+     "点击率",
+     "排名"
+    ],
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.546
+   },
+   "device": {
+    "rows": 3,
+    "header": [
+     "设备",
+     "点击次数",
+     "展示",
+     "点击率",
+     "排名"
+    ],
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.5395
+   },
+   "dual_method_clicks_match": true,
+   "dual_method_impressions_match": true
+  }
+ },
+ "per_market_28d": {
+  "hk": {
+   "file": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 406.0,
+    "impressions": 18889.0,
+    "ctr_pct": 2.1494,
+    "weighted_position": 17.143
+   }
+  },
+  "usa": {
+   "file": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 24.0,
+    "impressions": 6144.0,
+    "ctr_pct": 0.3906,
+    "weighted_position": 29.7746
+   }
+  },
+  "ja": {
+   "file": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 41.0,
+    "impressions": 4807.0,
+    "ctr_pct": 0.8529,
+    "weighted_position": 22.5738
+   }
+  }
+ },
+ "money_words": {
+  "rows": [
+   {
+    "market": "zh-hk",
+    "query": "印刷",
+    "commercial_role": "market_head",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 2.0,
+    "impressions": 148.0,
+    "ctr_pct": 1.35,
+    "position": 33.88,
+    "layer": "G4",
+    "position_2026_11_28": 24.97,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 147.0,
+    "clicks_2026_11_28": 2.0,
+    "window_7d": {
+     "clicks": 1.0,
+     "impressions": 42.0,
+     "ctr_pct": 2.38,
+     "position": 46.81
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 61.57
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "印刷公司",
+    "commercial_role": "market_head",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 139.0,
+    "ctr_pct": 0.0,
+    "position": 34.17,
+    "layer": "G4",
+    "position_2026_11_28": 29.03,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 147.0,
+    "clicks_2026_11_28": 2.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 34.0,
+     "ctr_pct": 0.0,
+     "position": 34.56
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 30.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "香港印刷",
+    "commercial_role": "market_head",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 25.0,
+    "ctr_pct": 0.0,
+    "position": 11.68,
+    "layer": "G2",
+    "position_2026_11_28": 11.86,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 36.0,
+    "clicks_2026_11_28": 2.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 7.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "香港印刷公司",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "ctr_pct": 0.0,
+    "position": 27.64,
+    "layer": "G4",
+    "position_2026_11_28": 26.86,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 14.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 18.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "印刷公司報價",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 6.0,
+    "ctr_pct": 0.0,
+    "position": 7.0,
+    "layer": "G1",
+    "position_2026_11_28": 7.43,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 14.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "即日印刷",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 35.0,
+    "ctr_pct": 0.0,
+    "position": 9.86,
+    "layer": "G1",
+    "position_2026_11_28": 9.37,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 52.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 6.0,
+     "ctr_pct": 0.0,
+     "position": 10.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 10.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "即日急件",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 46.0,
+    "ctr_pct": 0.0,
+    "position": 11.8,
+    "layer": "G2",
+    "position_2026_11_28": 8.98,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 46.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 11.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 11.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "urgent printing",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 16.0,
+    "ctr_pct": 0.0,
+    "position": 22.62,
+    "layer": "G3",
+    "position_2026_11_28": 17.21,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 14.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "海報印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 249.0,
+    "ctr_pct": 0.0,
+    "position": 34.01,
+    "layer": "G4",
+    "position_2026_11_28": 28.46,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 198.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 88.0,
+     "ctr_pct": 0.0,
+     "position": 38.56
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 10.0,
+     "ctr_pct": 0.0,
+     "position": 34.4
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "印海報",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 166.0,
+    "ctr_pct": 0.0,
+    "position": 35.35,
+    "layer": "G4",
+    "position_2026_11_28": 27.94,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 133.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 54.0,
+     "ctr_pct": 0.0,
+     "position": 38.8
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 9.0,
+     "ctr_pct": 0.0,
+     "position": 37.89
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "海報印刷即日",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 1.0,
+    "impressions": 30.0,
+    "ctr_pct": 3.33,
+    "position": 9.53,
+    "layer": "G1",
+    "position_2026_11_28": 9.71,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 35.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 8.57
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "海報印刷一張",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 11.0,
+    "ctr_pct": 0.0,
+    "position": 5.73,
+    "layer": "G1",
+    "position_2026_11_28": 5.71,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 14.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 1.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 13.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "a2印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 4.0,
+    "ctr_pct": 0.0,
+    "position": 5.0,
+    "layer": "G1",
+    "position_2026_11_28": 7.0,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 6.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "a2 印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 9.0,
+    "ctr_pct": 0.0,
+    "position": 10.78,
+    "layer": "G2",
+    "position_2026_11_28": 5.9,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 10.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 10.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "a1 印刷 即日",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 2.0,
+    "impressions": 45.0,
+    "ctr_pct": 4.44,
+    "position": 5.67,
+    "layer": "G1",
+    "position_2026_11_28": 6.17,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 35.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 1.0,
+     "impressions": 22.0,
+     "ctr_pct": 4.55,
+     "position": 4.32
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "a2 印刷 即日",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 39.0,
+    "ctr_pct": 0.0,
+    "position": 6.59,
+    "layer": "G1",
+    "position_2026_11_28": 5.82,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 34.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 12.0,
+     "ctr_pct": 0.0,
+     "position": 6.5
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 10.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "a2 海報 印刷 一 張 價格",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 1.0,
+    "impressions": 4.0,
+    "ctr_pct": 25.0,
+    "position": 1.25,
+    "layer": "G1",
+    "position_2026_11_28": 1.33,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 3.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 1.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "利是封印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 59.0,
+    "ctr_pct": 0.0,
+    "position": 30.95,
+    "layer": "G4",
+    "position_2026_11_28": 25.88,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 60.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 15.0,
+     "ctr_pct": 0.0,
+     "position": 30.8
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 33.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "訂製利是封",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 1.0,
+    "impressions": 54.0,
+    "ctr_pct": 1.85,
+    "position": 27.61,
+    "layer": "G4",
+    "position_2026_11_28": 24.9,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 42.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 15.0,
+     "ctr_pct": 0.0,
+     "position": 36.33
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 21.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "2027利是封",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "ctr_pct": 0.0,
+    "position": 5.79,
+    "layer": "G1",
+    "position_2026_11_28": 6.18,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 17.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 6.33
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 8.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "月曆印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 272.0,
+    "ctr_pct": 0.0,
+    "position": 27.13,
+    "layer": "G4",
+    "position_2026_11_28": 22.4,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 194.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 101.0,
+     "ctr_pct": 0.0,
+     "position": 31.81
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 12.0,
+     "ctr_pct": 0.0,
+     "position": 29.83
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "月曆印刷香港",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 1.0,
+    "impressions": 1.0,
+    "ctr_pct": 100.0,
+    "position": 23.0,
+    "layer": "G3",
+    "position_2026_11_28": 18.5,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 2.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 1.0,
+     "impressions": 1.0,
+     "ctr_pct": 100.0,
+     "position": 23.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "貼紙",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 148.0,
+    "ctr_pct": 0.0,
+    "position": 44.2,
+    "layer": "G4",
+    "position_2026_11_28": 38.57,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 146.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 33.0,
+     "ctr_pct": 0.0,
+     "position": 61.15
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 89.5
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "印貼紙",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 86.0,
+    "ctr_pct": 0.0,
+    "position": 32.79,
+    "layer": "G4",
+    "position_2026_11_28": 39.11,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 36.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 33.0,
+     "ctr_pct": 0.0,
+     "position": 34.97
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "貼紙印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 289.0,
+    "ctr_pct": 0.0,
+    "position": 34.68,
+    "layer": "G4",
+    "position_2026_11_28": 30.15,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 252.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 61.0,
+     "ctr_pct": 0.0,
+     "position": 43.57
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 6.0,
+     "ctr_pct": 0.0,
+     "position": 49.33
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "貼紙訂製",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 112.0,
+    "ctr_pct": 0.0,
+    "position": 29.68,
+    "layer": "G4",
+    "position_2026_11_28": 28.58,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 97.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 25.0,
+     "ctr_pct": 0.0,
+     "position": 28.8
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 20.5
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "透明貼紙印刷",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 17.0,
+    "ctr_pct": 0.0,
+    "position": 4.41,
+    "layer": "G1",
+    "position_2026_11_28": 4.75,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 20.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 4.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "可移貼紙",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 112.0,
+    "ctr_pct": 0.0,
+    "position": 16.3,
+    "layer": "G3",
+    "position_2026_11_28": 14.47,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 101.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 21.0,
+     "ctr_pct": 0.0,
+     "position": 22.33
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 23.33
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "戶外可移貼紙",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 27.0,
+    "ctr_pct": 0.0,
+    "position": 9.37,
+    "layer": "G1",
+    "position_2026_11_28": 9.62,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 21.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 10.0,
+     "ctr_pct": 0.0,
+     "position": 8.2
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 7.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "宣傳單張",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 135.0,
+    "ctr_pct": 0.0,
+    "position": 48.98,
+    "layer": "G4",
+    "position_2026_11_28": 45.27,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 142.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 32.0,
+     "ctr_pct": 0.0,
+     "position": 50.03
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 5.0,
+     "ctr_pct": 0.0,
+     "position": 48.6
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "宣傳單張印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 180.0,
+    "ctr_pct": 0.0,
+    "position": 32.46,
+    "layer": "G4",
+    "position_2026_11_28": 29.79,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 150.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 54.0,
+     "ctr_pct": 0.0,
+     "position": 36.3
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 10.0,
+     "ctr_pct": 0.0,
+     "position": 45.4
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "宣传单张",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "摺頁印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 77.0,
+    "ctr_pct": 0.0,
+    "position": 24.52,
+    "layer": "G3",
+    "position_2026_11_28": 17.86,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 71.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 22.0,
+     "ctr_pct": 0.0,
+     "position": 34.18
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 41.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "紙袋印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 216.0,
+    "ctr_pct": 0.0,
+    "position": 30.83,
+    "layer": "G4",
+    "position_2026_11_28": 22.46,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 125.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 83.0,
+     "ctr_pct": 0.0,
+     "position": 36.93
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 22.0,
+     "ctr_pct": 0.0,
+     "position": 31.68
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "訂做紙袋",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 149.0,
+    "ctr_pct": 0.0,
+    "position": 28.08,
+    "layer": "G4",
+    "position_2026_11_28": 24.04,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 100.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 51.0,
+     "ctr_pct": 0.0,
+     "position": 29.96
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 11.0,
+     "ctr_pct": 0.0,
+     "position": 25.73
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "印書",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 95.0,
+    "ctr_pct": 0.0,
+    "position": 36.04,
+    "layer": "G4",
+    "position_2026_11_28": 31.56,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 75.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 32.0,
+     "ctr_pct": 0.0,
+     "position": 43.19
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 39.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "書刊印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 188.0,
+    "ctr_pct": 0.0,
+    "position": 40.97,
+    "layer": "G4",
+    "position_2026_11_28": 38.71,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 168.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 56.0,
+     "ctr_pct": 0.0,
+     "position": 44.32
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 49.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "書籍印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 15.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "书籍印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": 7.6,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 5.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "小冊子印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 17.0,
+    "ctr_pct": 0.0,
+    "position": 23.71,
+    "layer": "G3",
+    "position_2026_11_28": 24.0,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 16.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 16.5
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "膠裝書價格",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 73.0,
+    "ctr_pct": 0.0,
+    "position": 35.68,
+    "layer": "G4",
+    "position_2026_11_28": 37.0,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 70.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 20.0,
+     "ctr_pct": 0.0,
+     "position": 36.2
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 39.5
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "包裝盒印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 129.0,
+    "ctr_pct": 0.0,
+    "position": 34.57,
+    "layer": "G4",
+    "position_2026_11_28": 30.87,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 87.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 47.0,
+     "ctr_pct": 0.0,
+     "position": 38.21
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 4.0,
+     "ctr_pct": 0.0,
+     "position": 37.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "包裝盒訂製",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 125.0,
+    "ctr_pct": 0.0,
+    "position": 35.35,
+    "layer": "G4",
+    "position_2026_11_28": 31.52,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 82.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 42.0,
+     "ctr_pct": 0.0,
+     "position": 40.12
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 10.0,
+     "ctr_pct": 0.0,
+     "position": 30.4
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "紙盒印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 109.0,
+    "ctr_pct": 0.0,
+    "position": 40.37,
+    "layer": "G4",
+    "position_2026_11_28": 38.58,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 80.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 36.0,
+     "ctr_pct": 0.0,
+     "position": 42.92
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 50.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "紙盒訂製",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 96.0,
+    "ctr_pct": 0.0,
+    "position": 35.31,
+    "layer": "G4",
+    "position_2026_11_28": 33.05,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 74.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 32.0,
+     "ctr_pct": 0.0,
+     "position": 38.25
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 5.0,
+     "ctr_pct": 0.0,
+     "position": 34.4
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "禮盒訂製",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 37.0,
+    "ctr_pct": 0.0,
+    "position": 47.19,
+    "layer": "G4",
+    "position_2026_11_28": 46.7,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 40.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 17.0,
+     "ctr_pct": 0.0,
+     "position": 51.29
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 53.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "食品包裝印刷",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 209.0,
+    "ctr_pct": 0.0,
+    "position": 11.44,
+    "layer": "G2",
+    "position_2026_11_28": 9.78,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 167.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 58.0,
+     "ctr_pct": 0.0,
+     "position": 13.76
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 13.57
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "學校印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 82.0,
+    "ctr_pct": 0.0,
+    "position": 21.52,
+    "layer": "G3",
+    "position_2026_11_28": 20.41,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 81.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 12.0,
+     "ctr_pct": 0.0,
+     "position": 30.67
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 24.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "證書印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 17.0,
+    "ctr_pct": 0.0,
+    "position": 11.06,
+    "layer": "G2",
+    "position_2026_11_28": 10.11,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 9.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 9.0,
+     "ctr_pct": 0.0,
+     "position": 12.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "zh-hk",
+    "query": "易拉架印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 40.0,
+    "ctr_pct": 0.0,
+    "position": 39.12,
+    "layer": "G4",
+    "position_2026_11_28": 38.02,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 44.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 10.0,
+     "ctr_pct": 0.0,
+     "position": 52.9
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 6.0,
+     "ctr_pct": 0.0,
+     "position": 59.17
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "喜帖印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 43.0,
+    "ctr_pct": 0.0,
+    "position": 39.65,
+    "layer": "G4",
+    "position_2026_11_28": 40.98,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 51.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 29.71
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 22.67
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "印喜帖價格",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 8.0,
+    "ctr_pct": 0.0,
+    "position": 6.75,
+    "layer": "G1",
+    "position_2026_11_28": 4.92,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 13.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 8.33
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 7.0
+    }
+   },
+   {
+    "market": "zh-hk",
+    "query": "畢業紀念冊香港",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 1.0,
+    "impressions": 13.0,
+    "ctr_pct": 7.69,
+    "position": 3.85,
+    "layer": "G1",
+    "position_2026_11_28": 4.1,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 10.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 6.0,
+     "ctr_pct": 0.0,
+     "position": 4.17
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "catalog printing china",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 36.0,
+    "ctr_pct": 0.0,
+    "position": 16.58,
+    "layer": "G3",
+    "position_2026_11_28": 15.67,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 36.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 12.0,
+     "ctr_pct": 0.0,
+     "position": 14.5
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 8.0,
+     "ctr_pct": 0.0,
+     "position": 14.12
+    }
+   },
+   {
+    "market": "en",
+    "query": "catalogs printing china",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 9.0,
+    "ctr_pct": 0.0,
+    "position": 29.11,
+    "layer": "G4",
+    "position_2026_11_28": 31.43,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 7.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 21.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "china catalog printing",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 119.0,
+    "ctr_pct": 0.0,
+    "position": 17.09,
+    "layer": "G3",
+    "position_2026_11_28": 16.4,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 125.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 22.0,
+     "ctr_pct": 0.0,
+     "position": 11.86
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 6.0,
+     "ctr_pct": 0.0,
+     "position": 13.0
+    }
+   },
+   {
+    "market": "en",
+    "query": "catalogue printing china",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 28.0,
+    "ctr_pct": 0.0,
+    "position": 15.93,
+    "layer": "G2",
+    "position_2026_11_28": 13.63,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 52.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 9.0,
+     "ctr_pct": 0.0,
+     "position": 18.67
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 4.0,
+     "ctr_pct": 0.0,
+     "position": 21.25
+    }
+   },
+   {
+    "market": "en",
+    "query": "custom catalog printing china",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 5.0,
+    "ctr_pct": 0.0,
+    "position": 24.4,
+    "layer": "G3",
+    "position_2026_11_28": 25.0,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 8.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "catalog printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 3.0,
+    "ctr_pct": 0.0,
+    "position": 30.67,
+    "layer": "G4",
+    "position_2026_11_28": 24.5,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 2.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 43.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "small batch sticker printing",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 28.0,
+    "ctr_pct": 0.0,
+    "position": 7.18,
+    "layer": "G1",
+    "position_2026_11_28": 6.25,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 20.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 4.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "small batch stickers",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 37.0,
+    "ctr_pct": 0.0,
+    "position": 9.0,
+    "layer": "G1",
+    "position_2026_11_28": 14.98,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 63.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 11.0,
+     "ctr_pct": 0.0,
+     "position": 10.45
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "sticker printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 39.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 58.0
+    }
+   },
+   {
+    "market": "en",
+    "query": "custom packaging",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "custom packaging boxes",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "book printing china",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "booklet printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "saddle stitch booklet printing",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "school exercise book printing",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 17.0,
+    "ctr_pct": 0.0,
+    "position": 12.94,
+    "layer": "G2",
+    "position_2026_11_28": 12.44,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 16.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 5.0,
+     "ctr_pct": 0.0,
+     "position": 12.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 4.67
+    }
+   },
+   {
+    "market": "en",
+    "query": "educational printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 16.0,
+    "ctr_pct": 0.0,
+    "position": 43.62,
+    "layer": "G4",
+    "position_2026_11_28": 35.1,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 20.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 41.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 30.0
+    }
+   },
+   {
+    "market": "en",
+    "query": "doujinshi printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 65.0,
+    "ctr_pct": 0.0,
+    "position": 11.45,
+    "layer": "G2",
+    "position_2026_11_28": 10.3,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 64.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 19.0,
+     "ctr_pct": 0.0,
+     "position": 13.53
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 10.0
+    }
+   },
+   {
+    "market": "en",
+    "query": "doujin printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 7.0,
+    "ctr_pct": 0.0,
+    "position": 8.29,
+    "layer": "G1",
+    "position_2026_11_28": 9.0,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 8.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 7.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 6.0
+    }
+   },
+   {
+    "market": "en",
+    "query": "a2 poster printing",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 75.0,
+    "ctr_pct": 0.0,
+    "position": 43.19,
+    "layer": "G4",
+    "position_2026_11_28": 37.78,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 41.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 32.0,
+     "ctr_pct": 0.0,
+     "position": 45.41
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "a2 printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 1.0,
+    "impressions": 26.0,
+    "ctr_pct": 3.85,
+    "position": 15.15,
+    "layer": "G2",
+    "position_2026_11_28": 9.68,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 25.0,
+    "clicks_2026_11_28": 1.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 8.0,
+     "ctr_pct": 0.0,
+     "position": 25.88
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "flyer printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "poster printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 3.0,
+    "ctr_pct": 0.0,
+    "position": 31.0,
+    "layer": "G4",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 3.0,
+     "ctr_pct": 0.0,
+     "position": 31.0
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 31.0
+    }
+   },
+   {
+    "market": "en",
+    "query": "calendar printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 82.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "en",
+    "query": "gift box printing",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "ステッカー 小ロット",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 34.0,
+    "ctr_pct": 0.0,
+    "position": 8.94,
+    "layer": "G1",
+    "position_2026_11_28": 8.32,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 44.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "ステッカー印刷 小ロット",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 32.0,
+    "ctr_pct": 0.0,
+    "position": 14.81,
+    "layer": "G2",
+    "position_2026_11_28": 10.06,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 35.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 11.0,
+     "ctr_pct": 0.0,
+     "position": 22.55
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 46.5
+    }
+   },
+   {
+    "market": "ja",
+    "query": "小ロット ステッカー",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "ステッカー印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "シール印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "防水ステッカー",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 39.0,
+    "ctr_pct": 0.0,
+    "position": 11.79,
+    "layer": "G2",
+    "position_2026_11_28": 12.0,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 43.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 5.0,
+     "ctr_pct": 0.0,
+     "position": 11.6
+    },
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "冊子印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 11.0,
+    "ctr_pct": 0.0,
+    "position": 43.73,
+    "layer": "G4",
+    "position_2026_11_28": 45.43,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 7.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 4.0,
+     "ctr_pct": 0.0,
+     "position": 40.75
+    },
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "中綴じ 印刷",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 7.0,
+    "ctr_pct": 0.0,
+    "position": 80.57,
+    "layer": "G4",
+    "position_2026_11_28": 76.88,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 8.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "カタログ 印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 43.0,
+    "ctr_pct": 0.0,
+    "position": 34.7,
+    "layer": "G4",
+    "position_2026_11_28": 33.92,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 37.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 44.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "カタログ印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 19.0,
+    "ctr_pct": 0.0,
+    "position": 13.47,
+    "layer": "G2",
+    "position_2026_11_28": 13.75,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 16.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 7.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "パッケージ印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 87.0,
+    "ctr_pct": 0.0,
+    "position": 34.05,
+    "layer": "G4",
+    "position_2026_11_28": 35.69,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 83.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 7.0,
+     "ctr_pct": 0.0,
+     "position": 26.43
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 20.0
+    }
+   },
+   {
+    "market": "ja",
+    "query": "ポスター印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 2.0,
+     "ctr_pct": 0.0,
+     "position": 14.0
+    },
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "チラシ印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "カレンダー印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "clicks": null,
+    "impressions": null,
+    "ctr_pct": null,
+    "position": null,
+    "layer": "MISSING",
+    "position_2026_11_28": null,
+    "status_2026_11_28": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "impressions_2026_11_28": null,
+    "clicks_2026_11_28": null,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "教材 印刷製本",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 85.0,
+    "ctr_pct": 0.0,
+    "position": 41.4,
+    "layer": "G4",
+    "position_2026_11_28": 45.04,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 78.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 22.0,
+     "ctr_pct": 0.0,
+     "position": 39.64
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 5.0,
+     "ctr_pct": 0.0,
+     "position": 37.8
+    }
+   },
+   {
+    "market": "ja",
+    "query": "教材 印刷 製本",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 47.0,
+    "ctr_pct": 0.0,
+    "position": 42.91,
+    "layer": "G4",
+    "position_2026_11_28": 45.49,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 45.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 10.0,
+     "ctr_pct": 0.0,
+     "position": 38.5
+    },
+    "window_24h": {
+     "clicks": 0.0,
+     "impressions": 1.0,
+     "ctr_pct": 0.0,
+     "position": 40.0
+    }
+   },
+   {
+    "market": "ja",
+    "query": "卒業アルバム 印刷",
+    "commercial_role": "high_intent",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 27.0,
+    "ctr_pct": 0.0,
+    "position": 60.7,
+    "layer": "G4",
+    "position_2026_11_28": 60.72,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 36.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": null,
+    "window_24h": null
+   },
+   {
+    "market": "ja",
+    "query": "コミケ 印刷",
+    "commercial_role": "category_commercial",
+    "status_2026_12_06": "VISIBLE",
+    "clicks": 0.0,
+    "impressions": 92.0,
+    "ctr_pct": 0.0,
+    "position": 35.01,
+    "layer": "G4",
+    "position_2026_11_28": 30.09,
+    "status_2026_11_28": "VISIBLE",
+    "impressions_2026_11_28": 111.0,
+    "clicks_2026_11_28": 0.0,
+    "window_7d": {
+     "clicks": 0.0,
+     "impressions": 23.0,
+     "ctr_pct": 0.0,
+     "position": 64.17
+    },
+    "window_24h": null
+   }
+  ],
+  "layers_2026_12_06": {
+   "G4": {
+    "rows": 39,
+    "clicks": 3.0,
+    "impressions": 3856.0,
+    "ctr_pct": 0.0778,
+    "weighted_position": 35.4991
+   },
+   "G2": {
+    "rows": 12,
+    "clicks": 1.0,
+    "impressions": 532.0,
+    "ctr_pct": 0.188,
+    "weighted_position": 12.2267
+   },
+   "G1": {
+    "rows": 17,
+    "clicks": 5.0,
+    "impressions": 359.0,
+    "ctr_pct": 1.3928,
+    "weighted_position": 7.4716
+   },
+   "G3": {
+    "rows": 9,
+    "clicks": 1.0,
+    "impressions": 465.0,
+    "ctr_pct": 0.2151,
+    "weighted_position": 19.3954
+   },
+   "MISSING": {
+    "rows": 18,
+    "clicks": 0.0,
+    "impressions": 0.0,
+    "ctr_pct": null,
+    "weighted_position": null
+   }
+  },
+  "layers_2026_11_28_validation": {
+   "G3": {
+    "rows": 13,
+    "clicks": 4.0,
+    "impressions": 927.0,
+    "ctr_pct": 0.4315,
+    "weighted_position": 21.7429
+   },
+   "G4": {
+    "rows": 32,
+    "clicks": 2.0,
+    "impressions": 2619.0,
+    "ctr_pct": 0.0764,
+    "weighted_position": 34.5378
+   },
+   "G2": {
+    "rows": 8,
+    "clicks": 2.0,
+    "impressions": 363.0,
+    "ctr_pct": 0.551,
+    "weighted_position": 13.8845
+   },
+   "G1": {
+    "rows": 24,
+    "clicks": 8.0,
+    "impressions": 707.0,
+    "ctr_pct": 1.1315,
+    "weighted_position": 8.527
+   },
+   "MISSING": {
+    "rows": 18,
+    "clicks": 0.0,
+    "impressions": 0.0,
+    "ctr_pct": null,
+    "weighted_position": null
+   }
+  },
+  "g1_zero_click_2026_12_06": [
+   {
+    "query": "印刷公司報價",
+    "market": "zh-hk",
+    "impressions": 6.0,
+    "position": 7.0
+   },
+   {
+    "query": "即日印刷",
+    "market": "zh-hk",
+    "impressions": 35.0,
+    "position": 9.86
+   },
+   {
+    "query": "海報印刷一張",
+    "market": "zh-hk",
+    "impressions": 11.0,
+    "position": 5.73
+   },
+   {
+    "query": "a2印刷",
+    "market": "zh-hk",
+    "impressions": 4.0,
+    "position": 5.0
+   },
+   {
+    "query": "a2 印刷 即日",
+    "market": "zh-hk",
+    "impressions": 39.0,
+    "position": 6.59
+   },
+   {
+    "query": "2027利是封",
+    "market": "zh-hk",
+    "impressions": 14.0,
+    "position": 5.79
+   },
+   {
+    "query": "透明貼紙印刷",
+    "market": "zh-hk",
+    "impressions": 17.0,
+    "position": 4.41
+   },
+   {
+    "query": "戶外可移貼紙",
+    "market": "zh-hk",
+    "impressions": 27.0,
+    "position": 9.37
+   },
+   {
+    "query": "印喜帖價格",
+    "market": "zh-hk",
+    "impressions": 8.0,
+    "position": 6.75
+   },
+   {
+    "query": "small batch sticker printing",
+    "market": "en",
+    "impressions": 28.0,
+    "position": 7.18
+   },
+   {
+    "query": "small batch stickers",
+    "market": "en",
+    "impressions": 37.0,
+    "position": 9.0
+   },
+   {
+    "query": "doujin printing",
+    "market": "en",
+    "impressions": 7.0,
+    "position": 8.29
+   },
+   {
+    "query": "ステッカー 小ロット",
+    "market": "ja",
+    "impressions": 34.0,
+    "position": 8.94
+   }
+  ],
+  "g1_click_positive_2026_12_06": [
+   {
+    "query": "海報印刷即日",
+    "market": "zh-hk",
+    "clicks": 1.0,
+    "impressions": 30.0,
+    "position": 9.53
+   },
+   {
+    "query": "a1 印刷 即日",
+    "market": "zh-hk",
+    "clicks": 2.0,
+    "impressions": 45.0,
+    "position": 5.67
+   },
+   {
+    "query": "a2 海報 印刷 一 張 價格",
+    "market": "zh-hk",
+    "clicks": 1.0,
+    "impressions": 4.0,
+    "position": 1.25
+   },
+   {
+    "query": "畢業紀念冊香港",
+    "market": "zh-hk",
+    "clicks": 1.0,
+    "impressions": 13.0,
+    "position": 3.85
+   }
+  ]
+ },
+ "per_market_sum_28d": {
+  "clicks": 471.0,
+  "impressions": 29840.0,
+  "matches_three_site": false
+ },
+ "money_word_list": {
+  "pairs": 95,
+  "unique_queries": 95,
+  "source": ".hermes/logs/2026-12-06-sep-oct-nov-gsc-comparison.csv"
+ },
+ "query_sheet_coverage_28d": {
+  "visible_rows": 1000,
+  "clicks": 70.0,
+  "impressions": 15971.0,
+  "click_coverage_pct": 12.92,
+  "impression_coverage_pct": 43.9,
+  "boundary": "GSC anonymised queries mean query rows never sum to property total; not zero-demand"
+ }
+}

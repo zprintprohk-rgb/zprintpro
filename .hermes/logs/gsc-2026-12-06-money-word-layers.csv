@@ -1,0 +1,96 @@
+﻿market,query,commercial_role,status_2026_12_06,layer,clicks,impressions,ctr_pct,position,position_2026_11_28,impressions_2026_11_28,clicks_2026_11_28,delta_position_11_28_to_12_06_positive_worse
+zh-hk,印刷,market_head,VISIBLE,G4,2.0,148.0,1.35,33.88,24.97,147.0,2.0,8.91
+zh-hk,印刷公司,market_head,VISIBLE,G4,0.0,139.0,0.0,34.17,29.03,147.0,2.0,5.14
+zh-hk,香港印刷,market_head,VISIBLE,G2,0.0,25.0,0.0,11.68,11.86,36.0,2.0,-0.18
+zh-hk,香港印刷公司,high_intent,VISIBLE,G4,0.0,14.0,0.0,27.64,26.86,14.0,0.0,0.78
+zh-hk,印刷公司報價,high_intent,VISIBLE,G1,0.0,6.0,0.0,7.0,7.43,14.0,0.0,-0.43
+zh-hk,即日印刷,high_intent,VISIBLE,G1,0.0,35.0,0.0,9.86,9.37,52.0,1.0,0.49
+zh-hk,即日急件,high_intent,VISIBLE,G2,0.0,46.0,0.0,11.8,8.98,46.0,0.0,2.82
+zh-hk,urgent printing,high_intent,VISIBLE,G3,0.0,16.0,0.0,22.62,17.21,14.0,0.0,5.41
+zh-hk,海報印刷,category_commercial,VISIBLE,G4,0.0,249.0,0.0,34.01,28.46,198.0,0.0,5.55
+zh-hk,印海報,category_commercial,VISIBLE,G4,0.0,166.0,0.0,35.35,27.94,133.0,0.0,7.41
+zh-hk,海報印刷即日,high_intent,VISIBLE,G1,1.0,30.0,3.33,9.53,9.71,35.0,1.0,-0.18
+zh-hk,海報印刷一張,high_intent,VISIBLE,G1,0.0,11.0,0.0,5.73,5.71,14.0,0.0,0.02
+zh-hk,a2印刷,category_commercial,VISIBLE,G1,0.0,4.0,0.0,5.0,7.0,6.0,0.0,-2.0
+zh-hk,a2 印刷,category_commercial,VISIBLE,G2,0.0,9.0,0.0,10.78,5.9,10.0,1.0,4.88
+zh-hk,a1 印刷 即日,high_intent,VISIBLE,G1,2.0,45.0,4.44,5.67,6.17,35.0,1.0,-0.5
+zh-hk,a2 印刷 即日,high_intent,VISIBLE,G1,0.0,39.0,0.0,6.59,5.82,34.0,0.0,0.77
+zh-hk,a2 海報 印刷 一 張 價格,high_intent,VISIBLE,G1,1.0,4.0,25.0,1.25,1.33,3.0,1.0,-0.08
+zh-hk,利是封印刷,category_commercial,VISIBLE,G4,0.0,59.0,0.0,30.95,25.88,60.0,0.0,5.07
+zh-hk,訂製利是封,high_intent,VISIBLE,G4,1.0,54.0,1.85,27.61,24.9,42.0,1.0,2.71
+zh-hk,2027利是封,high_intent,VISIBLE,G1,0.0,14.0,0.0,5.79,6.18,17.0,0.0,-0.39
+zh-hk,月曆印刷,category_commercial,VISIBLE,G4,0.0,272.0,0.0,27.13,22.4,194.0,0.0,4.73
+zh-hk,月曆印刷香港,high_intent,VISIBLE,G3,1.0,1.0,100.0,23.0,18.5,2.0,1.0,4.5
+zh-hk,貼紙,category_commercial,VISIBLE,G4,0.0,148.0,0.0,44.2,38.57,146.0,0.0,5.63
+zh-hk,印貼紙,category_commercial,VISIBLE,G4,0.0,86.0,0.0,32.79,39.11,36.0,0.0,-6.32
+zh-hk,貼紙印刷,category_commercial,VISIBLE,G4,0.0,289.0,0.0,34.68,30.15,252.0,0.0,4.53
+zh-hk,貼紙訂製,high_intent,VISIBLE,G4,0.0,112.0,0.0,29.68,28.58,97.0,0.0,1.1
+zh-hk,透明貼紙印刷,high_intent,VISIBLE,G1,0.0,17.0,0.0,4.41,4.75,20.0,0.0,-0.34
+zh-hk,可移貼紙,category_commercial,VISIBLE,G3,0.0,112.0,0.0,16.3,14.47,101.0,0.0,1.83
+zh-hk,戶外可移貼紙,high_intent,VISIBLE,G1,0.0,27.0,0.0,9.37,9.62,21.0,0.0,-0.25
+zh-hk,宣傳單張,category_commercial,VISIBLE,G4,0.0,135.0,0.0,48.98,45.27,142.0,0.0,3.71
+zh-hk,宣傳單張印刷,category_commercial,VISIBLE,G4,0.0,180.0,0.0,32.46,29.79,150.0,0.0,2.67
+zh-hk,宣传单张,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+zh-hk,摺頁印刷,category_commercial,VISIBLE,G3,0.0,77.0,0.0,24.52,17.86,71.0,0.0,6.66
+zh-hk,紙袋印刷,category_commercial,VISIBLE,G4,0.0,216.0,0.0,30.83,22.46,125.0,0.0,8.37
+zh-hk,訂做紙袋,high_intent,VISIBLE,G4,0.0,149.0,0.0,28.08,24.04,100.0,0.0,4.04
+zh-hk,印書,category_commercial,VISIBLE,G4,0.0,95.0,0.0,36.04,31.56,75.0,0.0,4.48
+zh-hk,書刊印刷,category_commercial,VISIBLE,G4,0.0,188.0,0.0,40.97,38.71,168.0,0.0,2.26
+zh-hk,書籍印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+zh-hk,书籍印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,7.6,5.0,0.0,
+zh-hk,小冊子印刷,category_commercial,VISIBLE,G3,0.0,17.0,0.0,23.71,24.0,16.0,0.0,-0.29
+zh-hk,膠裝書價格,high_intent,VISIBLE,G4,0.0,73.0,0.0,35.68,37.0,70.0,0.0,-1.32
+zh-hk,包裝盒印刷,category_commercial,VISIBLE,G4,0.0,129.0,0.0,34.57,30.87,87.0,0.0,3.7
+zh-hk,包裝盒訂製,high_intent,VISIBLE,G4,0.0,125.0,0.0,35.35,31.52,82.0,0.0,3.83
+zh-hk,紙盒印刷,category_commercial,VISIBLE,G4,0.0,109.0,0.0,40.37,38.58,80.0,0.0,1.79
+zh-hk,紙盒訂製,high_intent,VISIBLE,G4,0.0,96.0,0.0,35.31,33.05,74.0,0.0,2.26
+zh-hk,禮盒訂製,high_intent,VISIBLE,G4,0.0,37.0,0.0,47.19,46.7,40.0,0.0,0.49
+zh-hk,食品包裝印刷,high_intent,VISIBLE,G2,0.0,209.0,0.0,11.44,9.78,167.0,0.0,1.66
+zh-hk,學校印刷,category_commercial,VISIBLE,G3,0.0,82.0,0.0,21.52,20.41,81.0,0.0,1.11
+zh-hk,證書印刷,category_commercial,VISIBLE,G2,0.0,17.0,0.0,11.06,10.11,9.0,0.0,0.95
+zh-hk,易拉架印刷,category_commercial,VISIBLE,G4,0.0,40.0,0.0,39.12,38.02,44.0,0.0,1.1
+zh-hk,喜帖印刷,category_commercial,VISIBLE,G4,0.0,43.0,0.0,39.65,40.98,51.0,0.0,-1.33
+zh-hk,印喜帖價格,high_intent,VISIBLE,G1,0.0,8.0,0.0,6.75,4.92,13.0,1.0,1.83
+zh-hk,畢業紀念冊香港,high_intent,VISIBLE,G1,1.0,13.0,7.69,3.85,4.1,10.0,1.0,-0.25
+en,catalog printing china,high_intent,VISIBLE,G3,0.0,36.0,0.0,16.58,15.67,36.0,0.0,0.91
+en,catalogs printing china,high_intent,VISIBLE,G4,0.0,9.0,0.0,29.11,31.43,7.0,0.0,-2.32
+en,china catalog printing,high_intent,VISIBLE,G3,0.0,119.0,0.0,17.09,16.4,125.0,0.0,0.69
+en,catalogue printing china,high_intent,VISIBLE,G2,0.0,28.0,0.0,15.93,13.63,52.0,0.0,2.3
+en,custom catalog printing china,high_intent,VISIBLE,G3,0.0,5.0,0.0,24.4,25.0,8.0,0.0,-0.6
+en,catalog printing,category_commercial,VISIBLE,G4,0.0,3.0,0.0,30.67,24.5,2.0,0.0,6.17
+en,small batch sticker printing,high_intent,VISIBLE,G1,0.0,28.0,0.0,7.18,6.25,20.0,0.0,0.93
+en,small batch stickers,high_intent,VISIBLE,G1,0.0,37.0,0.0,9.0,14.98,63.0,0.0,-5.98
+en,sticker printing,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,custom packaging,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,custom packaging boxes,high_intent,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,book printing china,high_intent,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,booklet printing,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,saddle stitch booklet printing,high_intent,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,school exercise book printing,high_intent,VISIBLE,G2,0.0,17.0,0.0,12.94,12.44,16.0,0.0,0.5
+en,educational printing,category_commercial,VISIBLE,G4,0.0,16.0,0.0,43.62,35.1,20.0,0.0,8.52
+en,doujinshi printing,category_commercial,VISIBLE,G2,0.0,65.0,0.0,11.45,10.3,64.0,0.0,1.15
+en,doujin printing,category_commercial,VISIBLE,G1,0.0,7.0,0.0,8.29,9.0,8.0,0.0,-0.71
+en,a2 poster printing,high_intent,VISIBLE,G4,0.0,75.0,0.0,43.19,37.78,41.0,0.0,5.41
+en,a2 printing,category_commercial,VISIBLE,G2,1.0,26.0,3.85,15.15,9.68,25.0,1.0,5.47
+en,flyer printing,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,poster printing,category_commercial,VISIBLE,G4,0.0,3.0,0.0,31.0,,,,
+en,calendar printing,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+en,gift box printing,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,ステッカー 小ロット,high_intent,VISIBLE,G1,0.0,34.0,0.0,8.94,8.32,44.0,0.0,0.62
+ja,ステッカー印刷 小ロット,high_intent,VISIBLE,G2,0.0,32.0,0.0,14.81,10.06,35.0,0.0,4.75
+ja,小ロット ステッカー,high_intent,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,ステッカー印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,シール印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,防水ステッカー,high_intent,VISIBLE,G2,0.0,39.0,0.0,11.79,12.0,43.0,0.0,-0.21
+ja,冊子印刷,category_commercial,VISIBLE,G4,0.0,11.0,0.0,43.73,45.43,7.0,0.0,-1.7
+ja,中綴じ 印刷,high_intent,VISIBLE,G4,0.0,7.0,0.0,80.57,76.88,8.0,0.0,3.69
+ja,カタログ 印刷,category_commercial,VISIBLE,G4,0.0,43.0,0.0,34.7,33.92,37.0,0.0,0.78
+ja,カタログ印刷,category_commercial,VISIBLE,G2,0.0,19.0,0.0,13.47,13.75,16.0,0.0,-0.28
+ja,パッケージ印刷,category_commercial,VISIBLE,G4,0.0,87.0,0.0,34.05,35.69,83.0,0.0,-1.64
+ja,ポスター印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,チラシ印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,カレンダー印刷,category_commercial,NO_VISIBLE_QUERY_ROW_NOT_ZERO,MISSING,,,,,,,,
+ja,教材 印刷製本,high_intent,VISIBLE,G4,0.0,85.0,0.0,41.4,45.04,78.0,0.0,-3.64
+ja,教材 印刷 製本,high_intent,VISIBLE,G4,0.0,47.0,0.0,42.91,45.49,45.0,0.0,-2.58
+ja,卒業アルバム 印刷,high_intent,VISIBLE,G4,0.0,27.0,0.0,60.7,60.72,36.0,0.0,-0.02
+ja,コミケ 印刷,category_commercial,VISIBLE,G4,0.0,92.0,0.0,35.01,30.09,111.0,0.0,4.92

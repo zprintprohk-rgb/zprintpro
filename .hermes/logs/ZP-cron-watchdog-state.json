@@ -1,41 +1,47 @@
 {
-  "version": 2,
-  "updated_at": "2026-12-04T19:56:00+08:00",
+  "version": 6,
+  "updated_at": "2026-12-06T20:55:30+08:00",
   "owner": "ZP-cron-watchdog (lane ZP-cron-watchdog, prompt-driven round)",
-  "note": "v1 首轮建。2026-11-29、v2 校准计数口径：signature = <lane>|<verdict>|<scheduler_result>；仅当<新的自然轮>复现同签名才 recurrence_count+1，同一轮被下一轮看门狗再次观察只更新 last_seen/evidence/next_check。watch_items = 已确认但尚未构成 lane verdict 的残留；closed = 已闭合不再计数。v3 (2026-12-01)：新增 W1 触发器双层并发（P0）、W3 归属污染、W4 仓库脏项；11-30 的 UNPUSHED_DOCS 关闭。v4 (2026-12-04)：主机 12-02 22:39 关机 → 12-04 02:12 开机，12-03 全车道 MISSING；12-04 Windows 触发层 0/2、DSH 排程 19:47 一次性补投 4 条；新增 OVERDUE_BATCH_DELIVERY / WINDOWS_LAYER_ZERO_RUNS / SCHEDULER_LEG_UNOBSERVABLE / ZP-daily-content|FAILED(QUOTA) / ZP-k3-review|BLOCKED。",
+  "note": "v1 首轮建。2026-11-29、v2 校准计数口径：signature = <lane>|<verdict>|<scheduler_result>；仅当<新的自然轮>复现同签名才 recurrence_count+1，同一轮被下一轮看门狗再次观察只更新 last_seen/evidence/next_check。watch_items = 已确认但尚未构成 lane verdict 的残留；closed = 已闭合不再计数。v3 (2026-12-01)：新增 W1 触发器双层并发（P0）、W3 归属污染、W4 仓库脏项；11-30 的 UNPUSHED_DOCS 关闭。v4 (2026-12-04)：主机 12-02 22:39 关机 → 12-04 02:12 开机，12-03 全车道 MISSING；12-04 Windows 触发层 0/2、DSH 排程 19:47 一次性补投 4 条；新增 OVERDUE_BATCH_DELIVERY / WINDOWS_LAYER_ZERO_RUNS / SCHEDULER_LEG_UNOBSERVABLE / ZP-daily-content|FAILED(QUOTA) / ZP-k3-review|BLOCKED。 ; v5 (2026-12-05): 18:17 daily 自然輪恢復（wrapper 18:17:02→18:21:28 exit=0, preflight 10/10, lock pid 31768, bus PARTIAL, push fdd6eed3）; 12:05 k3 仍 MISSING（0 wrapper/0 bus）+ 15:57 手動起動 0x800700A0; weekly 12-04 19:23 MISSING（手動報告 19:56 才落）; blog 20:17 未到; 新增 SCHEDULER_MANUAL_START_FAILED_0x800700A0; DUAL/OVERDUE/WINDOWS_ZERO/SCHEDULER_LEG/NF-01/REPO_DIRTY 復現計數。 ; v6 (2026-12-06): Windows 觸發層全天 5/5 車道 0 個 wrapper run-start（五份 cron-ZP-*.log 對 2026/12/06 命中 0）; DSH 補投 3 條落地（k3 12:26 / blog 12-06 09:14 / watchdog 20:48）+ daily 20:48 在飛; k3 BLOCKED 連續第 3 次（recurrence 3）; 關閉 QUOTA 單（12-05 dsh0 / 12-06 未調 dsh）; 新增 ZP-daily-content|MISSING、ZP-blog-deepfix|MISSING、LANE_ARTIFACTS_UNPUSHED、SRC_WRITE_WITHOUT_LOCK; 更正 0x800700A0 -> 0x800710E0 (ERROR_REQUEST_REFUSED 4320)。 ; v6 更正 (2026-12-06 20:58): 20:50:45 出现 daily preflight-only BLOCKED（DEEPSEEK_API_KEY absent -> wrapper_exit=10、dsh 未调用、AUTO-FILL 报告），故当日 daily 由 MISSING 改写为 ZP-daily-content|BLOCKED|10；同次刷新导致 lane-status 调度器腿被清空 + 12-05 daily PARTIAL->NO_OP，新增 LANE_STATUS_REFRESH_DEGRADED (P1)。",
   "anomalies": {
     "ZP-weekly-meta|PARTIAL|0": {
       "lane": "ZP-weekly-meta",
       "verdict": "PARTIAL",
       "first_seen": "2026-11-29T18:07:08+08:00",
-      "last_seen": "2026-12-04T19:52:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
       "recurrence_count": 1,
-      "next_check": "2026-12-05T18:07:00+08:00",
+      "next_check": "2026-12-11T19:23:00+08:00",
       "evidence": [
         "lane-status.json @2026-12-02T10:07:04Z: day 2026-11-27 status=PARTIAL (expected 19:23); scheduler Last=2026-11-27 19:23:00 Result=0 Next=2026-12-04 19:23",
         "cron-ZP-weekly-meta.log: run end 2026/11/27 19:32:09.30 exit=0; dsh exit=0",
         "lane-runs: ZP-weekly-meta-20261127T193209-1272 verdict=PARTIAL dsh=0 wrapper=0 pushed=true head=a9f7c72d",
         "report .hermes/logs/2026-11-27-ZP-weekly-meta.md: VERDICT/CONSUMED/DELIVERED/NEXT + RETRY_OF + 数据来源 齐",
-        "2026-12-04 19:47 DSH 补投（scheduledAt 19:23 -> deliveredAt 19:47:05，延迟 24m05s）；19:48 产 periodic-review-weekly/monthly-2026-12-04；19:53:41 产 2026-12-04-ZP-weekly-meta-hold-state.json（verdict PARTIAL / run_mode manual_session_via_dsh_schedule / weekly_wrapper_ran_today=false / data_supply STALE_NO_DECISION_WINDOW）；19:54 仍无 2026-12-04-ZP-weekly-meta.md -> 今日轮在飞，未构成新的完成轮，不计数"
+        "2026-12-04 19:47 DSH 补投（scheduledAt 19:23 -> deliveredAt 19:47:05，延迟 24m05s）；19:48 产 periodic-review-weekly/monthly-2026-12-04；19:53:41 产 2026-12-04-ZP-weekly-meta-hold-state.json（verdict PARTIAL / run_mode manual_session_via_dsh_schedule / weekly_wrapper_ran_today=false / data_supply STALE_NO_DECISION_WINDOW）；19:54 仍无 2026-12-04-ZP-weekly-meta.md -> 今日轮在飞，未构成新的完成轮，不计数",
+        "12-04 19:56:13 手動輪終落 2026-12-04-ZP-weekly-meta.md（40,300 B, PARTIAL, 28d HOLD）；但 19:23 仍無 wrapper/bus，自然輪 MISSING",
+        "2026-12-06 复核：12-04 19:23 仍 0 wrapper / 0 bus（cron-ZP-weekly-meta.log 末次 run start 11/27 19:23:00.55）；2026-12-04-ZP-weekly-meta.md 为 DSH 补投 19:47:05 -> 19:56:13 落盘（PARTIAL，28d 全 HOLD）",
+        "2026-12-06 非到期日；下一次自然轮窗口 2026-12-11 19:23"
       ],
-      "result": "PARTIAL 有真实交付（报告 + gsc-fix-decision.json + geo-probe.json，已 push a9f7c72d），非空转；12-04 19:23 的 28d 经营判决行（11-08 批 82.1% 门）+ 11-18 desc 批 14d 读数必须由今日 DSH 轮出，看门狗不代判；禁止重做 DELIVERED。",
+      "result": "12-04 自然轮 MISSING 维持（补投 PARTIAL 全 HOLD，无可重做内容）；候 12-11 19:23 自然轮 + GSC 新导出。",
       "status": "open"
     },
     "ZP-blog-deepfix|PARTIAL|0": {
       "lane": "ZP-blog-deepfix",
       "verdict": "PARTIAL",
       "first_seen": "2026-11-29T18:07:08+08:00",
-      "last_seen": "2026-12-04T19:52:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
       "recurrence_count": 1,
-      "next_check": "2026-12-05T20:17:00+08:00",
+      "next_check": "2026-12-12T20:17:00+08:00",
       "evidence": [
         "lane-status.json @2026-12-02T10:07:04Z: day 2026-11-28 status=PARTIAL (expected 20:17); scheduler Last=2026-11-28 20:17:00 Result=0 Next=2026-12-05 20:17",
         "cron-ZP-blog-deepfix.log: run end 2026/11/28 20:22:58.52 exit=0; dsh exit=0",
         "lane-runs: ZP-blog-deepfix-20261128T202258-24640 verdict=PARTIAL pushed=true head=ef51b830 (files: blog-data zh-hk/en/ja)",
         "report .hermes/logs/2026-11-28-ZP-blog-deepfix.md exists (17235 B), four fields present",
-        "2026-12-04 round: not due (next 2026-12-05 20:17); no new natural run -> count not incremented"
+        "2026-12-04 round: not due (next 2026-12-05 20:17); no new natural run -> count not incremented",
+        "2026-12-06 复核：12-05 20:17 自然轮 0 wrapper / 0 bus；DSH 補投 scheduledAt 12-05 20:17 -> deliveredAt 12-06 01:14:56Z（延遲 12h57m56s）",
+        "12-06 09:21 commit 48664710（en catalog 深度復活，13,911->23,965 字元）已 push；09:45 commit 49fe8ccc（報告 + ledger EXP-1206 + queue）本地未推",
+        "2026-12-06-ZP-blog-deepfix.md 18,586 B @09:45:53，PARTIAL，五字段齊"
       ],
-      "result": "PARTIAL 有真实交付（三语 blog-data 已 push ef51b830）；下轮 12-05 20:17 接 11-28 NEXT ①–⑤（行级认证残留 / 部署后三语 curl / title-meta 批 / D6 统计批 / 7-14-28d 复测），禁止重做 DELIVERED。",
+      "result": "11-28 自然轮 PARTIAL 仍是最后一条自然轮；12-06 补投交付为真实内容（已 push 48664710），按「补投不冒充自然轮」不升级、不重做。",
       "status": "open"
     },
     "ZP-k3-review|PARTIAL|0": {
@@ -55,39 +61,115 @@
       "result": "PARTIAL 有真实交付（341 行报告 + independent-verify JSON；T1 纸袋 metadata 三语上线已由 k3 复核，T2/T3 未落地，SB 保持 PENDING；零 src 写入；已 push 9b15b3a3）。状态：被 12-04 BLOCKED 签名取代，保留只为计数连续，不再发 NEXT。",
       "status": "superseded"
     },
-    "ZP-daily-content|FAILED": {
-      "lane": "ZP-daily-content",
-      "verdict": "FAILED",
-      "first_seen": "2026-12-01T18:20:44+08:00",
-      "last_seen": "2026-12-04T19:52:14+08:00",
-      "recurrence_count": 2,
-      "next_check": "2026-12-05T18:17:00+08:00",
-      "evidence": [
-        "cron-ZP-daily-content.log: run start 2026/12/01 18:20:44 -> dsh: QUOTA: Insufficient Balance -> dsh exit=1 -> run end exit=1",
-        "cron-ZP-daily-content.log: run start 2026/12/02 18:17:01.51 -> dsh: QUOTA: Insufficient Balance (request_id 0bdf8409-...) -> dsh exit=1 -> run end 2026/12/02 18:17:09.08 exit=1",
-        "lane-runs 末条 ZP-daily-content-20261202T181708-20360: FAILED / dsh 1 / wrapper 1 / key_consumed=false / report=2026-12-02-ZP-daily-content.failure.md (AUTO-FILL, 297 B)",
-        "wrapper 内 QUOTA 命中总数：daily 7 次 / k3 4 次 / gsc-feedback 5 次",
-        "2026-12-04 DSH 补投轮 19:47 开跑 -> 19:52:14 落 2026-12-04-ZP-daily-content.md (20508 B) 自判 BLOCKED：同一条阻断链（无 preflight/锁、Windows 12-03/12-04 零运行、dsh QUOTA、GSC 无 12-04 档、白名单未解、验收车道同日 BLOCKED），零 src -> 并入本单，不另开"
-      ],
-      "result": "同一根因（headless dsh 额度耗尽 + 触发层断裂）连续两轮 FAILED，12-04 补投轮转为 BLOCKED；未充值/换 key 前 retry 无意义，属 request_human。",
-      "status": "open"
-    },
     "ZP-k3-review|BLOCKED": {
       "lane": "ZP-k3-review",
       "verdict": "BLOCKED",
       "first_seen": "2026-12-04T19:49:09+08:00",
-      "last_seen": "2026-12-04T19:49:09+08:00",
-      "recurrence_count": 1,
-      "next_check": "2026-12-05T12:05:00+08:00",
+      "last_seen": "2026-12-06T12:28:45+08:00",
+      "recurrence_count": 3,
+      "next_check": "2026-12-07T12:05:00+08:00",
       "evidence": [
         "report .hermes/logs/2026-12-04-ZP-k3-review.md (16026 B, 19:49:09): VERDICT BLOCKED / CONSUMED / DELIVERED / NEXT / 数据来源 齐; §1 四方对账; §2 B1-B4 blocker 链",
         "independent-verify-2026-12-04.json (4122 B, 19:48:38)",
         "B1: lane-runs 无 12-03/12-04 行; wrapper 无 12-03/12-04 run start; 无 12-03/12-04 报告",
         "B2: dsh QUOTA (12-01 daily / 12-02 k3 / 12-02 daily)",
         "B3: GSC数据/ 最新 2026-11-28，无 12-01/02/03/04 导出 -> 12-04 28d 82.1% 判决门不可读",
-        "B4: scripts/lane-git-commit.py ALLOWED_PATHS 仍缺 9 条路径"
+        "B4: scripts/lane-git-commit.py ALLOWED_PATHS 仍缺 9 条路径",
+        "2026-12-05 15:51:03 DSH k3 提醒投遞（scheduledAt 04:05Z -> deliveredAt 07:51:03Z，延遲 3h46m）；15:53:33 落 2026-12-05-ZP-k3-review.md（17,546 B）自判 BLOCKED",
+        "2026-12-05 12:05 無 wrapper run start、無 lane-runs 記錄；lane-status 18:07 快照 k3 Last=2026-12-05 15:57:03 Result=2147946720（0x800700A0），同秒無 wrapper -> 手動起動被拒",
+        "2026-12-06 12:05 到期：wrapper cron-ZP-k3-review.log 對 2026/12/06 命中 0、無 run start；lane-runs.jsonl 12-06 記錄 0",
+        "2026-12-06 12:26:32 DSH 補投（scheduledAt 04:05Z -> deliveredAt 04:26:32Z，延遲 21m32s）-> 12:28:45 落 2026-12-06-ZP-k3-review.md（18,751 B，VERDICT BLOCKED / 五字段齊）",
+        "12-06 報告 B1 任務被拒 2147946720（0x800710E0）/ B2 GSC 無 12-01..06 新檔 / B3 ALLOWED_PATHS 缺 9 條；UNTRACKED（未提交）"
       ],
-      "result": "运行前提不成立（无 Windows 调度、无 headless 额度、无 GSC 新档、白名单未解）；该轮由 DSH 排程 19:47 补投，产出真实但绕开 preflight/总线。",
+      "result": "三連 BLOCKED（12-04 / 12-05 / 12-06）：自然輪 0 wrapper/0 bus，補投報告自判 BLOCKED；B1 任務拒絕 + B2 GSC 供給 + B3 白名單 9 條均未解。executor 側無權處理，等 K3-admin/K3。",
+      "status": "open"
+    },
+    "ZP-blog-deepfix|MISSING": {
+      "lane": "ZP-blog-deepfix",
+      "verdict": "MISSING",
+      "first_seen": "2026-12-05T21:02:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-12T20:17:00+08:00",
+      "evidence": [
+        "2026-12-05 20:17 +45min 內 cron-ZP-blog-deepfix.log 無 run start（末次 11/28 20:17:00.51）；lane-runs 12-05/06 = 0",
+        "DSH 補投延遲 12h57m56s（scheduledAt 12-05 20:17 -> deliveredAt 12-06 09:14:56），卻做出真實交付：commit 48664710 已 push"
+      ],
+      "result": "自然輪缺、交付真實；不重做 en 文，只差 49fe8ccc 推送與觸發器修復。",
+      "action": "modify_payload",
+      "status": "open"
+    },
+    "ZP-cron-watchdog|LANE_ARTIFACTS_UNPUSHED": {
+      "lane": "ZP-cron-watchdog",
+      "kind": "delivery_backlog",
+      "severity": "P2",
+      "first_seen": "2026-12-06T20:50:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-07T18:17:00+08:00",
+      "evidence": [
+        "git rev-list --count origin/main..HEAD = 1；HEAD 49fe8ccc / origin/main 48664710",
+        "49fe8ccc 內容 = 2026-12-06-ZP-blog-deepfix.md + live-evidence + flywheel-learning-ledger.json + blog-money-keyword-queue.json",
+        "2026-12-06-ZP-k3-review.md 與 independent-verify-2026-12-06.json 為未跟蹤"
+      ],
+      "result": "本地車道產物未推；內容低害（.hermes/logs + 隊列/賬本），等下一個 ≥30min push 窗由 blog/daily 帶出。看門狗不代推。",
+      "action": "retry_at_next_push_window",
+      "status": "open"
+    },
+    "ZP-blog-deepfix|SRC_WRITE_WITHOUT_LOCK": {
+      "lane": "ZP-blog-deepfix",
+      "kind": "lock_protocol_gap",
+      "severity": "P2",
+      "first_seen": "2026-12-06T09:21:22+08:00",
+      "last_seen": "2026-12-06T09:45:53+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-12T20:17:00+08:00",
+      "evidence": [
+        "12-06 09:21:22 commit 48664710 寫 src/data/blog-data/en.json + src/data/blog-posts.ts",
+        "寫入期間 .hermes/locks/lane.lock 不存在（20:49/20:50 兩次查）；SESSION_LOCK.md 無 12-06 聲明（頂部仍 11-30 03:35 已釋放）",
+        "12-05/06 皆無 wrapper run → 無 preflight 持鎖"
+      ],
+      "result": "一次無鎖 src 寫入；未造成衝突（寫入後 src clean 且已 push）。建議下次同類補投先在 SESSION_LOCK.md 聲明並查 lane.lock。",
+      "action": "modify_payload",
+      "status": "open"
+    },
+    "ZP-daily-content|BLOCKED|10": {
+      "lane": "ZP-daily-content",
+      "verdict": "BLOCKED",
+      "signature_detail": "preflight blocked, dsh not called, wrapper_exit=10",
+      "first_seen": "2026-12-06T20:50:45+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-07T18:17:00+08:00",
+      "evidence": [
+        "run-context-ZP-daily-content.json generated_at 2026-12-06 20:50:45, preflight.verdict=blocked, blocked_reason=\"DEEPSEEK_API_KEY absent from scheduled process environment\"",
+        "lane-runs 末条 ZP-daily-content-20261206T205052: phase=preflight, wrapper_exit=10, dsh_exit=null, key_consumed=false, report_auto_generated=true",
+        "2026-12-06-ZP-daily-content.md 1,169 B @20:50:52: VERDICT BLOCKED / CONSUMED preflight only / DELIVERED NONE / NEXT K3-admin（无“数据来源”行）",
+        "同次 10 项检查：dsh_credential_environment FAIL / dsh_effective_provider_model FAIL (dsh --dump-config exit 1) / lock_acquired FAIL（前置未过不抢锁），其余 7 项 OK",
+        "该次无 wrapper run-start（cron-ZP-daily-content.log 对 2026/12/06 命中 0）→ trigger=schtasks 为 preflight 默认值，不可当计划任务触发证据",
+        "20:52:39 evidence JSON 14,327 B；20:53:25 正式报告 27,418 B（覆盖 20:50:52 的 AUTO-FILL 1,169 B）；20:50:23 gsc-2026-12-06-recount.json + 95 词分层 CSV"
+      ],
+      "result": "凭据/env 传递问题导致 preflight 拦下、dsh 未调用、零 src；但同一会话补出了真实证据交付（12-06 三窗复算 + 带钱词四层）。作用域未证：daily 报告称 Machine 域 key 在位（len 35），需管理员用任务身份 smoke test 区分「进程 env 未传递」vs「任务环境丢 key」。",
+      "action": "request_human",
+      "status": "open"
+    },
+    "ZP-cron-watchdog|LANE_STATUS_REFRESH_DEGRADED": {
+      "lane": "ZP-cron-watchdog",
+      "kind": "status_artifact_degradation",
+      "severity": "P1",
+      "first_seen": "2026-12-06T20:50:52+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 1,
+      "next_check": "2026-12-07T12:05:00+08:00",
+      "evidence": [
+        "lane-status.json generated_at 2026-12-06T12:50:52.280Z（由 lane-preflight.py 内的 node scripts/lane-status.mjs 触发，同一非提升令牌）",
+        "四条 lane 的 scheduler 腿被写成空 {}（Get-ScheduledTask 拒绝访问时静默降级）",
+        "2026-12-05 ZP-daily-content 由 PARTIAL 改判 NO_OP，report 落到 2026-12-05-ZP-daily-content-reminder-addendum.md（NO_OP/ALREADY_DONE 覆盖主报告）",
+        "2026-12-06 ZP-daily-content 判 MISSING，忽略同秒已写入的 preflight 总线行与 AUTO-FILL 报告",
+        "git diff -- .hermes/logs/lane-status.json: 418 insertions / 199 deletions（旧快照只存在于 HEAD 49fe8ccc）"
+      ],
+      "result": "非提升刷新把调度器腿与 12-05 交付事实一起降级；恢复需提升会话重刷，修脚本需 lane-status.mjs owner（空腿不得静默写、报告优先级、preflight 行判 BLOCKED）。",
+      "action": "modify_payload",
       "status": "open"
     }
   },
@@ -97,18 +179,22 @@
       "kind": "systemic_trigger_conflict",
       "severity": "P0",
       "first_seen": "2026-12-01T18:14:00+08:00",
-      "last_seen": "2026-12-04T19:52:00+08:00",
-      "recurrence_count": 2,
-      "next_check": "2026-12-05T18:07:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 3,
+      "next_check": "2026-12-07T18:17:00+08:00",
       "evidence": [
         "Windows 层：.hermes/cron-run/ZP-*.cmd -> dsh --profile headless；末次运行 2026-12-02（k3 12:05:16 exit=1 / watchdog 18:07:15 exit=1 / daily 18:17:09 exit=1）",
         "DSH 层：schedule_list 4 条 active lane + watchdog；2026-12-04 四条 lastDelivery 落在 19:47:04.069Z-19:47:05.419Z（1.35 秒内），scheduledAt 分别为 12:05/18:07/18:17/19:23 -> 积压补投",
         "12-04 19:47 起 .dsh/sessions/--F-zprintpro-nextjs--/ 4 个会话文件同秒增长；k3 19:49:09 出报告，weekly 19:48 出 periodic-review",
         "DSH 补投轮不跑 lane-preflight.py -> 无 lane.lock、无 run-context、无 lane-runs 行、无 host 侧 commit/push",
         "scripts/switch-zp-trigger-to-dsh-20261201.ps1 至今未跑过任何模式：.hermes/backups/trigger-switch-dsh-20261201 不存在，.hermes/logs/trigger-switch-dsh-20261201-audit.json 不存在",
-        "12-04 形态变化：Windows 层 0 运行、DSH 层独跑 -> 冲突未裁，但实际承压方已换成 DSH"
+        "12-04 形态变化：Windows 层 0 运行、DSH 层独跑 -> 冲突未裁，但实际承压方已换成 DSH",
+        "12-05 兩層同日活躍：Windows daily 18:17:02→18:21:28（bus PARTIAL/push fdd6eed3）；DSH 18:40:45 投 watchdog、18:40:47 投 daily（皆延遲），k3 15:51、weekly 12-04 19:47",
+        "DSH 輪不跑 lane-preflight.py -> 無 lane.lock、無 run-context、無 bus 行、無 host commit；與 Windows 輪語義不同",
+        "2026-12-06: 五份 cron-ZP-*.log 对 2026/12/06 命中 0；lane-runs 12-06 = 0",
+        "2026-12-06: DSH schedule_list 4 条投递（k3 12:26:32 / watchdog 20:48:09 / daily 20:48:11 / blog 01:14:56）"
       ],
-      "result": "双层并存未裁决：DSH 补投轮绕开锁与总线，Windows 轮 12-04 起 0 运行。建议 K3/admin 二选一：(a) 查清 Windows 层 0 运行原因后执行 switch 脚本 -Apply（并补 DSH 轮的 preflight/bus 挂钩）；(b) 恢复 Windows 层并暂停 DSH 4 条 lane 排程。",
+      "result": "12-06 兩層同時「應跑」但 Windows 5/5 車道 0 個 wrapper run；DSH 补投 k3 12:26 / blog 09:14 / watchdog 20:48 / daily 20:48(在飛)。Windows 链路独有 preflight+锁+bus+host commit，DSH 补投全绕开 → 总线必然出现「整天 0 记录而实际有人干活」。未裁决（P0）。",
       "action": "request_human",
       "status": "open"
     },
@@ -117,17 +203,19 @@
       "kind": "trigger_latency",
       "severity": "P1",
       "first_seen": "2026-12-04T19:47:05+08:00",
-      "last_seen": "2026-12-04T19:47:05+08:00",
-      "recurrence_count": 1,
-      "next_check": "2026-12-05T18:07:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 2,
+      "next_check": "2026-12-06T18:07:00+08:00",
       "evidence": [
         "k3: scheduledAt 2026-12-04T04:05:00Z -> deliveredAt 2026-12-04T11:47:04.069Z (延迟 7h42m04s)",
         "watchdog: scheduledAt 2026-12-04T10:07:00Z -> deliveredAt 11:47:04.756Z (1h40m04s)",
         "daily: scheduledAt 2026-12-04T10:17:00Z -> deliveredAt 11:47:04.924Z (1h30m04s)",
         "weekly: scheduledAt 2026-12-04T11:23:00Z -> deliveredAt 11:47:05.419Z (24m05s)",
-        "四条 deliveredAt 落在 1.35 秒内 -> 积压补投；主机 02:12:52 已开机、DSH app 进程 StartTime 2026-12-04 02:28:19，说明投递并未按时刻发生"
+        "四条 deliveredAt 落在 1.35 秒内 -> 积压补投；主机 02:12:52 已开机、DSH app 进程 StartTime 2026-12-04 02:28:19，说明投递并未按时刻发生",
+        "watchdog: scheduledAt 2026-12-05T10:07Z -> deliveredAt 10:40:45Z（+33m45s）",
+        "daily: scheduledAt 2026-12-05T10:17Z -> deliveredAt 10:40:47Z（+23m47s）；k3: 04:05Z -> 07:51:03Z（+3h46m）"
       ],
-      "result": "补投期间 0 产出可归因；四条车道同秒开跑且有两条写盘能力（daily 写 src、weekly 写 .hermes/logs），无锁保护。",
+      "result": "12-06 再次批量补投：watchdog 20:48:09 与 daily 20:48:11 相隔 2s；延迟 watchdog 2h41m09s / daily 2h31m11s / k3 21m32s / blog 12h57m56s。补投时刻取决于 DSH 主机在线，非按点。",
       "action": "request_human",
       "status": "open"
     },
@@ -136,16 +224,18 @@
       "kind": "trigger_dead",
       "severity": "P1",
       "first_seen": "2026-12-04T18:17:09+08:00",
-      "last_seen": "2026-12-04T19:52:00+08:00",
-      "recurrence_count": 1,
-      "next_check": "2026-12-05T18:17:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 2,
+      "next_check": "2026-12-06T12:05:00+08:00",
       "evidence": [
         "12-03 由停机解释：System 6006 @2026-12-02 22:39:04 + Kernel-General 12 @2026-12-04 02:12:52 + 全 repo 12-03 mtime=0",
         "12-04 机器在线（02:12:52 起，AC 供电、无电池）：12:05 k3 与 18:17 daily 两个应触发点均无 wrapper run start / 无 bus 行 / 无报告",
         "任务 XML 实读 C:\\Windows\\System32\\Tasks\\ZP-daily-content：Trigger Enabled=true、Settings Enabled=true、StartWhenAvailable=false、MultipleInstancesPolicy=IgnoreNew",
-        "cron-execution-report.md 末条 = 2026-12-02 18:17:08 ZP-daily-content FAILED(dsh)"
+        "cron-execution-report.md 末条 = 2026-12-02 18:17:08 ZP-daily-content FAILED(dsh)",
+        "12-05 daily 恢復自然輪：wrapper run start 18:17:02.07、preflight 10/10、lock pid 31768、dsh exit=0、run end 18:21:28.69 exit=0、bus PARTIAL、push fdd6eed3",
+        "12-05 k3 12:05 仍 0 wrapper/0 bus（末次自然輪停在 12-02 12:05:16 exit=1 QUOTA）；weekly 12-04 19:23 亦 0"
       ],
-      "result": "12-04 的 0/2 不能由停机解释；候选原因（S4U 登入失败 / 任务实例队列 / missed-run 不前移 / 其它管理动作）均未证实，需管理员会话回读 LastTaskResult。",
+      "result": "12-06 由「部分車道 0」回到「全層 0」：5/5 車道無 wrapper run-start（daily 18:17 / k3 12:05 / watchdog 18:07 均到期未跑）。12-05 daily 已證鏈路可用 → 屬觸發層/主機在線問題。",
       "action": "request_human",
       "status": "open"
     },
@@ -154,17 +244,18 @@
       "kind": "evidence_gap",
       "severity": "P2",
       "first_seen": "2026-12-04T19:50:00+08:00",
-      "last_seen": "2026-12-04T19:50:00+08:00",
-      "recurrence_count": 1,
-      "next_check": "2026-12-05T18:07:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 2,
+      "next_check": "2026-12-06T18:07:00+08:00",
       "evidence": [
         "Get-ScheduledTask -> 拒绝访问 HRESULT 0x80041003",
         "schtasks /query -> ERROR: The system cannot find the path specified (exit 1)",
         "COM Schedule.Service.Connect() -> 0x80070003",
         "reg query HKLM\\...\\Schedule\\TaskCache\\Tree\\ZP-daily-content -> Access is denied",
-        "Microsoft-Windows-TaskScheduler/Operational IsEnabled=False（系统默认关闭），无事件可作证"
+        "Microsoft-Windows-TaskScheduler/Operational IsEnabled=False（系统默认关闭），无事件可作证",
+        "12-05 18:41 Get-ScheduledTask -> 拒絕訪問（本會話 non-elevated）；schtasks /query -> exit 1；只能引用 18:07 腳本快照"
       ],
-      "result": "DSH 沙箱限制导致四方对账退化为三方（wrapper/bus/报告）；需要由 wrapper 侧（有 RPC 权限）把 LastRunTime/LastTaskResult 写进 lane-status 或单独快照，否则每轮看门狗都缺这一腿。",
+      "result": "12-06 仍不可查（Get-ScheduledTask 拒絕訪問 0x80041003；schtasks /query exit 1）。本輪調度器腿全部標「12-05 18:07 快照」；需 wrapper 側落 LastRunTime/LastTaskResult 帶 generated_at 的快照。",
       "action": "modify_payload",
       "status": "open"
     },
@@ -172,16 +263,18 @@
       "lane": "ZP-daily-content",
       "kind": "systemic_precondition",
       "first_seen": "2026-11-29T18:20:56+08:00",
-      "last_seen": "2026-12-04T19:49:00+08:00",
-      "recurrence_count": 3,
-      "next_check": "2026-12-05T12:05:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 4,
+      "next_check": "2026-12-06T18:17:00+08:00",
       "evidence": [
         "scripts/lane-git-commit.py ALLOWED_PATHS 2026-12-04 复读：仍 10 条，无 category-seo-content.ts / category-conversion-blocks.ts / src/components/ / ProductPageV9.tsx / payment-methods/page.tsx",
         "2026-12-04-ZP-k3-review.md §2 B4: 9 条路径缺失，k3 注记为「连续第 4 天」",
         "2026-11-29-ZP-daily-content.md NF-01: 11-28 交付 5 文件实际只提交 2 个；11-30 daily 只提交 seo.ts（白名单半边）",
-        "risk: title 10 個起 vs 正文 26x100 個起 的新矛盾若只提交 seo.ts 会复现"
+        "risk: title 10 個起 vs 正文 26x100 個起 的新矛盾若只提交 seo.ts 会复现",
+        "12-05 daily 報告 NEXT① 明寫「K3-admin P0 第 5 次，按 §5.3 補 9 條 ALLOWED_PATHS」；本輪 src 0 交付",
+        "2026-12-06: GSC 供给部分解除（12-06 三窗 + 关键词/网页 21 份 14:03–14:22）；白名单仍缺 9 条"
       ],
-      "result": "未解；已从「无提案」升级为「k3 已给 9 条路径提案」，只差 host/K3-admin 落地。属 11-29 同一诉求复发，不开新单。",
+      "result": "第 6 天未解：ALLOWED_PATHS 仍缺 9 條（category-seo-content.ts / category-conversion-blocks.ts / product-faqs.ts / products-content.ts / ProductPageV9.tsx / CategorySidebar.tsx / HotProducts.tsx / WhatsAppFloat.tsx / payment-methods/page.tsx）；纸袋 100 起/舊號无法提交。",
       "action": "request_human",
       "status": "open"
     },
@@ -208,16 +301,38 @@
       "kind": "repo_hygiene",
       "severity": "medium",
       "first_seen": "2026-12-01T18:16:00+08:00",
-      "last_seen": "2026-12-04T19:51:00+08:00",
-      "recurrence_count": 2,
-      "next_check": "2026-12-05T18:07:00+08:00",
+      "last_seen": "2026-12-06T20:55:30+08:00",
+      "recurrence_count": 3,
+      "next_check": "2026-12-06T18:07:00+08:00",
       "evidence": [
         "2026-12-04 19:51: git status --porcelain = 101 项，src/ = 0 行",
         ".hermes/cron-lanes.json 仍与 HEAD(95a1fb6d) 差 9 行时间（working 18:17/19:23/20:17/12:05/18:07 vs committed 21:17/20:52/23:47/07:10/06:43）",
-        "HEAD = origin/main = 9b15b3a3 (2026-12-01 12:12:41)，之后 0 commit；12-02 wrapper 写出的 lane-runs/lane-status/run-context 均未提交"
+        "HEAD = origin/main = 9b15b3a3 (2026-12-01 12:12:41)，之后 0 commit；12-02 wrapper 写出的 lane-runs/lane-status/run-context 均未提交",
+        "12-05 18:21 push fdd6eed3 攜帶 28 檔案（12-01..12-05 報告/state），HEAD=origin/main；dirty 101→87，src=0",
+        "cron-lanes.json 仍與 HEAD 差 9 行（working 18:17/19:23/20:17/12:05/18:07 vs committed 21:17/20:52/23:47/07:10/06:43）；lane-runs/lane-status 亦 dirty"
       ],
-      "result": "仓库 SSoT 与实际调度器仍不一致（新读者会拿到旧时刻）；12-02 的总线/报告改动全在本地未提交。均非本轮车道产物，不代提交；建议随下一 push 窗口由 owner 提交。",
+      "result": "12-06 dirty 109 行（untracked 93，多為 11 月 _bak-*-merge-* 殘留）+ ahead 1（49fe8ccc）；src clean。非本輪產物，建議 owner 下一 push 窗一併清理/提交。",
       "action": "retry_at_next_push_window",
+      "status": "open"
+    },
+    "ZP-cron-watchdog|SCHEDULER_MANUAL_START_FAILED_0x800710E0": {
+      "lane": "ZP-cron-watchdog",
+      "kind": "scheduler_result_pollution",
+      "severity": "P2",
+      "first_seen": "2026-12-04T19:53:03+08:00",
+      "last_seen": "2026-12-05T15:57:03+08:00",
+      "recurrence_count": 3,
+      "next_check": "2026-12-07T12:05:00+08:00",
+      "evidence": [
+        "lane-status.json @2026-12-05 18:07: daily Last=2026-12-04 19:53:03 Result=2147946720；weekly 同秒同值；k3 Last=2026-12-05 15:57:03 Result=2147946720",
+        "上述三個時刻 wrapper 均無 run start（daily 12-04 19:53 / weekly 12-04 19:53 / k3 12-05 15:57）；k3 15:51 與 daily/weekly 12-04 19:47 為 DSH 手動輪時間窗",
+        "對照：daily 2026-12-05 18:17:02.07 自然輪 wrapper run start -> 18:21:28 exit=0，證明任務 action 可正常起動",
+        "0x800700A0 = ERROR_BAD_ARGUMENTS（2147946720）；任務 XML = powershell.exe -File F:\\zprintpro-nextjs\\.hermes\\cron-run\\ZP-daily-content.ps1，S4U + HighestAvailable，StartWhenAvailable=false",
+        "2026-12-06 更正：2147946720 == 0x800710E0（低字 0x10E0=4320，net helpmsg 4320 = \"The operator or administrator has refused the request.\"）；旧写法 0x800700A0=2147942560 为换算错误",
+        "12-06 无新调度器实例可读（非提升会话）；last_seen 保持 2026-12-05 15:57:03"
+      ],
+      "result": "疑为 DSH 会话以非提升/非 S4U 身份 Start-ScheduledTask 或 schtasks /run 被拒（ERROR_REQUEST_REFUSED），非计划触发失败；令 LastResult 恒非 0，污染调度器判据。需管理员确认。",
+      "action": "request_human",
       "status": "open"
     }
   },
@@ -233,16 +348,31 @@
       "closed_at": "2026-12-01T18:09:00+08:00",
       "evidence": "git merge-base --is-ancestor 6c5ee176 origin/main = exit 0; git merge-base --is-ancestor a737f731 origin/main = exit 0; HEAD = origin/main = 9b15b3a3; 12-01 k3 lane push carried them",
       "note": "11-30 watchdog W1 的 2 个本地 docs commit 已随 12-01 k3 push 带出，不再计数"
+    },
+    {
+      "signature": "ZP-daily-content|FAILED (QUOTA)",
+      "closed_at": "2026-12-06T20:55:30+08:00",
+      "evidence": "12-05 18:17 自然轮 dsh_exit=0（bus + wrapper + push fdd6eed3）；12-06 未调用 dsh（0 wrapper run）→ 无 QUOTA 复现。原 last_seen=2026-12-04T19:52:14+08:00，recurrence=2",
+      "note": "额度阻断已解；触发层缺失由 ZP-daily-content|MISSING 单独跟踪，不重复开单"
+    },
+    {
+      "signature": "ZP-daily-content|MISSING (transient)",
+      "closed_at": "2026-12-06T20:55:30+08:00",
+      "evidence": "18:17 到期 +45min 时确实 0 run；但 20:50:45 出现 preflight-only 调用（wrapper_exit=10、AUTO-FILL 报告），MISSING 不再成立",
+      "note": "同一看门狗轮内随证据出现而改写为 ZP-daily-content|BLOCKED|10，不跨轮计数"
     }
   ],
   "last_round": {
-    "date": "2026-12-04",
-    "scheduled_at": "18:07 (DSH delivered 19:47:04)",
+    "date": "2026-12-06",
+    "scheduled_at": "18:07 (DSH delivered 20:48:09; Windows script 18:07 = 0 run, log mtime 12-05 18:07:35)",
     "script_exit": null,
-    "script_exit_semantics": "本轮为 prompt-driven DSH 轮，未运行 scripts/cron-watchdog.py；Windows 脚本轮 12-03/12-04 均未触发",
-    "alerts": null,
+    "script_exit_semantics": "Windows 脚本轮本日 0 run（无 log 追加）；本报告为 DSH 补投轮产物，非脚本轮。",
+    "alerts": 10,
     "verdict": "PARTIAL",
-    "lane_status": "STALE (generated 2026-12-02T10:07:04Z, bus 168, ATTENTION); bus 现 169 条",
-    "report": ".hermes/logs/2026-12-04-ZP-cron-watchdog.md"
+    "lane_status": "generated 2026-12-06T12:50:52.280Z (bus 170, ATTENTION, problems 4) — 由 preflight 自动刷新；scheduler 腿被清空、12-05 daily 降级 NO_OP、12-06 daily 判 MISSING（降级事实见 facts.json lane_status_refresh）",
+    "report": ".hermes/logs/2026-12-06-ZP-cron-watchdog.md",
+    "facts": ".hermes/logs/2026-12-06-ZP-cron-watchdog-facts.json",
+    "daily": "BLOCKED (preflight 3 红, wrapper_exit=10, dsh 未调用); 20:53 正式报告 27,418 B + evidence + GSC 12-06 复算",
+    "updated_at": "2026-12-06T20:55:30+08:00"
   }
 }

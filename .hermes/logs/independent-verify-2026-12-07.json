@@ -1,0 +1,123 @@
+{
+  "lane": "ZP-k3-review",
+  "date": "2026-12-07",
+  "verdict": "PARTIAL",
+  "retry_of": "ZP-k3-review-20261202T120516-44132",
+  "evidence_window": "2026-12-07 after 12:05:02 +08:00 (run start); probe text captured during this session",
+  "run_evidence": {
+    "run_context_generated_at": "2026-12-07 12:05:02",
+    "idempotency_key": "3f3ec292dec55535",
+    "preflight": "ok (10/10 checks)",
+    "lock_pid": 15048,
+    "scheduler_snapshot": {
+      "source": ".hermes/logs/lane-status.json @ 2026-12-07T04:05:33.433Z",
+      "name": "ZP-k3-review",
+      "state": "Running",
+      "last_run": "2026-12-07 12:05:01",
+      "last_result": 267009,
+      "last_result_meaning": "0x41301 SCHED_S_TASK_RUNNING (in-flight, not a failure)",
+      "next_run": "2026-12-08 12:05:00"
+    },
+    "bus_records_before_run": 171,
+    "bus_last_record": "ZP-daily-content-20261206T205052 (BLOCKED, wrapper_exit=10)",
+    "k3_bus_history": [
+      "ZP-k3-review-20261201T121304-46340 PARTIAL dsh_exit=0",
+      "ZP-k3-review-20261202T120516-44132 FAILED dsh_exit=1"
+    ]
+  },
+  "gsc": {
+    "export_date": "2026-12-06",
+    "files": 21,
+    "status": "FRESH",
+    "windows": {
+      "24h": {"range": "2026-12-05..2026-12-06", "clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "position": 22.6448},
+      "7d": {"range": "2026-11-28..2026-12-04", "clicks": 135, "impressions": 9740, "ctr_pct": 1.386, "position": 19.8065},
+      "28d": {"range": "2026-11-07..2026-12-04", "clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "position": 19.5437}
+    },
+    "dual_method": "chart vs country vs device: clicks/impressions/CTR match 3/3 windows",
+    "money_words": {
+      "list_size": 95,
+      "visible_rows": 77,
+      "missing_rows": 18,
+      "layers": {
+        "G1": {"rows": 17, "impressions": 359, "clicks": 5},
+        "G2": {"rows": 12, "impressions": 532, "clicks": 1},
+        "G3": {"rows": 9, "impressions": 465, "clicks": 1},
+        "G4": {"rows": 39, "impressions": 3856, "clicks": 3}
+      }
+    },
+    "query_page_join": "ABSENT (as of 2026-12-06 export)",
+    "decision_gate_note": "ledger window_math keyed by export_date 2026-12-04 => 28d 82.1% / 28D; daily 2026-12-06 used BACKGROUND_ONLY because no 12-06 row. A65 requires data_day keying. No SCALE/HOLD/FIX/STOP issued this run."
+  },
+  "probes": [
+    {
+      "id": "B1-yesterday-blog",
+      "url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+      "claimed_delivery": "commit 48664710, 2026-12-06 ZP-blog-deepfix",
+      "status": 200,
+      "marker": "China Catalogue Printing Supplier Guide 2026",
+      "assertions": [
+        {"id": "status", "expected": "200", "observed": "200", "verdict": "PASS"},
+        {"id": "title", "expected": "catalog supplier title", "observed": "China Catalogue Printing Supplier Guide 2026 | ZprintPro", "verdict": "PASS"},
+        {"id": "h1", "expected": "catalog supplier title", "observed": "China Catalogue Printing Supplier Guide 2026", "verdict": "PASS"},
+        {"id": "moq_truth", "expected": "10 copies minimum", "observed": "catalogue minimum is 10 copies (quick answer + FAQ Q1 + body)", "verdict": "PASS"},
+        {"id": "old_claims_removed", "expected": "no 15-30% / 128gsm", "observed": "157-200gsm only; no 15-30% and no 128gsm in visible text", "verdict": "PASS"},
+        {"id": "new_assets", "expected": "supplier 10 questions, page x binding table, prepress/QC, production vs freight split", "observed": "all present", "verdict": "PASS"},
+        {"id": "internal_notes_not_visible", "expected": "no editorial placeholders", "observed": "visible 【evidence over badge】, 【issuer and date】, and 'Figures in this profile are to be calibrated against the case library before they are quoted as results.'", "verdict": "FAIL"},
+        {"id": "canonical_hreflang", "expected": "self canonical + hreflang", "observed": "HTML head not exposed by text fetch", "verdict": "NOT_OBSERVABLE_THIS_RUN"}
+      ],
+      "overall": "FAIL (1 visible internal-note defect); all commercial-truth assertions PASS"
+    },
+    {
+      "id": "B2-paper-bags-zh",
+      "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+      "status": 200,
+      "marker": "紙袋印刷 10個起",
+      "assertions": [
+        {"id": "title_h1_moq", "expected": "10 個起", "observed": "title '紙袋印刷 10個起'; product cards 起訂 10 個", "verdict": "PASS"},
+        {"id": "same_page_moq", "expected": "one MOQ across page", "observed": "Specifications 起訂量 '100 個起訂（數碼印刷）'; FAQ 'MOQ 約 100-250 個起'; why-us card '100個起'", "verdict": "FAIL"},
+        {"id": "whatsapp_path", "expected": "+86 198 8085 1334", "observed": "header/body use 8619880851334; Category Sidebar CTA uses wa.me/85290616204 (legacy number)", "verdict": "FAIL"},
+        {"id": "unsourced_stats", "expected": "no unsourced counts", "observed": "'4820+ 香港累計訂單' present", "verdict": "FLAG"}
+      ],
+      "overall": "FAIL"
+    },
+    {
+      "id": "B2-posters-zh",
+      "url": "https://zprintpro.com/zh-hk/category/posters/",
+      "status": 200,
+      "marker": "海報印刷 A0/A1/A2",
+      "assertions": [
+        {"id": "price_consistency_a1", "expected": "one A1 ladder", "observed": "A1 card HK$29-45/張; Specifications 參考價 'A1 HK$20 起/張'; FAQ 'A1 約 HK$10-16/張（100 張批量價）'", "verdict": "FAIL"},
+        {"id": "price_consistency_a2", "expected": "one A2 ladder", "observed": "A2 card HK$16/張 (10張起); Specifications 'A2 HK$16 起/張'; FAQ 'A2 約 HK$6-9/張（100 張批量價）'", "verdict": "FAIL"},
+        {"id": "title_moq_alignment", "expected": "title matches lowest MOQ", "observed": "title '防水1張起印'; A2 SKU is 10張起", "verdict": "FLAG"},
+        {"id": "unsourced_stats", "expected": "no unsourced counts", "observed": "'4820+ 香港累計訂單', '95%+ Pantone' present", "verdict": "FLAG"}
+      ],
+      "overall": "FAIL"
+    },
+    {
+      "id": "B2-ja-small-batch",
+      "url": "https://zprintpro.com/ja/product/small-batch-stickers/",
+      "status": 200,
+      "marker": "小ロットステッカー",
+      "assertions": [
+        {"id": "price_moq", "expected": "10枚〜 ¥69/枚", "observed": "¥69/枚 x 10 = ¥690, MOQ 10", "verdict": "PASS"},
+        {"id": "language_purity", "expected": "Japanese only", "observed": "simplified/traditional Chinese tokens visible: 適用場景, 學校, 印刷工藝, 寫真入り, 量産檔, 少ロット", "verdict": "FAIL"},
+        {"id": "freight_consistency", "expected": "one shipping rule", "observed": "'送料無料全国配送' badge vs repeated '送料はお見積り時に確認'", "verdict": "FAIL"},
+        {"id": "offset_threshold", "expected": "one offset threshold", "observed": "'100〜499 枚：オフセット印刷に切り替わり' vs '500 枚以上' elsewhere", "verdict": "FAIL"},
+        {"id": "unsourced_claims", "expected": "no unsourced business claims", "observed": "15年以上の実績, 5,000社以上, リピート率30%UP, コスト25%削減, 問い合わせ40%UP present", "verdict": "FLAG"}
+      ],
+      "overall": "FAIL"
+    }
+  ],
+  "blockers": [
+    {"id": "B1", "what": "weekly-meta / daily / blog scheduler LastTaskResult=2147946720; k3 now fired (267009 in-flight)", "owner": "K3-admin", "status": "OPEN"},
+    {"id": "B2", "what": "query x page join absent for 2026-12-06 export", "owner": "K3", "status": "OPEN"},
+    {"id": "B3", "what": "9 ALLOWED_PATHS still missing (0/9)", "owner": "host/K3-admin", "status": "OPEN"},
+    {"id": "B4", "what": "lane-status in-flight pseudo-STALE: generated 31s after run start (12:05:33 vs 12:05:02); recurrence 3 (11-28, 11-29, 12-07)", "owner": "host", "status": "OPEN"}
+  ],
+  "write_scope": [
+    ".hermes/logs/2026-12-07-ZP-k3-review.md",
+    ".hermes/logs/independent-verify-2026-12-07.json"
+  ],
+  "not_written": ["src/", "strategy-task-queue.json", "flywheel-learning-ledger.json", "coordination-board.json", "lane-status.*", "lane-runs.jsonl"]
+}

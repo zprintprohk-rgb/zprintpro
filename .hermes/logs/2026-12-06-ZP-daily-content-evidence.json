@@ -1,0 +1,524 @@
+{
+ "lane": "ZP-daily-content",
+ "date": "2026-12-06",
+ "generated_at": "2026-12-06T20:52:39+08:00",
+ "verdict": "BLOCKED",
+ "verdict_scope": "natural scheduled run for 2026-12-06 is MISSING; this is a DSH reminder-session evidence-only run; zero src",
+ "run_surface": {
+  "natural_run_present": false,
+  "lane_status_daily_2026_12_06": [
+   "ZP-daily-content 2026-12-06 -> MISSING"
+  ],
+  "lane_runs_last_record": "ZP-daily-content-20261205T182128-33388 PARTIAL dsh_exit=0 pushed fdd6eed3",
+  "wrapper_log_last_run": "2026-12-05 18:21:28 exit=0 (no 2026-12-06 run start line)",
+  "manual_preflight": {
+   "generated_at": "2026-12-06 20:50:45",
+   "verdict": "blocked",
+   "blocked_reason": "DEEPSEEK_API_KEY absent from scheduled process environment; restore it with scripts/repair-dsh-scheduler-credential.ps1",
+   "checks": {
+    "repo_worktree_branch": true,
+    "deps_tree_integrity": true,
+    "dsh_executable": true,
+    "dsh_credential_environment": false,
+    "dsh_effective_provider_model": false,
+    "lock_free": true,
+    "prev_run_known": true,
+    "lane_status_available": true,
+    "coordination_board": true,
+    "lock_acquired": false
+   },
+   "credential_scopes": {
+    "Machine_present": true,
+    "Machine_length": 35,
+    "User_present": false,
+    "Process_present": false
+   },
+   "interpretation": "probe reads process env only; the Machine-scope key exists for scheduled tasks, so the FAIL is a reminder-session artifact, not proof the scheduler lost the key. dsh --dump-config could not be verified in this session.",
+   "lock_acquired": false,
+   "key_consumed": false
+  }
+ },
+ "gsc": {
+  "export_date": "2026-12-06",
+  "files_total": 21,
+  "windows": {
+   "24h": {
+    "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "chart": {
+     "rows": 24,
+     "start": "2026-12-05",
+     "end": "2026-12-06",
+     "clicks": 16.0,
+     "impressions": 1211.0,
+     "ctr_pct": 1.3212,
+     "weighted_position": 22.6448
+    },
+    "country": {
+     "rows": 77,
+     "header": [
+      "国家/地区",
+      "点击次数",
+      "展示",
+      "点击率",
+      "排名"
+     ],
+     "clicks": 16.0,
+     "impressions": 1211.0,
+     "ctr_pct": 1.3212,
+     "weighted_position": 22.6429
+    },
+    "device": {
+     "rows": 3,
+     "header": [
+      "设备",
+      "点击次数",
+      "展示",
+      "点击率",
+      "排名"
+     ],
+     "clicks": 16.0,
+     "impressions": 1211.0,
+     "ctr_pct": 1.3212,
+     "weighted_position": 22.6439
+    },
+    "dual_method_clicks_match": true,
+    "dual_method_impressions_match": true
+   },
+   "7d": {
+    "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "chart": {
+     "rows": 7,
+     "start": "2026-11-28",
+     "end": "2026-12-04",
+     "clicks": 135.0,
+     "impressions": 9740.0,
+     "ctr_pct": 1.386,
+     "weighted_position": 19.8065
+    },
+    "country": {
+     "rows": 138,
+     "header": [
+      "国家/地区",
+      "点击次数",
+      "展示",
+      "点击率",
+      "排名"
+     ],
+     "clicks": 135.0,
+     "impressions": 9740.0,
+     "ctr_pct": 1.386,
+     "weighted_position": 19.8187
+    },
+    "device": {
+     "rows": 3,
+     "header": [
+      "设备",
+      "点击次数",
+      "展示",
+      "点击率",
+      "排名"
+     ],
+     "clicks": 135.0,
+     "impressions": 9740.0,
+     "ctr_pct": 1.386,
+     "weighted_position": 19.8202
+    },
+    "dual_method_clicks_match": true,
+    "dual_method_impressions_match": true
+   },
+   "28d": {
+    "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "chart": {
+     "rows": 28,
+     "start": "2026-11-07",
+     "end": "2026-12-04",
+     "clicks": 542.0,
+     "impressions": 36379.0,
+     "ctr_pct": 1.4899,
+     "weighted_position": 19.5437
+    },
+    "country": {
+     "rows": 175,
+     "header": [
+      "国家/地区",
+      "点击次数",
+      "展示",
+      "点击率",
+      "排名"
+     ],
+     "clicks": 542.0,
+     "impressions": 36379.0,
+     "ctr_pct": 1.4899,
+     "weighted_position": 19.546
+    },
+    "device": {
+     "rows": 3,
+     "header": [
+      "设备",
+      "点击次数",
+      "展示",
+      "点击率",
+      "排名"
+     ],
+     "clicks": 542.0,
+     "impressions": 36379.0,
+     "ctr_pct": 1.4899,
+     "weighted_position": 19.5395
+    },
+    "dual_method_clicks_match": true,
+    "dual_method_impressions_match": true
+   }
+  },
+  "per_market_28d_country_slice": {
+   "hk": {
+    "file": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "chart": {
+     "rows": 28,
+     "start": "2026-11-07",
+     "end": "2026-12-04",
+     "clicks": 406.0,
+     "impressions": 18889.0,
+     "ctr_pct": 2.1494,
+     "weighted_position": 17.143
+    }
+   },
+   "usa": {
+    "file": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "chart": {
+     "rows": 28,
+     "start": "2026-11-07",
+     "end": "2026-12-04",
+     "clicks": 24.0,
+     "impressions": 6144.0,
+     "ctr_pct": 0.3906,
+     "weighted_position": 29.7746
+    }
+   },
+   "ja": {
+    "file": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "chart": {
+     "rows": 28,
+     "start": "2026-11-07",
+     "end": "2026-12-04",
+     "clicks": 41.0,
+     "impressions": 4807.0,
+     "ctr_pct": 0.8529,
+     "weighted_position": 22.5738
+    }
+   }
+  },
+  "per_market_note": "HK/US/JP files are country slices (sum 471/29,840); the three-site file is the whole property (542/36,379). Difference is expected, not an error.",
+  "cross_file_check_7d_vs_28d_last7": {
+   "7d_file": [
+    135,
+    9740,
+    1.386,
+    19.8065
+   ],
+   "28d_chart_last7": [
+    135,
+    9740,
+    1.386,
+    19.8065
+   ],
+   "match": true
+  },
+  "query_sheet_coverage_28d": {
+   "visible_rows": 1000,
+   "clicks": 70.0,
+   "impressions": 15971.0,
+   "click_coverage_pct": 12.92,
+   "impression_coverage_pct": 43.9,
+   "boundary": "GSC anonymised queries mean query rows never sum to property total; not zero-demand"
+  },
+  "prior_export_2026_11_28": {
+   "24h": [
+    16,
+    1204,
+    1.3289,
+    21.1145
+   ],
+   "7d": [
+    127,
+    10253,
+    1.2387,
+    25.3679
+   ],
+   "28d": [
+    544,
+    33312,
+    1.633,
+    18.319
+   ],
+   "source": ".hermes/logs/gsc-2026-12-04-recount.json"
+  },
+  "decision_window": {
+   "7d": "2026-11-28..2026-12-04 = 100% after the 2026-11-08 batch -> direction readable",
+   "28d": "2026-11-07..2026-12-04 = 27/28 days after 2026-11-08 by date math, but window_math.dilution_table has no 2026-12-06 row -> BACKGROUND_ONLY, no SCALE/HOLD/FIX/STOP",
+   "24h": "2026-12-05..2026-12-06 real-time window, extends beyond the 28d end (12-04) -> early warning only"
+  }
+ },
+ "money_words": {
+  "list": {
+   "pairs": 95,
+   "unique_queries": 95,
+   "source": ".hermes/logs/2026-12-06-sep-oct-nov-gsc-comparison.csv"
+  },
+  "layers_2026_12_06": {
+   "G4": {
+    "rows": 39,
+    "clicks": 3.0,
+    "impressions": 3856.0,
+    "ctr_pct": 0.0778,
+    "weighted_position": 35.4991
+   },
+   "G2": {
+    "rows": 12,
+    "clicks": 1.0,
+    "impressions": 532.0,
+    "ctr_pct": 0.188,
+    "weighted_position": 12.2267
+   },
+   "G1": {
+    "rows": 17,
+    "clicks": 5.0,
+    "impressions": 359.0,
+    "ctr_pct": 1.3928,
+    "weighted_position": 7.4716
+   },
+   "G3": {
+    "rows": 9,
+    "clicks": 1.0,
+    "impressions": 465.0,
+    "ctr_pct": 0.2151,
+    "weighted_position": 19.3954
+   },
+   "MISSING": {
+    "rows": 18,
+    "clicks": 0.0,
+    "impressions": 0.0,
+    "ctr_pct": null,
+    "weighted_position": null
+   }
+  },
+  "layers_2026_11_28_validation": {
+   "G3": {
+    "rows": 13,
+    "clicks": 4.0,
+    "impressions": 927.0,
+    "ctr_pct": 0.4315,
+    "weighted_position": 21.7429
+   },
+   "G4": {
+    "rows": 32,
+    "clicks": 2.0,
+    "impressions": 2619.0,
+    "ctr_pct": 0.0764,
+    "weighted_position": 34.5378
+   },
+   "G2": {
+    "rows": 8,
+    "clicks": 2.0,
+    "impressions": 363.0,
+    "ctr_pct": 0.551,
+    "weighted_position": 13.8845
+   },
+   "G1": {
+    "rows": 24,
+    "clicks": 8.0,
+    "impressions": 707.0,
+    "ctr_pct": 1.1315,
+    "weighted_position": 8.527
+   },
+   "MISSING": {
+    "rows": 18,
+    "clicks": 0.0,
+    "impressions": 0.0,
+    "ctr_pct": null,
+    "weighted_position": null
+   }
+  },
+  "method_validation": "same script on the 2026-11-28 export reproduces the published 12-04/12-05 layers exactly (G1 24/707/8, G2 8/363/2, G3 13/927/4, G4 32/2,619/2) -> thresholds and lookup validated",
+  "g1_click_positive": [
+   {
+    "query": "海報印刷即日",
+    "market": "zh-hk",
+    "clicks": 1.0,
+    "impressions": 30.0,
+    "position": 9.53
+   },
+   {
+    "query": "a1 印刷 即日",
+    "market": "zh-hk",
+    "clicks": 2.0,
+    "impressions": 45.0,
+    "position": 5.67
+   },
+   {
+    "query": "a2 海報 印刷 一 張 價格",
+    "market": "zh-hk",
+    "clicks": 1.0,
+    "impressions": 4.0,
+    "position": 1.25
+   },
+   {
+    "query": "畢業紀念冊香港",
+    "market": "zh-hk",
+    "clicks": 1.0,
+    "impressions": 13.0,
+    "position": 3.85
+   }
+  ],
+  "g1_zero_click": [
+   {
+    "query": "印刷公司報價",
+    "market": "zh-hk",
+    "impressions": 6.0,
+    "position": 7.0
+   },
+   {
+    "query": "即日印刷",
+    "market": "zh-hk",
+    "impressions": 35.0,
+    "position": 9.86
+   },
+   {
+    "query": "海報印刷一張",
+    "market": "zh-hk",
+    "impressions": 11.0,
+    "position": 5.73
+   },
+   {
+    "query": "a2印刷",
+    "market": "zh-hk",
+    "impressions": 4.0,
+    "position": 5.0
+   },
+   {
+    "query": "a2 印刷 即日",
+    "market": "zh-hk",
+    "impressions": 39.0,
+    "position": 6.59
+   },
+   {
+    "query": "2027利是封",
+    "market": "zh-hk",
+    "impressions": 14.0,
+    "position": 5.79
+   },
+   {
+    "query": "透明貼紙印刷",
+    "market": "zh-hk",
+    "impressions": 17.0,
+    "position": 4.41
+   },
+   {
+    "query": "戶外可移貼紙",
+    "market": "zh-hk",
+    "impressions": 27.0,
+    "position": 9.37
+   },
+   {
+    "query": "印喜帖價格",
+    "market": "zh-hk",
+    "impressions": 8.0,
+    "position": 6.75
+   },
+   {
+    "query": "small batch sticker printing",
+    "market": "en",
+    "impressions": 28.0,
+    "position": 7.18
+   },
+   {
+    "query": "small batch stickers",
+    "market": "en",
+    "impressions": 37.0,
+    "position": 9.0
+   },
+   {
+    "query": "doujin printing",
+    "market": "en",
+    "impressions": 7.0,
+    "position": 8.29
+   },
+   {
+    "query": "ステッカー 小ロット",
+    "market": "ja",
+    "impressions": 34.0,
+    "position": 8.94
+   }
+  ],
+  "g1_impression_split": {
+   "click_positive_imp": 92,
+   "zero_click_imp": 267
+  },
+  "layer_transitions": {
+   "G1_to_G2": 7,
+   "G2_to_G1": 1,
+   "G1_to_MISSING": 1,
+   "G2_to_G3": 2,
+   "G3_to_G4": 6,
+   "MISSING_to_G4": 1
+  },
+  "missing_rows": [
+   "宣传单张",
+   "書籍印刷",
+   "书籍印刷",
+   "sticker printing",
+   "custom packaging",
+   "custom packaging boxes",
+   "book printing china",
+   "booklet printing",
+   "saddle stitch booklet printing",
+   "flyer printing",
+   "calendar printing",
+   "gift box printing",
+   "小ロット ステッカー",
+   "ステッカー印刷",
+   "シール印刷",
+   "ポスター印刷",
+   "チラシ印刷",
+   "カレンダー印刷"
+  ],
+  "missing_rule": "NO_VISIBLE_QUERY_ROW_NOT_ZERO; not zero demand; 书籍印刷 was VISIBLE at 7.60 in the 11-28 window and has no row now -> record as missing, never as improvement"
+ },
+ "queue_audit": {
+  "ready_total": 5,
+  "ready_owner_daily": [
+   "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+   "FIX-20261126-DOUJIN-SEMANTIC-FIX",
+   "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS"
+  ],
+  "approval_gate_satisfied_field_hits": 0,
+  "allowed_paths_missing_9": [
+   "src/data/category-seo-content.ts",
+   "src/data/category-conversion-blocks.ts",
+   "src/data/product-faqs.ts",
+   "src/data/products-content.ts",
+   "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+   "src/components/category/CategorySidebar.tsx",
+   "src/components/product/HotProducts.tsx",
+   "src/components/WhatsAppFloat.tsx",
+   "src/app/[locale]/payment-methods/page.tsx"
+  ],
+  "consumable": 0,
+  "reason": "no READY card carries approval_gate_satisfied=true; executor may not infer it (contract 7.2); the 3 daily cards' main write scopes are outside ALLOWED_PATHS (0/9); k3-review is BLOCKED so no independent online_verify"
+ },
+ "blog_support": {
+  "card_written": false,
+  "reason": "the observed gap is trading-page truth/decision content (and the 9-path whitelist), not a missing procurement blog. ZH-FLY-01/ZH-WED-01 are already defined and gated by P0-1..P0-3; adding a blog card would duplicate and add a second variable."
+ },
+ "ledger": {
+  "file": ".hermes/logs/flywheel-learning-ledger.json",
+  "action": "prepend update_log entry + refresh updated_at + data_supply note_1206; no experiment verdict changed",
+  "propose_only": [
+   "Protect the 4 G1 click-positive words; do not touch their pages in the next single-variable batch.",
+   "G2 primary-URL decisions (食品包裝印刷 209 imp @11.44 0clk; doujinshi printing 65 @11.45; 即日急件 46 @11.80) need a complete query×page join + K3/owner decision before edits.",
+   "G4 deep words (39 rows / 3,856 imp / 3 clk) are trading-page competition problems, not blog-volume problems.",
+   "The 7d window is direction-grade only; the 28d window stays BACKGROUND_ONLY until window_math has a 2026-12-06 row."
+  ]
+ },
+ "src_changes": 0,
+ "data_source": "GSC数据/*2026-12-06.xlsx (21 files, chart sheets) + openpyxl/pandas dual read; lane-status.json 2026-12-06T12:50:52Z; lane-runs.jsonl; cron-ZP-daily-content.log; strategy-task-queue.json (2026-11-28 20:20); scripts/lane-git-commit.py L47-58; .hermes/logs/2026-12-06-ZP-k3-review.md; .hermes/logs/2026-12-06-p0-gsc-supply-reconciliation.md"
+}
