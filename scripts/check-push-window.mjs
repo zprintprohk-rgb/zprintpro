@@ -23,7 +23,7 @@ import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
 const minutes = (() => {
   const i = args.indexOf('--minutes');
-  return i >= 0 ? Number(args[i + 1]) : 30;
+  return i >= 0 ? Number(args[i + 1]) : 10;
 })();
 const quiet = args.includes('--quiet');
 const MIN_SEC = Math.max(1, minutes) * 60;

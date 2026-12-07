@@ -1,6 +1,6 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
- * push-gate-check.mjs — §0.25 machine gate: abort push unless >=30min since last ACTUAL remote push.
+ * push-gate-check.mjs — §0.25 machine gate: abort push unless >=10min since last ACTUAL remote push (K3 2026-12-08 v4).
  *
  * v2 (2026-10-21, collision #4 root-cause fix):
  *   v1 read `git log <remote>/main -1 --format=%ci` = COMMITTER DATE, not push time.
@@ -11,7 +11,7 @@
  * v2 sources, in order:
  *   1) Actual remote head via `git ls-remote` (not the possibly-stale tracking ref)
  *   2) Cloudflare Pages check-run created_at for that head  (≈ push time; CF builds every main push)
- *   3) Fallback to commit time — but ONLY allowed to open the window if commit is >=30min old,
+ *   3) Fallback to commit time — but ONLY allowed to open the window if commit is >=10min old,
  *      and it prints a WARN that push time is approximated (conservative: no check-run + fresh commit => BLOCK).
  *
  * Usage: node scripts/push-gate-check.mjs [remote]   exit 0 = window open | exit 1 = BLOCKED
@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 
 const remote = process.argv[2] || 'origin_ssh';
-const MIN_GAP_MS = 30 * 60 * 1000;
+const MIN_GAP_MS = 10 * 60 * 1000; // K3 2026-12-08 拍板 B: 30min → 10min 防撞 + 攒批 (见 AGENTS §0.25.11)
 const REPO = 'zprintprohk-rgb/zprintpro';
 const AUDIT = '.hermes/logs/push-gate.log';
 
@@ -81,9 +81,9 @@ if (pushTime) {
   const gapMin = Math.floor((now - pushTime) / 60000);
   if (now - pushTime < MIN_GAP_MS) {
     const waitMin = Math.ceil((MIN_GAP_MS - (now - pushTime)) / 60000);
-    block(`last push ${head} was ${gapMin}m ago (cf-check-run; commit ${commitGapMin}m) (<30min §0.25.1). Wait ${waitMin} more minute(s).`);
+    block(`last push ${head} was ${gapMin}m ago (cf-check-run; commit ${commitGapMin}m) (<10min §0.25.11 K3 12-08). Wait ${waitMin} more minute(s).`);
   }
-  open(`last push ${head} was ${gapMin}m ago (cf-check-run; commit ${commitGapMin}m) (>=30min §0.25.1)`);
+  open(`last push ${head} was ${gapMin}m ago (cf-check-run; commit ${commitGapMin}m) (>=10min §0.25.11 K3 12-08)`);
 } else {
   // No CF check-run for remote head: conservative. Fresh commit => treat as fresh push.
   if (commitGapMin === null) block(`no push-time source for ${head} — refusing to guess`);

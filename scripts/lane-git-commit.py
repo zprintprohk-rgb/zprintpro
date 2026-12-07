@@ -208,8 +208,9 @@ def main():
     except ValueError:
         gap = 99999
     pushed = False
-    if gap < 1800:
-        print(f"[lane-git] 距上次 push {gap}s (<30min) -> 本次只 commit 不 push")
+    # K3 2026-12-08 拍板 B (AGENTS §0.25.11): 30min -> 10min 防撞 + 攒批; 车道仍按自然排程 mostly 不受影响
+    if gap < 600:
+        print(f"[lane-git] 距上次 push {gap}s (<10min) -> 本次只 commit 不 push")
     else:
         r = run([GIT, "push", "origin", "main"], cwd=repo, check=False)
         if r.returncode != 0:
