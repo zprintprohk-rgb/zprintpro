@@ -622,7 +622,7 @@ const categorySeoData: Record<string, {
   },
   'books': {
     titles: {
-      'zh-hk': '小冊子印刷 10本起・騎馬釘/膠裝/精裝 教材繪本急印 | 智印港',
+      'zh-hk': '書刊印刷 10本起・騎馬釘/膠裝/精裝 教材繪本急印 | 智印港',
       'en': 'Saddle Stitch Booklet Printing from $1.84 | 10 MOQ + Free Proof | ZprintPro',
       'ja': '冊子印刷｜10部〜・中綴じ・無線綴じ・上製本｜ZprintPro',
     },
