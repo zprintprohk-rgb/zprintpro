@@ -1,0 +1,1185 @@
+{
+  "generated_for": "2026-12-08",
+  "dual_method": "pandas + csv.DictReader; row counts and clicks/impressions/position sums matched for all five CSVs",
+  "source_validation": {
+    "gsc-date-35d.csv": {
+      "rows": 33,
+      "sha256": "18e4c65db0511d678b87beea3ce115316ccca85b03d70652ab57c5a78596b416"
+    },
+    "gsc-query-28d.csv": {
+      "rows": 2054,
+      "sha256": "5b0a61bd7098754e109953ae2c7f57a7165b0f87c0ae415ae39f1d19b698a9c6"
+    },
+    "gsc-page-28d.csv": {
+      "rows": 593,
+      "sha256": "b28f99f3933d864c7b9975f688c41ce6900d3d02fe315d7d58a584f2307d98df"
+    },
+    "gsc-query-country-28d.csv": {
+      "rows": 2614,
+      "sha256": "7ef0c484e858f52e3a7207d6ff4f02e02e12880c08bccc4585919827206cb63b"
+    },
+    "gsc-query-page-28d.csv": {
+      "rows": 2697,
+      "sha256": "82f38259233736d975fbf3b019511a918a51a51706c2353c259e2703bd3ef41a"
+    }
+  },
+  "daily_totals": {
+    "observed_rows": 33,
+    "clicks": 650.0,
+    "impressions": 42057.0,
+    "ctr_pct": 1.5455215540813658,
+    "weighted_position": 19.06364457759707
+  },
+  "query_totals": {
+    "observed_rows": 2054,
+    "clicks": 65.0,
+    "impressions": 16642.0,
+    "ctr_pct": 0.39057805552217284,
+    "weighted_position": 31.206565917557988
+  },
+  "page_totals": {
+    "observed_rows": 593,
+    "clicks": 502.0,
+    "impressions": 39331.0,
+    "ctr_pct": 1.2763469019348606,
+    "weighted_position": 21.594898680430195
+  },
+  "query_country_totals": {
+    "observed_rows": 2614,
+    "clicks": 65.0,
+    "impressions": 16642.0,
+    "ctr_pct": 0.39057805552217284,
+    "weighted_position": 31.20647398149261
+  },
+  "joined_totals": {
+    "observed_rows": 2697,
+    "clicks": 65.0,
+    "impressions": 20009.0,
+    "ctr_pct": 0.3248538157828977,
+    "weighted_position": 32.649186865910345
+  },
+  "periods": {
+    "pre_core_baseline": {
+      "observed_rows": 7,
+      "clicks": 158.0,
+      "impressions": 7528.0,
+      "ctr_pct": 2.0988310308182783,
+      "weighted_position": 13.95212805526036,
+      "start": "2026-11-03",
+      "end": "2026-11-09",
+      "observed_days": 7,
+      "missing_dates": [],
+      "clicks_per_observed_day": 22.571428571428573,
+      "impressions_per_observed_day": 1075.4285714285713
+    },
+    "current_7d": {
+      "observed_rows": 5,
+      "clicks": 104.0,
+      "impressions": 7134.0,
+      "ctr_pct": 1.457807681525091,
+      "weighted_position": 19.826141014858425,
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "observed_days": 5,
+      "missing_dates": [
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "clicks_per_observed_day": 20.8,
+      "impressions_per_observed_day": 1426.8
+    },
+    "previous_7d": {
+      "observed_rows": 7,
+      "clicks": 128.0,
+      "impressions": 9010.0,
+      "ctr_pct": 1.420643729189789,
+      "weighted_position": 19.632019977802443,
+      "start": "2026-11-24",
+      "end": "2026-11-30",
+      "observed_days": 7,
+      "missing_dates": [],
+      "clicks_per_observed_day": 18.285714285714285,
+      "impressions_per_observed_day": 1287.142857142857
+    },
+    "current_28d": {
+      "observed_rows": 26,
+      "clicks": 492.0,
+      "impressions": 34529.0,
+      "ctr_pct": 1.4248892235512178,
+      "weighted_position": 20.17805554751079,
+      "start": "2026-11-10",
+      "end": "2026-12-07",
+      "observed_days": 26,
+      "missing_dates": [
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "clicks_per_observed_day": 18.923076923076923,
+      "impressions_per_observed_day": 1328.0384615384614
+    }
+  },
+  "current_vs_baseline": {
+    "clicks_per_day_change_pct": -7.848101265822793,
+    "impressions_per_day_change_pct": 32.672688629117964,
+    "ctr_change_pp": -0.6410233492931872,
+    "weighted_position_change": 5.8740129595980655,
+    "interpretation_limit": "December 2026 core update is still running; descriptive only, not causal attribution or a clean post-update comparison."
+  },
+  "top_countries": [
+    {
+      "observed_rows": 689,
+      "clicks": 49.0,
+      "impressions": 8736.0,
+      "ctr_pct": 0.5608974358974359,
+      "weighted_position": 29.27332074175824,
+      "country_code": "hkg",
+      "country": "香港"
+    },
+    {
+      "observed_rows": 713,
+      "clicks": 3.0,
+      "impressions": 3338.0,
+      "ctr_pct": 0.08987417615338526,
+      "weighted_position": 41.70277411623727,
+      "country_code": "usa",
+      "country": "美国"
+    },
+    {
+      "observed_rows": 443,
+      "clicks": 6.0,
+      "impressions": 2641.0,
+      "ctr_pct": 0.2271866717152594,
+      "weighted_position": 32.969386595986364,
+      "country_code": "jpn",
+      "country": "日本"
+    },
+    {
+      "observed_rows": 64,
+      "clicks": 2.0,
+      "impressions": 435.0,
+      "ctr_pct": 0.45977011494252873,
+      "weighted_position": 10.83229885057471,
+      "country_code": "twn",
+      "country": "台湾"
+    },
+    {
+      "observed_rows": 53,
+      "clicks": 0.0,
+      "impressions": 202.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 19.217029702970297,
+      "country_code": "can",
+      "country": "加拿大"
+    },
+    {
+      "observed_rows": 49,
+      "clicks": 0.0,
+      "impressions": 185.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 26.94983783783784,
+      "country_code": "gbr",
+      "country": "英国"
+    },
+    {
+      "observed_rows": 49,
+      "clicks": 0.0,
+      "impressions": 145.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 18.207379310344827,
+      "country_code": "ind",
+      "country": "ind"
+    },
+    {
+      "observed_rows": 13,
+      "clicks": 1.0,
+      "impressions": 108.0,
+      "ctr_pct": 0.9259259259259258,
+      "weighted_position": 31.77601851851852,
+      "country_code": "sau",
+      "country": "sau"
+    },
+    {
+      "observed_rows": 18,
+      "clicks": 0.0,
+      "impressions": 94.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 35.40457446808511,
+      "country_code": "sgp",
+      "country": "新加坡"
+    },
+    {
+      "observed_rows": 18,
+      "clicks": 0.0,
+      "impressions": 54.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 7.794999999999999,
+      "country_code": "idn",
+      "country": "idn"
+    },
+    {
+      "observed_rows": 36,
+      "clicks": 0.0,
+      "impressions": 42.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 32.023809523809526,
+      "country_code": "bra",
+      "country": "bra"
+    },
+    {
+      "observed_rows": 18,
+      "clicks": 0.0,
+      "impressions": 39.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 27.923846153846153,
+      "country_code": "aus",
+      "country": "澳洲"
+    }
+  ],
+  "page_locale_totals": [
+    {
+      "observed_rows": 228,
+      "clicks": 403.0,
+      "impressions": 25527.0,
+      "ctr_pct": 1.5787205703764642,
+      "weighted_position": 19.232406079837034,
+      "locale": "zh-hk",
+      "distinct_pages": 228
+    },
+    {
+      "observed_rows": 202,
+      "clicks": 56.0,
+      "impressions": 9080.0,
+      "ctr_pct": 0.6167400881057269,
+      "weighted_position": 28.09468281938326,
+      "locale": "en",
+      "distinct_pages": 202
+    },
+    {
+      "observed_rows": 162,
+      "clicks": 43.0,
+      "impressions": 4719.0,
+      "ctr_pct": 0.9112100021190931,
+      "weighted_position": 21.88421487603306,
+      "locale": "ja",
+      "distinct_pages": 162
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 5.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 6.4,
+      "locale": "other",
+      "distinct_pages": 1
+    }
+  ],
+  "top_pages_by_impressions": [
+    {
+      "observed_rows": 1,
+      "clicks": 56.0,
+      "impressions": 1337.0,
+      "ctr_pct": 4.18848167539267,
+      "weighted_position": 15.339999999999998,
+      "page": "https://zprintpro.com/zh-hk/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 9.0,
+      "impressions": 874.0,
+      "ctr_pct": 1.0297482837528604,
+      "weighted_position": 15.14,
+      "page": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 839.0,
+      "ctr_pct": 0.5959475566150179,
+      "weighted_position": 18.21,
+      "page": "https://zprintpro.com/zh-hk/product/food-boxes/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 10.0,
+      "impressions": 817.0,
+      "ctr_pct": 1.2239902080783354,
+      "weighted_position": 15.099999999999998,
+      "page": "https://zprintpro.com/zh-hk/product/a2-posters/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 9.0,
+      "impressions": 717.0,
+      "ctr_pct": 1.2552301255230125,
+      "weighted_position": 9.28,
+      "page": "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 645.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 40.66,
+      "page": "https://zprintpro.com/en/product/catalog-printing/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 558.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 23.59,
+      "page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 552.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 28.87,
+      "page": "https://zprintpro.com/zh-hk/category/paper-bags/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 547.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 6.69,
+      "page": "https://zprintpro.com/zh-hk/blog/design-file-specs/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 1.0,
+      "impressions": 546.0,
+      "ctr_pct": 0.18315018315018314,
+      "weighted_position": 22.18,
+      "page": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 535.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 68.65,
+      "page": "https://zprintpro.com/en/product/textbooks/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 13.0,
+      "impressions": 522.0,
+      "ctr_pct": 2.490421455938697,
+      "weighted_position": 8.79,
+      "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 3.0,
+      "impressions": 507.0,
+      "ctr_pct": 0.591715976331361,
+      "weighted_position": 9.99,
+      "page": "https://zprintpro.com/zh-hk/comiket-c109/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 2.0,
+      "impressions": 506.0,
+      "ctr_pct": 0.3952569169960474,
+      "weighted_position": 32.34,
+      "page": "https://zprintpro.com/zh-hk/product/small-batch-stickers/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 4.0,
+      "impressions": 491.0,
+      "ctr_pct": 0.8146639511201629,
+      "weighted_position": 21.21,
+      "page": "https://zprintpro.com/zh-hk/blog/saddle-stitch-booklet-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 486.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 20.64,
+      "page": "https://zprintpro.com/zh-hk/product/handle-bags/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 0.0,
+      "impressions": 485.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 14.63,
+      "page": "https://zprintpro.com/ja/product/small-batch-stickers/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 3.0,
+      "impressions": 481.0,
+      "ctr_pct": 0.6237006237006237,
+      "weighted_position": 22.03,
+      "page": "https://zprintpro.com/zh-hk/product/custom-calendars/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 3.0,
+      "impressions": 479.0,
+      "ctr_pct": 0.6263048016701461,
+      "weighted_position": 23.96,
+      "page": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 2.0,
+      "impressions": 475.0,
+      "ctr_pct": 0.42105263157894735,
+      "weighted_position": 33.68,
+      "page": "https://zprintpro.com/en/product/a2-posters/"
+    }
+  ],
+  "top_pages_by_clicks": [
+    {
+      "observed_rows": 1,
+      "clicks": 56.0,
+      "impressions": 1337.0,
+      "ctr_pct": 4.18848167539267,
+      "weighted_position": 15.339999999999998,
+      "page": "https://zprintpro.com/zh-hk/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 27.0,
+      "impressions": 314.0,
+      "ctr_pct": 8.598726114649681,
+      "weighted_position": 5.66,
+      "page": "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 16.0,
+      "impressions": 239.0,
+      "ctr_pct": 6.694560669456067,
+      "weighted_position": 6.91,
+      "page": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 13.0,
+      "impressions": 522.0,
+      "ctr_pct": 2.490421455938697,
+      "weighted_position": 8.79,
+      "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 10.0,
+      "impressions": 817.0,
+      "ctr_pct": 1.2239902080783354,
+      "weighted_position": 15.099999999999998,
+      "page": "https://zprintpro.com/zh-hk/product/a2-posters/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 10.0,
+      "impressions": 439.0,
+      "ctr_pct": 2.277904328018223,
+      "weighted_position": 6.07,
+      "page": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 9.0,
+      "impressions": 874.0,
+      "ctr_pct": 1.0297482837528604,
+      "weighted_position": 15.14,
+      "page": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 9.0,
+      "impressions": 717.0,
+      "ctr_pct": 1.2552301255230125,
+      "weighted_position": 9.28,
+      "page": "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 9.0,
+      "impressions": 324.0,
+      "ctr_pct": 2.7777777777777777,
+      "weighted_position": 7.6000000000000005,
+      "page": "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 8.0,
+      "impressions": 312.0,
+      "ctr_pct": 2.564102564102564,
+      "weighted_position": 19.99,
+      "page": "https://zprintpro.com/zh-hk/category/red-packets/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 8.0,
+      "impressions": 248.0,
+      "ctr_pct": 3.225806451612903,
+      "weighted_position": 6.67,
+      "page": "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 8.0,
+      "impressions": 68.0,
+      "ctr_pct": 11.76470588235294,
+      "weighted_position": 9.04,
+      "page": "https://zprintpro.com/zh-hk/product/die-cut-stickers/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 7.0,
+      "impressions": 205.0,
+      "ctr_pct": 3.414634146341464,
+      "weighted_position": 12.06,
+      "page": "https://zprintpro.com/en/product/doujinshi-printing/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 6.0,
+      "impressions": 340.0,
+      "ctr_pct": 1.7647058823529411,
+      "weighted_position": 14.159999999999998,
+      "page": "https://zprintpro.com/zh-hk/product/a1-posters/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 839.0,
+      "ctr_pct": 0.5959475566150179,
+      "weighted_position": 18.21,
+      "page": "https://zprintpro.com/zh-hk/product/food-boxes/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 303.0,
+      "ctr_pct": 1.65016501650165,
+      "weighted_position": 19.22,
+      "page": "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 136.0,
+      "ctr_pct": 3.6764705882352944,
+      "weighted_position": 6.2,
+      "page": "https://zprintpro.com/en/comiket-c109/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 104.0,
+      "ctr_pct": 4.807692307692308,
+      "weighted_position": 8.33,
+      "page": "https://zprintpro.com/zh-hk/product/exercise-books/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 97.0,
+      "ctr_pct": 5.154639175257731,
+      "weighted_position": 14.16,
+      "page": "https://zprintpro.com/zh-hk/blog/calendar-printing-guide/"
+    },
+    {
+      "observed_rows": 1,
+      "clicks": 5.0,
+      "impressions": 68.0,
+      "ctr_pct": 7.352941176470589,
+      "weighted_position": 9.54,
+      "page": "https://zprintpro.com/zh-hk/product/foil-stickers/"
+    }
+  ],
+  "slot_verdicts": {
+    "BLOG_SWALLOWS": 12,
+    "INTENDED_HOLDS": 18,
+    "SPLIT": 6,
+    "INTENDED_ABSENT": 3,
+    "NO_DATA": 13
+  },
+  "split_keywords": [
+    {
+      "keyword": "海報印刷",
+      "intended": "/zh-hk/category/posters/",
+      "total_impressions": 510.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/a2-posters/",
+          "clicks": 0.0,
+          "impressions": 123.0,
+          "share": 0.241,
+          "avg_position": 30.77,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/poster-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 105.0,
+          "share": 0.206,
+          "avg_position": 37.31,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 95.0,
+          "share": 0.186,
+          "avg_position": 47.51,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/category/posters/",
+          "clicks": 0.0,
+          "impressions": 73.0,
+          "share": 0.143,
+          "avg_position": 61.4,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/poster-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 43.0,
+          "share": 0.084,
+          "avg_position": 61.86,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "月曆印刷",
+      "intended": "/zh-hk/category/calendars/",
+      "total_impressions": 349.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/custom-calendars/",
+          "clicks": 0.0,
+          "impressions": 193.0,
+          "share": 0.553,
+          "avg_position": 20.28,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/calendars/",
+          "clicks": 0.0,
+          "impressions": 127.0,
+          "share": 0.364,
+          "avg_position": 43.03,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/corporate-calendar-customization-2027/",
+          "clicks": 0.0,
+          "impressions": 22.0,
+          "share": 0.063,
+          "avg_position": 49.91,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/calendar-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 6.0,
+          "share": 0.017,
+          "avg_position": 47.67,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/desk-calendars/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.003,
+          "avg_position": 22.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "貼紙印刷",
+      "intended": "/zh-hk/category/stickers/",
+      "total_impressions": 400.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/small-batch-stickers/",
+          "clicks": 0.0,
+          "impressions": 128.0,
+          "share": 0.32,
+          "avg_position": 29.59,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/stickers/",
+          "clicks": 0.0,
+          "impressions": 110.0,
+          "share": 0.275,
+          "avg_position": 41.25,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/sticker-guide/",
+          "clicks": 0.0,
+          "impressions": 101.0,
+          "share": 0.253,
+          "avg_position": 50.99,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/sticker-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 43.0,
+          "share": 0.107,
+          "avg_position": 80.21,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/roll-stickers/",
+          "clicks": 0.0,
+          "impressions": 11.0,
+          "share": 0.028,
+          "avg_position": 51.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "印書",
+      "intended": "/zh-hk/category/books/",
+      "total_impressions": 182.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 64.0,
+          "share": 0.352,
+          "avg_position": 40.12,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/book-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 52.0,
+          "share": 0.286,
+          "avg_position": 39.5,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/category/books/",
+          "clicks": 0.0,
+          "impressions": 44.0,
+          "share": 0.242,
+          "avg_position": 57.52,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/perfect-bound-books/",
+          "clicks": 0.0,
+          "impressions": 13.0,
+          "share": 0.071,
+          "avg_position": 59.77,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/hardcover-books/",
+          "clicks": 0.0,
+          "impressions": 4.0,
+          "share": 0.022,
+          "avg_position": 54.5,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "包裝盒印刷",
+      "intended": "/zh-hk/category/packaging/",
+      "total_impressions": 165.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 80.0,
+          "share": 0.485,
+          "avg_position": 26.23,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 53.0,
+          "share": 0.321,
+          "avg_position": 61.74,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/kraft-paper-packaging-box/",
+          "clicks": 0.0,
+          "impressions": 29.0,
+          "share": 0.176,
+          "avg_position": 39.72,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/folding-boxes/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.018,
+          "avg_position": 78.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "禮盒訂製",
+      "intended": "/zh-hk/category/packaging/",
+      "total_impressions": 35.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 16.0,
+          "share": 0.457,
+          "avg_position": 45.25,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 14.0,
+          "share": 0.4,
+          "avg_position": 53.71,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/rigid-boxes/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.143,
+          "avg_position": 45.4,
+          "is_blog": false
+        }
+      ]
+    }
+  ],
+  "blog_swallows": [
+    {
+      "keyword": "即日印刷",
+      "intended": "/zh-hk/services/rush-printing-delivery/",
+      "total_impressions": 36.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/rush-printing-hk-guide/",
+          "clicks": 0.0,
+          "impressions": 31.0,
+          "share": 0.861,
+          "avg_position": 9.74,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.083,
+          "avg_position": 13.67,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/same-day-flyers/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.028,
+          "avg_position": 45.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/services/rush-printing-delivery/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.028,
+          "avg_position": 57.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "摺頁印刷",
+      "intended": "/zh-hk/product/folded-leaflets/",
+      "total_impressions": 95.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/folded-leaflet-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 58.0,
+          "share": 0.611,
+          "avg_position": 24.02,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/folded-leaflets/",
+          "clicks": 0.0,
+          "impressions": 37.0,
+          "share": 0.389,
+          "avg_position": 38.86,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "易拉架印刷",
+      "intended": "/zh-hk/product/roll-up-banners/",
+      "total_impressions": 57.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/roll-up-banner-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 37.0,
+          "share": 0.649,
+          "avg_position": 41.76,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/roll-up-banners/",
+          "clicks": 0.0,
+          "impressions": 10.0,
+          "share": 0.175,
+          "avg_position": 74.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/banners/",
+          "clicks": 0.0,
+          "impressions": 8.0,
+          "share": 0.14,
+          "avg_position": 83.5,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/banner-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.035,
+          "avg_position": 7.5,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "證書印刷",
+      "intended": "/zh-hk/product/certificates/",
+      "total_impressions": 18.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/certificate-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 13.0,
+          "share": 0.722,
+          "avg_position": 9.54,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/certificates/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.278,
+          "avg_position": 19.2,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "書籍印刷",
+      "intended": "/zh-hk/category/books/",
+      "total_impressions": 2.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/book-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 1.0,
+          "avg_position": 20.5,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "書刊印刷",
+      "intended": "/zh-hk/category/books/",
+      "total_impressions": 317.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/book-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 117.0,
+          "share": 0.369,
+          "avg_position": 36.46,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/category/books/",
+          "clicks": 0.0,
+          "impressions": 114.0,
+          "share": 0.36,
+          "avg_position": 57.54,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/saddle-stitch-booklets/",
+          "clicks": 0.0,
+          "impressions": 56.0,
+          "share": 0.177,
+          "avg_position": 58.21,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 30.0,
+          "share": 0.095,
+          "avg_position": 65.43,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "sticker printing",
+      "intended": "/en/category/stickers/",
+      "total_impressions": 3.0,
+      "pages": [
+        {
+          "page": "/en/blog/sticker-guide/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.667,
+          "avg_position": 48.5,
+          "is_blog": true
+        },
+        {
+          "page": "/en/category/stickers/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.333,
+          "avg_position": 91.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "catalog printing china",
+      "intended": "/en/product/catalog-printing/",
+      "total_impressions": 34.0,
+      "pages": [
+        {
+          "page": "/en/blog/catalog-printing-china-supplier-guide/",
+          "clicks": 0.0,
+          "impressions": 28.0,
+          "share": 0.824,
+          "avg_position": 15.54,
+          "is_blog": true
+        },
+        {
+          "page": "/en/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.147,
+          "avg_position": 21.4,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/services/catalog-printing-china/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.029,
+          "avg_position": 28.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "catalogs printing china",
+      "intended": "/en/product/catalog-printing/",
+      "total_impressions": 7.0,
+      "pages": [
+        {
+          "page": "/en/blog/catalog-printing-china-supplier-guide/",
+          "clicks": 0.0,
+          "impressions": 4.0,
+          "share": 0.571,
+          "avg_position": 29.5,
+          "is_blog": true
+        },
+        {
+          "page": "/en/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.429,
+          "avg_position": 30.67,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "china catalog printing",
+      "intended": "/en/product/catalog-printing/",
+      "total_impressions": 129.0,
+      "pages": [
+        {
+          "page": "/en/blog/catalog-printing-china-supplier-guide/",
+          "clicks": 0.0,
+          "impressions": 86.0,
+          "share": 0.667,
+          "avg_position": 15.55,
+          "is_blog": true
+        },
+        {
+          "page": "/en/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 40.0,
+          "share": 0.31,
+          "avg_position": 28.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/services/catalog-printing-china/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.023,
+          "avg_position": 39.33,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "ポスター印刷",
+      "intended": "/ja/category/posters/",
+      "total_impressions": 2.0,
+      "pages": [
+        {
+          "page": "/ja/blog/poster-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 1.0,
+          "avg_position": 14.0,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "同人誌印刷",
+      "intended": "/ja/product/doujinshi-printing/",
+      "total_impressions": 11.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/doujin-circle-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 11.0,
+          "share": 1.0,
+          "avg_position": 2.82,
+          "is_blog": true
+        }
+      ]
+    }
+  ]
+}
