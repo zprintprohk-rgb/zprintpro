@@ -1,0 +1,255 @@
+{
+  "lane": "ZP-daily-content",
+  "run_date": "2026-12-08",
+  "generated_at": "2026-12-08T18:17:02+08:00",
+  "idempotency_key": "bfcdf09f67001b7c",
+  "verdict": "PARTIAL",
+  "bus": {
+    "run_context": ".hermes/logs/run-context-ZP-daily-content.json",
+    "run_context_generated_at": "2026-12-08 18:17:02",
+    "preflight_verdict": "ok",
+    "preflight_checks_ok": 10,
+    "lane_status_generated_at": "2026-12-08T10:07:16.483Z",
+    "lane_status_verdict": "ATTENTION",
+    "previous_run_verdict": "BLOCKED",
+    "previous_run_id": "ZP-daily-content-20261206T205052",
+    "retry_queue": [
+      {
+        "kind": "RETRY_OF",
+        "run_id": "ZP-daily-content-20261206T205052",
+        "reason": "DEEPSEEK_API_KEY absent from scheduled process environment",
+        "handling": "INFRA_RECOVERED_THIS_RUN: preflight 10/10 ok; no content artifact existed to rebuild; content work resumed with the paper-bags MOQ batch"
+      },
+      {
+        "kind": "UNRESOLVED_DAY",
+        "day": "2026-12-06",
+        "status": "BLOCKED",
+        "handling": "REPORT_EXISTS_AUTO_FILLED: no redo of 12-06 GSC recount; only inherited NEXT"
+      }
+    ],
+    "suppressed_retry_queue_count": 2
+  },
+  "data_supply": {
+    "source": "docs/assets/2026-12-08/gsc-query-page-manifest.json",
+    "generated_at": "2026-12-08T05:50:32+08:00",
+    "status": "OK",
+    "requested_window": {
+      "start_date": "2026-11-10",
+      "end_date": "2026-12-07",
+      "days": 28
+    },
+    "csv": "docs/assets/2026-12-08/gsc-query-page-28d.csv",
+    "csv_sha256": "82f38259233736d975fbf3b019511a918a51a51706c2353c259e2703bd3ef41a",
+    "rows": 2697,
+    "distinct_queries": 2054,
+    "distinct_pages": 339,
+    "clicks": 65,
+    "impressions": 20009,
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "note": "pwsh blocked in this lane sandbox; consumed the same-day host-generated OK manifest instead of re-running scripts/gsc-query-page-daily.py. Not represented as a script run by this session."
+  },
+  "task": {
+    "task_id": "FIX-20261208-PAPER-BAGS-MOQ-TRUTH",
+    "target": "/zh-hk/category/paper-bags/ (+ en/ja same category page)",
+    "query": ["紙袋印刷", "訂做紙袋", "印刷紙袋", "紙袋訂製"],
+    "approval_chain": [
+      "K3 2026-11-30 Q22 paper-bags 10 個起 (producer-recorded in 重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md L60; not re-verified as K3 original session)",
+      "products.ts: six paper-bag SKUs minQuantity=10 (PB-001 L1396, white-card L1492, gift L1587, eco L1682, handle L1781, large L1875)",
+      "2026-12-05-ZP-daily-content.md NEXT 5: unblocked first batch = paper-bags block, unify 100/100 pcs/100個〜/100-250 to 10",
+      "2026-12-08-ZP-k3-review.md §6 T2 dispatch (owner ZP-daily-content) + D2 recommendation A: 10 起（數碼）；100/1,000 只作工藝/批量檔",
+      "scripts/lane-git-commit.py L52-61: 9 conversion/truth paths unblocked (K3 P0 2026-12-06)"
+    ],
+    "single_variable": "paper-bags MOQ numeric truth only; no title/H1/meta-title/price/turnaround/link/canonical changes",
+    "write_scope": [
+      "src/data/category-seo-content.ts",
+      "src/data/category-conversion-blocks.ts"
+    ]
+  },
+  "changes": [
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "zh-hk",
+      "field": "paperBagsContent.techSpecs[起訂量]",
+      "before": "100 個起訂（數碼印刷），1,000 個以上柯式印刷更經濟",
+      "after": "10 個起訂（數碼印刷），1,000 個以上柯式印刷更經濟"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "en",
+      "field": "paperBagsContent.coreAdvantages heading",
+      "before": "2. Low MOQ Flexibility — From 100 pcs",
+      "after": "2. Low MOQ Flexibility — From 10 pcs"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "en",
+      "field": "paperBagsContent.coreAdvantages point",
+      "before": "100 pcs minimum (digital printing)",
+      "after": "10 pcs minimum (digital printing)"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "en",
+      "field": "paperBagsContent.techSpecs[Minimum Order]",
+      "before": "100 pcs (digital printing). 1,000+ recommended for offset",
+      "after": "10 pcs (digital printing). 1,000+ recommended for offset"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "en",
+      "field": "paperBagsContent.buyingGuide paragraphs[0]",
+      "before": "low minimums from 100 bags",
+      "after": "low minimums from 10 bags"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "en",
+      "field": "paperBagsContent.buyingGuide paragraphs[4]",
+      "before": "digital printing from 100 bags",
+      "after": "digital printing from 10 bags"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "ja",
+      "field": "paperBagsContent.techSpecs[最小発注数]",
+      "before": "100個から（デジタル印刷）",
+      "after": "10個から（デジタル印刷）"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "ja",
+      "field": "paperBagsContent.buyingGuide paragraphs[0]",
+      "before": "100枚からの小ロット対応",
+      "after": "10枚からの小ロット対応"
+    },
+    {
+      "file": "src/data/category-seo-content.ts",
+      "locale": "ja",
+      "field": "paperBagsContent.buyingGuide paragraphs[4]",
+      "before": "デジタル印刷は100枚から",
+      "after": "デジタル印刷は10枚から"
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "zh-hk",
+      "field": "paper-bags:zh-hk metaDescription",
+      "before": "MOQ 約 100-250 個起",
+      "after": "10 個起（數碼印刷），1,000 個以上柯式更經濟"
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "zh-hk",
+      "field": "paper-bags:zh-hk quickAnswers[0]",
+      "before": "MOQ 約 100-250 個起，以報價為準。",
+      "after": "10 個起（數碼印刷），1,000 個以上柯式更經濟，以報價為準。"
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "zh-hk",
+      "field": "paper-bags:zh-hk socialProof stat",
+      "before": "100個起",
+      "after": "10個起"
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "zh-hk",
+      "field": "paper-bags:zh-hk comparisonTable column",
+      "before": "大概起訂量",
+      "after": "常用批量 (label-only; the 100/250 row values are retained as batch-tier guidance, not MOQ)"
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "en",
+      "field": "paper-bags:en title (section data, not page metadata title)",
+      "before": "Custom Paper Bags | 100 MOQ, ...",
+      "after": "Custom Paper Bags | 10 pcs MOQ, ..."
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "en",
+      "field": "paper-bags:en socialProof stat",
+      "before": "100 pcs",
+      "after": "10 pcs"
+    },
+    {
+      "file": "src/data/category-conversion-blocks.ts",
+      "locale": "ja",
+      "field": "paper-bags:ja socialProof stat",
+      "before": "100個〜",
+      "after": "10個〜"
+    }
+  ],
+  "residual_same_page": [
+    {
+      "surface": "industry cards",
+      "file": "src/components/category/CategoryIndustries.tsx",
+      "lines": "L180, L198, L207",
+      "values": "100 個起 / From 100 / 100枚から; 1000 個起 (bakery)",
+      "why_not_fixed": "file is outside ALLOWED_PATHS (scripts/lane-git-commit.py L47-68); editing it would be excluded from the lane commit"
+    },
+    {
+      "surface": "pillar card",
+      "file": "src/components/CategoryPillarContent.tsx",
+      "line": "L139",
+      "value": "non-sticker categories render '100 張起印'",
+      "why_not_fixed": "file is outside ALLOWED_PATHS"
+    },
+    {
+      "surface": "sidebar WhatsApp number",
+      "file": "src/components/category/CategorySidebar.tsx",
+      "line": "L225",
+      "value": "85290616204 (legacy) vs unified +86 198 8085 1334",
+      "why_not_fixed": "separate variable (contact channel, sitewide component); kept out of this single-variable batch"
+    },
+    {
+      "surface": "comparison table row values",
+      "file": "src/data/category-conversion-blocks.ts",
+      "lines": "L1017, L1023, L1029, L1035",
+      "values": "250/100/250/100 under column relabelled 常用批量",
+      "why_not_fixed": "per-material batch-tier guidance retained; not a headline MOQ claim after the column relabel"
+    }
+  ],
+  "cross_lane": {
+    "sibling_today": [
+      "ZP-k3-review (report + independent-verify JSON + docs/assets/2026-12-08)"
+    ],
+    "manual_batches_today": [
+      "b2595edd: 4 PDP -> hub links (ProductPageV9.tsx) - no overlap",
+      "87753d70: 4 hub first-answer component (CategoryPageV9.tsx, CategoryHubFirstAnswer.tsx) - paper-bags is not one of the 4 hubs; no overlap"
+    ],
+    "files_touched_by_this_lane": [
+      "src/data/category-seo-content.ts",
+      "src/data/category-conversion-blocks.ts",
+      ".hermes/logs/2026-12-08-ZP-daily-content.md",
+      ".hermes/logs/2026-12-08-ZP-daily-content-evidence.json"
+    ],
+    "shared_state_written": false
+  },
+  "verification": {
+    "static_grep_old_phrases_paper_bags": "0 remaining for the 16 changed strings (only envelope/menus/packaging blocks retain their own 100 values)",
+    "tsc": "NOT_RUN (pwsh blocked in lane sandbox, v9.4)",
+    "guards": "NOT_RUN (pwsh blocked)",
+    "encoding": "NOT_RUN (pwsh blocked); edit tool wrote UTF-8",
+    "json_shape": "NOT_RUN (TS modules, no shell); edits are in-string only and were re-read after write"
+  },
+  "deployment": {
+    "production_deploy": "PENDING (host-side wrapper commits/pushes after lane exit)",
+    "online_verify": "PENDING (ZP-k3-review independent probe)"
+  },
+  "learning_ledger": {
+    "written": false,
+    "reason": "no production_deploy / online_verify / retest reading in this run; contract §8.3/§8.7 forbid writing unverified experiment progress"
+  },
+  "data_sources": [
+    "run-context-ZP-daily-content.json @ 2026-12-08 18:17:02 (preflight 10/10, key bfcdf09f67001b7c)",
+    "lane-status.json @ 2026-12-08T10:07:16.483Z (bus 173, ATTENTION)",
+    "docs/assets/2026-12-08/gsc-query-page-manifest.json + gsc-query-page-28d.csv (sha256 82f38259...3ef41a; 2,697 rows; 65 clicks / 20,009 impressions; window 2026-11-10..12-07)",
+    "src/data/products.ts paper-bag SKUs (minQuantity=10)",
+    "src/lib/seo.ts L495-514 (page titles/descriptions already 10)",
+    "scripts/lane-git-commit.py L47-68 (ALLOWED_PATHS runtime read)",
+    "重要文件/2026-11-28-...-money-word-action.md L60 (Q22 producer record)",
+    "2026-12-05-ZP-daily-content.md NEXT 5; 2026-12-08-ZP-k3-review.md §6 T2 / D2"
+  ],
+  "no_data_invented": true,
+  "ga4_008_orders_used": false
+}

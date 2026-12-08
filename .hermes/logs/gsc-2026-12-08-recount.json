@@ -1,0 +1,145 @@
+{
+ "export_date": "2026-12-06",
+ "recounted_at_local": "2026-12-08T18:17+08:00",
+ "nature": "RECOUNT_OF_EXISTING_BATCH (same batch consumed 2026-12-06; NOT a new export/window)",
+ "method": "chart/timeline sheet daily rows (authority) vs country/region sheet and device sheet totals; weighted position = sum(pos*imp)/sum(imp)",
+ "windows": {
+  "24h": {
+   "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "data_day": "2026-12-06T11:00:00",
+   "chart": {
+    "rows": 24,
+    "start": "2026-12-05T12:00:00",
+    "end": "2026-12-06T11:00:00",
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6448
+   },
+   "country": {
+    "rows": 77,
+    "start": "中国香港",
+    "end": "白俄罗斯",
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6429
+   },
+   "device": {
+    "rows": 3,
+    "start": "移动设备",
+    "end": "平板电脑",
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6439
+   },
+   "dual_method_clicks_match": true,
+   "dual_method_impressions_match": true
+  },
+  "7d": {
+   "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "data_day": "2026-12-04",
+   "chart": {
+    "rows": 7,
+    "start": "2026-11-28",
+    "end": "2026-12-04",
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8065
+   },
+   "country": {
+    "rows": 138,
+    "start": "中国香港",
+    "end": "西撒哈拉",
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8187
+   },
+   "device": {
+    "rows": 3,
+    "start": "移动设备",
+    "end": "平板电脑",
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8202
+   },
+   "dual_method_clicks_match": true,
+   "dual_method_impressions_match": true
+  },
+  "28d": {
+   "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "data_day": "2026-12-04",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.5437
+   },
+   "country": {
+    "rows": 175,
+    "start": "中国香港",
+    "end": "西撒哈拉",
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.546
+   },
+   "device": {
+    "rows": 3,
+    "start": "桌面",
+    "end": "平板电脑",
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.5395
+   },
+   "dual_method_clicks_match": true,
+   "dual_method_impressions_match": true
+  }
+ },
+ "per_market_28d": {
+  "hk": {
+   "file": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 406.0,
+    "impressions": 18889.0,
+    "ctr_pct": 2.1494,
+    "weighted_position": 17.143
+   }
+  },
+  "usa": {
+   "file": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 24.0,
+    "impressions": 6144.0,
+    "ctr_pct": 0.3906,
+    "weighted_position": 29.7746
+   }
+  },
+  "ja": {
+   "file": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "chart": {
+    "rows": 28,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "clicks": 41.0,
+    "impressions": 4807.0,
+    "ctr_pct": 0.8529,
+    "weighted_position": 22.5738
+   }
+  }
+ }
+}
