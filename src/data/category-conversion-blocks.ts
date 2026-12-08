@@ -963,11 +963,11 @@ categoryConversionBlocks['paper-bags:zh-hk'] = {
   "category": "paper-bags",
   "locale": "zh-hk",
   "title": "紙袋訂製 | 香港紙袋印刷 | 牛皮紙/白卡/燙金小批量定制｜ZprintPro",
-  "metaDescription": "香港紙袋訂製，白卡紙、牛皮紙、銅版紙任揀，棉繩絲帶扭繩款齊全，燙金UV工藝都做。MOQ 約 100-250 個起，WhatsApp 報價：8619880851334",
+  "metaDescription": "香港紙袋訂製，白卡紙、牛皮紙、銅版紙任揀，棉繩絲帶扭繩款齊全，燙金UV工藝都做。10 個起（數碼印刷），1,000 個以上柯式更經濟，WhatsApp 報價：8619880851334",
   "quickAnswers": [
     {
       "q": "香港訂製紙袋幾多錢一個？",
-      "a": "視乎尺寸、物料同數量，一般牛皮紙袋幾毫至幾蚊一個，燙金UV等工藝另計。MOQ 約 100-250 個起，以報價為準。"
+      "a": "視乎尺寸、物料同數量，一般牛皮紙袋幾毫至幾蚊一個，燙金UV等工藝另計。10 個起（數碼印刷），1,000 個以上柯式更經濟，以報價為準。"
     },
     {
       "q": "紙袋訂製有咩常用尺寸？",
@@ -988,7 +988,7 @@ categoryConversionBlocks['paper-bags:zh-hk'] = {
       "label": "香港累計訂單，零售餐飲精品店都幫襯"
     },
     {
-      "stat": "100個起",
+      "stat": "10個起",
       "label": "小批量都訂，新品牌無負擔"
     },
     {
@@ -1007,7 +1007,7 @@ categoryConversionBlocks['paper-bags:zh-hk'] = {
       "袋型/物料",
       "常用工藝",
       "適用場景",
-      "大概起訂量"
+      "常用批量"
     ],
     "rows": [
       [
@@ -1132,7 +1132,7 @@ categoryConversionBlocks['paper-bags:ja'] = {
       "label": "小売・飲食・ギフト業界のB2B納品実績"
     },
     {
-      "stat": "100個〜",
+      "stat": "10個〜",
       "label": "小ロットOK。新ブランドの試作・限定イベントにも"
     },
     {
@@ -1949,7 +1949,7 @@ categoryConversionBlocks['posters:ja'] = {
 categoryConversionBlocks['paper-bags:en'] = {
   "category": "paper-bags",
   "locale": "en",
-  "title": "Custom Paper Bags | 100 MOQ, Free Dieline Design | Kraft & Foil Gift Bag Printing | ZprintPro",
+  "title": "Custom Paper Bags | 10 pcs MOQ, Free Dieline Design | Kraft & Foil Gift Bag Printing | ZprintPro",
   "metaDescription": "Custom paper bags from 10 pcs: kraft from US$0.19, white card from US$0.23, foil gift bags US$0.45. Free dieline design, 3-5 day production, DHL worldwide.",
   "quickAnswers": [
     {
@@ -1971,7 +1971,7 @@ categoryConversionBlocks['paper-bags:en'] = {
       "label": "Orders delivered worldwide"
     },
     {
-      "stat": "100 pcs",
+      "stat": "10 pcs",
       "label": "Low minimum for digital printing"
     },
     {

@@ -3659,7 +3659,7 @@ const paperBagsContent: Record<string, CategoryLocaleContent> = {
       title: '技術參數詳解',
       items: [
         { label: '標準尺寸', value: '小號(150×80×200mm)、中號(220×100×280mm)、大號(320×120×380mm)，支持完全訂製' },
-        { label: '起訂量', value: '100 個起訂（數碼印刷），1,000 個以上柯式印刷更經濟' },
+        { label: '起訂量', value: '10 個起訂（數碼印刷），1,000 個以上柯式印刷更經濟' },
         { label: '交期', value: '標準 3–5 天（數碼）；5–7 天（柯式）；急件 2–3 天（數碼）；打樣 2–3 天' },
         { label: '承重能力', value: '標準紙袋承重 3–5kg；加厚版可達 8–10kg；底部加固可進一步提升' },
         { label: '檔案要求', value: 'AI / PDF，展開圖設計，300dpi，CMYK，預留 3mm 出血位和糊位' },
@@ -3729,9 +3729,9 @@ const paperBagsContent: Record<string, CategoryLocaleContent> = {
           ],
         },
         {
-          heading: '2. Low MOQ Flexibility — From 100 pcs',
+          heading: '2. Low MOQ Flexibility — From 10 pcs',
           points: [
-            '100 pcs minimum (digital printing) — perfect for new brand prototyping and limited events.',
+            '10 pcs minimum (digital printing) — perfect for new brand prototyping and limited events.',
             '1,000+ pcs offset printing, unit price from US$1.84/pc for retail chains and large events.',
             'Multiple handle options: cotton rope, paper rope, ribbon, and leather cord for elevated brand feel.',
           ],
@@ -3773,7 +3773,7 @@ const paperBagsContent: Record<string, CategoryLocaleContent> = {
       title: 'Technical Specifications',
       items: [
         { label: 'Standard Sizes', value: 'Small(150×80×200mm), Medium(220×100×280mm), Large(320×120×380mm). Fully customizable.' },
-        { label: 'Minimum Order', value: '100 pcs (digital printing). 1,000+ recommended for offset (more economical).' },
+        { label: 'Minimum Order', value: '10 pcs (digital printing). 1,000+ recommended for offset (more economical).' },
         { label: 'Turnaround', value: 'Standard 3–5 days (digital); 5–7 days (offset); Rush 2–3 days (digital); Prototyping 2–3 days.' },
         { label: 'Load Capacity', value: 'Standard bags: 3–5kg; Reinforced version: 8–10kg; Bottom reinforcement for additional capacity.' },
         { label: 'File Requirements', value: 'AI / PDF with dieline design, 300dpi, CMYK, 3mm bleed and glue area.' },
@@ -3791,11 +3791,11 @@ const paperBagsContent: Record<string, CategoryLocaleContent> = {
     buyingGuide: {
       title: 'Paper Bag Buying Guide',
       paragraphs: [
-        'Custom paper bags come down to three decisions: paper, size, and handle. Lock those in and your quote is instant — low minimums from 100 bags, free design support, and worldwide DHL delivery in 2–4 days. Whether you run a boutique, café, or online store, this guide gets you from idea to doorstep fast.',
+        'Custom paper bags come down to three decisions: paper, size, and handle. Lock those in and your quote is instant — low minimums from 10 bags, free design support, and worldwide DHL delivery in 2–4 days. Whether you run a boutique, café, or online store, this guide gets you from idea to doorstep fast.',
         'Paper choice sets the tone. White card (250–300gsm) is crisp and prints full-color artwork beautifully — the default for apparel and beauty retail. Brown kraft (120–150gsm) signals eco-friendly and artisan, perfect for coffee shops and handmade brands. Black card with gold foil stamping is the luxury standard for jewelry and cosmetics.',
         'Size by what goes inside. Small (150×80×200mm) fits cosmetics and jewelry; medium (220×100×280mm) is the universal shopping bag for clothing and books; large (320×120×380mm) handles coats and gift boxes. Unsure? Order a free sample and test-fit your actual products before committing.',
         'Handles carry more than weight — they carry perception. Cotton rope is sturdy and economical (3–5kg load), twisted paper matches kraft bags, satin ribbon elevates gift bags, and reinforced builds hold 8–10kg for bottles or glassware. Match handle color to your brand palette for a finished look.',
-        'Pricing is volume-friendly: digital printing from 100 bags with no plate fees is ideal for testing designs, while offset runs of 1,000+ drop unit costs dramatically — think cents per bag at scale. Add foil stamping, spot UV, or embossing for a modest per-bag upgrade that transforms first impressions.',
+        'Pricing is volume-friendly: digital printing from 10 bags with no plate fees is ideal for testing designs, while offset runs of 1,000+ drop unit costs dramatically — think cents per bag at scale. Add foil stamping, spot UV, or embossing for a modest per-bag upgrade that transforms first impressions.',
         'Ordering is simple: upload your logo or use our free design service, approve a free digital proof, and we print in 3–5 business days. Orders over $99 ship free, with DHL express reaching the US, UK, and Australia in 2–4 days. Split shipments to multiple store locations are available on request.',
       ],
       links: [
@@ -3884,7 +3884,7 @@ const paperBagsContent: Record<string, CategoryLocaleContent> = {
       title: '技術仕様',
       items: [
         { label: '標準サイズ', value: '小(150×80×200mm)、中(220×100×280mm)、大(320×120×380mm)。完全カスタマイズ対応。' },
-        { label: '最小発注数', value: '100個から（デジタル印刷）。1,000個以上はオフセット印刷がお得。' },
+        { label: '最小発注数', value: '10個から（デジタル印刷）。1,000個以上はオフセット印刷がお得。' },
         { label: '納期', value: '標準3–5日（デジタル）。5–7日（オフセット）。急行2–3日（デジタル）。サンプル2–3日。' },
         { label: '耐荷重', value: '標準紙袋3–5kg。厚手版は8–10kg。底部補強でさらに向上可能。' },
         { label: 'ファイル要件', value: 'AI／PDF（展開図付き）、300dpi、CMYK、3mmのbleedと糊付けエリア。' },
@@ -3902,11 +3902,11 @@ const paperBagsContent: Record<string, CategoryLocaleContent> = {
     buyingGuide: {
       title: '紙袋選び方ガイド',
       paragraphs: [
-        'オリジナル紙袋の印刷は「用紙・サイズ・持ち手」の3点を決めれば完了です。100枚からの小ロット対応、無料デザインサポート付き、日本全国へ配送します。ブティック、カフェ、ネットショップなど、用途別の選び方をご紹介します。',
+        'オリジナル紙袋の印刷は「用紙・サイズ・持ち手」の3点を決めれば完了です。10枚からの小ロット対応、無料デザインサポート付き、日本全国へ配送します。ブティック、カフェ、ネットショップなど、用途別の選び方をご紹介します。',
         '用紙はブランドの印象を決めます。白カード紙（250–300g）は発色が美しくアパレルやコスメに最適。クラフト紙（120–150g）はエコでナチュラルな雰囲気でカフェや雑貨に人気。黒カード紙に箔押しを施せば、ジュエリーや高級ブランド向けの格調高い仕上がりになります。',
         'サイズは中身に合わせて。S（150×80×200mm）は化粧品やアクセサリー、M（220×100×280mm）は衣料・書籍に使える万能サイズ、L（320×120×380mm）はコートやギフトボックス向け。迷ったら無料サンプルで実物を試し入れするのが確実です。',
         '持ち手は綿紐（耐荷重3–5kgで経済的）、紙紐（クラフト袋と好相性）、サテンリボン（ギフト向け）から選択。強化タイプは8–10kgまで対応し、ボトルやガラス製品も安心です。持ち手の色をブランドカラーに合わせると統一感が出ます。',
-        '価格は数量に応じてお得に。デジタル印刷は100枚から製版代不要で試作に最適。1,000枚以上のオフセット印刷なら単価を大幅に削減できます。箔押し・UV・エンボス加工も少量アップで印象を大きく向上させられます。',
+        '価格は数量に応じてお得に。デジタル印刷は10枚から製版代不要で試作に最適。1,000枚以上のオフセット印刷なら単価を大幅に削減できます。箔押し・UV・エンボス加工も少量アップで印象を大きく向上させられます。',
         'ご注文は簡単。ロゴをアップロードするか無料デザインサービスをご利用いただき、無料データ校正後、3–5営業日で印刷。日本全国へ短納期でお届けし、複数店舗への分割納品にも対応します。',
       ],
       links: [
