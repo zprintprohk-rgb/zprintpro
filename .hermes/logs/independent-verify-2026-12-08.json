@@ -1,0 +1,264 @@
+{
+  "lane": "ZP-k3-review",
+  "date": "2026-12-08",
+  "verdict": "PARTIAL",
+  "retry_of": [
+    "ZP-k3-review-20261207T120948-18924 (FOLLOW_UP_PARTIAL: NEXT only; DELIVERED not redone)",
+    "UNRESOLVED_DAY 2026-12-08 STALE resolved by this report (in-flight snapshot, not real zero-output)"
+  ],
+  "evidence_window": "after run start 2026-12-08 12:05:07 +08:00, before host finalize",
+  "run_evidence": {
+    "run_context_generated_at": "2026-12-08 12:05:07",
+    "idempotency_key": "6708971c1fb0f3ed",
+    "duplicate_idempotency_key": false,
+    "preflight": "ok (10/10 checks)",
+    "lock_pid": 19520,
+    "scheduler_snapshot": {
+      "source": ".hermes/logs/lane-status.json @ 2026-12-08T04:05:21Z (12:05:21 +08)",
+      "name": "ZP-k3-review",
+      "state": "Running",
+      "last_run": "2026-12-08 12:05:01",
+      "last_result": 267009,
+      "last_result_meaning": "0x41301 SCHED_S_TASK_RUNNING (in-flight, not a failure)",
+      "next_run": "2026-12-09 12:05:00"
+    },
+    "wrapper": {
+      "start": "2026-12-08 12:05:07",
+      "end": null,
+      "dsh_exit": null,
+      "note": "in-flight at snapshot time; host finalize writes the bus row"
+    },
+    "bus_records_before_run": 172,
+    "bus_last_record": "ZP-k3-review-20261207T120948-18924 (PARTIAL, dsh_exit=0, pushed=true, head=cb81d5f5)",
+    "natural_trigger_assessment": "scheduler State=Running + Last 12:05:01 + run-context 12:05:07 + lock 12:05:07 + wrapper start 12:05:07; host to confirm final LastTaskResult"
+  },
+  "data_supply": {
+    "query_page_manifest": "docs/assets/2026-12-08/gsc-query-page-manifest.json",
+    "run_date": "2026-12-08",
+    "generated_at": "2026-12-08T05:50:32+08:00",
+    "status": "OK",
+    "requested_window": {
+      "start": "2026-11-10",
+      "end": "2026-12-07",
+      "days": 28
+    },
+    "csv": "docs/assets/2026-12-08/gsc-query-page-28d.csv",
+    "csv_sha256_claimed": "82f38259233736d975fbf3b019511a918a51a51706c2353c259e2703bd3ef41a",
+    "csv_rows_observed_by_read_tool": 2697,
+    "stats": {
+      "rows": 2697,
+      "distinct_queries": 2054,
+      "distinct_pages": 339,
+      "clicks": 65,
+      "impressions": 20009
+    },
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "slot_verdicts": {
+      "BLOG_SWALLOWS": 12,
+      "INTENDED_HOLDS": 18,
+      "SPLIT": 6,
+      "INTENDED_ABSENT": 3,
+      "NO_DATA": 13
+    },
+    "execution_note": "k3 sandbox blocks pwsh, so the script was NOT re-run in this session. The same-day 05:50:32 artifact (status OK) was consumed. The earlier 2026-12-08 report claiming BLOCKED_DATA_SUPPLY / NETWORK_FETCH_FAILED is inconsistent with the current on-disk manifest; this report uses the on-disk manifest. No old-date file was substituted.",
+    "measurement_caveats": [
+      "5 CSVs in the same folder are not mutually reconcilable at the property layer: query 16,642 / joined 20,009 / page 39,331 / date-35d 42,057 (33 days) impressions; current_28d 34,529 on 26 observed days (2026-12-06..12-07 missing). Cause not determined; no coverage percentage computed and no cross-file addition.",
+      "Do not compare the joined 28d (ending 2026-12-07, partial last days) with the 2026-12-06 XLSX 28d (542 clicks / 36,379 impressions, ending 2026-12-04)."
+    ],
+    "keyword_mapping_sample": [
+      {"keyword": "書刊印刷", "actual_top_url": "/zh-hk/blog/book-buying-guide/", "position": 36.46, "impressions": 117, "intended_url": "/zh-hk/category/books/", "intended_position": 57.54, "verdict": "BLOG_SWALLOWS"},
+      {"keyword": "即日印刷", "actual_top_url": "/zh-hk/blog/rush-printing-hk-guide/", "position": 9.74, "impressions": 31, "intended_url": "/zh-hk/services/rush-printing-delivery/", "intended_position": 57.0, "verdict": "BLOG_SWALLOWS"},
+      {"keyword": "證書印刷", "actual_top_url": "/zh-hk/blog/certificate-printing-guide/", "position": 9.54, "impressions": 13, "intended_url": "/zh-hk/product/certificates/", "intended_position": 19.2, "verdict": "BLOG_SWALLOWS"},
+      {"keyword": "海報印刷", "actual_top_url": "/zh-hk/product/a2-posters/ (124) + /zh-hk/category/posters/ (73)", "total_impressions": 510, "intended_url": "/zh-hk/category/posters/", "verdict": "SPLIT"},
+      {"keyword": "貼紙印刷", "actual_top_url": "/zh-hk/product/small-batch-stickers/ (128) + /zh-hk/category/stickers/ (110)", "total_impressions": 400, "intended_url": "/zh-hk/category/stickers/", "verdict": "SPLIT"},
+      {"keyword": "包裝盒印刷", "actual_top_url": "/zh-hk/product/food-boxes/ (80) + /zh-hk/category/packaging/ (53)", "total_impressions": 165, "intended_url": "/zh-hk/category/packaging/", "verdict": "SPLIT"},
+      {"keyword": "small batch sticker printing", "actual_top_url": "/en/product/small-batch-stickers/", "position": 6.96, "impressions": 28, "intended_url": "/en/product/small-batch-stickers/", "verdict": "INTENDED_HOLDS"}
+    ]
+  },
+  "probes": [
+    {
+      "id": "B-20261208-BATCH1-a2-posters",
+      "url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+      "claimed_delivery": "commit b2595edd (4 PDP -> hub backlinks)",
+      "status": 200,
+      "assertion": "natural anchor back to /zh-hk/category/posters/",
+      "observed": "需要比較同類方案？ 查看全部海報款式、尺寸與批量報價 → /zh-hk/category/posters/",
+      "verdict": "PASS",
+      "side_finding": "WhatsApp CTA prefill hardcodes A1 / 128g on the A2 PDP (pre-existing; raised again for daily)"
+    },
+    {
+      "id": "B-20261208-BATCH1-small-batch-zh",
+      "url": "https://zprintpro.com/zh-hk/product/small-batch-stickers/",
+      "claimed_delivery": "commit b2595edd",
+      "status": 200,
+      "assertion": "natural anchor back to /zh-hk/category/stickers/",
+      "observed": "需要比較同類方案？ 比較全部貼紙材質、用途與批量報價 → /zh-hk/category/stickers/",
+      "verdict": "PASS",
+      "side_finding": "lead-time wording still mixes 即日 / DHL 2-4 / 1-2 天 / 3-5 工作天 / 2.3 天 / 以報價確認 on one page (pre-existing; not caused by this batch)"
+    },
+    {
+      "id": "B-20261208-BATCH1-custom-calendars",
+      "url": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+      "claimed_delivery": "commit b2595edd",
+      "status": 200,
+      "assertion": "natural anchor back to /zh-hk/category/calendars/",
+      "observed": "需要比較同類方案？ 查看全部月曆款式與企業訂製方案 → /zh-hk/category/calendars/",
+      "verdict": "PASS"
+    },
+    {
+      "id": "B-20261208-BATCH1-food-boxes",
+      "url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+      "claimed_delivery": "commit b2595edd",
+      "status": 200,
+      "assertion": "natural anchor back to /zh-hk/category/packaging/",
+      "observed": "需要比較同類方案？ 比較包裝盒、紙盒與禮盒訂製方案 → /zh-hk/category/packaging/",
+      "verdict": "PASS"
+    },
+    {
+      "id": "B-20261208-BATCH2-stickers-hub",
+      "url": "https://zprintpro.com/zh-hk/category/stickers/",
+      "claimed_delivery": "commit 87753d70 (4 hub first-screen answers)",
+      "status": 200,
+      "assertion": "3 direct answers located after hero copy and before product categories",
+      "observed": "Q 香港貼紙印刷 1000 張幾錢 / Q 貼紙印刷最快幾日有貨 / Q 香港最受歡迎貼紙尺寸 — all before 產品分類; same 3 Q&A repeated later on the page",
+      "verdict": "PASS_POSITION",
+      "defects": [
+        "the same 3 Q&A appear twice on the page (new component + original block retained)",
+        "first-screen answer carries unsourced '累計 4820+ 訂單實證' and '平均出貨 2.3 天'",
+        "CategorySidebar CTA still wa.me/85290616204"
+      ]
+    },
+    {
+      "id": "B-20261208-BATCH2-posters-hub",
+      "url": "https://zprintpro.com/zh-hk/category/posters/",
+      "claimed_delivery": "commit 87753d70",
+      "status": 200,
+      "assertion": "3 direct answers located after hero copy and before product categories",
+      "observed": "Q 海報印刷幾多錢一張 / Q 海報有咩 size 同材質揀 / Q 印海報最快幾日有貨 — all before 產品分類; same 3 Q&A repeated later on the page",
+      "verdict": "FAIL_TRUTH",
+      "defects": [
+        "first-screen answer: 128g A2 HK$6-9 / A1 HK$10-16 (100-sheet batch) vs product cards A2 HK$16 / A1 HK$29-45 vs Specifications A2 HK$16 / A1 HK$20 -> at least 3 price ladders exposed on first screen",
+        "title 防水1張起印 conflicts with A2 10 張起",
+        "unsourced 4820+ and 95%+ Pantone remain",
+        "CategorySidebar CTA still wa.me/85290616204"
+      ]
+    },
+    {
+      "id": "B-20261208-BATCH2-negative-control-paper-bags",
+      "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+      "claimed_delivery": "negative control (not in the 4-hub list)",
+      "status": 200,
+      "assertion": "first-answer component must be absent",
+      "observed": "hero -> 產品分類 directly; no first-screen Q block",
+      "verdict": "PASS",
+      "side_finding": "MOQ 10 (title) vs 100 (Specs / industry card / stat) vs 100-250 (FAQ) still coexists; sidebar legacy number still present"
+    },
+    {
+      "id": "B-20261208-CARRY-en-catalog-blog",
+      "url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+      "status": 200,
+      "assertion": "no customer-visible internal notes",
+      "observed": "【evidence over badge】 / 【issuer and date】 / 'Figures in this profile are to be calibrated against the case library before they are quoted as results.' still visible; plus 'The 3mm bleed default follows the print-truth decision recorded on 13 November 2026.'",
+      "verdict": "FAIL",
+      "note": "commercial truth (10 copies, 157-200gsm, 3mm bleed) remains PASS; this is content hygiene"
+    },
+    {
+      "id": "B-20261208-COORDINATION-small-batch-en-pdp",
+      "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+      "status": 200,
+      "assertion": "11-13 truth fix still live; MOQ/price conditionalised",
+      "observed": "title 'Small Batch Stickers from $0.45 | 10pcs'; H1 'Small Batch Stickers 10+ | No Setup'; body 'from 10 pc', 'from US$0.45/pc', 'US$0.60/pc on vinyl at 10 pcs'; A4-sheet/pcs separation present; no 4-day USA / 100% refund / 50 stickers minimum",
+      "verdict": "PASS (PDP body)",
+      "note": "the $0.55 anchor from the 11-19 verification has since been superseded online by $0.45 (a later price batch, not the 11-13 fix)"
+    },
+    {
+      "id": "B-20261208-COORDINATION-small-batch-en-category",
+      "url": "https://zprintpro.com/en/category/stickers/",
+      "status": 200,
+      "assertion": "category residuals SC-05 (Chinese material string) and SC-06 (HK$200-350) cleared",
+      "observed": "Roll Labels card: 銅板紙（熱熔膠）＋格仔底紙; FAQ: 1000 pcs ... roughly HK$200–350; Waterproof card: From $0.05/pc; sidebar CTA wa.me/85290616204",
+      "verdict": "FAIL"
+    }
+  ],
+  "coordination_task": {
+    "task_id": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
+    "parent_task_id": "FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
+    "owner_lane": "ZP-k3-review",
+    "status_read": "READY",
+    "decision": "KEEP_PENDING",
+    "online_verify": "PENDING",
+    "pass_items": [
+      "PDP 11-13 fix body live (10 MOQ, A4-sheet/pcs separation, from US$0.45 conditionalised)",
+      "historical deployment evidence remains valid (verify-2026-11-19: CF a9f218f0 success)"
+    ],
+    "fail_items": [
+      "SC-05: /en/category/stickers/ still shows 銅板紙（熱熔膠）",
+      "SC-06: /en/category/stickers/ FAQ still shows HK$200-350",
+      "new: waterproof card From $0.05/pc vs PDP $0.45/$0.60",
+      "new: CategorySidebar CTA legacy number 85290616204"
+    ],
+    "deployment_evidence": "DEPLOY_EVIDENCE_PARTIAL: today's GitHub check-runs API returned 403 (anonymous rate limit), so today's commit->CF mapping was not independently re-read; live PDP/category text is the independent evidence for what is being served.",
+    "ranking_claim": "NONE",
+    "window_note": "task baseline 13 imp / pos 8.92 (2026-10-14..2026-11-10) vs today 28 imp / pos 6.96 (2026-11-10..2026-12-07): different windows, directional only, no improvement claim"
+  },
+  "retry_queue_handling": [
+    {
+      "kind": "FOLLOW_UP_PARTIAL",
+      "run_id": "ZP-k3-review-20261207T120948-18924",
+      "result": "FOLLOWED_NEXT_ONLY",
+      "closed": [
+        "NEXT (2) 2026-12-06 query x page gap: operational need met by the 2026-12-08 same-day OK manifest; the 2026-12-06 file itself was not retro-generated",
+        "NEXT (3) ALLOWED_PATHS 0/9: now 9/9 (scripts/lane-git-commit.py L52-61, read directly)"
+      ],
+      "open": [
+        "NEXT (1) daily/weekly/blog scheduler 2147946720",
+        "NEXT (4) lane-status in-flight pseudo-STALE (4th recurrence)",
+        "NEXT (5) paper-bags MOQ single-page fix",
+        "NEXT (6) blog 3 internal notes"
+      ],
+      "delivered_not_redone": [
+        ".hermes/logs/2026-12-07-ZP-k3-review.md",
+        ".hermes/logs/independent-verify-2026-12-07.json"
+      ]
+    },
+    {
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-08",
+      "status_read": "STALE",
+      "result": "RESOLVED_BY_THIS_REPORT",
+      "reason": "lane-status snapshot at 12:05:21 was 14 seconds after run start 12:05:07; the report did not exist yet. Not a zero-output run."
+    }
+  ],
+  "partial_followups_for_next_run": [
+    "host P0: lane-status.mjs in-flight guard (L316 hasRun + L333-335 !rep -> STALE; use lastWrapperRun.end=null to mark PENDING/running)",
+    "daily P0: /zh-hk/category/paper-bags/ unify to 10 per K3 2026-11-30 Q22 (Specs 100, FAQ 100-250, industry card 100, stat 100) + CategorySidebar legacy number 85290616204",
+    "blog P1: remove 3 internal notes + 1 internal-process reference from /en/blog/catalog-printing-china-supplier-guide/",
+    "K3-admin P0: daily/weekly/blog LastTaskResult=2147946720 (0x800710E0), controlled smoke + StartWhenAvailable=true",
+    "K3 P1: posters hub first-screen old price ladder (128g A2 6-9 / A1 10-16) vs cards 16 / 29-45 vs specs 16 / 20"
+  ],
+  "blockers": [
+    {"id": "B1", "what": "ZP-daily-content / ZP-weekly-meta / ZP-blog-deepfix scheduler LastTaskResult=2147946720 (0x800710E0 ERROR_REQUEST_REFUSED)", "owner": "K3-admin", "status": "OPEN"},
+    {"id": "B2", "what": "lane-status in-flight pseudo-STALE: 12:05:21 vs run start 12:05:07 (14s); recurrence 4 (11-28, 11-29, 12-07, 12-08); root cause lane-status.mjs L316 + L333-335", "owner": "host", "status": "OPEN"},
+    {"id": "B3", "what": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL: category SC-05 / SC-06 still live; new $0.05 card and legacy sidebar number", "owner": "ZP-daily-content (via k3 report)", "status": "OPEN"},
+    {"id": "B4", "what": "/zh-hk/category/paper-bags/ MOQ 10 vs 100 vs 100-250 + legacy sidebar number", "owner": "ZP-daily-content", "status": "OPEN"},
+    {"id": "B5", "what": "/en/blog/catalog-printing-china-supplier-guide/ 3 internal notes + 1 internal-process reference still customer-visible", "owner": "ZP-blog-deepfix", "status": "OPEN"},
+    {"id": "B6", "what": "87753d70 promoted stale poster price ladder to the first screen and duplicated 3 Q&A blocks on 2 hubs", "owner": "ZP-daily-content / K3", "status": "NEW_OPEN"},
+    {"id": "B7", "what": "flywheel-learning-ledger data_supply still says OK_2026_12_06 / query_page_join ABSENT while 2026-12-08 OK join exists (read-only for k3)", "owner": "ZP-gsc-feedback", "status": "OPEN"}
+  ],
+  "write_scope": [
+    ".hermes/logs/2026-12-08-ZP-k3-review.md",
+    ".hermes/logs/independent-verify-2026-12-08.json"
+  ],
+  "not_written": [
+    "src/",
+    "src/data/blog-data/*.json",
+    "strategy-task-queue.json",
+    "flywheel-learning-ledger.json",
+    "coordination-board.json",
+    "lane-status.*",
+    "lane-runs.jsonl",
+    "2026-12-08-query-page-cron-and-split-hub-links.md",
+    "2026-12-08-hub-first-answer-batch.md"
+  ],
+  "calibration_status": "PARTIAL: 3-source row-count match on the joined CSV; 4/4 live anchors on batch 1; 2/4 sample + negative control on batch 2; no tsc/build/guards (zero src); CF check-runs API 403 this session"
+}

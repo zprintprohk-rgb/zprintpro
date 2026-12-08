@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T12:05:33+0800",
-  "run_date": "2026-12-07",
+  "generated_at": "2026-12-08T12:05:21+0800",
+  "run_date": "2026-12-08",
   "board_path": ".hermes/logs/coordination-board.json",
   "policy": {
     "executable_status": "READY",
@@ -480,7 +480,7 @@
       "decision_record": null
     },
     {
-      "task_id": "GSC-FIX-2026-12-07-87656b1b2c",
+      "task_id": "GSC-FIX-2026-12-08-87656b1b2c",
       "source": "latest_gsc_delta",
       "cluster": "food-packaging-zh-hk",
       "query": [
@@ -757,6 +757,46 @@
       "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
       "learning_status": "DONE_HISTORY_NO_NEW_LEARNING_CLAIM",
       "result": "live 4/4 PASS；7d 復測門：月曆簇/海報簇排名進 P1 或顯著上移",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "P0-20261208-RUSH-TRUTH",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "daily-content (拍板后)",
+      "status": "WAITING_K3",
+      "priority": 95.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-08/slot-audit-28d.json (即日印刷: blog 31 imp@9.74 vs 服务页 1 imp@57.00)",
+        "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P0-1"
+      ],
+      "approval_gate": "WAITING_K3: 确认 MOQ 与单位、11:00/18:00 适用条件、确稿与付款、A4<=200/A5<=400、当日/翌日边界、是否无自取、附加费、报价入口",
+      "write_scope": [
+        "src/app/[locale]/services/rush-printing-delivery/ (仅该服务页可见真值/答案模块)"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-15",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-15",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
       "execution_commit": null,
       "decision_record": null
     },
@@ -1930,6 +1970,138 @@
       "decision_record": null
     },
     {
+      "task_id": "P1-20261208-EN-SMALLBATCH-NEARP1",
+      "source": "strategy_task_queue",
+      "cluster": "stickers",
+      "query": [
+        "small batch sticker printing"
+      ],
+      "baseline": {
+        "status": "AVAILABLE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {
+          "small batch sticker printing": {
+            "impressions": 13,
+            "clicks": 0,
+            "ctr_pct": 0.0,
+            "position": 8.92,
+            "export_date": "2026-11-19"
+          }
+        }
+      },
+      "owner_lane": "daily-content (拍板后)",
+      "status": "WAITING_K3",
+      "priority": 85.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-08/slot-audit-28d.json (small batch sticker printing: 28 imp@6.96, 0 clicks, 主 URL 正确)",
+        "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-1",
+        ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json"
+      ],
+      "approval_gate": "WAITING_K3: 先由执行层做线上幂等复核 FIX-20261125-SMALLBATCH-WORDING-RESIDUAL；K3 确认单变量面 (首屏答案 OR description) 与真实字段值 (MOQ/单位/材质/proof/production/shipping/RFQ)",
+      "write_scope": [
+        "src/app/[locale]/product/[slug]/ 渲染层 (首屏答案或 description 单变量二选一)"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-15",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-15",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "P1-20261208-ZH-CERTIFICATES",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "daily-content (拍板后)",
+      "status": "WAITING_K3",
+      "priority": 85.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-08/slot-audit-28d.json (證書印刷: blog 13 imp@9.54 vs PDP 5 imp@19.20)",
+        "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-3"
+      ],
+      "approval_gate": "WAITING_K3: 确认 PDP 强化字段 (规格/纸张/数量/工艺/打样) 与 blog 精准锚位置",
+      "write_scope": [
+        "src/app/[locale]/product/[slug]/ 渲染层 (certificates PDP 规格/纸张/数量/工艺/打样)",
+        "src/data/blog/ (certificate blog 仅补精准锚, 不改标题)"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-15",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-15",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "P1-20261208-ZH-REMOVABLE-STICKERS",
+      "source": "strategy_task_queue",
+      "cluster": "stickers",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "daily-content (拍板后)",
+      "status": "WAITING_K3",
+      "priority": 85.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-08/slot-audit-28d.json (可移貼紙: 82 imp@11.35, 0 clicks)",
+        "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-2"
+      ],
+      "approval_gate": "WAITING_K3: 补表面材质、使用时长、移除条件、曲面/粗糙面限制、打样口径；禁止出现『绝不残胶』类绝对化承诺",
+      "write_scope": [
+        "src/app/[locale]/product/[slug]/ 渲染层 (removable-stickers 首屏答案/规格模块)"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-15",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-15",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
       "task_id": "REVIEW-20261030-WEEKLY",
       "source": "strategy_task_queue",
       "cluster": "operations",
@@ -2235,7 +2407,7 @@
       "decision_record": null
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-f2bc40ee31",
+      "task_id": "GSC-MEASURE-2026-12-08-f2bc40ee31",
       "source": "latest_gsc_delta",
       "cluster": "posters-zh-hk",
       "query": [
@@ -2271,21 +2443,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|海報印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-7dfc8ccac4",
+      "task_id": "GSC-MEASURE-2026-12-08-7dfc8ccac4",
       "source": "latest_gsc_delta",
       "cluster": "flyers-zh-hk",
       "query": [
@@ -2321,21 +2493,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|宣傳單張|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-8ba60bd637",
+      "task_id": "GSC-MEASURE-2026-12-08-8ba60bd637",
       "source": "latest_gsc_delta",
       "cluster": "印刷",
       "query": [
@@ -2371,21 +2543,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-4c5ebffbea",
+      "task_id": "GSC-MEASURE-2026-12-08-4c5ebffbea",
       "source": "latest_gsc_delta",
       "cluster": "comiket-ja",
       "query": [
@@ -2421,21 +2593,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|コミケ 印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-ffa9859a1b",
+      "task_id": "GSC-MEASURE-2026-12-08-ffa9859a1b",
       "source": "latest_gsc_delta",
       "cluster": "教材 印刷製本",
       "query": [
@@ -2471,21 +2643,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|教材 印刷製本|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-2d5ea01d64",
+      "task_id": "GSC-MEASURE-2026-12-08-2d5ea01d64",
       "source": "latest_gsc_delta",
       "cluster": "易拉架印刷",
       "query": [
@@ -2521,21 +2693,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|易拉架印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-549df6a371",
+      "task_id": "GSC-MEASURE-2026-12-08-549df6a371",
       "source": "latest_gsc_delta",
       "cluster": "喜帖印刷",
       "query": [
@@ -2571,21 +2743,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|喜帖印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-c3807750ae",
+      "task_id": "GSC-MEASURE-2026-12-08-c3807750ae",
       "source": "latest_gsc_delta",
       "cluster": "小冊子印刷",
       "query": [
@@ -2621,21 +2793,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|小冊子印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-07-cdc0931dc4",
+      "task_id": "GSC-MEASURE-2026-12-08-cdc0931dc4",
       "source": "latest_gsc_delta",
       "cluster": "證書印刷",
       "query": [
@@ -2671,14 +2843,14 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-07",
+        "next_check": "2026-12-08",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-07",
+      "retry_at": "2026-12-08",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
@@ -2851,6 +3023,46 @@
       "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
       "learning_status": "NOT_EVALUATED",
       "result": "K3 2026-11-21 08:38 拍板：香港地址不要動（保留『香港九龍新蒲崗大有街3號萬廣大廈15樓C室』，維持 2026-10-10 原拍板）。關閉，無需執行。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "P1-20261208-ZH-HOME-HKPRINT",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "daily-content (拍板后)",
+      "status": "WAITING_K3",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-08/slot-audit-28d.json (香港印刷: 21 imp@11.43, 0 clicks)",
+        "重要文件/2026-12-08-two-week-seo-aeo-geo-strategy.md P1-4"
+      ],
+      "approval_gate": "WAITING_K3: 核对深圳实体表述、跨境服务边界、香港交付承诺边界与报价路径；不大幅改已守住模块",
+      "write_scope": [
+        "src/app/[locale]/page.tsx 或首页渲染层 (深圳实体/跨境服务/香港交付边界/报价路径核对)"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-15",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-15",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
       "execution_commit": null,
       "decision_record": null
     },
@@ -3977,15 +4189,15 @@
   ],
   "lane_assignments": {
     "ZP-gsc-feedback": [
-      "GSC-MEASURE-2026-12-07-f2bc40ee31",
-      "GSC-MEASURE-2026-12-07-7dfc8ccac4",
-      "GSC-MEASURE-2026-12-07-8ba60bd637",
-      "GSC-MEASURE-2026-12-07-4c5ebffbea",
-      "GSC-MEASURE-2026-12-07-ffa9859a1b",
-      "GSC-MEASURE-2026-12-07-2d5ea01d64",
-      "GSC-MEASURE-2026-12-07-549df6a371",
-      "GSC-MEASURE-2026-12-07-c3807750ae",
-      "GSC-MEASURE-2026-12-07-cdc0931dc4"
+      "GSC-MEASURE-2026-12-08-f2bc40ee31",
+      "GSC-MEASURE-2026-12-08-7dfc8ccac4",
+      "GSC-MEASURE-2026-12-08-8ba60bd637",
+      "GSC-MEASURE-2026-12-08-4c5ebffbea",
+      "GSC-MEASURE-2026-12-08-ffa9859a1b",
+      "GSC-MEASURE-2026-12-08-2d5ea01d64",
+      "GSC-MEASURE-2026-12-08-549df6a371",
+      "GSC-MEASURE-2026-12-08-c3807750ae",
+      "GSC-MEASURE-2026-12-08-cdc0931dc4"
     ],
     "ZP-weekly-meta": [],
     "ZP-daily-content": [
@@ -4005,7 +4217,7 @@
   "lane_assignment_details": {
     "ZP-gsc-feedback": [
       {
-        "task_id": "GSC-MEASURE-2026-12-07-f2bc40ee31",
+        "task_id": "GSC-MEASURE-2026-12-08-f2bc40ee31",
         "source": "latest_gsc_delta",
         "cluster": "posters-zh-hk",
         "query": [
@@ -4041,21 +4253,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|海報印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-7dfc8ccac4",
+        "task_id": "GSC-MEASURE-2026-12-08-7dfc8ccac4",
         "source": "latest_gsc_delta",
         "cluster": "flyers-zh-hk",
         "query": [
@@ -4091,21 +4303,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|宣傳單張|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-8ba60bd637",
+        "task_id": "GSC-MEASURE-2026-12-08-8ba60bd637",
         "source": "latest_gsc_delta",
         "cluster": "印刷",
         "query": [
@@ -4141,21 +4353,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-4c5ebffbea",
+        "task_id": "GSC-MEASURE-2026-12-08-4c5ebffbea",
         "source": "latest_gsc_delta",
         "cluster": "comiket-ja",
         "query": [
@@ -4191,21 +4403,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|コミケ 印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-ffa9859a1b",
+        "task_id": "GSC-MEASURE-2026-12-08-ffa9859a1b",
         "source": "latest_gsc_delta",
         "cluster": "教材 印刷製本",
         "query": [
@@ -4241,21 +4453,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|教材 印刷製本|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-2d5ea01d64",
+        "task_id": "GSC-MEASURE-2026-12-08-2d5ea01d64",
         "source": "latest_gsc_delta",
         "cluster": "易拉架印刷",
         "query": [
@@ -4291,21 +4503,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|易拉架印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-549df6a371",
+        "task_id": "GSC-MEASURE-2026-12-08-549df6a371",
         "source": "latest_gsc_delta",
         "cluster": "喜帖印刷",
         "query": [
@@ -4341,21 +4553,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|喜帖印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-c3807750ae",
+        "task_id": "GSC-MEASURE-2026-12-08-c3807750ae",
         "source": "latest_gsc_delta",
         "cluster": "小冊子印刷",
         "query": [
@@ -4391,21 +4603,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|小冊子印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-07-cdc0931dc4",
+        "task_id": "GSC-MEASURE-2026-12-08-cdc0931dc4",
         "source": "latest_gsc_delta",
         "cluster": "證書印刷",
         "query": [
@@ -4441,14 +4653,14 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-07",
+          "next_check": "2026-12-08",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-07",
+        "retry_at": "2026-12-08",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
@@ -4714,8 +4926,8 @@
     {
       "lane": "ZP-daily-content",
       "state": "Ready",
-      "last": "2026-12-06 20:54:05",
-      "next": "2026-12-07 18:17:00",
+      "last": "2026-12-07 19:54:09",
+      "next": "2026-12-08 18:17:00",
       "last_task_result": 2147946720,
       "status": "BLOCKED_INFRA",
       "natural_recovery": "NOT_PROVEN",
@@ -4744,8 +4956,8 @@
     {
       "lane": "ZP-k3-review",
       "state": "Running",
-      "last": "2026-12-07 12:05:01",
-      "next": "2026-12-08 12:05:00",
+      "last": "2026-12-08 12:05:01",
+      "next": "2026-12-09 12:05:00",
       "last_task_result": 267009,
       "status": "BLOCKED_INFRA",
       "natural_recovery": "NOT_PROVEN",

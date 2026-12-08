@@ -192,7 +192,7 @@
       ],
       "approval_gate": "主承接选择属战略裁决 → K3 确认 (默认按上述推荐)",
       "owner_lane": "ZP-weekly-meta",
-      "progress": "HUB TRUTH 2026-12-08 (commit 5641cc47): 线上核查后修正任务口径 — **category 页的可见承接面 = 品类标题 + meta description，featuredSnippet 仅 books 页渲染** (posters/stickers HTML 实测无 featuredSnippet 文本, 组件 CategoryPillarContent 对这些品类未渲染)。已核实线上真值: posters meta「A2 10 張起印 HK$16 起/張、A1 1 張起印 HK$20 起/張」✓; stickers meta「10 張起印，HK$0.22 起/張」✓; calendars meta「1 本起印 HK$3-8/本」✓; packaging meta 100 個起 ✓ → **SPLIT 四 hub 的可见真值本已正确**, 原 featuredSnippet 的旧值不对外可见。本批对 posters/stickers featuredSnippet 的修正为「源码真值统一」(无害但暂不渲染)。待做(真正杠杆): ① PDP→hub 内链收敛 (a2-posters/small-batch-stickers/custom-calendars/food-boxes 页加回 hub 链接); ② 若要让 hub 首屏出现直答块, 需给 CategoryPillarContent 在 posters/stickers/calendars/packaging 挂载数据 (组件层, 下一批)。"
+      "progress": "HUB TRUTH 2026-12-08 (commit 5641cc47): 线上核查后修正任务口径 — **category 页的可见承接面 = 品类标题 + meta description，featuredSnippet 仅 books 页渲染** (posters/stickers HTML 实测无 featuredSnippet 文本, 组件 CategoryPillarContent 对这些品类未渲染)。已核实线上真值: posters meta「A2 10 張起印 HK$16 起/張、A1 1 張起印 HK$20 起/張」✓; stickers meta「10 張起印，HK$0.22 起/張」✓; calendars meta「1 本起印 HK$3-8/本」✓; packaging meta 100 個起 ✓ → **SPLIT 四 hub 的可见真值本已正确**, 原 featuredSnippet 的旧值不对外可见。本批对 posters/stickers featuredSnippet 的修正为「源码真值统一」(无害但暂不渲染)。PDP→hub 内链收敛 DONE 2026-12-08 (commit b2595edd): a2-posters/small-batch-stickers/custom-calendars/food-boxes 的 zh-hk PDP 各新增一个自然回链至已拍板 hub；CF Pages check-run success，四个生产 URL 均 200，marker/href/锚文本与 30 秒 AI 报价、WhatsApp CTA 全部实测存在。待做: 若要让 hub 首屏出现直答块, 需给 CategoryPillarContent 在 posters/stickers/calendars/packaging 挂载数据 (组件层, 下一批)。"
     }
   ],
   "success_metrics": {

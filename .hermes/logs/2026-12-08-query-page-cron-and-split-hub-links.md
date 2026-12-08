@@ -1,9 +1,16 @@
 # 2026-12-08 query×page 定时闭环 + SPLIT 四 PDP 回链执行报告
 
-VERDICT: PARTIAL — 提示词、数据管线与四页回链已在本地落盘；今日 GSC API 因 SSL 中断未取得新 CSV；commit／push／Cloudflare／线上探针在本报告首次写入时均尚未完成。
+VERDICT: OK_WITH_DATA_BLOCK — 提示词、数据管线与四页回链已提交、推送、Cloudflare 部署成功并完成生产探针；今日 GSC API 因 SSL 中断未取得新 CSV。
 CONSUMED: DeepSeek Harness 12-08 上传执行结果；2026-12-07 query×page 28d CSV 与 slot audit；12-07／12-08 lane-runs、wrapper 与车道报告；K3 已拍板 SPLIT 主承接；2026-12-08 新 manifest 的 NETWORK_FETCH_FAILED。
-DELIVERED: 5 个定时提示词文件接入共享 query×page 契约；数据管线固定请求窗口并输出 hash／指标／失败 manifest；host 白名单补 9 条；a2-posters／small-batch-stickers／custom-calendars／food-boxes 的 zh-hk PDP 各增加一个自然回链到已拍板 hub。未改 title、价格、MOQ、交期、canonical、redirect、Blog 或下单 CTA。
-NEXT: 精确 pathspec 门禁与 commit；窗口允许时经 safe-push 推送；部署后逐页验证 200、预期 hub href／锚文本及原下单 CTA；之后等待自然调度复跑，不以再生成 wrapper 冒充定时任务已恢复。
+DELIVERED: 5 个定时提示词文件接入共享 query×page 契约；数据管线固定请求窗口并输出 hash／指标／失败 manifest；host 白名单补 9 条；a2-posters／small-batch-stickers／custom-calendars／food-boxes 的 zh-hk PDP 各增加一个自然回链到已拍板 hub。未改 title、价格、MOQ、交期、canonical、redirect、Blog 或下单 CTA。本批 commit=`b2595edd`，经 `safe-push` 推送；CF Pages check-run=`146967874411` conclusion=success；四个生产 URL 均 200，marker／预期 hub href／锚文本／30 秒 AI 报价／WhatsApp 全部实测存在。
+NEXT: 等待下一次自然调度复跑并以 lane-runs／wrapper／当日报告验收；GSC 网络恢复后重新生成 12-08 联合档；四 hub 的 pillar 首屏组件留下一批，不与本批混改。
+
+## 最终交付证据（2026-12-08 复验）
+
+- 本批提交 `b2595edd`；安全入口显示窗口开放（距上次 push 162 分钟），实际远端范围 `f84e9db9..b2595edd`，携带本批与此前未推的 `3bd65bae` 共 2 个 commit；`origin/main` 随后 fetch 对齐到 `b2595edd`。
+- 初次探针发生在部署前：四页虽 200 且原 CTA 存在，但 `data-split-hub-link` 与新锚文本均为 false，故当时未称上线。
+- CF Pages 后续返回 success 后复验：a2-posters、small-batch-stickers、custom-calendars、food-boxes 全部 `status=200 / marker=true / hub_href=true / label=true / quote_cta=true / whatsapp=true`。
+- `.hermes/logs/pdp-first-fix-queue-20261207.json` 已按上述线上事实更新；该队列更新与本最终报告段是 push 后的本地证据补记，未再单独消耗一次 build。
 
 数据来源:
 - `docs/assets/2026-12-07/gsc-query-page-28d.csv`，2,729 行、65 点击、20,589 展示；SHA256 `2e8aad22103030377debe3fc8f17bd35707efbaaf7d735c6a14cf4073babc00e`。

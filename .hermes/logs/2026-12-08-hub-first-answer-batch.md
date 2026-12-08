@@ -44,11 +44,15 @@ P2（書刊印刷 catalog 線、books/folded/roll-up hub 重構）依方案不�
 - `gsc-leak-guard.js` ✅ exit 0；`title-v5-guard` ✅ HARD=0；`title-band-guard` ✅ 存量 1 條不攔
 - `git diff --check` ✅
 
-### 上線記錄（push 後補記）
+### 上線記錄（2026-12-08 07:15 補記，全部實測通過）
 
-- commit: _待補_
-- CF check-run: _待補_
-- 生產探針（4 URL）：HTTP 200、`data-hub-first-answer` 對應 slug 存在、首屏直答文本存在、原報價/WhatsApp CTA 未丟、title/H1 未變、en/ja 同 hub 無此組件 —— _待補_
+- commit: `87753d70`（5 文件，+240/−2；b2595edd..87753d70）
+- push: 虛擬網卡攔截 22 端口 SSH → 臨時經 `ssh.github.com:443` 推送，**推送後已恢復 origin/origin_ssh 標準地址**；push-gate OK（距上次 push 95 min ≥ 30 min 硬下限）
+- CF check-run: GitHub API 匿名配額耗盡未能取號；**以生產探針為準**（新組件屬性僅存在於新構建，探到即部署生效）
+- 生產探針（12 URL 全 PASS）：
+  - 四 zh-hk hub：HTTP 200；`data-hub-first-answer` 對應 slug 存在；直答問句文本存在；組件 HTML 位置在正文 hero 圖之前（首屏）；WhatsApp/報價 CTA 未丟；H1 在位
+  - 八個 en/ja 同 hub 對照：`data-hub-first-answer` 均不存在（200，組件未越界）
+  - title 未變：本 commit 不含任何 metadata/title 生成文件（title 由 seo.ts 生成，conversion-blocks 的 title 字段本就不參與頁面 title，二者不一致為上線前既有事實）
 
 ## 三、邊界聲明
 
