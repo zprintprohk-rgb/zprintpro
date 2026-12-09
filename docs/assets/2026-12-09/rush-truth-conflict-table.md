@@ -37,7 +37,13 @@
 
 ## 4. 12-10 批（C1 已提前执行）
 
-**C1 已于 2026-12-09 20:40 执行**（commit `374a0f22`）：`RushHero.tsx` L15「紙袋 100 個起」→「紙袋 10 個起」，单变量，不动 title／canonical／Blog／schema。部署后三语页 Hero 与 AEO／相關服務三处纸袋口径应为「10 個起」。
+**C1 已于 2026-12-09 20:40 执行**（commit `374a0f22`）：`RushHero.tsx` L15「紙袋 100 個起」→「紙袋 10 個起」，单变量，不动 title／canonical／Blog／schema。
+
+**部署事故与恢复（2026-12-09 20:45）**：首次 CF Pages 部署（`a8963055` / deployment `22842f84`）**build 成功但 deploy 阶段失败**（12:43:26Z），线上仍是旧值；已用 CF API `POST …/deployments/{id}/retry` 重试（新 deployment `6d29132e`）→ **deploy success**。线上复验（20:55）：
+- `/zh-hk/`：`紙袋 10 個起` ×5 / `紙袋 100 個起` ×0
+- `/en/`、`/ja/`：各 ×1 / ×0
+→ C1 三语收口完成。
+
 
 **C2／C3 仍 WAITING_K3**：貼紙 24h 是否可承诺、包裝盒/信封 2-5 天 vs 3-5 天取一。
 **C4 语言泄漏**：P1 独立批（需按 locale 出文案，不机翻）。
