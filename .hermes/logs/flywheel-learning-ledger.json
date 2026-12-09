@@ -347,7 +347,7 @@
    "baseline": {
     "imp": 27,
     "clk": 0,
-    "pos": 6.0,
+    "pos": 6,
     "secondary": {
      "imp": 19,
      "clk": 0,
@@ -994,8 +994,30 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-06T20:52:39+08:00",
+ "updated_at": "2026-12-08T18:35:00+08:00",
  "update_log": [
+  {
+   "at": "2026-12-08T18:35:00+08:00",
+   "by": "ZP-daily-content GUI reminder session (duplicate delivery; read-only evidence mode; 0 src)",
+   "summary": "同一 occurrence 重复投递：18:17:02 preflight（key bfcdf09f67001b7c, lock pid 17356）后，另一条 dsh headless 会话按该 preflight 在飞（cron-ZP-daily-content.log 18:19-18:22 出现其 live transcript），并于 18:20:40/18:21:46 落盘 2026-12-08-ZP-daily-content-evidence.json 与正式报告（PARTIAL, 纸袋 MOQ 100→10 共 16 处，2 数据文件）。本会话按契约 §二判定 ALREADY_DONE，不重跑 A-E、不写正式报告、不改 queue/board/lane-status/lane-runs。GSC：最新档仍 2026-12-06（24h 16/1,211/1.3212%/22.6448；7d 135/9,740/1.3860%/19.8065；28d 542/36,379/1.4899%/19.5437，数据日 12-04，导出 12-06 14:03，至 18:17 = 52.2h <72h 门；无 12-07/12-08 导出），图表行 vs 国家/地区 vs 设备双方法 3/3 MATCH，机器证据 .hermes/logs/gsc-2026-12-08-recount.json；标记 RECOUNT_OF_EXISTING_BATCH，不冒充新窗。并发处置：本会话曾对 ProductPageV9.tsx 做 21 行 food-boxes 直答块探索性插入（未 commit/push），发现并发写入后已 git checkout 完整撤回，git diff --stat src/ 只剩在飞会话两数据文件，避免 11-30 UNATTRIBUTED_FILE 同型事故。队列：SMALLBATCH=ALREADY_DONE(5ea2477c in main; k3 12-08 §3.4 主体 PASS)；G1 卡页 1 food-boxes 前提已变为 SPLIT（食品包裝印刷 blog 158@7.46 vs PDP 193@13.37 vs category 21@48.19），应先定主 URL 分工；P0/P1 12-08 五卡全 WAITING_K3。判据窗：28d 终点 12-04，变更后天数 0（本会话零 src），不发行 SCALE/HOLD/FIX/STOP。白名单缺口：CategoryIndustries.tsx / CategoryPillarContent.tsx 不在 ALLOWED_PATHS，纸袋页剩 2 处组件残留需 host/K3-admin 扩白名单。",
+   "evidence": [
+    ".hermes/logs/2026-12-08-ZP-daily-content-reminder-addendum.md",
+    ".hermes/logs/gsc-2026-12-08-recount.json",
+    ".hermes/logs/2026-12-08-ZP-daily-content.md",
+    ".hermes/logs/2026-12-08-ZP-daily-content-evidence.json",
+    ".hermes/logs/cron-ZP-daily-content.log",
+    ".hermes/logs/run-context-ZP-daily-content.json",
+    "GSC数据/*2026-12-06.xlsx (24h/7d/28d)",
+    "docs/assets/2026-12-08/gsc-query-page-28d.csv"
+   ],
+   "data_source": "wrapper live transcript + run-context 18:17:02 + 正式报告/证据 JSON（只读）+ GSC 2026-12-06 三档图表/国家/设备 sheet openpyxl 复算 + git diff/checkout 实读",
+   "calibrated_at": "2026-12-08T18:35:00+08:00",
+   "propose_only": [
+    "重复投递判定加机器信号：preflight 后 5 分钟内 cron-<lane>.log 有新行 => ALREADY_RUNNING，提醒会话只读。",
+    "提醒会话产物统一命名 -reminder-addendum.md，正式报告归在飞会话。",
+    "纸袋页剩余 industry/pillar 组件残留=权限问题，扩白名单后才可收口；不得手改派生或迂回提交。"
+   ]
+  },
   {
    "at": "2026-12-06T20:52:39+08:00",
    "by": "ZP-daily-content reminder session (no natural 2026-12-06 run; manual preflight BLOCKED; evidence only, 0 src)",
