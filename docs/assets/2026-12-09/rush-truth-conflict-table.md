@@ -35,9 +35,11 @@
 - 即日印刷：blog `rush-printing-hk-guide` **9.81 位 / 31 imp** vs 服务页 **57.0 位**
 - GA4 organic landing rows = **37**（较 12-08 的 9 行上升，CSP 修复后正常累积）
 
-## 4. 12-10 批（待 K3 一句话确认后执行）
+## 4. 12-10 批（C1 已提前执行）
 
-**单变量**：`/zh-hk/services/rush-printing-delivery/` 仅 `RushHero.tsx` L15 的「紙袋 100 個起」→「紙袋 10 個起」。
-**验收**：① 三语页 Hero 与 AEO／相關服務三处纸袋口径一致；② 生产探针 3 locale HTTP 200 + 字符串断言；③ 不改 title／canonical／Blog／schema；④ 7／14／28 天只观察，不提前归因。
+**C1 已于 2026-12-09 20:40 执行**（commit `374a0f22`）：`RushHero.tsx` L15「紙袋 100 個起」→「紙袋 10 個起」，单变量，不动 title／canonical／Blog／schema。部署后三语页 Hero 与 AEO／相關服務三处纸袋口径应为「10 個起」。
 
-> K3 只需拍一句：C1 按「10 個起」执行（是／否）；C2/C3 是否可承诺。
+**C2／C3 仍 WAITING_K3**：貼紙 24h 是否可承诺、包裝盒/信封 2-5 天 vs 3-5 天取一。
+**C4 语言泄漏**：P1 独立批（需按 locale 出文案，不机翻）。
+**验收**：① 3 locale 生产探针 HTTP 200 + 字符串断言「紙袋 10 個起」且无「紙袋 100 個起」；② 7／14／28 天只观察，不提前归因。
+
