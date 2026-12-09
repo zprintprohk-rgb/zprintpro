@@ -1,0 +1,369 @@
+{
+  "schema": "zp-cron-watchdog-facts/v1",
+  "generated_at": "2026-12-09T18:12:00+08:00",
+  "lane": "ZP-cron-watchdog",
+  "round": {
+    "scheduled_at": "2026-12-09 18:07 (Asia/Shanghai)",
+    "delivered_at": "2026-12-09 18:07 (scheduled message on time)",
+    "script_run": {
+      "path": ".hermes/cron-run/ZP-cron-watchdog.cmd -> scripts/cron-watchdog.py",
+      "start": "18:07:02.11",
+      "end": "18:07:40.67",
+      "exit": 1,
+      "exit_semantics": "1 = 有新增告警 (5 条)；0 = 无新增问题；不是崩溃",
+      "new_alerts": 5
+    },
+    "lane_status_snapshot": {
+      "path": ".hermes/logs/lane-status.json",
+      "generated_at": "2026-12-09T04:05:24.944Z (12:05:24 +08)",
+      "bus_records": 174,
+      "verdict": "ATTENTION",
+      "problems": 6,
+      "note": "快照比 k3 run start (12:05:02.35) 晚 22 秒，早于 k3 push 收尾 (12:09:41)，故把 2026-12-09 写成 STALE。本会话不刷新：非提升刷新会清空 scheduler 腿。"
+    }
+  },
+  "scheduler_snapshot": {
+    "source": "lane-status.json @ 2026-12-09T04:05:24.944Z 的 scheduler 腿（宿主/提升进程读取）+ cron-ZP-cron-watchdog.log 18:07 行「车道任务实例状态: 全部 Ready」",
+    "direct_query_from_agent": "schtasks /query -> 'The system cannot find the path specified'; COM Schedule.Service.GetFolder('\\') -> 0x80070003; Get-ScheduledTask -> 空/NOT_FOUND。本会话不可作实时证据。",
+    "tasks": [
+      {
+        "name": "ZP-daily-content",
+        "state": "Ready",
+        "last": "2026-12-08 18:17:01",
+        "result": 0,
+        "next": "2026-12-09 18:17:00"
+      },
+      {
+        "name": "ZP-weekly-meta",
+        "state": "Ready",
+        "last": "2026-12-04 19:53:03",
+        "result": 2147946720,
+        "next": "2026-12-11 19:23:00"
+      },
+      {
+        "name": "ZP-blog-deepfix",
+        "state": "Ready",
+        "last": "2026-12-06 09:20:56",
+        "result": 2147946720,
+        "next": "2026-12-12 20:17:00"
+      },
+      {
+        "name": "ZP-k3-review",
+        "state": "Running (快照时刻)",
+        "last": "2026-12-09 12:05:01",
+        "result": 267009,
+        "next": "2026-12-10 12:05:00"
+      },
+      {
+        "name": "ZP-cron-watchdog",
+        "state": "Ready",
+        "last": "2026-12-08 18:07:01",
+        "result": 1,
+        "next": "2026-12-09 18:07:00"
+      }
+    ],
+    "decode": {
+      "2147946720": "0x800710E0 = ERROR_REQUEST_REFUSED (4320)",
+      "267009": "0x41301 = SCHED_S_TASK_RUNNING（正在运行，不是失败）",
+      "0": "成功"
+    }
+  },
+  "lanes": [
+    {
+      "task": "ZP-daily-content",
+      "expectation": "DAILY 18:17",
+      "verdict": "PENDING",
+      "verdict_scope": "今日 18:17 未到；12-08 FAILED(push) 的部署后果已由 12-09 push 闭合",
+      "state": "pending",
+      "scheduler": {
+        "last": "2026-12-08 18:17:01",
+        "result": 0,
+        "next": "2026-12-09 18:17:00"
+      },
+      "wrapper": {
+        "runs_on_20261209": 0,
+        "last_run_start": "2026-12-08 18:17:02.08",
+        "last_run_end": "2026-12-08 18:22:11.31 exit=0",
+        "masked_exit": true
+      },
+      "bus": {
+        "records_on_20261209": 0,
+        "last_record": "ZP-daily-content-20261208T182210-35000 FAILED / dsh 0 / wrapper 5 / pushed=false / head 62f116c8"
+      },
+      "report": {
+        "file": ".hermes/logs/2026-12-08-ZP-daily-content.md",
+        "bytes": 25466,
+        "mtime": "2026-12-08 18:21:46",
+        "self_verdict": "PARTIAL",
+        "four_fields": true,
+        "provenance": "12-08 自然轮"
+      },
+      "deployment": "12-08 的 src 交付已在 2ae08516 祖先链（62f116c8 -> d5538eab），CF Pages 148040782757 success 12:14:04",
+      "recovery_plan": {
+        "action": "none",
+        "reason": "触发点未到",
+        "evidence": "Get-ScheduledTaskInfo -TaskName ZP-daily-content",
+        "next_check": "2026-12-09 18:17"
+      }
+    },
+    {
+      "task": "ZP-weekly-meta",
+      "expectation": "WEEKLY FRI 19:23",
+      "verdict": "MISSING",
+      "verdict_scope": "12-04 自然轮缺席；补投报告存在但不改判",
+      "state": "blocked",
+      "scheduler": {
+        "last": "2026-12-04 19:53:03",
+        "result": 2147946720,
+        "next": "2026-12-11 19:23:00"
+      },
+      "wrapper": {
+        "runs_on_20261204": 0,
+        "last_run_start": "2026-11-27 19:23:00.55",
+        "last_run_end": "2026-11-27 19:32:09.30 exit=0"
+      },
+      "bus": {
+        "records_on_20261204": 0,
+        "last_record": "ZP-weekly-meta-20261127T193209-1272 PARTIAL / pushed=true / head a9f7c72d"
+      },
+      "report": {
+        "file": ".hermes/logs/2026-12-04-ZP-weekly-meta.md",
+        "bytes": 40300,
+        "mtime": "2026-12-04 19:56:13",
+        "self_verdict": "PARTIAL",
+        "provenance": "DSH 补投 19:47 -> 19:56，非自然轮"
+      },
+      "recovery_plan": {
+        "action": "request_human",
+        "reason": "0x800710E0 启动被拒且无 wrapper run-start；补投不冒充自然轮",
+        "evidence": "Get-ScheduledTask -TaskName ZP-weekly-meta | Get-ScheduledTaskInfo",
+        "next_check": "2026-12-11 19:23"
+      }
+    },
+    {
+      "task": "ZP-blog-deepfix",
+      "expectation": "WEEKLY SAT 20:17",
+      "verdict": "MISSING",
+      "verdict_scope": "12-05 自然轮缺席；12-06 补投有真实内容交付（48664710 已 push）",
+      "state": "blocked",
+      "scheduler": {
+        "last": "2026-12-06 09:20:56",
+        "result": 2147946720,
+        "next": "2026-12-12 20:17:00"
+      },
+      "wrapper": {
+        "runs_on_20261205": 0,
+        "last_run_start": "2026-11-28 20:17:00.51",
+        "last_run_end": "2026-11-28 20:22:58.52 exit=0"
+      },
+      "bus": {
+        "records_on_20261205": 0,
+        "last_record": "ZP-blog-deepfix-20261128T202258-24640 PARTIAL / pushed=true / head ef51b830"
+      },
+      "report": {
+        "file": ".hermes/logs/2026-12-06-ZP-blog-deepfix.md",
+        "bytes": 18586,
+        "mtime": "2026-12-06 09:45:53",
+        "self_verdict": "PARTIAL",
+        "provenance": "DSH 补投 01:14:56 -> 09:45，非自然轮"
+      },
+      "recovery_plan": {
+        "action": "request_human",
+        "reason": "0x800710E0 且 12-05 无 wrapper run-start；内容不重做",
+        "evidence": "Get-ScheduledTask -TaskName ZP-blog-deepfix | Get-ScheduledTaskInfo",
+        "next_check": "2026-12-12 20:17"
+      }
+    },
+    {
+      "task": "ZP-k3-review",
+      "expectation": "DAILY 12:05",
+      "verdict": "PARTIAL",
+      "verdict_scope": "自然轮成立、dsh 0、报告 34,046 B、push 成功；残留归 NF-02 等既有单",
+      "state": "completed",
+      "scheduler": {
+        "last": "2026-12-09 12:05:01",
+        "result_snapshot": 267009,
+        "result_note": "快照时刻 running；真实终态由 bus 证明完成",
+        "next": "2026-12-10 12:05:00"
+      },
+      "wrapper": {
+        "run_start": "12:05:02.35",
+        "dsh_exit": 0,
+        "push": "完成 -> origin/main 已更新",
+        "run_end": "12:09:41.59",
+        "run_end_exit": 0,
+        "preflight": "10/10",
+        "lock_pid": 3184
+      },
+      "bus": {
+        "run_id": "ZP-k3-review-20261209T120941-23788",
+        "idempotency_key": "1f71532769b2c590",
+        "key_consumed": true,
+        "dsh_exit": 0,
+        "wrapper_exit": 0,
+        "verdict": "PARTIAL",
+        "state": "completed",
+        "report": ".hermes/logs/2026-12-09-ZP-k3-review.md",
+        "files": [],
+        "pushed": true,
+        "head": "2ae08516"
+      },
+      "report": {
+        "file": ".hermes/logs/2026-12-09-ZP-k3-review.md",
+        "bytes": 34046,
+        "mtime": "2026-12-09 12:09:06",
+        "self_verdict": "PARTIAL",
+        "four_fields": true,
+        "retry_of": true,
+        "addendum": {
+          "file": ".hermes/logs/2026-12-09-ZP-k3-review-addendum.md",
+          "bytes": 6488,
+          "mtime": "2026-12-09 15:08:50"
+        }
+      },
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "PARTIAL 已有真实交付；下轮只处理 NEXT 与残留，不重做 DELIVERED",
+        "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
+        "next_check": "2026-12-10 12:05"
+      }
+    },
+    {
+      "task": "ZP-cron-watchdog",
+      "expectation": "DAILY 18:07",
+      "verdict": "OK",
+      "verdict_scope": "脚本轮 + DSH 轮均按点；本报告即产出",
+      "state": "completed",
+      "script": {
+        "start": "18:07:02.11",
+        "end": "18:07:40.67",
+        "exit": 1,
+        "new_alerts": 5
+      },
+      "report": {
+        "file": ".hermes/logs/2026-12-09-ZP-cron-watchdog.md",
+        "facts": ".hermes/logs/2026-12-09-ZP-cron-watchdog-facts.json",
+        "state": ".hermes/logs/ZP-cron-watchdog-state.json v8"
+      },
+      "recovery_plan": {
+        "action": "none",
+        "reason": "本轮产出完整",
+        "evidence": null
+      }
+    }
+  ],
+  "deployment_verification": {
+    "head": "2ae08516",
+    "origin_main": "2ae08516",
+    "ahead": 0,
+    "behind": 0,
+    "src_porcelain_lines": 0,
+    "ancestors_ok": [
+      "62f116c8",
+      "d5538eab",
+      "fb5924f6",
+      "8c7b9c88"
+    ],
+    "github_api": {
+      "url": "https://api.github.com/repos/zprintprohk-rgb/zprintpro/commits/2ae08516",
+      "http": 200,
+      "parent": "62f116c8",
+      "author_date": "2026-12-09T04:09:13Z"
+    },
+    "cf_pages": {
+      "check_run_id": 148040782757,
+      "conclusion": "success",
+      "completed_at": "2026-12-09T04:14:04Z",
+      "note": "12:14:04 +08，Deployed successfully"
+    }
+  },
+  "wrapper_exit_bug": {
+    "where": ".hermes/cron-run/ZP-<lane>.cmd（5 条，生成器 scripts/register-cron-tasks.ps1）",
+    "fact": "set RC=%ERRORLEVEL% 只在 dsh 后取一次；lane-git-commit.py 的 5 被随后的 preflight --release 0 覆盖 -> run end exit=0 且 exit /b 0",
+    "today_evidence": "k3 12-09 run end exit=0 与真实成功一致（未显形）；12-08 daily/k3 的 run end exit=0 与 bus wrapper_exit=5 冲突（已记录在 v7）",
+    "fix": "lane-git 后重新取 RC；失败分支打印 git push stderr；改生成器后 -ArtifactsOnly 重生成"
+  },
+  "locks": {
+    "lane_lock": {
+      "exists": false,
+      "checked_at": "2026-12-09 18:07",
+      "note": "k3 12:09:41 收尾已释放（pid 3184）"
+    },
+    "session_lock": {
+      "top_entry": "✅ 已释放 — 2026-12-08 07:15 Kimi Work 人手会话",
+      "active_hold": false,
+      "uncommitted_diff_lines": 4
+    },
+    "deleted_by_watchdog": false
+  },
+  "repo_hygiene": {
+    "dirty_total": 17,
+    "src_dirty": 0,
+    "notable": [
+      {
+        "path": "public/sitemap-image.xml",
+        "changes": "239+/239-",
+        "mtime": "2026-11-28 16:01:54",
+        "note": "lastmod 2026-11-21 -> 2026-11-28；非今日产生，生产 sitemap 资产长期未提交"
+      },
+      {
+        "path": ".hermes/cron-lanes.json",
+        "changes": "18 行",
+        "note": "18:17/19:23/20:17/12:05 时间仍未进 HEAD"
+      }
+    ]
+  },
+  "lane_status_corrections": {
+    "ZP-k3-review|2026-12-09": {
+      "from": "STALE/quarantined",
+      "to": "PARTIAL/completed",
+      "report": "2026-12-09-ZP-k3-review.md",
+      "reportStrict": true,
+      "source": "lane-runs ZP-k3-review-20261209T120941-23788"
+    },
+    "problems_after_fix": 4,
+    "problems_keep": [
+      "ZP-weekly-meta 2026-12-04 -> MISSING",
+      "ZP-weekly-meta scheduler LastTaskResult=2147946720",
+      "ZP-blog-deepfix 2026-12-05 -> MISSING",
+      "ZP-blog-deepfix scheduler LastTaskResult=2147946720"
+    ],
+    "problems_remove": [
+      "ZP-k3-review 2026-12-09 -> STALE",
+      "ZP-k3-review scheduler LastTaskResult=267009"
+    ],
+    "ZP-daily-content|2026-12-09": {
+      "status": "PENDING",
+      "until": "2026-12-09 18:17 后出现 run start / bus 行"
+    }
+  },
+  "anomaly_delta": {
+    "new": [],
+    "closed": [
+      "ZP-k3-review|FAILED|5",
+      "ZP-daily-content|FAILED|5",
+      "ZP-cron-watchdog|LANE_ARTIFACTS_UNPUSHED"
+    ],
+    "updated": [
+      "ZP-cron-watchdog|LANE_STATUS_REFRESH_DEGRADED (4->5)",
+      "ZP-cron-watchdog|WRAPPER_EXIT_MASKS_FINALIZE (still open, code unfixed)",
+      "ZP-daily-content|NF-02-WHITELIST (8 residual confirmed live 15:08)",
+      "ZP-weekly-meta|MISSING|2147946720 (same missed round, no increment)",
+      "ZP-blog-deepfix|MISSING (same missed round, no increment)",
+      "ZP-cron-watchdog|SCHEDULER_MANUAL_START_FAILED_0x800710E0 (no new sample)",
+      "ZP-cron-watchdog|REPO_DIRTY_NONSRC (3->4)",
+      "ZP-cron-watchdog|DUAL_TRIGGER_LAYER (no same-lane double run today)",
+      "ZP-cron-watchdog|OVERDUE_BATCH_DELIVERY (on time today)"
+    ],
+    "not_counted": [
+      "ZP-k3-review|PARTIAL (real delivery + push ok; old PARTIAL|0 signature stays superseded)"
+    ]
+  },
+  "boundaries": [
+    "零 src 写入、零 commit、零 push（本会话）",
+    "未改写 lane-status.json / lane-runs.jsonl / coordination-board.json / cron-watchdog-alerts.md / 他人报告",
+    "未把补投当自然轮，未把 wrapper exit=0 或 mtime 单独当成功",
+    "未删除任何 lane.lock / SESSION_LOCK.md 条目",
+    "未做 GSC/排名/CTR 结论；未接入 GA4/008/订单"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "lane": "ZP-daily-content",
+  "run_date": "2026-12-09",
+  "generated_at": "2026-12-09T18:17:10+08:00",
+  "verdict": "PARTIAL",
+  "idempotency_key": "6afae11eb20f530b",
+  "bus_consumed": {
+    "run_context": ".hermes/logs/run-context-ZP-daily-content.json",
+    "run_context_generated_at": "2026-12-09 18:17:10",
+    "preflight_verdict": "ok",
+    "preflight_checks_ok": 10,
+    "lane_status": ".hermes/logs/lane-status.json",
+    "lane_status_generated_at": "2026-12-09T10:07:34.965Z",
+    "bus_records": 175,
+    "lane_status_verdict": "ATTENTION",
+    "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
+    "sibling_lanes": ["ZP-k3-review (PARTIAL, zero src today)"],
+    "lock": "lane.lock held by ZP-daily-content pid 31192 @ 2026-12-09 18:17:10",
+    "session_lock": "released at top (2026-12-08 07:15); no active human holder"
+  },
+  "retry_queue_consumed": [
+    {
+      "kind": "RETRY_OF",
+      "target": "ZP-daily-content-20261208T182210-35000",
+      "reason": "git push failed",
+      "disposition": "ALREADY_DELIVERED_AND_PUSHED_OUTSIDE_THIS_RUN",
+      "evidence": "k3 2026-12-09 push 2ae08516 contains fb5924f6/8c7b9c88/d5538eab/62f116c8; origin/main=2ae08516; CF check-run 148040782757 success 2026-12-09T04:14:04Z; paper-bags main data live per 2026-12-09-ZP-k3-review-addendum.md",
+      "redo": false
+    },
+    {
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-06",
+      "disposition": "NO_CONTENT_ARTIFACT_TO_REBUILD",
+      "redo": false
+    },
+    {
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-08",
+      "disposition": "CLOSED_BY_SIBLING_PUSH_2ae08516",
+      "redo": false
+    }
+  ],
+  "suppressed_retry_queue_redispatched": false,
+  "query_page": {
+    "status": "BLOCKED_DATA_SUPPLY",
+    "today_dir": "docs/assets/2026-12-09/",
+    "today_manifest_found": false,
+    "script_run": false,
+    "script_block_reason": "pwsh blocked in lane sandbox (v9.4); no shell",
+    "latest_available_backup": {
+      "path": "docs/assets/2026-12-08/gsc-query-page-manifest.json",
+      "status": "OK",
+      "window": "2026-11-10..2026-12-07",
+      "csv_sha256": "82f38259233736d975fbf3b019511a918a51a51706c2353c259e2703bd3ef41a",
+      "rows": 2697,
+      "distinct_queries": 2054,
+      "pages": 339,
+      "clicks": 65,
+      "impressions": 20009,
+      "coverage_status": "COVERAGE_NOT_COMPARABLE",
+      "slot_verdicts": {
+        "BLOG_SWALLOWS": 12,
+        "INTENDED_HOLDS": 18,
+        "SPLIT": 6,
+        "INTENDED_ABSENT": 3,
+        "NO_DATA": 13
+      }
+    },
+    "used_to_drive_task_selection": false
+  },
+  "gsc_evidence": {
+    "available": false,
+    "latest_export": "2026-12-06",
+    "latest_export_time": "2026-12-06T14:03:00+08:00",
+    "latest_data_day_28d": "2026-12-04",
+    "file_count": 21,
+    "age_hours_at_run": 76.2,
+    "freshness_gate_72h": "BREACHED",
+    "previous_run_age_hours": 52.2,
+    "label": "RECOUNT_OF_EXISTING_BATCH",
+    "windows": {
+      "24h": {"clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "weighted_position": 22.6448},
+      "7d": {"clicks": 135, "impressions": 9740, "ctr_pct": 1.3860, "weighted_position": 19.8065},
+      "28d": {"clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "weighted_position": 19.5437}
+    },
+    "inherited_from": ".hermes/logs/gsc-2026-12-08-recount.json",
+    "decision_verdicts_emitted": [],
+    "decision_reason": "28d window ends 2026-12-04; zero days after change"
+  },
+  "task_selection": {
+    "selected": "whatsapp-number-consistency",
+    "priority_class": "P0 commercial truth / quote path (WhatsApp wording conflict)",
+    "approval_chain": [
+      "harness-daily-growth-20261120.md §2.1 lists WhatsApp wording conflict under P0 quote-path truth",
+      "AGENTS.md phone entry: K3 2026-08-07 decision, call + WhatsApp unified to +86 198 8085 1334",
+      "src/lib/whatsapp.ts L17 PHONE = '8619880851334' (site default truth)",
+      "14 co-repo phone: overrides already use +86 198 8085 1334 (seo.ts / Header / Footer / legal / HelpCenter)",
+      "2026-12-09-ZP-k3-review-addendum.md §2: live sidebar wa.me/85290616204 => FAIL",
+      "2026-12-08-ZP-daily-content.md NEXT ③ + 2026-12-09-ZP-k3-review.md §6 T2: old number as separate single-variable batch"
+    ],
+    "rejected_candidates": {
+      "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL": "ALREADY_DONE (commit 5ea2477c in main; k3 12-08 §3.4 PASS)",
+      "FIX-20261126-DOUJIN-SEMANTIC-FIX": "DEFER: sku-seo-data requires CSV regeneration (no shell; SOP-5 forbids hand-editing); price D-2 excluded pending K3",
+      "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS": "DEFER: food-boxes is SPLIT; main conversion URL must be decided first (contract §9)",
+      "T2p_daily_20261210_paper_bags_residual_8": "BLOCKED: CategoryIndustries.tsx and CategoryPillarContent.tsx are outside ALLOWED_PATHS"
+    }
+  },
+  "changes": [
+    {
+      "file": "src/components/category/CategorySidebar.tsx",
+      "line": 225,
+      "count": 1,
+      "before": "getWhatsAppLinkProps(..., { source: 'category-sidebar', productName: 'Category Sidebar WhatsApp CTA', phone: '85290616204' })",
+      "after": "getWhatsAppLinkProps(..., { source: 'category-sidebar', productName: 'Category Sidebar WhatsApp CTA' })"
+    },
+    {
+      "file": "src/components/home/HotProducts.tsx",
+      "line": 203,
+      "count": 1,
+      "before": "getWhatsAppLinkProps(..., { source: 'hot-products', productName: 'Hot Products WhatsApp CTA', phone: '85290616204' })",
+      "after": "getWhatsAppLinkProps(..., { source: 'hot-products', productName: 'Hot Products WhatsApp CTA' })"
+    },
+    {
+      "file": "src/components/WhatsAppFloat.tsx",
+      "line": "42-50",
+      "count": 2,
+      "before": "waProps / mainWaProps each with phone: '85290616204'",
+      "after": "phone override removed; falls back to PHONE = 8619880851334"
+    },
+    {
+      "file": "src/lib/whatsapp.ts",
+      "line": 14,
+      "count": 1,
+      "before": "// 覆盖默认 PHONE（例：香港号 85290616204）",
+      "after": "// 覆盖默认 PHONE（仅在确有该号码时使用；默认 = 全站统一号 +8619880851334）"
+    }
+  ],
+  "verification": {
+    "old_number_grep_before": 6,
+    "old_number_grep_after": 1,
+    "old_number_remaining": [
+      "src/components/quote/QuoteCalculator.tsx L232 (outside ALLOWED_PATHS)"
+    ],
+    "phone_override_census": {
+      "total_before": 19,
+      "unified_before": 14,
+      "legacy_before": 5,
+      "total_after": 15,
+      "unified_after": 14,
+      "legacy_after": 1
+    },
+    "default_phone_unchanged": true,
+    "files_read_back": true,
+    "gates_run": false,
+    "gates_reason": "pwsh blocked in lane sandbox (v9.4); no shell",
+    "gates_not_run": ["tsc --noEmit", "check-encoding", "next build", "content-guard", "brand-mentions", "gsc-leak-guard", "title-v5-guard", "verify-deploy", "live curl"]
+  },
+  "residuals": [
+    {
+      "surface": "quote calculator WhatsApp link",
+      "file": "src/components/quote/QuoteCalculator.tsx",
+      "line": 232,
+      "value": "85290616204",
+      "reason": "outside ALLOWED_PATHS; host gate exit 4; needs 1-line whitelist add"
+    },
+    {
+      "surface": "paper-bags industry cards / pillar card 100",
+      "files": ["src/components/category/CategoryIndustries.tsx L180/L198/L207", "src/components/CategoryPillarContent.tsx L139"],
+      "reason": "outside ALLOWED_PATHS; carried from 2026-12-08 NEXT ① / k3 12-09 T2p"
+    }
+  ],
+  "unverified": [
+    "public/whatsapp-qr.jpg encoded number (binary, not decoded, not modified)",
+    "working tree cleanliness (no shell to run git status)",
+    "Cloudflare build status (host-side)"
+  ],
+  "production_deploy": "PENDING",
+  "online_verify": "PENDING",
+  "ledger_written": false,
+  "shared_state_written": false,
+  "git_operations": "none (host wrapper owns commit/push)"
+}
