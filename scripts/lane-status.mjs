@@ -73,6 +73,7 @@ const VERDICT_TO_STATE = {
   OK: 'completed',
   PARTIAL: 'completed',
   NO_OP: 'completed',
+  RUNNING: 'running',
   PENDING: 'pending',
   MISSING: 'blocked',
   FAILED: 'failed',
@@ -113,6 +114,9 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
   if (status === 'STALE') {
     if (/guard/i.test(n)) return { action: 'modify_payload', reason: 'pre-commit guard 拦下 src commit -> 必须先让改动过对应断言', evidence: `node scripts/guards/sop10-guard.js`, retry_after_days: null };
     return { action: 'retry', reason: '跑过但无当日报告 (空转/零产出)', evidence: `.hermes/logs/cron-${lane}.log`, retry_after_days: 0 };
+  }
+  if (status === 'RUNNING') {
+    return { action: 'none', reason: '车道正在运行中 (in-flight: wrapper 已启动, 尚无 run end), 不是空转; 等本轮收尾', evidence: `.hermes/logs/cron-${lane}.log`, retry_after_days: null };
   }
   if (status === 'PARTIAL') {
     return { action: 'modify_payload', reason: 'PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED',
@@ -316,11 +320,18 @@ function main() {
       const hasRun = Boolean(rec) || ranOn.has(day);
 
       let status; const notes = [];
-      if (!hasRun) {
+      const dayLog = logRuns[day] || null;
+      // 2026-12-09 (第 5 次复发修复): wrapper 已写 run start 但未写 run end = 正在运行, 不是空转。
+      // 旧逻辑只看 hasRun + !rep, 把 in-flight 轮误判 STALE/quarantined 并计入 problems。
+      const inFlight = Boolean(dayLog && dayLog.start && dayLog.end === null &&
+        (today.getTime() - new Date(dayLog.start.replace(' ', 'T')).getTime()) < 60 * 60 * 1000);
+      if (inFlight) {
+        status = 'RUNNING';
+        notes.push(`in-flight: wrapper run started ${dayLog.start}, no run end yet`);
+      } else if (!hasRun) {
         status = graceOver ? 'MISSING' : 'PENDING';
         if (graceOver) notes.push('no wrapper log run-start and no bus record for this trigger');
       } else {
-        const dayLog = logRuns[day] || null;
         const logExit = dayLog ? dayLog.dshExit : null;
         const exitCode = rec && typeof rec.dsh_exit === 'number' ? rec.dsh_exit : logExit;
         status = rec && SUCCESS_VERDICTS.has(rec.verdict) ? rec.verdict : 'OK';
@@ -373,11 +384,14 @@ function main() {
     }
 
     const last = days[days.length - 1] || null;
-    if (last && !['OK', 'NO_OP', 'PENDING'].includes(last.status)) problems.push(`${lane.task} ${last.day} -> ${last.status}`);
+    if (last && !['OK', 'NO_OP', 'PENDING', 'RUNNING'].includes(last.status)) problems.push(`${lane.task} ${last.day} -> ${last.status}`);
 
     const s = sched[lane.task] || null;
     // 调度器自身也有结论: LastTaskResult != 0 就是 Windows 侧的失败信号 (常被 wrapper exit=0 掩盖)
-    if (s && Number(s.Result) !== 0) problems.push(`${lane.task} scheduler LastTaskResult=${s.Result}`);
+    // 267009 = 0x41301 = 任务正在运行 (in-flight) → 不计入 problems
+    if (s && Number(s.Result) !== 0 && Number(s.Result) !== 267009) problems.push(`${lane.task} scheduler LastTaskResult=${s.Result}`);
+    // 2026-12-09: State=Disabled = 不会自然触发 (quota/人工暂停/被停用), 必须显式报警而不是静默
+    if (s && s.State === 'Disabled') problems.push(`${lane.task} scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)`);
 
     lanesOut.push({
       task: lane.task,

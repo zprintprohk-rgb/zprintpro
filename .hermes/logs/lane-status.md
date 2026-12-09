@@ -1,21 +1,22 @@
 # 定时任务状态 (lane-status)
 
-> 生成: 2026-11-24 07:57 · 触发层: Windows Task Scheduler `\ZP-*` → `.hermes/cron-run/*.cmd` → `dsh --profile headless`
-> 结构记录来源: `.hermes/logs/lane-runs.jsonl` (145 条真实记录, 逐步接入中) · 兜底证据: wrapper 原始日志 `.hermes/logs/cron-ZP-*.log`
+> 生成: 2026-12-09 20:22 · 触发层: Windows Task Scheduler `\ZP-*` → `.hermes/cron-run/*.cmd` → `dsh --profile headless`
+> 结构记录来源: `.hermes/logs/lane-runs.jsonl` (176 条真实记录, 逐步接入中) · 兜底证据: wrapper 原始日志 `.hermes/logs/cron-ZP-*.log`
 > SSoT: `docs/2026-09-19-scheduler-source-of-truth-and-results-bus.md`
-> **verdict: ATTENTION** — ZP-blog-deepfix scheduler LastTaskResult=2147946720 ; ZP-k3-review 2026-11-24 -> PARTIAL ; ZP-k3-review scheduler LastTaskResult=267014
+> **verdict: ATTENTION** — ZP-daily-content scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask) ; ZP-weekly-meta scheduler LastTaskResult=2147946720 ; ZP-weekly-meta scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask) ; ZP-blog-deepfix scheduler LastTaskResult=2147946720 ; ZP-blog-deepfix scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask) ; ZP-k3-review 2026-12-09 -> PARTIAL ; ZP-k3-review scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)
 
-| lane | 触发 | 近 2 天逐日 verdict | state | 最近报告 | 调度器 LastRun / Result / Next | 证据日志 |
+| lane | 触发 | 近 3 天逐日 verdict | state | 最近报告 | 调度器 LastRun / Result / Next | 证据日志 |
 |------|------|----------------------|-------|----------|-------------------------------|----------|
-| ZP-daily-content | DAILY 21:17 | 11-23:PARTIAL 11-24:PENDING | pending | `2026-11-23-ZP-daily-content.md` (2026-11-23) | 2026-11-23 21:17:01 / 0 / 2026-11-24 21:17:00 | `.hermes/logs/cron-ZP-daily-content.log` |
-| ZP-weekly-meta | WEEKLY FRI 20:52 | — | pending | `2026-11-20-ZP-weekly-meta.md` (2026-11-20) | 2026-11-20 20:52:00 / 0 / 2026-11-27 20:52:00 | `.hermes/logs/cron-ZP-weekly-meta.log` |
-| ZP-blog-deepfix | WEEKLY SAT 23:47 | — | pending | `2026-11-07-ZP-blog-deepfix.md` (2026-11-07) | 2026-11-22 16:29:21 / 2147946720 / 2026-11-28 23:47:00 | `.hermes/logs/cron-ZP-blog-deepfix.log` |
-| ZP-k3-review | DAILY 07:10 | 11-23:MISSING 11-24:PARTIAL | completed | `2026-11-24-ZP-k3-review.md` (2026-11-24) | 2026-11-24 07:10:01 / 267014 / 2026-11-25 07:10:00 | `.hermes/logs/cron-ZP-k3-review.log` |
+| ZP-daily-content | DAILY 18:17 | 12-07:MISSING 12-08:FAILED 12-09:NO_OP | completed | `2026-12-09-ZP-daily-content-reminder-addendum.md` (2026-12-09) | 2026-12-09 18:17:02 / 0 / 2026-12-10 18:17:00 | `.hermes/logs/cron-ZP-daily-content.log` |
+| ZP-weekly-meta | WEEKLY FRI 19:23 | — | pending | `2026-12-04-ZP-weekly-meta.md` (2026-12-04) | 2026-12-04 19:53:03 / 2147946720 / 2026-12-11 19:23:00 | `.hermes/logs/cron-ZP-weekly-meta.log` |
+| ZP-blog-deepfix | WEEKLY SAT 20:17 | — | pending | `2026-12-06-ZP-blog-deepfix.md` (2026-12-06) | 2026-12-06 09:20:56 / 2147946720 / 2026-12-12 20:17:00 | `.hermes/logs/cron-ZP-blog-deepfix.log` |
+| ZP-k3-review | DAILY 12:05 | 12-07:PARTIAL 12-08:FAILED 12-09:PARTIAL | completed | `2026-12-09-ZP-k3-review-addendum.md` (2026-12-09) | 2026-12-09 12:05:01 / 0 / 2026-12-10 12:05:00 | `.hermes/logs/cron-ZP-k3-review.log` |
 
 ## 恢复分类 (recovery_plan — 下一步该干什么)
 
 | lane | state | 动作 | 原因 | 证据/命令 | 建议重试 |
 |------|-------|------|------|-----------|----------|
+| ZP-weekly-meta | pending | `request_human` | 窗口内无应触发日, 但调度器 LastTaskResult=2147946720 (从未成功跑过) | `Get-ScheduledTaskInfo -TaskName ZP-weekly-meta` | 需人处理 |
 | ZP-blog-deepfix | pending | `request_human` | 窗口内无应触发日, 但调度器 LastTaskResult=2147946720 (从未成功跑过) | `Get-ScheduledTaskInfo -TaskName ZP-blog-deepfix` | 需人处理 |
 | ZP-k3-review | completed | `modify_payload` | PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED | `.hermes/logs/run-context-ZP-k3-review.json` | 需人处理 |
 
@@ -30,13 +31,13 @@
 
 ## 逐 lane 明细 (最近一次应触发日)
 
-### ZP-daily-content — 2026-11-24 `PENDING`
+### ZP-daily-content — 2026-12-09 `NO_OP`
 
-- 期望触发: 21:17
-- run 记录: {"run_id":"ZP-daily-content-20261123T212212-28100","lane":"ZP-daily-content","trigger":"schtasks","fired_at":"2026-11-23 21:22:12","ended_at":"2026-11-23 21:22:12","idempotency_key":"4d8367265a1a2ae9","key_consumed":true,"dsh_exit":0,"wrapper_exit":0,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-11-23-ZP-daily-content.md","report_auto_generated":false,"files":["src/data/products.ts","docs/assets/2026-11-23/"],"pushed":true,"head":"ec3c844e","source":"lane-git-commit.py"}
-- wrapper 最近一次: start=2026-11-23 21:17:02 end=0 dsh_exit=0 guardBlocked=false runsTotal=46
-- 当天报告: **缺失**（空转/零产出的判据）
-- 调度器: LastRun=2026-11-23 21:17:01 Result=0 State=Ready
+- 期望触发: 18:17
+- run 记录: {"run_id":"ZP-daily-content-20261209T182141-10988","lane":"ZP-daily-content","trigger":"schtasks","fired_at":"2026-12-09 18:21:41","ended_at":"2026-12-09 18:21:41","idempotency_key":"6afae11eb20f530b","key_consumed":true,"dsh_exit":0,"wrapper_exit":0,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-09-ZP-daily-content.md","report_auto_generated":false,"files":["src/components/WhatsAppFloat.tsx","src/components/category/CategorySidebar.tsx","src/components/home/HotProducts.tsx","src/lib/whatsapp.ts"],"pushed":true,"head":"5dfbc8f0","source":"lane-git-commit.py"}
+- wrapper 最近一次: start=2026-12-09 18:17:02 end=0 dsh_exit=0 guardBlocked=false runsTotal=57
+- 当天报告: `2026-12-09-ZP-daily-content-reminder-addendum.md`
+- 调度器: LastRun=2026-12-09 18:17:02 Result=0 State=Disabled
 
 ### ZP-weekly-meta
 
@@ -46,13 +47,13 @@
 
 近窗口内无应触发日。
 
-### ZP-k3-review — 2026-11-24 `PARTIAL`
+### ZP-k3-review — 2026-12-09 `PARTIAL`
 
-- 期望触发: 07:10
-- run 记录: {"run_id":"ZP-k3-review-20261124T071715-31652","lane":"ZP-k3-review","trigger":"schtasks","fired_at":"2026-11-24 07:17:15","ended_at":"2026-11-24 07:17:15","idempotency_key":"2783e87fd773e454","key_consumed":true,"dsh_exit":0,"wrapper_exit":0,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-11-24-ZP-k3-review.md","report_auto_generated":false,"files":[],"pushed":true,"head":"53514c41","source":"lane-git-commit.py"}
-- wrapper 最近一次: start=2026-11-24 07:10:01 end=0 dsh_exit=0 guardBlocked=false runsTotal=17
-- 当天报告: `2026-11-24-ZP-k3-review.md`
-- 调度器: LastRun=2026-11-24 07:10:01 Result=267014 State=Ready
+- 期望触发: 12:05
+- run 记录: {"run_id":"ZP-k3-review-20261209T120941-23788","lane":"ZP-k3-review","trigger":"schtasks","fired_at":"2026-12-09 12:09:41","ended_at":"2026-12-09 12:09:41","idempotency_key":"1f71532769b2c590","key_consumed":true,"dsh_exit":0,"wrapper_exit":0,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-09-ZP-k3-review.md","report_auto_generated":false,"files":[],"pushed":true,"head":"2ae08516","source":"lane-git-commit.py"}
+- wrapper 最近一次: start=2026-12-09 12:05:02 end=0 dsh_exit=0 guardBlocked=false runsTotal=28
+- 当天报告: `2026-12-09-ZP-k3-review-addendum.md`
+- 调度器: LastRun=2026-12-09 12:05:01 Result=0 State=Disabled
 
 ## 待 K3 管理员清理的遗留任务
 
