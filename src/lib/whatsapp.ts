@@ -11,7 +11,7 @@ export interface WhatsAppContext {
   quantity?: number | string;
   source?: string; // 例如 'hero-banner' | 'product-detail' | 'calculator' | 'contact' | 'footer'
   extra?: string;  // 任意补充文本
-  phone?: string;  // 覆盖默认 PHONE（例：香港号 85290616204）
+  phone?: string;  // 覆盖默认 PHONE（仅在确有该号码时使用；默认 = 全站统一号 +8619880851334）
 }
 
 const PHONE = '8619880851334'; // +8619880851334，去掉 +

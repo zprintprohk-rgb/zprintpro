@@ -42,12 +42,10 @@ export default function WhatsAppFloat() {
   const waProps = getWhatsAppLinkProps(locale, {
     source: 'whatsapp-float',
     productName: 'WhatsApp Float Button',
-    phone: '85290616204',
   });
   const mainWaProps = getWhatsAppLinkProps(locale, {
     source: 'whatsapp-float-button',
     productName: 'WhatsApp Float Main Button',
-    phone: '85290616204',
   });
 
   const handlePhoneClick = () => {
