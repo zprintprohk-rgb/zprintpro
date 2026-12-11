@@ -994,7 +994,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-08T18:35:00+08:00",
+ "updated_at": "2026-12-11T18:25:00+08:00",
  "update_log": [
   {
    "at": "2026-12-08T18:35:00+08:00",
@@ -1330,6 +1330,41 @@
     "commit bdfe8544（Q7 src 批）；live 復探 2/2 PASS（2026-11-28 00:4x）"
    ],
    "calibrated_at": "2026-11-28T01:05:00+08:00"
+  },
+  {
+   "at": "2026-12-09T18:27:00+08:00",
+   "by": "ds-reminder-session-1209 (duplicate trigger of 18:17 schtasks run)",
+   "summary": "重複觸發處置 + 車道交付只讀複核（零 src 寫入）。① 18:17:02 schtasks 車道已持 lane.lock(pid 31192) 執行同一 occurrence；本提醒會話先停手，待 18:21:41 run end 後才落筆，避免 11-30「提醒會話與車道並行→產物被車道 commit 席捲、歸屬缺失」事故復發。② 車道交付 = 4 src 文件 5 處 WhatsApp 口徑統一（91e7c775）+ 報告（5dfbc8f0）；origin/main=5dfbc8f0；bus run ZP-daily-content-20261209T182141-10988 verdict=PARTIAL head=5dfbc8f0 files=4，key 6afae11eb20f530b 已消費、key_consumed=true。③ 本會話補跑車道被 sandbox 封鎖而無法執行的門禁：4 改動檔逐檔 guard 0 red / 0 orange（僅 yellow 2 shadow）、tsc --noEmit exit 0（基線 0→0）、brand strict A 類 0、4 檔 UTF-8 有效 0 替代字元；全庫 strict 仍 exit 1 = 存量 orange 650 基線，不歸因本批。④ CF Pages check-run 148222585742 success @2026-12-09T10:24:40Z（18:24:40）；線探 /zh-hk/category/paper-bags/ 與 /en/category/stickers/ 側欄、/zh-hk/ 首頁 hot-products CTA 均 = wa.me/8619880851334，舊號 85290616204 已在線歸零；QuoteCalculator.tsx L232 舊號仍在且在白名單外，不計入已修。⑤ 未改任何 experiment verdict、未碰 APPROVED；未進 learning-candidates.jsonl（online_verify 須 k3-review 獨立翻轉，且 GSC data_supply 至 18:17 已 76.2h > 72h 門）。PROPOSE_ONLY：提醒會話與 schtasks 同刻 18:17 觸發，建議 (a) 提醒改 18:20 後或 (b) 提醒 prompt 首步強制查 lane.lock + wrapper run-start 後才動；未自行改 prompt。",
+   "evidence": [
+    ".hermes/logs/cron-ZP-daily-content.log (run start 18:17:02 / run end 18:21:41 exit=0 / 锁释放)",
+    ".hermes/logs/lane-runs.jsonl (ZP-daily-content-20261209T182141-10988)",
+    ".hermes/logs/2026-12-09-ZP-daily-content.md (车道 PARTIAL 报告)",
+    ".hermes/logs/2026-12-09-ZP-daily-content-reminder-addendum.md (本会话语义报告)",
+    "commit 91e7c775 (src 4 文件) / 5dfbc8f0 (报告)",
+    "GitHub check-run 148222585742 Cloudflare Pages success",
+    "live probes 2026-12-09 18:26-18:27 (+08)",
+    "scripts/check-regression-guard.js / npx tsc --noEmit / check-brand-mentions.mjs"
+   ],
+   "data_source": "wrapper 日志 cron-ZP-daily-content.log + lane-runs.jsonl + lane-status.json(18:07) + run-context(18:17:10, key 6afae11eb20f530b)；GSC 只作继承引用（gsc-2026-12-08-recount.json 双方法 MATCH，未重算，导出档 2026-12-06 数据日 24h=12-06 / 7d,28d=12-04）；线上 = web 抓取 zh-hk/paper-bags、en/stickers、zh-hk 首页（HTTP 200）；部署 = GitHub check-runs API。",
+   "calibrated_at": "2026-12-09T18:27:00+08:00"
+  },
+  {
+   "at": "2026-12-11T18:25:00+08:00",
+   "by": "ZP-daily-content（DSH schedule 18:17 递送，无 host wrapper）",
+   "summary": "ja {PRODUCT_NAME} 模板变量 9 页清零（products-content.ts，9+/9-）+ GSC 无新档三窗双方法复算一致 + G1-G4 分层复现。① 交付：src/data/products-content.ts 把 9 个 ja 区块的「本サービスの {PRODUCT_NAME} は、…」改为「本サービスは、…」，落点 premium-greeting-cards / waterproof-stickers / small-batch-stickers / die-cut-stickers / kraft-paper-bags / gift-bags / a4-flyers / food-boxes / foil-red-packets；grep {PRODUCT_NAME} 9→0，tsc 0、content-guard 0、brand A 类 0、gsc-leak 0、encoding 0；零 title/价格/MOQ/交期/认证/内链改动。② 选卡：FIX-20261125-SMALLBATCH-WORDING-RESIDUAL（READY/owner 本车道）的 result 引 2026-11-26 k3 §5.3 明确将 {PRODUCT_NAME} 列为可执行残留类，且 products-content.ts 在其 7 文件 write_scope 内 → 属既有批准范围，未扩权；队列 5 张 READY 的 approval_gate_satisfied 字段全部缺失（记为数据质量缺口，不伪造 true）。③ GSC：最新导出 2026-12-06T14:22:59（21 份），至 18:20 = 124.0h，72h 门 BREACHED（NO_EXPORT_AFTER_2026-12-06）；法 A=gsc-2026-12-10-recount.json，法 B=py -3 + openpyxl 3.1.5 独立重算图表 sheet，24h 16/1211/0.013212/22.6448、7d 135/9740/0.01386/19.8065、28d 542/36379/0.014899/19.5437，3/3 窗 4/4 指标逐位一致；分市场 28d 继承且注明为样本口径（三市场之和 471/29840 < 汇总 542/36379，不得当全站总量）。④ 分层：query→最大展示页→imps>=10→位次分带，G1 54/29/1197/43、G2 40/1/1557/39、G3 75/1/2540/74、G4 138/2/4615/137，与 12-10 档完全一致；逐行口径(68/53/98/224)与按词合并口径(49/41/78/173)不可跨轮比较。⑤ 今日 G1 靶心 = /ja/product/small-batch-stickers/，3 条 ja 小ロット词 96 展示 0 点击、pos 7.0-8.68、映射 INTENDED_HOLDS（缺陷在页面不在承接）。⑥ 未做：纸袋 8 处 100 与 QuoteCalculator 旧号仍在 ALLOWED_PATHS 外（CategoryIndustries/CategoryPillarContent/QuoteCalculator），自加白名单属扩权，挂 host/K3-admin；ja 全站中文残留（適用場景/克重/材質対比/修正無製限/寫真入り/印刷工藝）列 NEXT 单批。⑦ 学习边界：无独立 production_deploy+online_verify，故不改任何 experiment verdict、不进 learning-candidates.jsonl（契约 §7.4.1/§8.7）。PROPOSE_ONLY：新增门童扫描 src/data 客户可见字段的未渲染占位符（{PRODUCT_NAME}/{PRODUCT}/{{…}}），本次缺陷在 9 页长期存活正因无任何门童检查占位符。",
+   "evidence": [
+    "src/data/products-content.ts（9+/9-，grep {PRODUCT_NAME} 9→0）",
+    ".hermes/logs/2026-12-11-ZP-daily-content.md（车道报告 PARTIAL）",
+    ".hermes/logs/2026-12-11-ZP-daily-content-evidence.json",
+    ".hermes/logs/2026-12-11-gsc-recount.json（三窗双方法）",
+    ".hermes/logs/2026-12-11-money-word-layers.json（G1-G4 复现）",
+    "GSC数据/*2026-12-06.xlsx（21 份，导出 2026-12-06T14:22:59+08）",
+    "docs/assets/2026-12-10/gsc-query-page-28d.csv（sha256 c92a7b8f…12b909）",
+    "web_fetch https://zprintpro.com/ja/product/small-batch-stickers/ 2026-12-11（HTTP 200，实见未渲染 {PRODUCT_NAME}）",
+    "npx tsc --noEmit / check-content-guard / check-brand-mentions --strict / gsc-leak-guard / check-encoding"
+   ],
+   "data_source": "GSC = GSC数据/*2026-12-06.xlsx（法 A 记录值 + 法 B 本日 openpyxl 独立重算）；query×page = docs/assets/2026-12-10（当日无新档，标最近可得）；队列 = strategy-task-queue.json（READY 5）；白名单 = scripts/lane-git-commit.py L47-68；线上 = 本日 web_fetch ja PDP；未接入 GA4/008/订单（K3 §0.37 已关闭）。",
+   "calibrated_at": "2026-12-11T18:25:00+08:00"
   }
  ],
  "retest_gate_2026_11_20": {

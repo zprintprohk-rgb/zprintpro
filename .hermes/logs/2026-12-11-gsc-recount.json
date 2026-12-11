@@ -1,0 +1,94 @@
+{
+ "schema_version": 1,
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-11",
+ "generated_at": "2026-12-11T10:20:37.900Z",
+ "generated_at_local": "2026-12-11T18:20:37.900+08:00",
+ "source_dir": "GSC数据/*2026-12-06.xlsx",
+ "export_date": "2026-12-06",
+ "export_latest_mtime": "2026-12-06T14:22:59+08:00",
+ "files": 21,
+ "freshness": {
+  "age_hours": 124,
+  "gate_hours": 72,
+  "gate": "BREACHED",
+  "note": "no export after 2026-12-06; 12-07/08/09/10/11 all missing"
+ },
+ "method_a": {
+  "description": "chart sheet (图表) daily-row sums as recorded by .hermes/logs/gsc-2026-12-10-recount.json",
+  "file": ".hermes/logs/gsc-2026-12-10-recount.json"
+ },
+ "method_b": {
+  "description": "independent re-sum of the same 图表 sheet daily rows today via py -3 + openpyxl 3.1.5 (sum clicks, sum impressions, CTR=clicks/imps, weighted position=sum(pos*imps)/sum(imps))",
+  "command": "py -3 .hermes/_tmp_gsc_recount.py",
+  "tool": "openpyxl 3.1.5 / Python 3.12.10"
+ },
+ "windows": {
+  "24h": {
+   "date_range": "2026-12-05T12:00:00..2026-12-06T11:00:00",
+   "rows": 24,
+   "clicks": 16,
+   "impressions": 1211,
+   "ctr": 0.013212,
+   "weighted_position": 22.6448
+  },
+  "7d": {
+   "date_range": "2026-11-28..2026-12-04",
+   "rows": 7,
+   "clicks": 135,
+   "impressions": 9740,
+   "ctr": 0.01386,
+   "weighted_position": 19.8065
+  },
+  "28d": {
+   "date_range": "2026-11-07..2026-12-04",
+   "rows": 28,
+   "clicks": 542,
+   "impressions": 36379,
+   "ctr": 0.014899,
+   "weighted_position": 19.5437
+  }
+ },
+ "dual_method_result": {
+  "status": "MATCH_3_OF_3",
+  "detail": "24h 16/1211/0.013212/22.6448, 7d 135/9740/0.01386/19.8065, 28d 542/36379/0.014899/19.5437 - method B reproduces method A digit-for-digit on all four metrics in all three windows"
+ },
+ "markets_28d_inherited": {
+  "source": "2026-12-10 evidence (sum of 关键词 sample sheets, NOT property totals)",
+  "HK": {
+   "clicks": 406,
+   "impressions": 18889
+  },
+  "US": {
+   "clicks": 24,
+   "impressions": 6144
+  },
+  "JP": {
+   "clicks": 41,
+   "impressions": 4807
+  },
+  "sum_clicks": 471,
+  "sum_impressions": 29840,
+  "conclusion": "三个市场之和 < 站点汇总 (542/36379); 差额=未拆分市场+样本截断, 不得把三市场之和当全站总量; 今日未重算 (kw sheet 为样本口径)",
+  "recomputed_today": false
+ },
+ "query_page_joint": {
+  "available": true,
+  "path": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+  "sha256": "c92a7b8fe7d5e2ad7d23b4d73bfe59bc72787fedcbbeff7eb8fae5cd6912b909",
+  "rows": 2816,
+  "distinct_queries": 2147,
+  "clicks": 65,
+  "impressions": 20316,
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "note": "12-11 无新档; 12-10 档为最近可得, 窗口 11-12..12-09, 不当今日读数"
+ },
+ "missing_rows": [
+  "書籍印刷",
+  "宣傳單張",
+  "custom packaging*",
+  "同人誌印刷(ja intended row)"
+ ],
+ "missing_rows_policy": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+ "window_discipline": "24h=health warning only; 7d=risk; 28d=direction. 28d end 2026-12-04 predates today change by 7 days -> no SCALE/HOLD/FIX/STOP issued"
+}

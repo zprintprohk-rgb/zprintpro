@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "lane": "ZP-daily-content",
+  "run_date": "2026-12-11",
+  "generated_at": "2026-12-11T18:21:00+08:00",
+  "verdict": "PARTIAL",
+  "run_surface": {
+    "trigger": "DSH schedule reminder (2026-12-11T10:17:00Z = 18:17 +08)",
+    "natural_trigger": true,
+    "host_wrapper_present": false,
+    "scheduler_state_source": ".hermes/logs/lane-status.json @ 2026-12-09T12:22:33Z (Windows 5 tasks Disabled by design; DSH schedules active per 2026-12-11-ZP-k3-review.md)",
+    "lane_runs_has_2026_12_11_row": false,
+    "lane_lock_present": false,
+    "session_lock_state": "top entry = released 2026-12-08 07:15; no active human lock",
+    "run_context_generated_at": "2026-12-09 18:17:10",
+    "run_context_stale": true,
+    "src_status_porcelain_before": 0,
+    "staged_deletions_before": 0,
+    "head_before": "076fe37f",
+    "origin_main_before": "5dfbc8f0",
+    "commits_ahead_before": 4,
+    "mode": "dsh_schedule_no_host_wrapper"
+  },
+  "gsc_evidence": {
+    "available": false,
+    "batch": "GSC数据/*2026-12-06.xlsx",
+    "files": 21,
+    "export_date": "2026-12-06",
+    "export_latest_mtime": "2026-12-06T14:22:59+08:00",
+    "age_hours": 124.0,
+    "freshness_gate_hours": 72,
+    "gate": "BREACHED",
+    "gate_reason": "NO_EXPORT_AFTER_2026-12-06 (12-07/08/09/10/11 exports all absent)",
+    "method_a": "chart sheet (图表) daily-row sums, as recorded 2026-12-10 in .hermes/logs/gsc-2026-12-10-recount.json",
+    "method_b": "independent re-sum of the same 图表 sheet daily rows today with py -3 + openpyxl 3.1.5 (clicks, impressions, CTR=clicks/imps, weighted position=sum(pos*imps)/sum(imps))",
+    "windows": {
+      "24h": {"date_range": "2026-12-05T12:00:00..2026-12-06T11:00:00", "rows": 24, "clicks": 16, "impressions": 1211, "ctr": 0.013212, "weighted_position": 22.6448},
+      "7d": {"date_range": "2026-11-28..2026-12-04", "rows": 7, "clicks": 135, "impressions": 9740, "ctr": 0.01386, "weighted_position": 19.8065},
+      "28d": {"date_range": "2026-11-07..2026-12-04", "rows": 28, "clicks": 542, "impressions": 36379, "ctr": 0.014899, "weighted_position": 19.5437}
+    },
+    "dual_method_result": "MATCH_3_OF_3 digit-for-digit on clicks/impressions/CTR/weighted position",
+    "markets_28d_inherited": {"HK": [406, 18889], "US": [24, 6144], "JP": [41, 4807], "sum": [471, 29840], "recomputed_today": false, "note": "keyword sheets are sample scope; three-market sum < property total (542/36379); do not treat sum as site total"},
+    "query_page_joint": {
+      "path": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+      "sha256": "c92a7b8fe7d5e2ad7d23b4d73bfe59bc72787fedcbbeff7eb8fae5cd6912b909",
+      "window": "2026-11-12..2026-12-09",
+      "rows": 2816,
+      "distinct_queries": 2147,
+      "clicks": 65,
+      "impressions": 20316,
+      "coverage_status": "COVERAGE_NOT_COMPARABLE",
+      "note": "no 2026-12-11 file; 12-10 file is the latest available and is NOT presented as today's reading"
+    },
+    "missing_rows": ["書籍印刷", "宣傳單張", "custom packaging*", "同人誌印刷 (ja intended row)"],
+    "missing_rows_policy": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "window_discipline": "24h health-only / 7d risk / 28d direction; 28d end 2026-12-04 predates today's change by 7 days, so no SCALE/HOLD/FIX/STOP is issued this round"
+  },
+  "money_word_layers": {
+    "file": ".hermes/logs/2026-12-11-money-word-layers.json",
+    "source_csv": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+    "method": "query -> top page by impressions -> keep impressions>=10 -> band by that row's position",
+    "tier_rule": "G1 pos<=10.5; G2 10.5<pos<=16; G3 16<pos<=30; G4 pos>30",
+    "bands": {
+      "G1": {"queries": 54, "clicks": 29, "impressions": 1197, "zero_click": 43},
+      "G2": {"queries": 40, "clicks": 1, "impressions": 1557, "zero_click": 39},
+      "G3": {"queries": 75, "clicks": 1, "impressions": 2540, "zero_click": 74},
+      "G4": {"queries": 138, "clicks": 2, "impressions": 4615, "zero_click": 137}
+    },
+    "reproduction": "MATCH with 2026-12-10 money-word-layers.json; two alternative scopes (row-level 68/53/98/224; query-rolled-up 49/41/78/173) yield different band sizes and must not be compared across rounds",
+    "g1_target_today": {
+      "cluster": "ja small-lot sticker/label",
+      "rows": [
+        {"query": "ラベル 印刷 小ロット", "page": "/ja/product/small-batch-stickers/", "impressions": 52, "position": 8.12},
+        {"query": "ステッカー 小ロット", "page": "/ja/product/small-batch-stickers/", "impressions": 22, "position": 8.68},
+        {"query": "ステッカー印刷 小ロット ロゴ", "page": "/ja/product/small-batch-stickers/", "impressions": 22, "position": 7.0}
+      ],
+      "total_impressions": 96,
+      "clicks": 0,
+      "verdict": "INTENDED_HOLDS (page is the intended conversion page; defect is on-page quality, not mapping)"
+    }
+  },
+  "task_selection": {
+    "ready_total": 5,
+    "ready_owned_by_lane": 3,
+    "selected_task_id": "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+    "selected_scope": "src/data/products-content.ts — ja {PRODUCT_NAME} template variable (9 occurrences)",
+    "approval_gate_mapping": "Card gate text allows only approved wording; card result / k3 2026-11-26 §5.3 explicitly names `{PRODUCT_NAME}` as an executable residual class for en/ja small-batch language residue; products-content.ts is inside the card's declared write_scope. No price, no MOQ, no title, no turnaround value changed.",
+    "approval_gate_satisfied_field": "ABSENT in strategy-task-queue.json for all 5 READY items (queue uses approval_gate text only) — recorded as a data-quality gap, not claimed as a boolean",
+    "rejected": [
+      {"task_id": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS", "reason": "batch2 page1 (food-boxes) live since 12-10; a2-posters price D1 still WAITING_K3; single-variable budget already used by ja hygiene this round"},
+      {"task_id": "FIX-20261126-DOUJIN-SEMANTIC-FIX", "reason": "class-1 strings already closed in src per 2026-12-10 evidence; remaining ¥7,500 cases need price truth (K3 D-2) or non-whitelisted files"},
+      {"task_id": "FIX-20261030-BLOG-CERT-PHRASES", "reason": "owner_lane=ZP-blog-deepfix, not this lane"},
+      {"task_id": "ASSET-20261030-PACKAGING-PROCUREMENT-ASSETS", "reason": "owner_lane=manual-executor, not this lane"}
+    ],
+    "blocked_not_touched": {
+      "paper_bags_100_residue": "8-10 occurrences in src/components/category/CategoryIndustries.tsx and src/components/CategoryPillarContent.tsx — both outside scripts/lane-git-commit.py ALLOWED_PATHS; adding own paths would self-expand write permission (contract §7.4.2). Remains blocked on host/K3-admin (k3 2026-12-11 T3).",
+      "quote_calculator_old_phone": "src/components/quote/QuoteCalculator.tsx:232 — outside ALLOWED_PATHS (k3 2026-12-11 B3)."
+    }
+  },
+  "delivered": {
+    "src_files": ["src/data/products-content.ts"],
+    "diff": "9 insertions / 9 deletions (one identical ja sentence x9)",
+    "slugs": ["premium-greeting-cards", "waterproof-stickers", "small-batch-stickers", "die-cut-stickers", "kraft-paper-bags", "gift-bags", "a4-flyers", "food-boxes", "foil-red-packets"],
+    "before": "本サービスの {PRODUCT_NAME} は、国内外 5,000 社以上の法人取引実績があり、…",
+    "after": "本サービスは、国内外 5,000 社以上の法人取引実績があり、…",
+    "verification": "grep {PRODUCT_NAME} in src/ = 9 -> 0; tsc --noEmit exit 0",
+    "numbers_untouched": "5,000 社 / 15年以上 / 30%UP 等無源數字一律未動（k3 2026-12-11 D3 WAITING_K3）",
+    "title_h1_price_moq_turnaround_changed": false
+  },
+  "gates": {
+    "encoding": {"command": "node scripts/check-encoding.js", "exit": 0, "note": "FALSE GREEN: inside the DSH sandbox execSync cannot spawn cmd.exe (EPERM), the script catches it and reports 'No staged files to check' - do not treat exit 0 as a check", "direct_check": {"method": "node fs direct read of the 6 committed files (no child_process)", "files": 6, "utf16_bom": 0, "utf8_bom": 0, "crlf_lines": 0, "replacement_chars": 0, "null_alt_bytes": 0, "result": "PASS"}},
+    "tsc": {"command": "npx tsc --noEmit", "exit": 0},
+    "content_guard": {"command": "node scripts/check-content-guard.js", "exit": 0},
+    "brand_mentions_strict": {"command": "node scripts/check-brand-mentions.mjs --strict", "exit": 0, "a_class_hits": 0},
+    "gsc_leak_guard": {"command": "node scripts/guards/gsc-leak-guard.js", "exit": 0},
+    "bc_ban": "not applicable (report-style since 2026-09-12; no business-card surface touched)"
+  },
+  "blog_support": {
+    "cards_written": 0,
+    "reason": "no transaction-page gap requiring a blog decision asset; the ja defect is on the conversion page itself and was fixed there. Existing queue card CONTENT-20261126-DEEP-BLOG-QUEUE-QPAGE already covers the deep-blog cluster."
+  },
+  "learning": {
+    "ledger_updated": "update_log only",
+    "experiments_touched": 0,
+    "learning_candidates_appended": 0,
+    "reason": "no independent online_verify this round (lane may not self-flip PASS); contract §7.4.1 requires baseline/change/online_verify/retest before any candidate; proposal is PROPOSE_ONLY",
+    "propose_only": "Add a repo-wide guard for unrendered template placeholders ({PRODUCT_NAME}, {PRODUCT}, {{...}}) in src/data/*.ts product content — the defect survived 9 pages undetected because no guard checks for it."
+  },
+  "production_deploy": "PENDING_AT_COMMIT_TIME",
+  "online_verify": "PENDING_INDEPENDENT (k3-review)",
+  "retest": {"7d": "2026-12-18", "14d": "2026-12-25", "28d": "2027-01-08"},
+  "next_check": "2026-12-12 daily: re-run query×page; if a 12-11/12-12 GSC export lands, recompute 24h/7d/28d; then next single page from G1 batch2 (transparent-stickers) only if a2/posters price truth is not needed"
+}

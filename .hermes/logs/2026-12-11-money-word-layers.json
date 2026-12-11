@@ -1,0 +1,300 @@
+{
+ "schema_version": 1,
+ "lane": "ZP-daily-content",
+ "generated_at": "2026-12-11T10:20:21.919Z",
+ "source_csv": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+ "csv_sha256": "c92a7b8fe7d5e2ad7d23b4d73bfe59bc72787fedcbbeff7eb8fae5cd6912b909",
+ "window_from_canonical": "2026-11-12..2026-12-09 (per 2026-12-10 manifest; not re-requested today)",
+ "rows": 2816,
+ "distinct_queries": 2147,
+ "clicks_total": 65,
+ "impressions_total": 20316,
+ "method": "query -> top page by impressions -> keep impressions>=10 -> band by that row position (G1<=10.5, G2<=16, G3<=30, G4>30). Reproduces 2026-12-10 money-word-layers.json exactly; two alternative scopes (row-level, query-rolled-up) produce different band sizes and are NOT comparable.",
+ "bands": {
+  "G1": {
+   "queries": 54,
+   "clicks": 29,
+   "imps": 1197,
+   "zero_click": 43
+  },
+  "G2": {
+   "queries": 40,
+   "clicks": 1,
+   "imps": 1557,
+   "zero_click": 39
+  },
+  "G3": {
+   "queries": 75,
+   "clicks": 1,
+   "imps": 2540,
+   "zero_click": 74
+  },
+  "G4": {
+   "queries": 138,
+   "clicks": 2,
+   "imps": 4615,
+   "zero_click": 137
+  }
+ },
+ "g1_zero_click": [
+  {
+   "query": "flash collect alipay",
+   "page": "/en/payment-methods/",
+   "impressions": 53,
+   "position": 7.83
+  },
+  {
+   "query": "ラベル 印刷 小ロット",
+   "page": "/ja/product/small-batch-stickers/",
+   "impressions": 52,
+   "position": 8.12
+  },
+  {
+   "query": "包裝食品 裡印",
+   "page": "/zh-hk/blog/food-packaging-printing-guide/",
+   "impressions": 51,
+   "position": 2.8
+  },
+  {
+   "query": "zprint",
+   "page": "/en/",
+   "impressions": 37,
+   "position": 8.24
+  },
+  {
+   "query": "a1海報",
+   "page": "/zh-hk/product/a1-posters/",
+   "impressions": 35,
+   "position": 1
+  },
+  {
+   "query": "small batch stickers",
+   "page": "/en/product/small-batch-stickers/",
+   "impressions": 34,
+   "position": 9.56
+  },
+  {
+   "query": "大信封",
+   "page": "/zh-hk/product/large-envelopes/",
+   "impressions": 33,
+   "position": 4.85
+  },
+  {
+   "query": "a2 印刷 即日",
+   "page": "/zh-hk/",
+   "impressions": 31,
+   "position": 5.81
+  },
+  {
+   "query": "證書紙",
+   "page": "/zh-hk/blog/certificate-printing-guide/",
+   "impressions": 30,
+   "position": 6.57
+  },
+  {
+   "query": "邊度有紙袋買",
+   "page": "/zh-hk/product/handle-bags/",
+   "impressions": 30,
+   "position": 4.97
+  },
+  {
+   "query": "食品パッケージ 製作",
+   "page": "/ja/product/food-boxes/",
+   "impressions": 29,
+   "position": 5.21
+  },
+  {
+   "query": "即日印刷",
+   "page": "/zh-hk/blog/rush-printing-hk-guide/",
+   "impressions": 28,
+   "position": 9.82
+  },
+  {
+   "query": "型抜きステッカー",
+   "page": "/ja/product/die-cut-stickers/",
+   "impressions": 27,
+   "position": 9.48
+  },
+  {
+   "query": "small batch sticker printing",
+   "page": "/en/product/small-batch-stickers/",
+   "impressions": 26,
+   "position": 6.96
+  },
+  {
+   "query": "パッケージ 印刷 食品",
+   "page": "/ja/product/food-boxes/",
+   "impressions": 23,
+   "position": 5.09
+  },
+  {
+   "query": "月曆大小",
+   "page": "/zh-hk/blog/calendar-sizes-print-reference/",
+   "impressions": 23,
+   "position": 4.43
+  },
+  {
+   "query": "ステッカー 小ロット",
+   "page": "/ja/product/small-batch-stickers/",
+   "impressions": 22,
+   "position": 8.68
+  },
+  {
+   "query": "ステッカー印刷 小ロット ロゴ",
+   "page": "/ja/product/small-batch-stickers/",
+   "impressions": 22,
+   "position": 7
+  },
+  {
+   "query": "ロールラベル",
+   "page": "/ja/product/roll-stickers/",
+   "impressions": 22,
+   "position": 3.23
+  },
+  {
+   "query": "china printed and bound wholesaler",
+   "page": "/en/blog/catalog-printing-china-supplier-guide/",
+   "impressions": 20,
+   "position": 4.55
+  },
+  {
+   "query": "nengajo 2027",
+   "page": "/en/nengajo-2027/",
+   "impressions": 18,
+   "position": 7
+  },
+  {
+   "query": "戶外可移貼紙",
+   "page": "/zh-hk/product/removable-stickers/",
+   "impressions": 17,
+   "position": 7.76
+  },
+  {
+   "query": "2027利是封",
+   "page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "impressions": 16,
+   "position": 6.69
+  },
+  {
+   "query": "buy custom book reports",
+   "page": "/en/product/perfect-bound-books/",
+   "impressions": 14,
+   "position": 1
+  },
+  {
+   "query": "outdoor poster",
+   "page": "/zh-hk/product/outdoor-posters/",
+   "impressions": 14,
+   "position": 7.07
+  },
+  {
+   "query": "利是封2027",
+   "page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "impressions": 14,
+   "position": 9.64
+  },
+  {
+   "query": "易 拉架",
+   "page": "/zh-hk/blog/roll-up-banner-printing-guide/",
+   "impressions": 14,
+   "position": 5.86
+  },
+  {
+   "query": "海報a1",
+   "page": "/zh-hk/product/a1-posters/",
+   "impressions": 14,
+   "position": 1
+  },
+  {
+   "query": "banner 即日",
+   "page": "/zh-hk/blog/rush-printing-hk-guide/",
+   "impressions": 13,
+   "position": 9.69
+  },
+  {
+   "query": "證書印刷",
+   "page": "/zh-hk/blog/certificate-printing-guide/",
+   "impressions": 13,
+   "position": 9.46
+  },
+  {
+   "query": "透明貼紙印刷",
+   "page": "/zh-hk/product/transparent-stickers/",
+   "impressions": 13,
+   "position": 4.69
+  },
+  {
+   "query": "海報印刷即日",
+   "page": "/zh-hk/",
+   "impressions": 12,
+   "position": 9.5
+  },
+  {
+   "query": "bulk desk calendars",
+   "page": "/en/product/desk-calendars/",
+   "impressions": 12,
+   "position": 10.5
+  },
+  {
+   "query": "同人誌印刷",
+   "page": "/zh-hk/blog/doujin-circle-printing-guide/",
+   "impressions": 12,
+   "position": 2.75
+  },
+  {
+   "query": "a2 印刷",
+   "page": "/zh-hk/product/a2-posters/",
+   "impressions": 11,
+   "position": 7.45
+  },
+  {
+   "query": "cheap die cut stickers with unique custom shapes.",
+   "page": "/en/product/die-cut-stickers/",
+   "impressions": 11,
+   "position": 6.45
+  },
+  {
+   "query": "where can i find small batch production with no minimum order quantity?",
+   "page": "/en/product/small-batch-stickers/",
+   "impressions": 11,
+   "position": 5.55
+  },
+  {
+   "query": "作業簿",
+   "page": "/zh-hk/product/exercise-books/",
+   "impressions": 11,
+   "position": 3.18
+  },
+  {
+   "query": "同人紙",
+   "page": "/zh-hk/blog/doujin-circle-printing-guide/",
+   "impressions": 11,
+   "position": 8
+  },
+  {
+   "query": "saddle stitch 中文",
+   "page": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+   "impressions": 10,
+   "position": 7.9
+  },
+  {
+   "query": "x架",
+   "page": "/zh-hk/blog/banner-buying-guide/",
+   "impressions": 10,
+   "position": 9.3
+  },
+  {
+   "query": "澳門易拉架size",
+   "page": "/zh-hk/blog/banner-buying-guide/",
+   "impressions": 10,
+   "position": 4
+  },
+  {
+   "query": "紙袋 香港",
+   "page": "/zh-hk/product/kraft-paper-bags/",
+   "impressions": 10,
+   "position": 7.2
+  }
+ ],
+ "missing_rows_policy": "NO_VISIBLE_QUERY_ROW_NOT_ZERO"
+}
