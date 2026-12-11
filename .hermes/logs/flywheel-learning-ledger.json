@@ -892,7 +892,7 @@
   "next_check": "first export with data day >= 2026-11-14 (C1) or >= 2026-11-16 (C2); 2026-11-21 share check; 2026-12-04 28d business read"
  },
  "data_supply": {
-  "status": "OK_2026_12_06_EXPORT_FRESH",
+  "status": "STALE_2026_12_06_EXPORT_124H_GATE_BREACHED",
   "latest_xlsx": "2026-12-06（24h/7d/28d × 三站汇总 + 香港/美国/日本 关键词/网页 = 21 份；window 24h 12-05..12-06、7d 11-28..12-04、28d 11-07..12-04）",
   "latest_api": "end1105（数据日 2026-11-04）",
   "detector_latest": "2026-11-03（123.7% 官方值）",
@@ -911,10 +911,11 @@
    "EXP-STICKER-THIRD-WINDOW",
    "GEO S1 复测（11-10）"
   ],
-  "updated_at": "2026-12-06T20:52:39+08:00",
+  "updated_at": "2026-12-11T19:45:00+08:00",
   "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。",
-  "query_page_join": "ABSENT_2026_12_06（关键词与网页分表不能还原 query×page）",
-  "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。"
+  "query_page_join": "PRESENT_2026_12_10 (window 2026-11-12..2026-12-09; sha256 c92a7b8f...12b909; 2,816 rows; COVERAGE_NOT_COMPARABLE; window offset +5d vs Excel data day 2026-12-04 -> not same-window)",
+  "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。",
+  "note_1211": "12-11 weekly: 28d 判決窗首次可讀（data day 12-04，11-08 批 96.4% 變更後）。同日 22 個帶錢詞 17 個位次後退 = 站級移動，不歸因單頁。query×page 已存在但窗與 Excel 差 5 天。12-07..12-11 無新導出。"
  },
  "scheduler_truth": {
   "checked_at": "2026-11-10 01:29",
@@ -994,8 +995,23 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-11T18:25:00+08:00",
+ "updated_at": "2026-12-11T19:50:00+08:00",
  "update_log": [
+  {
+   "at": "2026-12-11T19:45:00+08:00",
+   "by": "ZP-weekly-meta lane (DSH schedule 19:23; no preflight/no bus row)",
+   "summary": "週復盤 2026-12-11：28d 判決窗首次可讀（data day 12-04；11-08 批 27/28=96.4%）。全站 542/36,379/1.49%/19.54，較 11-25 檔展示 +9.2%、點擊 -2、CTR -0.143pp、位次退 1.22；22 個帶錢詞 17 個後退→站級移動（12-24 core update 期），不歸因任何單頁。verdict: 0 SCALE / 13 HOLD / 1 FIX（poster 主承接 30 天未收斂，join SPLIT 類目僅 14.3% @60.97，條件式待 D1）/ 0 STOP。CTR 提案 0（唯一候選 en SB 真值未清 + 無 SERP）。GEO 12/12 NO_COMPARABLE_BASELINE。未改任何 src；僅本賬本 + weekly 報告 + geo-probe JSON。",
+   "evidence": [
+    ".hermes/logs/2026-12-11-ZP-weekly-meta.md",
+    ".hermes/logs/periodic-review-weekly-2026-12-11.json",
+    ".hermes/logs/geo-probe-2026-12-11.json",
+    ".hermes/logs/2026-12-11-gsc-recount.json",
+    "docs/assets/2026-12-10/slot-audit-28d.json",
+    "GSC数据/*2026-12-06.xlsx"
+   ],
+   "data_source": "GSC 2026-12-06 三檔（圖表 sheet 逐日求和 + openpyxl 獨立復算 3/3）＋ site-wide 查詢數/網頁/國家 sheet 實讀 ＋ query×page 12-10 API CSV/slot-audit ＋ 12-11 live 兩頁 ＋ git log 12-04..12-11",
+   "calibrated_at": "2026-12-11T19:45:00+08:00"
+  },
   {
    "at": "2026-12-08T18:35:00+08:00",
    "by": "ZP-daily-content GUI reminder session (duplicate delivery; read-only evidence mode; 0 src)",
@@ -1351,7 +1367,7 @@
   {
    "at": "2026-12-11T18:25:00+08:00",
    "by": "ZP-daily-content（DSH schedule 18:17 递送，无 host wrapper）",
-   "summary": "ja {PRODUCT_NAME} 模板变量 9 页清零（products-content.ts，9+/9-）+ GSC 无新档三窗双方法复算一致 + G1-G4 分层复现。① 交付：src/data/products-content.ts 把 9 个 ja 区块的「本サービスの {PRODUCT_NAME} は、…」改为「本サービスは、…」，落点 premium-greeting-cards / waterproof-stickers / small-batch-stickers / die-cut-stickers / kraft-paper-bags / gift-bags / a4-flyers / food-boxes / foil-red-packets；grep {PRODUCT_NAME} 9→0，tsc 0、content-guard 0、brand A 类 0、gsc-leak 0、encoding 0；零 title/价格/MOQ/交期/认证/内链改动。② 选卡：FIX-20261125-SMALLBATCH-WORDING-RESIDUAL（READY/owner 本车道）的 result 引 2026-11-26 k3 §5.3 明确将 {PRODUCT_NAME} 列为可执行残留类，且 products-content.ts 在其 7 文件 write_scope 内 → 属既有批准范围，未扩权；队列 5 张 READY 的 approval_gate_satisfied 字段全部缺失（记为数据质量缺口，不伪造 true）。③ GSC：最新导出 2026-12-06T14:22:59（21 份），至 18:20 = 124.0h，72h 门 BREACHED（NO_EXPORT_AFTER_2026-12-06）；法 A=gsc-2026-12-10-recount.json，法 B=py -3 + openpyxl 3.1.5 独立重算图表 sheet，24h 16/1211/0.013212/22.6448、7d 135/9740/0.01386/19.8065、28d 542/36379/0.014899/19.5437，3/3 窗 4/4 指标逐位一致；分市场 28d 继承且注明为样本口径（三市场之和 471/29840 < 汇总 542/36379，不得当全站总量）。④ 分层：query→最大展示页→imps>=10→位次分带，G1 54/29/1197/43、G2 40/1/1557/39、G3 75/1/2540/74、G4 138/2/4615/137，与 12-10 档完全一致；逐行口径(68/53/98/224)与按词合并口径(49/41/78/173)不可跨轮比较。⑤ 今日 G1 靶心 = /ja/product/small-batch-stickers/，3 条 ja 小ロット词 96 展示 0 点击、pos 7.0-8.68、映射 INTENDED_HOLDS（缺陷在页面不在承接）。⑥ 未做：纸袋 8 处 100 与 QuoteCalculator 旧号仍在 ALLOWED_PATHS 外（CategoryIndustries/CategoryPillarContent/QuoteCalculator），自加白名单属扩权，挂 host/K3-admin；ja 全站中文残留（適用場景/克重/材質対比/修正無製限/寫真入り/印刷工藝）列 NEXT 单批。⑦ 学习边界：无独立 production_deploy+online_verify，故不改任何 experiment verdict、不进 learning-candidates.jsonl（契约 §7.4.1/§8.7）。PROPOSE_ONLY：新增门童扫描 src/data 客户可见字段的未渲染占位符（{PRODUCT_NAME}/{PRODUCT}/{{…}}），本次缺陷在 9 页长期存活正因无任何门童检查占位符。",
+   "summary": "ja {PRODUCT_NAME} 模板变量 9 页清零（products-content.ts，9+/9-）+ GSC 无新档三窗双方法复算一致 + G1-G4 分层复现。① 交付：src/data/products-content.ts 把 9 个 ja 区块的「本サービスの {PRODUCT_NAME} は、…」改为「本サービスは、…」，落点 premium-greeting-cards / waterproof-stickers / small-batch-stickers / die-cut-stickers / kraft-paper-bags / gift-bags / a4-flyers / food-boxes / foil-red-packets；grep {PRODUCT_NAME} 9→0，tsc 0、content-guard 0、brand A 类 0、gsc-leak 0、encoding 0；零 title/价格/MOQ/交期/认证/内链改动。② 选卡：FIX-20261125-SMALLBATCH-WORDING-RESIDUAL（READY/owner 本车道）的 result 引 2026-11-26 k3 §5.3 明确将 {PRODUCT_NAME} 列为可执行残留类，且 products-content.ts 在其 7 文件 write_scope 内 → 属既有批准范围，未扩权；队列 5 张 READY 的 approval_gate_satisfied 字段全部缺失（记为数据质量缺口，不伪造 true）。③ GSC：最新导出 2026-12-06T14:22:59（21 份），至 18:20 = 124.0h，72h 门 BREACHED（NO_EXPORT_AFTER_2026-12-06）；法 A=gsc-2026-12-10-recount.json，法 B=py -3 + openpyxl 3.1.5 独立重算图表 sheet，24h 16/1211/0.013212/22.6448、7d 135/9740/0.01386/19.8065、28d 542/36379/0.014899/19.5437，3/3 窗 4/4 指标逐位一致；分市场 28d 继承且注明为样本口径（三市场之和 471/29840 < 汇总 542/36379，不得当全站总量）。④ 分层：query→最大展示页→imps>=10→位次分带，G1 54/29/1197/43、G2 40/1/1557/39、G3 75/1/2540/74、G4 138/2/4615/137，与 12-10 档完全一致；逐行口径(68/53/98/224)与按词合并口径(49/41/78/173)不可跨轮比较。⑤ 今日 G1 靶心 = /ja/product/small-batch-stickers/，3 条 ja 小ロット词 96 展示 0 点击、pos 7.0-8.68、映射 INTENDED_HOLDS（缺陷在页面不在承接）。⑥ 未做：纸袋 8 处 100 与 QuoteCalculator 旧号仍在 ALLOWED_PATHS 外（CategoryIndustries/CategoryPillarContent/QuoteCalculator），自加白名单属扩权，挂 host/K3-admin；ja 全站中文残留（適用場景/克重/材質対比/修正無製限/寫真入り/印刷工藝）列 NEXT 单批。⑦ 学习边界：无独立 production_deploy+online_verify，故不改任何 experiment verdict、不进 learning-candidates.jsonl（契约 §7.4.1/§8.7）。PROPOSE_ONLY：新增门童扫描 src/data 客户可见字段的未渲染占位符（{PRODUCT_NAME}/{PRODUCT}/{{…}}），本次缺陷在 9 页长期存活正因无任何门童检查占位符。 ⑧ 部署补记：commit cccf745b 经 push（a8963055..cccf745b）→ CF Pages check-run 149950767417 success @2026-12-11T11:43:05Z；线上自探 /ja/product/small-batch-stickers/ 已见「本サービスは、…」，{PRODUCT_NAME} 0 命中；其余 8 页同 diff 未逐页抓取，online_verify 仍 PENDING_INDEPENDENT（k3 翻转），故本账本仍不写入 experiment verdict、不进 learning-candidates。",
    "evidence": [
     "src/data/products-content.ts（9+/9-，grep {PRODUCT_NAME} 9→0）",
     ".hermes/logs/2026-12-11-ZP-daily-content.md（车道报告 PARTIAL）",
@@ -1364,7 +1380,9 @@
     "npx tsc --noEmit / check-content-guard / check-brand-mentions --strict / gsc-leak-guard / check-encoding"
    ],
    "data_source": "GSC = GSC数据/*2026-12-06.xlsx（法 A 记录值 + 法 B 本日 openpyxl 独立重算）；query×page = docs/assets/2026-12-10（当日无新档，标最近可得）；队列 = strategy-task-queue.json（READY 5）；白名单 = scripts/lane-git-commit.py L47-68；线上 = 本日 web_fetch ja PDP；未接入 GA4/008/订单（K3 §0.37 已关闭）。",
-   "calibrated_at": "2026-12-11T18:25:00+08:00"
+   "calibrated_at": "2026-12-11T19:50:00+08:00",
+   "production_deploy": "commit cccf745b pushed (a8963055..cccf745b), CF Pages 149950767417 success @2026-12-11T11:43:05Z",
+   "online_verify": "SELF_PROBE_PASS 1/9 (small-batch-stickers, {PRODUCT_NAME}=0); PENDING_INDEPENDENT (ZP-k3-review)"
   }
  ],
  "retest_gate_2026_11_20": {
@@ -1602,5 +1620,482 @@
   "k3_action": "Export 2026-11-20 and 2026-11-21 (plus the missing 11-13/14/15/17/18) 24h/7d/28d/3mo into GSC数据/, restart proxy 7892, run python scripts/gsc-cliff-detector.py, run node scripts/rebuild-gsc-index.mjs --write. Provide a current query x page join (or add the page+query sheet to the workbook). Re-key the dilution table to data_day (A65). Sync data_supply machine fields with note_1119 (A58). Do not relabel the 2026-11-19 batch as a 2026-11-21 result.",
   "evidence": ".hermes/logs/2026-11-21-ZP-gsc-feedback.md; .hermes/logs/gsc-daily-anomaly-2026-11-21.json; .hermes/logs/gsc-2026-11-19-four-window-analysis.json; .hermes/logs/gsc-2026-11-19-money-keyword-delta.json; .hermes/logs/2026-11-21-P1-truth-batch-execution.md",
   "next_check": "first new export (mark LATE_ARRIVAL_BACKFILL; sticker seventh window needs data day >= 2026-11-18); 14d clean windows at data day >= 2026-11-22 (C1) / 2026-11-23 (C2); 2026-12-04 28d business read with poster primary-URL experiment defaulting to HOLD without a join"
+ },
+ "retest_gate_2026_12_11": {
+  "attempted_at": "2026-12-11T19:45:00+08:00",
+  "owner_lane": "ZP-weekly-meta",
+  "status": "DECISION_GRADE_28D_AVAILABLE_BUT_SITE_WIDE_SHIFT_CONFOUNDS_ATTRIBUTION",
+  "reason_code": "SITE_WIDE_POSITION_SLIDE_2026_11_25_TO_12_04",
+  "data_supply_note": "最新導出 2026-12-06 14:22（21 份，24h/7d/28d × 3 市場 × 關鍵詞/網頁）。28d data day 2026-12-04，導出時至 2026-12-11 18:20 已 124.0h，>72h 門 = BREACHED；12-07..12-11 五次導出全缺。三窗以圖表 sheet 逐日行求和 + openpyxl 獨立復算 3/3 窗 4/4 指標逐位一致（16/1,211/1.3212%/22.6448；135/9,740/1.3860%/19.8065；542/36,379/1.4899%/19.5437）。query×page 聯合檔 = 2026-12-10 API（11-12..12-09，2,816 行 / 2,147 詞 / 343 頁 / 65 點擊 / 20,316 展示，COVERAGE_NOT_COMPARABLE），與 Excel 28d 窗（11-07..12-04）相差 5 天，不屬同窗。",
+  "available_window": {
+   "28d": "2026-11-07..2026-12-04",
+   "7d": "2026-11-28..2026-12-04",
+   "data_day": "2026-12-04",
+   "export": "2026-12-06 14:22 +08",
+   "age_hours_at_review": 124,
+   "gate": "BREACHED"
+  },
+  "window_math": {
+   "change_date_11_08_batch": "2026-11-08",
+   "post_change_days_28d": 27,
+   "post_change_pct_28d": 96.4,
+   "decision_grade": true,
+   "note": "本輪自行按 data day 12-04 重算（27/28），不沿用 dilution_table 的 12-04=82.1% 行；兩者參考變更日不同。"
+  },
+  "site_level_read": {
+   "28d": {
+    "clk": 542,
+    "imp": 36379,
+    "ctr": 0.014899,
+    "wpos": 19.5437
+   },
+   "28d_prev": {
+    "window_end": "2026-11-25",
+    "clk": 544,
+    "imp": 33312,
+    "ctr": 0.01633,
+    "wpos": 18.32
+   },
+   "delta": {
+    "clk": -2,
+    "imp": 3067,
+    "ctr_pp": -0.1431,
+    "wpos": 1.2237
+   },
+   "markets": {
+    "HK": {
+     "clk": 406,
+     "imp": 18889,
+     "ctr": 0.021494,
+     "wpos": 17.143
+    },
+    "US": {
+     "clk": 24,
+     "imp": 6144,
+     "ctr": 0.003906,
+     "wpos": 29.7746
+    },
+    "JP": {
+     "clk": 41,
+     "imp": 4807,
+     "ctr": 0.008529,
+     "wpos": 22.5738
+    }
+   },
+   "money_word_direction": {
+    "comparable": 22,
+    "worse": 17,
+    "better": 5,
+    "flat": 0,
+    "clicks": 0
+   },
+   "reading": "展示 +9.2% 但位次退 1.22、CTR 退 0.143pp，且 22 個帶錢詞中 17 個後退 = 站級移動（2026-11-24 December core update 期間），不可歸因任何單頁"
+  },
+  "reads": [
+   {
+    "experiment_id": "EXP-1108-FLYERS-CLUSTER",
+    "query": "宣傳單張",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 142,
+     "clk": 0,
+     "pos": 45.27
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 135,
+     "clk": 0,
+     "pos": 48.98
+    },
+    "delta": {
+     "imp": -7,
+     "pos": 3.71
+    },
+    "join": {
+     "verdict": "INTENDED_HOLDS",
+     "intended": "/zh-hk/category/flyers/",
+     "top_share": 0.669,
+     "top_pos": 48.34
+    },
+    "verdict": "HOLD",
+    "reason": "28d 96.4% 決策級，但位次退 3.71 且 22 個帶錢詞同日一致後退 = 站級移動；價格真值不可回滾也不構成 CTR 實驗；無已批下一變量"
+   },
+   {
+    "experiment_id": "EXP-1108-POSTER-PRIMARY-URL",
+    "query": "海報印刷 / 印海報",
+    "scope": "all-country 28d query rows",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 198,
+     "clk": 0,
+     "pos": 28.46,
+     "secondary": {
+      "imp": 133,
+      "pos": 27.94
+     }
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 249,
+     "clk": 0,
+     "pos": 34.01,
+     "secondary": {
+      "imp": 166,
+      "pos": 35.35
+     }
+    },
+    "delta": {
+     "imp": 51,
+     "pos": 5.55,
+     "secondary_pos": 7.41
+    },
+    "join": {
+     "verdict": "SPLIT",
+     "intended": "/zh-hk/category/posters/",
+     "window": "2026-11-12..2026-12-09",
+     "shares": {
+      "a2-posters": 0.241,
+      "poster-printing-guide": 0.205,
+      "retail-shop-poster-printing-guide": 0.189,
+      "category-posters": 0.143
+     },
+     "category_pos": 60.97
+    },
+    "verdict": "FIX",
+    "reason": "11-08「類目為主承接」30 天後未收斂：類目僅 14.3% 份額 @60.97，四個 URL 分流；join 條件成立（不再符合 ledger 原 HOLD 條件）。FIX 只針對『承接分工』，不動 title、不做 301/canonical。D1 海報三套價未拍板前實質不可執行。",
+    "conditions": [
+     "K3 D1 拍板",
+     "只做已拍板 SPLIT 的 PDP→hub 自然回鏈與分工提示"
+    ]
+   },
+   {
+    "experiment_id": "EXP-1108-WEDDING-PRIMARY-URL",
+    "query": "喜帖印刷",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 51,
+     "clk": 0,
+     "pos": 40.98
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 43,
+     "clk": 0,
+     "pos": 39.65
+    },
+    "delta": {
+     "imp": -8,
+     "pos": -1.33
+    },
+    "join": {
+     "verdict": "INTENDED_HOLDS",
+     "intended": "/zh-hk/category/wedding-invitations/",
+     "top_share": 0.923,
+     "top_pos": 36.86
+    },
+    "verdict": "HOLD",
+    "reason": "承接已 92.3% 集中且位次微升 1.33，但仍在 36.86 深位、樣本 43 展示；無新變量可加"
+   },
+   {
+    "experiment_id": "EXP-1108-JA-DOUJINSHI-UNIT",
+    "query": "コミケ 印刷",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 111,
+     "clk": 0,
+     "pos": 30.09
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 92,
+     "clk": 0,
+     "pos": 35.01
+    },
+    "delta": {
+     "imp": -19,
+     "pos": 4.92
+    },
+    "verdict": "HOLD",
+    "reason": "C109（12-29..31）季節窗未到；11-21 同變量族再改一頁形成 confounder；展示/位次雙弱但無乾淨歸因"
+   },
+   {
+    "experiment_id": "EXP-1108-JA-TEXTBOOK-PRICE",
+    "query": "教材 印刷製本",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 78,
+     "clk": 0,
+     "pos": 45.04
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 85,
+     "clk": 0,
+     "pos": 41.4
+    },
+    "delta": {
+     "imp": 7,
+     "pos": -3.64
+    },
+    "verdict": "HOLD",
+    "reason": "位次回升 3.64 但仍 41.40 深位；單窗改善不足以 SCALE（需連續兩窗 + 無 confounder）"
+   },
+   {
+    "experiment_id": "EXP-1108-EN-A2-POSTER",
+    "query": "a2 poster",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 41,
+     "clk": 0,
+     "pos": 37.78
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 52,
+     "clk": 0,
+     "pos": 43.02
+    },
+    "delta": {
+     "imp": 11,
+     "pos": 5.24
+    },
+    "verdict": "HOLD",
+    "reason": "en A2 與 zh-hk 錯頁承接未解，且同期多批上線；不能歸因到 11-08 MOQ 真值"
+   },
+   {
+    "experiment_id": "EXP-1109-CATALOG-EN-H1",
+    "query": "china catalog printing",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 125,
+     "clk": 0,
+     "pos": 16.4
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 119,
+     "clk": 0,
+     "pos": 17.09
+    },
+    "delta": {
+     "imp": -6,
+     "pos": 0.69
+    },
+    "verdict": "HOLD",
+    "reason": "位次基本持平（+0.69），無方向；12-06 已另開內容批（EXP-1206），本項不疊變量"
+   },
+   {
+    "experiment_id": "EXP-1109-CATALOG-DESC",
+    "query": "畫冊印刷 / カタログ印刷",
+    "scope": "not read this run",
+    "before": null,
+    "after": null,
+    "delta": null,
+    "verdict": "HOLD",
+    "reason": "NO_CURRENT_BASELINE：本輪未取同詞行；缺行記 NO_VISIBLE_QUERY_ROW_NOT_ZERO，不推論"
+   },
+   {
+    "experiment_id": "EXP-1108-SMALLBATCH-SNIPPET",
+    "query": "small batch sticker printing / small batch stickers",
+    "scope": "all-country 28d query rows",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 20,
+     "clk": 0,
+     "pos": 6.25,
+     "secondary": {
+      "imp": 63,
+      "pos": 14.98
+     }
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 28,
+     "clk": 0,
+     "pos": 7.18,
+     "secondary": {
+      "imp": 37,
+      "pos": 9
+     }
+    },
+    "delta": {
+     "imp": 8,
+     "pos": 0.93,
+     "secondary_pos": -5.98
+    },
+    "join": {
+     "verdict": "INTENDED_HOLDS",
+     "intended": "/en/product/small-batch-stickers/"
+    },
+    "verdict": "HOLD",
+    "reason": "本週唯一 CTR 候選但真值未清（EN 頁仍掛 HK$ 報價引擎階梯表 + 10-sheet minimum vs 10 pcs）＋無 Google 實際 title/snippet；六項前置只 3 項成立"
+   },
+   {
+    "experiment_id": "EXP-STICKER-THIRD-WINDOW",
+    "query": "貼紙印刷",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 252,
+     "clk": 0,
+     "pos": 30.15
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 289,
+     "clk": 0,
+     "pos": 34.68
+    },
+    "delta": {
+     "imp": 37,
+     "pos": 4.53
+    },
+    "join": {
+     "verdict": "SPLIT",
+     "intended": "/zh-hk/category/stickers/",
+     "shares": {
+      "small-batch-stickers": 0.312,
+      "category-stickers": 0.284,
+      "sticker-guide": 0.259
+     }
+    },
+    "verdict": "HOLD",
+    "reason": "純測量、無變更可歸因；pos<=30 gate 未達且較上窗退 4.53；不對 title 動手"
+   },
+   {
+    "experiment_id": "EXP-BOOKS-DUAL-PAGE",
+    "query": "書刊印刷 / 印書",
+    "scope": "all-country 28d query rows",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 168,
+     "clk": 0,
+     "pos": 38.71
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 188,
+     "clk": 0,
+     "pos": 40.97,
+     "secondary": {
+      "imp": 95,
+      "pos": 36.04
+     }
+    },
+    "delta": {
+     "imp": 20,
+     "pos": 2.26
+    },
+    "join": {
+     "verdict": "BLOG_SWALLOWS",
+     "intended": "/zh-hk/category/books/",
+     "shares": {
+      "book-buying-guide": 0.394,
+      "category-books": 0.36
+     },
+     "blog_pos": 36.44,
+     "category_pos": 56.23
+    },
+    "verdict": "HOLD",
+    "reason": "雙頁仍在深位且 join 顯示 blog 39.4% 壓過類目 36.0%；無變更授權，301/canonical 仍禁"
+   },
+   {
+    "experiment_id": "EXP-FOODBOX-OPP01",
+    "query": "食品包裝印刷",
+    "scope": "all-country 28d query row",
+    "before": {
+     "window_end": "2026-11-25",
+     "imp": 167,
+     "clk": 0,
+     "pos": 9.78
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 209,
+     "clk": 0,
+     "pos": 11.44
+    },
+    "delta": {
+     "imp": 42,
+     "pos": 1.66
+    },
+    "verdict": "HOLD",
+    "reason": "G1 最大展示零點擊詞但位次退 1.66；P-a/P-b/P-c 三選一仍待 K3，不得自批"
+   },
+   {
+    "experiment_id": "EXP-GEO-S1",
+    "query": "12 固定問題集",
+    "scope": "fixed-engine probe",
+    "before": null,
+    "after": null,
+    "delta": null,
+    "verdict": "HOLD",
+    "reason": "NO_COMPARABLE_BASELINE（本會話無固定引擎面；Google SERP fetch 失敗）；不以 web_search 替代"
+   },
+   {
+    "experiment_id": "EXP-1130-G1-DESIGN-FILE-SPECS",
+    "query": "page /zh-hk/blog/design-file-specs/",
+    "scope": "all-country 28d page row",
+    "before": {
+     "window_end": "2026-11-26",
+     "imp": 685,
+     "clk": 0,
+     "pos": 6.07
+    },
+    "after": {
+     "window_end": "2026-12-04",
+     "imp": 618,
+     "clk": 0,
+     "pos": 6.53
+    },
+    "delta": {
+     "imp": -67,
+     "pos": 0.46
+    },
+    "verdict": "HOLD",
+    "reason": "7d 決策窗要求 data day >= 2026-12-07，本檔 data day 12-04 未到；且 query 級該詞不在 top-1000 導出，只讀 page 級"
+   },
+   {
+    "experiment_id": "EXP-1206-CATALOG-EN-SUPPLIER",
+    "query": "catalog supplier guide page",
+    "scope": "not due",
+    "before": null,
+    "after": null,
+    "delta": null,
+    "verdict": "HOLD",
+    "reason": "首個復測窗 2026-12-13，本輪未到；12-06 部署線上核驗 PASS 已記錄，不重做"
+   }
+  ],
+  "summary": {
+   "SCALE": 0,
+   "HOLD": 14,
+   "FIX": 1,
+   "STOP": 0,
+   "MEASURE": 0
+  },
+  "verdict_policy": "SCALE 需連續兩個決策級窗改善且無 confounder；FIX 只給有具體可逆缺陷且修法屬已批類別的項；HOLD = 歸因被站級移動破壞或窗未到；STOP 未使用（無任何實驗達到『假設已死』的乾淨證據）。STOP 不等於刪頁／noindex。",
+  "k3_actions": [
+   "D1 海報三套價（首屏 A2 6-9/A1 10-16 批量價 vs 卡片 16/29-45 vs 規格 16/20）——FIX 的執行前置",
+   "D2 paper-bags 10 vs 100（industry/pillar 8 處）",
+   "D3 ja 無源聲明 + doujin 24h 特急",
+   "en small-batch 頁保留 HK$ 報價引擎階梯表（10-sheet minimum）與 10 pcs 口徑並存，需幣種/口徑裁決",
+   "補 12-12.. 的每日 GSC 導出；並要求 query×page 與 28d Excel 同窗（同 data day）"
+  ],
+  "evidence": [
+   "GSC数据/*2026-12-06.xlsx (24h/7d/28d 三站汇总 + 香港/美国/日本 关键词/网页)",
+   ".hermes/logs/2026-12-11-gsc-recount.json",
+   "docs/assets/2026-12-10/gsc-query-page-manifest.json",
+   "docs/assets/2026-12-10/slot-audit-28d.json",
+   "docs/assets/2026-12-10/slot-audit-digest.md",
+   "重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md §4 (11-25 對照)",
+   "live 2026-12-11: /en/product/small-batch-stickers/, /zh-hk/product/food-boxes/ (HTTP 200)"
+  ],
+  "next_check": "2026-12-18（同詞同頁、28d 滾動、data day >= 2026-12-11）"
  }
 }

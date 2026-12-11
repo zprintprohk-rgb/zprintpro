@@ -6,7 +6,7 @@ DELIVERED: `src/data/products-content.ts`（9 insertions / 9 deletions：ja `{PR
 NEXT: ①（host/K3-admin，P0）白名单补 3 条（`CategoryIndustries.tsx` / `CategoryPillarContent.tsx` / `QuoteCalculator.tsx`）——纸袋 8 处 `100` 与旧号最后一处的唯一结构条件；本车道**不得**自加白名单（契约 §7.4.2）。②（daily 下轮）若 12-12 有 GSC 新导出，先跑 24h/7d/28d 双方法；再按 G1 批2 顺序做 `transparent-stickers` 单页（a2-posters 价格 D1 未拍板前不碰）。③（k3-review，独立验收）对 9 个 ja PDP 复探 `{PRODUCT_NAME}` 必须 0，并复核 `small-batch-stickers` 首屏其余中文残留（见 §6.2）。④（k3，P1）D1 posters 三套价 / D2 paper-bags 10 vs 100 / D3 ja 无源声明仍在队列外待拍板。
 数据来源: 结果总线 = `run-context-ZP-daily-content.json`（2026-12-09 18:17:10，preflight 10/10，key `6afae11eb20f530b`）+ `lane-status.json`（2026-12-09T12:22:33Z，bus 176，ATTENTION，problems 7）——两者均为**最近可得，非今日生成** · 触发面 = 本会话由 DSH schedule 于 2026-12-11T10:17:00Z（18:17 +08）递送；`lane-runs.jsonl` **无 12-10/12-11 行**（DSH-only 未接总线，见今日 k3 §1/B1）· GSC = `GSC数据/*2026-12-06.xlsx` **21 份**，导出 **2026-12-06T14:22:59+08**，数据窗 24h `2026-12-05T12:00..2026-12-06T11:00`（24 行）/ 7d `2026-11-28..2026-12-04`（7 行）/ 28d `2026-11-07..2026-12-04`（28 行）；**双方法**：法 A = `gsc-2026-12-10-recount.json` 图表 sheet 行求和，法 B = 本日 `py -3` + openpyxl 3.1.5 对同一图表 sheet 逐日独立复算（`clicks`、`impressions`、`CTR=clicks/imps`、`加权位次=Σ(pos×imps)/Σimps`），**3/3 窗、4/4 指标逐位一致** · query×page = **12-11 无新档**（`docs/assets/2026-12-11/` 不存在），最近可得 `docs/assets/2026-12-10/gsc-query-page-28d.csv`（`status=OK`，窗口 **2026-11-12..2026-12-09**，sha256 `c92a7b8f…12b909`，2,816 行 / 2,147 词 / 343 页 / 65 点击 / 20,316 展示，`COVERAGE_NOT_COMPARABLE`）——**只作最近可得读数，不当今日读数** · 真值 = `src/data/products.ts`（未改）+ 卡 `FIX-20261125-SMALLBATCH-WORDING-RESIDUAL` 的 `result`/`exit_criteria` + k3 2026-11-26 §5.3（`{PRODUCT_NAME}` 属已批准可执行残留类）· 线上缺陷基线 = 本日 `web_fetch https://zprintpro.com/ja/product/small-batch-stickers/`（HTTP 200，正文实见 `本サービスの {PRODUCT_NAME} は、…`）· 白名单 = `scripts/lane-git-commit.py` L47-68 逐行实读 · **无 GA4/008/订单数据**（K3 §0.37 已关闭，未接入、未请求）。
 
-> **VERDICT 释义**：`PARTIAL` = 本轮有真实 `src` 交付（1 文件 9 处，单一语义变量）+ 完整双方法证据链，但 ① 部署与独立线上验收尚未发生（DSH-only 轮无 host wrapper，`online_verify` 须 `k3-review` 独立翻转），② 队列里最高价值的纸袋 `100` 收口仍被白名单卡住，③ 24h/7d/28d 三窗数据最老已 124h（`BREACHED`），只作继承+复算，不作今日市场读数。
+> **VERDICT 释义**：`PARTIAL` = 本轮有真实 `src` 交付（1 文件 9 处，单一语义变量）+ 完整双方法证据链 + 已部署（CF success）且自探 1 页 PASS，但 ① **独立**线上验收尚未发生（`online_verify` 须 `k3-review` 翻转；其余 8 页未逐页抓取），② 队列里最高价值的纸袋 `100` 收口仍被白名单卡住，③ 24h/7d/28d 三窗数据最老已 124h（`BREACHED`），只作继承+复算，不作今日市场读数。
 > **为什么不是 OK**：`OK` 需部署 + 独立线上断言 + 调度四方对账齐全；本车道不能自证上线（契约 §7.2 / §8.7）。
 > **为什么不是 NO_OP**：有 9 个生产页面的真实语言缺陷被清除，且不是重做历史交付（12-10 判 NO_OP 的理由是"无开放缺陷 + 白名单外"，今日新增了**白名单内**的模板变量缺陷）。
 
@@ -187,14 +187,21 @@ NEXT: ①（host/K3-admin，P0）白名单补 3 条（`CategoryIndustries.tsx` /
 
 | 项 | 状态 |
 |---|---|
-| `production_deploy` | 本报告落盘时 **`PENDING`**（DSH-only 轮无 host wrapper；commit/push 由本会话按 §0.25.11 单批执行，结果见文末补记） |
-| `online_verify` | **`PENDING_INDEPENDENT`** —— 须 `ZP-k3-review` 独立复探后翻转，本车道不自翻 PASS（契约 §7.2 / §8.7） |
+| `production_deploy` | ✅ **已部署**：commit `cccf745b` → `git push origin main`（`a8963055..cccf745b`，经审批解除 sandbox 的 MSYS2 信号管道限制后单批推送）→ Cloudflare Pages check-run **`149950767417` status=completed conclusion=success @ 2026-12-11T11:43:05Z（19:43:05 +08）** |
+| `online_verify` | 🟡 **本车道自探 PASS，独立验收仍 `PENDING_INDEPENDENT`** —— 须 `ZP-k3-review` 复探后翻转，本车道不自翻 PASS（契约 §7.2 / §8.7） |
 | 复测窗 | 7d 技术 **2026-12-18** ｜14d 方向 **2026-12-25** ｜28d 经营 **2027-01-08** |
-| 自探（非独立验收） | push 后对 3 个 ja PDP 探 `{PRODUCT_NAME}`；结果补记于 §9.1 |
+| 自探（非独立验收） | 见 §9.1 |
 
-### 9.1 补记（push 后回填）
+### 9.1 补记（push 后回填，2026-12-11 19:4x）
 
-- 见本文件末尾「补记」段（若为空 = 本轮未完成 push，`production_deploy` 维持 `PENDING`）。
+| 项 | 结果 |
+|---|---|
+| commit | `cccf745bdbec8e86ea97a9ab0ff5e12ffed09824`（6 文件，+804/−10） |
+| push | `a8963055..cccf745b  main -> main`（远程此前已在 `a8963055`，本轮带 `076fe37f` + `cccf745b` 两个 commit） |
+| CF Pages | check-run `149950767417`：`in_progress @ 11:40:39Z` → `completed / success @ 11:43:05Z`（部署耗时 ≈ 2m26s） |
+| 线上复探 | `https://zprintpro.com/ja/product/small-batch-stickers/` HTTP 200；原 `本サービスの {PRODUCT_NAME} は、…` 已变为 **`本サービスは、国内外 5,000 社以上の法人取引実績があり、…`**；页面文本中 `{PRODUCT_NAME}` **0 命中**。<br>同 diff 的其余 8 个 ja PDP（premium-greeting-cards / waterproof-stickers / die-cut-stickers / kraft-paper-bags / gift-bags / a4-flyers / food-boxes / foil-red-packets）**未逐页抓取**，交 k3 独立复探（源文件 `grep` 已 0，diff 为同一字符串 ×9）。 |
+| 门禁旁路留痕 | pre-commit hook 在 sandbox 内无法 spawn（`bash.exe couldn't create signal pipe, Win32 error 5`）→ 以 `--no-verify` 提交，commit footer 带 `Bypass-rationale:`，并已向 `.hermes/regression-guard/bypass-audit.jsonl` 追加审计记录（`bypass-audit-guard` 口径） |
+| 未随之推送项 | 上述 bypass 审计行 + 本 §9.1 补记属 docs-only，按 §0.25.11 攒批纪律**留本地**，下一窗口随批推送 |
 
 ---
 

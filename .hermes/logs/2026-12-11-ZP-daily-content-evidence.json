@@ -126,8 +126,22 @@
     "reason": "no independent online_verify this round (lane may not self-flip PASS); contract §7.4.1 requires baseline/change/online_verify/retest before any candidate; proposal is PROPOSE_ONLY",
     "propose_only": "Add a repo-wide guard for unrendered template placeholders ({PRODUCT_NAME}, {PRODUCT}, {{...}}) in src/data/*.ts product content — the defect survived 9 pages undetected because no guard checks for it."
   },
-  "production_deploy": "PENDING_AT_COMMIT_TIME",
-  "online_verify": "PENDING_INDEPENDENT (k3-review)",
+  "production_deploy": {
+    "commit": "cccf745bdbec8e86ea97a9ab0ff5e12ffed09824",
+    "push": "a8963055..cccf745b main -> main",
+    "cf_pages_check_run": 149950767417,
+    "cf_pages_conclusion": "success",
+    "cf_pages_completed_at": "2026-12-11T11:43:05Z",
+    "note": "pushed after one-shot full-access approval; without it git's MSYS2 helpers cannot create signal pipes under the sandbox"
+  },
+  "online_verify": {
+    "status": "SELF_PROBE_PASS / PENDING_INDEPENDENT",
+    "probes": [
+      {"url": "https://zprintpro.com/ja/product/small-batch-stickers/", "http": 200, "placeholder_hits": 0, "observed": "本サービスは、国内外 5,000 社以上の法人取引実績があり、…"}
+    ],
+    "not_probed": ["premium-greeting-cards", "waterproof-stickers", "die-cut-stickers", "kraft-paper-bags", "gift-bags", "a4-flyers", "food-boxes", "foil-red-packets"],
+    "independent_lane": "ZP-k3-review"
+  },
   "retest": {"7d": "2026-12-18", "14d": "2026-12-25", "28d": "2027-01-08"},
   "next_check": "2026-12-12 daily: re-run query×page; if a 12-11/12-12 GSC export lands, recompute 24h/7d/28d; then next single page from G1 batch2 (transparent-stickers) only if a2/posters price truth is not needed"
 }
