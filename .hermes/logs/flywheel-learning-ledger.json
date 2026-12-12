@@ -811,6 +811,75 @@
     "push also carried sibling blog commit 8cf32eaa (ZP-blog-deepfix, created 2026-12-12 20:23) - not this lane's deliverable",
     "same page still has a turnaround truth conflict (body 5-7 working days vs FAQ 3-5 vs first-screen quote-confirmed); block uses quote-confirmed wording and does not settle it"
    ]
+  },
+  {
+   "id": "EXP-1212-DESIGN-FILE-ZH",
+   "cluster": "design-file-specs",
+   "locale": "zh-hk",
+   "words": [
+    "印刷文件",
+    "出血位",
+    "出血設定",
+    "300dpi",
+    "CMYK"
+   ],
+   "baseline": {
+    "source": ".hermes/tmp/gsc-page-28d-20261212.csv (GSC API dimensions=page) + .hermes/tmp/gsc-2026-11-28-digest.md",
+    "window": "2026-11-14..2026-12-11 (28d, page dimension)",
+    "page_metrics": "500 impressions / 0 clicks / average position 6.84",
+    "prior_window": "685 impressions / 0 clicks / 6.07 at the 2026-11-28 digest window",
+    "query_page_subset": "only 3 joined rows / 15 impressions (出血設定 13+1, 印刷文件 1) -> COVERAGE_NOT_COMPARABLE, not used as the baseline",
+    "diagnostic": "near-page-1 zero-click: ranking exists, snippet/answer does not match the file-spec query cluster"
+   },
+   "change": {
+    "commit": "8cf32eaa",
+    "date": "2026-12-12",
+    "what": "zh-hk body rewritten 7,068 -> 14,063 chars: printable 11-item prepress checklist, 6 tables (bleed/spec-by-product/file-format/binding-pagecount/7 rework causes/checklist), 5 proof-and-QC gates, die-cut/white-ink/spot layering, production vs international shipping split, E-E-A-T with neutral FDA 21 CFR 175.300 / EU REACH wording, 4 GEO atoms, 5 FAQs, 2 WhatsApp CTAs, 11 internal links; meta description and excerpt aligned to the new assets; title/H1 untouched",
+    "surface": "src/data/blog-data/zh-hk.json + src/app/[locale]/blog/[slug]/page.tsx (legacy meta description) + src/data/blog-posts.ts (zh-hk excerpt)",
+    "diff": "3 files, +5/-4 (single content line replaced)"
+   },
+   "approval_gate": "重要文件/2026-11-28-three-site-homepage-flywheel-four-file-alignment-and-money-word-action.md §8 design-file-specs asset list + CT-20261113-D2 (3mm bleed default) and CT D4/D6 (quote-confirmed commercial values; neutral regulatory wording only)",
+   "production_deploy": {
+    "commit": "8cf32eaa",
+    "pushed_at": "2026-12-12T21:35:00+08:00",
+    "pushed_by": "sibling transparent-stickers batch push (same remote ref); own safe-push rejected on stale ref after that push",
+    "remote_after": "8cf32eaa (origin_ssh/main)",
+    "cf_status": "success: check-run 150653182268 (2026-12-12 21:39 +08)"
+   },
+   "online_verify": {
+    "at": "2026-12-13T00:22:00+08:00",
+    "url": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+    "http": 200,
+    "bytes": 185290,
+    "checks": "new meta description live (old 8-item / 5-minute text 0 hits); 6 JSON-LD blocks parse; FAQPage 5 questions; canonical self; 11-item checklist and 5mm/300dpi/資料來源 present; GSC jargon 0"
+   },
+   "retest": {
+    "first": "2026-12-19",
+    "decision_grade_by": "2027-01-09",
+    "required_windows": [
+     "7d",
+     "14d",
+     "28d"
+    ],
+    "note": "same page, same 28d aggregation; click/position judgement only at the 28d window"
+   },
+   "verdict": "MEASURE",
+   "owner_lane": "ZP-blog-deepfix",
+   "do_not_touch": [
+    "title",
+    "H1",
+    "canonical",
+    "hreflang",
+    "en/ja sibling",
+    "price fields",
+    "MOQ fields",
+    "other pages"
+   ],
+   "confounders": [
+    "meta description + body changed in the same commit: snippet effect and body effect cannot be separated at 7d",
+    "page-dimension totals and the query×page subset are not comparable; baseline uses page dimension only",
+    "deploy was carried by a sibling batch push; the lane run has no wrapper/bus record"
+   ]
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1054,7 +1123,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-12T21:38:00+08:00",
+ "updated_at": "2026-12-13T00:25:00+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1447,6 +1516,12 @@
    "at": "2026-12-12T21:38:00+08:00",
    "by": "ZP-daily-content (DSH schedule 18:17 delivery, no host wrapper)",
    "summary": "G1 批2 頁2：transparent-stickers zh-hk 直答塊落地（ProductPageV9，+26/-0，單變量；MOQ 10 / 100張 HK$0.38/張起 / 500張75折 / 1,000張6折 / 白墨·啞光膜·模切20-120mm / 交期報價確認 / WhatsApp 6 欄預填）。commit e83ac32，push 至 origin_ssh/main 8cf32eaa（21:35 +08）；同批攜帶 blog lane 8cf32eaa（非本車道）。GSC 仍為 2026-12-06 檔（147.9h，門檻 BREACHED），24h/7d/28d 雙方法逐位一致（16/1211、135/9740、542/36379）；G1–G4 分層復算一致（54/40/75/138）。交期 5-7 vs 3-5 同頁矛盾未改（待 K3 真值），紙袋 8 處仍卡白名單，故不進 learning、不翻 PASS。 线上：CF check-run 150653182268 success（21:39），自探 1 URL 见块（6 组数字 + 6 栏 WA 预填）；独立验收待 k3。"
+  },
+  {
+   "at": "2026-12-13T00:25:00+08:00",
+   "action": "append",
+   "id": "EXP-1212-DESIGN-FILE-ZH",
+   "note": "zh-hk design-file-specs deep revive; MEASURE, no 7d reading yet"
   }
  ],
  "retest_gate_2026_11_20": {

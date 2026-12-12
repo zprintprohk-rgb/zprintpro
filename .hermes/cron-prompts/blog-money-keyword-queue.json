@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:50:00+08:00",
+  "updated_at": "2026-12-13T00:25:00+08:00",
   "source_window": "2026-10-14..2026-11-10",
   "source_file": "GSC数据/28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-12.xlsx",
   "measurement_scope": "all countries; query, page and country tables are not joined",
@@ -1513,6 +1513,55 @@
         "next_run_constraints": [
           "Read 2026-12-13 before any further change; do not add a second variable in the same window.",
           "zh-hk and ja versions of this slug remain un-revived; treat as separate bounded tasks."
+        ]
+      }
+    },
+    {
+      "cluster": "design-file-specs",
+      "locale": "zh-hk",
+      "money_queries": [
+        "印刷文件",
+        "出血位",
+        "出血設定",
+        "300dpi",
+        "CMYK"
+      ],
+      "primary_url": "/zh-hk/blog/design-file-specs/",
+      "search_intent": "prepress file preparation: bleed, safe zone, resolution, colour mode, file format, die-cut/white-ink layers, binding page counts, proof and QC gates",
+      "evidence_gap": "2026-12-12 page-dimension 28d: 500 impressions / 0 clicks / average position 6.84 (window 2026-11-14..2026-12-11). Prior 2026-11-28 digest: 685 / 0 / 6.07. The page ranked near page 1 but converted no clicks; body was 7,068 chars with 5 segment FAILs, no printable checklist, no internal links, no E-E-A-T or GEO atoms, and an unsourced \"2mm die-cut bleed\" rule.",
+      "target_slug": "design-file-specs",
+      "action": "deep_revive_existing_article_only",
+      "status": "remeasure",
+      "last_delivered": "2026-12-12",
+      "recheck_after": "2026-12-19",
+      "source_window": "2026-11-14..2026-12-11",
+      "baseline": {
+        "page": {
+          "impressions": 500,
+          "clicks": 0,
+          "position": 6.84
+        },
+        "prior": {
+          "impressions": 685,
+          "clicks": 0,
+          "position": 6.07,
+          "source": ".hermes/tmp/gsc-2026-11-28-digest.md"
+        }
+      },
+      "constraints": [
+        "3mm bleed default from CT-20261113-D2; do not reintroduce an unsourced 2mm die-cut rule.",
+        "Prices/MOQ only from products.ts (A2 poster 10 sheets / HK$16+, saddle stitch 10 copies / HK$6-32, transparent sticker 10 sheets / HK$0.38+).",
+        "Proof fees, production days, freight and duty stay \"confirmed at quote\" (CT D4).",
+        "No own-certification claims; FDA 21 CFR 175.300 and EU REACH are public-rule references only (CT D6 group C).",
+        "Case study remains explicitly marked as awaiting 008 calibration; do not invent industry, volume or outcome numbers.",
+        "Title/H1 untouched this round; do not create a synonym article for the same file-spec cluster."
+      ],
+      "learning": {
+        "last_failure_mode": "high_impression_near_page1_zero_click + thin_generic_copy_without_procurement_assets",
+        "next_run_constraints": [
+          "Read 2026-12-19 before any further change; do not add a second variable in the same window.",
+          "en and ja versions of this slug remain un-revived; treat as separate bounded tasks.",
+          "The lane had no wrapper/bus record for the 12-12 run; host reconciliation is a separate track."
         ]
       }
     }
