@@ -532,6 +532,32 @@ export function ProductPageV9({
             </div>
           )}
 
+          {/* G1 批2 頁2 直答塊（2026-12-12，transparent-stickers × zh-hk 單變量）。
+              K3 2026-11-26 02:29 批准直答塊方案與排程；批2 順序 food-boxes → transparent-stickers。
+              真值源: products.ts L795-853（minQuantity 10 / basePrice 0.38 / price_range HK$0.38-1.50 /
+              10×2.35·100×1·500×0.75·1000×0.6 / 透明 PET·白墨·啞光膜·模切 20-120mm），
+              線上 /zh-hk/product/transparent-stickers/ 首屏口徑（交期以報價確認）。
+              交期不寫固定天數：products.ts 無 turnaround 字段，且同頁 5-7/3-5 待 K3 統一（k3 2026-12-12 尚未拍板）。
+              不新增硬承諾；不碰 title/H1/meta/價格字段。 */}
+          {product.slug === 'transparent-stickers' && locale === 'zh-hk' && (
+            <div className="mt-3 border border-[#BFDBFE] bg-[#EFF6FF] rounded-[10px] px-4 py-3.5 text-[15px] text-[#17284C] leading-[1.8]" data-direct-answer="transparent-stickers">
+              <p className="text-[13.5px] font-bold text-[#1D4ED8] mb-1.5">透明貼紙 · 直接答案</p>
+              <p>
+                <strong>透明貼紙 10 張起印，100 張 HK$0.38／張起</strong>（500 張 75 折、1,000 張 6 折；10 張試單可印，小批量單價以報價為準）。
+                高透明 PET 面材，可選白墨打底，令圖案在玻璃與深色瓶身同樣實色；啞膜／光膜可選，防水與耐候依材質組合，
+                適合玻璃瓶、化妝品、飲品標籤及冷鏈外貼。客製模切任何外形，常用寬邊 20–120mm。
+              </p>
+              <p>
+                <strong>交期</strong>：打稿與生產時效以報價確認；本地送達 1-2 天，跨境 DHL 2-4 個工作天。
+                貼紙品類可查詢 18:00 截單急件（翌日中午前，附加費與適用檔期以報價確認）。
+              </p>
+              <p>
+                <strong>WhatsApp 落單請傳</strong>：① 尺寸／形狀 ② 材質（PET 透明／PVC 防水／PP 合成紙）③ 數量
+                ④ 設計檔 ⑤ 是否要白墨 ⑥ 交貨地址／期望日期。
+              </p>
+            </div>
+          )}
+
           {splitHubLink && (
             <div className="mt-3 text-[14.5px] leading-[1.7] text-[#475467]" data-split-hub-link={product.slug}>
               <span>需要比較同類方案？</span>{' '}
