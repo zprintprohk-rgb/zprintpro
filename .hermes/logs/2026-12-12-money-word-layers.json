@@ -1,0 +1,385 @@
+{
+ "source_csv": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+ "window": "2026-11-12..2026-12-09",
+ "method": "query -> page with max impressions -> imps>=10 -> band by that row position",
+ "bands": {
+  "G1": {
+   "queries": 54,
+   "clicks": 29,
+   "impressions": 1197,
+   "zero_click": 43
+  },
+  "G2": {
+   "queries": 40,
+   "clicks": 1,
+   "impressions": 1557,
+   "zero_click": 39
+  },
+  "G3": {
+   "queries": 75,
+   "clicks": 1,
+   "impressions": 2540,
+   "zero_click": 74
+  },
+  "G4": {
+   "queries": 138,
+   "clicks": 2,
+   "impressions": 4615,
+   "zero_click": 137
+  }
+ },
+ "transparent_focus": {
+  "invisible sticker": {
+   "query": "invisible sticker",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 1.0,
+   "impressions": 1.0,
+   "position": 1.0
+  },
+  "invisible stickers": {
+   "query": "invisible stickers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 3.0
+  },
+  "pet �N��": {
+   "query": "pet �N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 7.0
+  },
+  "sticker invisible": {
+   "query": "sticker invisible",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 10.5
+  },
+  "stickers transparent": {
+   "query": "stickers transparent",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 27.0
+  },
+  "stiker invisible": {
+   "query": "stiker invisible",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 9.0
+  },
+  "transparante stickers": {
+   "query": "transparante stickers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 6.0
+  },
+  "transparent label sticker": {
+   "query": "transparent label sticker",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 28.0
+  },
+  "transparent pet labels suppliers": {
+   "query": "transparent pet labels suppliers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 20.0
+  },
+  "transparent sticker": {
+   "query": "transparent sticker",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 7.0,
+   "position": 18.43
+  },
+  "transparent stickers": {
+   "query": "transparent stickers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 51.0
+  },
+  "��͸���N��": {
+   "query": "��͸���N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 27.0
+  },
+  "��ī͸���N��": {
+   "query": "��ī͸���N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 9.0
+  },
+  "Ӣ��": {
+   "query": "Ӣ��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 4.0
+  },
+  "͸�� �N��": {
+   "query": "͸�� �N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 3.0,
+   "position": 25.0
+  },
+  "͸�����N��": {
+   "query": "͸�����N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 10.0
+  },
+  "͸���N": {
+   "query": "͸���N",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 53.0,
+   "position": 23.77
+  },
+  "͸���N��": {
+   "query": "͸���N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 42.0,
+   "position": 24.05
+  },
+  "͸���N�� ӡˢ": {
+   "query": "͸���N�� ӡˢ",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 4.0
+  },
+  "͸���N��ӡˢ": {
+   "query": "͸���N��ӡˢ",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 13.0,
+   "position": 4.69
+  }
+ },
+ "transparent_page_rows_all": [
+  {
+   "query": "invisible sticker",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 1.0,
+   "impressions": 1.0,
+   "position": 1.0
+  },
+  {
+   "query": "invisible stickers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 3.0
+  },
+  {
+   "query": "pet �N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 7.0
+  },
+  {
+   "query": "pvc�N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 41.0
+  },
+  {
+   "query": "sticker invisible",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 10.5
+  },
+  {
+   "query": "stickers transparent",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 27.0
+  },
+  {
+   "query": "stiker invisible",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 9.0
+  },
+  {
+   "query": "transparante stickers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 6.0
+  },
+  {
+   "query": "transparent label sticker",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 28.0
+  },
+  {
+   "query": "transparent pet labels suppliers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 20.0
+  },
+  {
+   "query": "transparent sticker",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 7.0,
+   "position": 18.43
+  },
+  {
+   "query": "transparent sticker",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 71.0
+  },
+  {
+   "query": "transparent stickers",
+   "page": "https://zprintpro.com/en/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 51.0
+  },
+  {
+   "query": "��͸���N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 27.0
+  },
+  {
+   "query": "ӡ�N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 26.0
+  },
+  {
+   "query": "��ī͸���N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 9.0
+  },
+  {
+   "query": "���~�N",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 56.0
+  },
+  {
+   "query": "�z Ĥ �N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 15.5
+  },
+  {
+   "query": "Ӣ��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 4.0
+  },
+  {
+   "query": "�N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 7.0,
+   "position": 45.43
+  },
+  {
+   "query": "�N��ӡˢ",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 6.0,
+   "position": 24.33
+  },
+  {
+   "query": "�N��ӆ�u",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 42.0
+  },
+  {
+   "query": "͸�� �N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 3.0,
+   "position": 25.0
+  },
+  {
+   "query": "͸�����N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "position": 10.0
+  },
+  {
+   "query": "͸���N",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 53.0,
+   "position": 23.77
+  },
+  {
+   "query": "͸���N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 42.0,
+   "position": 24.05
+  },
+  {
+   "query": "͸���N�� ӡˢ",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 4.0
+  },
+  {
+   "query": "͸���N��ӡˢ",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 13.0,
+   "position": 4.69
+  },
+  {
+   "query": "��ˮ�N��",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 4.0,
+   "position": 37.75
+  },
+  {
+   "query": "��ˮ�N��ӡˢ",
+   "page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "position": 69.0
+  }
+ ]
+}

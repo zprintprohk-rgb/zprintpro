@@ -752,6 +752,65 @@
     "same commit changes title/description (snippet variable) together with body, so 7d cannot separate the effects",
     "latest available 28d GSC data day is 2026-11-26, 10 days before deploy"
    ]
+  },
+  {
+   "id": "EXP-1212-TRANSPARENT-G1-DIRECT-ANSWER",
+   "cluster": "stickers",
+   "locale": "zh-hk",
+   "words": [
+    "透明貼紙",
+    "透明貼紙印刷",
+    "透明貼"
+   ],
+   "baseline": {
+    "source": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+    "window": "2026-11-12..2026-12-09",
+    "g1_band": "site-wide G1 n=54 / 29 clicks / 1,197 imps / 43 zero-click (same method as 12-10/12-11)",
+    "transparent_cluster": "transparent-stickers page rows are all n<10; transparent cluster n<30 -> observation only, no ranking verdict",
+    "data_supply": "2026-12-06 Excel (147.9h stale at run, 72h gate BREACHED); no 2026-12-11/12-12 export"
+   },
+   "change": {
+    "commit": "e83ac325c516006f6369c129a3764cbc100ed4e2",
+    "date": "2026-12-12",
+    "what": "transparent-stickers zh-hk G1 direct-answer block: MOQ 10 / 100 pcs HK$0.38 per pc / 500 pcs 75% / 1,000 pcs 60% / 10-pc trial at quote / clear PET + optional white ink + matte-gloss + die-cut 20-120mm / turnaround and proof at quote / HK 1-2 days, DHL 2-4 working days / 18:00 cut-off rush conditional / 6-field WhatsApp prefill",
+    "surface": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+    "diff": "+26/-0, 1 file"
+   },
+   "approval_gate": "K3 2026-11-26 02:29 批准 G1 直答塊方案與排程 (batch2 page2 = transparent-stickers, order food-boxes -> transparent -> A2 -> A1); no new hard commitment",
+   "production_deploy": {
+    "commit": "e83ac325c516006f6369c129a3764cbc100ed4e2",
+    "pushed_at": "2026-12-12T21:35:00+08:00",
+    "remote_after": "8cf32eaa (origin_ssh/main)",
+    "cf_status": "success: check-run 150653182268 (2026-12-12 21:39 +08)",
+    "online_page_probe": "PASS at 21:39 +08: block visible at first screen (6 number groups + 6 WhatsApp fields); independent verify still pending"
+   },
+   "online_verify": null,
+   "retest": {
+    "first": "2026-12-19",
+    "decision_grade_by": "2027-01-09",
+    "required_windows": [
+     "7d",
+     "14d",
+     "28d"
+    ],
+    "note": "same query, same page, same aggregation; transparent cluster n<30 remains observation only"
+   },
+   "verdict": "DEPLOYED",
+   "owner_lane": "ZP-daily-content",
+   "do_not_touch": [
+    "title",
+    "H1",
+    "meta",
+    "price fields",
+    "MOQ field",
+    "other locales",
+    "canonical",
+    "301"
+   ],
+   "confounders": [
+    "push also carried sibling blog commit 8cf32eaa (ZP-blog-deepfix, created 2026-12-12 20:23) - not this lane's deliverable",
+    "same page still has a turnaround truth conflict (body 5-7 working days vs FAQ 3-5 vs first-screen quote-confirmed); block uses quote-confirmed wording and does not settle it"
+   ]
   }
  ],
  "retest_gate_2026_11_14": {
@@ -995,7 +1054,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-11T19:50:00+08:00",
+ "updated_at": "2026-12-12T21:38:00+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1383,6 +1442,11 @@
    "calibrated_at": "2026-12-11T19:50:00+08:00",
    "production_deploy": "commit cccf745b pushed (a8963055..cccf745b), CF Pages 149950767417 success @2026-12-11T11:43:05Z",
    "online_verify": "SELF_PROBE_PASS 1/9 (small-batch-stickers, {PRODUCT_NAME}=0); PENDING_INDEPENDENT (ZP-k3-review)"
+  },
+  {
+   "at": "2026-12-12T21:38:00+08:00",
+   "by": "ZP-daily-content (DSH schedule 18:17 delivery, no host wrapper)",
+   "summary": "G1 批2 頁2：transparent-stickers zh-hk 直答塊落地（ProductPageV9，+26/-0，單變量；MOQ 10 / 100張 HK$0.38/張起 / 500張75折 / 1,000張6折 / 白墨·啞光膜·模切20-120mm / 交期報價確認 / WhatsApp 6 欄預填）。commit e83ac32，push 至 origin_ssh/main 8cf32eaa（21:35 +08）；同批攜帶 blog lane 8cf32eaa（非本車道）。GSC 仍為 2026-12-06 檔（147.9h，門檻 BREACHED），24h/7d/28d 雙方法逐位一致（16/1211、135/9740、542/36379）；G1–G4 分層復算一致（54/40/75/138）。交期 5-7 vs 3-5 同頁矛盾未改（待 K3 真值），紙袋 8 處仍卡白名單，故不進 learning、不翻 PASS。 线上：CF check-run 150653182268 success（21:39），自探 1 URL 见块（6 组数字 + 6 栏 WA 预填）；独立验收待 k3。"
   }
  ],
  "retest_gate_2026_11_20": {

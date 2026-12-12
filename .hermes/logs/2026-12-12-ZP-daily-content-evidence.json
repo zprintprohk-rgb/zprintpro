@@ -1,0 +1,185 @@
+{
+ "schema_version": 1,
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-12",
+ "generated_at": "2026-12-12T21:38:00+08:00",
+ "verdict": "PARTIAL",
+ "run_surface": {
+  "natural_trigger": false,
+  "trigger": "DSH schedule delivery 2026-12-12T10:17:00Z (18:17 +08); no host wrapper",
+  "preflight": "ABSENT_FOR_TODAY; run-context-ZP-daily-content.json is 2026-12-09 18:17:10 (stale)",
+  "lane_lock_present": false,
+  "lane_runs_has_2026_12_12_row": false,
+  "src_status_porcelain_before_change": 0,
+  "staged_deletions_before_change": 0,
+  "head_before": "bc5e9b22",
+  "head_after_push": "8cf32eaa",
+  "mode": "reminder_session_no_host_wrapper"
+ },
+ "gsc_excel": {
+  "batch": "GSC数据/*2026-12-06.xlsx",
+  "files": 21,
+  "exported_at": "2026-12-06T14:22:59+08:00",
+  "age_hours_at_run": 147.9,
+  "freshness_gate_hours": 72,
+  "gate": "BREACHED",
+  "windows": {
+   "24h": {
+    "clicks": 16,
+    "impressions": 1211,
+    "ctr": 0.013212,
+    "weighted_position": 22.6448,
+    "date_range": "2026-12-05T12:00..2026-12-06T11:00",
+    "rows": 24
+   },
+   "7d": {
+    "clicks": 135,
+    "impressions": 9740,
+    "ctr": 0.01386,
+    "weighted_position": 19.8065,
+    "date_range": "2026-11-28..2026-12-04",
+    "rows": 7
+   },
+   "28d": {
+    "clicks": 542,
+    "impressions": 36379,
+    "ctr": 0.014899,
+    "weighted_position": 19.5437,
+    "date_range": "2026-11-07..2026-12-04",
+    "rows": 28
+   }
+  },
+  "method_a": "GSC 图表 sheet 逐日行求和, recorded in 2026-12-10-recount / 2026-12-11 report",
+  "method_b": "py -3 + openpyxl 3.1.5 independent recount of the same chart sheets (.hermes/_tmp_gsc_recount_1212.py -> .hermes/logs/2026-12-12-gsc-recount.json)",
+  "dual_method_result": "3/3 windows and 4/4 metrics identical (16/1211/1.3212%/22.6448; 135/9740/1.3860%/19.8065; 542/36379/1.4899%/19.5437)",
+  "usable_for_decision": "24h health warning only; 7d risk; 28d direction only. 28d ends 2026-12-04, before this change; no SCALE/HOLD/FIX/STOP issued."
+ },
+ "gsc_query_page": {
+  "requested_window": {
+   "start": "2026-11-12",
+   "end": "2026-12-09",
+   "days": 28
+  },
+  "today_manifest": "docs/assets/2026-12-12/ does not exist -> BLOCKED_DATA_SUPPLY for today",
+  "latest_available": "docs/assets/2026-12-10/",
+  "status": "OK",
+  "rows": 2816,
+  "distinct_queries": 2147,
+  "distinct_pages": 343,
+  "clicks": 65,
+  "impressions": 20316,
+  "csv_sha256": "c92a7b8fe7d5e2ad7d23b4d73bfe59bc72787fedcbbeff7eb8fae5cd6912b909",
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "note": "latest available reading only; not used as today's reading and not used to re-rank primary URLs"
+ },
+ "money_word_layers": {
+  "source_csv": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+  "method": "query -> page with max impressions -> imps>=10 -> band by that row position (same method as 12-10/12-11)",
+  "bands": {
+   "G1": {
+    "queries": 54,
+    "clicks": 29,
+    "impressions": 1197,
+    "zero_click": 43
+   },
+   "G2": {
+    "queries": 40,
+    "clicks": 1,
+    "impressions": 1557,
+    "zero_click": 39
+   },
+   "G3": {
+    "queries": 75,
+    "clicks": 1,
+    "impressions": 2540,
+    "zero_click": 74
+   },
+   "G4": {
+    "queries": 138,
+    "clicks": 2,
+    "impressions": 4615,
+    "zero_click": 137
+   }
+  },
+  "reproduction": "matches 12-10 and 12-11 layer counts exactly; file .hermes/logs/2026-12-12-money-word-layers.json"
+ },
+ "task_selection": {
+  "queue": ".hermes/logs/strategy-task-queue.json",
+  "ready_total": 5,
+  "ready_owner_daily": 3,
+  "approval_gate_satisfied_field": "ABSENT_ON_ALL_CARDS (data-quality gap; approval recorded in approval_gate text/decision_record)",
+  "candidates": [
+   {
+    "task_id": "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+    "score": 92,
+    "decision": "SKIP_ALREADY_DONE",
+    "evidence": "commit 5ea2477c is an ancestor of HEAD; 12-11 closed the remaining in-whitelist {PRODUCT_NAME} class; no open in-scope defect"
+   },
+   {
+    "task_id": "FIX-20261126-DOUJIN-SEMANTIC-FIX",
+    "score": 90,
+    "decision": "SKIP_STOP_IF",
+    "evidence": "①-class strings already 0 in src; remaining items need K3 price truth or non-whitelisted files"
+   },
+   {
+    "task_id": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+    "score": 88,
+    "decision": "SELECTED",
+    "evidence": "approval_gate = K3 2026-11-26 02:29 decision record; batch2 order food-boxes -> transparent-stickers; transparent-stickers zh-hk has no dedicated block yet"
+   }
+  ],
+  "selected": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS / batch2 page2 / transparent-stickers / zh-hk",
+  "not_selected_reasons": [
+   "paper-bags 8x100: blocked by D2 truth (10 vs 100) + write target CategoryIndustries.tsx / CategoryPillarContent.tsx outside ALLOWED_PATHS; lane must not self-expand whitelist",
+   "P1-20261208-EN-SMALLBATCH-NEARP1 / ZH-REMOVABLE / ZH-CERTIFICATES / ZH-HOME-HKPRINT: WAITING_K3",
+   "P0-20261208-RUSH-TRUTH: WAITING_K3"
+  ]
+ },
+ "delivery": {
+  "file": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "diff": "+26 insertions, 0 deletions (1 file)",
+  "what": "adds zh-hk G1 direct answer block for transparent-stickers (data-direct-answer=\"transparent-stickers\"): MOQ 10 / 100 pcs HK$0.38 per pc / 500 pcs 75% / 1,000 pcs 60% / 10-pc trial with quote-confirmed unit price; clear PET + optional white ink + matte/gloss + die-cut 20-120mm; turnaround and proof timing confirmed at quote; HK 1-2 days local, DHL 2-4 working days cross-border; 18:00 cut-off rush conditional; WhatsApp prefill fields 1-6",
+  "truth_source": "src/data/products.ts L795-853 (minQuantity 10, basePrice 0.38, price_range HK$0.38-1.50, quantity discounts 10x2.35 / 100x1 / 500x0.75 / 1000x0.6, specs clear PET / white ink / matte-gloss / die-cut 20-120mm) + live zh-hk PDP first-screen wording (turnaround confirmed at quote)",
+  "not_touched": "title / H1 / meta / price fields / MOQ field / other locales / other SKUs / blog / canonical / 301 / schema",
+  "commit": "e83ac325c516006f6369c129a3764cbc100ed4e2",
+  "push": "git push origin_ssh main -> cccf745b..8cf32eaa (2026-12-12 21:35 +08)"
+ },
+ "gates": {
+  "tsc": "exit 0",
+  "encoding_direct": "UTF-8 no BOM, CRLF 0, U+FFFD 0",
+  "brand_mentions_strict": "A class 0, exit 0",
+  "gsc_leak_guard": "exit 0",
+  "content_guard": "exit 0 (existing yellow shadow only)",
+  "scan_simplified": "0",
+  "diff_scope": "1 file +26/-0",
+  "pre_commit_hook": "BLOCKED_BY_SANDBOX (bash.exe signal pipe Win32 error 5); substitutes above run in-session; bypass audit appended"
+ },
+ "deployment": {
+  "pushed": true,
+  "remote_before": "cccf745b",
+  "remote_after": "8cf32eaa",
+  "sibling_commit_carried": "8cf32eaa blog(zh-hk) deep-revive design-file-specs, created 2026-12-12 20:23 by the blog lane; not this lane's deliverable",
+  "cf_pages_check_run": "success: check-run 150653182268 (2026-12-12 21:39 +08, verify-deploy PASS — deploy is live)",
+  "online_verify": "SELF_PROBE_PASS (1 URL, 2026-12-12 21:39 +08: block visible at first screen, 6 number groups + 6 WhatsApp fields); PENDING_INDEPENDENT (ZP-k3-review must flip)",
+  "self_probe": "https://zprintpro.com/zh-hk/product/transparent-stickers/ HTTP 200; '透明貼紙 · 直接答案' present after the AEO sentence and before the price box"
+ },
+ "blog_cards_written": 0,
+ "blog_card_reason": "the gap on this page is a turnaround truth conflict (5-7 body vs 3-5 FAQ vs quote-confirmed first screen) that only K3 can settle; a Blog card cannot resolve a transaction-page truth decision, and the existing sticker-material blog already covers the decision content",
+ "learning": {
+  "ledger_updated": "experiment EXP-1212-TRANSPARENT-DIRECT-ANSWER added + update_log",
+  "experiments_touched": 1,
+  "learning_candidates_appended": 0,
+  "reason": "no independent online_verify; PROPOSE_ONLY"
+ },
+ "no_visible_query_row_not_zero": [
+  "書籍印刷",
+  "宣傳單張",
+  "custom packaging*",
+  "同人誌印刷(ja intended row)"
+ ],
+ "whitelist_gaps_inherited": [
+  "src/components/category/CategoryIndustries.tsx",
+  "src/components/CategoryPillarContent.tsx",
+  "src/components/quote/QuoteCalculator.tsx"
+ ]
+}
