@@ -394,7 +394,7 @@ const lpDesignFileSpecs: BlogPostMeta = {
     ja: '印刷ファイルデザイン仕様｜香港印刷ガイド | ZprintPro',
   },
   excerpt: {
-    'zh-hk': '從出血位設置到色彩模式轉換，這篇指南將幫助設計師和企業避免最常見的印刷文件錯誤。',
+    'zh-hk': '由 3mm 出血、5mm 安全區到 300dpi／CMYK、刀模與白墨圖層，附 11 項入稿檢查表、6 張規格表、打樣至出貨 5 關與 7 個返工原因，全部數值註明出處。',
     en: 'Master bleed settings, resolution requirements, and color mode conversions for perfect prints.',
     ja: 'ブリード、解像度、カラーモードの変換をマスター。',
   },

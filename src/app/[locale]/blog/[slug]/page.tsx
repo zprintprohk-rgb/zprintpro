@@ -130,7 +130,7 @@ const posts: Record<string, Record<string, { title: string; description: string;
     'hong-kong-printing-guide': { title: 'Custom Sticker & Packaging Printing Guide for US Small Business | MOQ, Materials, FedEx Ground 5-7 Day', description: 'Complete guide to custom stickers, packaging boxes, and labels for US small business. Compare vinyl/PVC/Kraft/clear materials, 50-1000 MOQ, Free shipping over $99, FedEx Ground 5-7 day or DHL Express 2-4 day, factory-direct pricing.', date: '2024-05-20', category: 'Printing Guide', content: '' },
     'design-file-specs': {
       title: '印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港',
-      description: '上載前 5 分鐘自查：300 DPI、CMYK、3mm 出血、字體轉曲；附 8 項檢查清單與常見退件原因，避免重印。30 秒 AI 報價。',
+      description: '上載前 10 分鐘自查：3mm 出血、5mm 安全區、300dpi、CMYK、字體轉曲、刀模與白墨圖層。附 11 項入稿檢查表、6 張規格表、打樣至出貨 5 關與 7 個返工原因，全部數值註明出處。',
       date: '2024-05-15', category: '設計技巧',
       content: '',
     },
