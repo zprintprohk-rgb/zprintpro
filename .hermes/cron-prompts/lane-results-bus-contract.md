@@ -1,5 +1,37 @@
 # 结果总线消费契约 — 执行层（deepseek 车道）每轮开工第一段必读
 
+## 〇、STEP -2（2026-12-13 起强制，DSH 触发层专属）：先把证据链接上，再干活
+
+> **为什么加这一段**：2026-12-09 20:20:47 起 Windows `\ZP-*` 五任务 Disabled（防双跑，既定设计），
+> 真正触发层换成 DSH schedule 五实体。但 DSH 只把 prompt 投进一个会话，**不经过** `.hermes/cron-run/*.cmd`，
+> 于是 12-10 / 12-11 / 12-12 出现「报告有、`run-context` 无、`lane.lock` 无、`lane-runs.jsonl` 0 行、host finalize 无」
+> —— 内容交付是真的，证据链是断的。`lane-status` 已把这种日子单列为
+> `CONTENT_DELIVERED_BUT_BUS_PARTIAL`（既不算 OK，也不算 MISSING）。
+
+**每轮必须做（两条命令，一条开工一条收尾；失败也要做）**：
+
+```bash
+# 开工：preflight + 抢锁 + 写本 lane 的 run-context（--runtime dsh 声明本轮的触发层是 DSH 会话）
+python scripts/dsh-lane-bus.py start --lane <本车道名，如 ZP-daily-content>
+
+# 收尾：校验当日报告四字段 → 追加 lane-runs 行（trigger=dsh）→ 释放锁
+python scripts/dsh-lane-bus.py finish --lane <本车道名>
+# 显式失败（报告写 BLOCKED/FAILED 时）：
+python scripts/dsh-lane-bus.py finish --lane <本车道名> --verdict BLOCKED --reason "<一句话原因>"
+```
+
+**判定口径**：
+
+1. `start` 返回非 0（10=前置不过 / 11=锁被占用）→ **不调用内容工作**，直接写 `VERDICT: BLOCKED` + 原因 + `python scripts/dsh-lane-bus.py finish --verdict BLOCKED --reason ...`。
+2. `finish` 返回 6 = 当日报告缺失或缺 `VERDICT/CONSUMED/DELIVERED/NEXT`，或 `VERDICT` 不是 `OK/PARTIAL/NO_OP` —— **不得**用 AUTO-FILL 或补一行假记录绕过；先把报告写对。
+3. 本脚本**不做 git commit/push**（提交仍走会话自己的 safe-push 口径）；不要在 lane 里再起第二个提交者。
+4. 收尾报告里必须多写一行：`BUS: started=<HH:MM> finished=<HH:MM> verdict=<OK|PARTIAL|NO_OP|BLOCKED|FAILED>`，
+   下一轮 `run-context` 与 `dsh-reconcile-<date>.json` 才能把你这一轮和报告对上。
+5. 若本机/沙箱连 shell 都跑不了：在报告首段写 `BUS: UNAVAILABLE(<原因>)`，**不得**声称已写总线，也**不得**因此跳过业务 Flow。
+6. 自检命令：`python scripts/dsh-lane-bus.py status --lane <车道名>`；对账命令：`python scripts/dsh-lane-bus.py reconcile --date <YYYY-MM-DD>`。
+
+---
+
 > **2026-11-13 收尾口径修正**：完整四字段且非 AUTO-FILL 的 `OK／PARTIAL／NO_OP` 都是可正常收尾的真实报告。PARTIAL=已交付+待跟进，state=completed 但必须 ATTENTION，下轮只处理 NEXT；NO_OP=有证据的合法无变更退出，state=completed 且不重试；FAILED／BLOCKED／STALE 仍不得通过。`run-context.suppressed_retry_queue` 表示历史异常已被后续真实终态闭合，不得重复派发。下文旧集合以本段为准。
 
 > **签发**: K3 2026-09-19 指令 —— 「这些定时任务结果是要给 deepseek 执行任务的数据依据和支撑的，不是给 K3 的」。

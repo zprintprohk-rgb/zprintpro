@@ -196,18 +196,28 @@ DSH_DEFAULT = r"C:\Users\Administrator\AppData\Roaming\DSH Desktop\host-commands
 ALLOWED_FLASH_MODEL = re.compile(r"^deepseek-flash(?:[-.][a-z0-9._-]+)?$", re.IGNORECASE)
 
 
-def check_dsh_runtime(skip=False, environ=None, runner=subprocess.run):
+def check_dsh_runtime(skip=False, environ=None, runner=subprocess.run, dsh_session=False):
     """Validate the scheduled runtime without printing or persisting credentials.
 
     The 2026-10-27 failure proved that a credential reference in .dsh is not enough:
     Task Scheduler could not resolve it. Until a real credential-service run is proven,
     DEEPSEEK_API_KEY must therefore be present in the wrapper process environment.
     Presence is only a preflight check; a subsequent dsh exit=0 is still required.
+
+    2026-12-13 (P0-001): a DSH-triggered run is NOT the Windows wrapper path. The model
+    call is executed by the DSH session itself, whose credential lives in the DSH store;
+    DEEPSEEK_API_KEY is neither required nor meaningful there. Declaring
+    `--runtime dsh` therefore records an explicit trigger mode instead of silently
+    skipping the check (silent skips are how 12-10…12-12 lost their evidence chain).
     """
     env = os.environ if environ is None else environ
     if skip:
         return [{"name": "dsh_runtime", "ok": True,
                  "detail": "TEST ONLY: runtime check explicitly skipped"}], None
+    if dsh_session:
+        return [{"name": "trigger_runtime", "ok": True,
+                 "detail": "DSH_SESSION: trigger owned by the DSH scheduler; the dsh CLI credential/provider "
+                           "checks are Windows-wrapper-only and are not applicable (declared mode, not a silent skip)"}], None
 
     checks = []
     dsh = env.get("ZP_DSH_PATH") or DSH_DEFAULT
@@ -282,6 +292,9 @@ def main():
     ap.add_argument("--release", action="store_true", help="释放锁 (wrapper 收尾)")
     ap.add_argument("--skip-runtime-check", action="store_true",
                     help="TEST FIXTURES ONLY; production wrappers must never use this")
+    ap.add_argument("--runtime", choices=["schtasks", "dsh"], default="schtasks",
+                    help="trigger layer declaring the run: schtasks = Windows wrapper (dsh CLI credential required); "
+                         "dsh = DSH scheduler session (credential owned by DSH, CLI checks not applicable)")
     args = ap.parse_args()
 
     repo = args.repo
@@ -314,7 +327,8 @@ def main():
     deps_ok, deps_msg = check_deps(repo)
     checks.append({"name": "deps_tree_integrity", "ok": deps_ok, "detail": deps_msg})
 
-    runtime_checks, runtime_blocked = check_dsh_runtime(skip=args.skip_runtime_check)
+    runtime_checks, runtime_blocked = check_dsh_runtime(skip=args.skip_runtime_check,
+                                                        dsh_session=(args.runtime == "dsh"))
     checks.extend(runtime_checks)
     blocked = None if ok and deps_ok and not runtime_blocked else (
         msg if not ok else (deps_msg if not deps_ok else runtime_blocked))
@@ -516,7 +530,7 @@ def main():
         blocked_report = write_blocked_report(repo, args.lane, today, blocked, checks)
         append_bus(repo, {
             "run_id": f"{args.lane}-{time.strftime('%Y%m%dT%H%M%S', time.localtime())}",
-            "lane": args.lane, "trigger": "schtasks", "phase": "preflight",
+            "lane": args.lane, "trigger": args.runtime, "phase": "preflight",
             "fired_at": now, "ended_at": now,
             "idempotency_key": idempotency_key(args.lane, "run", "lane-default"),
             "key_consumed": False,

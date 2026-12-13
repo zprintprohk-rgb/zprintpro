@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { dshLaneIndex } from './dsh-delivery-index.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOGS = path.join(REPO, '.hermes', 'logs');
@@ -73,6 +74,9 @@ const VERDICT_TO_STATE = {
   OK: 'completed',
   PARTIAL: 'completed',
   NO_OP: 'completed',
+  // 2026-12-13 P0-001/P1-008: DSH 已真实投递 (或当日报告存在) 但缺 run-context/锁/bus 行。
+  // 内容交付是真的, 证据链是断的 —— 既不能判 MISSING (它不是没跑), 也不能判 OK。
+  CONTENT_DELIVERED_BUT_BUS_PARTIAL: 'completed',
   RUNNING: 'running',
   PENDING: 'pending',
   MISSING: 'blocked',
@@ -121,6 +125,14 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
   if (status === 'PARTIAL') {
     return { action: 'modify_payload', reason: 'PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED',
              evidence: `.hermes/logs/run-context-${lane}.json`, retry_after_days: null };
+  }
+  if (status === 'CONTENT_DELIVERED_BUT_BUS_PARTIAL') {
+    return {
+      action: 'modify_payload',
+      reason: 'DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产',
+      evidence: `python scripts/dsh-lane-bus.py status --lane=${lane}`,
+      retry_after_days: null,
+    };
   }
   if (status === 'OK' || status === 'NO_OP') {
     return { action: 'none', reason: status === 'NO_OP' ? '有完整证据的合法 NO_OP, 无需重试' : '无异常',
@@ -245,6 +257,11 @@ function main() {
 
   const sched = schtasksSnapshot([...cfg.lanes.map((l) => l.task), cfg.watchdog?.task].filter(Boolean));
 
+  // 2026-12-13 P0-001: the real trigger layer since 2026-12-09 is DSH, not Windows.
+  // Read it as a first-class leg; a missing store degrades to NO_DSH_STORE, never to "zero runs".
+  const dshIndex = dshLaneIndex();
+  const dshByLane = new Map((dshIndex.lanes || []).map((l) => [l.lane, l]));
+
   // 以下三个容器必须在任何使用之前初始化 (2026-09-19 两次实测踩到 TDZ:
   // "Cannot access 'seenIdem'/'warnings' before initialization" -- 循环写在声明之前)
   const seenIdem = new Map();   // idempotency_key -> run_id
@@ -272,6 +289,8 @@ function main() {
     const logRun = logRunValues.length ? logRunValues[logRunValues.length - 1] : null;
     const ranOn = logRunDays(lane);
     const laneRuns = runsReal.filter((r) => r.lane === lane.task);
+    const dshLane = dshByLane.get(lane.task) || null;
+    const dshDeliveredDay = dshLane?.last_delivered_at_utc ? dayKey(new Date(dshLane.last_delivered_at_utc)) : null;
 
     // 本车道当日报告判定 (K3 口径, 见 cron-lanes.json._report_naming_rule):
     //   strict = 文件名以「目标日 YYYY-MM-DD」开头 且 以车道后缀结尾 (e.g. 2026-09-19-blog-deepfix.md)
@@ -325,12 +344,37 @@ function main() {
       // 旧逻辑只看 hasRun + !rep, 把 in-flight 轮误判 STALE/quarantined 并计入 problems。
       const inFlight = Boolean(dayLog && dayLog.start && dayLog.end === null &&
         (today.getTime() - new Date(dayLog.start.replace(' ', 'T')).getTime()) < 60 * 60 * 1000);
+      // 2026-12-13: a preflight row written BEFORE today's scheduled window (manual/validation
+      // invocation) is not the lane's scheduled outcome. Condemning the day at 08:xx for a
+      // 18:17 lane would be a measurement artifact — keep it PENDING, do not hide the row.
+      const preWindowPreflight = Boolean(rec && rec.phase === 'preflight' && fireAt.getTime() > today.getTime());
+      if (preWindowPreflight) {
+        const note = `preflight record ${rec.fired_at} precedes today's ${start} window; scheduled run still ahead`;
+        days.push({
+          day, expected: start, status: 'PENDING', state: 'pending',
+          recovery_plan: { action: 'none', reason: note, evidence: rec.report || null, retry_after_days: null },
+          notes: [note], exit: rec.wrapper_exit ?? null, report: rep ? rep.rel : null,
+          reportStrict: rep ? rep.strict : null, idempotency_keys: [rec.idempotency_key].filter(Boolean),
+        });
+        continue;
+      }
       if (inFlight) {
         status = 'RUNNING';
         notes.push(`in-flight: wrapper run started ${dayLog.start}, no run end yet`);
       } else if (!hasRun) {
-        status = graceOver ? 'MISSING' : 'PENDING';
-        if (graceOver) notes.push('no wrapper log run-start and no bus record for this trigger');
+        // 2026-12-13 P0-001: DSH runs bypassed preflight/lock/bus. A same-day report or a
+        // recorded DSH delivery proves the lane really ran; calling that MISSING hides the
+        // actual defect (no evidence chain) behind a false "never ran".
+        const partial = Boolean(rep) || dshDeliveredDay === day;
+        if (partial) {
+          status = 'CONTENT_DELIVERED_BUT_BUS_PARTIAL';
+          notes.push(rep
+            ? `report ${rep.name} exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)`
+            : `DSH delivered ${dshLane.last_delivered_at_utc} (delay ${dshLane.last_delay_minutes ?? '?'} min) but no report, run-context, lock or bus row found`);
+        } else {
+          status = graceOver ? 'MISSING' : 'PENDING';
+          if (graceOver) notes.push('no DSH delivery, no wrapper log run-start and no bus record for this trigger');
+        }
       } else {
         const logExit = dayLog ? dayLog.dshExit : null;
         const exitCode = rec && typeof rec.dsh_exit === 'number' ? rec.dsh_exit : logExit;
@@ -379,25 +423,40 @@ function main() {
       if (!hasRun) days.push({
         day, expected: start, status, state: VERDICT_TO_STATE[status] || 'pending',
         recovery_plan: recoveryPlan(status, lane.task, day, notes, null), notes,
-        exit: null, report: null, reportStrict: null, idempotency_keys: [],
+        // Carry the report evidence: dropping it here made a real same-day report invisible
+        // and turned every no-bus day into "report=no" (fixed 2026-12-13, P0-001).
+        exit: null, report: rep ? rep.rel : null, reportStrict: rep ? rep.strict : null,
+        idempotency_keys: [],
       });
     }
 
     const last = days[days.length - 1] || null;
-    if (last && !['OK', 'NO_OP', 'PENDING', 'RUNNING'].includes(last.status)) problems.push(`${lane.task} ${last.day} -> ${last.status}`);
+    if (last && !['OK', 'NO_OP', 'PENDING', 'RUNNING', 'CONTENT_DELIVERED_BUT_BUS_PARTIAL'].includes(last.status)) problems.push(`${lane.task} ${last.day} -> ${last.status}`);
 
     const s = sched[lane.task] || null;
-    // 调度器自身也有结论: LastTaskResult != 0 就是 Windows 侧的失败信号 (常被 wrapper exit=0 掩盖)
-    // 267009 = 0x41301 = 任务正在运行 (in-flight) → 不计入 problems
-    if (s && Number(s.Result) !== 0 && Number(s.Result) !== 267009) problems.push(`${lane.task} scheduler LastTaskResult=${s.Result}`);
-    // 2026-12-09: State=Disabled = 不会自然触发 (quota/人工暂停/被停用), 必须显式报警而不是静默
-    if (s && s.State === 'Disabled') problems.push(`${lane.task} scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)`);
+    const dshActive = Boolean(dshLane && dshLane.status === 'active');
+    // Windows is DISABLED_BY_DESIGN since 2026-12-09. While an active DSH schedule owns the
+    // lane, a Disabled/never-successful Windows task is expected state, not an outage.
+    if (!dshActive && s && Number(s.Result) !== 0 && Number(s.Result) !== 267009) problems.push(`${lane.task} scheduler LastTaskResult=${s.Result}`);
+    if (!dshActive && s && s.State === 'Disabled') problems.push(`${lane.task} scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)`);
+
+    // Evidence-chain gaps: content delivered (report or DSH delivery) with no bus row.
+    const busGaps = days.filter((d) => d.status === 'CONTENT_DELIVERED_BUT_BUS_PARTIAL').map((d) => d.day);
+    if (busGaps.length) {
+      problems.push(`${lane.task} ${busGaps[busGaps.length - 1]} -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; ${busGaps.length} 天窗口内缺口)`);
+    }
+    if (dshLane && typeof dshLane.last_delay_minutes === 'number' && dshLane.last_delay_minutes >= 30) {
+      warnings.push(`${lane.task} DSH delivery delayed ${dshLane.last_delay_minutes} min (scheduled ${dshLane.last_scheduled_at_utc}, delivered ${dshLane.last_delivered_at_utc})`);
+    }
 
     lanesOut.push({
       task: lane.task,
       schedule: lane.schedule,
       start: lane.start,
       scheduler: s,
+      dsh: dshLane,
+      trigger_owner: dshActive ? 'DSH' : 'WINDOWS_OR_NONE',
+      bus_gaps: busGaps,
       lastReportFile: mdFiles[0] ? { file: mdFiles[0].rel, dateToken: mdFiles[0].dateToken, mtime: new Date(mdFiles[0].mtime).toISOString() } : null,
       lastWrapperRun: logRun,
       lastRunRecord: laneRuns.length ? laneRuns[laneRuns.length - 1] : null,
@@ -417,7 +476,22 @@ function main() {
     generated_local: fmt(today),
     repo: REPO,
     source_of_truth: 'docs/2026-09-19-scheduler-source-of-truth-and-results-bus.md',
-    trigger_layer: 'Windows Task Scheduler (\\ZP-*) -> .hermes/cron-run/*.cmd -> dsh --profile headless',
+    trigger_layer: dshIndex.status === 'OK'
+      ? 'DSH schedule store (active) + Windows Task Scheduler (\\ZP-*, DISABLED_BY_DESIGN since 2026-12-09)'
+      : 'Windows Task Scheduler (\\ZP-*) -> .hermes/cron-run/*.cmd -> dsh --profile headless (DSH store unavailable)',
+    trigger_layers: {
+      dsh: {
+        status: dshIndex.status,
+        file: dshIndex.file,
+        note: dshIndex.note,
+        active_lanes: dshIndex.active_lanes,
+      },
+      windows: {
+        status: 'DISABLED_BY_DESIGN',
+        since: '2026-12-09T20:20:47+08:00',
+        note: 'ZP-* Windows tasks are intentionally disabled while DSH entities are active; do NOT re-enable them in parallel (would double-run).',
+      },
+    },
     bus_file: '.hermes/logs/lane-runs.jsonl',
     bus_records: runsReal.length,
     bus_records_test_excluded: runsTest,

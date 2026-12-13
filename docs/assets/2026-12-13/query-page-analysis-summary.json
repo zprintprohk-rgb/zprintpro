@@ -1,0 +1,70 @@
+{
+  "generated_for": "2026-12-13 strategy",
+  "source": {
+    "current": "docs\\assets\\2026-12-12\\gsc-query-page-28d.csv",
+    "current_sha256": "fd63af8dbdc4610b8de43e88424adc9d41840bfc034c9da48a9d9cc20d5d22f7",
+    "previous": "docs\\assets\\2026-12-08\\gsc-query-page-28d.csv",
+    "previous_sha256": "82f38259233736d975fbf3b019511a918a51a51706c2353c259e2703bd3ef41a",
+    "current_window": "2026-11-14..2026-12-11",
+    "method": "sum(position*impressions)/sum(impressions); observed main = highest impressions within locale, ties by better position"
+  },
+  "joined_dimension_totals": {
+    "rows": 2933,
+    "queries": 2247,
+    "pages": 352,
+    "clicks": 68,
+    "impressions": 21108,
+    "coverage_status": "COVERAGE_NOT_COMPARABLE"
+  },
+  "locales": {
+    "zh-hk": {
+      "query_page_rows": 1299,
+      "distinct_queries": 802,
+      "distinct_pages": 172,
+      "clicks": 55,
+      "impressions": 13128,
+      "ctr_pct": 0.419,
+      "impression_weighted_position": 31.0452,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    },
+    "en": {
+      "query_page_rows": 1134,
+      "distinct_queries": 1024,
+      "distinct_pages": 105,
+      "clicks": 10,
+      "impressions": 5130,
+      "ctr_pct": 0.1949,
+      "impression_weighted_position": 36.0598,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    },
+    "ja": {
+      "query_page_rows": 498,
+      "distinct_queries": 473,
+      "distinct_pages": 74,
+      "clicks": 3,
+      "impressions": 2848,
+      "ctr_pct": 0.1053,
+      "impression_weighted_position": 31.4117,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    }
+  },
+  "map_rows": {
+    "zh-hk": 126,
+    "en": 213,
+    "ja": 12
+  },
+  "en_categories_no_visible_rows": [
+    "place-cards"
+  ],
+  "same_query_page_comparison": {
+    "rows": 69,
+    "interpretation": "DESCRIPTIVE_ONLY_BEFORE_D7_2026-12-15; new rows excluded from deltas"
+  },
+  "boundaries": [
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "query×page subset must not be compared as a coverage ratio to property or page dimensions",
+    "locale en is not a country filter; no US-only query×page claim",
+    "observed_main_page and recommended_primary_page are separate fields",
+    "GSC visibility metrics are not qualified inquiries, orders, revenue, or ROI"
+  ]
+}

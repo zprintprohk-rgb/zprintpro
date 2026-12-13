@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "generated_for": "2026-12-13 three-site SEO/AEO/GEO strategy",
+  "queue_status": "PROPOSED_NOT_QUEUED",
+  "source_report": "重要文件/2026-12-13-three-site-money-keyword-ranking-and-next-stage-strategy.md",
+  "gsc_window": "2026-11-14..2026-12-11",
+  "runtime_model": {
+    "execution_lanes": [
+      "ZP-daily-content",
+      "ZP-weekly-meta",
+      "ZP-blog-deepfix",
+      "ZP-k3-review"
+    ],
+    "supervisor": "ZP-cron-watchdog",
+    "official_trigger_layer": "DSH",
+    "windows_tasks": "DISABLED_BY_DESIGN_SINCE_2026-12-09_DO_NOT_REENABLE_IN_PARALLEL",
+    "host_support_is_not_a_sixth_lane": true
+  },
+  "global_constraints": [
+    "All cards are PROPOSED_NOT_QUEUED and approval_gate_satisfied=false until K3 approves the card.",
+    "Do not write these cards into .hermes/logs/strategy-task-queue.json from this strategy task.",
+    "Do not enable Windows ZP tasks while DSH entities are active.",
+    "One lane run produces one bounded deliverable; one page and one primary variable per content batch.",
+    "observed_main_page and recommended_primary_page remain separate fields.",
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO never means zero demand, zero impressions, or deindexation.",
+    "Do not mix property, page, and query×page totals or claim a coverage ratio.",
+    "Do not infer country or US-only behavior from the en locale.",
+    "Do not add GA4, 008, order-data integration, inquiry-rate, conversion-rate, revenue, or ROI tasks.",
+    "Do not change price, MOQ, turnaround, shipping, or unsupported claims before the relevant K3 commercial-truth decision.",
+    "Do not delete a ranking Blog or canonical a Blog to a PDP merely to force transactional routing.",
+    "Do not create doorway pages for query variants or treat FAQ/schema/llms.txt counts as ranking KPIs.",
+    "Producer self-probes are not independent verification; only ZP-k3-review can flip independent online verification.",
+    "Missing decision-grade data windows produce MEASURE, not SCALE/HOLD/FIX/STOP by intuition.",
+    "No ranking, homepage, inquiry, order, or AI-citation outcome is guaranteed."
+  ],
+  "cards": [
+    {
+      "id": "ZP-20261213-P0-001",
+      "priority": "P0",
+      "title": "Reconnect DSH runs to preflight, locks, lane-runs, host finalization, and DSH-aware status",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "host support + ZP-cron-watchdog",
+      "depends_on": [],
+      "baseline": {
+        "lane_runs_total": 176,
+        "dates_without_bus_rows": [
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12"
+        ],
+        "lane_status_stale_at": "2026-12-09 20:22",
+        "evidence": ".hermes/logs/2026-12-12-ZP-k3-review.md"
+      },
+      "single_deliverable": "A DSH run wrapper/finalizer change plus a DSH-aware status reader, verified without a production SEO content change.",
+      "write_scope": [
+        "DSH prompt/wrapper/finalizer configuration owned by host",
+        "scripts/lane-status.mjs",
+        "scripts/cron-watchdog.py",
+        "bounded test fixtures only"
+      ],
+      "steps": [
+        "Before model execution, run lane-preflight.py and create the lane lock and current run-context.",
+        "On every exit, including failure, append the real run result to lane-runs.jsonl and release the lock.",
+        "Run host finalization only on actual changed files; never manufacture a bus row for an unexecuted test.",
+        "Make lane-status and watchdog read DSH last/next delivery in addition to historical Windows evidence.",
+        "Use isolated fixtures for integration tests; do not execute the real production wrapper as a test."
+      ],
+      "acceptance": [
+        "Each real DSH run has matching run-context, lock lifecycle, lane-runs row, wrapper/finalizer log, and dated report.",
+        "Failure and blocked runs also produce truthful bus records.",
+        "lane-status exposes DSH trigger freshness and does not require Windows tasks to be enabled.",
+        "No second scheduler is activated."
+      ],
+      "stop_conditions": [
+        "Any test would trigger a real commit, push, deployment, or customer-visible content change.",
+        "Any duplicate DSH plus Windows execution is detected."
+      ],
+      "retest": "Seven consecutive days of truthful DSH bus records; first review 2026-12-20."
+    },
+    {
+      "id": "ZP-20261213-P0-002",
+      "priority": "P0",
+      "title": "Supply same-day property, page, and query×page GSC datasets with explicit sampling time",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [],
+      "baseline": {
+        "current_query_page": "docs/assets/2026-12-12/gsc-query-page-28d.csv",
+        "generated_at": "2026-12-12T20:19:13+08:00",
+        "sha256": "fd63af8dbdc4610b8de43e88424adc9d41840bfc034c9da48a9d9cc20d5d22f7",
+        "known_issue": "Earlier same-day reports sampled before the evening query×page file existed."
+      },
+      "single_deliverable": "One dated GSC bundle containing property, page, and query×page files plus a machine-readable manifest.",
+      "write_scope": [
+        "docs/assets/<run-date>/",
+        "the lane's own dated report and evidence JSON"
+      ],
+      "steps": [
+        "Record API dimension, requested window, actual data end date, generated_at, row count, clicks, impressions, and SHA-256 for each file.",
+        "If only an older property workbook is available, label its export and data dates rather than calling it current.",
+        "Record early and late samples as separate observations when another lane creates a newer file later that day.",
+        "Recalculate clicks, impressions, CTR, and impression-weighted position independently; never average positions arithmetically."
+      ],
+      "acceptance": [
+        "All available dimensions have explicit windows and hashes.",
+        "The report states which files existed at its own sampling time.",
+        "No coverage percentage is calculated between different dimensions.",
+        "Missing data is labeled with the latest available data date, not silently treated as current."
+      ],
+      "stop_conditions": [
+        "GSC credentials or API responses are invalid; mark INVALID and do not convert the failure into zero rows."
+      ],
+      "retest": "Every daily lane; freshness reviewed by watchdog."
+    },
+    {
+      "id": "ZP-20261213-P0-003",
+      "priority": "P0",
+      "title": "Independently retest the four-hub first-screen answer and PDP-backlink batch at D7",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-k3-review",
+      "depends_on": [
+        "ZP-20261213-P0-002"
+      ],
+      "baseline": {
+        "answer_commit": "87753d70",
+        "backlink_commit": "b2595edd",
+        "deployed_date": "2026-12-08",
+        "d7": "2026-12-15",
+        "same_query_same_page_pairs": 69,
+        "comparison_file": "docs/assets/2026-12-13/hub-experiment-same-query-page-comparison.csv"
+      },
+      "single_deliverable": "An independent D7 verification report for calendars, posters, stickers, and packaging using the same-query/same-page cohort.",
+      "write_scope": [
+        ".hermes/logs/2026-12-15-ZP-k3-review.md",
+        "its independent verification JSON"
+      ],
+      "steps": [
+        "Verify the four live answer blocks and four PDP-to-hub links independently.",
+        "Use only same-query/same-page pairs for descriptive deltas; exclude new rows from delta claims.",
+        "Separate technical verification from GSC direction and record external algorithm windows as context only.",
+        "Do not change a second on-page variable in this verification run."
+      ],
+      "acceptance": [
+        "All four hubs and backlinks have live assertions.",
+        "The 69-pair cohort is reproduced or any change is explained.",
+        "The verdict is MEASURE unless the decision-grade window is sufficient; no causal success claim before D7."
+      ],
+      "stop_conditions": [
+        "The same-day dataset is missing or invalid.",
+        "A concurrent lane changes any of the four hubs during measurement."
+      ],
+      "retest": "D14 on 2026-12-22 and D28 on 2027-01-05, using the same cohort."
+    },
+    {
+      "id": "ZP-20261213-P0-004",
+      "priority": "P0",
+      "title": "Re-audit the residual hygiene items inherited from the last 2026-12-12 lane reports",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [],
+      "baseline": {
+        "status": "AS_OF_LAST_2026-12-12_REPORT_NOT_REVERIFIED_BY_THIS_STRATEGY",
+        "paper_bag_old_moq_contexts": {
+          "zh-hk": 5,
+          "en": 2,
+          "ja": 3
+        },
+        "en_catalog_internal_references": 5,
+        "commercial_truth_blockers": [
+          "D1 posters price conflict",
+          "D2 paper-bags 10 versus 100",
+          "D3 ja unsupported claims"
+        ]
+      },
+      "single_deliverable": "A current-count audit only; no commercial-truth edits and no automatic cleanup.",
+      "write_scope": [
+        "the lane's own audit JSON and dated report"
+      ],
+      "steps": [
+        "Recheck source and live pages with two independent counting methods and valid-response assertions.",
+        "Separate current zero, current nonzero, and invalid response states.",
+        "Map every remaining item to its owner and commercial-truth blocker.",
+        "Do not treat D2 as resolved merely because a file becomes writable."
+      ],
+      "acceptance": [
+        "Current counts are supported by both methods.",
+        "D1/D2/D3 remain explicitly awaiting K3 where unresolved.",
+        "No unverified 'still exists today' statement is carried forward from the old report."
+      ],
+      "stop_conditions": [
+        "Any cleanup would require choosing a price, MOQ, turnaround, or unsupported claim without K3."
+      ],
+      "retest": "After the relevant K3 truth decision and after the bounded cleanup batch."
+    },
+    {
+      "id": "ZP-20261213-P0-005",
+      "priority": "P0",
+      "title": "Remove the five internal editorial references from the en catalog supplier guide if still present",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-blog-deepfix",
+      "depends_on": [
+        "ZP-20261213-P0-004"
+      ],
+      "baseline": {
+        "page": "/en/blog/catalog-printing-china-supplier-guide/",
+        "last_reported_count": 5,
+        "phrases": [
+          "evidence over badge",
+          "issuer and date",
+          "to be calibrated",
+          "print-truth decision"
+        ],
+        "status": "RECHECK_THEN_BOUNDED_CLEANUP"
+      },
+      "single_deliverable": "One en Blog editorial-hygiene cleanup with no title, canonical, URL, schema-count, or commercial-truth changes.",
+      "write_scope": [
+        "the en source entry for catalog-printing-china-supplier-guide only",
+        "required metadata source only if the same leaked phrase is present there",
+        "the lane report and evidence"
+      ],
+      "steps": [
+        "Recount all five references in source and live HTML.",
+        "Rewrite complete sentences so no internal editorial placeholder remains.",
+        "Preserve substantive sourcing and customer-facing meaning; do not replace internal notes with invented evidence.",
+        "Run content, encoding, GSC-leak, and relevant Blog integrity checks."
+      ],
+      "acceptance": [
+        "Source and live internal-reference counts are zero after deployment.",
+        "The page remains HTTP 200 with its existing title and canonical.",
+        "ZP-k3-review independently verifies the result."
+      ],
+      "stop_conditions": [
+        "The audit returns zero already: report ALREADY_DONE and make no content change.",
+        "A required replacement would need a source or business fact that cannot be verified."
+      ],
+      "retest": "Independent live verification after deploy; no ranking verdict attached to this hygiene fix."
+    },
+    {
+      "id": "ZP-20261213-P0-006",
+      "priority": "P0",
+      "title": "Add the three reported missing host finalize allowlist paths without expanding any other write scope",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "host support",
+      "depends_on": [],
+      "baseline": {
+        "last_reported_missing_paths": [
+          "CategoryIndustries.tsx",
+          "CategoryPillarContent.tsx",
+          "QuoteCalculator.tsx"
+        ],
+        "source": "scripts/lane-git-commit.py ALLOWED_PATHS as read on 2026-12-12"
+      },
+      "single_deliverable": "One exact-path allowlist patch with positive and negative path-selection tests.",
+      "write_scope": [
+        "scripts/lane-git-commit.py",
+        "isolated path-selection tests"
+      ],
+      "steps": [
+        "Confirm the three exact repository paths and current allowlist state.",
+        "Add only the exact required paths, not broad directory wildcards.",
+        "Test that the three intended files can be selected and unrelated files remain rejected.",
+        "Do not include a paper-bag or phone-number content change in this host patch."
+      ],
+      "acceptance": [
+        "Exact-path staging succeeds for the three intended files in isolated tests.",
+        "Unrelated paths remain blocked.",
+        "No content or commercial-truth value changes in this card."
+      ],
+      "stop_conditions": [
+        "Any requested path is outside the reviewed scope or requires a wildcard."
+      ],
+      "retest": "On the next real bounded content batch, verify host finalizer file lists without git add -A."
+    },
+    {
+      "id": "ZP-20261213-P0-007",
+      "priority": "P0",
+      "title": "Retest transparent-stickers and design-file-specs on 2026-12-19",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-k3-review",
+      "depends_on": [
+        "ZP-20261213-P0-002"
+      ],
+      "baseline": {
+        "transparent": {
+          "commit": "e83ac325c516006f6369c129a3764cbc100ed4e2",
+          "cloudflare_check_run": "150653182268",
+          "producer_probe": "PASS",
+          "independent_verification": "PENDING"
+        },
+        "design_file_specs": {
+          "commit": "8cf32eaa",
+          "page_baseline": "500 impressions / 0 clicks / position 6.84",
+          "confounder": "meta description and body changed in the same batch"
+        },
+        "d7": "2026-12-19"
+      },
+      "single_deliverable": "One independent verification report covering the two 2026-12-12 experiments without adding another variable.",
+      "write_scope": [
+        ".hermes/logs/2026-12-19-ZP-k3-review.md",
+        "its verification JSON and ledger status update"
+      ],
+      "steps": [
+        "Independently assert the transparent answer block, its visible facts, and WhatsApp fields against current approved truth.",
+        "Verify design-file-specs HTTP 200, new meta/body, parseable JSON-LD, and five visible FAQs.",
+        "Measure direction using the same page/window definitions; keep page and query×page coverage separate.",
+        "Record the design-file-specs snippet-plus-body confounder and do not claim a single-variable result."
+      ],
+      "acceptance": [
+        "Independent online verification is explicitly PASS or FAIL for each page.",
+        "No ranking-success claim is based solely on deployment or schema presence.",
+        "Insufficient GSC windows remain MEASURE."
+      ],
+      "stop_conditions": [
+        "Commercial facts on transparent-stickers are under a new unresolved K3 decision.",
+        "Another content change lands on either page before the measurement."
+      ],
+      "retest": "D14 on 2026-12-26 and D28 on 2027-01-09."
+    },
+    {
+      "id": "ZP-20261213-P1-001",
+      "priority": "P1",
+      "title": "Strengthen the en catalog-printing PDP as the transactional primary page",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [
+        "ZP-20261213-P0-005",
+        "ZP-20261213-P0-007"
+      ],
+      "baseline": {
+        "china_catalog_printing": "127 impressions / 0 clicks / weighted position 19.6789",
+        "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/ at 93 impressions and position 15.54",
+        "pdp": "/en/product/catalog-printing/ at 34 impressions and position 31.00",
+        "recommended_primary_page": "/en/product/catalog-printing/"
+      },
+      "single_deliverable": "One en PDP procurement-information enhancement; the Blog remains live and unchanged except a separately reviewed contextual link if required.",
+      "write_scope": [
+        "the en catalog-printing PDP content source",
+        "one contextual Blog-to-PDP link only if included in the approved single-variable design",
+        "verification artifacts"
+      ],
+      "steps": [
+        "Answer size, page count, paper, binding, quantity, artwork readiness, file checking, proof, production start, delivery destination, and quote fields.",
+        "Use verified ZprintPro capabilities only; do not copy competitor prices, MOQs, promises, or online-checkout assumptions.",
+        "Preserve the existing slug, title/canonical unless a separately approved change is necessary.",
+        "Keep catalog/catalogue and China-first/China-last variants on the same asset cluster."
+      ],
+      "acceptance": [
+        "The PDP independently answers the approved procurement fields.",
+        "No Blog deletion, no Blog-to-PDP canonical, and no new variant pages.",
+        "Local guards, deployment, and independent live verification pass."
+      ],
+      "stop_conditions": [
+        "A required procurement field lacks verified truth.",
+        "The batch expands into title, price, schema, and internal-link changes simultaneously."
+      ],
+      "retest": "D7/D14/D28 for the three catalog queries and their actual pages."
+    },
+    {
+      "id": "ZP-20261213-P1-002",
+      "priority": "P1",
+      "title": "Strengthen the zh-hk rush-printing service page without deleting its stronger Blog",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [
+        "ZP-20261213-P0-003"
+      ],
+      "baseline": {
+        "query": "即日印刷",
+        "query_totals": "35 impressions / 0 clicks / weighted position 12.4831",
+        "observed_main_page": "/zh-hk/blog/rush-printing-hk-guide/ at 29 impressions and position 9.79",
+        "service_page": "/zh-hk/services/rush-printing-delivery/ at 1 impression and position 57",
+        "recommended_primary_page": "/zh-hk/services/rush-printing-delivery/"
+      },
+      "single_deliverable": "One service-page transactional-answer enhancement with precise Blog-to-service routing.",
+      "write_scope": [
+        "the zh-hk rush service page",
+        "one existing Blog contextual link if approved in the same routing-only design",
+        "verification artifacts"
+      ],
+      "steps": [
+        "Clarify eligible products, artwork-ready condition, cutoff/confirmation sequence, production versus delivery, and quote confirmation boundaries.",
+        "Do not invent same-day eligibility or fixed turnaround while commercial truth is unresolved.",
+        "Retain the Blog as the informational answer asset and use a descriptive link to the service page."
+      ],
+      "acceptance": [
+        "Service page is the recommended transactional destination and Blog remains indexable.",
+        "No Blog canonical to the service page and no unsupported fixed-time promise.",
+        "Independent verification passes."
+      ],
+      "stop_conditions": [
+        "Rush cutoff, eligible quantity, or delivery truth requires an unmade K3 decision."
+      ],
+      "retest": "D7/D14/D28 for 即日印刷 and the two existing URLs."
+    },
+    {
+      "id": "ZP-20261213-P1-003",
+      "priority": "P1",
+      "title": "Strengthen the zh-hk certificates PDP while preserving the certificate guide",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [
+        "ZP-20261213-P0-003"
+      ],
+      "baseline": {
+        "query": "證書印刷",
+        "query_totals": "19 impressions / 0 clicks / weighted position 11.3711",
+        "observed_main_page": "/zh-hk/blog/certificate-printing-guide/ at 15 impressions and position 9.07",
+        "pdp": "certificates PDP at 4 impressions and position 20",
+        "recommended_primary_page": "the existing certificates PDP"
+      },
+      "single_deliverable": "One certificates PDP procurement-field enhancement; the material guide remains the informational primary asset.",
+      "write_scope": [
+        "the existing zh-hk certificates PDP source",
+        "verification artifacts"
+      ],
+      "steps": [
+        "Add or reconcile verified size, paper, craft, quantity, artwork, proof, and quote fields.",
+        "Link naturally to the existing material guide where it answers a specification question.",
+        "Keep title, URL, canonical, and commercial values frozen unless separately approved."
+      ],
+      "acceptance": [
+        "PDP procurement fields are complete against approved truth.",
+        "The guide remains live and no forced canonical is added.",
+        "Independent live verification passes."
+      ],
+      "stop_conditions": [
+        "A specification or turnaround statement cannot be verified."
+      ],
+      "retest": "D7/D14/D28 for 證書印刷 and material-information queries separately."
+    },
+    {
+      "id": "ZP-20261213-P1-004",
+      "priority": "P1",
+      "title": "Enhance food-boxes procurement evidence as a standalone single-page batch",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [
+        "ZP-20261213-P0-003",
+        "ZP-20261213-P0-007"
+      ],
+      "baseline": {
+        "food_packaging_printing": "食品包裝印刷 386 impressions / 0 clicks / weighted position 13.8754",
+        "observed_main_page": "/zh-hk/product/food-boxes/ at 205 impressions and position 14.03",
+        "blog_assist": "160 impressions at position 7.63",
+        "recommended_primary_page": "/zh-hk/product/food-boxes/"
+      },
+      "single_deliverable": "One food-boxes PDP evidence/procurement block with no concurrent price, title, or schema overhaul.",
+      "write_scope": [
+        "the existing zh-hk food-boxes PDP source",
+        "verification artifacts"
+      ],
+      "steps": [
+        "Reconcile product use, material, quantity, print surface, dieline/artwork, file check, proof, sample, production start, and delivery fields.",
+        "Add only verified first-party evidence; do not copy competitor MOQ, certifications, or claims.",
+        "Keep the existing Blog as an answer asset with accurate routing."
+      ],
+      "acceptance": [
+        "The new block matches visible content and approved product truth.",
+        "No packaging-category canonical change and no new food-box variant page.",
+        "Deployment and independent live verification pass."
+      ],
+      "stop_conditions": [
+        "Food-contact, certification, material, MOQ, or turnaround claims are not verified."
+      ],
+      "retest": "D7/D14/D28 for 食品包裝印刷 and 食品印刷."
+    },
+    {
+      "id": "ZP-20261213-P1-005",
+      "priority": "P1",
+      "title": "Enhance removable-stickers only after the transparent-stickers experiment is isolated",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-daily-content",
+      "depends_on": [
+        "ZP-20261213-P0-007"
+      ],
+      "baseline": {
+        "query": "可移貼紙",
+        "query_totals": "105 impressions / 0 clicks / weighted position 18.9687",
+        "observed_main_page": "/zh-hk/product/removable-stickers/ at 75 impressions and position 12.57",
+        "secondary_page": "waterproof-stickers at 28 impressions and position 33.57",
+        "recommended_primary_page": "/zh-hk/product/removable-stickers/"
+      },
+      "single_deliverable": "One removable-stickers PDP procurement-answer enhancement, scheduled separately from food-boxes and transparent-stickers.",
+      "write_scope": [
+        "the existing zh-hk removable-stickers PDP source",
+        "verification artifacts"
+      ],
+      "steps": [
+        "Verify adhesive, substrate, indoor/outdoor use, removability boundaries, quantity, artwork, and turnaround truth.",
+        "Explain use cases without implying every removable sticker is waterproof or residue-free in all conditions.",
+        "Keep waterproof-stickers as a separate product intent."
+      ],
+      "acceptance": [
+        "Only removable-stickers changes in this batch.",
+        "No unsupported residue-free, weatherproof, or fixed-turnaround claim.",
+        "Independent verification passes."
+      ],
+      "stop_conditions": [
+        "Material or turnaround truth is unresolved.",
+        "The transparent-stickers experiment has not completed its scheduled independent check."
+      ],
+      "retest": "D7/D14/D28 for 可移貼紙 and 戶外可移貼紙."
+    },
+    {
+      "id": "ZP-20261213-P1-006",
+      "priority": "P1",
+      "title": "Consolidate overlapping specification answers into existing authoritative guides",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-blog-deepfix",
+      "depends_on": [
+        "ZP-20261213-P0-005"
+      ],
+      "baseline": {
+        "paper_bag_thickness_guide": "94 impressions / position 15.2443 across three en answer assets",
+        "paper_bag_print_file_requirements": "59 impressions / position 13.8646 across two en Blogs",
+        "calendar_sizes": "66 impressions / position 32.1336 across two en guides",
+        "interpretation": "Information intent stays on answer assets; duplication must be audited before any redirect or canonical."
+      },
+      "single_deliverable": "Per lane run, one duplication audit and one existing-guide consolidation; do not process all clusters in one run.",
+      "write_scope": [
+        "one selected existing guide and only directly overlapping source entries approved by the audit",
+        "cluster routing evidence and verification artifacts"
+      ],
+      "steps": [
+        "Inventory overlapping headings, tables, FAQs, links, and visible queries before selecting the authoritative guide.",
+        "Merge unique useful evidence into the selected existing guide and preserve accurate links from related pages.",
+        "Do not canonicalize or redirect until intent overlap and replacement coverage are demonstrated.",
+        "Do not create new pages for spelling or question variants."
+      ],
+      "acceptance": [
+        "One authoritative answer asset is explicitly selected with evidence.",
+        "No unique procurement information is lost.",
+        "No unreviewed canonical, redirect, or batch deletion occurs."
+      ],
+      "stop_conditions": [
+        "The candidate pages serve different intents and should remain separate.",
+        "The audit cannot prove full replacement coverage."
+      ],
+      "retest": "D7/D14/D28 per selected query and per affected URL."
+    },
+    {
+      "id": "ZP-20261213-P1-007",
+      "priority": "P1",
+      "title": "Institutionalize fixed same-query/same-page D7, D14, and D28 decisions",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-weekly-meta",
+      "depends_on": [
+        "ZP-20261213-P0-002"
+      ],
+      "baseline": {
+        "current_comparison_pairs": 69,
+        "current_interpretation": "DESCRIPTIVE_ONLY_BEFORE_D7_2026-12-15",
+        "current_query_page_rows": 2933,
+        "selected_map_weighted_position_le_10": {
+          "zh-hk": 24,
+          "en": 9,
+          "ja": 1
+        }
+      },
+      "single_deliverable": "One weekly decision table using stable cohort definitions, fixed data windows, and recorded confounders.",
+      "write_scope": [
+        "the weekly dated report and machine-readable decision JSON/CSV"
+      ],
+      "steps": [
+        "Freeze query membership, page membership, locale, data window, and aggregation method for each experiment.",
+        "Recalculate impression-weighted position and CTR from raw clicks/impressions.",
+        "Record title/meta/body/link/schema confounders and external update windows without inferring causality.",
+        "Output SCALE/HOLD/FIX/STOP only when the decision-grade window is adequate; otherwise output MEASURE."
+      ],
+      "acceptance": [
+        "No new-row impression growth is mislabeled as same-cohort growth.",
+        "No selected-map homepage count is presented as a sitewide total.",
+        "Every decision links to its source cohort and deployment/verification evidence."
+      ],
+      "stop_conditions": [
+        "Input data is stale, invalid, or dimensionally incompatible.",
+        "A concurrent change prevents meaningful interpretation."
+      ],
+      "retest": "Every weekly lane."
+    },
+    {
+      "id": "ZP-20261213-P1-008",
+      "priority": "P1",
+      "title": "Make watchdog reconcile scheduler, bus, wrapper/finalizer, and same-day report evidence",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-cron-watchdog",
+      "depends_on": [
+        "ZP-20261213-P0-001"
+      ],
+      "baseline": {
+        "known_delay": "2026-12-12 ZP-k3-review scheduled 12:05, delivered 14:21, delay 2h16m12s",
+        "known_false_positive_risk": "A dated report can exist while preflight, lock, bus, and host finalization are absent.",
+        "known_false_negative_risk": "Windows tasks are disabled by design and must not be reported as an outage."
+      },
+      "single_deliverable": "One DSH-aware four-way reconciliation and alerting pass with explicit delay and missing-evidence classifications.",
+      "write_scope": [
+        "watchdog report/alerts and its owned monitoring code after P0-001"
+      ],
+      "steps": [
+        "Reconcile DSH schedule/delivery, lane-runs, wrapper/finalizer logs, and same-day reports.",
+        "Classify CONTENT_DELIVERED_BUT_BUS_PARTIAL separately from NO_RUN and FAILED.",
+        "Alert on stale run-context, missing lock lifecycle, delayed delivery, and missing independent verification.",
+        "Never append synthetic historical bus rows to make the board look complete."
+      ],
+      "acceptance": [
+        "Each lane's verdict matches all available evidence sources.",
+        "Windows Disabled is not itself alerted as a failure.",
+        "A report-only run cannot be labeled a complete natural run."
+      ],
+      "stop_conditions": [
+        "Monitoring code would modify business content or rewrite historical execution evidence."
+      ],
+      "retest": "Every watchdog run; weekly review of false positives and false negatives."
+    },
+    {
+      "id": "ZP-20261213-P1-009",
+      "priority": "P1",
+      "title": "Keep ja in protective observation until commercial truth and language trust are cleared",
+      "queue_status": "PROPOSED_NOT_QUEUED",
+      "approval_gate_satisfied": false,
+      "owner_lane": "ZP-k3-review + ZP-daily-content",
+      "depends_on": [
+        "ZP-20261213-P0-004"
+      ],
+      "baseline": {
+        "ja_query_page_subset": "498 rows / 473 queries / 74 pages / 3 clicks / 2,848 impressions / weighted position 31.4117",
+        "教材_印刷製本": "81 impressions / 0 clicks / weighted position 39.6573; PDP 53 at 53.08, Blog 28 at 14.25",
+        "教材_テキスト印刷": "70 impressions / 0 clicks / weighted position 47.84",
+        "中綴じ_冊子印刷": "28 impressions / 0 clicks / weighted position 59.96",
+        "template_fix": "cccf745b deployed; three URLs independently checked with zero {PRODUCT_NAME} remains"
+      },
+      "single_deliverable": "One ja trust-and-truth blocker audit; no volume publishing or mechanical translation batch.",
+      "write_scope": [
+        "the current ja audit report and blocker list only"
+      ],
+      "steps": [
+        "Verify current price, MOQ, turnaround, delivery, unsupported claims, and residual template/language issues.",
+        "Separate the completed template-variable fix from unresolved commercial truth.",
+        "Map 教材 and 中綴じ queries to existing PDP/Blog assets without creating variant pages.",
+        "Keep D3 as a K3 decision where unresolved."
+      ],
+      "acceptance": [
+        "Current blockers are independently evidenced.",
+        "No claim that the template fix improved rankings.",
+        "No new ja content volume is proposed before truth clearance."
+      ],
+      "stop_conditions": [
+        "D3 or any price/turnaround/delivery truth remains unresolved; audit only."
+      ],
+      "retest": "After K3 D3 and the subsequent bounded trust-fix batch."
+    }
+  ]
+}

@@ -242,6 +242,49 @@ def check_external_deps():
     return alerts
 
 
+def check_dsh_leg(status):
+    """DSH 触发腿对账 (2026-12-13 P1-008)。
+
+    lane-status 已把 DSH store 读成第一等触发层 (trigger_layers.dsh) 并给出每条车道
+    dsh 段与 bus_gaps。这里只把「DSH 今天真的投递了, 但总线上没有今天的行」翻译成告警 ——
+    这正是 12-10…12-12 的诊断盲区: 报告存在被当成轮次成功, 或反过来被判成 MISSING。
+    """
+    alerts = []
+    layers = (status or {}).get("trigger_layers") or {}
+    dsh = layers.get("dsh") or {}
+    print(f"[watchdog] 触发层: DSH={dsh.get('status')} active_lanes={dsh.get('active_lanes')} "
+          f"| Windows={layers.get('windows', {}).get('status')}")
+    if dsh.get("status") not in ("OK", None):
+        alerts.append(f"- **DSH 触发层不可读**: status={dsh.get('status')} file={dsh.get('file')} "
+                      f"note={dsh.get('note')} -> 触发层真伪无法判定, 需人工确认 DSH store 是否被移动/加密")
+    today = time.strftime("%Y-%m-%d")
+    for lane in (status or {}).get("lanes", []):
+        d = lane.get("dsh") or {}
+        task = lane.get("task")
+        if not d or d.get("status") != "active":
+            continue
+        if d.get("last_delivered_at_utc"):
+            try:
+                delivered_day = datetime.datetime.fromisoformat(
+                    d["last_delivered_at_utc"].replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d")
+            except ValueError:
+                delivered_day = None
+            if delivered_day == today and not any(g == today for g in (lane.get("bus_gaps") or [])):
+                day_rows = [x for x in (lane.get("days") or []) if x.get("day") == today]
+                has_bus = bool(day_rows and day_rows[-1].get("status") not in ("PENDING", "MISSING"))
+                if not has_bus:
+                    alerts.append(f"- **DSH 今日已投递但总线无行**: `{task}` delivered "
+                                  f"{d.get('last_delivered_at_utc')} (delay {d.get('last_delay_minutes')} min) "
+                                  f"-> 车道必须跑 `python scripts/dsh-lane-bus.py start/finish`; "
+                                  f"报告存在不等于证据链完整")
+        delay = d.get("last_delay_minutes")
+        if isinstance(delay, int) and delay >= 30:
+            alerts.append(f"- **DSH 投递延迟**: `{task}` 晚 {delay} min "
+                          f"(scheduled {d.get('last_scheduled_at_utc')}, delivered {d.get('last_delivered_at_utc')}) "
+                          f"-> 只记录延迟事实, 不得用当日有报告掩盖")
+    return alerts
+
+
 def write_exec_line(status_txt, detail):
     rep = os.path.join(LOGS, "cron-execution-report.md")
     ts = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
@@ -286,7 +329,11 @@ def main():
             last = (l.get("days") or [None])[-1]
             v = last.get("status") if last else "UNKNOWN"
             rep = (last or {}).get("report")
-            rows.append(f"  [{(v if v in ('OK',) else 'FAIL'):<8}] {l.get('task')}: "
+            # 四类必须分开显示: OK / PARTIAL / BUS_PARTIAL (交付真实但证据链断) / FAIL
+            tag = {"OK": "OK", "NO_OP": "NO_OP", "PARTIAL": "PARTIAL",
+                   "CONTENT_DELIVERED_BUT_BUS_PARTIAL": "BUS_PARTIAL",
+                   "PENDING": "PEND", "RUNNING": "RUN", "MISSING": "MISSING"}.get(v, "FAIL")
+            rows.append(f"  [{tag:<11}] {l.get('task')}: "
                         f"{last.get('day') if last else '-'} {v} "
                         f"report={os.path.basename(rep) if rep else 'NONE'}")
         for r in rows:
@@ -298,6 +345,7 @@ def main():
         ) or "—"
         for p in status.get("problems", []):
             alerts.append(f"- **车道结果异常**: {p} -> 见 `.hermes/logs/lane-status.md` 逐 lane 明细")
+        alerts.extend(check_dsh_leg(status))
 
         board, board_err = run_coordination_board()
         if board_err:

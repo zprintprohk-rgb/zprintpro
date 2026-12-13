@@ -56,6 +56,11 @@ ALLOWED_PATHS = [
     "src/data/products-content.ts",
     "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
     "src/components/category/CategorySidebar.tsx",
+    # 2026-12-13 ZP-20261213-P0-006: 三条**精确路径**补丁 (上一份 12-12 车道报告实测被挡)。
+    # 只加文件全路径, 不加目录通配 —— 防止把同目录未审改动手滑带进 lane commit。
+    "src/components/category/CategoryIndustries.tsx",
+    "src/components/CategoryPillarContent.tsx",
+    "src/components/quote/QuoteCalculator.tsx",
     "src/components/home/HotProducts.tsx",
     "src/components/WhatsAppFloat.tsx",
     "src/app/[locale]/payment-methods/page.tsx",
@@ -87,18 +92,89 @@ def run(args, cwd=MAIN_REPO, check=True):
     return r
 
 
+def select_allowed_paths(changed, allowed_paths=None, verbose=True):
+    """Pure path-selection decision (no git, no filesystem) — testable in isolation.
+
+    2026-12-13 ZP-20261213-P0-006: extracted from main() so the allowlist can be
+    verified with `--self-test` (positive paths selected, unrelated paths rejected)
+    without touching a real repository or running a lane.
+
+    Matching rule (hardened 2026-12-13): an entry ending in "/" is a directory
+    prefix; every other entry is an EXACT file path. The old
+    `startswith(file_entry)` form let `X.tsx.bak` / `X.tsx.orig` ride in on an
+    allowlisted `X.tsx`, which is exactly the class of smuggled sibling file the
+    allowlist exists to stop.
+    """
+    allowed_paths = list(ALLOWED_PATHS if allowed_paths is None else allowed_paths)
+    allowed = []
+    for p in changed:
+        norm = p.replace("\\", "/")
+        if any(norm == x or norm.startswith(x) for x in RUNTIME_ONLY_PATHS):
+            continue
+        if any(norm.startswith(e) if e.endswith("/") else norm == e for e in allowed_paths):
+            allowed.append(norm)
+        elif verbose:
+            print(f"[lane-git] 跳过白名单外改动: {p}")
+    return allowed
+
+
+def self_test() -> int:
+    """Isolated positive/negative tests for the exact-path allowlist (no git calls)."""
+    positives = [
+        "src/components/category/CategoryIndustries.tsx",
+        "src/components/CategoryPillarContent.tsx",
+        "src/components/quote/QuoteCalculator.tsx",
+    ]
+    negatives = [
+        "src/components/category/CategorySidebar.redesign.tsx",
+        "src/components/category/CategoryIndustries.tsx.bak",
+        "src/components/CategoryPillarContentExtra.tsx",
+        "src/components/quote/QuoteCalculatorLegacy.tsx",
+        "next.config.js",
+        "wrangler.toml",
+        "middleware.ts",
+        "src/app/[locale]/layout.tsx",
+    ]
+    runtime_only = [
+        ".hermes/logs/lane-runs.jsonl",
+        ".hermes/logs/lane-status.json",
+        ".hermes/logs/run-context-ZP-daily-content.json",
+        ".hermes/logs/cron-ZP-daily-content.log",
+    ]
+    selected = select_allowed_paths(positives + negatives + runtime_only, verbose=False)
+    missing = [p for p in positives if p not in selected]
+    leaked = [p for p in negatives + runtime_only if p in selected]
+    ok = not missing and not leaked
+    print(f"[self-test] positives selected {len(positives) - len(missing)}/{len(positives)}")
+    print(f"[self-test] negatives rejected {len(negatives) - len([p for p in negatives if p in selected])}/{len(negatives)}")
+    print(f"[self-test] runtime-only skipped {len(runtime_only) - len([p for p in runtime_only if p in selected])}/{len(runtime_only)}")
+    if missing:
+        print(f"[self-test] FAIL missing: {missing}")
+    if leaked:
+        print(f"[self-test] FAIL leaked: {leaked}")
+    print("[self-test] PASS" if ok else "[self-test] FAIL")
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lane", required=True, help="lane name, e.g. ZP-daily-content")
+    ap.add_argument("--lane", help="lane name, e.g. ZP-daily-content")
     ap.add_argument("--repo", default=MAIN_REPO)
-    ap.add_argument("--dsh-exit", required=True, type=int,
+    ap.add_argument("--dsh-exit", type=int,
                     help="real dsh process exit code; nonzero forbids every commit/push")
     ap.add_argument("--day", help="TEST FIXTURES ONLY: YYYY-MM-DD report ownership date")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--self-test", action="store_true",
+                    help="isolated allowlist positive/negative test; touches no git state")
     ap.add_argument("--include-matrix", action="store_true",
                     help="仅 gsc-feedback lane 使用: 允许提交 .hermes/industry-keyword-matrix.json "
                          "(K3 拍板该文件由 gsc-feedback cron 单独提交)")
     args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
+    if not args.lane or args.dsh_exit is None:
+        ap.error("--lane and --dsh-exit are required unless --self-test is used")
 
     repo = os.path.abspath(args.repo)
     day = args.day or time.strftime("%Y-%m-%d")
@@ -155,15 +231,7 @@ def main():
     allowed_paths = list(ALLOWED_PATHS)
     if args.include_matrix:
         allowed_paths.append(".hermes/industry-keyword-matrix.json")
-    allowed = []
-    for p in changed:
-        norm = p.replace("\\", "/")
-        if any(norm == x or norm.startswith(x) for x in RUNTIME_ONLY_PATHS):
-            continue
-        if any(norm.startswith(prefix) or norm == prefix for prefix in allowed_paths):
-            allowed.append(norm)
-        else:
-            print(f"[lane-git] 跳过白名单外改动: {p}")
+    allowed = select_allowed_paths(changed, allowed_paths)
 
     if not allowed:
         print(f"[lane-git] {args.lane}: 无可提交改动; 当日报告有效, 写 {report_verdict} 总线")

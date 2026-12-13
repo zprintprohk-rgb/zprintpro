@@ -1,0 +1,17 @@
+﻿locale,category,data_status,visible_queries,clicks,impressions,weighted_position,top_money_query,top_informational_query,observed_or_recommended_primary_page,next_action
+en,paper-bags,OBSERVED_QUERY_PAGE_ROWS,48,0.0,535.0,18.4896,fsc certified paper bag supplier,paper bag thickness guide,/en/product/eco-paper-bags/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,flyers,OBSERVED_QUERY_PAGE_ROWS,75,0.0,197.0,32.7928,double sided flyer printing,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/double-sided-flyers/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,stickers,OBSERVED_QUERY_PAGE_ROWS,79,1.0,248.0,24.5684,small batch stickers,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/small-batch-stickers/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,packaging,OBSERVED_QUERY_PAGE_ROWS,14,0.0,18.0,11.3889,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/packaging/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,posters,OBSERVED_QUERY_PAGE_ROWS,93,0.0,434.0,35.5848,a2 poster printing,a2 size poster,/en/product/a2-posters/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,banners,OBSERVED_QUERY_PAGE_ROWS,8,0.0,18.0,23.6117,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/banners/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,books,OBSERVED_QUERY_PAGE_ROWS,274,0.0,1673.0,49.9773,china catalog printing,competitive price c2s education books printing,/en/product/catalog-printing/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,menus,OBSERVED_QUERY_PAGE_ROWS,18,0.0,57.0,42.8242,hardcover menu printing,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/hardcover-menus/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,envelopes,OBSERVED_QUERY_PAGE_ROWS,14,0.0,19.0,42.6837,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/envelopes/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,calendars,OBSERVED_QUERY_PAGE_ROWS,90,0.0,455.0,34.6876,bulk desk calendars,calendar sizes,/en/product/desk-calendars/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,red-packets,OBSERVED_QUERY_PAGE_ROWS,6,0.0,15.0,5.8667,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,red packet design 2027,/en/blog/cny-2027-red-packet-printing-guide/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,educational,OBSERVED_QUERY_PAGE_ROWS,45,0.0,362.0,47.4496,exercise book printing,cartridge softcover school textbook printing price,/en/product/exercise-books/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,greeting-cards,OBSERVED_QUERY_PAGE_ROWS,2,0.0,2.0,44.5,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/greeting-cards/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,wedding-invitations,OBSERVED_QUERY_PAGE_ROWS,2,0.0,14.0,49.285,wedding invitations hong kong supplier,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/wedding-invitations/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,place-cards,NO_VISIBLE_QUERY_ROW_NOT_ZERO,0,,,,NO_VISIBLE_QUERY_ROW_NOT_ZERO,NO_VISIBLE_QUERY_ROW_NOT_ZERO,/en/category/place-cards/,不得把缺行当零需求；先核实现有类目覆盖与真实搜索需求，不批量造门户型页面。
+en,japan-doujin,OBSERVED_QUERY_PAGE_ROWS,7,1.0,109.0,11.4245,doujinshi printing,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/doujinshi-printing/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。

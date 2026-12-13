@@ -1,0 +1,150 @@
+{
+  "task": "ZP-20261213-P0-004",
+  "kind": "read-only residual audit (paper-bag old-MOQ contexts + allowlist verification)",
+  "generated_at": "2026-12-13T08:23:11+08:00",
+  "repo": "F:/zprintpro-nextjs",
+  "branch": "main",
+  "head_commit_seen_at_start": "5fc3cba6",
+  "unit_of_count": "one occurrence: a customer-visible string where a paper-bag product (kraft/white-card/gift/eco/handle/large bags, 紙袋/クラフト紙袋/ギフトバッグ) is the subject of an MOQ statement whose lower bound is 100 (incl. ranges '100-500' and headings/CTAs/table MOQ cells). Excluded: '100%', '100g/100gsm', '100 國家/countries', '100 swatches', price-tier column labels ('100 張'/'100 pcs' as a price column without MOQ wording), comparison sentences ('cheaper than 100-piece runs'), test-run advice ('100-piece test'), and 100 attached to a non-bag product.",
+  "summary": {
+    "totals_strict_by_locale": { "zh-hk": 10, "en": 38, "ja": 16 },
+    "totals_borderline_by_locale": { "zh-hk": 1, "en": 2, "ja": 0 },
+    "method_a_total": 64,
+    "method_b_total": 64,
+    "agree": true,
+    "method_b_raw_candidates_before_adjudication": 48,
+    "adjudication_note": "Method B's sentence splitter cut HTML table cells apart, so bag name and MOQ cell ('100-500') landed in different fragments and 16 table/heading/CTA occurrences were missed at the raw stage; after cell/heading-aware re-read both methods converge on 64. This is a measurement-definition artifact, not a content difference (AGENTS.md §0.23.2 gate 1).",
+    "claim_1212_recount": { "claimed": { "zh-hk": 5, "en": 2, "ja": 3, "stated_total": 8, "arithmetic_sum": 10 }, "recount": { "zh-hk": 10, "en": 38, "ja": 16, "total": 64 }, "reproducible": false },
+    "live_findings": {
+      "urls_checked": 6,
+      "http_200": 6,
+      "invalid_response": 0,
+      "occurrences_found_total": 11,
+      "per_url": {
+        "https://zprintpro.com/zh-hk/category/paper-bags/": { "http": 200, "valid": true, "occurrences": 2 },
+        "https://zprintpro.com/en/category/paper-bags/": { "http": 200, "valid": true, "occurrences": 0, "note": "returned text truncated at 'In' before the Industries block; 0 is NOT a zero-result finding" },
+        "https://zprintpro.com/ja/category/paper-bags/": { "http": 200, "valid": true, "occurrences": 2 },
+        "https://zprintpro.com/zh-hk/product/kraft-paper-bags/": { "http": 200, "valid": true, "occurrences": 0 },
+        "https://zprintpro.com/en/product/kraft-paper-bags/": { "http": 200, "valid": true, "occurrences": 7 },
+        "https://zprintpro.com/ja/product/kraft-paper-bags/": { "http": 200, "valid": true, "occurrences": 0, "note": "two '100 個・100 枚以上のご注文で全国配送' = free-shipping threshold, not MOQ" }
+      }
+    },
+    "allowlist_verdict": "ALL_THREE_SELECTED_TODAY",
+    "catalog_article_claim": "VERIFIED_5_EDITORIAL_INTERNAL_LINKS"
+  },
+  "items": [
+    {"id":"C01","locale":"zh-hk","scope":"component","file":"src/components/category/CategoryIndustries.tsx","line":180,"text":"100 個起 · FSC 認證","owner":"category-ui","blocker":"D2"},
+    {"id":"C02","locale":"zh-hk","scope":"component","file":"src/components/category/CategoryIndustries.tsx","line":198,"text":"100 個起 · 多色可選","owner":"category-ui","blocker":"D2"},
+    {"id":"C03","locale":"zh-hk","scope":"component","file":"src/components/CategoryPillarContent.tsx","line":139,"text":"100 張起印・無開版費（非 sticker 分類一律渲染）","owner":"category-ui","blocker":"D2"},
+    {"id":"C04","locale":"en","scope":"component","file":"src/components/category/CategoryIndustries.tsx","line":181,"text":"From 100 · FSC-certified","owner":"category-ui","blocker":"D2"},
+    {"id":"C05","locale":"en","scope":"component","file":"src/components/category/CategoryIndustries.tsx","line":199,"text":"From 100 · multiple colors","owner":"category-ui","blocker":"D2"},
+    {"id":"C06","locale":"en","scope":"component","file":"src/components/CategoryPillarContent.tsx","line":139,"text":"From 100 pcs · No setup fees（非 sticker 分類一律渲染）","owner":"category-ui","blocker":"D2"},
+    {"id":"C07","locale":"ja","scope":"component","file":"src/components/category/CategoryIndustries.tsx","line":182,"text":"100枚から・FSC認証","owner":"category-ui","blocker":"D2"},
+    {"id":"C08","locale":"ja","scope":"component","file":"src/components/category/CategoryIndustries.tsx","line":200,"text":"100枚から・マルチカラー","owner":"category-ui","blocker":"D2"},
+    {"id":"C09","locale":"ja","scope":"component","file":"src/components/CategoryPillarContent.tsx","line":139,"text":"100枚から・版代ゼロ（非 sticker 分類一律渲染）","owner":"category-ui","blocker":"D2"},
+
+    {"id":"P01","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":2985,"text":"100-bag MOQ, 5-7 day standard production, FSC-certified.（kraft-paper-bags / longDescriptionEn）","owner":"sku-data","blocker":"D2"},
+    {"id":"P02","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3035,"text":"our 100-bag MOQ and 5-7 day production（kraft-paper-bags / longDescriptionEn 同串第 2 处）","owner":"sku-data","blocker":"D2"},
+    {"id":"P03","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3309,"text":"100-bag MOQ, 5-7 day standard production（gift-bags）","owner":"sku-data","blocker":"D2"},
+    {"id":"P04","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3359,"text":"our 100-bag MOQ with 5-7 day production（gift-bags 同串第 2 处）","owner":"sku-data","blocker":"D2"},
+    {"id":"P05","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3574,"text":"100-bag MOQ, 5-7 day standard production, carbon-neutral（eco-paper-bags）","owner":"sku-data","blocker":"D2"},
+    {"id":"P06","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3624,"text":"our 100-bag MOQ lets small brands test eco packaging（eco-paper-bags 同串第 2 处）","owner":"sku-data","blocker":"D2"},
+    {"id":"P07","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3815,"text":"100-bag MOQ, 3-5 day production rush available（handle-bags）","owner":"sku-data","blocker":"D2"},
+    {"id":"P08","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":3865,"text":"our 100-bag MOQ with 3-5 day rush（handle-bags 同串第 2 处）","owner":"sku-data","blocker":"D2"},
+    {"id":"P09","locale":"en","scope":"sku-long-description","file":"src/data/products-content.ts","line":4056,"text":"100-bag MOQ, 7-10 day standard production（large-bags）","owner":"sku-data","blocker":"D2"},
+    {"id":"P10","locale":"ja","scope":"sku-long-description","file":"src/data/products-content.ts","line":3643,"text":"100 枚からご注文可能、5-7 営業日で標準製作（eco-paper-bags）","owner":"sku-data","blocker":"D2"},
+    {"id":"P11","locale":"ja","scope":"sku-long-description","file":"src/data/products-content.ts","line":3884,"text":"100 枚からご注文可能、3-5 営業日特急製作対応（handle-bags）","owner":"sku-data","blocker":"D2"},
+    {"id":"P12","locale":"ja","scope":"sku-long-description","file":"src/data/products-content.ts","line":4125,"text":"100 枚からご注文可能、7-10 営業日で標準製作（large-bags）","owner":"sku-data","blocker":"D2"},
+
+    {"id":"S01","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":333,"text":"Pricing is transparent: 100-piece minimum（kraft-paper-bags.en.body）","owner":"sku-data","blocker":"D2"},
+    {"id":"S02","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":369,"text":"Pricing is transparent: 100-piece minimum（white-card-bags.en.body）","owner":"sku-data","blocker":"D2"},
+    {"id":"S03","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":402,"text":"100-MOQ | Free Design | 10 MOQ（gift-bags.en.description，同串自相矛盾）","owner":"sku-data","blocker":"D2"},
+    {"id":"S04","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":405,"text":"Pricing is transparent: 100-piece minimum（gift-bags.en.body）","owner":"sku-data","blocker":"D2"},
+    {"id":"S05","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":441,"text":"100-piece minimum from US$1.84 per bag（eco-paper-bags.en.body；title/desc 仍写 10 MOQ）","owner":"sku-data","blocker":"D2"},
+    {"id":"S06","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":474,"text":"100-MOQ | Free Design | 10 MOQ（handle-bags.en.description，同串自相矛盾）","owner":"sku-data","blocker":"D2"},
+    {"id":"S07","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":477,"text":"Pricing is transparent: 100-piece minimum（handle-bags.en.body）","owner":"sku-data","blocker":"D2"},
+    {"id":"S08","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":510,"text":"100-MOQ. Free US shipping over $100 ... | Free Design | 10 MOQ（large-bags.en.description，同串自相矛盾）","owner":"sku-data","blocker":"D2"},
+    {"id":"S09","locale":"en","scope":"sku-seo","file":"src/data/sku-seo-data.ts","line":513,"text":"Pricing is transparent: 100-piece minimum（large-bags.en.body）","owner":"sku-data","blocker":"D2"},
+
+    {"id":"F01","locale":"en","scope":"product-faq","file":"src/data/product-faqs.ts","line":479,"text":"ZprintPro offers custom paper bag printing from 100 units minimum.（zh-hk:478 与 ja:480 均为 10 個）","owner":"category-content","blocker":"D2"},
+    {"id":"F02","locale":"en","scope":"product-faq","file":"src/data/product-faqs.ts","line":1627,"text":"Gift bags start at 100 MOQ, HK$10-20 per piece（zh-hk:1626 与 ja:1628 均为 10 個）","owner":"category-content","blocker":"D2"},
+    {"id":"G01","locale":"en","scope":"category-seo","file":"src/data/category-seo-content.ts","line":283,"text":"kraft paper bags 100 pcs (HK$3-8), white card bags 100 pcs (HK$5-12), gift bags 100 pcs (HK$10-20)","owner":"category-content","blocker":"D2"},
+
+    {"id":"B01","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":124,"text":"起印量同預算：100 個起，點樣慳得更多（H2；同文正文「紙袋全部 10 個起印」）","owner":"content","blocker":"D2"},
+    {"id":"B02","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":124,"text":"啡色牛皮紙手提袋（扭繩手挽）… 起訂量 100-500（paper-bag-printing-guide 价格表）","owner":"content","blocker":"D2"},
+    {"id":"B03","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":124,"text":"白色牛皮紙手提袋（扭繩手挽）… 起訂量 100-500（同表）","owner":"content","blocker":"D2"},
+    {"id":"B04","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":124,"text":"牛皮紙袋產品頁 — 100 張起印牛皮紙購物袋","owner":"content","blocker":"D2"},
+    {"id":"B05","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":124,"text":"免費刀模模板，100 張起印，DHL 全球 2-4 日送達","owner":"content","blocker":"D2"},
+    {"id":"B06","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":690,"text":"24 個 SKU 起印量係 100——紙袋、書刊同單張類（hong-kong-printing-cost-baseline-2026）","owner":"content","blocker":"D2"},
+    {"id":"B07","locale":"zh-hk","scope":"blog","file":"src/data/blog-data/zh-hk.json","line":690,"text":"kraft-paper-bags 與 eco-paper-bags 同為起訂量 100 時每個 HK$3–8","owner":"content","blocker":"D2"},
+
+    {"id":"B08","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"No Minimum / 100 MOQ — Small business friendly","owner":"content","blocker":"D2"},
+    {"id":"B09","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"ZprintPro standard styles start at 100 pieces for small-batch logo customization","owner":"content","blocker":"D2"},
+    {"id":"B10","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"Brown kraft shopping bag (twisted handle) … 100-500","owner":"content","blocker":"D2"},
+    {"id":"B11","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"White kraft bag (twisted handle) … 100-500","owner":"content","blocker":"D2"},
+    {"id":"B12","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"lands at US$1.84/pc at 100-piece MOQ","owner":"content","blocker":"D2"},
+    {"id":"B13","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"order 100-piece MOQ kraft shopping bags with twisted or flat handles","owner":"content","blocker":"D2"},
+    {"id":"B14","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":104,"text":"Free dieline template, 100-piece MOQ, DHL Express 2-4 day delivery worldwide","owner":"content","blocker":"D2"},
+    {"id":"B15","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":281,"text":"FSC-certified kraft and white card gift bags at 100 MOQ（finance-summit-gift-bag）","owner":"content","blocker":"D2"},
+    {"id":"B16","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":281,"text":"magnetic-closure gift bags at 100 MOQ, free design mockup（同文第 2 处）","owner":"content","blocker":"D2"},
+    {"id":"B17","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":487,"text":"paper bags with 100-MOQ to hand out posters at trade shows（poster-printing-price-guide）","owner":"content","blocker":"D2"},
+    {"id":"B18","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":541,"text":"Paper bags 100 MOQ: rush $0.04/pc（rush-printing-hk-guide）","owner":"content","blocker":"D2"},
+    {"id":"B19","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":541,"text":"paper bag 100 MOQ standard $0.40/pc（同文第 2 处）","owner":"content","blocker":"D2"},
+    {"id":"B20","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":623,"text":"PB-003 Gift Bag (gold + kraft 300gsm, 100 MOQ HK$2-5/pc)（foil-stamping-3-applications-2026）","owner":"content","blocker":"D2"},
+    {"id":"B21","locale":"en","scope":"blog","file":"src/data/blog-data/en.json","line":672,"text":"24 SKUs use a 100-piece minimum — the standard batch for paper bags（cost-baseline-2026）","owner":"content","blocker":"D2"},
+
+    {"id":"B22","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":112,"text":"茶色クラフト手提げ袋（捻り手提げ）… 100-500（paper-bag-printing-guide 価格表）","owner":"content","blocker":"D2"},
+    {"id":"B23","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":112,"text":"白クラフト手提げ袋（捻り手提げ）… 100-500（同表）","owner":"content","blocker":"D2"},
+    {"id":"B24","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":112,"text":"100 枚 MOQ クラフト手提げ袋（製品ページ導線）","owner":"content","blocker":"D2"},
+    {"id":"B25","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":112,"text":"無料ダイラインテンプレート、100 枚 MOQ","owner":"content","blocker":"D2"},
+    {"id":"B26","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":281,"text":"ギフトバッグを、100 個から小ロット対応（finance-summit）","owner":"content","blocker":"D2"},
+    {"id":"B27","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":281,"text":"ギフトバッグを 100 個から対応（同文第 2 处）","owner":"content","blocker":"D2"},
+    {"id":"B28","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":498,"text":"紙袋カテゴリー（引出物袋 100 枚から）（wedding-invitation-pricing-guide）","owner":"content","blocker":"D2"},
+    {"id":"B29","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":624,"text":"PB-003 ギフトバッグ (金箔 + クラフト紙 300gsm、100 個〜 HK$2-5/個)（foil-stamping-3-applications-2026）","owner":"content","blocker":"D2"},
+    {"id":"B30","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":673,"text":"24 SKU が最小ロット 100 個——紙袋・書籍・チラシ系（cost-baseline-2026）","owner":"content","blocker":"D2"},
+    {"id":"B31","locale":"ja","scope":"blog","file":"src/data/blog-data/ja.json","line":673,"text":"kraft-paper-bags と eco-paper-bags はともに MOQ 100 で 1袋 HK$3–8","owner":"content","blocker":"D2"}
+  ],
+  "borderline_items": [
+    {"id":"X01","locale":"zh-hk","file":"src/data/category-seo-content.ts","line":198,"text":"食品紙盒、食品紙袋…如你需要紙質食品包裝方案，100 個起印（食品包裝類目 FAQ，主語是「紙質食品包裝」而非單一紙袋 SKU）","owner":"category-content","blocker":"D2"},
+    {"id":"X02","locale":"en","file":"src/data/category-seo-content.ts","line":305,"text":"paper bags … the MOQ is 100 with a free 2-hour proof（食品包裝類目 FAQ）","owner":"category-content","blocker":"D2"},
+    {"id":"X03","locale":"en","file":"src/data/product-faqs.ts","line":339,"text":"paper bags and greaseproof paper cards … the MOQ is 100（zh-hk:338 已改「起印量按盒型而定」、ja:340 為 10 個）","owner":"category-content","blocker":"D2"}
+  ],
+  "zero_hit_files": {
+    "src/data/products.ts": "0 paper-bag MOQ-100 lines; paper-bag SKUs carry 10 (e.g. L1371 '10個起印', L1372 '10 個起', L1564 '10個起印', L1659 '10 個起') — this is the current truth value for D2",
+    "src/data/products-content.ts (zh-hk)": "0",
+    "src/data/sku-seo-data.ts (zh-hk + ja paper-bag blocks, L314-529)": "0",
+    "src/data/product-faqs.ts (zh-hk + ja paper-bag FAQ)": "0",
+    "src/data/category-seo-content.ts (paper-bags section L3599-3940, all 3 locales)": "0"
+  },
+  "catalog_article_check": {
+    "slug": "catalog-printing-china-supplier-guide",
+    "locale": "en",
+    "file": "src/data/blog-data/en.json",
+    "content_length_chars": 23965,
+    "internal_editorial_links": 5,
+    "all_en_links": 12,
+    "links": ["/en/blog/catalog-printing-guide/", "/en/blog/paper-materials/", "/en/blog/print-specifications-reference-guide-2026/", "/en/blog/design-file-specs/", "/en/blog/photo-book-printing-guide/"],
+    "verdict": "CLAIM_VERIFIED"
+  },
+  "allowlist_verification": {
+    "file": "scripts/lane-git-commit.py",
+    "file_mtime": "2026-12-13T08:21:04+08:00",
+    "file_size_bytes": 24649,
+    "entries_now": 22,
+    "paths": {
+      "src/components/category/CategoryIndustries.tsx": "src/components/category/CategoryIndustries.tsx",
+      "src/components/CategoryPillarContent.tsx": "src/components/CategoryPillarContent.tsx",
+      "src/components/quote/QuoteCalculator.tsx": "src/components/quote/QuoteCalculator.tsx"
+    },
+    "entries_at_lines": { "CategoryIndustries": 61, "CategoryPillarContent": 62, "QuoteCalculator": 63 },
+    "matching_rule_now": "select_allowed_paths(): an entry ending in '/' is a directory prefix; every other entry is an EXACT path (hardened 2026-12-13, see docstring L102-106 and matcher L114). Plain startswith(file_entry) no longer applies.",
+    "verdict": "ALL_THREE_SELECTED_TODAY",
+    "negative_control": "src/components/category/CategoryIndustries.tsx.bak => NOT_SELECTED (matches the built-in self_test negatives at L128-137)",
+    "timeline_note": "At my first read (2026-12-13 ~08:20:40, 449-line version) ALLOWED_PATHS had 19 entries and none of the three paths was present — the 12-12 lane claim was accurate then. The file was rewritten at 08:21:04 during this audit (comment cites ZP-20261213-P0-006), so the claim is stale, not false."
+  },
+  "notes": [
+    "No src/ writes, no git commands after the initial branch/HEAD read, no commercial-truth values proposed or changed.",
+    "Missing/likely-missing items are never reported as zero demand; unfetchable or truncated pages are marked INVALID_RESPONSE / NOT_ZERO.",
+    "D1 (poster triple prices) and D3 (ja unsourced claims) are outside this audit's scan scope; every item here is blocked by D2 (paper-bag MOQ 10 vs 100)."
+  ]
+}

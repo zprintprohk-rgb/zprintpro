@@ -1,0 +1,1293 @@
+{
+  "task": "ZP-20261213-P1-009",
+  "title": "ja protective-observation audit (read-only)",
+  "generated_at": "2026-12-13T08:30:00+08:00",
+  "mode": "read-only; no src changes, no publishing proposal, no translation batch, no git",
+  "window": {
+    "start": "2026-11-14",
+    "end": "2026-12-11",
+    "source_file": "docs/assets/2026-12-12/gsc-query-page-28d.csv"
+  },
+  "baseline_check": {
+    "ja_rows": 498,
+    "ja_queries": 473,
+    "ja_pages": 74,
+    "clicks": 3,
+    "impressions": 2848,
+    "weighted_position": 31.4117,
+    "matches_task_card": true
+  },
+  "queries": {
+    "definition": "ja-page rows only (/ja/ in 页面). Query impressions/clicks = sum over its ja rows. Weighted position = sum(position*impressions)/sum(impressions). Observed main page = ja row with the highest impressions. Page type from URL path.",
+    "named": [
+      {
+        "query": "教材 印刷製本",
+        "impressions": 81,
+        "clicks": 0,
+        "weighted_position": 39.6573,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "rows": [
+          {
+            "page": "https://zprintpro.com/ja/product/textbooks/",
+            "page_type": "PDP",
+            "impressions": 53,
+            "clicks": 0,
+            "position": 53.08
+          },
+          {
+            "page": "https://zprintpro.com/ja/blog/textbook-printing-guide/",
+            "page_type": "Blog",
+            "impressions": 28,
+            "clicks": 0,
+            "position": 14.25
+          }
+        ],
+        "note": "Only /ja/ rows; the zh-hk blog row (7 imps, pos 55.57) is excluded."
+      },
+      {
+        "query": "教材 テキスト印刷",
+        "impressions": 70,
+        "clicks": 0,
+        "weighted_position": 47.84,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "rows": [
+          {
+            "page": "https://zprintpro.com/ja/product/textbooks/",
+            "page_type": "PDP",
+            "impressions": 70,
+            "clicks": 0,
+            "position": 47.84
+          }
+        ],
+        "note": "Only /ja/ rows; the zh-hk blog row (4 imps, pos 65.5) is excluded."
+      },
+      {
+        "query": "中綴じ 冊子印刷",
+        "impressions": 28,
+        "clicks": 0,
+        "weighted_position": 59.96,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "rows": [
+          {
+            "page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+            "page_type": "PDP",
+            "impressions": 28,
+            "clicks": 0,
+            "position": 59.96
+          }
+        ],
+        "note": ""
+      },
+      {
+        "query": "紙袋 強度",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 10.0,
+        "observed_main_page": "https://zprintpro.com/ja/blog/eco-paper-bag-gsm/",
+        "observed_page_type": "Blog",
+        "rows": [
+          {
+            "page": "https://zprintpro.com/ja/blog/eco-paper-bag-gsm/",
+            "page_type": "Blog",
+            "impressions": 11,
+            "clicks": 0,
+            "position": 10.0
+          }
+        ],
+        "note": ""
+      }
+    ],
+    "all_ge_10": [
+      {
+        "query": "コミケ 印刷",
+        "impressions": 83,
+        "clicks": 0,
+        "weighted_position": 35.7212,
+        "observed_main_page": "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+        "observed_page_type": "Blog",
+        "main_page_impressions": 35,
+        "page_rows": 3
+      },
+      {
+        "query": "教材 印刷製本",
+        "impressions": 81,
+        "clicks": 0,
+        "weighted_position": 39.6573,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 53,
+        "page_rows": 2
+      },
+      {
+        "query": "教材 テキスト印刷",
+        "impressions": 70,
+        "clicks": 0,
+        "weighted_position": 47.84,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 70,
+        "page_rows": 1
+      },
+      {
+        "query": "パッケージ印刷",
+        "impressions": 63,
+        "clicks": 0,
+        "weighted_position": 32.67,
+        "observed_main_page": "https://zprintpro.com/ja/category/packaging/",
+        "observed_page_type": "category",
+        "main_page_impressions": 63,
+        "page_rows": 1
+      },
+      {
+        "query": "教科書 印刷",
+        "impressions": 56,
+        "clicks": 0,
+        "weighted_position": 38.9509,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 55,
+        "page_rows": 2
+      },
+      {
+        "query": "ラベル 印刷 小ロット",
+        "impressions": 55,
+        "clicks": 0,
+        "weighted_position": 9.2011,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 53,
+        "page_rows": 2
+      },
+      {
+        "query": "カレンダー サイズ",
+        "impressions": 53,
+        "clicks": 0,
+        "weighted_position": 27.3,
+        "observed_main_page": "https://zprintpro.com/ja/blog/calendar-sizes-print-reference/",
+        "observed_page_type": "Blog",
+        "main_page_impressions": 53,
+        "page_rows": 1
+      },
+      {
+        "query": "両面カラー印刷",
+        "impressions": 53,
+        "clicks": 0,
+        "weighted_position": 37.47,
+        "observed_main_page": "https://zprintpro.com/ja/product/double-sided-flyers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 53,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ 少部数",
+        "impressions": 53,
+        "clicks": 0,
+        "weighted_position": 43.02,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 53,
+        "page_rows": 1
+      },
+      {
+        "query": "壁掛けカレンダーサイズ",
+        "impressions": 52,
+        "clicks": 0,
+        "weighted_position": 18.85,
+        "observed_main_page": "https://zprintpro.com/ja/blog/calendar-sizes-print-reference/",
+        "observed_page_type": "Blog",
+        "main_page_impressions": 52,
+        "page_rows": 1
+      },
+      {
+        "query": "教材 印刷 製本",
+        "impressions": 46,
+        "clicks": 0,
+        "weighted_position": 39.8217,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 31,
+        "page_rows": 2
+      },
+      {
+        "query": "カタログ 印刷",
+        "impressions": 43,
+        "clicks": 0,
+        "weighted_position": 34.7,
+        "observed_main_page": "https://zprintpro.com/ja/product/catalog-printing/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 43,
+        "page_rows": 1
+      },
+      {
+        "query": "食品パッケージ 製作",
+        "impressions": 32,
+        "clicks": 0,
+        "weighted_position": 5.22,
+        "observed_main_page": "https://zprintpro.com/ja/product/food-boxes/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 32,
+        "page_rows": 1
+      },
+      {
+        "query": "無線綴じ 小ロット",
+        "impressions": 31,
+        "clicks": 0,
+        "weighted_position": 57.65,
+        "observed_main_page": "https://zprintpro.com/ja/product/perfect-bound-books/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 31,
+        "page_rows": 1
+      },
+      {
+        "query": "防水ステッカー",
+        "impressions": 31,
+        "clicks": 0,
+        "weighted_position": 14.23,
+        "observed_main_page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 31,
+        "page_rows": 1
+      },
+      {
+        "query": "型抜きステッカー",
+        "impressions": 29,
+        "clicks": 0,
+        "weighted_position": 9.24,
+        "observed_main_page": "https://zprintpro.com/ja/product/die-cut-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 29,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ 冊子印刷",
+        "impressions": 28,
+        "clicks": 0,
+        "weighted_position": 59.96,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 28,
+        "page_rows": 1
+      },
+      {
+        "query": "防水 シール 屋外",
+        "impressions": 28,
+        "clicks": 0,
+        "weighted_position": 22.0,
+        "observed_main_page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 28,
+        "page_rows": 1
+      },
+      {
+        "query": "上 製本 印刷",
+        "impressions": 27,
+        "clicks": 0,
+        "weighted_position": 59.85,
+        "observed_main_page": "https://zprintpro.com/ja/product/hardcover-books/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 27,
+        "page_rows": 1
+      },
+      {
+        "query": "ラッピング フィルム 印刷",
+        "impressions": 26,
+        "clicks": 0,
+        "weighted_position": 12.73,
+        "observed_main_page": "https://zprintpro.com/ja/product/vehicle-wraps/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 26,
+        "page_rows": 1
+      },
+      {
+        "query": "ラミネート メニュー",
+        "impressions": 25,
+        "clicks": 0,
+        "weighted_position": 30.0412,
+        "observed_main_page": "https://zprintpro.com/ja/product/laminated-menus/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 23,
+        "page_rows": 2
+      },
+      {
+        "query": "防水 ステッカー",
+        "impressions": 24,
+        "clicks": 0,
+        "weighted_position": 22.38,
+        "observed_main_page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 24,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー 少量",
+        "impressions": 23,
+        "clicks": 0,
+        "weighted_position": 22.17,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 23,
+        "page_rows": 1
+      },
+      {
+        "query": "パッケージ 印刷 食品",
+        "impressions": 23,
+        "clicks": 0,
+        "weighted_position": 4.87,
+        "observed_main_page": "https://zprintpro.com/ja/product/food-boxes/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 23,
+        "page_rows": 1
+      },
+      {
+        "query": "ビニールステッカー",
+        "impressions": 23,
+        "clicks": 0,
+        "weighted_position": 22.13,
+        "observed_main_page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 23,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ 小ロット",
+        "impressions": 23,
+        "clicks": 0,
+        "weighted_position": 47.04,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 23,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー印刷 小ロット",
+        "impressions": 22,
+        "clicks": 0,
+        "weighted_position": 22.82,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 22,
+        "page_rows": 1
+      },
+      {
+        "query": "ロールラベル",
+        "impressions": 22,
+        "clicks": 0,
+        "weighted_position": 3.23,
+        "observed_main_page": "https://zprintpro.com/ja/product/roll-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 22,
+        "page_rows": 1
+      },
+      {
+        "query": "無線綴じ 少ロット",
+        "impressions": 22,
+        "clicks": 0,
+        "weighted_position": 51.73,
+        "observed_main_page": "https://zprintpro.com/ja/product/perfect-bound-books/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 22,
+        "page_rows": 1
+      },
+      {
+        "query": "pvc シール",
+        "impressions": 21,
+        "clicks": 0,
+        "weighted_position": 18.57,
+        "observed_main_page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 21,
+        "page_rows": 1
+      },
+      {
+        "query": "卒業アルバム 印刷",
+        "impressions": 21,
+        "clicks": 0,
+        "weighted_position": 57.81,
+        "observed_main_page": "https://zprintpro.com/ja/product/graduation-yearbook/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 21,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー印刷 小ロット ロゴ",
+        "impressions": 20,
+        "clicks": 0,
+        "weighted_position": 7.35,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 20,
+        "page_rows": 1
+      },
+      {
+        "query": "環境配慮素材 紙袋",
+        "impressions": 20,
+        "clicks": 0,
+        "weighted_position": 10.75,
+        "observed_main_page": "https://zprintpro.com/ja/product/eco-paper-bags/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 20,
+        "page_rows": 1
+      },
+      {
+        "query": "gフルート 印刷",
+        "impressions": 19,
+        "clicks": 0,
+        "weighted_position": 20.37,
+        "observed_main_page": "https://zprintpro.com/ja/product/corrugated-boxes/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 19,
+        "page_rows": 1
+      },
+      {
+        "query": "カタログ印刷",
+        "impressions": 19,
+        "clicks": 0,
+        "weighted_position": 13.47,
+        "observed_main_page": "https://zprintpro.com/ja/product/catalog-printing/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 19,
+        "page_rows": 1
+      },
+      {
+        "query": "シール 印刷 安い",
+        "impressions": 19,
+        "clicks": 0,
+        "weighted_position": 15.53,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 19,
+        "page_rows": 1
+      },
+      {
+        "query": "中 綴じ 本",
+        "impressions": 19,
+        "clicks": 0,
+        "weighted_position": 69.95,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 19,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー 小ロット",
+        "impressions": 18,
+        "clicks": 0,
+        "weighted_position": 9.28,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 18,
+        "page_rows": 1
+      },
+      {
+        "query": "折りたたみパンフレット",
+        "impressions": 17,
+        "clicks": 0,
+        "weighted_position": 21.94,
+        "observed_main_page": "https://zprintpro.com/ja/product/folded-leaflets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 17,
+        "page_rows": 1
+      },
+      {
+        "query": "教材 印刷",
+        "impressions": 17,
+        "clicks": 0,
+        "weighted_position": 35.65,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 17,
+        "page_rows": 1
+      },
+      {
+        "query": "卓上カレンダー 印刷",
+        "impressions": 16,
+        "clicks": 0,
+        "weighted_position": 9.31,
+        "observed_main_page": "https://zprintpro.com/ja/product/desk-calendars/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 16,
+        "page_rows": 1
+      },
+      {
+        "query": "カタログ 印刷 中 綴じ",
+        "impressions": 15,
+        "clicks": 0,
+        "weighted_position": 46.93,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 15,
+        "page_rows": 1
+      },
+      {
+        "query": "スパコミ ギリギリ 印刷",
+        "impressions": 15,
+        "clicks": 0,
+        "weighted_position": 19.2,
+        "observed_main_page": "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+        "observed_page_type": "Blog",
+        "main_page_impressions": 15,
+        "page_rows": 1
+      },
+      {
+        "query": "チラシ サイズ",
+        "impressions": 15,
+        "clicks": 0,
+        "weighted_position": 38.6013,
+        "observed_main_page": "https://zprintpro.com/ja/guide/flyer-sizes-compared/",
+        "observed_page_type": "Guide",
+        "main_page_impressions": 13,
+        "page_rows": 2
+      },
+      {
+        "query": "環境配慮 紙袋",
+        "impressions": 15,
+        "clicks": 0,
+        "weighted_position": 13.8,
+        "observed_main_page": "https://zprintpro.com/ja/product/eco-paper-bags/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 15,
+        "page_rows": 1
+      },
+      {
+        "query": "上 製本 印刷 安い",
+        "impressions": 14,
+        "clicks": 0,
+        "weighted_position": 51.79,
+        "observed_main_page": "https://zprintpro.com/ja/product/hardcover-books/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 14,
+        "page_rows": 1
+      },
+      {
+        "query": "上製本 箔押し",
+        "impressions": 14,
+        "clicks": 0,
+        "weighted_position": 33.71,
+        "observed_main_page": "https://zprintpro.com/ja/product/hardcover-books/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 14,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ パンフレット",
+        "impressions": 14,
+        "clicks": 0,
+        "weighted_position": 63.21,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 14,
+        "page_rows": 1
+      },
+      {
+        "query": "教材 製本",
+        "impressions": 14,
+        "clicks": 0,
+        "weighted_position": 47.14,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 14,
+        "page_rows": 1
+      },
+      {
+        "query": "オリジナルカレンダー印刷",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 55.92,
+        "observed_main_page": "https://zprintpro.com/ja/product/custom-calendars/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 13,
+        "page_rows": 1
+      },
+      {
+        "query": "カレンダー オフセット",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 21.3085,
+        "observed_main_page": "https://zprintpro.com/ja/product/desk-calendars/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 10,
+        "page_rows": 2
+      },
+      {
+        "query": "チラシサイズ",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 30.6938,
+        "observed_main_page": "https://zprintpro.com/ja/guide/flyer-sizes-compared/",
+        "observed_page_type": "Guide",
+        "main_page_impressions": 11,
+        "page_rows": 2
+      },
+      {
+        "query": "ポスター サイズ",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 21.23,
+        "observed_main_page": "https://zprintpro.com/ja/blog/poster-buying-guide/",
+        "observed_page_type": "Blog",
+        "main_page_impressions": 13,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ オフセット",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 47.92,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 13,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ 冊子",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 60.0,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 13,
+        "page_rows": 1
+      },
+      {
+        "query": "智印港",
+        "impressions": 13,
+        "clicks": 0,
+        "weighted_position": 4.5415,
+        "observed_main_page": "https://zprintpro.com/ja/about/",
+        "observed_page_type": "other",
+        "main_page_impressions": 9,
+        "page_rows": 3
+      },
+      {
+        "query": "オリジナル ステッカー 激安",
+        "impressions": 12,
+        "clicks": 0,
+        "weighted_position": 21.25,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 12,
+        "page_rows": 1
+      },
+      {
+        "query": "オリジナルステッカー 激安",
+        "impressions": 12,
+        "clicks": 0,
+        "weighted_position": 13.25,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 12,
+        "page_rows": 1
+      },
+      {
+        "query": "中 綴じ 冊子 印刷 激安",
+        "impressions": 12,
+        "clicks": 0,
+        "weighted_position": 45.42,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 12,
+        "page_rows": 1
+      },
+      {
+        "query": "中 綴じ 印刷 激安",
+        "impressions": 12,
+        "clicks": 0,
+        "weighted_position": 39.92,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 12,
+        "page_rows": 1
+      },
+      {
+        "query": "z折り パンフレット",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 55.27,
+        "observed_main_page": "https://zprintpro.com/ja/product/folded-leaflets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 11,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー 印刷 小ロット",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 13.09,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 11,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー 激安",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 20.0,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 11,
+        "page_rows": 1
+      },
+      {
+        "query": "ステッカー印刷 小ロット コスト",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 47.27,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 11,
+        "page_rows": 1
+      },
+      {
+        "query": "紙袋 強度",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 10.0,
+        "observed_main_page": "https://zprintpro.com/ja/blog/eco-paper-bag-gsm/",
+        "observed_page_type": "Blog",
+        "main_page_impressions": 11,
+        "page_rows": 1
+      },
+      {
+        "query": "証書 印刷",
+        "impressions": 11,
+        "clicks": 0,
+        "weighted_position": 24.64,
+        "observed_main_page": "https://zprintpro.com/ja/product/certificates/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 11,
+        "page_rows": 1
+      },
+      {
+        "query": "a5a6",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 64.2,
+        "observed_main_page": "https://zprintpro.com/ja/guide/flyer-sizes-compared/",
+        "observed_page_type": "Guide",
+        "main_page_impressions": 10,
+        "page_rows": 1
+      },
+      {
+        "query": "オリジナル ステッカー 小ロット",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 42.5,
+        "observed_main_page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 10,
+        "page_rows": 1
+      },
+      {
+        "query": "チラシ 即日",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 10.304,
+        "observed_main_page": "https://zprintpro.com/ja/product/same-day-flyers/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 9,
+        "page_rows": 2
+      },
+      {
+        "query": "テキスト 印刷 製本",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 62.6,
+        "observed_main_page": "https://zprintpro.com/ja/product/textbooks/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 10,
+        "page_rows": 1
+      },
+      {
+        "query": "上製本 見返し",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 61.9,
+        "observed_main_page": "https://zprintpro.com/ja/product/hardcover-books/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 10,
+        "page_rows": 1
+      },
+      {
+        "query": "中綴じ 少ロット",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 39.2,
+        "observed_main_page": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 10,
+        "page_rows": 1
+      },
+      {
+        "query": "卓上カレンダー 郵送",
+        "impressions": 10,
+        "clicks": 0,
+        "weighted_position": 40.8,
+        "observed_main_page": "https://zprintpro.com/ja/product/desk-calendars/",
+        "observed_page_type": "PDP",
+        "main_page_impressions": 10,
+        "page_rows": 1
+      }
+    ],
+    "count_ge_10": 73,
+    "count_all_ja_queries": 473
+  },
+  "template_defects": {
+    "product_name": {
+      "grep_tool": 0,
+      "python": 0,
+      "node": 0,
+      "agree": true,
+      "scope": "src/data (63 .ts/.tsx/.json files)",
+      "conclusion": "0 residual {PRODUCT_NAME}"
+    },
+    "literal_placeholders": {
+      "python": 85,
+      "node": 85,
+      "agree": true,
+      "pattern": "{locale}",
+      "file": "src/data/pillar-content.ts",
+      "status": "RESOLVED_AT_RENDER",
+      "evidence": [
+        "src/app/[locale]/guide/[slug]/page.tsx:95 rawContent.replace(/\\/{locale}\\//g, '/'+safeLocale+'/')",
+        "src/app/[locale]/blog/[slug]/page.tsx:863 cluster.content[locale].replace(/\\/{locale}\\//g, '/'+locale+'/')"
+      ],
+      "residual_user_facing": 0
+    },
+    "simplified_chars": {
+      "raw_occurrences": 56,
+      "refined_user_facing": 16,
+      "methods": {
+        "python": 56,
+        "node": 56,
+        "agree": true
+      },
+      "exclusions": "code comments, search-helper alias arrays, zh-hk-only description line products.ts:447, and 双 (valid Japanese kanji)",
+      "by_file": {
+        "products-content.ts": 8,
+        "category-seo-content.ts": 3,
+        "blog-data/ja.json": 2,
+        "buying-guides.ts": 1,
+        "pillar-content.ts": 1,
+        "faq/ja.json": 1
+      },
+      "examples": [
+        {
+          "file_line": "src/data/products-content.ts:2336",
+          "text": "独特的质感",
+          "issue": "simplified 质 + Chinese phrase"
+        },
+        {
+          "file_line": "src/data/products-content.ts:9739",
+          "text": "マット紙内页",
+          "issue": "simplified 页"
+        },
+        {
+          "file_line": "src/data/products-content.ts:11136",
+          "text": "繁忙期产能の事前確認",
+          "issue": "simplified 产"
+        },
+        {
+          "file_line": "src/data/blog-data/ja.json:297",
+          "text": "自動車... (contains 车)",
+          "issue": "simplified 车 in ja blog body"
+        },
+        {
+          "file_line": "src/data/faq/ja.json:60",
+          "text": "特价フロー応相談",
+          "issue": "simplified 价"
+        }
+      ],
+      "conclusion": "residual simplified-Chinese characters remain in ja-facing copy; not clean"
+    },
+    "traditional_chinese_leakage": {
+      "occurrences": 403,
+      "chars": [
+        "學",
+        "證",
+        "寫",
+        "價",
+        "橫",
+        "畢",
+        "國",
+        "們",
+        "這"
+      ],
+      "examples": [
+        {
+          "file_line": "src/data/products.ts:5237",
+          "text": "無線綴じ書籍 — 學術論文集・...・文學作品集",
+          "issue": "學/文學 traditional forms in nameJa"
+        },
+        {
+          "file_line": "src/data/products-content.ts:11041",
+          "text": "紙質比較（3 種類）",
+          "issue": "traditional 質 in ja heading"
+        },
+        {
+          "file_line": "src/data/products-content.ts:11069",
+          "text": "寫真品質も鮮明",
+          "issue": "traditional 寫 in ja body"
+        }
+      ],
+      "note": "counted on kana-bearing lines across the same 6 ja-facing files; includes some mixed zh/ja lines, so treat as upper bound"
+    },
+    "broken_money_moq": {
+      "examples": [
+        {
+          "file_line": "src/data/category-seo-content.ts:941",
+          "text": "1冊から（デジタル印刷）",
+          "truth": "products.ts minQuantity=10"
+        },
+        {
+          "file_line": "src/data/category-seo-content.ts:1018",
+          "text": "50 冊 MOQ",
+          "truth": "products.ts minQuantity=10"
+        },
+        {
+          "file_line": "src/data/products-content.ts:11104",
+          "text": "HK$500 以上で送料無料",
+          "truth": "HK$ threshold on a JPY/Japan page; no shipping rule in truth sources"
+        },
+        {
+          "file_line": "src/data/products-content.ts:11177",
+          "text": "$99 以上のご注文で米国向け送料無料",
+          "truth": "US-only claim on ja page; no ja source"
+        },
+        {
+          "file_line": "src/data/products-content.ts:11174",
+          "text": "ステッカー 10枚〜、封筒 100枚〜、ギフトボックス 100個〜",
+          "truth": "textbook PDP should state textbook MOQ 10冊, not other categories"
+        }
+      ],
+      "conclusion": "money/MOQ/carrier claims are internally inconsistent and partly in the wrong currency"
+    }
+  },
+  "truth_blockers": [
+    {
+      "id": "TB-01",
+      "surface": "ja/product/textbooks/ hero, title, cart",
+      "claim": "title/H1/cart: 10冊〜 ¥1,288〜; cart ¥1,288 x 10 = ¥12,880",
+      "truth_source": "products.ts:6016 basePrice_ja=1288; :6021 minQuantity=10",
+      "verdict": "MATCH",
+      "d3_mapping": "none"
+    },
+    {
+      "id": "TB-02",
+      "surface": "ja/product/textbooks/ MOQ",
+      "claim": "最小注文数 10個 / cart MOQ 10",
+      "truth_source": "products.ts:6021 minQuantity=10",
+      "verdict": "MATCH",
+      "d3_mapping": "none"
+    },
+    {
+      "id": "TB-03",
+      "surface": "ja/category/books/ catalog card",
+      "claim": "カタログ印刷 ¥644/個〜",
+      "truth_source": "products.ts:5109 basePrice_ja=644; :5113 minQuantity=10",
+      "verdict": "MATCH",
+      "d3_mapping": "none"
+    },
+    {
+      "id": "TB-04",
+      "surface": "ja/category/books/ spiral card",
+      "claim": "スパイラルノート ¥386/個〜",
+      "truth_source": "products.ts:5419 basePrice_ja=386",
+      "verdict": "MATCH",
+      "d3_mapping": "none"
+    },
+    {
+      "id": "TB-05",
+      "surface": "ja/category/books/ FAQ",
+      "claim": "無線綴じ 1冊￥644〜 / 上製本 1冊￥1,932〜 / いずれも10冊から",
+      "truth_source": "products.ts:5257 basePrice_ja=644; :5338=1932; :5261/:5342 minQuantity=10",
+      "verdict": "MATCH",
+      "d3_mapping": "none"
+    },
+    {
+      "id": "TB-06",
+      "surface": "ja/product/textbooks/ hero + price block",
+      "claim": "単価 ¥100-1000; ¥100-1000冊あたり〜",
+      "truth_source": "products.ts:6016 basePrice_ja=1288; :6013 price_range=HK$5-50/本. Live page also prints ¥1,288 in the same viewport.",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3-TOP"
+    },
+    {
+      "id": "TB-07",
+      "surface": "ja/category/books/ saddle card",
+      "claim": "¥23.00冊あたり〜 / 10冊〜 / 一括 ¥3,580",
+      "truth_source": "products.ts:5176 basePrice_ja=258; :5180 minQuantity=10; 3,580/10=358",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-08",
+      "surface": "ja/category/books/ perfect card",
+      "claim": "¥17.00冊あたり〜 / 一括 ¥6,160",
+      "truth_source": "products.ts:5257 basePrice_ja=644; 6,160/10=616",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-09",
+      "surface": "ja/category/books/ hardcover card",
+      "claim": "¥800-4800冊あたり〜",
+      "truth_source": "products.ts:5338 basePrice_ja=1932",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-10",
+      "surface": "ja/category/books/ advantages+spec+FAQ",
+      "claim": "1冊から（デジタル印刷）",
+      "truth_source": "products.ts:5180/5261/5342 minQuantity=10 for every books SKU",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-11",
+      "surface": "ja/category/books/ market FAQ",
+      "claim": "50 冊 MOQ",
+      "truth_source": "products.ts books SKUs minQuantity=10",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-12",
+      "surface": "ja/product/textbooks/ live FAQ + sku-seo body",
+      "claim": "価格は10冊〜¥1288〜（本文157gコート紙・表紙250g）",
+      "truth_source": "products.ts:6008 specs: 80g-100g道林紙/書紙; 表紙200gコート紙",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-13",
+      "surface": "ja/product/textbooks/ live FAQ + sku-seo body",
+      "claim": "中綴じ（8〜64ページ）・無線綴じ（64ページ超）",
+      "truth_source": "products-content.ts:11061-11063 says 中綴じ 8-32, 無線 48+, PUR 80+",
+      "verdict": "MISMATCH",
+      "d3_mapping": "D3"
+    },
+    {
+      "id": "TB-14",
+      "surface": "ja/product/textbooks/ + all PDPs",
+      "claim": "送料無料 全国配送 / 送料無料条件あり",
+      "truth_source": "No shipping rule in products.ts or commercial-truth-decisions-2026-11-13.json",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-15",
+      "surface": "ja/product/textbooks/ + ProductWhyChooseUs + TrustBadges",
+      "claim": "品質不良は無料再印刷・全額返金",
+      "truth_source": "No refund policy record in either truth source",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-16",
+      "surface": "ja/product/textbooks/ Why ZprintPro",
+      "claim": "15年以上の実績",
+      "truth_source": "No source in products.ts; commercial-truth D6 deletes unsourced statistics",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-17",
+      "surface": "ja/product/textbooks/ + JapanTrustBadges",
+      "claim": "ISO認証取得 / FSC認証紙",
+      "truth_source": "No certificate file; commercial-truth CERTIFICATION rule: no file = no claim",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D5/D6"
+    },
+    {
+      "id": "TB-18",
+      "surface": "ja/product/textbooks/ hero + RushDeliveryBadge",
+      "claim": "即日特急印刷 / 特急24時間 / 本日注文",
+      "truth_source": "No same-day capacity record; D6 FULFILMENT says quote/order confirmation only",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-19",
+      "surface": "ja/product/textbooks/ sku-seo body",
+      "claim": "標準納期 3〜5営業日、急ぎ 24〜48時間",
+      "truth_source": "products.ts has no turnaround field; same page also says 見積りで確認",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-20",
+      "surface": "ja/product/textbooks/ delivery table",
+      "claim": "DHL 2-4 営業日 vs 航空便 3-5日",
+      "truth_source": "Two different unconditional transit promises on one page; no source",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-21",
+      "surface": "ja/product/textbooks/ FAQ",
+      "claim": "$99以上のご注文で米国向け送料無料",
+      "truth_source": "US-only threshold shown on ja page; no ja shipping source",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-22",
+      "surface": "ja rush FAQ",
+      "claim": "準時達成率95%以上",
+      "truth_source": "No SLA record in truth sources",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-23",
+      "surface": "ja/guide/eco-paper-bag-gsm/",
+      "claim": "120-150g=1-2kg, 160-180g=3-5kg, 190-250g=5-8kg, FSC認証あり",
+      "truth_source": "products.ts kraft-paper-bags: 120-200g material, no load-rating field; no certificate file",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    },
+    {
+      "id": "TB-24",
+      "surface": "ja/product/textbooks/ + FreeSampleBanner",
+      "claim": "5日間デジタル校正+1枚実物サンプル、100枚以上で校正費全額返金",
+      "truth_source": "No sample/refund policy record; D6 REFUNDS rule",
+      "verdict": "NO_SOURCE",
+      "d3_mapping": "D6"
+    }
+  ],
+  "live_checks": [
+    {
+      "requested_url": "https://zprintpro.com/ja/product/textbooks/",
+      "final_url": "https://zprintpro.com/ja/product/textbooks/",
+      "http_status": 200,
+      "fetch_tool": "web_fetch",
+      "product_name_count": 0,
+      "product_name_count_note": "0 in fetched text; page content truncated by tool after footer; no {PRODUCT_NAME} token observed in hero/title/price/body/FAQ.",
+      "money_moq_claims": [
+        {
+          "claim": "title/H1/cart ¥1,288",
+          "verdict": "MATCH",
+          "truth": "products.ts:6016 basePrice_ja=1288"
+        },
+        {
+          "claim": "単価 ¥100-1000 / ¥100-1000冊あたり〜",
+          "verdict": "MISMATCH",
+          "truth": "same page cart says ¥1,288; products.ts:6016"
+        },
+        {
+          "claim": "最小注文数 10個",
+          "verdict": "MATCH",
+          "truth": "products.ts:6021"
+        },
+        {
+          "claim": "本文157g・表紙250g",
+          "verdict": "MISMATCH",
+          "truth": "products.ts:6008 80-100g/200g"
+        },
+        {
+          "claim": "送料無料 全国配送",
+          "verdict": "NO_SOURCE",
+          "truth": "no shipping record"
+        },
+        {
+          "claim": "15年以上の実績 / ISO認証取得",
+          "verdict": "NO_SOURCE",
+          "truth": "no company/certificate record"
+        },
+        {
+          "claim": "即日特急印刷 / 24〜48時間",
+          "verdict": "NO_SOURCE",
+          "truth": "no capacity record"
+        }
+      ],
+      "verdict": "VALID_200"
+    },
+    {
+      "requested_url": "https://zprintpro.com/ja/category/books/",
+      "final_url": "https://zprintpro.com/ja/category/books/",
+      "http_status": 200,
+      "fetch_tool": "web_fetch",
+      "product_name_count": 0,
+      "product_name_count_note": "0 in fetched text; truncation after checklist section.",
+      "money_moq_claims": [
+        {
+          "claim": "catalog ¥644 / spiral ¥386",
+          "verdict": "MATCH",
+          "truth": "products.ts:5109/:5419"
+        },
+        {
+          "claim": "saddle ¥23.00, 一括 ¥3,580",
+          "verdict": "MISMATCH",
+          "truth": "products.ts:5176 basePrice_ja=258"
+        },
+        {
+          "claim": "perfect ¥17.00, 一括 ¥6,160",
+          "verdict": "MISMATCH",
+          "truth": "products.ts:5257 basePrice_ja=644"
+        },
+        {
+          "claim": "hardcover ¥800-4800",
+          "verdict": "MISMATCH",
+          "truth": "products.ts:5338 basePrice_ja=1932"
+        },
+        {
+          "claim": "1冊から（デジタル印刷）",
+          "verdict": "MISMATCH",
+          "truth": "minQuantity=10"
+        },
+        {
+          "claim": "50 冊 MOQ",
+          "verdict": "MISMATCH",
+          "truth": "minQuantity=10"
+        }
+      ],
+      "verdict": "VALID_200"
+    },
+    {
+      "requested_url": "https://zprintpro.com/ja/blog/eco-paper-bag-gsm/",
+      "final_url": "https://zprintpro.com/ja/guide/eco-paper-bag-gsm/",
+      "http_status": 200,
+      "fetch_tool": "web_fetch",
+      "redirected": true,
+      "product_name_count": 0,
+      "product_name_count_note": "0 in fetched text; full page body returned.",
+      "money_moq_claims": [
+        {
+          "claim": "120-150g 1-2kg / 160-180g 3-5kg / 190-250g 5-8kg",
+          "verdict": "NO_SOURCE",
+          "truth": "products.ts kraft-paper-bags has no load-rating field"
+        },
+        {
+          "claim": "FSC認証あり",
+          "verdict": "NO_SOURCE",
+          "truth": "no certificate file"
+        }
+      ],
+      "verdict": "VALID_200_REDIRECT_TO_GUIDE"
+    }
+  ],
+  "d3_note": {
+    "task_premise": "Task calls D3 the open ja unsourced-claims decision.",
+    "ssot_collision": "The cited SSoT .hermes/logs/commercial-truth-decisions-2026-11-13.json defines D3 = en_small_batch_stickers (markets: en). ja unsourced claims are D5 (ja_education_campus_c109) and D6 (legacy_blog_claims, markets include ja). No ja-specific D3 record exists in the cited SSoT.",
+    "handling": "Unresolved ja items are mapped to D3 (as referenced by the task) but flagged D3-ID-COLLISION; K3 must confirm which decision ID governs ja before any fix batch.",
+    "no_ranking_claim": "cccf745b template-variable cleanup is treated as trust hygiene only. This audit makes no ranking-improvement or causal claim."
+  },
+  "summary": {
+    "ge10_count": 73,
+    "template_product_name": 0,
+    "template_residual_user_facing": 0,
+    "simplified_raw": 56,
+    "simplified_user_facing": 16,
+    "truth_total": 24,
+    "match": 5,
+    "mismatch": 8,
+    "no_source": 11,
+    "invalid_fetch": 0,
+    "top_d3_blocker": "TB-06 ja textbooks PDP shows ¥1,288 and ¥100-1,000 in the same viewport; price/MOQ/paper spec cannot all be true"
+  }
+}
