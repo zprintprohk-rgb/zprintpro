@@ -85,3 +85,34 @@
 - **命令**: `$env:PYTHONIOENCODING="utf-8"` + 固定解释器 `C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`;csv.DictReader(encoding='utf-8-sig') 取四查询行 → Σ(位置×展示)/Σ展示 复算;heading/table/FAQ/link 由 en HTML 正则统计;MOQ/价格由 products.ts 字段直读。
 - **与 brief 差异(不掩盖)**: C2 brief 59 展示/13.86 → CSV **58/13.81**;C4 brief 66/32.13 → CSV **65/31.82**;C3 brief 称"1 个 en blog" → CSV 实为 2 个页面;C1(94/15.24)、C3(64/13.33)一致。以 CSV 为准。
 - **未做**: 无网络探针(301 仅代码级确认, 未测线上 HTTP 状态);除本报告与同名 JSON 外零写入;未运行任何 git 命令。
+
+---
+
+## 7. 整合裁决（执行层复核，2026-12-13 11:0x；不改本审计原始结论，只补裁决）
+
+### 7.1 三项硬事实由执行层独立复验
+
+| 复验项 | 方法 | 结果 |
+|---|---|---|
+| C1 的 `/en/blog/eco-paper-bag-gsm/` 是否真已收拢 | 线上跟随重定向（经 127.0.0.1:7890） | **确认**：`/en/blog/eco-paper-bag-gsm/` → 最终落 `/en/guide/eco-paper-bag-gsm/`（HTTP 200）。故 47 次展示是**未重抓存量**，不是第三个可合并资产；本审计「MERGE_ONLY 到 guide」成立 |
+| C1–C4 展示/位次 | `csv.DictReader(utf-8-sig)` 独立复算 Σ(pos×imp)/Σimp | C1 94/15.24、C2 **58/13.81**、C3 64/13.33、C4 **65/31.82** —— 与审计逐项一致（brief 的 59 / 66 以 CSV 为准） |
+| C1–C4 观察主承接 | 同上，按展示取最大页 | C1 blog-eco 47（已 301）→ 实际存活主 = guide 25；C2 buying-guide 44、C3 buying-guide 58、C4 sizes-reference 35 |
+
+### 7.2 一处方向修正：C3「importing paper bags faq」的主承接
+
+审计建议 C3 主承接为 `paper-bag-printing-guide`。执行层裁决**改为 buying-guide**，理由：
+
+1. 该查询 64 展示里 **58 落在 `/en/blog/paper-bag-buying-guide/`**（位次 13.40），printing-guide 仅 6；
+2. 唯一证据（进口 Q&A 4 项）本身就在 buying-guide —— 把答题资产搬到弱页，等于自己丢掉正在排名的载体（战略 §6 形态 D 明确：选一个权威指南，**不等于**选展示最少的那页）；
+3. 因此 C3 的正确动作是 **MERGE_ONLY 进 buying-guide**（补 HS/关税/Incoterms 缺口），printing-guide 只作交叉链接。**禁 canonical、禁 301、禁删页**（replacement coverage 仍 NOT_PROVEN）。
+
+### 7.3 其余三簇维持审计结论
+
+- **C1**：merge-only 进 `/en/guide/eco-paper-bag-gsm/`；`/en/blog/` 版已 301，其展示将自然衰减，**不得**当第三资产再优化。
+- **C2**：`paper-bag-printing-guide` 作 file-requirements 权威（唯一 5 项文件规格证据），但**必须**从 buying-guide（握 44 展示）加一条精准描述性链接；无 canonical、无 301。
+- **C4**：`calendar-sizes-print-reference` 作权威（35@45.26）；printing-guide 保留摘要 + 链接；**禁止**把 US$1.00 / offset 300+ 并进去。
+
+### 7.4 不变的真值闸门
+
+任何合并都**不得**动：纸袋 MOQ（products.ts=10 vs 内容 100，D2 未决）、桌历尺寸/价格（D1/D3）、FSC 溢价 10–20%、kraft 200 vs 250gsm、PPWR 破损句、不可验证的外部统计。
+**本裁决只定「合并到哪一页」，不定任何商业数字；执行批（12-20…12-26）须逐簇一轮一页。**
