@@ -1,9 +1,9 @@
 # 2026-12-13 · 战略落地批次（P0-006 / P0-001 / P1-008 / P0-002 / P0-004 / P0-005 / P1-009）
 
 VERDICT: PARTIAL
-CONSUMED: `重要文件/2026-12-13-three-site-money-keyword-ranking-and-next-stage-strategy.md`（全 479 行）| `重要文件/2026-12-13/next-stage-task-cards.json`（全 668 行）| `query-page-analysis-summary.json` | `.hermes/logs/lane-status.json` @ 2026-12-09 20:22（DSH 腿接入前）| `.hermes/logs/lane-runs.jsonl`（176 行基线，17 条 12-13 前未提交改动）| `.hermes/cron-prompts/lane-results-bus-contract.md` | `.hermes/logs/2026-12-12-ZP-{blog-deepfix,daily-content,k3-review,cron-watchdog}.md` | `scripts/{lane-git-commit.py,lane-preflight.py,lane-status.mjs,cron-watchdog.py}`
+CONSUMED: `重要文件/2026-12-13-three-site-money-keyword-ranking-and-next-stage-strategy.md`（全 479 行）| `重要文件/2026-12-13/next-stage-task-cards.json`（全 668 行）| `query-page-analysis-summary.json` | `.hermes/logs/lane-status.json` @ 2026-12-09 20:22（DSH 腿接入前）| `.hermes/logs/lane-runs.jsonl`（176 行基线）| `.hermes/cron-prompts/lane-results-bus-contract.md` | `.hermes/logs/2026-12-12-ZP-{blog-deepfix,daily-content,k3-review,cron-watchdog}.md` | `scripts/{lane-git-commit.py,lane-preflight.py,lane-status.mjs,cron-watchdog.py}`
 DELIVERED: 6 张任务卡落地（P0-001/P0-002/P0-004/P0-005/P0-006/P1-008）+ 1 张审计（P1-009）；src 改动仅 `src/data/blog-data/en.json`（1 文件 1 行，5 处内部编辑引用清零，title/desc/canonical 未动）；新增 3 个脚本 + 2 处脚本加固 + 契约文件 STEP -2 段；`docs/assets/2026-12-13/` 三档 GSC + manifest
-NEXT: ① 部署本批（push 门禁判定见 §7）后 24h 内独立探针复核 en catalog 线上 0 残留；② 12-15 四 hub D7 只能写 MEASURE（GSC 数据实际末日 12-10，见 §3 边界）；③ D1/D2/D3 仍待 K3，纸袋 64 处 MOQ-100 一律不动；④ 12-16…12-18 才轮到 en catalog PDP / zh rush / zh certificates 单变量批（战略 §10.1 表）
+NEXT: ① 已部署并线上复探（§8/§9）；仍按 §11 打开 D1/D2/D3；② 12-15 四 hub D7 只能写 MEASURE（GSC 数据实际末日 12-10，见 §3 边界）；③ 纸袋 64 处 MOQ-100 在 D2 拍板前一律不动；④ 12-16…12-18 才轮到 en catalog PDP / zh rush / zh certificates 单变量批（战略 §10.1 表）；⑤ DSH 总线自然轮 7 天验证，首次复盘 2026-12-20
 
 数据来源:
 - GSC Search Analytics API（service account `zprintpro-gsc-reader@...`，`sc-domain:zprintpro.com`），本批 2026-12-13 08:3x 拉取，请求窗 2026-11-15…2026-12-12，实际数据末日 **2026-12-10**
@@ -108,22 +108,38 @@ NEXT: ① 部署本批（push 门禁判定见 §7）后 24h 内独立探针复�
 - **Top D3 blocker（TB-06）**：ja textbooks PDP 同屏出现 **¥1,288** 与 **¥100–1,000** 两套价格，叠加 157g/250g 与 MOQ 口径冲突 → 必须 K3 裁决后才能动（本批不动）。
 - **D3 编号冲突**：SSoT 里 D3 = `en_small_batch_stickers`，ja 无源声明实际对应 D5/D6。已标 `D3-ID-COLLISION`，建议 K3 一次性正名，否则后续每个车道都会引错。
 
-## 8. 部署 / push 判定
+## 8. 部署 / push 判定（已执行成功）
 
 - 本批 commit 使用**精确 pathspec**，不 `git add -A`；未夹带会话前既有的 150 项未跟踪/已修改脏文件（含 `public/sitemap-image.xml`、`cron-lanes.json`、`lane-runs.jsonl` 等历史遗留）。
-- 远端基线：`origin_ssh/main = 8cf32eaa`（12-12 21:35）。本地另有 **2 个未推 docs commit**（`af16217c`、`5fc3cba6`）→ 本次 push 会一并带上，仍属 1 次 CF build。
-- 门禁：`push-gate-check` 在本沙箱 **BLOCKED**（`cannot resolve origin_ssh head`；`git ls-remote` 因沙箱命名管道限制 `win32 error 5`，非远端故障）。按 §0.25.11「门禁不过就不推」，本批以**本地 commit**收尾并在此登记；恢复推送后按 §12 做 `verify-deploy` + 线上探针。
+- 提交：`5f39471e`（32 文件，+8,268 / −27）。pre-commit 钩子实际跑过：`DoD 铁律 通过 / Encoding 通过 / Simplified Chinese 通过`；pre-push 钩子跑了 12 段 blog 骨架 + 规则翻译层等 21 道门童，全绿。
+- 远端：`8cf32eaa..5f39471e  main -> main`（连带 12-12 的 2 个未推 docs commit，仍只 1 次 CF build）。
+- `node scripts/verify-deploy.mjs 5f39471e` → **CF Pages: success**（run 150864036670），`PASS — deploy is live`。
 
-## 9. 未验证边界（不许外推）
+## 9. 线上独立验收（部署后，2026-12-13 08:3x）
+
+`https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/` → HTTP 200：
+
+| 检查 | 结果 |
+|---|---|
+| `【evidence over badge】` / `【issuer and date】` | **0** |
+| `to be calibrated` / `print-truth decision` | **0** |
+| 改写句 1 | 已渲染：「The figures in this profile describe scope, not a quoted price: production dates, freight and duty are confirmed in the written quotation.」 |
+| 改写句 2 | 已渲染：「The 3mm bleed default is the specification applied to every catalogue file we print.」 |
+| Sources 行 | 已渲染：「ZprintPro's current print specification for the 3mm bleed default」 |
+| `<title>` | `China Catalogue Printing Supplier Guide 2026 \| ZprintPro`（未动） |
+
+→ P0-005 的「源 0 / 线上 0」双条件**同时成立**。这是卫生修复，**不附带任何排名结论**。
+
+## 10. 未验证边界（不许外推）
 
 - 无本批改动导致的排名/点击变化证据：en catalog 是卫生修复，**不带来排名结论**（战略 §P0-005 retest 明写）。
-- 四 hub D7（12-15）与 transparent / design-file-specs D7（12-19）都还没到，且受 §3 的 GSC 滞后约束。
+- 四 hub D7（12-15）与 transparent / design-file-specs D7（12-19）都还没到，且受 §3 的 GSC 滞后约束（12-15 可测数据约止于 12-12）。
 - 无 country×page；无 GA4/008/订单/询盘数据（§0.37 已关闭，本批不接）。
-- DSH 总线接回的自然轮验证要 **7 个连续日**（任务卡 P0-001 retest：首次复盘 2026-12-20）。
-- 线上 en catalog 仍含 5 处旧串，直到本批部署。
+- DSH 总线接回的自然轮验证要 **7 个连续日**（任务卡 P0-001 retest：首次复盘 2026-12-20）。本批只证明了「代码可用 + 盘面判定正确」，**不是** 7 天自然轮已通过。
+- 全仓 `【` 仍有 143 处（其他 en 文章的内部标记），本卡范围只含 catalog 一篇；其余需另立 bounded 卡，不在本批擅自扩围。
 
-## 10. 需要 K3 的（只列真值，不塞回已关闭的数据接入）
+## 11. 需要 K3 的（只列真值，不塞回已关闭的数据接入）
 
 1. **D2 纸袋 MOQ**：现内容层 64 处写 100，`products.ts` 写 10。先定真值，再谈 64 处批量清理（一次性 bounded 批，不逐条改）。
 2. **D1 posters 三套价**：A1/A2 近首页页在真值未决前只做技术验收 + HOLD。
-3. **D3 ja 无源声明 + 编号正名**：含 TB-06 双价冲突与 `D3-ID-COLLISION`。
+3. **D3 ja 无源声明 + 编号正名**：含 TB-06 双价冲突（¥1,288 vs ¥100–1,000）与 `D3-ID-COLLISION`。
