@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "generated_for": "2026-12-13 strategy · P1-007 fixed same-query/same-page decision table",
+  "caliber_rules": [
+    "Cohort = (query, page) pairs present in BOTH the baseline file and the current file, restricted to the experiment's locale and page set. New rows are excluded from deltas.",
+    "position = sum(position*impressions)/sum(impressions) per side; never a plain mean of row positions.",
+    "A row that disappears from the current file is LOST_PAIR and never silently counted as improvement.",
+    "Decision vocabulary: MEASURE / HOLD / FIX_SIGNAL / STOP_SIGNAL. SCALE is never emitted by a script; only ZP-k3-review may sign it off.",
+    "Impression growth from new rows is never reported as same-cohort growth."
+  ],
+  "experiments": [
+    {
+      "id": "EXP-1208-HUB-4",
+      "title": "zh-hk four hub first-screen direct answers + PDP backlinks",
+      "locale": "zh-hk",
+      "deployed_date": "2026-12-08",
+      "d7": "2026-12-15",
+      "d14": "2026-12-22",
+      "d28": "2027-01-05",
+      "deploy_evidence": ["87753d70", "b2595edd"],
+      "page_patterns": [
+        "https://zprintpro.com/zh-hk/category/posters/",
+        "https://zprintpro.com/zh-hk/category/stickers/",
+        "https://zprintpro.com/zh-hk/category/calendars/",
+        "https://zprintpro.com/zh-hk/category/packaging/"
+      ],
+      "variables_changed": [
+        "first-screen direct-answer block on four hubs",
+        "PDP to hub backlinks on four PDPs"
+      ],
+      "confounders": [
+        "four hubs changed in one batch (not one page / one variable)",
+        "backlink batch landed in the same window as the answer blocks",
+        "December 2026 spam update window (2026-12-08, 1d4h) overlaps the deploy day"
+      ],
+      "owner": "ZP-k3-review",
+      "expected_cohort_pairs": 69,
+      "note": "69 pairs = zh-hk query×page intersection restricted to the four hub category URLs (reproduced 2026-12-13)."
+    },
+    {
+      "id": "EXP-1212-TRANSPARENT",
+      "title": "zh-hk transparent-stickers G1 direct-answer block",
+      "locale": "zh-hk",
+      "deployed_date": "2026-12-12",
+      "d7": "2026-12-19",
+      "d14": "2026-12-26",
+      "d28": "2027-01-09",
+      "deploy_evidence": ["e83ac325c516006f6369c129a3764cbc100ed4e2"],
+      "page_patterns": [
+        "https://zprintpro.com/zh-hk/product/transparent-stickers/"
+      ],
+      "variables_changed": ["G1 first-screen answer block (+26 lines, -0)"],
+      "confounders": [
+        "pushed in the same batch as the design-file-specs rewrite and its meta description"
+      ],
+      "owner": "ZP-k3-review",
+      "expected_cohort_pairs": null
+    },
+    {
+      "id": "EXP-1212-DESIGN-FILE-ZH",
+      "title": "zh-hk design-file-specs deep rewrite",
+      "locale": "zh-hk",
+      "deployed_date": "2026-12-12",
+      "d7": "2026-12-19",
+      "d14": "2026-12-26",
+      "d28": "2027-01-09",
+      "deploy_evidence": ["8cf32eaa"],
+      "page_patterns": [
+        "https://zprintpro.com/zh-hk/blog/design-file-specs/"
+      ],
+      "variables_changed": ["body rewrite 7,068 -> 14,063 chars", "meta description changed in the same batch"],
+      "confounders": [
+        "snippet (meta description) and body changed simultaneously -> single-variable claim impossible",
+        "en / ja same slug still the old draft (do not mix locales)"
+      ],
+      "owner": "ZP-k3-review",
+      "expected_cohort_pairs": null
+    }
+  ]
+}

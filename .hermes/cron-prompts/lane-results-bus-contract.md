@@ -32,7 +32,28 @@ python scripts/dsh-lane-bus.py finish --lane <本车道名> --verdict BLOCKED --
 
 ---
 
+## 〇之二、固定复测口径（2026-12-13 起，weekly / k3 / daily 复测必用同一套命令）
+
+> 背景：战略 §11.3 已定「同词同页变化在 D7 前只能描述」。但手搓对比 CSV 时口径会漂移（哪些 pair 算同一对、
+> 新行怎么排除、位次怎么合、窗口差多少），同一实验两次复测能得出不同结论。故把口径写死成代码 + 注册表。
+
+| 用途 | 命令 | 说明 |
+|---|---|---|
+| 实验清单（口径冻结） | `scripts/cohort-experiments.json` | 每个实验的 locale / page 集合 / 部署日 / D7·D14·D28 / confounders |
+| 同词同页复测 | `python scripts/same-query-same-page-cohort.py --experiment <ID> --baseline <pre.csv> --current <post.csv> [--data-end YYYY-MM-DD]` | 双方法复算；不一致输出 `INVALID`，**不读方向** |
+| 线上技术断言 | `python scripts/hub-experiment-live-assert.py` | 12-08 四 hub 批：16 条（含 en/ja 负样本护栏） |
+| 决策词 | `MEASURE / HOLD / FIX_SIGNAL / STOP_SIGNAL` | **`SCALE` 脚本永不输出**，只能由 ZP-k3-review 签字 |
+
+三条硬口径（写进报告，别省）：
+1. cohort = 两档都存在的 (query,page) 对；新行不计增量；消失行 >20% → `FIX_SIGNAL`。
+2. 位次 = `Σ(position×impressions)/Σimpressions`；禁止行平均。
+3. 两个 28 天档是**滚动窗**（重叠约 26 天）→ 展示增量受窗口位移污染，位次才是 D7 前的可用信号；
+   要判量必须另拉「部署前 28 天 + 部署后 N 天」两段不重叠的窗（`pre_post_recipe` 已写进 cohort JSON）。
+
+---
+
 > **2026-11-13 收尾口径修正**：完整四字段且非 AUTO-FILL 的 `OK／PARTIAL／NO_OP` 都是可正常收尾的真实报告。PARTIAL=已交付+待跟进，state=completed 但必须 ATTENTION，下轮只处理 NEXT；NO_OP=有证据的合法无变更退出，state=completed 且不重试；FAILED／BLOCKED／STALE 仍不得通过。`run-context.suppressed_retry_queue` 表示历史异常已被后续真实终态闭合，不得重复派发。下文旧集合以本段为准。
+
 
 > **签发**: K3 2026-09-19 指令 —— 「这些定时任务结果是要给 deepseek 执行任务的数据依据和支撑的，不是给 K3 的」。
 > **本文件是 5 条车道共享段**（daily-content / gsc-feedback / weekly-meta / blog-deepfix / monthly-matrix），位于各 prompt 首部第 -1 优先级。
