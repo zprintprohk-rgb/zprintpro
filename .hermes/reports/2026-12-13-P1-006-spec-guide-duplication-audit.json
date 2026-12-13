@@ -1,0 +1,443 @@
+{
+  "task": "ZP-20261213-P1-006",
+  "title": "English specification-intent cluster duplication audit + bounded consolidation plan",
+  "audit_date": "2026-12-13",
+  "mode": "READ_ONLY_AUDIT",
+  "repo": "F:/zprintpro-nextjs",
+  "branch": "main",
+  "data_source": "docs/assets/2026-12-13/gsc-query-page-28d.csv (UTF-8-BOM, 2,893 data rows), columns 热门查询/页面/点击次数/展示/点击率(%)/排名",
+  "data_window_requested": "2026-11-15..2026-12-12",
+  "data_window_actual_end": "2026-12-10",
+  "method_notes": [
+    "CSV read with csv.DictReader(encoding='utf-8-sig'); query matched case-insensitively on the stripped 热门查询 value (exact query string, not fuzzy).",
+    "Weighted position = sum(position_i * impressions_i) / sum(impressions_i) per query, arithmetic shown in clusters[].weighted_position.",
+    "Content inventoried from source of truth: src/data/blog-data/en.json (JSON posts), src/data/buying-guides.ts (blog-rendered buying guides), src/data/pillar-content.ts (guide/[slug] pillar+cluster).",
+    "Counts (words/tables/headings/FAQ) computed by parsing the en HTML content strings; h2/h3 counted separately; FAQ counted as <strong>Q[:：] pairs.",
+    "Business truth cross-checked against src/data/products.ts (minQuantity, basePrice/basePrice_en, variables.sizes, variables.quantities).",
+    "No network probe was performed: the /blog/eco-paper-bag-gsm/ 301 claim is verified in code (next.config.js buildGuideRedirects()), not by live HTTP status."
+  ],
+  "clusters": [
+    {
+      "id": "C1",
+      "query_intent": "paper bag thickness (GSM) selection guide",
+      "queries": ["paper bag thickness guide"],
+      "rows": [
+        {"query": "paper bag thickness guide", "page": "https://zprintpro.com/en/blog/eco-paper-bag-gsm/", "impressions": 47, "clicks": 0, "position": 16.70},
+        {"query": "paper bag thickness guide", "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/", "impressions": 22, "clicks": 0, "position": 12.73},
+        {"query": "paper bag thickness guide", "page": "https://zprintpro.com/en/guide/eco-paper-bag-gsm/", "impressions": 25, "clicks": 0, "position": 14.72}
+      ],
+      "weighted_position": {
+        "value": 15.24,
+        "arithmetic": "(16.70*47 + 12.73*22 + 14.72*25) / (47+22+25) = (784.90 + 280.06 + 368.00) / 94 = 1432.96 / 94 = 15.2443 -> 15.24",
+        "impressions_total": 94
+      },
+      "candidates": [
+        {
+          "slug": "blog/eco-paper-bag-gsm",
+          "url": "https://zprintpro.com/en/blog/eco-paper-bag-gsm/",
+          "file": "next.config.js buildGuideRedirects() -> src/data/pillar-content.ts (clusters[].slug)",
+          "content_source": "NO independent content: 301 source for the cluster article",
+          "impressions": 47,
+          "position": 16.70,
+          "tables": 0,
+          "headings": 0,
+          "faqs": 0,
+          "unique_evidence": [],
+          "duplicated_evidence": [
+            "Not a separate asset: /<locale>/blog/eco-paper-bag-gsm/ -> 301 -> /<locale>/guide/eco-paper-bag-gsm/ is already emitted by next.config.js (2026-11-28 K3 option-a batch; slug list derived from pillar-content.ts clusters, which contains 'eco-paper-bag-gsm').",
+            "Its 47 impressions are pre-consolidation carry-over in GSC (Google has not dropped/recrawled the redirected URL from the report yet); the page itself holds no content of its own."
+          ]
+        },
+        {
+          "slug": "guide/eco-paper-bag-gsm",
+          "url": "https://zprintpro.com/en/guide/eco-paper-bag-gsm/",
+          "file": "src/data/pillar-content.ts (ecoPaperBagGsmCluster; date 2026-05-13, lastUpdated 2026-05-14)",
+          "content_source": "cluster article under pillar packaging-guide; canonical locked to /<locale>/guide/<slug>/ by guide/[slug]/page.tsx",
+          "impressions": 25,
+          "position": 14.72,
+          "tables": 0,
+          "headings": 7,
+          "faqs": 0,
+          "heading_list": [
+            "H2 120g-150g: Lightweight Economy",
+            "H2 160g-180g: Universal Standard",
+            "H2 190g-250g: Premium Heavy-Duty",
+            "H2 FSC Certification & Eco Appeal",
+            "H2 Cost-Benefit Analysis",
+            "H2 Industry-Specific Recommendations",
+            "H2 Why Choose ZprintPro for Paper Bags"
+          ],
+          "unique_evidence": [
+            "GSM band -> load capacity matrix, the only thickness->use asset in the cluster: 120-150gsm = 1-2kg; 160-180gsm = 3-5kg; 190-250gsm = 5-8kg, plus lead paragraph stating the same three bands.",
+            "Per-band printability constraint: thin 120-150gsm stock should stay single/dual colour to avoid show-through; 190gsm+ is where foil stamping and spot UV hold fine detail.",
+            "FSC + process practice paragraph (FSC chain-of-custody logo placement, soy-based inks, water-based coatings) that no other candidate states.",
+            "Paper-stock guidance inside the bands: 160gsm white card for four-colour beauty/apparel work; 220-250gsm white card + matte/soft-touch for luxury."
+          ],
+          "canonical_state": "canonical already locked to /<locale>/guide/<slug>/ by guide/[slug]/page.tsx; the /blog/ duplicate is already 301 - no further URL-level action available for this asset.",
+          "duplicated_evidence": [
+            "'Cost-Benefit Analysis' section is template filler: the sentence 'Understanding the cost-benefit balance' appears 9 times in src/data/pillar-content.ts.",
+            "'Industry-Specific Recommendations' is template filler: 'Different industries have unique printing requirements' appears 7 times in src/data/pillar-content.ts.",
+            "'Why Choose ZprintPro for Paper Bags' is 2 sentences of marketing, no unique factual evidence.",
+            "Upper bound 250gsm is not reconciled with the catalogue (products.ts kraft-paper-bags specs.material = '牛皮紙 120-200g 級'; white-card-bags = '白卡紙 200-300g 級') nor with /en/blog/paper-bag-printing-guide/ FAQ ('Kraft paper (120-200gsm) ... white card (250-300gsm)')."
+          ]
+        },
+        {
+          "slug": "blog/paper-bag-buying-guide",
+          "url": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+          "file": "src/data/buying-guides.ts (buyingGuides[] slug 'paper-bag-buying-guide'; date 2025-01-15; also the category buying guide mapped from category 'paper-bags')",
+          "content_source": "rendered at /blog/<slug>/ by the blog route; linked from category/[slug] and category-seo-content",
+          "impressions": 22,
+          "position": 12.73,
+          "tables": 2,
+          "headings": 6,
+          "faqs": 4,
+          "heading_list": [
+            "H3 1. How to Choose Paper Bag Material",
+            "H3 2. Common Paper Bag Sizes",
+            "H3 3. Paper Bag Handle Options",
+            "H3 4. Paper Bag Printing Processes",
+            "H3 5. Paper Bag Design Trends 2026",
+            "H3 6. Frequently Asked Questions"
+          ],
+          "table_detail": [
+            "Table 1 (7 rows): Material | Features | Best For - white kraft, yellow kraft, white card, art paper, black card, recycled",
+            "Table 2 (7 rows): Process | Features | Best For - CMYK, Pantone, foil, spot UV, emboss/deboss, varnish"
+          ],
+          "unique_evidence": [
+            "FSC price-premium claim '10-20% more than standard bags' - appears only here, but the number is not traceable to products.ts or any K3-approved fact (see truth_blockers B2).",
+            "FAQ angle 'Kraft paper vs white card?' answered in one line (eco/vintage vs stiffness/vivid print) - only here in this cluster."
+          ],
+          "duplicated_evidence": [
+            "Material table (6 materials, Material/Features/Best For) restates /en/blog/paper-bag-printing-guide/ table 1 (same six materials; 'Yellow Kraft' here vs 'Brown kraft' there).",
+            "Size list S/M/L/XL (200x250x80, 280x350x100, 350x450x120, 450x550x150) is identical to the printing guide's '2. Common Sizes' list.",
+            "Handle list (twisted 5-8kg, flat 3-5kg, die-cut 2-3kg, satin 1-2kg, cotton) is identical to the printing guide's handle list and FAQ weight answer.",
+            "Printing-process table restates the printing guide's finishing list (CMYK, Pantone, foil, spot UV, emboss, varnish/lamination).",
+            "2026 design-trends list (eco/FSC, minimalism, large-area foil, premium handles, variable data) restates the printing guide's '5. 2026 Paper Bag Design Trends'.",
+            "FAQ MOQ '100 pieces' contradicts both products.ts (minQuantity 10) and the printing guide's own MOQ answers (500 / 100 / table 100-500).",
+            "Zero internal links (only a wa.me WhatsApp link) - the page cannot pass any weight to the GSM authority."
+          ]
+        }
+      ],
+      "recommended_primary": "guide/eco-paper-bag-gsm (/en/guide/eco-paper-bag-gsm/)",
+      "recommended_primary_reason": [
+        "Only candidate whose subject IS thickness (slug, title 'Eco Paper Bag GSM Guide | 120g-250g Selection', 3 of 7 H2s are GSM bands); the buyer's informational query is answered by the GSM band matrix, not by a selection guide.",
+        "It is a guide (cluster article on /guide/), not a product/category page, and its canonical URL is already the consolidated /guide/ location - no new canonical is needed.",
+        "It ranks 14.72 on this query versus 12.73 for the buying guide - i.e. 2.0 positions behind despite being the topical match - and it carries zero editorial inbound links plus a 7-month-old lastUpdated (2026-05-14). The buying guide's better position reflects its 2025 category-hub link graph (mapped from category 'paper-bags'), not thickness coverage, so position alone must not be read as answer quality.",
+        "The buying guide has zero thickness/GSM evidence, so it cannot be the authority for this query even though its URL ranks 2 positions higher on this query alone."
+      ],
+      "replacement_coverage": "NOT_PROVEN",
+      "replacement_coverage_basis": "The GSM authority is 529 words, 0 tables, 0 FAQ, and its only thickness evidence is prose bands; two of its seven sections are boilerplate proven duplicated 9x/7x elsewhere. It does not carry: (a) a GSM x paper-stock matrix (kraft cap 200gsm vs white card 200-300gsm per products.ts), (b) thickness-unit conversions (mic/mil), (c) cost/price evidence per GSM band, (d) an upper-bound reconciled with the catalogue (250gsm in title vs 200gsm kraft cap), (e) any FAQ/structured answer. Redirecting or canonicalising either sibling would therefore drop evidence that is not yet replaced. Recommendation is MERGE_ONLY: no canonical, no redirect.",
+      "minimal_change_for_others": [
+        {"target": "https://zprintpro.com/en/guide/eco-paper-bag-gsm/", "change": "MERGE_IN (bounded, 4 blocks): (1) add a GSM x stock table built only from products.ts (kraft 120-200gsm; white card 200-300gsm; soy-ink/FSC on eco SKU); (2) add a short FAQ block (what gsm for paper bags / which gsm for a 3kg load) reusing the existing band numbers; (3) replace the duplicated 'Cost-Benefit Analysis' and 'Industry-Specific Recommendations' sections with GSM-specific evidence or delete-with-replacement (D-blocked until K3 confirms retained facts); (4) add outbound links to /en/blog/paper-bag-printing-guide/ and /en/blog/paper-bag-buying-guide/. Do NOT import the FSC 10-20% price premium."},
+        {"target": "https://zprintpro.com/en/blog/paper-bag-buying-guide/", "change": "KEEP_AS_SUMMARY + LINK: keep the page (it is the category buying guide), add exactly one contextual link from H3 '1. How to Choose Paper Bag Material' to /en/guide/eco-paper-bag-gsm/. Do not merge its material/size/handle/process tables into the GSM guide (they duplicate the printing guide). Do not touch the '100 pieces' MOQ sentence (D2-blocked)."},
+        {"target": "https://zprintpro.com/en/blog/eco-paper-bag-gsm/", "change": "NO_ACTION: 301 -> /en/guide/eco-paper-bag-gsm/ already ships in next.config.js. No new redirect, no canonical edit, no deletion."},
+        {"target": "https://zprintpro.com/en/blog/paper-bag-printing-guide/", "change": "LEAVE_UNTOUCHED for C1: it is the printing-intent authority; adding a thickness section there would re-create the duplication this audit is removing. Only a reciprocal link to the GSM guide is acceptable."}
+      ],
+      "truth_blockers": [
+        {"id": "C1-B1", "fact": "Paper-bag MOQ", "evidence": "products.ts minQuantity = 10 for kraft-paper-bags / white-card-bags / gift-bags / eco-paper-bags / handle-bags, and descriptions say '10 個起'; buying-guides.ts paper-bag-buying-guide FAQ says '100 pieces'; blog-data/en.json paper-bag-printing-guide says '500 pieces for standard prints; 1,000 for foil' in one FAQ and '100 pieces' in another; its pricing table MOQ column reads 100-500 / 500 / 500-1000 / 5,000-50,000 / 1,000; products.ts variables.quantities for handle-bags starts at 100 (tier, not MOQ).", "status": "D2_BLOCKED", "note": "Do not silently pick a value in the merge. The likely reconciliation is 'MOQ 10; first price tier 100', but that is a business decision, not an audit inference."},
+        {"id": "C1-B2", "fact": "FSC price premium 10-20%", "evidence": "buying-guides.ts paper-bag-buying-guide FAQ: '10-20% more than standard bags'. No corresponding figure in products.ts (eco-paper-bags basePrice 8 HKD vs kraft 8 HKD, basePrice_en 1.84 vs 1.02) and no K3-approved source located.", "status": "D2_BLOCKED", "note": "Exclude from any merge; the in-repo price data does not support the stated premium."},
+        {"id": "C1-B3", "fact": "Kraft GSM ceiling (200 vs 250)", "evidence": "products.ts kraft-paper-bags specs.material = '牛皮紙 120-200g 級'; ECO cluster title says '120g-250g' and asserts a 190-250gsm premium band; printing guide says kraft 120-200gsm, white card 250-300gsm.", "status": "D2_BLOCKED", "note": "A GSM x stock table cannot be written until the stocked GSM ladder per SKU is confirmed."},
+        {"id": "C1-B4", "fact": "Paper-bag finished size set", "evidence": "Content (both blogs, identical list): small 200x250x80, medium 280x350x100, large 350x450x120, XL 450x550x150. products.ts handle-bags variables.sizes: 180x230x80 / 250x300x100 / 320x400x120; white-card-bags option label 180x230x80.", "status": "D2_BLOCKED", "note": "Any size table merge would import a size set the catalogue does not sell."}
+      ]
+    },
+    {
+      "id": "C2",
+      "query_intent": "paper bag print file requirements (print-ready artwork spec)",
+      "queries": ["paper bag print file requirements"],
+      "rows": [
+        {"query": "paper bag print file requirements", "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/", "impressions": 44, "clicks": 0, "position": 14.02},
+        {"query": "paper bag print file requirements", "page": "https://zprintpro.com/en/blog/paper-bag-printing-guide/", "impressions": 14, "clicks": 0, "position": 13.14}
+      ],
+      "weighted_position": {
+        "value": 13.81,
+        "arithmetic": "(14.02*44 + 13.14*14) / (44+14) = (616.88 + 183.96) / 58 = 800.84 / 58 = 13.8076 -> 13.81",
+        "impressions_total": 58
+      },
+      "candidates": [
+        {
+          "slug": "blog/paper-bag-buying-guide",
+          "url": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+          "file": "src/data/buying-guides.ts (buyingGuides[] slug 'paper-bag-buying-guide'; date 2025-01-15)",
+          "content_source": "blog-rendered buying guide",
+          "impressions": 44,
+          "position": 14.02,
+          "tables": 2,
+          "headings": 6,
+          "faqs": 4,
+          "unique_evidence": [],
+          "duplicated_evidence": [
+            "Contains ZERO file-specification evidence: no bleed, safe zone, DPI, colour mode, PDF/X variant, or font-embedding instruction anywhere in the 364-word body or its 4 FAQs.",
+            "It ranks for this query only through title/description overlap ('Paper Bag Printing Buying Guide: Materials, Sizes & Handles') and site-level topical relevance - a relevance mismatch, not an answer."
+          ]
+        },
+        {
+          "slug": "blog/paper-bag-printing-guide",
+          "url": "https://zprintpro.com/en/blog/paper-bag-printing-guide/",
+          "file": "src/data/blog-data/en.json (slug 'paper-bag-printing-guide'; date 2026-07-02; no lastUpdated)",
+          "content_source": "blog post (en.json), rendered by blog/[slug]",
+          "impressions": 14,
+          "position": 13.14,
+          "tables": 2,
+          "headings": 15,
+          "faqs": 9,
+          "heading_list": [
+            "H2 Quick Answer - How Do I Set Up a Print-Ready Paper Bag File?",
+            "H2 2026 Paper Bag Market - Size, Growth & Why Kraft Leads",
+            "H2 Paper Bag Pricing & MOQ - 2026 China Factory Reference",
+            "H2 Why Print Shops Reject Paper Bag Files - 2026 Rejection Breakdown",
+            "H2 Related Guides & Products (Topic Cluster)",
+            "H3 1. Material Selection",
+            "H3 2. Common Sizes",
+            "H3 3. Handle Materials",
+            "H3 4. Printing & Finishing",
+            "H3 5. 2026 Paper Bag Design Trends",
+            "H3 FAQ - Paper Bag Printing",
+            "H3 Why US Small Businesses Choose ZprintPro",
+            "H3 Frequently Asked Questions",
+            "H3 Related Services",
+            "H3 Order Direct - Custom Paper Bags in 4 Steps"
+          ],
+          "unique_evidence": [
+            "Six-rule print-ready spec block: 3mm bleed with a worked example (22x30cm bag -> 22.6x30.6cm file), 3-5mm safe zone inside trim, 300 DPI photos/gradients, 600 DPI fine line work, CMYK, PDF/X-1a, fonts embedded or outlined.",
+            "Rejection-cause taxonomy with ranked percentages: missing bleed 61% of rejections, plus RGB-mode and low-resolution causes; states 22-61% rejection rate for non-compliant files.",
+            "Preflight procedure: Illustrator Window -> Output -> Preflight or Acrobat Pro Preflight before submission.",
+            "Restated short list at the end of the page: '3 mm bleed, 3-5 mm safe zone, 300 DPI for photos, 600 DPI for fine line work, CMYK color mode, PDF/X-1a delivery, all fonts embedded or outlined.'",
+            "Free dieline template offer in the closing CTA - only asset in the cluster offering a template."
+          ],
+          "duplicated_evidence": [
+            "Owns two FAQ blocks (H3 'FAQ - Paper Bag Printing' and H3 'Frequently Asked Questions') and answers 'What is the minimum order quantity?' twice with different values (500 vs 100).",
+            "Shares the material table, size list, handle list, finishing list and 2026 trend list with /en/blog/paper-bag-buying-guide/ (this asset is the origin of the duplication; the buying guide is the copy)."
+          ]
+        }
+      ],
+      "recommended_primary": "blog/paper-bag-printing-guide (/en/blog/paper-bag-printing-guide/)",
+      "recommended_primary_reason": [
+        "It is the only candidate in the cluster that answers the query at all: full 6-point spec, a worked bleed example, a rejection taxonomy and a preflight procedure.",
+        "The 44-impression competitor has zero file-spec content, so the intent is not actually duplicated - the SERP is showing a relevance mismatch.",
+        "Depth: 2,308 words / 15 headings / 2 tables vs 364 words / 6 H3 / 2 tables; it is also the most internally connected paper-bag asset (19 link instances, 11 unique destinations)."
+      ],
+      "replacement_coverage": "PROVEN",
+      "replacement_coverage_basis": "The primary already states the complete requirement set (bleed 3mm, safe zone 3-5mm, 300/600 DPI, CMYK, PDF/X-1a, fonts embedded/outlined) with a worked example and a preflight step, and there is nothing on the competing URL to replace (zero file-spec sentences). Caveat: the two external statistics it cites (98% first-time approval, 22-61% rejection) are unverifiable in-repo and must not be copied into any other page (see C2-B2). Because coverage is proven at intent level and there is no second answer asset, no canonical/redirect is proposed for this cluster.",
+      "minimal_change_for_others": [
+        {"target": "https://zprintpro.com/en/blog/paper-bag-buying-guide/", "change": "LEAVE_UNTOUCHED for file-spec intent (nothing to merge). Only an optional one-line link to the printing guide's 'Quick Answer' section is acceptable; do not add a file-spec section there (would re-duplicate)."},
+        {"target": "https://zprintpro.com/en/blog/paper-bag-printing-guide/", "change": "MERGE_IN (internal dedupe only, no new facts): collapse the two FAQ blocks into one and drop the duplicated MOQ question once K3 resolves C1-B1; keep the existing 'Quick Answer' H2 as the answer target for C2. Do not add new statistics."}
+      ],
+      "truth_blockers": [
+        {"id": "C2-B1", "fact": "MOQ repeated twice with different values inside one page", "evidence": "paper-bag-printing-guide: 'A: 500 pieces for standard prints; 1,000 for foil or UV finishes.' vs 'A: ZprintPro standard styles start at 100 pieces for small-batch logo customization.'", "status": "D2_BLOCKED", "note": "Same blocker family as C1-B1; a merge/dedupe must not silently choose."},
+        {"id": "C2-B2", "fact": "External statistics and citations", "evidence": "Page cites 'per PrintingBag 2026 print-ready artwork guide', 'Healey Packaging artwork guidelines', 'Healey Packaging's published metric' (98% first-time approval, 22-61% rejection) - none verifiable from the repo, and no K3 approval record located.", "status": "D1_BLOCKED", "note": "Do not merge these numbers into any sibling page; per AGENTS §0.36.2 industry citations must be verified before reuse."}
+      ]
+    },
+    {
+      "id": "C3",
+      "query_intent": "importing paper bags FAQ (import/export compliance + practical Q&A)",
+      "queries": ["importing paper bags faq"],
+      "rows": [
+        {"query": "importing paper bags faq", "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/", "impressions": 58, "clicks": 0, "position": 13.40},
+        {"query": "importing paper bags faq", "page": "https://zprintpro.com/en/blog/paper-bag-printing-guide/", "impressions": 6, "clicks": 0, "position": 12.67}
+      ],
+      "weighted_position": {
+        "value": 13.33,
+        "arithmetic": "(13.40*58 + 12.67*6) / (58+6) = (777.20 + 76.02) / 64 = 853.22 / 64 = 13.3316 -> 13.33",
+        "impressions_total": 64
+      },
+      "candidates": [
+        {
+          "slug": "blog/paper-bag-buying-guide",
+          "url": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+          "file": "src/data/buying-guides.ts (buyingGuides[] slug 'paper-bag-buying-guide'; date 2025-01-15)",
+          "content_source": "blog-rendered buying guide",
+          "impressions": 58,
+          "position": 13.40,
+          "tables": 2,
+          "headings": 6,
+          "faqs": 4,
+          "unique_evidence": [],
+          "duplicated_evidence": [
+            "Zero import/export evidence: no HS code, no commercial invoice / packing list, no Incoterms, no duty/VAT, no customs or port lead time, no documentary requirements. Its 4 FAQs are MOQ, kraft-vs-card, load weight and FSC premium.",
+            "It nonetheless absorbs the import-intent impressions: same CSV shows 'how to import paper bags' 25 imps @16.04, 'paper bag import guide' 26 imps @14.81, 'paper bag import process' 6 imps @18.17 and 'paper bag export documents' 4 imps @13.00 all landing here - intent with no matching content."
+          ]
+        },
+        {
+          "slug": "blog/paper-bag-printing-guide",
+          "url": "https://zprintpro.com/en/blog/paper-bag-printing-guide/",
+          "file": "src/data/blog-data/en.json (slug 'paper-bag-printing-guide'; date 2026-07-02)",
+          "content_source": "blog post (en.json)",
+          "impressions": 6,
+          "position": 12.67,
+          "tables": 2,
+          "headings": 15,
+          "faqs": 9,
+          "unique_evidence": [
+            "PBOM vs SOS structural Q&A (pinched-bottom-open-mouth vs self-opening-sack) - only statement of bag construction formats in the cluster.",
+            "EU PPWR export Q&A: states the EU Packaging and Packaging Waste Regulation applies from February 2025 and tightens paper-bag export requirements - the only compliance statement in the cluster.",
+            "Pricing/MOQ table with an 'EU export, US West Coast' eco-compostable row and an explicit China factory reference frame - the only import-cost evidence.",
+            "Lead-time framing for import buyers: 7-10 working days standard, DHL Express 2-4 days, and a Q3-Q4 capacity warning (2-3 weeks longer than 2025)."
+          ],
+          "duplicated_evidence": [
+            "The two import Q&As are physically buried inside the 'H2 Related Guides & Products (Topic Cluster)' block, not under a FAQ heading - structure, not content, is why this asset does not rank for the query.",
+            "Its import answers are 2 of 9 questions; the rest duplicate MOQ/lead-time/weight facts already on the buying guide."
+          ]
+        }
+      ],
+      "recommended_primary": "blog/paper-bag-printing-guide (/en/blog/paper-bag-printing-guide/)",
+      "recommended_primary_reason": [
+        "Only candidate with any import/export evidence (PBOM/SOS, EU PPWR, China-factory pricing and lead time).",
+        "The 58-impression competitor is a relevance mismatch with zero import content, so concentrating the intent here does not sacrifice existing evidence.",
+        "It is already the most linked paper-bag asset, so any added import depth inherits internal-link support."
+      ],
+      "replacement_coverage": "NOT_PROVEN",
+      "replacement_coverage_basis": "Import intent needs HS classification, commercial invoice/packing list, Incoterms, duty/VAT and sea-vs-air transit, and none exists anywhere in the cluster; the primary contributes only 2 Q&As and one of them (PPWR) contains a garbled, unverified regulatory sentence. The 58 impressions currently landing on a page with no import answer prove an intent-coverage gap, not a resolved overlap. MERGE_ONLY: no canonical, no redirect.",
+      "minimal_change_for_others": [
+        {"target": "https://zprintpro.com/en/blog/paper-bag-printing-guide/", "change": "MERGE_IN (structure move, no new facts): lift the PBOM/SOS and EU PPWR Q&As out of 'Related Guides & Products' into a dedicated H2 'Importing paper bags - FAQ' and keep the China-factory pricing table next to it. Do not add HS codes, duty rates or Incoterms unless K3 supplies verifiable values."},
+        {"target": "https://zprintpro.com/en/blog/paper-bag-buying-guide/", "change": "KEEP_AS_SUMMARY + LINK: leave the 4 existing FAQs, add one link from section 6 to the printing guide's new import FAQ block. Do not write import facts into this page."},
+        {"target": "https://zprintpro.com/en/guide/eco-paper-bag-gsm/", "change": "LEAVE_UNTOUCHED: no import intent."}
+      ],
+      "truth_blockers": [
+        {"id": "C3-B1", "fact": "EU PPWR regulatory statement", "evidence": "paper-bag-printing-guide text: 'The EU Packaging and Packaging Waste Regulation (PPWR), in for from February 2025, requires that all paper ...' - sentence is grammatically broken at the date clause and the obligation is unverified.", "status": "D1_BLOCKED", "note": "Do not promote or extend this sentence until the regulation text is verified; a merge would make a broken compliance claim more prominent."},
+        {"id": "C3-B2", "fact": "Import cost/duty/MOQ figures", "evidence": "Pricing table rows (5,000-50,000 MOQ for SOS bags; US$0.02-0.05/pc) and PPWR/eco-compostable export rows have no in-repo source; products.ts only carries minQuantity 10 and basePrice 8-20 HKD for paper bags.", "status": "D2_BLOCKED", "note": "Any import FAQ expansion that states cost or MOQ is blocked pending K3."}
+      ]
+    },
+    {
+      "id": "C4",
+      "query_intent": "calendar sizes (dimension reference)",
+      "queries": ["calendar sizes"],
+      "rows": [
+        {"query": "calendar sizes", "page": "https://zprintpro.com/en/blog/calendar-printing-guide/", "impressions": 30, "clicks": 0, "position": 16.13},
+        {"query": "calendar sizes", "page": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/", "impressions": 35, "clicks": 0, "position": 45.26}
+      ],
+      "weighted_position": {
+        "value": 31.82,
+        "arithmetic": "(16.13*30 + 45.26*35) / (30+35) = (483.90 + 1584.10) / 65 = 2068.00 / 65 = 31.8154 -> 31.82",
+        "impressions_total": 65
+      },
+      "candidates": [
+        {
+          "slug": "blog/calendar-printing-guide",
+          "url": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+          "file": "src/data/blog-data/en.json (slug 'calendar-printing-guide'; date 2026-08-05; no lastUpdated)",
+          "content_source": "blog post (en.json); linked from category/[slug]/v9 CategoryPageV9 and 26 total slug references in src",
+          "impressions": 30,
+          "position": 16.13,
+          "tables": 3,
+          "headings": 9,
+          "faqs": 7,
+          "table_detail": [
+            "Table 1 (7 rows): Format | Common specs | Binding | Best fit - wall A3/A2, desk A5, custom, mini ~85x55/90x60, photo frame A5/A4, magnetic A5/A4 0.5/1mm",
+            "Table 2 (5 rows): Paper | Weight | Character | Typical use - coated art 157-300gsm, matte art 200-300gsm, cover stock, woodfree/kraft 120-250gsm",
+            "Table 3 (7 rows): Item | Published position | Notes - unit price 'From US$1.00/pc', min order '1 pc minimum (offset 300+)', free layout, 4-hour proof, 7-10 business days, DHL/FedEx"
+          ],
+          "unique_evidence": [
+            "Binding mapped per format (Wire-O/hanger strip for wall; easel base plus wire binding for desk; saddle stitch or trimmed sheet for mini; soft magnet backing for magnetic).",
+            "Seasonal ordering timetable: golden window Aug 15 - Oct 15, order by Sep 15 to land early December; Q4 capacity allocated in order of confirmation.",
+            "Design guidance: treat each of the 12 month pages as ad space (logo, phone, WhatsApp, website per page; reverse for service list/voucher).",
+            "Industry demand pattern: banks/insurers/estate agents -> desk; restaurants/retail/salons -> wall; plus a 10-industry list.",
+            "Operational facts: free layout service, 4-hour digital proof.",
+            "Shipping and file-handling facts: UK/US/AU shipping coverage and a 'no finished design file' FAQ (Q6)."
+          ],
+          "duplicated_evidence": [
+            "Paper-weight/binding evidence overlaps the sizes reference's component table (both 5 rows: face stock 150-300gsm, base/greyboard, binding options, finishes).",
+            "Price and MOQ duplicated with the sizes reference and mutually contradictory: 'From US$1.00/pc' and '1 pc minimum (offset 300+)' here vs 'from US$0.40 per unit' / 'HK$3-8 per copy' / 'the step from 10 to 100 copies' there.",
+            "Its desk row says 'A5 (148x210mm) upright or easel', which matches products.ts desk-calendars (A5 or A4) but contradicts the sizes reference's 150x180 / 200x230."
+          ]
+        },
+        {
+          "slug": "blog/calendar-sizes-print-reference",
+          "url": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+          "file": "src/data/blog-data/en.json (slug 'calendar-sizes-print-reference'; date 2026-10-16; lastUpdated 2026-10-16)",
+          "content_source": "blog post (en.json); only 7 slug references in src (blog-data x2 per locale + blog-posts metadata), no category/product inbound link",
+          "impressions": 35,
+          "position": 45.26,
+          "tables": 3,
+          "headings": 12,
+          "faqs": 6,
+          "table_detail": [
+            "Table 1 (7 rows): Type | Dimensions | Structure | Typical use - desk 150x180/200x230, wall A3 297x420/A2 420x594, calendar card 100x150, mini 85x55, photo frame A5/A4, magnetic A5/A4",
+            "Table 2 (5 rows): Component | Options | Notes - face stock 150-300gsm, base 1-2mm greyboard, binding wire-o/saddle/perfect/flat cut, finish foil/spot UV/lamination/rounded corners",
+            "Table 3 (5 rows): Quantity | Who it suits | What changes - 1-10 sample, 50-300 small business, 500-1,500 retail chain, 1,500+ bank/insurer"
+          ],
+          "unique_evidence": [
+            "Master size table with exact mm for 6 formats - the only structured dimension table in the cluster.",
+            "Calendar-card format 100x150mm (mail insert) - absent from the printing guide and from products.ts (no calendar-card SKU).",
+            "Custom-dimension policy: 'any dimension is cut to order after a free size check'.",
+            "Resolution guidance by viewing distance: 100-150 DPI at print size is sufficient at distance, 200 DPI for close-up detail (FAQ Q6).",
+            "Quantity-tier economics table (1-10 / 50-300 / 500-1,500 / 1,500+).",
+            "Price band HK$3-8 per copy (~US$0.40 low end) - matches products.ts basePrice HKD 3 / basePrice_en USD 0.40.",
+            "Shipping tactics: HK free SF Express over HK$500, DHL 2-4 working days, split the shipment per address at order stage."
+          ],
+          "duplicated_evidence": [
+            "Paper/binding and finish evidence duplicates the printing guide's paper table and binding paragraph.",
+            "Price and quantity evidence contradicts the printing guide (US$0.40 + HK$3-8 + 'offset kicks in at 50-300' vs US$1.00 + 'offset 300+').",
+            "Desk sizes 150x180 / 200x230 and wall A2 / calendar card 100x150 are NOT in products.ts (desk = A5/A4; wall = A3/A4; no card SKU), so this table is not traceable to the catalogue.",
+            "Six size FAQs partly restate the body table (Q1 wall, Q2 desk, Q3 magnetic, Q5 smallest) - self-duplication rather than new evidence."
+          ]
+        }
+      ],
+      "recommended_primary": "blog/calendar-sizes-print-reference (/en/blog/calendar-sizes-print-reference/)",
+      "recommended_primary_reason": [
+        "It is the only dimension-first asset: 3 tables including a 6-format mm master table, 6 size FAQs, custom-size policy and resolution-by-viewing-distance guidance; the query is a size-information query.",
+        "Its title ('Calendar Sizes 2027: Complete Print Reference') and lastUpdated 2026-10-16 match the current season; the printing guide's title targets printing/seasonality ('Calendar Printing 2027: UK/US/AU, 1pc MOQ + Bulk 300+').",
+        "Both are blog guides (no product page involved), so the choice is purely coverage-based; existing position favours the printing guide (16.13 vs 45.26) but position is a symptom of the duplication, not evidence of better size coverage.",
+        "Counter-evidence recorded honestly: the printing guide has 26 slug references in src (incl. CategoryPageV9) vs 7 for the sizes reference, so the sizes reference is under-linked and will need link support before it can rank."
+      ],
+      "replacement_coverage": "NOT_PROVEN",
+      "replacement_coverage_basis": "The size table cannot be certified against the catalogue: desk 150x180/200x230 and wall A2 and calendar card 100x150 do not exist in products.ts (desk = A5/A4, wall = A3/A4, no card SKU), and the printing guide states different desk dims (A5) - so merging would create a single authoritative table whose facts are unresolved. It also lacks the inch/cm/pixel conversions that adjacent GSC variants demand ('calendar size in inches', 'in cm', 'in pixels', 'big calendar size in inches'), and its price/offset facts conflict with the sibling (US$0.40 vs US$1.00; offset 50 vs 300). MERGE_ONLY: no canonical, no redirect.",
+      "minimal_change_for_others": [
+        {"target": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/", "change": "MERGE_IN (bounded, after truth resolution): (1) reconcile the master table to products.ts sizes (desk A5/A4, wall A3/A4) or get K3 sign-off on the market-standard size set; (2) add inch/cm and 300-DPI pixel columns derived from the mm values with the formula stated; (3) add the printing guide's binding-per-format evidence only if it survives the reconciliation; (4) add inbound links from /en/category/calendars/ and from the printing guide's size answers."},
+        {"target": "https://zprintpro.com/en/blog/calendar-printing-guide/", "change": "KEEP_AS_SUMMARY + LINK: keep it as the printing/seasonality/cost authority, replace its size answers with a 2-line summary pointing to the sizes reference, and keep its paper/binding and seasonal evidence. Do NOT merge its US$1.00/offset-300 facts into the sizes reference (D-blocked). No redirect, no canonical change - it carries 26 inbound references including the category page."},
+        {"target": "https://zprintpro.com/en/product/wall-calendars/ and /en/product/desk-calendars/", "change": "NO_ACTION (product pages are the size truth source; they must not be edited to match an unverified blog table)."}
+      ],
+      "truth_blockers": [
+        {"id": "C4-B1", "fact": "Calendar size set (desk / wall / card)", "evidence": "sizes-reference: desk 150x180 / 200x230, wall A3+A2, card 100x150. products.ts: desk-calendars specs.size 'A5（148×210mm）或A4（210×297mm）', wall-calendars 'A3（297×420mm）或A4（210×297mm）', no calendar-card product. printing guide: desk 'A5 (148x210mm)', wall 'A3 or A2'.", "status": "D2_BLOCKED", "note": "Three-way disagreement (blog A, blog B, catalogue). A merge must not pick silently; needs K3 confirmation of the sellable size ladder."},
+        {"id": "C4-B2", "fact": "Calendar price", "evidence": "sizes-reference: 'from US$0.40 per unit', 'HK$3-8 per copy'; printing guide: 'From US$1.00/pc' (title, description and body x2); products.ts calendars basePrice HKD 3 / basePrice_en USD 0.40 / minQuantity 1.", "status": "D2_BLOCKED", "note": "The catalogue supports US$0.40; US$1.00 is unsupported and appears in the printing guide's title - a merge cannot silently rewrite either."},
+        {"id": "C4-B3", "fact": "Offset threshold", "evidence": "printing guide: '1 pc minimum (offset 300+)' and title 'Bulk 300+'; sizes-reference: '50-300: offset kicks in, unit price drops sharply' and 'the step from 10 to 100 copies'.", "status": "D2_BLOCKED", "note": "Conflicting print-method thresholds; affects any merged quantity-tier table."},
+        {"id": "C4-B4", "fact": "Calendar-card SKU / HK-local shipping terms", "evidence": "sizes-reference asserts a 100x150mm calendar-card format and 'free SF Express delivery on orders over HK$500'; no such SKU in products.ts and no shipping-threshold source located.", "status": "D3_BLOCKED", "note": "Do not reproduce these as facts in a consolidated page until a SKU/shipping source exists."}
+      ]
+    }
+  ],
+  "summary": {
+    "clusters_audited": 4,
+    "assets_audited": 5,
+    "urls_audited": 6,
+    "redirect_urls_with_no_own_content": 1,
+    "replacement_coverage_proven": 1,
+    "replacement_coverage_not_proven": 3,
+    "merge_only_recommendations": 3,
+    "redirects_proposed": 0,
+    "canonical_changes_proposed": 0,
+    "deletions_proposed": 0,
+    "truth_blockers_total": 11,
+    "truth_blockers_blocked_levels": {
+      "D1_unverifiable_claim": ["C2-B2", "C3-B1"],
+      "D2_business_fact_unconfirmed": ["C1-B1", "C1-B2", "C1-B3", "C1-B4", "C2-B1", "C3-B2", "C4-B1", "C4-B2", "C4-B3"],
+      "D3_missing_source": ["C4-B4"]
+    },
+    "unique_evidence_items": {"C1": 6, "C2": 5, "C3": 4, "C4": 13},
+    "cluster_results": [
+      {"id": "C1", "primary": "guide/eco-paper-bag-gsm", "coverage": "NOT_PROVEN", "unique_items": 6, "blockers": 4, "action": "MERGE_ONLY"},
+      {"id": "C2", "primary": "blog/paper-bag-printing-guide", "coverage": "PROVEN", "unique_items": 5, "blockers": 2, "action": "NO_REDIRECT (single answer asset; internal FAQ dedupe only)"},
+      {"id": "C3", "primary": "blog/paper-bag-printing-guide", "coverage": "NOT_PROVEN", "unique_items": 4, "blockers": 2, "action": "MERGE_ONLY"},
+      {"id": "C4", "primary": "blog/calendar-sizes-print-reference", "coverage": "NOT_PROVEN", "unique_items": 13, "blockers": 4, "action": "MERGE_ONLY"}
+    ],
+    "duplication_findings": [
+      "C1: /en/blog/paper-bag-buying-guide/ is a compressed restatement of /en/blog/paper-bag-printing-guide/ sections 1-5 (material table, size list, handle list, process table, 2026 trends) - 5 of its 6 sections are duplicates.",
+      "C1: /en/guide/eco-paper-bag-gsm/ has 2 of 7 H2 sections that are site-wide filler (the 'Understanding the cost-benefit balance' sentence appears 9x in pillar-content.ts and 'Different industries have unique printing requirements' 7x), so its effective unique content is ~250 words.",
+      "C4: both calendar assets duplicate paper/binding evidence, price and MOQ, and they contradict each other on desk size, wall A2, unit price and offset threshold.",
+      "C2: the same page (paper-bag-printing-guide) carries two FAQ blocks and answers the MOQ question twice with different numbers - intra-page duplication, not just cross-page.",
+      "Cross-linking is broken in the paper-bag cluster: the buying guide has 0 internal links (wa.me only), the GSM guide links only to the packaging pillar plus 2 product pages, and neither paper-bag blog links to the GSM guide; only next.config.js's 301 connects /blog/eco-paper-bag-gsm/ to /guide/eco-paper-bag-gsm/."
+    ],
+    "csv_vs_task_brief_discrepancies": [
+      "C2: brief says ~59 impressions / weighted position ~13.86; CSV rows sum to 58 impressions and weighted position 13.81 (delta -1 impression, -0.05 position).",
+      "C4: brief says ~66 impressions / weighted position ~32.13; CSV rows sum to 65 impressions and weighted position 31.82 (delta -1 impression, -0.31 position).",
+      "C1 and C3 match the brief exactly (94 / 15.24 and 64 / 13.33).",
+      "C3: brief says 'one en blog'; the CSV shows two pages (/blog/paper-bag-buying-guide/ 58 imps, /blog/paper-bag-printing-guide/ 6 imps).",
+      "C1: brief counts three answer assets; one of the three (/en/blog/eco-paper-bag-gsm/) is already a 301 to /en/guide/eco-paper-bag-gsm/, so the cluster has 2 live content assets plus 1 redirect URL.",
+      "Brief's 'content says 100 in 64 places' was not reproducible for the paper-bag cluster with a scoped MOQ regex: 7 matches inside paper-bag-printing-guide, 1 inside paper-bag-buying-guide, 0 inside the GSM cluster (283 matches exist across all 102 posts in en.json when unscoped). The MOQ conflict itself is confirmed by direct quotation."
+    ],
+    "integrity_notes": [
+      "Every impression/position value in this report is copied verbatim from the CSV rows quoted in clusters[].rows; no number was estimated or back-filled.",
+      "Weighted positions were recomputed from the CSV rows (arithmetic in clusters[].weighted_position); where the brief differed, both values are reported rather than reconciled silently.",
+      "Business facts are quoted from products.ts with field names (minQuantity / basePrice / basePrice_en / variables.sizes / variables.quantities / specs.material / specs.size); no price or MOQ was invented.",
+      "No file outside the two report paths was written; no git command was run; no src/ file was modified."
+    ]
+  }
+}
