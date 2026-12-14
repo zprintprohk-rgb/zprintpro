@@ -1,0 +1,232 @@
+{
+ "source": "docs/assets/2026-12-13/gsc-query-page-28d.csv",
+ "window": "2026-11-15..2026-12-12 (actual data end 2026-12-10)",
+ "caliber": "query -> max-impressions page -> imps>=10 -> band by position",
+ "totals": {
+  "rows": 2893,
+  "clicks": 66,
+  "imps": 20377
+ },
+ "distinct_queries": 2218,
+ "kept_queries": 304,
+ "bands": {
+  "G1": {
+   "queries": 54,
+   "clicks": 31,
+   "imps": 1197,
+   "zero_click": 43
+  },
+  "G2": {
+   "queries": 37,
+   "clicks": 2,
+   "imps": 1571,
+   "zero_click": 35
+  },
+  "G3": {
+   "queries": 75,
+   "clicks": 1,
+   "imps": 2570,
+   "zero_click": 74
+  },
+  "G4": {
+   "queries": 139,
+   "clicks": 2,
+   "imps": 4733,
+   "zero_click": 138
+  }
+ },
+ "paper_bag_query_rows": 113,
+ "paper_bag_pages": [
+  "https://zprintpro.com/en/blog/eco-paper-bag-gsm/",
+  "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+  "https://zprintpro.com/en/blog/paper-bag-printing-guide/",
+  "https://zprintpro.com/en/category/paper-bags/",
+  "https://zprintpro.com/en/guide/eco-paper-bag-gsm/",
+  "https://zprintpro.com/en/product/eco-paper-bags/",
+  "https://zprintpro.com/en/product/kraft-paper-bags/",
+  "https://zprintpro.com/ja/blog/eco-paper-bag-gsm/",
+  "https://zprintpro.com/ja/category/paper-bags/",
+  "https://zprintpro.com/ja/product/eco-paper-bags/",
+  "https://zprintpro.com/zh-hk/blog/paper-bag-printing-guide/",
+  "https://zprintpro.com/zh-hk/category/paper-bags/",
+  "https://zprintpro.com/zh-hk/product/eco-paper-bags/",
+  "https://zprintpro.com/zh-hk/product/kraft-paper-bags/"
+ ],
+ "paper_bag_top_queries": [
+  {
+   "q": "紙袋印刷",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 150,
+   "pos": 31.99
+  },
+  {
+   "q": "訂做紙袋",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 124,
+   "pos": 28.69
+  },
+  {
+   "q": "印刷紙袋",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 101,
+   "pos": 36.86
+  },
+  {
+   "q": "紙袋訂製",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 81,
+   "pos": 29.68
+  },
+  {
+   "q": "importing paper bags faq",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 58,
+   "pos": 13.4
+  },
+  {
+   "q": "paper bag manufacturer faq",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 48,
+   "pos": 18.62
+  },
+  {
+   "q": "paper bag thickness guide",
+   "p": "https://zprintpro.com/en/blog/eco-paper-bag-gsm/",
+   "clk": 0,
+   "imp": 47,
+   "pos": 16.7
+  },
+  {
+   "q": "paper bag print file requirements",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 44,
+   "pos": 14.02
+  },
+  {
+   "q": "印刷袋",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 27,
+   "pos": 19.33
+  },
+  {
+   "q": "膠袋 印刷",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 27,
+   "pos": 55.81
+  },
+  {
+   "q": "paper bag import guide",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 26,
+   "pos": 14.81
+  },
+  {
+   "q": "what affects paper bag price",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 25,
+   "pos": 15.68
+  },
+  {
+   "q": "how to import paper bags",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 25,
+   "pos": 16.04
+  },
+  {
+   "q": "paper bag gsm",
+   "p": "https://zprintpro.com/en/blog/eco-paper-bag-gsm/",
+   "clk": 0,
+   "imp": 21,
+   "pos": 18.52
+  },
+  {
+   "q": "what gsm for paper bags",
+   "p": "https://zprintpro.com/en/blog/eco-paper-bag-gsm/",
+   "clk": 0,
+   "imp": 20,
+   "pos": 17.6
+  },
+  {
+   "q": "環境配慮素材 紙袋",
+   "p": "https://zprintpro.com/ja/product/eco-paper-bags/",
+   "clk": 0,
+   "imp": 19,
+   "pos": 11.05
+  },
+  {
+   "q": "paper bag lead time",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 16,
+   "pos": 12.0
+  },
+  {
+   "q": "邊度有紙袋買",
+   "p": "https://zprintpro.com/zh-hk/product/kraft-paper-bags/",
+   "clk": 0,
+   "imp": 14,
+   "pos": 9.36
+  },
+  {
+   "q": "types of paper bags",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 14,
+   "pos": 18.57
+  },
+  {
+   "q": "環境配慮 紙袋",
+   "p": "https://zprintpro.com/ja/product/eco-paper-bags/",
+   "clk": 0,
+   "imp": 13,
+   "pos": 11.69
+  },
+  {
+   "q": "紙袋 香港",
+   "p": "https://zprintpro.com/zh-hk/product/kraft-paper-bags/",
+   "clk": 0,
+   "imp": 12,
+   "pos": 7.75
+  },
+  {
+   "q": "紙袋 強度",
+   "p": "https://zprintpro.com/ja/blog/eco-paper-bag-gsm/",
+   "clk": 0,
+   "imp": 10,
+   "pos": 9.9
+  },
+  {
+   "q": "printed kraft bags",
+   "p": "https://zprintpro.com/en/product/kraft-paper-bags/",
+   "clk": 0,
+   "imp": 10,
+   "pos": 62.5
+  },
+  {
+   "q": "sizes of paper bags",
+   "p": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "clk": 0,
+   "imp": 9,
+   "pos": 17.11
+  },
+  {
+   "q": "印刷 包裝袋",
+   "p": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "clk": 0,
+   "imp": 7,
+   "pos": 40.71
+  }
+ ]
+}

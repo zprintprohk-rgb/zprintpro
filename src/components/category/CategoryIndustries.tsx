@@ -177,9 +177,10 @@ const categoryIndustryScenarios: Record<string, IndustryScenario[]> = {
     {
       key: 'apparel',
       scenarios: {
-        'zh-hk': ['服飾品牌購物袋 · 白卡/牛皮紙', '燙金 LOGO + 棉繩手挽', '100 個起 · FSC 認證'],
-        en: ['Apparel brand shopping bag · white/kraft card', 'Foil logo + cotton rope handle', 'From 100 · FSC-certified'],
-        ja: ['アパレルブランドショッパー・白/クラフト', '箔押しロゴ + 綿ロープハンドル', '100枚から・FSC認証'],
+        // 2026-12-14 Q22 真值对齐: 纸袋 10 个起（K3 2026-11-30 Q22；products.ts 6/6 SKU minQuantity=10）
+        'zh-hk': ['服飾品牌購物袋 · 白卡/牛皮紙', '燙金 LOGO + 棉繩手挽', '10 個起 · FSC 認證'],
+        en: ['Apparel brand shopping bag · white/kraft card', 'Foil logo + cotton rope handle', 'From 10 · FSC-certified'],
+        ja: ['アパレルブランドショッパー・白/クラフト', '箔押しロゴ + 綿ロープハンドル', '10枚から・FSC認証'],
       },
       priority: 0, tier: 'A',
     },
@@ -195,18 +196,18 @@ const categoryIndustryScenarios: Record<string, IndustryScenario[]> = {
     {
       key: 'wedding',
       scenarios: {
-        'zh-hk': ['婚禮回禮袋 · 訂製設計', '新人名字/日期專屬印刷', '100 個起 · 多色可選'],
-        en: ['Wedding favor bag · bespoke design', 'Couple name/date personalization', 'From 100 · multiple colors'],
-        ja: ['ウェディングギフトバッグ・オーダー', '新郎新婦名・日付入り', '100枚から・マルチカラー'],
+        'zh-hk': ['婚禮回禮袋 · 訂製設計', '新人名字/日期專屬印刷', '10 個起 · 多色可選'],
+        en: ['Wedding favor bag · bespoke design', 'Couple name/date personalization', 'From 10 · multiple colors'],
+        ja: ['ウェディングギフトバッグ・オーダー', '新郎新婦名・日付入り', '10枚から・マルチカラー'],
       },
       priority: 2, tier: 'A',
     },
     {
       key: 'bakery',
       scenarios: {
-        'zh-hk': ['麵包店/烘焙紙袋 · 食品級', '防油內層 + 透氣窗口', '1000 個起 · 量大優惠'],
-        en: ['Bakery paper bag · food-grade', 'Greaseproof liner + breathable window', 'From 1000 · bulk discount'],
-        ja: ['ベーカリー紙袋・食品グレード', '耐油内層 + 通気窓', '1000枚から・大口割引'],
+        'zh-hk': ['麵包店/烘焙紙袋 · 食品級', '防油內層 + 透氣窗口', '10 個起 · 量大優惠'],
+        en: ['Bakery paper bag · food-grade', 'Greaseproof liner + breathable window', 'From 10 · bulk discount'],
+        ja: ['ベーカリー紙袋・食品グレード', '耐油内層 + 通気窓', '10枚から・大口割引'],
       },
       priority: 3, tier: 'A',
     },
