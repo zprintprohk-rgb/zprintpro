@@ -1,0 +1,224 @@
+{
+ "schema_version": 1,
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-14",
+ "generated_at": "2026-12-14T19:29:55+08:00",
+ "verdict": "PARTIAL",
+ "run_surface": {
+  "trigger": "DSH schedule 2026-12-14T10:17:00Z (18:17 +08); no host wrapper",
+  "bus_start": {
+   "run_id": "ZP-daily-content-20261214T192606-16828",
+   "preflight_exit": 0,
+   "idempotency_key": "08ef69b7bba3b982",
+   "lock_acquired_at": "2026-12-14 19:26:07",
+   "note": "start with py -3 (the default python shim = uv trampoline failed: 'uv trampoline failed to spawn Python child process'); no preflight blocker"
+  },
+  "earlier_same_day_leg": "delayed 2026-12-13 occurrence delivered 2026-12-14T00:53:48Z (08:53 +08): preflight+lock 08:54:34, src commit c72d37b7 at 09:06:36, no report / no bus finish (stale lock age 631.5 min stolen at 19:26)",
+  "lane_runs_has_2026_12_14_row_before_finish": false,
+  "head_after_src_commit": "c72d37b71362cb194e6dfa019f2497aca8b70d95"
+ },
+ "gsc_excel": {
+  "batch": "GSC数据/*2026-12-06.xlsx",
+  "files": 21,
+  "exported_at": "2026-12-06T14:22:59+08:00",
+  "age_hours_at_run": 197.1,
+  "freshness_gate_hours": 72,
+  "gate": "BREACHED",
+  "windows": {
+   "24h": {
+    "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sheet": "图表",
+    "rows": 24,
+    "date_range": "2026-12-05..2026-12-06",
+    "clicks": 16,
+    "impressions": 1211,
+    "ctr": 0.013212,
+    "weighted_position": 22.6448,
+    "sha256": "31a8626638536d8ab4dca3e02bc67673d39277b66aacc85b329544a823ae9638"
+   },
+   "7d": {
+    "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sheet": "图表",
+    "rows": 7,
+    "date_range": "2026-11-28..2026-12-04",
+    "clicks": 135,
+    "impressions": 9740,
+    "ctr": 0.01386,
+    "weighted_position": 19.8065,
+    "sha256": "cb1a1119d79d24e095b392e02aff8f5e157795ea82b4a99aa3c1ae621925dbb6"
+   },
+   "28d": {
+    "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sheet": "图表",
+    "rows": 28,
+    "date_range": "2026-11-07..2026-12-04",
+    "clicks": 542,
+    "impressions": 36379,
+    "ctr": 0.014899,
+    "weighted_position": 19.5437,
+    "sha256": "5e93f85295cb5c010918938db6665077d628242de81609282f7882c53fa25172"
+   },
+   "28d_hk": {
+    "file": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sheet": "图表",
+    "rows": 28,
+    "date_range": "2026-11-07..2026-12-04",
+    "clicks": 406,
+    "impressions": 18889,
+    "ctr": 0.021494,
+    "weighted_position": 17.143,
+    "sha256": "06d35997378876f04c6dbaffa0d1a6eb56a60225092f4510b3a9b3377e0e064f"
+   },
+   "28d_us": {
+    "file": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sheet": "图表",
+    "rows": 28,
+    "date_range": "2026-11-07..2026-12-04",
+    "clicks": 24,
+    "impressions": 6144,
+    "ctr": 0.003906,
+    "weighted_position": 29.7746,
+    "sha256": "25bdd2ffcab5cd601980ef9a87707809264fa01d0e93ee87ebad03bcf647acf6"
+   },
+   "28d_jp": {
+    "file": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "sheet": "图表",
+    "rows": 28,
+    "date_range": "2026-11-07..2026-12-04",
+    "clicks": 41,
+    "impressions": 4807,
+    "ctr": 0.008529,
+    "weighted_position": 22.5738,
+    "sha256": "9947a1782db2c9b0304cba96a77c6ccfe764a986ca1b10623efa55b860d46f32"
+   }
+  },
+  "method_a": "prior recount files (gsc-2026-12-10-recount.json / ledger retest_gate_2026_12_11): chart sheet daily-row sum",
+  "method_b": "this run independent recount .hermes/logs/2026-12-14-gsc-recount.json (openpyxl chart sheet, CTR=sum clk/sum imp, pos=sum(pos*imp)/sum imp)",
+  "methods_agree": "3/3 windows, 4/4 metrics bit-identical (16/1211/1.3212%/22.6448; 135/9740/1.3860%/19.8065; 542/36379/1.4899%/19.5437)",
+  "window_reading": "24h warning only; 7d risk; 28d direction; xlsx 28d ends 2026-12-04 (>=7 days before today's change) -> no SCALE/HOLD/FIX/STOP verdict issued",
+  "missing_row_rule": "NO_VISIBLE_QUERY_ROW_NOT_ZERO (never treated as zero)"
+ },
+ "gsc_query_page": {
+  "status": "OK",
+  "generated_at": "2026-12-14T19:27:43+08:00",
+  "file": "docs\\assets\\2026-12-14\\gsc-query-page-28d.csv",
+  "requested_window": {
+   "start_date": "2026-11-16",
+   "end_date": "2026-12-13",
+   "days": 28
+  },
+  "actual_data_end": "NOT_EXPOSED_BY_SCRIPT (manifest records requested window only; previous 12-13 bundle actual end was 2026-12-10)",
+  "rows": 3020,
+  "distinct_queries": 2284,
+  "distinct_pages": 352,
+  "clicks": 70.0,
+  "impressions": 22028.0,
+  "csv_sha256": "84fc22723d27d0c22966b6abdc93875c1e2b48a6a017297fc26e434f99ac2e5d",
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "verdicts": {
+   "BLOG_SWALLOWS": 12,
+   "INTENDED_HOLDS": 18,
+   "SPLIT": 5,
+   "INTENDED_ABSENT": 4,
+   "NO_DATA": 13
+  },
+  "command": "py -3 scripts/gsc-query-page-daily.py --date 2026-12-14 --days 28 (exit 0)"
+ },
+ "money_word_layers": {
+  "source": "docs/assets/2026-12-14/gsc-query-page-28d.csv",
+  "window": "2026-11-16..2026-12-13 (requested_window; manifest exposes no actual_data_end)",
+  "caliber": "query -> max-impressions page -> imps>=10 -> band by position",
+  "totals": {
+   "rows": 3020,
+   "clicks": 70,
+   "imps": 22028
+  },
+  "distinct_queries": 2284,
+  "kept_queries": 320,
+  "bands": {
+   "G1": {
+    "queries": 57,
+    "clicks": 32,
+    "imps": 1300,
+    "zero_click": 46
+   },
+   "G2": {
+    "queries": 41,
+    "clicks": 2,
+    "imps": 1749,
+    "zero_click": 39
+   },
+   "G3": {
+    "queries": 80,
+    "clicks": 1,
+    "imps": 2854,
+    "zero_click": 79
+   },
+   "G4": {
+    "queries": 144,
+    "clicks": 2,
+    "imps": 5204,
+    "zero_click": 143
+   }
+  },
+  "paper_bag_query_rows": 123,
+  "paper_bag_pages_count": 14,
+  "note": "band counts differ from 12-13's morning layering (54/37/75/139) because the bundle window shifts; not a trend claim"
+ },
+ "task_selection": {
+  "chosen_card": "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+  "k3_instruction": "2026-12-13-ZP-k3-review.md T2 daily-20261214-paper-bags-residual-8",
+  "approval_gate": "K3 2026-11-30 Q22 paper bags 10 pcs minimum + k3-review 2026-12-13 T2",
+  "write_scope_used": "src/components/category/CategoryIndustries.tsx (k3 T2 L180/L198/L207)",
+  "queue_data_quality": "approval_gate_satisfied boolean absent on READY cards (pre-existing gap, recorded not fabricated)",
+  "not_chosen": {
+   "FIX-20261126-DOUJIN-SEMANTIC-FIX": "class-1 strings zero since 12-10; class-2 blocked on K3 D-2 price truth",
+   "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS": "batch2 next pages = a2/a1 posters blocked on D1 poster price truth"
+  }
+ },
+ "delivery": {
+  "commit": "c72d37b71362cb194e6dfa019f2497aca8b70d95",
+  "committed_at": "2026-12-14T09:06:36+08:00",
+  "files": [
+   "src/components/category/CategoryIndustries.tsx",
+   ".hermes/logs/2026-12-14-gsc-recount.json",
+   ".hermes/logs/2026-12-14-money-word-layers.json"
+  ],
+  "src_diff": "+10/-9, 1 file (paper-bags industry scenario cards: apparel/wedding/bakery x 3 locales, MOQ 100/1000 -> 10)",
+  "pushed": true,
+  "remote": "origin_ssh/main",
+  "cf_pages": "success: check-run 151323351332 (node scripts/verify-deploy.mjs c72d37b7 PASS at 2026-12-14 19:29)",
+  "online_self_probe": {
+   "zh-hk": "HTTP 200; industries cards show 10 個起 x3 (apparel/wedding/bakery); main spec 10 retained",
+   "ja": "HTTP 200; industries cards show 10枚から x3; main spec 10 retained",
+   "en": "HTTP 200; industries block truncated by text fetch; source array shared across locales shows 'From 10' x3 (source-level confirmed, not a visible-text confirmation)"
+  },
+  "independent_online_verify": "PENDING (ZP-k3-review must flip; lane does not self-certify PASS)",
+  "truth_source": "K3 2026-11-30 Q22 + src/data/products.ts paper-bag SKUs minQuantity=10 (6/6)",
+  "not_touched": "title/H1/meta/price fields/turnaround/other categories/other locales/Blog/canonical/301/schema"
+ },
+ "gates": {
+  "gates_reported_by_commit_msg": "tsc exit 0; brand A=0; gsc-leak 0; content-guard exit 0; simplified 0; BOM=false CRLF=0 U+FFFD=0 (run in the 08:54 leg)",
+  "this_session": "docs/logs only, no src change; JSON validated; UTF-8/LF"
+ },
+ "blog_support": {
+  "cards_written": 0,
+  "reason": "Remaining gap is MOQ truth consistency (K3 D2) and an en PDP body cluster outside the T2 write scope; Blog cannot fix page-level truth and a card would duplicate the existing paper-bag guides."
+ },
+ "learning": {
+  "ledger_experiment_id": "EXP-1214-PAPERBAGS-MOQ-INDUSTRY-CARD",
+  "verdict": "DEPLOYED",
+  "learning_candidates": "NOT_ENTERED (no independent online_verify; contract 7.4/8.7)",
+  "propose_only": [
+   "K3 to issue a bounded write_scope card for the en paper-bags PDP body cluster: src/data/products-content.ts (18 lines of '100-bag/100 bags' MOQ wording across 6 SKUs) + src/data/product-faqs.ts:479 shared en answer; must be one whole-page batch to avoid intra-page 10/100 split.",
+   "K3 D2: decide whether paper-bag MOQ is uniformly 10 across all surfaces (Q22) so tiers like 100/100-250 are labelled as quantity tiers, not MOQ."
+  ]
+ },
+ "boundaries": [
+  "no next build / full 16-guard sweep (no src change in this session)",
+  "web_fetch is text-only; does not verify <head> canonical/hreflang/JSON-LD",
+  "GSC xlsx export stale 197.1h (72h gate BREACHED); only same-batch recount, not new readings",
+  "no GA4/008/order data (K3 section 0.37 closed; not requested)",
+  "no shared queue/board/lane-status/lane-runs manual edits"
+ ]
+}

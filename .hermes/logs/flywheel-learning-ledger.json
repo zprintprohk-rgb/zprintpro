@@ -880,6 +880,69 @@
     "page-dimension totals and the query×page subset are not comparable; baseline uses page dimension only",
     "deploy was carried by a sibling batch push; the lane run has no wrapper/bus record"
    ]
+  },
+  {
+   "id": "EXP-1214-PAPERBAGS-MOQ-INDUSTRY-CARD",
+   "cluster": "paper-bags",
+   "locale": "zh-hk+en+ja",
+   "words": [
+    "紙袋印刷",
+    "訂做紙袋",
+    "紙袋訂製",
+    "印刷紙袋"
+   ],
+   "baseline": {
+    "source": "docs/assets/2026-12-14/gsc-query-page-28d.csv",
+    "window": "2026-11-16..2026-12-13 (requested)",
+    "paper_bag": "123 queryxpage rows across 14 pages; top zh-hk category rows 紙袋印刷 168@31.14 / 訂做紙袋 147@28.54 / 印刷紙袋 108@37.17 / 紙袋訂製 96@29.82 -> all G3/G4, observation only",
+    "site_bands": "G1 57/32/1300 (46 zero-click); G2 41/2/1749; G3 80/1/2854; G4 144/2/5204 (12-14 bundle; window shifted vs 12-13, not comparable as trend)",
+    "data_supply": "2026-12-06 Excel recalc 197.1h stale at run (72h gate BREACHED); 12-14 queryxpage API bundle status OK"
+   },
+   "change": {
+    "commit": "c72d37b71362cb194e6dfa019f2497aca8b70d95",
+    "date": "2026-12-14",
+    "what": "paper-bags category industry scenario cards (apparel/wedding/bakery x zh-hk/en/ja) MOQ 100/1000 -> 10 to match Q22 truth (6/6 paper-bag SKUs minQuantity=10); single file single variable",
+    "surface": "src/components/category/CategoryIndustries.tsx",
+    "diff": "+10/-9, 1 file"
+   },
+   "approval_gate": "K3 2026-11-30 Q22 纸袋 10 个起 + k3-review 2026-12-13 T2 daily-20261214-paper-bags-residual-8",
+   "production_deploy": {
+    "commit": "c72d37b71362cb194e6dfa019f2497aca8b70d95",
+    "committed_at": "2026-12-14T09:06:36+08:00",
+    "remote_after": "c72d37b7 (origin_ssh/main)",
+    "cf_status": "success: check-run 151323351332 (verify-deploy PASS 2026-12-14 19:29 +08)",
+    "online_page_probe": "SELF_PROBE zh-hk/ja industries cards show 10 (HTTP 200); en shared data array shows 'From 10' (text fetch truncated industries block); independent verify pending"
+   },
+   "online_verify": null,
+   "retest": {
+    "first": "2026-12-21",
+    "decision_grade_by": "2027-01-11",
+    "required_windows": [
+     "7d",
+     "14d",
+     "28d"
+    ],
+    "note": "same query, same page, same aggregation; paper-bag cluster mostly G3/G4 observation only"
+   },
+   "verdict": "DEPLOYED",
+   "owner_lane": "ZP-daily-content",
+   "do_not_touch": [
+    "title",
+    "H1",
+    "meta",
+    "price fields",
+    "turnaround",
+    "other categories",
+    "other locales",
+    "CategoryPillarContent legacy fallback (not rendered on V9 path)",
+    "canonical",
+    "301"
+   ],
+   "confounders": [
+    "commit made by the same day's earlier DSH leg (delayed 12-13 occurrence delivered 08:53) which left no report/bus finish; this report closes the loop",
+    "en paper-bags PDP body cluster (products-content.ts 18 lines + product-faqs.ts:479 shared FAQ) still says 100; outside k3 T2 write scope",
+    "K3 12-13 §5 D2 paper-bags 10 vs 100/100-250 still listed as WAITING_K3"
+   ]
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1123,7 +1186,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-13T00:25:00+08:00",
+ "updated_at": "2026-12-14T19:29:55+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1522,6 +1585,13 @@
    "action": "append",
    "id": "EXP-1212-DESIGN-FILE-ZH",
    "note": "zh-hk design-file-specs deep revive; MEASURE, no 7d reading yet"
+  },
+  {
+   "at": "2026-12-14T19:29:55+08:00",
+   "by": "ZP-daily-content (DSH schedule 18:17 delivery, no host wrapper)",
+   "action": "append",
+   "id": "EXP-1214-PAPERBAGS-MOQ-INDUSTRY-CARD",
+   "summary": "2026-12-14: paper-bags industry cards MOQ 100/1000->10 across zh-hk/en/ja (CategoryIndustries.tsx, +10/-9, commit c72d37b7, pushed, CF 151323351332 success). Self-probe zh-hk/ja show 10; en shared array source-confirmed. GSC xlsx still 2026-12-06 (197.1h, gate BREACHED), 24h/7d/28d dual-method bit-identical (16/1211, 135/9740, 542/36379); same-day 12-14 queryxpage bundle 3,020 rows/70 clicks/22,028 imps (window 11-16..12-13, COVERAGE_NOT_COMPARABLE). G1-G4 57/41/80/144. Independent online_verify pending k3; not entering learning candidates."
   }
  ],
  "retest_gate_2026_11_20": {

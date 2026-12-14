@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-14 08:58:03",
+ "run_at": "2026-12-14 19:28:40",
  "export_date": "2026-12-06",
  "method": "openpyxl chart-sheet (index 0) daily rows; CTR=sum clk/sum imp; pos=sum(pos*imp)/sum imp",
  "windows": {
@@ -70,6 +70,6 @@
    "sha256": "9947a1782db2c9b0304cba96a77c6ccfe764a986ca1b10623efa55b860d46f32"
   }
  },
- "export_age_hours": 186.6,
+ "export_age_hours": 197.1,
  "freshness_gate_72h": "BREACHED"
 }
