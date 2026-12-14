@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * push-gate-check.mjs — §0.25 machine gate: abort push unless >=10min since last ACTUAL remote push (K3 2026-12-08 v4).
  *
@@ -64,7 +64,21 @@ const now = Date.now();
 const commitGapMin = commitTime ? Math.floor((now - new Date(commitTime).getTime()) / 60000) : null;
 
 let pushTime = null, pushSrc = 'none';
+// 2026-12-14: 权威 source = safe-push.mjs 成功后落的 push-events 行。
+// 原因: CF Pages 会为同一 head 重建 check-run (实测 20:20 建、20:22 被替换) → 把 10min 窗口重置。
+// 只有 safe-push 这一条 push 入口, 所以有该 sha 的记录就是那次 push 的真实时刻。
+let eventTime = null;
 try {
+  const lines = fs.readFileSync('.hermes/logs/push-events.jsonl', 'utf8').split(/\r?\n/).filter(Boolean);
+  for (const ln of lines) {
+    try {
+      const e = JSON.parse(ln);
+      if (e.sha === remoteHead && e.pushed_at) eventTime = new Date(e.pushed_at).getTime();
+    } catch { /* skip malformed line */ }
+  }
+} catch { /* no record yet */ }
+if (Number.isFinite(eventTime)) { pushTime = eventTime; pushSrc = 'push-event'; }
+if (pushTime === null) try {
   const r = await api(`/repos/${REPO}/commits/${remoteHead}/check-runs`);
   if (r.status === 200 && r.json?.check_runs) {
     const cf = r.json.check_runs.filter((cr) => cr.name && cr.name.includes('Cloudflare Pages'));
@@ -81,9 +95,9 @@ if (pushTime) {
   const gapMin = Math.floor((now - pushTime) / 60000);
   if (now - pushTime < MIN_GAP_MS) {
     const waitMin = Math.ceil((MIN_GAP_MS - (now - pushTime)) / 60000);
-    block(`last push ${head} was ${gapMin}m ago (cf-check-run; commit ${commitGapMin}m) (<10min §0.25.11 K3 12-08). Wait ${waitMin} more minute(s).`);
+    block(`last push ${head} was ${gapMin}m ago (${pushSrc}; commit ${commitGapMin}m) (<10min §0.25.11 K3 12-08). Wait ${waitMin} more minute(s).`);
   }
-  open(`last push ${head} was ${gapMin}m ago (cf-check-run; commit ${commitGapMin}m) (>=10min §0.25.11 K3 12-08)`);
+  open(`last push ${head} was ${gapMin}m ago (${pushSrc}; commit ${commitGapMin}m) (>=10min §0.25.11 K3 12-08)`);
 } else {
   // No CF check-run for remote head: conservative. Fresh commit => treat as fresh push.
   if (commitGapMin === null) block(`no push-time source for ${head} — refusing to guess`);

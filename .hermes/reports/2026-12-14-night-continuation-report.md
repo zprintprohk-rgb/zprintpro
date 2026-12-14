@@ -2,7 +2,7 @@
 
 VERDICT: PARTIAL
 CONSUMED: `2026-12-13-ZP-k3-review.md`、`2026-12-13-ZP-cron-watchdog.md`(12-14 08:59, +887min)、`2026-12-14-ZP-k3-review.md`(12:18)、`2026-12-14-ZP-cron-watchdog.md`(18:07 按點)、`2026-12-14-ZP-daily-content.md`(19:32) | `.hermes/logs/lane-runs.jsonl`(178 行) | `.hermes/logs/lane-status.json` | `.hermes/logs/run-context-ZP-daily-content.json`(12-14 19:26) | DSH `schedule.json` | `docs/assets/2026-12-14/gsc-query-page-28d.csv`
-DELIVERED: 推送 `c72d37b7..a2299648` · `scripts/lane-bus.cmd`(解釋器自適應入口) · 契約 STEP -2 升版(5 車道全適用 + 三檔 GSC) · **k3-review 與 cron-watchdog 兩條 DSH prompt 加第 -2 步**(schedule_edit) · cohort 引擎 `<d7` 規則 + pre/post 窗預抓 · AGENTS §0.35.1 觸發層過期更正 · 12-14 三檔 bundle · 本報告
+DELIVERED: 推送 `c72d37b7..a2299648` · `scripts/lane-bus.cmd`(解釋器自適應入口) · 契約 STEP -2 升版(5 車道全適用 + 三檔 GSC) · **k3-review 與 cron-watchdog 兩條 DSH prompt 加第 -2 步**(schedule_edit) · cohort 引擎 `<d7` 規則 + pre/post 窗預抓 · AGENTS §0.35.1 觸發層過期更正 · 12-14 三檔 bundle · push-gate 權威時間戳 (push-events) · 本報告
 NEXT: 12-15 12:05 k3 與 18:07 watchdog 是「修完後第一次自然輪」的檢驗點；12-15 D7 只會是 MEASURE（data_end < d7），足窗讀數約 12-17
 
 資料來源:
@@ -35,6 +35,7 @@ NEXT: 12-15 12:05 k3 與 18:07 watchdog 是「修完後第一次自然輪」的�
 | 4 | 12-14 早腿沒收尾 + 鎖泄漏 9h+ | `dsh-lane-bus.py finish` 改用 start 記帳檔的 `started_at` 當 `fired_at`（原本寫 finish 時間，4 小時的輪在盤面上像 1 秒）；鎖陳舊由下輪 preflight 接管（已實測） |
 | 5 | daily 同日三檔只交了 query×page | 契約加 `gsc-three-dimension-bundle.py` 指令；本輪補跑 12-14 三檔（見 §3） |
 | 6 | AGENTS §0.35.1 仍寫「Windows 是唯一真觸發層」（12-09 已切 DSH） | 加 2026-12-14 事實更新註記（不刪舊文，per §0.34.2 保留史實） |
+| 7 | **push 門禁被 CF 重建 check-run 重置**：20:22 實測同一 head 的 CF check-run 在 20:20 建立、20:22 被替換 → `push-gate` 的「上次 push」跟著刷新，10 分鐘窗永遠走不完 | `safe-push.mjs` 成功後寫 `.hermes/logs/push-events.jsonl`（sha + pushed_at）；`push-gate-check.mjs` 優先讀該權威記錄，沒有才回退 CF check-run。當前 head `a2299648` 依 20:20:35 的 CF 觀測時間補種一行（已在 note 註明是保守錨點，實際 push ≈20:19:50） |
 
 > 本輪**沒有**補造任何歷史 bus 行；12-10…12-14 的缺口保持原樣（那是事實）。
 

@@ -55,3 +55,16 @@ try {
   console.error('[safe-push] git push 失败 — 检查网络/远端。');
   process.exit(2);
 }
+
+// 4) 2026-12-14: 记录真实 push 时刻。
+// 背景: CF Pages 会为同一个 head 重新创建 check-run (12-14 实测 20:20 创建、20:22 被替换),
+// push-gate 以 check-run 时间为「上次 push」→ 重跑一次 build 就把 10min 窗口重置,
+// 导致已满足间隔的 push 被卡死。这里落一份权威记录, gate 优先读它。
+try {
+  const fs = await import('node:fs');
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  fs.appendFileSync('.hermes/logs/push-events.jsonl',
+    JSON.stringify({ sha: head, remote, pushed_at: new Date().toISOString() }) + '\n', 'utf8');
+} catch {
+  console.error('[safe-push] 警告: push-events 记录写入失败 (push 已成功, 不影响部署)');
+}
