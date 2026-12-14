@@ -303,7 +303,8 @@ def main() -> int:
 
     results = []
     for exp in exps:
-        base_path = Path(args.baseline) if args.baseline else ROOT / "docs" / "assets" / exp["deployed_date"] / "gsc-query-page-28d.csv"
+        base_path = (Path(args.baseline).resolve() if args.baseline
+                     else ROOT / "docs" / "assets" / exp["deployed_date"] / "gsc-query-page-28d.csv")
         if not base_path.exists():
             print(f"[cohort] baseline missing for {exp['id']}: {base_path}", file=sys.stderr)
             return 2
