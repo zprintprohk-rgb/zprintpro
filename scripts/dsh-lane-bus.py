@@ -152,6 +152,14 @@ def cmd_start(lane, intent, target, dry_run):
 def cmd_finish(lane, verdict, reason, note, delivered, dry_run):
     fz = load_finalizer()
     day = time.strftime("%Y-%m-%d")
+    started_at = None
+    try:
+        with open(os.path.join(LOGS, f"dsh-run-{lane}.json"), "r", encoding="utf-8") as fh:
+            ledger = json.load(fh)
+        if str(ledger.get("day")) == day:
+            started_at = ledger.get("started_at")
+    except (OSError, ValueError):
+        pass
     report_rel, report_err = fz.validate_lane_report(REPO, lane, day)
     report_verdict = fz.read_lane_report_verdict(REPO, report_rel) if report_rel else None
 
@@ -180,7 +188,9 @@ def cmd_finish(lane, verdict, reason, note, delivered, dry_run):
         "run_id": f"{lane}-{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}",
         "lane": lane,
         "trigger": "dsh",
-        "fired_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        # 2026-12-14: fired_at should be the round's real start (the start ledger), not the
+        # finish wall clock — otherwise a 4-hour DSH round looks like a 1-second run.
+        "fired_at": started_at or time.strftime("%Y-%m-%d %H:%M:%S"),
         "ended_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "idempotency_key": fz.resolve_idempotency_key(lane, REPO),
         "key_consumed": final in fz.FINALIZABLE_VERDICTS,

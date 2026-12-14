@@ -73,17 +73,23 @@ NEXT: 12-15 D7 跑两条命令（§5）；12-19 同法跑 transparent / design-f
 python scripts/hub-experiment-live-assert.py
 
 # ② 数据半：先拉「部署前 28 天」与「部署后至今」两段不重叠的窗（避免滚动窗污染）
-python scripts/fetch_gsc_data.py --days 28 --end 2026-12-08 --dimensions query,page --out .hermes/tmp/pre-EXP-1208-HUB-4.csv
-python scripts/fetch_gsc_data.py --days 3  --end 2026-12-12 --dimensions query,page --out .hermes/tmp/post-EXP-1208-HUB-4.csv
+#    pre 已 2026-12-14 预抓（.hermes/tmp/ 已 gitignore，可重抓同命令复现）：
+#    pre-EXP-1208-HUB-4.csv = 窗 2026-11-10..2026-12-07（2,881 行）
+#    pre-EXP-1212.csv       = 窗 2026-11-14..2026-12-11（3,035 行）
+python scripts/fetch_gsc_data.py --days 28 --end 2026-12-07 --dimensions query,page --out .hermes/tmp/pre-EXP-1208-HUB-4.csv
+python scripts/fetch_gsc_data.py --days 3  --end <data_end>  --dimensions query,page --out .hermes/tmp/post-EXP-1208-HUB-4.csv
 
-# ③ 跑 cohort（--data-end 必填，post 档没有 manifest）
+# ③ 跑 cohort（--data-end 必填，post 档没有 manifest；数据末日 2026-12-14 时为 12-12）
 python scripts/same-query-same-page-cohort.py --experiment EXP-1208-HUB-4 \
   --baseline .hermes/tmp/pre-EXP-1208-HUB-4.csv \
-  --current  .hermes/tmp/post-EXP-1208-HUB-4.csv --data-end 2026-12-12
+  --current  .hermes/tmp/post-EXP-1208-HUB-4.csv --data-end <data_end>
 
 # ④ 12-19 同法：EXP-1212-TRANSPARENT / EXP-1212-DESIGN-FILE-ZH（后者的 confounder 必须写进报告：
 #    meta description 与正文同批改动 → 永不能宣称单变量因果）
 ```
+
+**2026-12-14 实测校准**：GSC 数据末日比"昨天"晚 2 天（12-14 采样 → 末日 12-12）。故 **12-15 当天跑 D7 只能拿到 ≤12-13 的数据，
+按 `data_end < d7` 规则依旧是 `MEASURE`；真正的 D7 足窗读数落在 data_end ≥ 2026-12-15 的那天（约 12-17）**。
 
 **门禁（缺一不签）**：技术 16/16 PASS · 双方法 `methods_agree=true` · `lost_pairs` ≤20% · 窗口 ≥D7 ·
 报告里写清 confounders · 只有 k3 能把 `HOLD` 翻成 `SCALE`。

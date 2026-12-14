@@ -177,9 +177,10 @@ def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date,
     if not methods_agree:
         decision = "INVALID"
         reason = "two recount methods disagree; fix the parse before reading any direction"
-    elif window_days < 5:
+    elif data_end < d7 or window_days < 7:
         decision = "MEASURE"
-        reason = f"window {window_days}d after deploy (<5d); data end {data_end} lags the GSC publication delay"
+        reason = (f"pre-D7 window: data end {data_end} vs D7 {d7} ({window_days}d after deploy); "
+                  f"no decision-grade direction before D7")
     elif lost_ratio > 0.2:
         decision = "FIX_SIGNAL"
         reason = f"{len(lost)} of {len(base_sel)} baseline pairs disappeared from the current file ({lost_ratio:.0%}); check routing/indexation before any direction claim"
@@ -211,7 +212,8 @@ def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date,
                         "not only the change. Position deltas are the usable descriptive signal until a "
                         "disjoint pre/post pair is pulled."),
         "pre_post_recipe": [
-            f"python scripts/fetch_gsc_data.py --days 28 --end {date.fromisoformat(exp['deployed_date']).isoformat()} "
+            f"python scripts/fetch_gsc_data.py --days 28 --end "
+            f"{date.fromordinal(date.fromisoformat(exp['deployed_date']).toordinal() - 1).isoformat()} "
             f"--dimensions query,page --out .hermes/tmp/pre-{exp['id']}.csv",
             "python scripts/fetch_gsc_data.py --days <post_days> --end <data_end> --dimensions query,page "
             f"--out .hermes/tmp/post-{exp['id']}.csv",
@@ -251,7 +253,7 @@ def selftest() -> int:
         ("cohort_is_intersection", res["cohort_pairs"] == 2),
         ("new_row_excluded", res["added_pairs"] == 1),
         ("lost_row_flagged", res["lost_pairs"] == 1),
-        ("window_under_5d_is_measure", res["decision"] == "MEASURE"),
+        ("window_before_d7_is_measure", res["decision"] == "MEASURE"),
         ("methods_agree", res["methods_agree"] is True),
         ("position_formula", abs((res["cur_agg"]["weighted_position"] or 0) - ((150 + 25) / 35)) < 0.0001),
     ]
@@ -314,10 +316,11 @@ def main() -> int:
               f"improved={res['direction_counts']['improved']} degraded={res['direction_counts']['degraded']}")
 
     stamp = date.today().isoformat()
-    outdir = args.out and Path(args.out).parent or OUTDIR
+    out_arg = Path(args.out).resolve() if args.out else None
+    outdir = out_arg.parent if out_arg else OUTDIR
     outdir.mkdir(parents=True, exist_ok=True)
     for res in results:
-        path = Path(args.out) if (args.out and len(results) == 1) else outdir / f"{stamp}-cohort-{res['experiment']}.json"
+        path = out_arg if (out_arg and len(results) == 1) else outdir / f"{stamp}-cohort-{res['experiment']}.json"
         with io.open(path, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(res, fh, ensure_ascii=False, indent=2)
             fh.write("\n")

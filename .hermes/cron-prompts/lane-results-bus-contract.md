@@ -8,27 +8,46 @@
 > —— 内容交付是真的，证据链是断的。`lane-status` 已把这种日子单列为
 > `CONTENT_DELIVERED_BUT_BUS_PARTIAL`（既不算 OK，也不算 MISSING）。
 
-**每轮必须做（两条命令，一条开工一条收尾；失败也要做）**：
+**每轮必须做（两条命令，一条开工一条收尾；失败也要做）** —— **5 条车道全适用：daily / weekly / blog / k3-review / cron-watchdog**：
 
 ```bash
-# 开工：preflight + 抢锁 + 写本 lane 的 run-context（--runtime dsh 声明本轮的触发层是 DSH 会话）
-python scripts/dsh-lane-bus.py start --lane <本车道名，如 ZP-daily-content>
+# 开工（在决定今天做什么之前）：preflight + 抢锁 + 写本 lane 的 run-context
+scripts\lane-bus.cmd start --lane <本车道名，如 ZP-daily-content>
 
-# 收尾：校验当日报告四字段 → 追加 lane-runs 行（trigger=dsh）→ 释放锁
-python scripts/dsh-lane-bus.py finish --lane <本车道名>
+# 收尾（写完当日报告之后、结束回合之前）：校验报告四字段 → 追加 lane-runs 行(trigger=dsh) → 释放锁
+scripts\lane-bus.cmd finish --lane <本车道名>
 # 显式失败（报告写 BLOCKED/FAILED 时）：
-python scripts/dsh-lane-bus.py finish --lane <本车道名> --verdict BLOCKED --reason "<一句话原因>"
+scripts\lane-bus.cmd finish --lane <本车道名> --verdict BLOCKED --reason "<一句话原因>"
 ```
+
+> **解释器坑（2026-12-14 实测）**：在 DSH 车道会话里裸 `python`（uv trampoline shim）会 **spawn 失败**，
+> 只有固定解释器可用。`scripts\lane-bus.cmd` 已内置固定解释器；若你坚持直接调 py，请用
+> `py -3 scripts/dsh-lane-bus.py ...` 或 `C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe scripts/dsh-lane-bus.py ...`。
+> **命令失败不等于不用做**：先换解释器再试一次；确实跑不了才写 `BUS: UNAVAILABLE(<原因>)`，不得静默跳过。
+>
+> **k3-review / cron-watchdog 特别说明**：这两条车道同样要 `start` + `finish`。12-13、12-14 两轮它们的报告四栏齐全、
+> 内容交付成立，但 **没有 run-context / 锁 / 总线行**，所以 `lane-status` 只能给
+> `CONTENT_DELIVERED_BUT_BUS_PARTIAL`，不能算完整自然轮。收尾不跑 `finish` ＝ 这一轮在盘面上不算完成。
+
+**同日 GSC 三档（daily 车道，P0-002）**：除了 `gsc-query-page-daily.py`，同日还必须给 property / page / query×page
+**三档 + manifest**：
+
+```bash
+py -3 scripts\gsc-three-dimension-bundle.py --date <YYYY-MM-DD> --days 28
+```
+
+manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，常早于请求窗末日）、SHA-256、双方法复算；
+三档互为不同集合，**不得**算 coverage 百分比。
 
 **判定口径**：
 
-1. `start` 返回非 0（10=前置不过 / 11=锁被占用）→ **不调用内容工作**，直接写 `VERDICT: BLOCKED` + 原因 + `python scripts/dsh-lane-bus.py finish --verdict BLOCKED --reason ...`。
+1. `start` 返回非 0（10=前置不过 / 11=锁被占用）→ **不调用内容工作**，直接写 `VERDICT: BLOCKED` + 原因 + `scripts\lane-bus.cmd finish --verdict BLOCKED --reason ...`。
 2. `finish` 返回 6 = 当日报告缺失或缺 `VERDICT/CONSUMED/DELIVERED/NEXT`，或 `VERDICT` 不是 `OK/PARTIAL/NO_OP` —— **不得**用 AUTO-FILL 或补一行假记录绕过；先把报告写对。
 3. 本脚本**不做 git commit/push**（提交仍走会话自己的 safe-push 口径）；不要在 lane 里再起第二个提交者。
 4. 收尾报告里必须多写一行：`BUS: started=<HH:MM> finished=<HH:MM> verdict=<OK|PARTIAL|NO_OP|BLOCKED|FAILED>`，
    下一轮 `run-context` 与 `dsh-reconcile-<date>.json` 才能把你这一轮和报告对上。
-5. 若本机/沙箱连 shell 都跑不了：在报告首段写 `BUS: UNAVAILABLE(<原因>)`，**不得**声称已写总线，也**不得**因此跳过业务 Flow。
-6. 自检命令：`python scripts/dsh-lane-bus.py status --lane <车道名>`；对账命令：`python scripts/dsh-lane-bus.py reconcile --date <YYYY-MM-DD>`。
+5. 若本机/沙箱连 shell 都跑不了（先换解释器重试）：在报告首段写 `BUS: UNAVAILABLE(<原因>)`，**不得**声称已写总线，也**不得**因此跳过业务 Flow。
+6. 自检命令：`scripts\lane-bus.cmd status --lane <车道名>`；对账命令：`scripts\lane-bus.cmd reconcile --date <YYYY-MM-DD>`。
 
 ---
 

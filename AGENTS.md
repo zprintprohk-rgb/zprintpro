@@ -65,6 +65,12 @@
 > **全案 SSoT**: `docs/2026-09-19-scheduler-source-of-truth-and-results-bus.md` · **机器可读状态**: `.hermes/logs/lane-status.json`
 
 ### §0.35.1 三层触发层, 只有一层是真的
+
+> **2026-12-14 事实更新（不删旧文，按 §0.34.2 保留史实）**：自 **2026-12-09 20:20:47** K3 拍板切换（audit `apply=true`）起，
+> **DSH schedule 五实体（daily 18:17 / weekly 周五 19:23 / blog 周六 20:17 / k3 12:05 / watchdog 18:07）是唯一真触发层**；
+> Windows `\ZP-*` 五任务已 **Disabled 并保持 Disabled（防双跑，不得并行 Enable）**。下表「Windows = 唯一真触发层」为 9 月史实，已过期。
+> DSH 腿每轮必须 `scripts\lane-bus.cmd start/finish` 接回 preflight/锁/run-context/lane-runs（见 `.hermes/cron-prompts/lane-results-bus-contract.md` STEP -2）；
+> `lane-status.json` 的 `trigger_layers.dsh` / 每车道 `dsh` 段即当前触发事实（`scripts/dsh-delivery-index.mjs`）。
 | 层 | 位置 | 真伪 |
 |----|------|------|
 | **Windows Task Scheduler** `\ZP-*` | 5 lane + `ZP-cron-watchdog`，`Run As=Administrator`、`RunLevel=HighestAvailable` | ✅ **唯一真触发层** |
