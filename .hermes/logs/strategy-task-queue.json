@@ -2007,9 +2007,9 @@
    "owner_lane": "execution layer (manual, K3 instruction)",
    "status": "DONE",
    "next_check": null,
-   "result": "category-page cluster + PDP body/FAQ + buying-guide FAQ + header + services card + guide titles + ja price-table aligned to 10; remaining: sku-seo-data (CSV regen) + blog-data 31 items",
+   "result": "category-page cluster + PDP body/FAQ + buying-guide FAQ + header + services card + guide titles + ja price-table aligned to 10; remaining: sku-seo-data (CSV regen) + blog-data 31 items | deploy 0c1afbc8 CF success 20:47; live self-probe: paper-bags category pages zh/en/ja MOQ-100 = 0; independent verify pending ZP-k3-review",
    "decision_sheet": ".hermes/logs/commercial-truth-decisions-2026-12-14.json",
-   "execution_commit": "PENDING_COMMIT"
+   "execution_commit": "0c1afbc8"
   }
  ],
  "last_review": {

@@ -958,10 +958,10 @@
    },
    "change": "MOQ 100 -> 10 across category components, procurement assets, PDP body/FAQ, guide titles, header, services card, ja price table",
    "approval_gate": "K3 2026-12-14: Q22 confirmed, D2 closed (CT-20261214-D2-CLOSED)",
-   "production_deploy": "PENDING_COMMIT",
-   "online_verify": "PENDING",
+   "production_deploy": "0c1afbc8 + CF Pages success (run 151650900900, 2026-12-14 20:47)",
+   "online_verify": "SELF_PROBE_PASS (live paper-bags category pages zh/en/ja MOQ-100 = 0); independent verify PENDING ZP-k3-review",
    "retest": "category pages 3 locale: read \"10 鍊嬭捣\"/\"From 10\"/\"10鍊嬨亱銈?; zero MOQ-100 on paper-bags pages",
-   "verdict": "DEPLOYED_PENDING",
+   "verdict": "DEPLOYED_SELF_PROBE_PASS",
    "owner_lane": "execution layer (manual)",
    "do_not_touch": [
     "other categories' 100 MOQ",
