@@ -943,6 +943,33 @@
     "en paper-bags PDP body cluster (products-content.ts 18 lines + product-faqs.ts:479 shared FAQ) still says 100; outside k3 T2 write scope",
     "K3 12-13 §5 D2 paper-bags 10 vs 100/100-250 still listed as WAITING_K3"
    ]
+  },
+  {
+   "id": "EXP-1214-PAPERBAGS-MOQ-ALIGN",
+   "cluster": "paper-bags",
+   "locale": "zh-hk+en+ja",
+   "words": [
+    "绱欒鍗板埛",
+    "瑷傚仛绱欒"
+   ],
+   "baseline": {
+    "source": "products.ts 6/6 paper-bag SKUs minQuantity=10; 12-13 audit 64 spots; 12-14 k3 live 6 spots",
+    "truth": "Q22 (2026-11-30) paper bags MOQ = 10"
+   },
+   "change": "MOQ 100 -> 10 across category components, procurement assets, PDP body/FAQ, guide titles, header, services card, ja price table",
+   "approval_gate": "K3 2026-12-14: Q22 confirmed, D2 closed (CT-20261214-D2-CLOSED)",
+   "production_deploy": "PENDING_COMMIT",
+   "online_verify": "PENDING",
+   "retest": "category pages 3 locale: read \"10 鍊嬭捣\"/\"From 10\"/\"10鍊嬨亱銈?; zero MOQ-100 on paper-bags pages",
+   "verdict": "DEPLOYED_PENDING",
+   "owner_lane": "execution layer (manual)",
+   "do_not_touch": [
+    "other categories' 100 MOQ",
+    "price tiers 500/1000/..."
+   ],
+   "confounders": [
+    "same-day as DSH prompt edits; no GSC metric change claimed"
+   ]
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1186,7 +1213,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-14T19:29:55+08:00",
+ "updated_at": "2026-12-14T20:42:06+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1592,6 +1619,12 @@
    "action": "append",
    "id": "EXP-1214-PAPERBAGS-MOQ-INDUSTRY-CARD",
    "summary": "2026-12-14: paper-bags industry cards MOQ 100/1000->10 across zh-hk/en/ja (CategoryIndustries.tsx, +10/-9, commit c72d37b7, pushed, CF 151323351332 success). Self-probe zh-hk/ja show 10; en shared array source-confirmed. GSC xlsx still 2026-12-06 (197.1h, gate BREACHED), 24h/7d/28d dual-method bit-identical (16/1211, 135/9740, 542/36379); same-day 12-14 queryxpage bundle 3,020 rows/70 clicks/22,028 imps (window 11-16..12-13, COVERAGE_NOT_COMPARABLE). G1-G4 57/41/80/144. Independent online_verify pending k3; not entering learning candidates."
+  },
+  {
+   "at": "2026-12-14T20:42:06+08:00",
+   "by": "manual-session",
+   "change": "EXP-1214-PAPERBAGS-MOQ-ALIGN",
+   "note": "D2 closed on Q22; paper-bag MOQ aligned to 10"
   }
  ],
  "retest_gate_2026_11_20": {

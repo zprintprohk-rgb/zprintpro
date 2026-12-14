@@ -300,7 +300,7 @@ export default function ProductPage({
     // 1 paper-bags 类目页 (内链核心, 跟 PDP 三角互链)
     { slug: 'category/paper-bags', isCategory: true, titleZh: '紙袋印刷類目 · 印刷紙袋 / 紙袋訂製 / 訂做紙袋 4 詞一頁', titleEn: 'Paper Bag Printing Category · Custom Paper Bags, Kraft, Gift Bags One-Stop', titleJa: '紙袋印刷カテゴリ · 紙袋 オーダメイド・クラフト紙袋・ギフト紙袋' },
     // 2 paper-bags 博客 (2 个 blog, zh-hk/en/ja 3 locale 适配)
-    { slug: 'paper-bag-printing-guide', isCategory: false, titleZh: '紙袋印刷完全指南 2026 · 100 個起印 + 5 種材質對比', titleEn: 'Paper Bag Printing Guide 2026: 100 pcs MOQ + 5 Materials Compared', titleJa: '紙袋印刷完全ガイド 2026 · 100個から + 5材質比較' },
+    { slug: 'paper-bag-printing-guide', isCategory: false, titleZh: '紙袋印刷完全指南 2026 · 10 個起印 + 5 種材質對比', titleEn: 'Paper Bag Printing Guide 2026: 10 pcs MOQ + 5 Materials Compared', titleJa: '紙袋印刷完全ガイド 2026 · 10個から + 5材質比較' },
     { slug: 'paper-bag-buying-guide', isCategory: false, titleZh: 'Custom Paper Bag Buying Guide 2026 · 4 Quantity Tiers + Material Cost Breakdown', titleEn: 'Custom Paper Bag Buying Guide 2026 · 4 Quantity Tiers + Material Cost Breakdown', titleJa: 'クラフト紙袋選び方ガイド 2026 · 4 数量段階 + 材質コスト内訳' },
     // 3 paper-bags PDP (牛皮/白卡/禮品 3 个核心 SKU)
     { slug: 'product/kraft-paper-bags', isCategory: false, titleZh: '牛皮紙袋 · 環保文創首選 HK$1.5 起', titleEn: 'Kraft Paper Bags · Eco-friendly Brand Favorite, from HK$1.5', titleJa: 'クラフト紙袋 · エコブランド向け HK$1.5 から' },

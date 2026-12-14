@@ -181,7 +181,7 @@ function getFeaturedImage(slug: string, locale: Locale): string {
 
 const featuredDescs: Record<string, Record<string, string>> = {
   'zh-hk': {
-    'kraft-paper-bags': '環保耐用，100個起訂', 'white-card-bags': '高檔印刷，品牌首選', 'gift-bags': '精美包裝，送禮首選',
+    'kraft-paper-bags': '環保耐用，10個起訂', 'white-card-bags': '高檔印刷，品牌首選', 'gift-bags': '精美包裝，送禮首選',
     'eco-paper-bags': '環保材質，綠色品牌', 'handle-bags': '手提設計，方便攜帶', 'large-bags': '大容量，多件裝載',
     'a4-flyers': '彩色印刷，即日可取', 'a5-flyers': '多種尺寸，宣傳必備', 'double-sided-flyers': '雙面印刷，信息加倍',
     'folded-leaflets': '摺頁設計，層次豐富', 'thick-paper-flyers': '厚紙質感，高端形象', 'same-day-flyers': '即日交貨，急件首選',

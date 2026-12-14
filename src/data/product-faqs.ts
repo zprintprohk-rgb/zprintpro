@@ -476,7 +476,7 @@ export const paperBagsFAQs: FAQItem[] = [
     },
     answer: {
       'zh-hk': '智印港提供環保紙袋、牛皮紙袋等定制服務，最低10個起訂。無論是禮品紙袋、品牌紙袋或餐飲外賣紙袋，均可小量定製。詳情請參閱《品牌包裝完全指南》。',
-      'en': 'ZprintPro offers custom paper bag printing from 100 units minimum. Whether gift bags, branded shopping bags, or F&B takeaway bags, we support small orders. See our Brand Packaging Guide for details.',
+      'en': 'ZprintPro offers custom paper bag printing from 10 units minimum. Whether gift bags, branded shopping bags, or F&B takeaway bags, we support small orders. See our Brand Packaging Guide for details.',
       'ja': 'ZprintProでは10個からの紙袋印刷に対応しています。ギフト袋、ブランド紙袋、飲食テイクアウト袋など、小ロットから承ります。詳しくは「ブランド包装完全ガイド」をご覧ください。',
     },
   },
@@ -1474,7 +1474,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
       },
       answer: {
         'zh-hk': '白卡紙袋 10 個起印，HK$5-12/個（按尺寸與紙重）。標準 3-5 個工作天（檔案確認後）。',
-        en: 'White card bags start at 100 MOQ, HK$5-12 per piece depending on size and paper weight. Standard production 3-5 business days after artwork approval.',
+        en: 'White card bags start at 10 MOQ, HK$5-12 per piece depending on size and paper weight. Standard production 3-5 business days after artwork approval.',
         ja: '白カード紙袋は10個から、HK$5-12/個（サイズ・紙厚による）。標準生産3〜5営業日（データ確定後）。',
       },
     },
@@ -1624,7 +1624,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
       },
       answer: {
         'zh-hk': '禮品紙袋 10 個起印，HK$10-20/個（按尺寸與工藝）。標準 3-5 個工作天（檔案確認後）。',
-        en: 'Gift bags start at 100 MOQ, HK$10-20 per piece depending on size and finishing. Standard production 3-5 business days after artwork approval.',
+        en: 'Gift bags start at 10 MOQ, HK$10-20 per piece depending on size and finishing. Standard production 3-5 business days after artwork approval.',
         ja: 'ギフト紙袋は10個から、HK$10-20/個（サイズ・加工による）。標準生産3〜5営業日（データ確定後）。',
       },
     },

@@ -9,7 +9,7 @@
  *   - 練習簿 10 本起 / 80-100g 書紙道林紙 / 橫線方格空白 ← products.ts exercise-books L5762-5770
  *   - 數量階梯 100/500/1000/2000/3000/5000/10000 ← price-tables/books.json anchor 阶梯
  *     (10-99 modeled-small-batch 档标「待校准」, 不对外展示)
- *   - 紙袋 100 個起 / 牛皮紙 120-200g / 紙繩棉繩 / 燙金局部UV / 3-5 工作天 / 免費刀模設計 / 糊位檢查
+ *   - 紙袋 10 個起 / 牛皮紙 120-200g / 紙繩棉繩 / 燙金局部UV / 3-5 工作天 / 免費刀模設計 / 糊位檢查
  *     ← products.ts kraft-paper-bags L1364-1372 (title + description + features)
  *   - 中號示例 260×170×250mm / FSC 牛皮白卡 / 絲帶三股繩 ← price-tables/paper-bags.json config (intuan-2026-07-18 校准)
  *   - 同人誌 A5/B5 封面彩色內頁單色 / 10 本起印 / 特急按報價確認 ← products.ts doujinshi-printing L6701
@@ -109,7 +109,7 @@ const ZH_HK: Record<string, ProcurementAsset> = {
       { label: '材質', value: '牛皮紙 120–200g 級；另備 FSC 牛皮／白卡紙袋，環保品牌適配。' },
       { label: '手挽', value: '紙繩／扁繩／棉繩；禮品袋可選絲帶／三股繩。' },
       { label: '印刷工藝', value: '單色至四色；可加燙金／局部 UV 品牌工藝。' },
-      { label: '數量', value: '100 個起印；常用階梯 500／1,000／2,000／3,000／5,000。' },
+      { label: '數量', value: '10 個起印；常用階梯 500／1,000／2,000／3,000／5,000。' },
       { label: '交期與檔案', value: '標準生產 3-5 個工作天；交印刷級 PDF 或 AI 展開圖（含糊位檢查）。' },
     ],
     links: links('zh-hk', 'bag'),
@@ -163,7 +163,7 @@ const EN: Record<string, ProcurementAsset> = {
       { label: 'Material', value: 'Kraft paper 120–200g; FSC kraft / white card options for eco brands.' },
       { label: 'Handle', value: 'Twisted / flat paper rope / cotton rope; gift bags may take ribbon or three-strand cord.' },
       { label: 'Printing & finishing', value: '1–4 colors; foil stamping and spot UV available for brand finishing.' },
-      { label: 'Quantity', value: 'MOQ 100 pcs; common tiers 500 / 1,000 / 2,000 / 3,000 / 5,000.' },
+      { label: 'Quantity', value: 'MOQ 10 pcs; common tiers 500 / 1,000 / 2,000 / 3,000 / 5,000.' },
       { label: 'Lead time & file', value: 'Standard production 3–5 working days; print-ready PDF or AI dieline (glue flaps checked).' },
     ],
     links: links('en', 'bag'),
@@ -217,7 +217,7 @@ const JA: Record<string, ProcurementAsset> = {
       { label: '用紙', value: 'クラフト 120〜200g。FSC クラフト／白板紙も選択可（エコブランド対応）。' },
       { label: '持ち手', value: '紙紐（ツイスト／フラット）／綿紐。ギフト袋はリボン・三つ打ち紐も対応。' },
       { label: '印刷・加工', value: '単色〜4 色。箔押し・スポット UV のブランド加工に対応。' },
-      { label: '数量', value: '100 個から。常用段階 500／1,000／2,000／3,000／5,000。' },
+      { label: '数量', value: '10 個から。常用段階 500／1,000／2,000／3,000／5,000。' },
       { label: '納期とデータ', value: '標準生産 3〜5 営業日。印刷用 PDF または AI 展開図（糊しろ確認込み）。' },
     ],
     links: links('ja', 'bag'),

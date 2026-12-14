@@ -78,6 +78,17 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 > **本文件是 5 条车道共享段**（daily-content / gsc-feedback / weekly-meta / blog-deepfix / monthly-matrix），位于各 prompt 首部第 -1 优先级。
 > **上游产物**: `scripts/lane-status.mjs` → `.hermes/logs/lane-status.json`；`scripts/lane-preflight.py` → `.hermes/logs/run-context-<lane>.json`。
 
+## 〇之三、当前商业真值（2026-12-14 起；车道不得再把它当 WAITING_K3）
+
+| 真值 | 口径 | 依据 | 状态 |
+|---|---|---|---|
+| **纸袋 MOQ = 10**（zh-hk/en/ja 全部 6 个纸袋 SKU） | `paper-bags` / `kraft-paper-bags` / `white-card-bags` / `gift-bags` / `eco-paper-bags` / `handle-bags` / `large-bags` | K3 2026-11-30 Q22「纸袋 10 个起」+ `src/data/products.ts` 6/6 `minQuantity: 10`；**K3 2026-12-14「按建议执行」→ D2 关闭**（`.hermes/logs/commercial-truth-decisions-2026-12-14.json`） | ✅ DECIDED |
+
+- 纸袋页面/内容里任何「MOQ 100 / 100 個起 / 100 pcs minimum / 100枚から」都是**待清理缺陷**，不是待拍板项；**不要**再写 D2 WAITING_K3。
+- **100 / 250 / 500 / 1000… 作为数量/价格阶梯是合法的**（500/1,000/2,000/3,000/5,000 阶梯不动）；只改「最低起订量」语义。
+- 其他品类（包裝盒、信封、利是封…）的 100 MOQ **不受影响**，不得顺手改。
+- 剩余清理：`src/data/sku-seo-data.ts` 纸袋条目（**改 `zprintpro-sku-seo-data.csv` 再跑 `scripts/csv-to-sku-seo.mjs --apply`，SOP-5 禁手搓派生文件**）+ `src/data/blog-data/*.json` 与 `src/data/blog-posts.ts` 的纸袋 100-MOQ 段落（博客车道，一篇一跑）。
+
 ## 一、铁律：先读结果，再干活（顺序不可颠倒）
 
 每轮开工，**在决定"今天做什么"之前**，必须按顺序读完这两个文件：

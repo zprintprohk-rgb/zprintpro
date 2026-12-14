@@ -2982,7 +2982,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 
 <h3>智印港 2026-07-18 牛皮紙袋參考價格</h3><table class='w-full text-sm border-collapse my-4'><thead><tr class='bg-gray-100'><th class='p-2 text-left'>數量</th><th class='p-2 text-left'>HKD 總價</th><th class='p-2 text-left'>HKD/個</th><th class='p-2 text-left'>價格依據</th></tr></thead><tbody><tr><td class='p-2 text-center'>500 個</td><td class='p-2 text-center'>HK$811</td><td class='p-2 text-center'>HK$1.62</td><td class='p-2 text-center'>參考價</td></tr><tr><td class='p-2 text-center'>1000 個</td><td class='p-2 text-center'>HK$1,138</td><td class='p-2 text-center'>HK$1.14</td><td class='p-2 text-center'>參考價</td></tr><tr><td class='p-2 text-center'>2000 個</td><td class='p-2 text-center'>HK$1,847</td><td class='p-2 text-center'>HK$0.92</td><td class='p-2 text-center'>參考價</td></tr><tr><td class='p-2 text-center'>3000 個</td><td class='p-2 text-center'>HK$2,675</td><td class='p-2 text-center'>HK$0.89</td><td class='p-2 text-center'>參考價</td></tr><tr><td class='p-2 text-center'>5000 個</td><td class='p-2 text-center'>HK$4,202</td><td class='p-2 text-center'>HK$0.84</td><td class='p-2 text-center'>參考價</td></tr></tbody></table><p>智印港 深耕紙袋印刷 多年,服務全球客戶,產品銷往多個國家。所有牛皮紙袋均通過 FSC 認證,符合歐盟 EU 木材法規。報價為現行參考價,非模擬價。</p>`,
     longDescriptionEn: `<h3>Kraft Paper Bags for Global Brands</h3>
-<p>ZprintPro kraft paper bags combine eco-friendly materials with retail-ready durability. Choose from 120-300g natural brown or white kraft with cotton or paper rope handles, base reinforcement, and gussets for load comfort. Our 4-color CMYK printing supports bold one-color identities through full-coverage photographic prints, with foil logo options for gifting appeal. 100-bag MOQ, 5-7 day standard production, FSC-certified.</p>
+<p>ZprintPro kraft paper bags combine eco-friendly materials with retail-ready durability. Choose from 120-300g natural brown or white kraft with cotton or paper rope handles, base reinforcement, and gussets for load comfort. Our 4-color CMYK printing supports bold one-color identities through full-coverage photographic prints, with foil logo options for gifting appeal. 10-bag MOQ, 5-7 day standard production, FSC-certified.</p>
 
 <h3>Material & Weight Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -3032,7 +3032,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 </ul>
 
 <h3>Use Cases & Industries</h3>
-<p>Kraft paper bags are the eco-friendly face of retail. ZprintPro serves coffee shops and bakeries (takeout and pastry bags), apparel brands (shopping bags for clothing and shoes), lifestyle retailers (gift and boutique bags), and event companies (conference and wedding favor bags). For US-based small businesses, our 100-bag MOQ and 5-7 day production is ideal for short retail runs. For international clients in the UK, Australia, and beyond, DHL Express delivers in 2-4 days.</p>
+<p>Kraft paper bags are the eco-friendly face of retail. ZprintPro serves coffee shops and bakeries (takeout and pastry bags), apparel brands (shopping bags for clothing and shoes), lifestyle retailers (gift and boutique bags), and event companies (conference and wedding favor bags). For US-based small businesses, our 10-bag MOQ and 5-7 day production is ideal for short retail runs. For international clients in the UK, Australia, and beyond, DHL Express delivers in 2-4 days.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>What is the minimum order quantity?</strong></summary><p>100 bags. Volume discounts start at 500 bags (15% off), 1,000 bags (25% off), and 2,000+ bags (35% off).</p></details>
@@ -3306,7 +3306,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Premium Gift Paper Bags for Global Brands</h3>
-<p>ZprintPro custom gift paper bags turn every unboxing into a brand moment. Designed for boutiques, jewelers, chocolatiers, and corporate gifting across the US, UK, Australia, and global markets. Choose from 210-300g art card with soft-touch matte or gloss lamination, reinforced bases, and ribbon or cotton rope handles. Inside printing, foil-stamped logos, and magnetic closures elevate the gift experience. 100-bag MOQ, 5-7 day standard production, FSC-certified.</p>
+<p>ZprintPro custom gift paper bags turn every unboxing into a brand moment. Designed for boutiques, jewelers, chocolatiers, and corporate gifting across the US, UK, Australia, and global markets. Choose from 210-300g art card with soft-touch matte or gloss lamination, reinforced bases, and ribbon or cotton rope handles. Inside printing, foil-stamped logos, and magnetic closures elevate the gift experience. 10-bag MOQ, 5-7 day standard production, FSC-certified.</p>
 
 <h3>Material & Weight Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -3356,7 +3356,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 </ul>
 
 <h3>Use Cases & Industries</h3>
-<p>Premium gift paper bags are the silent ambassador for retail and gifting brands. ZprintPro serves boutique fashion labels (clothing and accessory packaging), jewelers (ring and watch presentation), chocolatiers and patisseries (confectionery gift sets), cosmetics brands (skincare and fragrance unboxing), wineries and spirits (premium liquor bags), and corporate gifting agencies (executive client gifts). For US-based boutique retailers, our 100-bag MOQ with 5-7 day production supports capsule drops and seasonal launches. For international clients in the UK, Australia, Korea, Singapore, and UAE, DHL Express delivers in 2-4 days.</p>
+<p>Premium gift paper bags are the silent ambassador for retail and gifting brands. ZprintPro serves boutique fashion labels (clothing and accessory packaging), jewelers (ring and watch presentation), chocolatiers and patisseries (confectionery gift sets), cosmetics brands (skincare and fragrance unboxing), wineries and spirits (premium liquor bags), and corporate gifting agencies (executive client gifts). For US-based boutique retailers, our 10-bag MOQ with 5-7 day production supports capsule drops and seasonal launches. For international clients in the UK, Australia, Korea, Singapore, and UAE, DHL Express delivers in 2-4 days.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>What is the minimum order quantity?</strong></summary><p>100 bags. Volume discounts start at 500 (15% off), 1,000 (25% off), and 2,500+ (35% off).</p></details>
@@ -3571,7 +3571,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Eco-Friendly Paper Bags for Global Brands</h3>
-<p>ZprintPro eco paper bags are made for brands that put sustainability at the center of their identity. Produced from 100% recycled fiber or FSC-certified virgin pulp with soy-based and water-based inks, every bag is fully recyclable, compostable, and plastic-free. Ideal for organic food retailers, sustainable fashion labels, eco-conscious cosmetics, and zero-waste campaigns across the US, UK, Australia, and global markets. 100-bag MOQ, 5-7 day standard production, carbon-neutral option available.</p>
+<p>ZprintPro eco paper bags are made for brands that put sustainability at the center of their identity. Produced from 100% recycled fiber or FSC-certified virgin pulp with soy-based and water-based inks, every bag is fully recyclable, compostable, and plastic-free. Ideal for organic food retailers, sustainable fashion labels, eco-conscious cosmetics, and zero-waste campaigns across the US, UK, Australia, and global markets. 10-bag MOQ, 5-7 day standard production, carbon-neutral option available.</p>
 
 <h3>Material & Eco Credentials</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -3621,7 +3621,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 </ul>
 
 <h3>Use Cases & Industries</h3>
-<p>Eco paper bags are the visual statement of a sustainability-first brand. ZprintPro serves organic food retailers (bulk bins, produce, supplements), zero-waste refill stores (refillable containers), sustainable fashion labels (organic cotton, hemp, recycled fibers), clean beauty brands (refillable cosmetics, solid bars), fair-trade coffee and chocolate brands, and corporate ESG campaigns. For US-based DTC brands, our 100-bag MOQ lets small brands test eco packaging without inventory commitment. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
+<p>Eco paper bags are the visual statement of a sustainability-first brand. ZprintPro serves organic food retailers (bulk bins, produce, supplements), zero-waste refill stores (refillable containers), sustainable fashion labels (organic cotton, hemp, recycled fibers), clean beauty brands (refillable cosmetics, solid bars), fair-trade coffee and chocolate brands, and corporate ESG campaigns. For US-based DTC brands, our 10-bag MOQ lets small brands test eco packaging without inventory commitment. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>Are the bags truly 100% recyclable?</strong></summary><p>Yes. Bags made from kraft with paper twine handles and soy ink are fully recyclable in standard paper streams. We provide recycling instructions on every order for end consumers.</p></details>
@@ -3640,7 +3640,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 
     `,
     longDescriptionJa: `<h3>グローバルブランド向け エコ紙袋（環境配慮型）</h3>
-<p>ZprintPro のエコ紙袋は、サステナビリティをブランドの核に据える企業向けの環境配慮型ショッピングバッグです。100% 再生繊維または FSC 認証バージン紙パルプを基材に、大豆インク・水性インクを採用、すべての紙袋が完全リサイクル可能・コンポスト可能・プラスチックフリー。有機食品小売・サステナブルファッション・エコ志向化粧品・ゼロウェイストキャンペーンに最適で、米国・英国・オーストラリア・グローバル市場に対応。100 枚からご注文可能、5-7 営業日で標準製作、カーボンニュートラルオプション対応。</p>
+<p>ZprintPro のエコ紙袋は、サステナビリティをブランドの核に据える企業向けの環境配慮型ショッピングバッグです。100% 再生繊維または FSC 認証バージン紙パルプを基材に、大豆インク・水性インクを採用、すべての紙袋が完全リサイクル可能・コンポスト可能・プラスチックフリー。有機食品小売・サステナブルファッション・エコ志向化粧品・ゼロウェイストキャンペーンに最適で、米国・英国・オーストラリア・グローバル市場に対応。10 枚からご注文可能、5-7 営業日で標準製作、カーボンニュートラルオプション対応。</p>
 
 <h3>素材と環境認証の比較</h3>
 <table>
@@ -3812,7 +3812,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Custom Handle Paper Bags for Global Brands</h3>
-<p>ZprintPro custom handle paper bags are the retail workhorse — built for high-volume shopping, apparel, and takeaway use. Choose from 120-200g brown or white kraft with cotton, paper rope, or flat paper handles in 11 standard colors. Reinforced base inserts support up to 12kg, gusseted sides expand for bulky items, and full-coverage 4-color CMYK printing showcases your brand. 100-bag MOQ, 3-5 day production rush available, FSC-certified.</p>
+<p>ZprintPro custom handle paper bags are the retail workhorse — built for high-volume shopping, apparel, and takeaway use. Choose from 120-200g brown or white kraft with cotton, paper rope, or flat paper handles in 11 standard colors. Reinforced base inserts support up to 12kg, gusseted sides expand for bulky items, and full-coverage 4-color CMYK printing showcases your brand. 10-bag MOQ, 3-5 day production rush available, FSC-certified.</p>
 
 <h3>Material & Handle Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -3862,7 +3862,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 </ul>
 
 <h3>Use Cases & Industries</h3>
-<p>Custom handle paper bags are the everyday face of retail. ZprintPro serves apparel brands (clothing, accessories, shoes), gift shops (multi-category shopping), bookstores and stationers (books, magazines, gifts), cafés and bakeries (pastry and takeaway), wine and liquor shops (bottle carry), cosmetics retailers (skincare and beauty), and department stores (general merchandise). For US-based retail brands, our 100-bag MOQ with 3-5 day rush supports fast turnover and pop-up events. For international clients in the UK, Australia, Korea, Singapore, and UAE, DHL Express delivers in 2-4 days.</p>
+<p>Custom handle paper bags are the everyday face of retail. ZprintPro serves apparel brands (clothing, accessories, shoes), gift shops (multi-category shopping), bookstores and stationers (books, magazines, gifts), cafés and bakeries (pastry and takeaway), wine and liquor shops (bottle carry), cosmetics retailers (skincare and beauty), and department stores (general merchandise). For US-based retail brands, our 10-bag MOQ with 3-5 day rush supports fast turnover and pop-up events. For international clients in the UK, Australia, Korea, Singapore, and UAE, DHL Express delivers in 2-4 days.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>What is the minimum order quantity?</strong></summary><p>100 bags. Volume discounts start at 500 (15% off), 1,000 (25% off), and 5,000+ (35% off).</p></details>
@@ -3881,7 +3881,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 
     `,
     longDescriptionJa: `<h3>グローバルブランド向け カスタムハンドル紙袋（手提げ）</h3>
-<p>ZprintPro のカスタムハンドル紙袋は、小売・アパレル・テイクアウト向けの定番ワークホースショッピングバッグです。120-200g の茶色または白クラフト紙に、コットン・紙紐・平織り紙の 3 種類、11 色の標準カラーハンドルから選択可能。補強ベースインサートで最大 12kg まで対応、ガゼットサイドが嵩張る商品をしっかり保持、フルカバー 4 色 CMYK 印刷でブランドを鮮やかに訴求。100 枚からご注文可能、3-5 営業日特急製作対応、FSC 認証取得。</p>
+<p>ZprintPro のカスタムハンドル紙袋は、小売・アパレル・テイクアウト向けの定番ワークホースショッピングバッグです。120-200g の茶色または白クラフト紙に、コットン・紙紐・平織り紙の 3 種類、11 色の標準カラーハンドルから選択可能。補強ベースインサートで最大 12kg まで対応、ガゼットサイドが嵩張る商品をしっかり保持、フルカバー 4 色 CMYK 印刷でブランドを鮮やかに訴求。10 枚からご注文可能、3-5 営業日特急製作対応、FSC 認証取得。</p>
 
 <h3>素材とハンドルの比較</h3>
 <table>
@@ -4053,7 +4053,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Large Paper Bags for Global Brands</h3>
-<p>ZprintPro large paper bags are engineered for oversized retail — apparel twin-packs, footwear boxes, gift hampers, and home goods. Reinforced 200-300g stock with twin cotton rope handles, double-glued base, and gusseted sides support 12-18kg loads. Full-coverage 4-color CMYK printing, foil-stamped logos, and inside printing available for premium unboxing. 100-bag MOQ, 7-10 day standard production, FSC-certified, heavy-duty load-tested.</p>
+<p>ZprintPro large paper bags are engineered for oversized retail — apparel twin-packs, footwear boxes, gift hampers, and home goods. Reinforced 200-300g stock with twin cotton rope handles, double-glued base, and gusseted sides support 12-18kg loads. Full-coverage 4-color CMYK printing, foil-stamped logos, and inside printing available for premium unboxing. 10-bag MOQ, 7-10 day standard production, FSC-certified, heavy-duty load-tested.</p>
 
 <h3>Material & Strength Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -4122,7 +4122,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 
     `,
     longDescriptionJa: `<h3>グローバルブランド向け 大型紙袋（強化タイプ）</h3>
-<p>ZprintPro の大型紙袋は、アパレルツインパック・靴箱・ギフトハンパー・ホームグッズなど大型小売向けに最適化された高耐久ショッピングバッグです。200-300g の補強クラフト紙にツインコットンロープハンドル、両面グルー底、ガゼットサイドを組み合わせて 12-18kg までの荷重に対応。フルカバー 4 色 CMYK 印刷・箔押しロゴ・内側印刷もオプション対応で、プレミアム開封体験を演出。100 枚からご注文可能、7-10 営業日で標準製作、FSC 認証取得、荷重試験済み。</p>
+<p>ZprintPro の大型紙袋は、アパレルツインパック・靴箱・ギフトハンパー・ホームグッズなど大型小売向けに最適化された高耐久ショッピングバッグです。200-300g の補強クラフト紙にツインコットンロープハンドル、両面グルー底、ガゼットサイドを組み合わせて 12-18kg までの荷重に対応。フルカバー 4 色 CMYK 印刷・箔押しロゴ・内側印刷もオプション対応で、プレミアム開封体験を演出。10 枚からご注文可能、7-10 営業日で標準製作、FSC 認証取得、荷重試験済み。</p>
 
 <h3>素材と強度の比較</h3>
 <table>

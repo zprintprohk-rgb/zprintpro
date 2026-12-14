@@ -603,7 +603,7 @@ export const buyingGuides: BuyingGuide[] = [
 <h3>五、紙袋設計趨勢 2026</h3>
 <ul class="list-disc pl-5 my-3 space-y-1"><li><strong>環保紙袋</strong>：FSC 認證再生紙已成為品牌首選</li><li><strong>極簡設計</strong>：少色 + 大面積留白，視覺高級</li><li><strong>大面積燙金</strong>：Logo + 圖案全部燙金，視覺奢華</li><li><strong>特殊手挽</strong>：絲帶、棉繩等高檔手挽提升質感</li><li><strong>可變數據印刷</strong>：每袋不同編號 / 名字，限量版營銷利器</li></ul>
 <h3>六、常見問題</h3>
-<div class="bg-gray-50 rounded-lg p-4 my-4 space-y-3"><p><strong>Q：紙袋最少印幾多個？</strong><br/>A：100 個起訂。手挽和印刷複雜度會影響交期。</p><p><strong>Q：牛皮紙 vs 白卡紙？</strong><br/>A：牛皮紙環保復古，白卡紙挺度最佳，印刷色彩更鮮豔。</p><p><strong>Q：紙袋能承重幾多？</strong><br/>A：扭繩 5-8kg、扁平 3-5kg、打孔 2-3kg、絲帶 1-2kg。</p><p><strong>Q：FSC 認證紙袋貴幾多？</strong><br/>A：比常規紙袋貴 10-20%，但符合 ESG 趨勢。</p></div>
+<div class="bg-gray-50 rounded-lg p-4 my-4 space-y-3"><p><strong>Q：紙袋最少印幾多個？</strong><br/>A：10 個起訂。手挽和印刷複雜度會影響交期。</p><p><strong>Q：牛皮紙 vs 白卡紙？</strong><br/>A：牛皮紙環保復古，白卡紙挺度最佳，印刷色彩更鮮豔。</p><p><strong>Q：紙袋能承重幾多？</strong><br/>A：扭繩 5-8kg、扁平 3-5kg、打孔 2-3kg、絲帶 1-2kg。</p><p><strong>Q：FSC 認證紙袋貴幾多？</strong><br/>A：比常規紙袋貴 10-20%，但符合 ESG 趨勢。</p></div>
 <p>想了解更多紙袋印刷？立即 <a href="https://wa.me/8619880851334" target="_blank">WhatsApp 聯絡智印港</a> 獲取報價與設計建議！</p>`,
       'en': `<p>Paper bags are key to brand packaging. Whether retail shopping, gift packaging, or event memorabilia, a quality branded paper bag dramatically elevates customer experience and brand premium. This article systematically breaks down paper bag printing selection across 6 dimensions: materials, sizes, handles, printing processes, design trends, and decision framework.</p>
 <h3>1. How to Choose Paper Bag Material</h3>
@@ -631,7 +631,7 @@ export const buyingGuides: BuyingGuide[] = [
 <h3>五、紙袋デザイントレンド 2026</h3>
 <ul class="list-disc pl-5 my-3 space-y-1"><li><strong>エコ紙袋</strong>：FSC 認証再生紙がブランドの第一選択に</li><li><strong>ミニマルデザイン</strong>：少ない色 + 大面積余白、視覚高級感</li><li><strong>大面積箔押し</strong>：ロゴ + デザイン全面箔押し、視覚ラグジュアリー</li><li><strong>プレミアム持ち手</strong>：サテン、綿紐持ち手で質感を向上</li><li><strong>バリアブル印刷</strong>：袋ごとに異なる番号 / 名前、限定版マーケの切り札</li></ul>
 <h3>六、よくある質問</h3>
-<div class="bg-gray-50 rounded-lg p-4 my-4 space-y-3"><p><strong>Q：紙袋の最小注文数量は？</strong><br/>A：100 個から。持ち手と印刷の複雑さが納期に影響。</p><p><strong>Q：クラフト紙 vs 白カード？</strong><br/>A：クラフトはエコレトロ、白カードは腰最強、色彩より鮮やか。</p><p><strong>Q：紙袋の耐荷重は？</strong><br/>A：紐 5-8kg、平 3-5kg、抜き 2-3kg、サテン 1-2kg。</p><p><strong>Q：FSC 認証紙袋はどれくらい高い？</strong><br/>A：通常より 10-20% 高いが ESG トレンドに合致。</p></div>
+<div class="bg-gray-50 rounded-lg p-4 my-4 space-y-3"><p><strong>Q：紙袋の最小注文数量は？</strong><br/>A：10 個から。持ち手と印刷の複雑さが納期に影響。</p><p><strong>Q：クラフト紙 vs 白カード？</strong><br/>A：クラフトはエコレトロ、白カードは腰最強、色彩より鮮やか。</p><p><strong>Q：紙袋の耐荷重は？</strong><br/>A：紐 5-8kg、平 3-5kg、抜き 2-3kg、サテン 1-2kg。</p><p><strong>Q：FSC 認証紙袋はどれくらい高い？</strong><br/>A：通常より 10-20% 高いが ESG トレンドに合致。</p></div>
 <p>紙袋印刷をもっと知りたい？今すぐ <a href="https://wa.me/8619880851334" target="_blank">WhatsApp で智印港に連絡</a> 見積もり＆デザイン提案！</p>`,
   },
   },

@@ -82,20 +82,21 @@ const categoryIndustryScenarios: Record<string, {
   ],
   'paper-bags': [
     // 2026-07-09 v5 美国市场: en 场景加 Free Shipping + USA boutique brands
+    // 2026-12-14 K3 确认 Q22 有效 (D2 关闭): 纸袋 6 SKU 全部 minQuantity=10 -> 行业场景起订量对齐 10
     { key: 'fashion', scenarios: {
-      'zh-hk': ['服飾品牌紙袋 · 牛皮/白卡', '棉繩/絲帶手挽 · 燙金可選', '100 個起 · HK$1.8 起/個'],
-      en: ['Fashion brand bags · kraft/white card', 'Cotton/satin handles · foil option', 'From 100 · free shipping over $99'],
-      ja: ['アパレルブランド紙袋・クラフト/白カード', '綿/サテンリボン・箔押し選択可', '100個から・HK$1.8〜'],
+      'zh-hk': ['服飾品牌紙袋 · 牛皮/白卡', '棉繩/絲帶手挽 · 燙金可選', '10 個起 · HK$1.8 起/個'],
+      en: ['Fashion brand bags · kraft/white card', 'Cotton/satin handles · foil option', 'From 10 · free shipping over $99'],
+      ja: ['アパレルブランド紙袋・クラフト/白カード', '綿/サテンリボン・箔押し選択可', '10個から・HK$1.8〜'],
     }},
     { key: 'wedding', scenarios: {
-      'zh-hk': ['婚慶禮品紙袋 · 燙金婚禮 logo', '白卡紙/黑卡紙高檔質感', '50 個起 · 婚禮主題配色'],
-      en: ['Wedding favor bags · foil logo', 'White card / black card premium', 'From 50 · USA wedding planners'],
-      ja: ['ウェディングギフト紙袋・箔押しロゴ', '白カード/黒カード高級感', '50個から・結婚式配色'],
+      'zh-hk': ['婚慶禮品紙袋 · 燙金婚禮 logo', '白卡紙/黑卡紙高檔質感', '10 個起 · 婚禮主題配色'],
+      en: ['Wedding favor bags · foil logo', 'White card / black card premium', 'From 10 · USA wedding planners'],
+      ja: ['ウェディングギフト紙袋・箔押しロゴ', '白カード/黒カード高級感', '10個から・結婚式配色'],
     }},
     { key: 'bakery', scenarios: {
-      'zh-hk': ['烘焙店外賣紙袋 · 防油塗層', '牛皮紙 · 透氣孔設計', '100 個起 · 麵包/蛋糕店適用'],
-      en: ['Bakery takeaway bags · oil-resistant', 'Kraft paper · vented design', 'From 100 · USA artisan bakeries'],
-      ja: ['ベーカリー持ち帰り紙袋・耐油加工', 'クラフト紙・通気孔設計', '100個から・パン/ケーキ店対応'],
+      'zh-hk': ['烘焙店外賣紙袋 · 防油塗層', '牛皮紙 · 透氣孔設計', '10 個起 · 麵包/蛋糕店適用'],
+      en: ['Bakery takeaway bags · oil-resistant', 'Kraft paper · vented design', 'From 10 · USA artisan bakeries'],
+      ja: ['ベーカリー持ち帰り紙袋・耐油加工', 'クラフト紙・通気孔設計', '10個から・パン/ケーキ店対応'],
     }},
   ],
   posters: [

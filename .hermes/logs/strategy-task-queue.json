@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-08T06:30:00+08:00",
+ "generated_at": "2026-12-14T20:42:06+08:00",
  "source_of_truth": "docs/2026-10-28-data-driven-next-phase-strategy.md",
  "status_policy": "Only READY tasks with satisfied approval_gate may be consumed by daily-content. WAITING_K3/BLOCKED_INFRA/SCHEDULED must not be rewritten as READY by an executor.",
  "tasks": [
@@ -1979,6 +1979,37 @@
    "status": "WAITING_K3",
    "next_check": "2026-12-15",
    "result": ""
+  },
+  {
+   "task_id": "FIX-20261214-PAPERBAG-MOQ-Q22-ALIGN",
+   "source_strategy": "2026-12-13 strategy D2 + K3 2026-12-14 Q22 confirmation",
+   "market": "zh-hk+en+ja",
+   "target": "paper-bags MOQ statements 100 -> 10 (category-page cluster + FAQ + guide titles + price table)",
+   "evidence": "commit c72d37b7 (CategoryIndustries) + this batch; products.ts 6/6 minQuantity=10; Q22 2026-11-30",
+   "score": null,
+   "score_model": null,
+   "write_scope": [
+    "src/data/procurement-assets.ts",
+    "src/data/category-conversion-blocks.ts",
+    "src/components/CategoryPillarContent.tsx",
+    "src/components/category/CategorySharpHooks.tsx",
+    "src/lib/h1-builder.ts",
+    "src/data/category-seo-content.ts",
+    "src/data/products-content.ts",
+    "src/data/product-faqs.ts",
+    "src/data/buying-guides.ts",
+    "src/components/layout/Header.tsx",
+    "src/app/[locale]/services/page.tsx",
+    "src/app/[locale]/product/[slug]/page.tsx",
+    "src/data/price-tables/ja/paper-bags.json"
+   ],
+   "approval_gate": "K3 2026-12-14 confirmed Q22 valid -> D2 closed (CT-20261214-D2-CLOSED)",
+   "owner_lane": "execution layer (manual, K3 instruction)",
+   "status": "DONE",
+   "next_check": null,
+   "result": "category-page cluster + PDP body/FAQ + buying-guide FAQ + header + services card + guide titles + ja price-table aligned to 10; remaining: sku-seo-data (CSV regen) + blog-data 31 items",
+   "decision_sheet": ".hermes/logs/commercial-truth-decisions-2026-12-14.json",
+   "execution_commit": "PENDING_COMMIT"
   }
  ],
  "last_review": {

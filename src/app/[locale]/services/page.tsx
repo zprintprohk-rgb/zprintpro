@@ -98,7 +98,7 @@ const serviceCards: ServiceCard[] = [
       en: 'Kraft, white card & gift bags for retail stores, events and giveaways.',
       ja: 'クラフト紙袋、白カード紙袋、ギフトバッグ。店舗・イベント・ノベルティに。',
     },
-    meta: { 'zh-hk': '100 個起訂 · 交期以報價確認', en: 'From 100 pcs · Lead time at quote', ja: '100個〜 · 納期は見積もりで確認' },
+    meta: { 'zh-hk': '10 個起訂 · 交期以報價確認', en: 'From 10 pcs · Lead time at quote', ja: '10個〜 · 納期は見積もりで確認' },
   },
   {
     // 2026-09-30 D1 批: 名片·咭片承接落地页 (K3 §0.0 解禁块 选项 (c) 拍板)
