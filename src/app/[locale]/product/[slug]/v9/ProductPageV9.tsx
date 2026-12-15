@@ -22,7 +22,8 @@ import {
 import { getProductImages, getProductMainImage } from '@/lib/product-image';
 import { getDisplayAnchor, getPriceUnitWord } from '@/lib/pricing';
 import { getPriceTableForSlug } from '@/lib/price-injector';
-import { getConversionBlocks, buildWhatsAppUrl } from '@/data/category-conversion-blocks';
+import { getConversionBlocks } from '@/data/category-conversion-blocks';
+import { generateWhatsAppLink } from '@/lib/whatsapp';
 import { formatPriceForLocale, getIndependentPrice, convertToFromPrice } from '@/lib/pricing';
 import { GalleryV9 } from './GalleryV9';
 import { MoqQaBlock } from './MoqQaBlock';
@@ -258,6 +259,39 @@ const JA_UNIT_MAP: Record<string, string> = {
   '塊': '枚', '張起': '枚', '本起': '冊',
 };
 
+/* 2026-12-15 P0 询盘承接：PDP WhatsApp 首条消息的固定字段标签。
+   类别/SKU/数量由页面真值自动带入；交貨地/期望日期/檔案狀態保留待填位，
+   让客服首轮即可按同一结构询价，不再逐项追问。 */
+const PDP_WA_LABELS: Record<'zh-hk' | 'en' | 'ja', {
+  category: string;
+  delivery: string;
+  expected: string;
+  artwork: string;
+  pending: string;
+}> = {
+  'zh-hk': {
+    category: '品類：',
+    delivery: '交貨地：',
+    expected: '期望日期：',
+    artwork: '檔案狀態：',
+    pending: '待填',
+  },
+  en: {
+    category: 'Category: ',
+    delivery: 'Delivery location: ',
+    expected: 'Expected date: ',
+    artwork: 'Artwork status: ',
+    pending: 'to be confirmed',
+  },
+  ja: {
+    category: 'カテゴリ：',
+    delivery: '納品先：',
+    expected: '希望納期：',
+    artwork: 'データ状況：',
+    pending: '未定',
+  },
+};
+
 export function ProductPageV9({
   locale,
   product,
@@ -312,10 +346,25 @@ export function ProductPageV9({
   const topRow = rows[rows.length - 1];
   const savePct = unitMax > 0 ? Math.round((1 - unitMin / unitMax) * 100) : 0;
 
-  // C1 泛化: 6 步流程/WhatsApp 模板按所属品类取 (原硬编码 stickers 类目)
+  // C1 泛化: 6 步流程按所属品类取 (原硬编码 stickers 类目)
   const conv = getConversionBlocks(product.category_slug, locale);
-  const waTemplate = conv?.whatsappTemplates?.[0]?.message ?? '';
-  const waUrl = buildWhatsAppUrl(waTemplate);
+  // 2026-12-15 P0 询盘承接：PDP WhatsApp 预填品类/SKU/数量 +
+  // 交貨地/期望日期/檔案狀態三字段；不再使用只有方括号占位的类目模板。
+  const waLocale = locale as 'zh-hk' | 'en' | 'ja';
+  const waLabels = PDP_WA_LABELS[waLocale] || PDP_WA_LABELS['zh-hk'];
+  const waProductName = isEn ? product.nameEn : isJa ? product.nameJa : product.name;
+  const waUrl = generateWhatsAppLink(waLocale, {
+    productName: waProductName,
+    quantity: `${product.minQuantity} ${displayUnit}`,
+    source: `pdp-${product.slug}`,
+    extra: [
+      `${waLabels.category}${categoryName}`,
+      `SKU: ${product.sku_code}`,
+      `${waLabels.delivery}${waLabels.pending}`,
+      `${waLabels.expected}${waLabels.pending}`,
+      `${waLabels.artwork}${waLabels.pending}`,
+    ].join('\n'),
+  });
   const quoteUrl = `${localePrefix}/quote/`;
   const rushUrl = `${localePrefix}/services/rush-printing-delivery/`;
   const splitHubLink = locale === 'zh-hk' ? ZH_HK_SPLIT_HUB_LINKS[product.slug] : undefined;
