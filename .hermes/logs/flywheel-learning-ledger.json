@@ -970,6 +970,71 @@
    "confounders": [
     "same-day as DSH prompt edits; no GSC metric change claimed"
    ]
+  },
+  {
+   "id": "EXP-1215-PDP-WA-PREFILL-6FIELDS",
+   "cluster": "inquiry-capture",
+   "locale": "zh-hk+en+ja",
+   "words": [],
+   "baseline": {
+    "source": "live PDP HTML 2026-12-15; audit-20261125-g1-truth-check.md §E.5; 2026-12-15 GSC query×page",
+    "observation": "Before: ProductPageV9 main WhatsApp CTA used category whatsappTemplates with bracketed placeholders only; the 2026-11-25 audit found 12/12 pages missing artwork and delivery fields, and no SKU was in the prefill.",
+    "data_supply": "2026-12-15 GSC API bundle OK (property 513/38,755; page 519/43,358; query×page 3,027 rows/72 clicks/22,226 imps; actual end 12-13). xlsx still 12-06 (220h, 72h gate BREACHED)."
+   },
+   "change": {
+    "commit": "9dcd4a784d11592271ab572d0577289e684daa8c",
+    "date": "2026-12-15",
+    "what": "PDP main WhatsApp CTA now prefills localized product name, category, SKU, minQuantity+displayUnit, delivery location, expected date and artwork status; unknown fields are explicit 待填/to be confirmed/未定. Replaced the category template with generateWhatsAppLink.",
+    "surface": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+    "diff": "+53/-4, 1 file",
+    "single_variable": "WhatsApp inquiry prefill completeness (the CTA target and page layout are unchanged)"
+   },
+   "approval_gate": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS (READY) approval_gate = K3 2026-11-26 02:29 DECISION_RECORD; write_scope includes ProductPageV9.tsx; exit criterion ② WhatsApp prefill fields",
+   "production_deploy": {
+    "commit": "9dcd4a784d11592271ab572d0577289e684daa8c",
+    "committed_at": "2026-12-15T18:25:27+08:00",
+    "pushed_at": "2026-12-15T14:00:08Z / 2026-12-15 22:00:08 +08:00",
+    "remote_after": "9dcd4a78 (origin_ssh/main)",
+    "cf_status": "success: check-run 152589803897 (completed 2026-12-15T14:03:14Z / 22:03:14 +08); earlier check-run 152587575997 superseded",
+    "online_page_probe": "SELF_PROBE_PASS: 2026-12-15 22:03 live en/zh-hk/ja kraft-paper-bags HTTP 200; all six fields present (category, SKU, quantity, delivery, expected date, artwork status). Independent k3 verify pending."
+   },
+   "online_verify": null,
+   "retest": {
+    "first": "2026-12-22",
+    "decision_grade_by": "2027-01-12",
+    "required_windows": [
+     "7d",
+     "14d",
+     "28d"
+    ],
+    "note": "measure WhatsApp CTA prefill completeness and quote-form first-response fields; not a ranking-lift claim"
+   },
+   "verdict": "DEPLOYED",
+   "owner_lane": "ZP-daily-content",
+   "do_not_touch": [
+    "title",
+    "H1",
+    "meta",
+    "price fields",
+    "MOQ",
+    "turnaround",
+    "certification text",
+    "src/data/blog-data/*",
+    "blog-posts.ts",
+    "canonical",
+    "301",
+    "schema",
+    "checkout",
+    "cart",
+    "Airwallex"
+   ],
+   "confounders": [
+    "queue READY cards lack approval_gate_satisfied boolean (0/5); selected by explicit DECISION_RECORD text",
+    "GSC xlsx is 12-06 (220h) while 12-15 API bundle is fresh; do not compare as same KPI source",
+    "k3 2026-12-15 B1/T1 treats the legitimate 'for 100 pcs' price FAQ as a paper-bag MOQ defect; no copy change made",
+    "2026-12-15 build compiled but lint/type worker spawn was blocked by sandbox (EPERM); tsc was 0"
+   ],
+   "data_source": "GSC 12-15 API + 12-06 xlsx recount; live PDP HTML; products.ts; G1 card write_scope/approval gate"
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1112,7 +1177,7 @@
  "data_supply": {
   "status": "STALE_2026_12_06_EXPORT_124H_GATE_BREACHED",
   "latest_xlsx": "2026-12-06（24h/7d/28d × 三站汇总 + 香港/美国/日本 关键词/网页 = 21 份；window 24h 12-05..12-06、7d 11-28..12-04、28d 11-07..12-04）",
-  "latest_api": "end1105（数据日 2026-11-04）",
+  "latest_api": "2026-12-15 bundle OK (property 513/38,755; page 519/43,358; query×page 3,027 rows/72 clicks/22,226 imps; requested 11-17..12-14, actual data end 2026-12-13)",
   "detector_latest": "2026-11-03（123.7% 官方值）",
   "index_json": "lastBuild 2026-11-05 / latestFreshData 2026-11-03（未收录 11-07 批，A47）",
   "root_cause": "Clash/mihomo 代理 127.0.0.1:7892 宕机 + 直连被墙（000）→ API 拉取不可用",
@@ -1129,11 +1194,12 @@
    "EXP-STICKER-THIRD-WINDOW",
    "GEO S1 复测（11-10）"
   ],
-  "updated_at": "2026-12-11T19:45:00+08:00",
+  "updated_at": "2026-12-15T22:01:40+08:00",
   "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。",
-  "query_page_join": "PRESENT_2026_12_10 (window 2026-11-12..2026-12-09; sha256 c92a7b8f...12b909; 2,816 rows; COVERAGE_NOT_COMPARABLE; window offset +5d vs Excel data day 2026-12-04 -> not same-window)",
+  "query_page_join": "PRESENT_2026_12_15 (window 2026-11-17..2026-12-13; sha256 ecd9f3e4...b45e47b64; 3,027 rows; COVERAGE_NOT_COMPARABLE)",
   "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。",
-  "note_1211": "12-11 weekly: 28d 判決窗首次可讀（data day 12-04，11-08 批 96.4% 變更後）。同日 22 個帶錢詞 17 個位次後退 = 站級移動，不歸因單頁。query×page 已存在但窗與 Excel 差 5 天。12-07..12-11 無新導出。"
+  "note_1211": "12-11 weekly: 28d 判決窗首次可讀（data day 12-04，11-08 批 96.4% 變更後）。同日 22 個帶錢詞 17 個位次後退 = 站級移動，不歸因單頁。query×page 已存在但窗與 Excel 差 5 天。12-07..12-11 無新導出。",
+  "note_1215": "Same-day 12-15 API bundle OK; xlsx still 2026-12-06 (220h, 72h gate BREACHED). property/page/query×page are different sets; never compute coverage. k3 12-15 B1 'en 100 pcs' is the legitimate 100-piece price FAQ, not a MOQ residual."
  },
  "scheduler_truth": {
   "checked_at": "2026-11-10 01:29",
@@ -1213,7 +1279,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-14T20:42:06+08:00",
+ "updated_at": "2026-12-15T22:01:40+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1625,6 +1691,13 @@
    "by": "manual-session",
    "change": "EXP-1214-PAPERBAGS-MOQ-ALIGN",
    "note": "D2 closed on Q22; paper-bag MOQ aligned to 10"
+  },
+  {
+   "at": "2026-12-15T22:01:40+08:00",
+   "by": "ZP-daily-content (DSH schedule 18:17 delivery, no host wrapper)",
+   "action": "append",
+   "id": "EXP-1215-PDP-WA-PREFILL-6FIELDS",
+   "summary": "2026-12-15: PDP WhatsApp inquiry prefill (zh-hk/en/ja) adds category, SKU, quantity, delivery location, expected date and artwork status; 9dcd4a7 pushed; CF success 152589803897; three-locale live self-probe PASS. GSC 12-15 API bundle OK: property 513/38,755; page 519/43,358; query×page 3,027/72/22,226 (actual end 12-13). xlsx still 12-06 (220h, gate BREACHED). G1-G4 56/41/80/149. Paper-bag D2 remains closed: en '100 pcs' is a price-tier FAQ, not MOQ. Independent online_verify pending k3; not entering learning candidates."
   }
  ],
  "retest_gate_2026_11_20": {

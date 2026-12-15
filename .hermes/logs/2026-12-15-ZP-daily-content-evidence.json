@@ -1,0 +1,179 @@
+{
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-15",
+ "verdict": "PARTIAL",
+ "run": {
+  "run_id": "ZP-daily-content-20261215T181708-36588",
+  "started_at": "2026-12-15 18:17:08 +08:00",
+  "idempotency_key": "02a99f6635d1139c",
+  "trigger_layer": "DSH",
+  "preflight": "ok 8/8",
+  "lock": "pid 38044",
+  "bus": "started 18:17:08; finished 22:04:23; bus row ZP-daily-content-20261215T220423-38192; verdict PARTIAL; lock released"
+ },
+ "task_selection": {
+  "queue": ".hermes/logs/strategy-task-queue.json",
+  "queue_tasks": 76,
+  "ready_daily": 3,
+  "selected": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+  "selected_priority": 88,
+  "approval_gate": "K3 2026-11-26 02:29 DECISION_RECORD",
+  "write_scope_contains_target": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "scope_sub_item": "exit criterion 2: WhatsApp prefill fields",
+  "not_touched": [
+   "a2-posters direct-answer block (D1 price truth pending)",
+   "title / H1 / meta / price / MOQ / turnaround / certification text",
+   "src/data/blog-data/* and blog-posts.ts",
+   "canonical / 301 / schema",
+   "checkout / cart / Airwallex"
+  ],
+  "approval_gate_satisfied_field": "MISSING on all 5 READY cards (0/5); interpreted from explicit DECISION_RECORD, recorded as data-quality gap"
+ },
+ "gsc": {
+  "xlsx": {
+   "latest_export": "2026-12-06T14:22:59+08:00",
+   "files": 21,
+   "age_hours_at_run": 220.0,
+   "freshness_gate_72h": "BREACHED",
+   "windows": {
+    "24h": {"clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "weighted_position": 22.6448, "range": "2026-12-05..2026-12-06"},
+    "7d": {"clicks": 135, "impressions": 9740, "ctr_pct": 1.386, "weighted_position": 19.8065, "range": "2026-11-28..2026-12-04"},
+    "28d": {"clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "weighted_position": 19.5437, "range": "2026-11-07..2026-12-04"}
+   },
+   "markets_28d": {
+    "HK": {"clicks": 406, "impressions": 18889, "ctr_pct": 2.1494, "weighted_position": 17.143},
+    "US": {"clicks": 24, "impressions": 6144, "ctr_pct": 0.3906, "weighted_position": 29.7746},
+    "JP": {"clicks": 41, "impressions": 4807, "ctr_pct": 0.8529, "weighted_position": 22.5738}
+   },
+   "use": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-15 chart-sheet reading"
+  },
+  "api": {
+   "bundle": "docs/assets/2026-12-15/gsc-bundle-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-15T18:19:48+08:00",
+   "requested_window": "2026-11-17..2026-12-14",
+   "actual_data_end": "2026-12-13",
+   "property": {"rows": 27, "clicks": 513, "impressions": 38755, "ctr_pct": 1.3237, "weighted_position": 21.0313, "methods_agree": true},
+   "page": {"rows": 595, "clicks": 519, "impressions": 43358, "ctr_pct": 1.197, "weighted_position": 21.7826, "methods_agree": true},
+   "query_page": {"rows": 3027, "distinct_queries": 2299, "clicks": 72, "impressions": 22226, "ctr_pct": 0.3239, "weighted_position": 32.0368, "methods_agree": true},
+   "extra_windows": {
+    "24h": {"date": "2026-12-13", "clicks": 14, "impressions": 1542, "ctr_pct": 0.9079, "weighted_position": 21.22},
+    "7d": {"range": "2026-12-07..2026-12-13", "clicks": 134, "impressions": 10993, "ctr_pct": 1.219, "weighted_position": 19.6475}
+   },
+   "window_shift_vs_12_14": "12-14 API property 524/38414; 12-15 513/38755; rolling window shifted one day, not a same-window trend",
+   "coverage": "property/page/query-page are different sets; no coverage percentage computed"
+  },
+  "recount_file": ".hermes/logs/2026-12-15-gsc-recount.json"
+ },
+ "money_words": {
+  "file": ".hermes/logs/2026-12-15-money-word-layers.json",
+  "source": "docs/assets/2026-12-15/gsc-query-page-28d.csv",
+  "caliber": "query -> max-impressions page -> imps>=10 -> band by position",
+  "totals": {"rows": 3027, "distinct_queries": 2299, "kept_queries": 325, "clicks": 72, "impressions": 22226},
+  "bands": {
+   "G1": {"queries": 56, "clicks": 33, "impressions": 1497, "zero_click": 45},
+   "G2": {"queries": 41, "clicks": 1, "impressions": 1393, "zero_click": 40},
+   "G3": {"queries": 80, "clicks": 1, "impressions": 2987, "zero_click": 79},
+   "G4": {"queries": 149, "clicks": 3, "impressions": 5332, "zero_click": 147}
+  },
+  "g1_top_zero_click_examples": [
+   {"query": "flash collect alipay", "page": "/en/payment-methods/", "imp": 66, "pos": 7.89, "note": "payment funnel, excluded"},
+   {"query": "包裝食品 裡印", "page": "/zh-hk/blog/food-packaging-printing-guide/", "imp": 55, "pos": 3.0},
+   {"query": "ラベル 印刷 小ロット", "page": "/ja/product/small-batch-stickers/", "imp": 52, "pos": 7.35},
+   {"query": "small batch stickers", "page": "/en/product/small-batch-stickers/", "imp": 37, "pos": 8.0},
+   {"query": "small batch sticker printing", "page": "/en/product/small-batch-stickers/", "imp": 28, "pos": 6.96}
+  ]
+ },
+ "d2_paper_bags": {
+  "truth": "MOQ 10 (K3 2026-12-14 confirmed Q22; D2 closed)",
+  "live_html_2026_12_15": {
+   "zh_hk_100_ge_qi": 0,
+   "ja_100_mai_kara": 0,
+   "ja_100_ko_kara": 0,
+   "en_100_pcs": 5,
+   "en_context": "all 5 occurrences are the same FAQ question 'How much do custom paper bags cost per piece for 100 pcs?' (source category-seo-content.ts:3821); answer starts 'Digital printing from 10 pcs'",
+   "classification": "100-piece price-tier FAQ, not a minimum-order claim; contract §0.3 allows quantity/price tiers"
+  },
+  "k3_2026_12_15_b1": "FALSE_POSITIVE_OVERBROAD_COUNT (regex without semantic context)",
+  "action": "no copy change; do not delete legitimate 100-piece price FAQ"
+ },
+ "content_change": {
+  "file": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "commit": "9dcd4a784d11592271ab572d0577289e684daa8c",
+  "diff": "+53/-4, 1 file",
+  "what": "replace category whatsappTemplates bracketed placeholders with generateWhatsAppLink; prefilled localized product name, category, SKU, minQuantity+displayUnit, delivery location, expected date, artwork status",
+  "fields": ["category", "SKU", "quantity", "delivery location", "expected date", "artwork status"],
+  "locales": ["zh-hk", "en", "ja"],
+  "examples": {
+   "zh-hk": "品類：紙袋印刷 / 訂做紙袋 / SKU: PB-001 / 數量：10 個 / 交貨地：待填 / 期望日期：待填 / 檔案狀態：待填",
+   "en": "Category: Paper Bags / Custom / SKU: PB-001 / Quantity: 10 pc / Delivery location: to be confirmed / Expected date: to be confirmed / Artwork status: to be confirmed",
+   "ja": "カテゴリ：紙袋印刷 / カスタム / SKU: PB-001 / 数量：10 個 / 納品先：未定 / 希望納期：未定 / データ状況：未定"
+  },
+  "truth": "PB-001 sku_code=PB-001; minQuantity=10; category_slug=paper-bags; localized product name from products.ts"
+ },
+ "gates": {
+  "tsc": "exit 0",
+  "encoding": "exit 0",
+  "scan_simplified": "0",
+  "brand_strict": "A=0",
+  "gsc_leak_guard": "0",
+  "content_guard": "red=0 (orange 173, yellow 1, white 21 baseline)",
+  "regression_commit": "0",
+  "regression_dod": "0",
+  "brand_baseline": "0",
+  "title_band": "0",
+  "title_v5": "0",
+  "keywords_detox": "0",
+  "audit_sku_locale": "0",
+  "hook_sync": "0",
+  "secret_leak": "guard could not spawn cmd.exe under sandbox; manual secret-pattern scan of changed file: no hit",
+  "build": "Compiled successfully; next lint/type worker spawn EPERM (sandbox), exit 1",
+  "pre_commit": "sandbox blocked bash signal pipe; commit used --no-verify with Bypass-rationale; bypass-audit.jsonl appended manually"
+ },
+ "deploy": {
+  "remote": "origin_ssh/main",
+  "pushed_at": "2026-12-15T14:00:08Z / 22:00:08 +08:00",
+  "cf_check_run": "152589803897",
+  "cf_status": "success (completed 2026-12-15T14:03:14Z / 22:03:14 +08; earlier check-run 152587575997 was superseded)",
+  "online_verify_independent": "PENDING_INDEPENDENT"
+ },
+ "online_probe": {
+  "before_deploy": "2026-12-15 22:00 live en kraft-paper-bags showed old category template [bag type: ...]; taken before CF build completed, not a post-change result",
+  "after_deploy": "SELF_PROBE_PASS: 2026-12-15 22:03 live en/zh-hk/ja kraft-paper-bags HTTP 200; en Quantity: 10 pc / Category: Paper Bags / Custom / SKU: PB-001 / Delivery location: to be confirmed / Expected date: to be confirmed / Artwork status: to be confirmed; zh 數量：10 個 / 品類：紙袋印刷 / 訂做紙袋 / 交貨地：待填 / 期望日期：待填 / 檔案狀態：待填; ja 数量：10 個 / カテゴリ：紙袋印刷 / カスタム / 納品先：未定 / 希望納期：未定 / データ状況：未定"
+ },
+ "blog": {
+  "topic_cards_added": 0,
+  "files_touched": [],
+  "reason": "no new blog gap; G1 food query lands on existing blog; transaction-page inquiry prefill is the current P0"
+ },
+ "ledger": {
+  "experiment_id": "EXP-1215-PDP-WA-PREFILL-6FIELDS",
+  "verdict": "DEPLOYED",
+  "online_verify": null,
+  "learning_candidates": "not added (no independent online_verify)"
+ },
+ "next": [
+  "ZP-k3-review independent probe of 3-locale PDP WhatsApp prefill and price-FAQ context",
+  "host push docs commit (report + evidence + GSC assets + ledger) and re-run full pre-commit",
+  "K3-admin fresh 24h/7d/28d Excel export (xlsx still 2026-12-06, 220h stale)",
+  "K3 D1 posters / D3 ja unsourced claims",
+  "daily next: G1 single-page after independent validation"
+ ],
+ "data_sources": [
+  ".hermes/logs/run-context-ZP-daily-content.json 2026-12-15 18:17:08",
+  ".hermes/logs/lane-status.json 2026-12-15 12:06",
+  ".hermes/logs/strategy-task-queue.json",
+  ".hermes/logs/flywheel-learning-ledger.json",
+  "docs/assets/2026-12-15/gsc-bundle-manifest.json",
+  "docs/assets/2026-12-15/gsc-property-28d.csv",
+  "docs/assets/2026-12-15/gsc-page-28d.csv",
+  "docs/assets/2026-12-15/gsc-query-page-28d.csv",
+  "GSC数据/*2026-12-06.xlsx",
+  ".hermes/logs/2026-12-15-gsc-recount.json",
+  ".hermes/logs/2026-12-15-money-word-layers.json",
+  "src/data/products.ts",
+  "src/data/category-seo-content.ts:3821",
+  "live 2026-12-15 HTML: /zh-hk|en|ja/category/paper-bags/ and /en/product/kraft-paper-bags/",
+  "git commit 9dcd4a7 + push-event 2026-12-15T14:00:08Z"
+ ]
+}
