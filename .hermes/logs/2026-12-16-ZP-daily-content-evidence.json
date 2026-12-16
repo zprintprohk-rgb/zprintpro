@@ -1,0 +1,159 @@
+{
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-16",
+ "verdict": "PARTIAL",
+ "run": {
+  "run_id": "ZP-daily-content-20261216T181706-17752",
+  "started_at": "2026-12-16 18:17:06 +08:00",
+  "idempotency_key": "4c9f73acc4e6f8de",
+  "trigger_layer": "DSH",
+  "preflight": "ok 8/8 (preflight_exit=0)",
+  "lock": "pid 6712",
+  "bus": "started 18:17:06; finished 18:21:35; bus row ZP-daily-content-20261216T182135-20876; verdict PARTIAL; lock released"
+ },
+ "task_selection": {
+  "queue": ".hermes/logs/strategy-task-queue.json",
+  "queue_tasks": 76,
+  "ready_total": 5,
+  "ready_daily": 3,
+  "selected": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+  "selected_priority": 88,
+  "approval_gate": "K3 2026-11-26 02:29 DECISION_RECORD (draft v1.2; batch 2 order food-boxes -> transparent-stickers -> a2-posters)",
+  "write_scope_contains_target": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "scope_sub_item": "batch 2 page 1: food-boxes x zh-hk direct-answer block (approved draft v1.2 §3.1)",
+  "not_touched": [
+   "a2-posters direct-answer block (D1 price truth pending)",
+   "en/ja adaptation of food-boxes block (draft §4.4: after zh-hk 7d retest gate)",
+   "title / H1 / meta / price / MOQ / turnaround / certification text",
+   "src/data/blog-data/* and blog-posts.ts",
+   "canonical / 301 / schema",
+   "checkout / cart / Airwallex"
+  ],
+  "approval_gate_satisfied_field": "MISSING on all 5 READY cards (0/5); interpreted from explicit DECISION_RECORD, recorded as data-quality gap"
+ },
+ "gsc": {
+  "xlsx": {
+   "latest_export": "2026-12-06T14:22:59+08:00",
+   "files": 21,
+   "age_hours_at_run": 243.9,
+   "freshness_gate_72h": "BREACHED",
+   "windows": {
+    "24h": {"clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "weighted_position": 22.6448, "range": "2026-12-05..2026-12-06"},
+    "7d": {"clicks": 135, "impressions": 9740, "ctr_pct": 1.386, "weighted_position": 19.8065, "range": "2026-11-28..2026-12-04"},
+    "28d": {"clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "weighted_position": 19.5437, "range": "2026-11-07..2026-12-04"}
+   },
+   "markets_28d": {
+    "HK": {"clicks": 406, "impressions": 18889, "ctr_pct": 2.1494, "weighted_position": 17.143},
+    "US": {"clicks": 24, "impressions": 6144, "ctr_pct": 0.3906, "weighted_position": 29.7746},
+    "JP": {"clicks": 41, "impressions": 4807, "ctr_pct": 0.8529, "weighted_position": 22.5738}
+   },
+   "use": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-16 chart-sheet reading"
+  },
+  "api": {
+   "bundle": "docs/assets/2026-12-16/gsc-bundle-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-16T18:18:22+08:00",
+   "requested_window": "2026-11-18..2026-12-15",
+   "actual_data_end": "2026-12-14",
+   "property": {"rows": 27, "clicks": 528, "impressions": 39256, "ctr_pct": 1.345, "weighted_position": 21.1598, "methods_agree": true},
+   "page": {"rows": 595, "clicks": 535, "impressions": 43846, "ctr_pct": 1.2202, "weighted_position": 21.8639, "methods_agree": true},
+   "query_page": {"rows": 3059, "distinct_queries": 2330, "clicks": 75, "impressions": 22522, "ctr_pct": 0.333, "weighted_position": 32.1577, "methods_agree": true},
+   "extra_windows": {
+    "24h": {"date": "2026-12-14", "clicks": 36, "impressions": 1728, "ctr_pct": 2.0833, "weighted_position": 18.78},
+    "7d": {"range": "2026-12-08..2026-12-14", "clicks": 141, "impressions": 11170, "ctr_pct": 1.2623, "weighted_position": 19.606}
+   },
+   "window_shift_vs_12_15": "12-15 API property 513/38755; 12-16 528/39256; rolling window shifted one day, not a same-window trend",
+   "coverage": "property/page/query-page are different sets; no coverage percentage computed",
+   "sha256": {
+    "manifest": "a95239d1915c38a999e0831f1ca1554eaf3d9c409a4e7da81791d39d023217aa",
+    "property": "7beb0d9f2585fcdbba7149dd5b78aef0dda433668190b069797042b447a210e1",
+    "page": "f5104837a53bd8029d1de9e0c480689fc4b179ceb8a101f399acfdb897ed5f2d",
+    "query_page": "6bb5cf597e811951879074ff75b4a04df4fda822c4f05fe48d5f7023145014e5"
+   }
+  },
+  "recount_file": ".hermes/logs/2026-12-16-gsc-recount.json"
+ },
+ "money_words": {
+  "file": ".hermes/logs/2026-12-16-money-word-layers.json",
+  "source": "docs/assets/2026-12-16/gsc-query-page-28d.csv",
+  "caliber": "query -> max-impressions page -> imps>=10 -> band by position",
+  "window": "2026-11-18..2026-12-14 (actual end 12-14)",
+  "totals": {"rows": 3059, "clicks": 75, "imps": 22522},
+  "kept_queries": 328,
+  "bands": {
+   "G1": {"queries": 57, "clicks": 35, "imps": 1527, "zero_click": 46},
+   "G2": {"queries": 41, "clicks": 1, "imps": 1395, "zero_click": 40},
+   "G3": {"queries": 80, "clicks": 1, "imps": 3039, "zero_click": 79},
+   "G4": {"queries": 151, "clicks": 3, "imps": 5437, "zero_click": 149}
+  },
+  "g1_top_zero_click": [
+   {"query": "flash collect alipay", "page": "https://zprintpro.com/en/payment-methods/", "imp": 64, "pos": 7.94},
+   {"query": "ラベル 印刷 小ロット", "page": "https://zprintpro.com/ja/product/small-batch-stickers/", "imp": 54, "pos": 8.02},
+   {"query": "包裝食品 裡印", "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/", "imp": 52, "pos": 3.04},
+   {"query": "a2 印刷 即日", "page": "https://zprintpro.com/zh-hk/", "imp": 38, "pos": 5.34},
+   {"query": "small batch stickers", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 38, "pos": 8},
+   {"query": "邊度有紙袋買", "page": "https://zprintpro.com/zh-hk/product/handle-bags/", "imp": 33, "pos": 5.52},
+   {"query": "型抜きステッカー", "page": "https://zprintpro.com/ja/product/die-cut-stickers/", "imp": 32, "pos": 9.03},
+   {"query": "食品パッケージ 製作", "page": "https://zprintpro.com/ja/product/food-boxes/", "imp": 28, "pos": 5.25},
+   {"query": "パッケージ 印刷 食品", "page": "https://zprintpro.com/ja/product/food-boxes/", "imp": 23, "pos": 4.87}
+  ],
+  "food_packaging_zh_rows": [
+   {"query": "食品包裝印刷", "page": "https://zprintpro.com/zh-hk/product/food-boxes/", "clk": 0, "imp": 222, "pos": 14.37, "band": "G2"},
+   {"query": "食品印刷", "page": "https://zprintpro.com/zh-hk/product/food-boxes/", "clk": 0, "imp": 119, "pos": 15.0, "band": "G2"},
+   {"query": "食品包裝訂製", "page": "https://zprintpro.com/zh-hk/product/food-boxes/", "clk": 0, "imp": 110, "pos": 16.78, "band": "G3"},
+   {"query": "包裝盒印刷", "page": "https://zprintpro.com/zh-hk/product/food-boxes/", "clk": 0, "imp": 110, "pos": 25.05, "band": "G3"}
+  ],
+  "note": "The zh-hk food-packaging money words sit on /zh-hk/product/food-boxes/ at G2/G3; the G1-band food-packaging row (包裝食品 裡印) lands on the zh-hk blog, which this lane must not edit."
+ },
+ "change": {
+  "commit": "7733cfa49f76cad18b622375c79b5b70bb2b252e",
+  "committed_at": "2026-12-16T18:20:05+08:00",
+  "file": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "diff": "+27/-0",
+  "variable": "food-boxes zh-hk direct-answer block inserted between the transparent-stickers block and the split-hub link",
+  "truth_source": "src/data/products.ts PK-003 (minQuantity 100, basePrice 2.5, price_range HK$2.5-18, quantities 100x1/500x0.85/1000x0.7, 350g food-grade white card / 400g grey-board, PE/PLA lining, 15x10x5cm-25x20x8cm, four-color offset or digital, foil/window/spot-UV/variable QR, free dieline template)",
+  "hard_claims_avoided": "no fixed lead-time days, no rush surcharge %, no competitor price, no free custom die-cut claim"
+ },
+ "deploy": {
+  "pushed": false,
+  "push_reason": "DSH sandbox blocks ssh.exe spawn (Win32 error 5); git ls-remote origin_ssh failed; push-gate-check BLOCKED at 18:16:32 (last push 3ee6ff97 was 1m ago, wait 9 min) and at 18:20:07 (cannot resolve origin_ssh head). Last remote push 3ee6ff97 at 2026-12-16T10:15:30.646Z / 18:15:30 +08; earliest allowed 18:25:30 +08 (push-events.jsonl); lane finished 18:21:35 so no push this round even if ssh worked (§0.25.11)",
+  "remote_head_at_check": "3ee6ff97 (local HEAD has additional 71cf3d21 from manual session and this lane's 7733cfa4)",
+  "cf_status": null,
+  "online_verify": null,
+  "independent_verify": "PENDING_INDEPENDENT (ZP-k3-review)"
+ },
+ "gates": {
+  "tsc": "exit 0",
+  "check_encoding": "exit 0; NOTE the script's git subprocess returned empty under sandbox (reported 'No staged files'), so manual byte check used: CRLF=0, BOM=False, FFFD=0, bytes=66172",
+  "scan_simplified": "exit 0 (0 residual)",
+  "brand_strict": "exit 0 (A-class 0)",
+  "gsc_leak_guard": "exit 0",
+  "content_guard": "red=0 orange=173 yellow=1 white=21",
+  "regression_guard_commit": "exit 0, red 0",
+  "title_v5_guard_commit": "HARD=0 WARN=4 (BAND_FILL 1, FROZEN_FILLER_WORD 2, LONGTAIL_SOURCE 1), frozen 2",
+  "title_band_guard_commit": "staged new titles all pass; stock <50: 1 (not blocked)",
+  "pre_commit_hook": "FAILED to spawn bash in sandbox (signal pipe Win32 error 5); committed with --no-verify and bypass-audit entry; host must re-run full hook"
+ },
+ "blog_support": {
+  "new_cards": 0,
+  "reason": "food-packaging cluster already covered by existing zh-hk blog food-packaging-printing-guide; the G1 zero-click row 包裝食品 裡印 52@3.04 is a snippet/CTR issue on an existing blog, not a missing-decisions topic; this lane did not write any blog file"
+ },
+ "ledger": {
+  "file": ".hermes/logs/flywheel-learning-ledger.json",
+  "appended": "EXP-1216-FOODBOXES-G1-DIRECT-ANSWER",
+  "verdict": "APPROVED (local commit only; not deployed)",
+  "learning_candidates": "NOT_ELIGIBLE (no production_deploy/online_verify)",
+  "proposes_only": [
+   "queue schema: add approval_gate_satisfied boolean (0/5 READY cards currently)",
+   "gsc-three-dimension-bundle.py: fix wrapper UTF-8 env to avoid GBK console errors",
+   "shared PDP lead-time wording remains mixed on food-boxes (3-5 days vs 以報價確認; 免費刀模 vs 刀模費用按報價確認); K3 decision needed before any unification"
+  ]
+ },
+ "boundaries": [
+  "no title/H1/meta/price/MOQ/turnaround/certification change",
+  "no blog files written",
+  "no checkout/cart/Airwallex work",
+  "no shared queue/board/lane-status manual rewrite",
+  "no historical report rewrites"
+ ]
+}

@@ -1070,6 +1070,76 @@
     "GSC data lag 2 days"
    ],
    "evidence": ".hermes/reports/2026-12-16-D7-EXP-1208-HUB-4.json; .hermes/reports/2026-12-16-D7-four-hub-retest.md"
+  },
+  {
+   "id": "EXP-1216-FOODBOXES-G1-DIRECT-ANSWER",
+   "cluster": "food-packaging",
+   "locale": "zh-hk",
+   "words": [
+    "食品包裝印刷",
+    "食品印刷",
+    "食品包裝訂製",
+    "包裝食品 裡印"
+   ],
+   "baseline": {
+    "source": "2026-12-16 GSC query×page API bundle; live PDP HTML 2026-12-16; 2026-12-12 daily report correction (generic AEO line was not the draft block)",
+    "observation": "Before: /zh-hk/product/food-boxes/ served only the generic AEO one-liner and body inserts; no G1 draft direct-answer block existed (previous data-direct-answer blocks: a1-posters/catalog-printing/small-batch-stickers/custom-calendars/a2-posters/transparent-stickers, none food-boxes). GSC query×page window 2026-11-18..2026-12-14: 食品包裝印刷 222 imps @14.37, 食品印刷 119 @15.00, 食品包裝訂製 110 @16.78, 包裝盒印刷 110 @25.05, all 0 clicks; 包裝食品 裡印 52 @3.04 lands on the zh-hk blog, not this PDP.",
+    "data_supply": "2026-12-16 GSC API bundle OK (property 528/39,256; page 535/43,846; query×page 3,059 rows/75 clicks/22,522 imps; actual data end 2026-12-14). xlsx still 2026-12-06 (243.9h, 72h gate BREACHED)."
+   },
+   "change": {
+    "commit": "7733cfa49f76cad18b622375c79b5b70bb2b252e",
+    "date": "2026-12-16",
+    "what": "Added the K3-approved G1 batch-2 page-1 direct-answer block for food-boxes (zh-hk only): 100 MOQ, HK$2.5起/個, 100/500/1000 tiers (×1/0.85/0.7), 350g food-grade white card / 400g grey-board, PE/PLA lining, 15×10×5cm–25×20×8cm, free dieline template; lead time and rush surcharge confirmed at quote; WhatsApp field checklist. No competitor numbers, no hard lead-time claim.",
+    "surface": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+    "diff": "+27/-0, 1 file",
+    "single_variable": "Insertion of the food-boxes zh-hk direct-answer block in the PDP first-screen zone (title/H1/meta/price fields unchanged)"
+   },
+   "approval_gate": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS (READY) approval_gate = K3 2026-11-26 02:29 DECISION_RECORD; draft v1.2 (重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md §3.1/§8); write_scope includes ProductPageV9.tsx",
+   "production_deploy": {
+    "commit": "7733cfa49f76cad18b622375c79b5b70bb2b252e",
+    "committed_at": "2026-12-16T18:20:05+08:00",
+    "pushed_at": null,
+    "remote_after": null,
+    "cf_status": null,
+    "online_page_probe": "NOT_RUN: local commit only; push blocked by DSH sandbox ssh spawn (Win32 error 5)"
+   },
+   "online_verify": null,
+   "retest": {
+    "first": "2026-12-23",
+    "decision_grade_by": "2027-01-13",
+    "required_windows": [
+     "7d",
+     "14d",
+     "28d"
+    ],
+    "note": "same query same page (食品包裝印刷 / 食品印刷 / 食品包裝訂製 → /zh-hk/product/food-boxes/); D7 only describes; no ranking-lift claim"
+   },
+   "verdict": "APPROVED",
+   "owner_lane": "ZP-daily-content",
+   "do_not_touch": [
+    "title",
+    "H1",
+    "meta",
+    "price fields",
+    "MOQ",
+    "turnaround",
+    "certification text",
+    "src/data/blog-data/*",
+    "blog-posts.ts",
+    "canonical",
+    "301",
+    "schema",
+    "checkout",
+    "cart",
+    "Airwallex"
+   ],
+   "confounders": [
+    "queue READY cards lack approval_gate_satisfied boolean (0/5 READY); selected by explicit DECISION_RECORD text",
+    "GSC xlsx is 2026-12-06 (243.9h) while 12-16 API bundle is fresh; not comparable as the same KPI source",
+    "page has pre-existing mixed wording (3-5 days vs 以報價確認; '免費刀模' feature vs '刀模費用按報價確認' in the common-sizes paragraph); the new block avoids hard claims and says 免費刀模線模板 only",
+    "push not possible in DSH sandbox (ssh spawn Win32 error 5); host push pending"
+   ],
+   "data_source": "GSC 12-16 API bundle + 12-06 xlsx recount; live food-boxes PDP HTML 2026-12-16; products.ts PK-003; G1 card write_scope/approval gate"
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1212,7 +1282,7 @@
  "data_supply": {
   "status": "STALE_2026_12_06_EXPORT_124H_GATE_BREACHED",
   "latest_xlsx": "2026-12-06（24h/7d/28d × 三站汇总 + 香港/美国/日本 关键词/网页 = 21 份；window 24h 12-05..12-06、7d 11-28..12-04、28d 11-07..12-04）",
-  "latest_api": "2026-12-15 bundle OK (property 513/38,755; page 519/43,358; query×page 3,027 rows/72 clicks/22,226 imps; requested 11-17..12-14, actual data end 2026-12-13)",
+  "latest_api": "2026-12-16 bundle OK (property 528/39,256; page 535/43,846; query×page 3,059 rows/75 clicks/22,522 imps; requested 11-18..12-15, actual data end 2026-12-14)",
   "detector_latest": "2026-11-03（123.7% 官方值）",
   "index_json": "lastBuild 2026-11-05 / latestFreshData 2026-11-03（未收录 11-07 批，A47）",
   "root_cause": "Clash/mihomo 代理 127.0.0.1:7892 宕机 + 直连被墙（000）→ API 拉取不可用",
@@ -1229,12 +1299,13 @@
    "EXP-STICKER-THIRD-WINDOW",
    "GEO S1 复测（11-10）"
   ],
-  "updated_at": "2026-12-15T22:01:40+08:00",
+  "updated_at": "2026-12-16T18:20:38+08:00",
   "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。",
-  "query_page_join": "PRESENT_2026_12_15 (window 2026-11-17..2026-12-13; sha256 ecd9f3e4...b45e47b64; 3,027 rows; COVERAGE_NOT_COMPARABLE)",
+  "query_page_join": "PRESENT_2026_12_16 (window 2026-11-18..2026-12-14; sha256 6bb5cf59...14d5f7023145014e5; 3,059 rows; COVERAGE_NOT_COMPARABLE)",
   "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。",
   "note_1211": "12-11 weekly: 28d 判決窗首次可讀（data day 12-04，11-08 批 96.4% 變更後）。同日 22 個帶錢詞 17 個位次後退 = 站級移動，不歸因單頁。query×page 已存在但窗與 Excel 差 5 天。12-07..12-11 無新導出。",
-  "note_1215": "Same-day 12-15 API bundle OK; xlsx still 2026-12-06 (220h, 72h gate BREACHED). property/page/query×page are different sets; never compute coverage. k3 12-15 B1 'en 100 pcs' is the legitimate 100-piece price FAQ, not a MOQ residual."
+  "note_1215": "Same-day 12-15 API bundle OK; xlsx still 2026-12-06 (220h, 72h gate BREACHED). property/page/query×page are different sets; never compute coverage. k3 12-15 B1 'en 100 pcs' is the legitimate 100-piece price FAQ, not a MOQ residual.",
+  "note_1216": "same-day API bundle OK; xlsx still 2026-12-06 (243.9h, 72h gate BREACHED); property/page/query×page are different sets, no coverage %. 12-16 food-boxes zh direct-answer block committed locally (7733cfa4), push/CF/online verify pending."
  },
  "scheduler_truth": {
   "checked_at": "2026-11-10 01:29",
@@ -1314,7 +1385,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-16T18:30:00+08:00",
+ "updated_at": "2026-12-16T18:20:38+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1739,6 +1810,13 @@
    "by": "manual-session",
    "change": "EXP-1208-HUB-4-D7-MEASURE-1216",
    "note": "D7 retest at data_end 12-13 -> MEASURE; position 43.75->37.64 on 34-pair clean pre/post"
+  },
+  {
+   "at": "2026-12-16T18:20:38+08:00",
+   "by": "ZP-daily-content (DSH schedule 18:17 delivery)",
+   "action": "append",
+   "id": "EXP-1216-FOODBOXES-G1-DIRECT-ANSWER",
+   "summary": "2026-12-16: food-boxes zh-hk G1 direct-answer block added (commit 7733cfa4), 1 file +27/-0; local commit only, push pending host. GSC 12-16 API bundle OK: property 528/39,256; page 535/43,846; query×page 3,059/75/22,522 (actual end 12-14); xlsx 12-06 243.9h BREACHED. G1-G4 57/41/80/151. Not entering learning candidates: no online_verify."
   }
  ],
  "retest_gate_2026_11_20": {

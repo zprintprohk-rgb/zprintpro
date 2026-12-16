@@ -1,0 +1,175 @@
+{
+ "run_at": "2026-12-16 18:19:50",
+ "caliber": "CTR=sum(clk)/sum(imp); weighted position=sum(pos*imp)/sum(imp); never row-mean",
+ "xlsx_supply": {
+  "24h": {
+   "rows": 24,
+   "clicks": 16.0,
+   "impressions": 1211.0,
+   "ctr_pct": 1.3212,
+   "weighted_position": 22.6448,
+   "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-12-05..2026-12-06",
+   "sha256": "31a8626638536d8ab4dca3e02bc67673d39277b66aacc85b329544a823ae9638"
+  },
+  "7d": {
+   "rows": 7,
+   "clicks": 135.0,
+   "impressions": 9740.0,
+   "ctr_pct": 1.386,
+   "weighted_position": 19.8065,
+   "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-28..2026-12-04",
+   "sha256": "cb1a1119d79d24e095b392e02aff8f5e157795ea82b4a99aa3c1ae621925dbb6"
+  },
+  "28d": {
+   "rows": 28,
+   "clicks": 542.0,
+   "impressions": 36379.0,
+   "ctr_pct": 1.4899,
+   "weighted_position": 19.5437,
+   "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07..2026-12-04",
+   "sha256": "5e93f85295cb5c010918938db6665077d628242de81609282f7882c53fa25172"
+  },
+  "28d_hk": {
+   "rows": 28,
+   "clicks": 406.0,
+   "impressions": 18889.0,
+   "ctr_pct": 2.1494,
+   "weighted_position": 17.143,
+   "file": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07..2026-12-04",
+   "sha256": "06d35997378876f04c6dbaffa0d1a6eb56a60225092f4510b3a9b3377e0e064f"
+  },
+  "28d_us": {
+   "rows": 28,
+   "clicks": 24.0,
+   "impressions": 6144.0,
+   "ctr_pct": 0.3906,
+   "weighted_position": 29.7746,
+   "file": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07..2026-12-04",
+   "sha256": "25bdd2ffcab5cd601980ef9a87707809264fa01d0e93ee87ebad03bcf647acf6"
+  },
+  "28d_jp": {
+   "rows": 28,
+   "clicks": 41.0,
+   "impressions": 4807.0,
+   "ctr_pct": 0.8529,
+   "weighted_position": 22.5738,
+   "file": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07..2026-12-04",
+   "sha256": "9947a1782db2c9b0304cba96a77c6ccfe764a986ca1b10623efa55b860d46f32"
+  },
+  "export_date": "2026-12-06T14:22:59+08:00",
+  "age_hours_at_run": 243.9,
+  "freshness_gate_72h": "BREACHED",
+  "used_as": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-16 reading"
+ },
+ "api_supply": {
+  "manifest": {
+   "file": "docs/assets/2026-12-16/gsc-bundle-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-16T18:18:22+08:00",
+   "requested_window": {
+    "start_date": "2026-11-18",
+    "end_date": "2026-12-15",
+    "days": 28
+   },
+   "effective_data_window": {
+    "start_date": "2026-11-18",
+    "end_date": "2026-12-14",
+    "days_with_data": 27
+   },
+   "sha256": "a95239d1915c38a999e0831f1ca1554eaf3d9c409a4e7da81791d39d023217aa"
+  },
+  "property_28d_request": {
+   "file": "docs/assets/2026-12-16/gsc-property-28d.csv",
+   "date_range": "2026-11-18..2026-12-14",
+   "days_with_data": 27,
+   "method_b": {
+    "rows": 27,
+    "clicks": 528.0,
+    "impressions": 39256.0,
+    "ctr_pct": 1.345,
+    "weighted_position": 21.1598
+   },
+   "method_a": {
+    "rows": 27,
+    "clicks": 528.0,
+    "impressions": 39256.0,
+    "ctr_pct": 1.345,
+    "weighted_position": 21.1598
+   },
+   "methods_agree": true,
+   "sha256": "7beb0d9f2585fcdbba7149dd5b78aef0dda433668190b069797042b447a210e1"
+  },
+  "property_24h": {
+   "date_range": "2026-12-14..2026-12-14",
+   "method_b": {
+    "rows": 1,
+    "clicks": 36.0,
+    "impressions": 1728.0,
+    "ctr_pct": 2.0833,
+    "weighted_position": 18.78
+   }
+  },
+  "property_7d": {
+   "date_range": "2026-12-08..2026-12-14",
+   "method_b": {
+    "rows": 7,
+    "clicks": 141.0,
+    "impressions": 11170.0,
+    "ctr_pct": 1.2623,
+    "weighted_position": 19.606
+   }
+  },
+  "page": {
+   "file": "docs/assets/2026-12-16/gsc-page-28d.csv",
+   "rows": 595,
+   "method_b": {
+    "rows": 595,
+    "clicks": 535.0,
+    "impressions": 43846.0,
+    "ctr_pct": 1.2202,
+    "weighted_position": 21.8639
+   },
+   "method_a": {
+    "rows": 595,
+    "clicks": 535.0,
+    "impressions": 43846.0,
+    "ctr_pct": 1.2202,
+    "weighted_position": 21.8639
+   },
+   "sha256": "f5104837a53bd8029d1de9e0c480689fc4b179ceb8a101f399acfdb897ed5f2d"
+  },
+  "query_page": {
+   "file": "docs/assets/2026-12-16/gsc-query-page-28d.csv",
+   "rows": 3059,
+   "method_b": {
+    "rows": 3059,
+    "clicks": 75.0,
+    "impressions": 22522.0,
+    "ctr_pct": 0.333,
+    "weighted_position": 32.1577
+   },
+   "method_a": {
+    "rows": 3059,
+    "clicks": 75.0,
+    "impressions": 22522.0,
+    "ctr_pct": 0.333,
+    "weighted_position": 32.1577
+   },
+   "sha256": "6bb5cf597e811951879074ff75b4a04df4fda822c4f05fe48d5f7023145014e5"
+  },
+  "note": "property/page/query×page are three different sets; never compute coverage between them",
+  "freshness": "same-day 2026-12-16 bundle; actual data end 2026-12-14 (GSC lag)"
+ }
+}
