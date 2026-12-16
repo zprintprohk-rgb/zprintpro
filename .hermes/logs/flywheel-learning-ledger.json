@@ -1035,6 +1035,41 @@
     "2026-12-15 build compiled but lint/type worker spawn was blocked by sandbox (EPERM); tsc was 0"
    ],
    "data_source": "GSC 12-15 API + 12-06 xlsx recount; live PDP HTML; products.ts; G1 card write_scope/approval gate"
+  },
+  {
+   "id": "EXP-1208-HUB-4-D7-MEASURE-1216",
+   "cluster": "posters+stickers+calendars+packaging",
+   "locale": "zh-hk",
+   "words": [
+    "海報印刷",
+    "貼紙印刷",
+    "月曆印刷",
+    "包裝盒印刷"
+   ],
+   "baseline": {
+    "source": "docs/assets/2026-12-15/gsc-query-page-28d.csv",
+    "data_end": "2026-12-13",
+    "cohort_pairs": 34,
+    "position": 43.7493,
+    "pre_window": "2026-11-10..2026-12-07",
+    "post_window": "2026-12-08..2026-12-13"
+   },
+   "change": "four hub first-answer blocks + four PDP->hub backlinks (deployed 2026-12-08, 87753d70 / b2595edd)",
+   "approval_gate": "P0-003 strategy 2026-12-13",
+   "production_deploy": "87753d70 + b2595edd (live verify 16/16 on 2026-12-16)",
+   "online_verify": "SELF_PROBE technical 16/16 PASS; independent verify pending ZP-k3-review",
+   "retest": "D7 decision-grade needs data_end >= 2026-12-15 (~2026-12-17); D14 = 2026-12-22",
+   "verdict": "MEASURE",
+   "owner_lane": "execution layer (manual) / ZP-k3-review",
+   "do_not_touch": [
+    "no second variable on the four hubs before the decision-grade window"
+   ],
+   "confounders": [
+    "multi-variable batch (4 answers + 4 backlinks)",
+    "2026-12-08 spam update window",
+    "GSC data lag 2 days"
+   ],
+   "evidence": ".hermes/reports/2026-12-16-D7-EXP-1208-HUB-4.json; .hermes/reports/2026-12-16-D7-four-hub-retest.md"
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1279,7 +1314,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-15T22:01:40+08:00",
+ "updated_at": "2026-12-16T18:30:00+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1698,6 +1733,12 @@
    "action": "append",
    "id": "EXP-1215-PDP-WA-PREFILL-6FIELDS",
    "summary": "2026-12-15: PDP WhatsApp inquiry prefill (zh-hk/en/ja) adds category, SKU, quantity, delivery location, expected date and artwork status; 9dcd4a7 pushed; CF success 152589803897; three-locale live self-probe PASS. GSC 12-15 API bundle OK: property 513/38,755; page 519/43,358; query×page 3,027/72/22,226 (actual end 12-13). xlsx still 12-06 (220h, gate BREACHED). G1-G4 56/41/80/149. Paper-bag D2 remains closed: en '100 pcs' is a price-tier FAQ, not MOQ. Independent online_verify pending k3; not entering learning candidates."
+  },
+  {
+   "at": "2026-12-16T18:30:00+08:00",
+   "by": "manual-session",
+   "change": "EXP-1208-HUB-4-D7-MEASURE-1216",
+   "note": "D7 retest at data_end 12-13 -> MEASURE; position 43.75->37.64 on 34-pair clean pre/post"
   }
  ],
  "retest_gate_2026_11_20": {
