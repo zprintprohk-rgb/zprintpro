@@ -607,6 +607,33 @@ export function ProductPageV9({
             </div>
           )}
 
+          {/* G1 批2 頁1 直答塊（2026-12-16，food-boxes × zh-hk 單變量）。
+              K3 2026-11-26 02:29 批准直答塊方案與排程；批2 順序 food-boxes → transparent-stickers。
+              真值源: products.ts（minQuantity 100 / basePrice 2.5 / price_range HK$2.5-18 /
+              100×1·500×0.85·1000×0.7 / 350g 食品級白卡·400g 灰底白板 / PE·PLA 內層 /
+              15×10×5cm~25×20×8cm / 四色柯式或數碼 / 燙金·窗口·局部 UV·可變 QR）。
+              交期不寫固定天數：products.ts 無 turnaround 字段，頁面口徑並存（3-5 天 vs 以報價確認），
+              以報價確認為準；不新增硬承諾；不碰 title/H1/meta/價格字段。 */}
+          {product.slug === 'food-boxes' && locale === 'zh-hk' && (
+            <div className="mt-3 border border-[#BFDBFE] bg-[#EFF6FF] rounded-[10px] px-4 py-3.5 text-[15px] text-[#17284C] leading-[1.8]" data-direct-answer="food-boxes">
+              <p className="text-[13.5px] font-bold text-[#1D4ED8] mb-1.5">食品包裝盒 · 直接答案</p>
+              <p>
+                <strong>食品包裝盒 100 個起印，HK$2.5 起／個</strong>（100 個檔 HK$250；500 個 85 折、1,000 個 7 折，階梯以報價確認）。
+                350g 食品級白卡／400g 灰底白板（食品級選項以訂單確認），可選 PE 淋膜或 PLA 內層防油防濕；
+                四色柯式或數碼印刷，燙金／燙銀、PET 窗口、局部 UV、可變 QR Code 可選。
+                盒型完全訂製，常見 15×10×5cm 至 25×20×8cm，天地蓋／書型盒／插口盒等結構皆可，免費刀模線模板。
+              </p>
+              <p>
+                <strong>交期</strong>：打稿與生產時效以報價確認；港九新界順豐 1-2 個工作天（滿 HK$500 免運），跨境 DHL 2-4 個工作天。
+                急件檔期與附加費以報價確認。
+              </p>
+              <p>
+                <strong>WhatsApp 落單請傳</strong>：① 盒型／尺寸 ② 材質（350g 食品級白卡／400g 灰底白板、PE／PLA 內層）③ 數量
+                ④ 設計檔（PDF/AI 300dpi）⑤ 交貨地址／期望日期 ⑥ 是否要窗口／燙金。
+              </p>
+            </div>
+          )}
+
           {splitHubLink && (
             <div className="mt-3 text-[14.5px] leading-[1.7] text-[#475467]" data-split-hub-link={product.slug}>
               <span>需要比較同類方案？</span>{' '}
