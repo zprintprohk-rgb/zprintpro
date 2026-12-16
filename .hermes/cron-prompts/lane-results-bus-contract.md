@@ -89,6 +89,23 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 - 其他品类（包裝盒、信封、利是封…）的 100 MOQ **不受影响**，不得顺手改。
 - 剩余清理：`src/data/sku-seo-data.ts` 纸袋条目（**改 `zprintpro-sku-seo-data.csv` 再跑 `scripts/csv-to-sku-seo.mjs --apply`，SOP-5 禁手搓派生文件**）+ `src/data/blog-data/*.json` 与 `src/data/blog-posts.ts` 的纸袋 100-MOQ 段落（博客车道，一篇一跑）。
 
+## 〇之四、Blog 长文标题变更门（2026-12-16 核定；blog 车道必读）
+
+**结论：blog 标题可动**——`title-window-freeze.ts` 冻结集只有 SKU 的 `certificates` / `foil-stickers`，**不含任何 blog slug**（K3 9-23 口径「排名前 10 且有点击的 SKU 标题才冻结」）。
+
+**四道门，缺一不动**：
+1. **规则**：当量 50–57 半角（`scripts/guards/title-equiv.js`）、主词前置、品牌后置一次、不与主承接页撞词。
+2. **实验窗**：不得在活跃复测窗内动标题（一页一变量）。当前 **HOLD**：`zh-hk/blog/design-file-specs`（EXP-1212 D7=12-19 / D14=12-26，另有 EXP-1130 到 12-28）。四 hub / transparent-stickers 非 blog。
+3. **证据**：只在「展示高 + 近首页 + 零点击 + 标题本身是瓶颈」时动；深位（位次 >20）页标题不是解药。
+4. **源字段**：live `<title>` 来自 `blog-posts.ts`（`getBlogPostMetaBySlug`）/ `page.tsx` inline `posts`，**不是** `blog-data.title`（两套会不同：例 zh food-packaging blog-data 46 vs live 57；en calendar-printing-guide blog-data 65 vs live 56）。改前先锁定该 slug 的 live 源字段，禁止改错层。
+
+**当前够格候选（12-16 page 级：展示 ≥100、点击 0、位次 ≤20、live title 超 57）**：
+- `en/blog/paper-bag-buying-guide`（409/0/16.63，live title 59 TRIM）→ 候选 `Paper Bag Buying Guide: Materials & Sizes | ZprintPro`（53 OK）；**保持 Buying Guide 身份**，不得改成 Printing Guide（`paper-bag-printing-guide` 是主承接）。
+- `zh-hk/blog/2027-monthly-calendar-printing-timetable`（104/0/11.88，live title 60 TRIM）→ 候选 `2027 月曆印刷攻略：幾時印？起印量？4 種紙材大對 | 智印港`（56 OK）；不改打「月曆尺寸」（那是 calendar-sizes 资产的词）。
+- `en/blog/eco-paper-bag-gsm` 已 301 → `/en/guide/eco-paper-bag-gsm/`，**不是** blog 标题面。
+
+**执行纪律**：一页一变量只改 title；改后部署 + 线上 `<title>` 实测；GSC CTR 用同词同页 cohort 观察（7d 方向、14/28d 判）；改过的页 14 天内不再动；不顺手清洗 `blog-data.title` 的当量（不是线上标题）。
+
 ## 一、铁律：先读结果，再干活（顺序不可颠倒）
 
 每轮开工，**在决定"今天做什么"之前**，必须按顺序读完这两个文件：

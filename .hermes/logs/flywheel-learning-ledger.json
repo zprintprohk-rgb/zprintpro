@@ -1140,6 +1140,34 @@
     "push not possible in DSH sandbox (ssh spawn Win32 error 5); host push pending"
    ],
    "data_source": "GSC 12-16 API bundle + 12-06 xlsx recount; live food-boxes PDP HTML 2026-12-16; products.ts PK-003; G1 card write_scope/approval gate"
+  },
+  {
+   "id": "BLOG-TITLE-GATE-20261216",
+   "cluster": "blog-title",
+   "locale": "zh-hk+en+ja",
+   "words": [
+    "blog title readiness"
+   ],
+   "baseline": {
+    "source": "docs/assets/2026-12-16/gsc-page-28d.csv",
+    "data_end": "2026-12-14",
+    "near_p1_zero_click_blogs": 4
+   },
+   "change": "no content change — determination only",
+   "approval_gate": "no SKU freeze applies to blog slugs; title rules 50-57 (K3 9/19); 4 gates recorded in contract §0.4",
+   "production_deploy": "none",
+   "online_verify": "live titles checked 2026-12-16 (4 URLs)",
+   "retest": "after any single-page title change: 7d direction / 14-28d decision; design-file-specs HOLD until 12-19 (D7)",
+   "verdict": "READY_WITH_GATES",
+   "owner_lane": "ZP-blog-deepfix",
+   "do_not_touch": [
+    "zh-hk/blog/design-file-specs (EXP-1212 D7 12-19, EXP-1130 to 12-28)",
+    "en/blog/catalog-printing-china-supplier-guide (P0-005 title frozen)"
+   ],
+   "confounders": [
+    "live title source differs from blog-data.title; must locate live source field first"
+   ],
+   "evidence": ".hermes/reports/2026-12-16-blog-title-readiness-determination.md"
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1385,7 +1413,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-16T18:20:38+08:00",
+ "updated_at": "2026-12-16T19:05:00+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1817,6 +1845,12 @@
    "action": "append",
    "id": "EXP-1216-FOODBOXES-G1-DIRECT-ANSWER",
    "summary": "2026-12-16: food-boxes zh-hk G1 direct-answer block added (commit 7733cfa4), 1 file +27/-0; local commit only, push pending host. GSC 12-16 API bundle OK: property 528/39,256; page 535/43,846; query×page 3,059/75/22,522 (actual end 12-14); xlsx 12-06 243.9h BREACHED. G1-G4 57/41/80/151. Not entering learning candidates: no online_verify."
+  },
+  {
+   "at": "2026-12-16T19:05:00+08:00",
+   "by": "manual-session",
+   "change": "BLOG-TITLE-GATE-20261216",
+   "note": "blog titles can move under 4 gates; 2 eligible pages, 1 HOLD"
   }
  ],
  "retest_gate_2026_11_20": {
