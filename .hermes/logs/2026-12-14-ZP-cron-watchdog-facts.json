@@ -1,0 +1,297 @@
+{
+  "schema_version": 2,
+  "lane": "ZP-cron-watchdog",
+  "run_date": "2026-12-14",
+  "generated_at": "2026-12-14T18:09:20+08:00",
+  "mode": "prompt-driven DSH round (natural). schedule-2d434142-0b91-4692-88ba-662879f7153e: scheduledAt 2026-12-14T10:07:00.000Z -> deliveredAt 2026-12-14T10:07:00.351Z (+0.351s, on time). Not a manual run, not a backfill.",
+  "sampling_window": "2026-12-14 18:07-18:09 (+08). Windows scheduler leg NOT readable (Get-ScheduledTask -> access denied, non-elevated); DSH schedule store C:\\Users\\Administrator\\.dsh\\storages\\schedule.json read directly (UTF-8, node JSON.parse).",
+  "verdict": "PARTIAL",
+  "fleet_verdict": "ATTENTION",
+  "truth_rules": [
+    "Four legs = trigger + wrapper (dsh exit / run end exit) + lane-runs.jsonl row + same-day dated report with VERDICT/CONSUMED/DELIVERED/NEXT.",
+    "File mtime, self-report and wrapper exit=0 are never used alone as success evidence.",
+    "DSH lastDelivery proves the TRIGGER fired; it does NOT prove content delivery. Content needs a dated report (and, per contract, bus evidence).",
+    "Windows \\ZP-* tasks are Disabled by design since 2026-12-09 20:20:47 (K3 2026-12-09 ruling: DSH is the only trigger layer). Windows MISSING is expected, not a fault; do not re-enable in parallel.",
+    "No estimate, no invented number; every count below is read from a file or store."
+  ],
+  "trigger_layer": {
+    "windows": {
+      "readable": false,
+      "probe": "Get-ScheduledTask -TaskName 'ZP-*' -> access denied (拒绝访问)",
+      "status": "DISABLED_BY_DESIGN since 2026-12-09T20:20:47+08:00",
+      "source": ".hermes/logs/lane-status.json trigger_layers.windows + .hermes/logs/trigger-switch-dsh-20261201-audit.json (apply=true, audited 2026-12-09 20:20:51)",
+      "last_run_last_result": "NOT READ this round (access denied); 不編造"
+    },
+    "dsh": {
+      "store": "C:\\Users\\Administrator\\.dsh\\storages\\schedule.json",
+      "records_total": 111,
+      "active_lanes": 5,
+      "lanes": {
+        "ZP-daily-content": {
+          "schedule_id": "schedule-9a8c0290-8fa1-41cf-92c0-494444eebd0a",
+          "status": "active",
+          "last_scheduled_at": "2026-12-13T10:17:00.000Z (12-13 18:17 +08)",
+          "last_delivered_at": "2026-12-14T00:53:48.747Z (12-14 08:53:48.747 +08)",
+          "delay": "+876.8 min (14h36m48.7s) 迟到补投",
+          "next_scheduled_at": "2026-12-14T10:17:00.000Z (12-14 18:17 +08, 采样时 8 分钟后到期)"
+        },
+        "ZP-weekly-meta": {
+          "schedule_id": "schedule-8596c619-64b0-4cdc-a78b-d933c4a92c62",
+          "status": "active",
+          "last_scheduled_at": "2026-12-11T11:23:00.000Z (12-11 19:23 +08)",
+          "last_delivered_at": "2026-12-11T11:23:00.606Z (+0.606s)",
+          "delay": "+0.6s (按点)",
+          "next_scheduled_at": "2026-12-18T11:23:00.000Z (12-18 19:23 +08)"
+        },
+        "ZP-blog-deepfix": {
+          "schedule_id": "schedule-ac2b45a5-94ec-47c4-ac84-3b225b691f33",
+          "status": "active",
+          "last_scheduled_at": "2026-12-12T12:17:00.000Z (12-12 20:17 +08)",
+          "last_delivered_at": "2026-12-12T12:17:00.291Z (+0.291s)",
+          "delay": "+0.3s (按点)",
+          "next_scheduled_at": "2026-12-19T12:17:00.000Z (12-19 20:17 +08)"
+        },
+        "ZP-k3-review": {
+          "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+          "status": "active",
+          "last_scheduled_at": "2026-12-14T04:05:00.000Z (12-14 12:05 +08)",
+          "last_delivered_at": "2026-12-14T04:18:23.540Z (12-14 12:18:23.540 +08)",
+          "delay": "+13m23.5s (单条迟到, 非积压)",
+          "next_scheduled_at": "2026-12-15T04:05:00.000Z (12-15 12:05 +08)"
+        },
+        "ZP-cron-watchdog": {
+          "schedule_id": "schedule-2d434142-0b91-4692-88ba-662879f7153e",
+          "status": "active",
+          "last_scheduled_at": "2026-12-14T10:07:00.000Z (12-14 18:07 +08)",
+          "last_delivered_at": "2026-12-14T10:07:00.351Z (+0.351s)",
+          "delay": "+0.4s (按点)",
+          "next_scheduled_at": "2026-12-15T10:07:00.000Z (12-15 18:07 +08)"
+        }
+      }
+    }
+  },
+  "wrapper": {
+    "note": "Windows wrapper legs did not run for any DSH round; last wrapper run ends are all <= 2026-12-09. DSH rounds never invoke .cmd -> no dsh exit / run end exit for 12-10..12-14.",
+    "last_run_end": {
+      "ZP-daily-content": "2026/12/09 18:21:41.81 exit=0 (cron-ZP-daily-content.log)",
+      "ZP-k3-review": "2026/12/09 12:09:41.59 exit=0 (cron-ZP-k3-review.log)",
+      "ZP-weekly-meta": "2026/11/27 19:32:09.30 exit=0 (cron-ZP-weekly-meta.log)",
+      "ZP-blog-deepfix": "2026/11/28 20:22:58.52 exit=0 (cron-ZP-blog-deepfix.log)",
+      "ZP-cron-watchdog": "2026/12/09 18:07:40.67 exit=1 (cron-ZP-cron-watchdog.log; script leg stopped after DSH switch)"
+    }
+  },
+  "bus": {
+    "file": ".hermes/logs/lane-runs.jsonl",
+    "rows": 177,
+    "by_day_12_08_onward": {
+      "2026-12-08": 2,
+      "2026-12-09": 2,
+      "2026-12-10": 0,
+      "2026-12-11": 0,
+      "2026-12-12": 0,
+      "2026-12-13": 1,
+      "2026-12-14": 0
+    },
+    "last_row": {
+      "run_id": "ZP-daily-content-20261213T082253",
+      "trigger": "schtasks",
+      "phase": "preflight",
+      "wrapper_exit": 10,
+      "verdict": "BLOCKED",
+      "fired_at": "2026-12-13 08:22:52",
+      "note": "manual/test preflight mislabeled as schtasks; Windows tasks were already Disabled -> cannot be a natural round"
+    },
+    "completion_rows_12_10_to_12_14": 0
+  },
+  "lanes": [
+    {
+      "lane": "ZP-daily-content",
+      "expected": "18:17 daily",
+      "round_reviewed": "2026-12-13 (late catch-up delivered 2026-12-14 08:53) + 2026-12-14 18:17 pending",
+      "verdict": "PARTIAL",
+      "round_verdicts": {
+        "2026-12-13_1807_slot": "MISSING at due time (no DSH delivery, no wrapper, no bus row)",
+        "2026-12-14_0853_catch_up": "PARTIAL (real content delivered, contract incomplete: no lane report, no bus completion row, lane.lock leaked)",
+        "2026-12-14_1817_slot": "PENDING (not yet due at 18:07-18:09 sample)"
+      },
+      "legs": {
+        "trigger": "scheduled 2026-12-13T10:17Z -> delivered 2026-12-14T00:53:48.747Z (+876.8 min). Next 2026-12-14 18:17.",
+        "wrapper": "no 12-13/12-14 wrapper run; last run end 2026/12/09 18:21:41 exit=0",
+        "bus": "0 rows (12-13/12-14 completion rows = 0)",
+        "report": "NO dated lane report for 12-13 (only the 1,174 B AUTO-FILL BLOCKED at 08:22:53, a manual preflight) and NO 2026-12-14-ZP-daily-content.md at 18:09"
+      },
+      "real_delivery_evidence": [
+        "commit c72d37b7 (2026-12-14 09:06) fix(paper-bags): CategoryIndustries.tsx MOQ 100->10, single file; HEAD == origin_ssh/main, ahead/behind 0/0 -> pushed and deployed",
+        ".hermes/logs/2026-12-14-gsc-recount.json (2,424 B @08:58:03)",
+        ".hermes/logs/2026-12-14-money-word-layers.json (5,166 B @08:57:58)",
+        ".hermes/logs/run-context-ZP-daily-content.json @ 2026-12-14 08:54:34, preflight verdict=ok, key 08ef69b7bba3b982, day 2026-12-14, lock acquired"
+      ],
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "DSH 轮未走 prompt 收尾：preflight 已写 run-context + 持锁，但未写当日报告、未写 bus completion、未释放锁。下一轮 18:17 需在同一个 prompt 里接回 finalize（先写 <date>-ZP-daily-content.md 四栏，再 lane-git-commit/bus finish，再 release lock）。",
+        "evidence": "python scripts/lane-preflight.py --lane ZP-daily-content; ls .hermes/logs/2026-12-14-ZP-daily-content.md; tail -1 .hermes/logs/lane-runs.jsonl; cat .hermes/locks/lane.lock",
+        "retry_after_days": 0
+      }
+    },
+    {
+      "lane": "ZP-weekly-meta",
+      "expected": "FRI 19:23",
+      "round_reviewed": "2026-12-11 (last round; not due 2026-12-14)",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "scheduled 2026-12-11T11:23Z -> delivered 11:23:00.606Z (+0.6s). Next 2026-12-18 19:23.",
+        "wrapper": "no wrapper run; last 2026/11/27 19:32:09 exit=0",
+        "bus": "0 rows for 12-11",
+        "report": "2026-12-11-ZP-weekly-meta.md 45,594 B @2026-12-11 19:31:43, four fields + data source present"
+      },
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "真实交付但离总线（无 preflight/lock/bus 行）；12-18 下一轮先补收尾，不重做 12-11 内容。",
+        "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-weekly-meta; ls .hermes/logs/2026-12-11-ZP-weekly-meta.md",
+        "retry_after_days": null
+      }
+    },
+    {
+      "lane": "ZP-blog-deepfix",
+      "expected": "SAT 20:17",
+      "round_reviewed": "2026-12-12 (last round; not due 2026-12-14)",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "scheduled 2026-12-12T12:17Z -> delivered 12:17:00.291Z (+0.3s). Next 2026-12-19 20:17.",
+        "wrapper": "no wrapper run; last 2026/11/28 20:22:58 exit=0",
+        "bus": "0 rows for 12-12",
+        "report": "2026-12-12-ZP-blog-deepfix.md 14,915 B @2026-12-13 00:23:18, four fields + data source present"
+      },
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "真实交付但离总线；12-19 下一轮补收尾。",
+        "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-blog-deepfix; ls .hermes/logs/2026-12-12-ZP-blog-deepfix.md",
+        "retry_after_days": null
+      }
+    },
+    {
+      "lane": "ZP-k3-review",
+      "expected": "12:05 daily",
+      "round_reviewed": "2026-12-14",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "scheduled 2026-12-14T04:05Z -> delivered 04:18:23.540Z (12:18:23 +08, +13m23.5s)",
+        "wrapper": "no wrapper run; last 2026/12/09 12:09:41 exit=0",
+        "bus": "0 rows for 12-14 (bus stays 177)",
+        "report": "2026-12-14-ZP-k3-review.md 15,857 B @12:19:21, VERDICT/CONSUMED/DELIVERED/NEXT + 数据来源 present; independent-verify-2026-12-14.json 2,550 B @12:19:26 exists (claim verified)"
+      },
+      "preflight_lock": "none: no run-context regeneration, no lane.lock acquisition, no bus row for this round",
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "真实交付（报告 + verify JSON 四栏齐）但未接 preflight/锁/总线；NEXT 只需下一轮补收尾，不重做 12-14 验收。",
+        "evidence": "python scripts/lane-preflight.py --lane ZP-k3-review; ls .hermes/logs/2026-12-14-ZP-k3-review.md .hermes/logs/independent-verify-2026-12-14.json; tail -1 .hermes/logs/lane-runs.jsonl",
+        "retry_after_days": 0
+      }
+    },
+    {
+      "lane": "ZP-cron-watchdog",
+      "expected": "18:07 daily",
+      "round_reviewed": "2026-12-14",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "scheduled 2026-12-14T10:07Z -> delivered 10:07:00.351Z (+0.4s, on time)",
+        "wrapper": "script leg not run; cron-ZP-cron-watchdog.log last 'watchdog run end 2026/12/09 18:07:40 exit=1' (Windows task Disabled since 12-09)",
+        "bus": "watchdog is script/prompt type; it does not write lane-runs rows",
+        "report": "this round writes 2026-12-14-ZP-cron-watchdog.md + facts JSON + state v13"
+      },
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "本轮按点交付；脚本告警腿（cron-watchdog.py）自 2026-12-09 后停摆，告警由 prompt 轮替代。若要恢复自动告警，需把脚本腿迁到 DSH 或补一条 DSH 任务，不要重启 Windows 任务（会双跑）。",
+        "evidence": "ls .hermes/logs/cron-ZP-cron-watchdog.log; Get-Content .hermes/logs/cron-ZP-cron-watchdog.log -Tail 3; DSH schedule_list",
+        "retry_after_days": null
+      }
+    }
+  ],
+  "lane_status": {
+    "file": ".hermes/logs/lane-status.json",
+    "generated_at": "2026-12-14T00:54:35.133Z (08:54:35 +08)",
+    "generated_by": "ZP-daily-content catch-up preflight (not this round)",
+    "bus_records": 177,
+    "verdict": "ATTENTION",
+    "problems": 4,
+    "stale_since": "k3 2026-12-14 report @12:19:21 and verify JSON @12:19:26 postdate the snapshot",
+    "stale_symptoms": [
+      "lanes[3].days[12-14] (ZP-k3-review) = PENDING / report=null, but the 12-14 k3 report and verify JSON exist",
+      "lanes[0].days[12-14] (ZP-daily-content) = CONTENT_DELIVERED_BUT_BUS_PARTIAL with report=null -> DSH lastDelivery misread as content delivery",
+      "lanes[0].days[12-13] = BLOCKED from the 08:22 manual preflight mislabeled as schtasks"
+    ],
+    "facts_for_next_regen": "Use lanes[2] of this file for the four-way truth; regenerate only from a process that reads DSH (preflight does this at 18:17). Do not regenerate with --no-sched (would emit false MISSING)."
+  },
+  "git": {
+    "head": "c72d37b7",
+    "origin_ssh_main": "c72d37b7",
+    "origin_main": "cccf745b (stale tracking ref; false ahead 11)",
+    "ahead_behind_origin_ssh": "0 0",
+    "porcelain_lines": 157,
+    "src_porcelain_lines": 0,
+    "staged_lines": 0,
+    "note": "157 dirty lines are .hermes/docs/logs artifacts and untracked files; no src change is staged. git prints a permission warning for tmp0zmksbfc/ on every status call."
+  },
+  "locks": {
+    "lane_lock": {
+      "file": ".hermes/locks/lane.lock",
+      "present": true,
+      "lane": "ZP-daily-content",
+      "pid": 23320,
+      "acquired_at": "2026-12-14 08:54:34",
+      "host": "JEROME",
+      "pid_alive": false,
+      "age_at_sample": "~9h14m (TTL 3600s expired 09:54:34)",
+      "classification": "STALE / orphaned after the 12-14 daily catch-up (finalize never ran)",
+      "action": "REPORT ONLY - watchdog does not delete or steal another lane's lock; the next preflight (18:17) may take it over per §0.35.5 stale rule"
+    },
+    "session_lock": {
+      "file": "SESSION_LOCK.md",
+      "top_entry": "已释放 2026-12-08 07:15 (Kimi Work manual session)",
+      "active_human_hold": false,
+      "note": "no §0.35.7 second condition needed for this round: the watchdog writes only .hermes/logs/, never src/"
+    }
+  },
+  "recovery_plans": [
+    {
+      "scope": "fleet",
+      "issue": "DSH_ONLY_TRIGGER_OFF_BUS",
+      "action": "modify_payload",
+      "severity": "P0",
+      "owner": "host / scripts owner",
+      "reason": "DSH rounds produce reports but never a bus completion row (12-10..12-14 = 0). The 12-14 daily catch-up is the first DSH leg to write run-context + take the lock, and it still did not finalize.",
+      "evidence": "tail -1 .hermes/logs/lane-runs.jsonl; python scripts/lane-preflight.py --lane ZP-k3-review; python scripts/lane-git-commit.py",
+      "retry_after_days": 0
+    },
+    {
+      "scope": "ZP-daily-content",
+      "issue": "LANE_LOCK_LEAKED_AFTER_ROUND (new)",
+      "action": "modify_payload",
+      "severity": "P1",
+      "owner": "daily prompt owner",
+      "reason": "Preflight acquires lane.lock; the DSH round ends without calling release -> orphaned lock 9h+ after the last round. Next preflight can steal it (>3600s), but the leak hides whether a lane is really running.",
+      "evidence": "cat .hermes/locks/lane.lock; Get-Process -Id 23320; ls .hermes/logs/2026-12-14-ZP-daily-content.md",
+      "retry_after_days": 0
+    },
+    {
+      "scope": "lane-status.mjs",
+      "issue": "LANE_STATUS_FALSE_POSITIVE_DSH_DELIVERY (recurrence 2)",
+      "action": "modify_payload",
+      "severity": "P1",
+      "owner": "scripts/lane-status.mjs owner",
+      "reason": "Maps DSH lastDelivery to CONTENT_DELIVERED_BUT_BUS_PARTIAL and writes 交付真实 even when report=null; now also superseded by the 12-14 k3 report (still PENDING).",
+      "evidence": "node -e \"const j=require('./.hermes/logs/lane-status.json');console.log(j.lanes[0].days.at(-1).status, j.lanes[3].days.at(-1).status)\"",
+      "retry_after_days": 0
+    },
+    {
+      "scope": "watchdog",
+      "issue": "SCRIPT_LEG_DEAD",
+      "action": "modify_payload",
+      "severity": "P2",
+      "owner": "host",
+      "reason": "cron-watchdog.py has not run since 2026-12-09 18:07:40 (Windows task Disabled); automated alert generation is dead, this prompt round substitutes. Do not re-enable the Windows task in parallel with DSH.",
+      "evidence": "Get-Content .hermes/logs/cron-ZP-cron-watchdog.log -Tail 3; DSH schedule_list",
+      "retry_after_days": null
+    }
+  ]
+}

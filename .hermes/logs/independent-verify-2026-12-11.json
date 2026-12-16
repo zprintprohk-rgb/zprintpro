@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-11",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-11T12:05+08:00",
+ "run_mode": "DSH_DELIVERY (Windows 5 tasks Disabled by design since 2026-12-09 20:20:51; DSH 5 schedules active)",
+ "trigger": {
+  "windows_disabled_by_design": true,
+  "audit": "trigger-switch-dsh-20261201-audit.json apply=true 2026-12-09 20:20:51; before 5 Ready -> after 5 Disabled; 5 XML backups",
+  "dsh_schedules_active": 5,
+  "bus_integration": "ABSENT: no preflight/lock/lane-runs/host commit for 12-10 and 12-11 DSH rounds"
+ },
+ "corrections_to_12_10": [
+  "12-10 BLOCKED premise (Windows Disabled = trigger failure) is wrong; Disable is the K3-approved DSH cutover.",
+  "12-10 \"no 12-10 GSC\" is wrong; 12-10 manifest OK at 18:18 (11-12..12-09, 2,816 rows / 65 clicks / 20,316 imp).",
+  "12-10 \"blog notes 0\" is a false negative; 12-11 live has 5 internal refs (3 notes + 2 print-truth decision)."
+ ],
+ "gsc": {
+  "export_12_10": {
+   "status": "OK",
+   "window": "2026-11-12..2026-12-09",
+   "rows": 2816,
+   "clicks": 65,
+   "impressions": 20316,
+   "coverage": "COVERAGE_NOT_COMPARABLE"
+  },
+  "export_12_09": {
+   "rows": 2844,
+   "clicks": 69,
+   "impressions": 21020
+  },
+  "excel_28d_12_06": {
+   "clicks": 542,
+   "impressions": 36379,
+   "position": 19.5437
+  },
+  "export_12_11": "ABSENT"
+ },
+ "live": {
+  "paper_bags_100": {
+   "zh": 5,
+   "en": 2,
+   "ja_mai": 2,
+   "ja_ko": 1
+  },
+  "blog_internal_refs": {
+   "evidence_over_badge": 1,
+   "issuer_and_date": 1,
+   "to_be_calibrated": 1,
+   "print_truth_decision": 2,
+   "total": 5
+  },
+  "old_phone_visible": 0,
+  "old_phone_source": "QuoteCalculator.tsx:232",
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live"
+ },
+ "whitelist": {
+  "added": 9,
+  "missing": [
+   "src/components/category/CategoryIndustries.tsx",
+   "src/components/CategoryPillarContent.tsx",
+   "src/components/quote/QuoteCalculator.tsx"
+  ]
+ },
+ "blockers": [
+  "B1 DSH-only rounds have no preflight/lock/lane-runs/host commit; lane-status/watchdog scheduler legs are Windows-only.",
+  "B2 blog 5 internal refs regressed/false-negative; live FAIL.",
+  "B3 whitelist missing 3 paths; paper-bags 8 residues and QuoteCalculator line blocked.",
+  "B4 no 2026-12-11 GSC export.",
+  "B5 D1 posters multi-price and D2 paper-bags numeric口径 pending K3."
+ ],
+ "next_tasks": [
+  "host-20261212-dsh-bus-integration",
+  "blog-20261212-internal-refs-5",
+  "host-20261212-whitelist-3-paths"
+ ],
+ "ledger_write": false
+}

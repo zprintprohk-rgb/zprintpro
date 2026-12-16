@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-13",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-13T15:33+08:00",
+ "run_mode": "DSH_DELIVERY (Windows 5 tasks Disabled by design; DSH 5 schedules active)",
+ "trigger": {
+  "dsh_official_since": "2026-12-09T20:20:51+08:00",
+  "windows_state": "5 tasks Disabled (by design, not failure)",
+  "daily_12_13": "preflight BLOCKED at 08:22:53: DEEPSEEK_API_KEY absent from scheduled process environment; wrapper_exit=10; no dsh/lock",
+  "k3_12_13": "DSH delivery 15:33; no preflight/lock/lane-runs/host commit"
+ },
+ "gsc_12_13": {
+  "status": "OK",
+  "window": "2026-11-15..2026-12-12",
+  "actual_data_end": "2026-12-10",
+  "property": {
+   "rows": 26,
+   "clicks": 516,
+   "impressions": 36428,
+   "ctr_pct": 1.4165,
+   "position": 20.6817
+  },
+  "page": {
+   "rows": 595,
+   "clicks": 524,
+   "impressions": 40860,
+   "ctr_pct": 1.2824,
+   "position": 21.5571
+  },
+  "query_page": {
+   "rows": 2893,
+   "clicks": 66,
+   "impressions": 20377,
+   "ctr_pct": 0.3239,
+   "position": 32.3626
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "deliveries_12_12": {
+  "daily": {
+   "commit": "8cf32eaa",
+   "cf": "150653182268 success",
+   "live": "transparent-stickers data-direct-answer PASS"
+  },
+  "blog": {
+   "commit": "8cf32eaa",
+   "change": "design-file-specs zh 8,068 -> 14,063 chars"
+  }
+ },
+ "closures": {
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "ja_product_name_hits": 0,
+  "old_phone_visible": 0
+ },
+ "residuals": {
+  "paper_bags_100": {
+   "zh": 5,
+   "en": 2,
+   "ja_mai": 2,
+   "ja_ko": 1
+  },
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live",
+  "old_phone_source": "QuoteCalculator.tsx:232 (now whitelisted)"
+ },
+ "blockers": [
+  "B1 scheduled process env missing DEEPSEEK_API_KEY; 12-13 daily preflight BLOCKED (wrapper 10), same as 12-06.",
+  "B2 DSH-only k3 rounds still have no preflight/lock/lane-runs/host commit.",
+  "B3 paper-bags 8 residues remain; whitelist now open, daily blocked by B1.",
+  "B4 D1 posters multi-price and D2 SB pending K3.",
+  "P2 lane-status stale at 2026-12-09 20:22."
+ ],
+ "next_tasks": [
+  "ops-20261214-restore-scheduled-api-key",
+  "daily-20261214-paper-bags-residual-8",
+  "host-20261214-dsh-bus-integration"
+ ],
+ "ledger_write": false
+}

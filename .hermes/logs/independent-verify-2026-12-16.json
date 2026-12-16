@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-16",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-16T12:16+08:00",
+ "run_mode": "DSH lane-bus start OK; finish pending",
+ "lane_bus": {
+  "start": {
+   "exit": 0,
+   "preflight_exit": 0,
+   "lock_pid": 24600,
+   "run_context": "2026-12-16 12:16:28",
+   "key": "3b9d44012f614f63",
+   "trigger_layer": "DSH"
+  },
+  "finish": "PENDING (to run after report)"
+ },
+ "d2_paper_bags": {
+  "k3_decision": "CLOSED 2026-12-14 (Q22 valid)",
+  "live_12_16": {
+   "zh_100": 0,
+   "en_100pcs": 1,
+   "ja_100mai": 0,
+   "ja_100ko": 0,
+   "zh_10": 6
+  },
+  "en_100pcs_context": "FAQ question \"How much do custom paper bags cost per piece for 100 pcs?\"; answer says from 10 pcs; not a MOQ claim",
+  "verdict": "FULLY CLOSED; en 100 pcs is an example"
+ },
+ "daily_12_15": {
+  "delivery": "9dcd4a78 PDP WhatsApp inquiry prefill 6 fields (+53/-4 ProductPageV9); CF 152589803897 success",
+  "wa_prefill_3_locales": "PASS: zh/en/ja kraft-paper-bags PDP include category/SKU PB-001/quantity/delivery/date/artwork",
+  "gsc_bundle": "docs/assets/2026-12-15/gsc-bundle-manifest.json OK"
+ },
+ "gsc_12_15": {
+  "status": "OK",
+  "window": "2026-11-17..2026-12-14",
+  "property": {
+   "rows": 27,
+   "clicks": 513,
+   "impressions": 38755,
+   "ctr_pct": 1.3237,
+   "position": 21.0313
+  },
+  "page": {
+   "rows": 595,
+   "clicks": 519,
+   "impressions": 43358,
+   "ctr_pct": 1.197,
+   "position": 21.7826
+  },
+  "query_page": {
+   "rows": 3027,
+   "clicks": 72,
+   "impressions": 22226,
+   "ctr_pct": 0.3239,
+   "position": 32.0368
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "k3_reports_untracked": [
+  ".hermes/logs/2026-12-14-ZP-k3-review.md",
+  ".hermes/logs/independent-verify-2026-12-14.json",
+  ".hermes/logs/2026-12-15-ZP-k3-review.md",
+  ".hermes/logs/independent-verify-2026-12-15.json"
+ ],
+ "k3_bus_rows": {
+  "2026-12-14": "CONTENT_DELIVERED_BUT_BUS_PARTIAL (no bus row)",
+  "2026-12-15": "ZP-k3-review-20261215T120621-36424 completed (trigger dsh, source dsh-lane-bus.py)"
+ },
+ "closures": {
+  "d2": true,
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "ja_product_name_hits": 0,
+  "old_phone_visible": 0
+ },
+ "residuals": {
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live (D1)",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live (D3)"
+ },
+ "blockers": [
+  "B1 12-14 and 12-15 k3 reports + independent JSON untracked; host commit pending.",
+  "B2 12-15 k3 finish pending (this run).",
+  "B3 12-14 k3 no bus row (pre-STEP-2); CONTENT_DELIVERED_BUT_BUS_PARTIAL.",
+  "B4 no 2026-12-16 GSC bundle; latest is 12-15.",
+  "B5 D1 posters multi-price and D3 ja unsourced/24h title pending K3."
+ ],
+ "next_tasks": [
+  "host-20261217-commit-k3-1214-1215",
+  "daily-20261217-g1-next-page",
+  "k3-20261217-decide-d1-d3"
+ ],
+ "ledger_write": false
+}

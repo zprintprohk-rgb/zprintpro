@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-14",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-14T12:18+08:00",
+ "run_mode": "DSH_DELIVERY (Windows 5 tasks Disabled by design; DSH 5 schedules active)",
+ "paper_bags": {
+  "before_12_13": {
+   "zh": 5,
+   "en": 2,
+   "ja_mai": 2,
+   "ja_ko": 1,
+   "total": 10
+  },
+  "after_c72d37b7": {
+   "zh": 3,
+   "en": 2,
+   "ja_mai": 0,
+   "ja_ko": 1,
+   "total": 6
+  },
+  "fixed_file": "src/components/category/CategoryIndustries.tsx (19 lines, c72d37b7)",
+  "remaining_hotspot": "CategoryPillarContent.tsx L139: 100 張起印 / 100枚から / From 100 pcs",
+  "verdict": "PARTIAL: 10->6, not closed"
+ },
+ "daily_12_14": {
+  "preflight": "ok 2026-12-14T08:54:34+08:00",
+  "key": "08ef69b7bba3b982",
+  "lock_pid": 23320,
+  "completion": "PENDING; no 2026-12-14 daily report and no lane-runs completion row by 12:18"
+ },
+ "daily_12_13": {
+  "verdict": "BLOCKED",
+  "reason": "DEEPSEEK_API_KEY absent from scheduled process environment (Windows wrapper credential gate; wrapper 10; no dsh)",
+  "time": "2026-12-13T08:22:53+08:00"
+ },
+ "gsc_12_13": {
+  "status": "OK",
+  "window": "2026-11-15..2026-12-12",
+  "actual_data_end": "2026-12-10",
+  "property": {
+   "rows": 26,
+   "clicks": 516,
+   "impressions": 36428,
+   "ctr_pct": 1.4165,
+   "position": 20.6817
+  },
+  "page": {
+   "rows": 595,
+   "clicks": 524,
+   "impressions": 40860,
+   "ctr_pct": 1.2824,
+   "position": 21.5571
+  },
+  "query_page": {
+   "rows": 2893,
+   "clicks": 66,
+   "impressions": 20377,
+   "ctr_pct": 0.3239,
+   "position": 32.3626
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "closures": {
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "ja_product_name_hits": 0,
+  "old_phone_visible": 0
+ },
+ "residuals": {
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live"
+ },
+ "blockers": [
+  "B1 DSH completion bus missing: bus 177 has no 12-10-12-14 completion rows; k3 12-14 has no preflight/lock/bus.",
+  "B2 paper-bags 6 residues remain (zh 3 / en 2 / ja 1); CategoryPillarContent L139 not fixed.",
+  "B3 Windows credential gate conflicts with DSH-only: 12-13 daily blocked, 12-14 DSH preflight ok; remove/isolate gate if DSH-only.",
+  "B4 D1 posters multi-price and D2 SB pending K3.",
+  "P2 12-14 daily still in flight; no completion row."
+ ],
+ "next_tasks": [
+  "host-20261215-dsh-bus-completion",
+  "daily-20261215-paper-bags-residual-6",
+  "ops-20261215-dsh-credential-gate"
+ ],
+ "ledger_write": false
+}

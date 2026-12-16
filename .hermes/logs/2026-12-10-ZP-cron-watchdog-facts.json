@@ -1,0 +1,148 @@
+{
+  "schema": "zp-cron-watchdog-facts/v1",
+  "generated_at": "2026-12-10T18:12:00+08:00",
+  "lane": "ZP-cron-watchdog",
+  "report_cutoff_local": "2026-12-10 18:12 (Asia/Shanghai); daily 18:17 未到点",
+  "round": {
+    "scheduled_at": "2026-12-10 18:07 (Asia/Shanghai)",
+    "delivered_at": "2026-12-10 18:07:00.199 (DSH schedule-2d434142-0b91-4692-88ba-662879f7153e, 按点)",
+    "script_run": {
+      "path": ".hermes/cron-run/ZP-cron-watchdog.cmd -> scripts/cron-watchdog.py",
+      "ran_today": false,
+      "last_run": "2026-12-09 18:07:02.11 -> 18:07:40.67 exit=1 (5 alerts)",
+      "reason_absent": "Windows task ZP-cron-watchdog <Enabled>false</Enabled> since 2026-12-09 20:20:47 (K3 2026-12-09 拍板 switch to DSH)"
+    },
+    "verdict_self": "PARTIAL (watchdog round delivered; fleet ATTENTION)"
+  },
+  "trigger_layer": {
+    "ssot_state": "AGENTS.md §0.35 still names Windows Task Scheduler as the only true trigger layer",
+    "k3_ruling_2026_12_09": "重要文件/2026-11-29-five-lane-deepseek-harness-task-cards.md L61: DSH 五條中文任務已是唯一觸發層; Windows 應 Disable 不 Delete; 停用後 watchdog/lane-status 的 Windows 側 MISSING 屬預期; 監控口径以 DSH 自然輪 + 結果總線為準",
+    "switch_applied": {
+      "at": "2026-12-09 20:20:47 (task XML mtimes) / audit 20:20:51",
+      "command": "scripts/switch-zp-trigger-to-dsh-20261201.ps1 -Apply (Requires Administrator)",
+      "audit_file": ".hermes/logs/trigger-switch-dsh-20261201-audit.json (apply=true, rollback=false)",
+      "backups": ".hermes/backups/trigger-switch-dsh-20261201/*.xml (5 files, 2026-12-09 20:20:47)",
+      "before": "5 tasks State=Ready (S4U)",
+      "after": "5 tasks State=Disabled (not deleted)"
+    },
+    "windows_tasks_now": [
+      { "name": "ZP-daily-content", "xml_enabled": false, "xml_mtime": "2026-12-09 20:20:47", "start_boundary": "2026-11-25T18:17:00+08:00" },
+      { "name": "ZP-weekly-meta", "xml_enabled": false, "xml_mtime": "2026-12-09 20:20:47", "start_boundary": "2026-11-25T19:23:00+08:00" },
+      { "name": "ZP-blog-deepfix", "xml_enabled": false, "xml_mtime": "2026-12-09 20:20:47", "start_boundary": "2026-11-25T20:17:00+08:00" },
+      { "name": "ZP-k3-review", "xml_enabled": false, "xml_mtime": "2026-12-09 20:20:47", "start_boundary": "2026-11-25T12:05:00+08:00" },
+      { "name": "ZP-cron-watchdog", "xml_enabled": false, "xml_mtime": "2026-12-09 20:20:47", "start_boundary": "2026-11-25T18:07:00+08:00" }
+    ],
+    "windows_direct_query": "schtasks /query -> 'The system cannot find the path specified'; Get-ScheduledTask -> NOT FOUND (task not registered / RPC blocked). Fallback evidence: task XML files read directly from C:\\Windows\\System32\\Tasks (second method, not mtime-only).",
+    "legacy_tasks_absent": ["ZprintPro-CronWatchdog-2125", "ZP-gsc-feedback", "ZP-monthly-matrix"],
+    "dsh_schedules_active": [
+      { "lane": "ZP-daily-content", "id": "schedule-9a8c0290", "next": "2026-12-10 18:17", "last_delivery": "2026-12-09 18:17:00.227 (on time)" },
+      { "lane": "ZP-k3-review", "id": "schedule-a06b8b25", "next": "2026-12-11 12:05", "last_delivery": "2026-12-10 12:22:20.774 (scheduled 12:05, +17m20s)" },
+      { "lane": "ZP-cron-watchdog", "id": "schedule-2d434142", "next": "2026-12-11 18:07", "last_delivery": "2026-12-10 18:07:00.199 (on time)" },
+      { "lane": "ZP-weekly-meta", "id": "schedule-8596c619", "next": "2026-12-11 19:23", "last_delivery": "2026-12-04 19:47:05.419 (scheduled 19:23, +24m05s)" },
+      { "lane": "ZP-blog-deepfix", "id": "schedule-ac2b45a5", "next": "2026-12-12 20:17", "last_delivery": "2026-12-06 01:14:56.748 (scheduled 12-05 20:17, +12h57m56s)" }
+    ]
+  },
+  "lanes": [
+    {
+      "lane": "ZP-daily-content",
+      "due_local": "2026-12-10 18:17",
+      "verdict": "PENDING",
+      "legs": {
+        "scheduler_windows": "Disabled since 2026-12-09 20:20:47; last Last=2026-12-09 18:17:02 Result=0 Next=2026-12-10 18:17 (frozen value)",
+        "scheduler_dsh": "active; next 2026-12-10 18:17; last delivery 2026-12-09 18:17:00.227 on time",
+        "wrapper": "no 2026-12-10 run start; last 2026-12-09 18:17:02 -> 18:21:41 exit=0",
+        "bus": "no 2026-12-10 row (bus 176); last ZP-daily-content-20261209T182141-10988 PARTIAL/pushed=true/head=5dfbc8f0",
+        "report": "no 2026-12-10 file; last 2026-12-09-ZP-daily-content.md 29,809 B + addendum 12,178 B"
+      },
+      "note": "18:17 未到点，不判 MISSING。DSH 是唯一剩余触发层，预期 18:17 由 DSH 投递；若跑，也不会写 preflight/bus（当前 DSH 轮无总线接入）"
+    },
+    {
+      "lane": "ZP-weekly-meta",
+      "due_local": "2026-12-11 19:23",
+      "verdict": "PARTIAL",
+      "legs": {
+        "scheduler_windows": "Disabled; Last=2026-12-04 19:53:03 Result=2147946720 Next=2026-12-11 19:23 (frozen)",
+        "scheduler_dsh": "active; last delivery 2026-12-04 19:47:05.419 (scheduled 19:23, +24m05s); next 2026-12-11 19:23",
+        "wrapper": "no 2026-12-04 run start; last 2026-11-27 19:23:00.55 -> 19:32:09.30 exit=0",
+        "bus": "no 2026-12-04 row; last ZP-weekly-meta-20261127T193209-1272 PARTIAL/pushed=true/head=a9f7c72d",
+        "report": "2026-12-04-ZP-weekly-meta.md 40,300 B @19:56:13 (DSH delivery + manual write), four fields present"
+      },
+      "note": "Windows 腿 MISSING 属 K3 2026-12-09 拍板预期；按 DSH 自然轮口径 = 迟到交付 + 有报告 + 无总线行 => PARTIAL，不再记 MISSING carry-over"
+    },
+    {
+      "lane": "ZP-blog-deepfix",
+      "due_local": "2026-12-12 20:17",
+      "verdict": "PARTIAL",
+      "legs": {
+        "scheduler_windows": "Disabled; Last=2026-12-06 09:20:56 Result=2147946720 Next=2026-12-12 20:17 (frozen)",
+        "scheduler_dsh": "active; last delivery 2026-12-06 01:14:56.748 (scheduled 12-05 20:17, +12h57m56s); next 2026-12-12 20:17",
+        "wrapper": "no 2026-12-05 run start; last 2026-11-28 20:17:00.51 -> 20:22:58.52 exit=0",
+        "bus": "no 2026-12-05 row; last ZP-blog-deepfix-20261128T202258-24640 PARTIAL/pushed=true/head=ef51b830",
+        "report": "2026-12-06-ZP-blog-deepfix.md 18,586 B @09:45:53 (DSH delivery), four fields present; content commit 48664710 pushed"
+      },
+      "note": "同上：Windows 腿 MISSING 属预期；DSH 口径 = 迟 12h57m 交付 + 真实内容 + 无总线行 => PARTIAL"
+    },
+    {
+      "lane": "ZP-k3-review",
+      "due_local": "2026-12-10 12:05",
+      "verdict": "PARTIAL",
+      "legs": {
+        "scheduler_windows": "Disabled; Last=2026-12-09 12:05:01 Result=0 Next=2026-12-10 12:05 (frozen, did not fire)",
+        "scheduler_dsh": "active; delivered 2026-12-10 12:22:20.774 (scheduled 12:05, +17m20s)",
+        "wrapper": "no 2026-12-10 run start; last 2026-12-09 12:05:02 -> 12:09:41 exit=0",
+        "bus": "no 2026-12-10 row; no preflight; run-context still 2026-12-09 12:05:25",
+        "report": "2026-12-10-ZP-k3-review.md 17,050 B @12:24:54, four fields present; independent-verify-2026-12-10.json 2,410 B @12:25:05",
+        "commit": "none; report + verify json still untracked (??)"
+      },
+      "note": "真实交付成立（报告 + 独立校验 JSON），但无 preflight/锁/总线/host commit => PARTIAL。自报 BLOCKED 的前提「DSH 侧未见注册/验证」不成立：DSH 5 条 schedule 全 active，12-10 当日 k3 12:22:20 与 watchdog 18:07:00 均有 delivery 记录；且其 NEXT①「重新 Enable Windows」与 K3 2026-12-09 拍板（DSH 唯一触发层）冲突"
+    },
+    {
+      "lane": "ZP-cron-watchdog",
+      "due_local": "2026-12-10 18:07",
+      "verdict": "OK",
+      "legs": {
+        "scheduler_windows": "Disabled since 2026-12-09 20:20:47 (script leg will not fire)",
+        "scheduler_dsh": "active; delivered 2026-12-10 18:07:00.199 on time (this session)",
+        "script": "not run today; last 2026-12-09 18:07:40 exit=1 (5 alerts)",
+        "bus": "script lane does not write bus",
+        "report": "this file + facts JSON"
+      },
+      "note": "DSH 轮按点、报告落地 = OK；脚本轮缺失属 switch 预期，但意味着自动告警生成停摆（见 anomaly TRIGGER_LAYER...）"
+    }
+  ],
+  "locks": {
+    "lane_lock": ".hermes/locks/ 为空，lane.lock 不存在",
+    "session_lock": "SESSION_LOCK.md 顶部 = ✅ 已释放 2026-12-08 07:15 (Kimi Work 人手会话)；无活跃持有；本会话未代删/代改任何锁"
+  },
+  "git": {
+    "head": "076fe37f",
+    "head_subject": "docs(1209): C1 三语收口验证 + CF deploy 失败经 retry 恢复记录",
+    "origin_main_ref": "5dfbc8f0 (stale; fetch blocked by sandbox)",
+    "origin_ssh_main_ref": "a8963055",
+    "ahead_vs_origin_ssh": 1,
+    "ahead_vs_origin": 4,
+    "behind": 0,
+    "unpushed_commit": "076fe37f (docs only)",
+    "dirty_total": 101,
+    "dirty_src": 0,
+    "dirty_breakdown": "84 untracked + 17 modified (incl. public/sitemap-image.xml, .hermes/cron-lanes.json, run-context-*.json)",
+    "double_method_note": "『ahead 4』来自 origin/main 陈旧跟踪引用；对 origin_ssh/main 复算 = ahead 1。取 1。远端 API/SSH 在本会话被沙箱阻断，无法第三方复核。"
+  },
+  "anomaly_delta": {
+    "closed": ["ZP-cron-watchdog|DUAL_TRIGGER_LAYER (Windows disabled 12-09 20:20:47 -> 双跑条件消失)"],
+    "added": [
+      "ZP-cron-watchdog|DSH_ONLY_TRIGGER_OFF_BUS",
+      "ZP-k3-review|BLOCKED_PREMISE_UNVERIFIED"
+    ],
+    "reopened": ["ZP-cron-watchdog|LANE_ARTIFACTS_UNPUSHED (12-09 12:09 关闭后复发: ahead 1 + 3 个未跟踪 12-10 产物)"],
+    "updated": [
+      "ZP-weekly-meta|MISSING|2147946720 -> PARTIAL (口径修正)",
+      "ZP-blog-deepfix|MISSING -> PARTIAL (口径修正)",
+      "ZP-cron-watchdog|REPO_DIRTY_NONSRC (recurrence 5)",
+      "ZP-daily-content|NF-02-WHITELIST (12-10 线上复探 8 处仍在)",
+      "ZP-cron-watchdog|OVERDUE_BATCH_DELIVERY (12-10 k3 迟 17m20s, 未达积压阈值)",
+      "ZP-cron-watchdog|LANE_STATUS_REFRESH_DEGRADED (本轮仍未刷新, 无新实例)",
+      "ZP-cron-watchdog|WRAPPER_EXIT_MASKS_FINALIZE (今日无 wrapper 轮, 无新实例)"
+    ]
+  }
+}

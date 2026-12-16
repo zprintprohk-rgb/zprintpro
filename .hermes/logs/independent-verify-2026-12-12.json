@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-12",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-12T14:21+08:00",
+ "run_mode": "DSH_DELIVERY (Windows 5 tasks Disabled by design; DSH 5 schedules active)",
+ "trigger": {
+  "dsh_official_since": "2026-12-09T20:20:51+08:00",
+  "windows_state": "5 tasks Disabled (by design, not failure)",
+  "bus_integration": "ABSENT: 12-11 daily/weekly/k3 and 12-12 k3 have no preflight/lock/lane-runs/host commit"
+ },
+ "weekly_12_11": {
+  "verdict": "0 SCALE / 14 HOLD / 1 FIX / 0 STOP",
+  "window_28d": "2026-11-07..2026-12-04",
+  "post_change_pct": 96.4,
+  "clicks": 542,
+  "impressions": 36379,
+  "ctr_pct": 1.4899,
+  "position": 19.5437,
+  "delta_vs_11_28": {
+   "clicks": -2,
+   "impressions": 3067,
+   "ctr_pp": -0.143,
+   "position": 1.22
+  },
+  "fix": "11-08 category-first SPLIT not converged (poster); weekly-owned, k3 does not override"
+ },
+ "daily_12_11": {
+  "ja_product_name_fixed": 9,
+  "live_ja_pages_checked": 3,
+  "live_product_name_hits": 0,
+  "commit": "cccf745b",
+  "cf": "149950767417 success"
+ },
+ "gsc": {
+  "latest_query_page": {
+   "date": "2026-12-10",
+   "window": "2026-11-12..2026-12-09",
+   "rows": 2816,
+   "clicks": 65,
+   "impressions": 20316,
+   "coverage": "COVERAGE_NOT_COMPARABLE"
+  },
+  "excel_28d": {
+   "date": "2026-12-06",
+   "clicks": 542,
+   "impressions": 36379,
+   "ctr_pct": 1.4899,
+   "position": 19.5437
+  },
+  "export_12_11": "ABSENT",
+  "export_12_12": "ABSENT"
+ },
+ "live": {
+  "paper_bags_100": {
+   "zh": 5,
+   "en": 2,
+   "ja_mai": 2,
+   "ja_ko": 1
+  },
+  "blog_internal_refs": {
+   "evidence_over_badge": 1,
+   "issuer_and_date": 1,
+   "to_be_calibrated": 1,
+   "print_truth_decision": 2,
+   "total": 5
+  },
+  "old_phone_visible": 0,
+  "old_phone_source": "QuoteCalculator.tsx:232",
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live"
+ },
+ "whitelist": {
+  "added": 9,
+  "missing": [
+   "src/components/category/CategoryIndustries.tsx",
+   "src/components/CategoryPillarContent.tsx",
+   "src/components/quote/QuoteCalculator.tsx"
+  ]
+ },
+ "blockers": [
+  "B1 DSH-only rounds have no preflight/lock/lane-runs/host commit; lane-status/watchdog scheduler legs are Windows-only.",
+  "B2 blog 5 internal refs still live.",
+  "B3 whitelist missing 3 paths; paper-bags 8 residues and QuoteCalculator line blocked.",
+  "B4 no 2026-12-11/12-12 GSC export.",
+  "B5 D1 posters multi-price and D2 paper-bags numeric口径 pending K3; weekly 1 FIX poster split weekly-owned."
+ ],
+ "next_tasks": [
+  "host-20261213-dsh-bus-integration",
+  "blog-20261213-internal-refs-5",
+  "host-20261213-whitelist-3-paths"
+ ],
+ "ledger_write": false
+}

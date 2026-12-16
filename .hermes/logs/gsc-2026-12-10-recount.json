@@ -1,0 +1,580 @@
+{
+  "source_dir": "GSC数据/*2026-12-06.xlsx",
+  "export_date": "2026-12-06",
+  "files": [
+    {
+      "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "三站点汇总",
+      "dimension": "summary",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 16.0,
+        "impressions": 1211.0,
+        "ctr": 0.013212,
+        "weighted_position": 22.6448
+      },
+      "sample": null
+    },
+    {
+      "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "三站点汇总",
+      "dimension": "summary",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 542.0,
+        "impressions": 36379.0,
+        "ctr": 0.014899,
+        "weighted_position": 19.5437
+      },
+      "sample": null
+    },
+    {
+      "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "三站点汇总",
+      "dimension": "summary",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 135.0,
+        "impressions": 9740.0,
+        "ctr": 0.01386,
+        "weighted_position": 19.8065
+      },
+      "sample": null
+    },
+    {
+      "file": "日本24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "日本",
+      "dimension": "query",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 4.0,
+        "impressions": 156.0,
+        "ctr": 0.025641,
+        "weighted_position": 25.3064
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 60,
+        "clicks": 1.0,
+        "impressions": 88.0,
+        "weighted_position": 35.8294,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -3.0,
+        "delta_imps_vs_chart": -68.0
+      }
+    },
+    {
+      "file": "日本24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "日本",
+      "dimension": "page",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 4.0,
+        "impressions": 156.0,
+        "ctr": 0.025641,
+        "weighted_position": 25.3064
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 34,
+        "clicks": 1.0,
+        "impressions": 90.0,
+        "weighted_position": 35.5329,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -3.0,
+        "delta_imps_vs_chart": -66.0
+      }
+    },
+    {
+      "file": "日本28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "日本",
+      "dimension": "query",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 41.0,
+        "impressions": 4807.0,
+        "ctr": 0.008529,
+        "weighted_position": 22.5738
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 440,
+        "clicks": 4.0,
+        "impressions": 2758.0,
+        "weighted_position": 33.2035,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -37.0,
+        "delta_imps_vs_chart": -2049.0
+      }
+    },
+    {
+      "file": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "日本",
+      "dimension": "page",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 41.0,
+        "impressions": 4807.0,
+        "ctr": 0.008529,
+        "weighted_position": 22.5738
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 83,
+        "clicks": 4.0,
+        "impressions": 2813.0,
+        "weighted_position": 33.4515,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -37.0,
+        "delta_imps_vs_chart": -1994.0
+      }
+    },
+    {
+      "file": "日本7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "日本",
+      "dimension": "query",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 8.0,
+        "impressions": 1245.0,
+        "ctr": 0.006426,
+        "weighted_position": 21.4063
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 242,
+        "clicks": 2.0,
+        "impressions": 668.0,
+        "weighted_position": 33.1591,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -6.0,
+        "delta_imps_vs_chart": -577.0
+      }
+    },
+    {
+      "file": "日本7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "日本",
+      "dimension": "page",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 8.0,
+        "impressions": 1245.0,
+        "ctr": 0.006426,
+        "weighted_position": 21.4063
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 57,
+        "clicks": 2.0,
+        "impressions": 670.0,
+        "weighted_position": 33.1696,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -6.0,
+        "delta_imps_vs_chart": -575.0
+      }
+    },
+    {
+      "file": "美国24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "美国",
+      "dimension": "query",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 0.0,
+        "impressions": 115.0,
+        "ctr": 0.0,
+        "weighted_position": 15.3696
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 31,
+        "clicks": 0.0,
+        "impressions": 58.0,
+        "weighted_position": 22.4478,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": 0.0,
+        "delta_imps_vs_chart": -57.0
+      }
+    },
+    {
+      "file": "美国24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "美国",
+      "dimension": "page",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 0.0,
+        "impressions": 115.0,
+        "ctr": 0.0,
+        "weighted_position": 15.3696
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 14,
+        "clicks": 0.0,
+        "impressions": 58.0,
+        "weighted_position": 22.4486,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": 0.0,
+        "delta_imps_vs_chart": -57.0
+      }
+    },
+    {
+      "file": "美国28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "美国",
+      "dimension": "query",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 24.0,
+        "impressions": 6144.0,
+        "ctr": 0.003906,
+        "weighted_position": 29.7746
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 713,
+        "clicks": 3.0,
+        "impressions": 3405.0,
+        "weighted_position": 41.4732,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -21.0,
+        "delta_imps_vs_chart": -2739.0
+      }
+    },
+    {
+      "file": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "美国",
+      "dimension": "page",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 24.0,
+        "impressions": 6144.0,
+        "ctr": 0.003906,
+        "weighted_position": 29.7746
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 104,
+        "clicks": 3.0,
+        "impressions": 3462.0,
+        "weighted_position": 41.4093,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -21.0,
+        "delta_imps_vs_chart": -2682.0
+      }
+    },
+    {
+      "file": "美国7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "美国",
+      "dimension": "query",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 4.0,
+        "impressions": 1098.0,
+        "ctr": 0.003643,
+        "weighted_position": 17.4199
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 202,
+        "clicks": 1.0,
+        "impressions": 494.0,
+        "weighted_position": 28.3258,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -3.0,
+        "delta_imps_vs_chart": -604.0
+      }
+    },
+    {
+      "file": "美国7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "美国",
+      "dimension": "page",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 4.0,
+        "impressions": 1098.0,
+        "ctr": 0.003643,
+        "weighted_position": 17.4199
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 66,
+        "clicks": 1.0,
+        "impressions": 504.0,
+        "weighted_position": 28.3645,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -3.0,
+        "delta_imps_vs_chart": -594.0
+      }
+    },
+    {
+      "file": "香港24小时关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "香港",
+      "dimension": "query",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 10.0,
+        "impressions": 669.0,
+        "ctr": 0.014948,
+        "weighted_position": 22.4815
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 140,
+        "clicks": 0.0,
+        "impressions": 385.0,
+        "weighted_position": 33.9532,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -10.0,
+        "delta_imps_vs_chart": -284.0
+      }
+    },
+    {
+      "file": "香港24小时网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "24h",
+      "site": "香港",
+      "dimension": "page",
+      "chart": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 10.0,
+        "impressions": 669.0,
+        "ctr": 0.014948,
+        "weighted_position": 22.4815
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 87,
+        "clicks": 0.0,
+        "impressions": 491.0,
+        "weighted_position": 35.6129,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -10.0,
+        "delta_imps_vs_chart": -178.0
+      }
+    },
+    {
+      "file": "香港28天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "香港",
+      "dimension": "query",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 406.0,
+        "impressions": 18889.0,
+        "ctr": 0.021494,
+        "weighted_position": 17.143
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 700,
+        "clicks": 55.0,
+        "impressions": 9048.0,
+        "weighted_position": 28.295,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -351.0,
+        "delta_imps_vs_chart": -9841.0
+      }
+    },
+    {
+      "file": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "28d",
+      "site": "香港",
+      "dimension": "page",
+      "chart": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 406.0,
+        "impressions": 18889.0,
+        "ctr": 0.021494,
+        "weighted_position": 17.143
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 186,
+        "clicks": 55.0,
+        "impressions": 12597.0,
+        "weighted_position": 31.7933,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -351.0,
+        "delta_imps_vs_chart": -6292.0
+      }
+    },
+    {
+      "file": "香港7天关键词数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "香港",
+      "dimension": "query",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 108.0,
+        "impressions": 5320.0,
+        "ctr": 0.020301,
+        "weighted_position": 19.675
+      },
+      "sample": {
+        "sheet": "查询数",
+        "rows": 398,
+        "clicks": 16.0,
+        "impressions": 2632.0,
+        "weighted_position": 32.4357,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -92.0,
+        "delta_imps_vs_chart": -2688.0
+      }
+    },
+    {
+      "file": "香港7天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+      "window": "7d",
+      "site": "香港",
+      "dimension": "page",
+      "chart": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 108.0,
+        "impressions": 5320.0,
+        "ctr": 0.020301,
+        "weighted_position": 19.675
+      },
+      "sample": {
+        "sheet": "网页",
+        "rows": 145,
+        "clicks": 16.0,
+        "impressions": 3277.0,
+        "weighted_position": 33.9123,
+        "truncated_cap_1000": false,
+        "delta_clicks_vs_chart": -92.0,
+        "delta_imps_vs_chart": -2043.0
+      }
+    }
+  ],
+  "site_rollup": {
+    "24h": {
+      "summary": {
+        "days": 24,
+        "date_min": "2026-12-05T12:00:00",
+        "date_max": "2026-12-06T11:00:00",
+        "clicks": 16.0,
+        "impressions": 1211.0,
+        "ctr": 0.013212,
+        "weighted_position": 22.6448
+      },
+      "markets_sum": {
+        "clicks": 14.0,
+        "impressions": 940.0,
+        "markets": [
+          "日本",
+          "美国",
+          "香港"
+        ]
+      },
+      "additivity_clicks_ok": false,
+      "additivity_imps_ok": false
+    },
+    "7d": {
+      "summary": {
+        "days": 7,
+        "date_min": "2026-11-28",
+        "date_max": "2026-12-04",
+        "clicks": 135.0,
+        "impressions": 9740.0,
+        "ctr": 0.01386,
+        "weighted_position": 19.8065
+      },
+      "markets_sum": {
+        "clicks": 120.0,
+        "impressions": 7663.0,
+        "markets": [
+          "日本",
+          "美国",
+          "香港"
+        ]
+      },
+      "additivity_clicks_ok": false,
+      "additivity_imps_ok": false
+    },
+    "28d": {
+      "summary": {
+        "days": 28,
+        "date_min": "2026-11-07",
+        "date_max": "2026-12-04",
+        "clicks": 542.0,
+        "impressions": 36379.0,
+        "ctr": 0.014899,
+        "weighted_position": 19.5437
+      },
+      "markets_sum": {
+        "clicks": 471.0,
+        "impressions": 29840.0,
+        "markets": [
+          "日本",
+          "美国",
+          "香港"
+        ]
+      },
+      "additivity_clicks_ok": false,
+      "additivity_imps_ok": false
+    }
+  },
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "dual_method": {
+    "method_a": "图表 sheet 逐日行求和 (KPI 权威)",
+    "method_b": "查询数/网页 sheet 求和 (样本, 非总量)",
+    "note": "B 为样本口径: B<=A 且 A-B 可由 1000 行截断解释; 不得用 B 当 property 总量",
+    "all_days_consistent": true
+  },
+  "blocked": "NO_EXPORT_AFTER_2026-12-06"
+}

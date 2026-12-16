@@ -1,0 +1,91 @@
+﻿{
+    "audited_at":  "2026-12-09 20:20:51 +08:00",
+    "apply":  true,
+    "rollback":  false,
+    "backup_dir":  "F:\\zprintpro-nextjs\\.hermes\\backups\\trigger-switch-dsh-20261201",
+    "note":  "Disable is not delete. Re-enable with -Rollback if DSH natural-run evidence is incomplete.",
+    "before":  [
+                   {
+                       "Name":  "ZP-k3-review",
+                       "State":  "Ready",
+                       "LogonType":  "S4U",
+                       "LastResult":  0,
+                       "LastRun":  "12/09/2026 12:05:01",
+                       "NextRun":  "12/10/2026 12:05:00"
+                   },
+                   {
+                       "Name":  "ZP-cron-watchdog",
+                       "State":  "Ready",
+                       "LogonType":  "S4U",
+                       "LastResult":  1,
+                       "LastRun":  "12/09/2026 18:07:02",
+                       "NextRun":  "12/10/2026 18:07:00"
+                   },
+                   {
+                       "Name":  "ZP-daily-content",
+                       "State":  "Ready",
+                       "LogonType":  "S4U",
+                       "LastResult":  0,
+                       "LastRun":  "12/09/2026 18:17:02",
+                       "NextRun":  "12/10/2026 18:17:00"
+                   },
+                   {
+                       "Name":  "ZP-weekly-meta",
+                       "State":  "Ready",
+                       "LogonType":  "S4U",
+                       "LastResult":  2147946720,
+                       "LastRun":  "12/04/2026 19:53:03",
+                       "NextRun":  "12/11/2026 19:23:00"
+                   },
+                   {
+                       "Name":  "ZP-blog-deepfix",
+                       "State":  "Ready",
+                       "LogonType":  "S4U",
+                       "LastResult":  2147946720,
+                       "LastRun":  "12/06/2026 09:20:56",
+                       "NextRun":  "12/12/2026 20:17:00"
+                   }
+               ],
+    "after":  [
+                  {
+                      "Name":  "ZP-k3-review",
+                      "State":  "Disabled",
+                      "LogonType":  "S4U",
+                      "LastResult":  0,
+                      "LastRun":  "12/09/2026 12:05:01",
+                      "NextRun":  "12/10/2026 12:05:00"
+                  },
+                  {
+                      "Name":  "ZP-cron-watchdog",
+                      "State":  "Disabled",
+                      "LogonType":  "S4U",
+                      "LastResult":  1,
+                      "LastRun":  "12/09/2026 18:07:02",
+                      "NextRun":  "12/10/2026 18:07:00"
+                  },
+                  {
+                      "Name":  "ZP-daily-content",
+                      "State":  "Disabled",
+                      "LogonType":  "S4U",
+                      "LastResult":  0,
+                      "LastRun":  "12/09/2026 18:17:02",
+                      "NextRun":  "12/10/2026 18:17:00"
+                  },
+                  {
+                      "Name":  "ZP-weekly-meta",
+                      "State":  "Disabled",
+                      "LogonType":  "S4U",
+                      "LastResult":  2147946720,
+                      "LastRun":  "12/04/2026 19:53:03",
+                      "NextRun":  "12/11/2026 19:23:00"
+                  },
+                  {
+                      "Name":  "ZP-blog-deepfix",
+                      "State":  "Disabled",
+                      "LogonType":  "S4U",
+                      "LastResult":  2147946720,
+                      "LastRun":  "12/06/2026 09:20:56",
+                      "NextRun":  "12/12/2026 20:17:00"
+                  }
+              ]
+}

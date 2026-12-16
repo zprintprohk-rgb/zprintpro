@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-10",
+ "lane": "ZP-k3-review",
+ "verdict": "BLOCKED",
+ "generated_at": "2026-12-10T12:22+08:00",
+ "run_mode": "DSH_DELIVERY (Windows tasks all Disabled; no 12-10 preflight/lock/bus)",
+ "blocked_reasons": [
+  "All four lane tasks (daily/weekly/blog/k3) State=Disabled (lane-status 2026-12-09 20:22); 12-10 k3 12:05 did not fire; DSH reminder delivered 12:22 with no preflight/lock/bus row.",
+  "No 2026-12-10 GSC/query-page export; latest query-page manifest is 2026-12-09 (11-11..12-08, 2,844 rows / 69 clicks / 21,020 imp).",
+  "Whitelist still lacks CategoryIndustries.tsx, CategoryPillarContent.tsx and QuoteCalculator.tsx; paper-bags 8 residues and the last old-phone line cannot be fixed.",
+  "D1 posters multi-price and D2 paper-bags numeric口径 remain WAITING_K3."
+ ],
+ "positives": {
+  "phone_legacy_live": "0 on 6 checked pages (zh home/stickers/paper-bags, en stickers/blog, zh posters); 12-09 daily fix deployed via 5dfbc8f0",
+  "blog_internal_notes_live": "0 (evidence over badge / issuer and date / to be calibrated all absent) — 12-07/12-08 T3 closed",
+  "query_page_2026_12_09": {
+   "status": "OK",
+   "window": "2026-11-11..2026-12-08",
+   "rows": 2844,
+   "clicks": 69,
+   "impressions": 21020,
+   "coverage": "COVERAGE_NOT_COMPARABLE"
+  }
+ },
+ "residuals": {
+  "paper_bags_100": {
+   "zh": 5,
+   "en": 2,
+   "ja_100mai": 2,
+   "ja_100ko": 1,
+   "note": "industry/pillar components; main seo.ts/conversion blocks already 10"
+  },
+  "old_phone_source": "src/components/quote/QuoteCalculator.tsx:232 (whitelist missing)",
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still first-screen; D1 open",
+  "sb": "From $0.05/pc still; SC-05/06 not re-scoped this run"
+ },
+ "whitelist": {
+  "count": 9,
+  "missing": [
+   "src/components/category/CategoryIndustries.tsx",
+   "src/components/CategoryPillarContent.tsx",
+   "src/components/quote/QuoteCalculator.tsx"
+  ]
+ },
+ "scheduler": {
+  "windows": "4 lane tasks (daily/weekly/blog/k3) Disabled; watchdog script",
+  "k3_last": "2026-12-09 12:05:01",
+  "k3_next": "2026-12-10 12:05:00",
+  "dsh_delivery": "2026-12-10 12:22",
+  "preflight": "stale (run-context 2026-12-09 12:05:02)",
+  "lock": "none",
+  "bus_12_10": "none"
+ },
+ "next_tasks": [
+  "ops-20261211-trigger-decision (K3-admin)",
+  "daily-20261211-paper-bags-residual-8 (daily)",
+  "host-20261211-whitelist-3-paths (host)"
+ ],
+ "ledger_write": false
+}

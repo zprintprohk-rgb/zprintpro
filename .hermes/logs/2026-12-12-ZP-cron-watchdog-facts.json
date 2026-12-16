@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "lane": "ZP-cron-watchdog",
+  "run_date": "2026-12-12",
+  "generated_at": "2026-12-12T18:09:00+08:00",
+  "mode": "dsh_schedule_natural_round (schedule-2d434142-0b91-4692-88ba-662879f7153e, delivered 2026-12-12T10:07:00.186Z)",
+  "sampling_window": "2026-12-12T18:07:00+08:00 .. 2026-12-12T18:09:00+08:00",
+  "verdict": {
+    "watchdog_round": "OK",
+    "fleet": "ATTENTION",
+    "lanes": {
+      "ZP-daily-content": "PARTIAL (2026-12-11 round: real src fix cccf745b pushed + deployed, report 4-field) / 2026-12-12 18:17 PENDING at sample time",
+      "ZP-weekly-meta": "PARTIAL (2026-12-11 19:23 on time, report 4-field, no bus row) / next 2026-12-18 19:23",
+      "ZP-blog-deepfix": "PENDING (due today 2026-12-12 20:17) / carry-over PARTIAL (2026-12-06 +12h57m56s, no bus row)",
+      "ZP-k3-review": "PARTIAL (2026-12-12 12:05 scheduled -> 14:21:12 delivered +2h16m12s; report 16,222 B 4-field; no preflight/lock/bus/commit)",
+      "ZP-cron-watchdog": "OK (18:07:00.186 on time, +0.186s; this report + facts)"
+    }
+  },
+  "truth_rules": [
+    "mtime alone is not liveness evidence",
+    "wrapper exit=0 alone is not success",
+    "self-report alone is not delivery; artifact must exist",
+    "Windows task Disabled since 2026-12-09 20:20:47 is design (K3 ruling), not failure",
+    "a DSH lastDelivery proves the trigger fired, not that the lane finished its contract"
+  ],
+  "trigger_layer": {
+    "actual": "DSH schedule only",
+    "windows_tasks": "5 x Disabled (not deleted) since 2026-12-09 20:20:47; 5 XML backups; audit apply=true",
+    "windows_probe": "Get-ScheduledTask -TaskName 'ZP-*' -> no rows returned (non-elevated, cannot read); second method = task XML under C:\\Windows\\System32\\Tasks -> all 5 <Enabled>false</Enabled>, mtime 2026-12-09 20:20:47",
+    "note_on_lastrun": "Windows LastRun/LastResult NOT read this round (non-elevated). Not fabricated; use audit JSON + XML as second method.",
+    "dsh_schedules": [
+      {"lane": "ZP-daily-content", "id": "schedule-9a8c0290-8fa1-41cf-92c0-494444eebd0a", "status": "active", "next_scheduledAt": "2026-12-12T10:17:00.000Z", "next_local": "2026-12-12T18:17:00+08:00", "last_scheduledAt": "2026-12-11T10:17:00.000Z", "last_deliveredAt": "2026-12-11T10:17:00.116Z", "delay": "+0.116s (on time)"},
+      {"lane": "ZP-weekly-meta", "id": "schedule-8596c619-64b0-4cdc-a78b-d933c4a92c62", "status": "active", "next_scheduledAt": "2026-12-18T11:23:00.000Z", "next_local": "2026-12-18T19:23:00+08:00", "last_scheduledAt": "2026-12-11T11:23:00.000Z", "last_deliveredAt": "2026-12-11T11:23:00.606Z", "delay": "+0.606s (on time)"},
+      {"lane": "ZP-blog-deepfix", "id": "schedule-ac2b45a5-94ec-47c4-ac84-3b225b691f33", "status": "active", "next_scheduledAt": "2026-12-12T12:17:00.000Z", "next_local": "2026-12-12T20:17:00+08:00", "last_scheduledAt": "2026-12-05T12:17:00.000Z", "last_deliveredAt": "2026-12-06T01:14:56.748Z", "delay": "+12h57m56.748s"},
+      {"lane": "ZP-k3-review", "id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e", "status": "active", "next_scheduledAt": "2026-12-13T04:05:00.000Z", "next_local": "2026-12-13T12:05:00+08:00", "last_scheduledAt": "2026-12-12T04:05:00.000Z", "last_deliveredAt": "2026-12-12T06:21:12.224Z", "delay": "+2h16m12.224s"},
+      {"lane": "ZP-cron-watchdog", "id": "schedule-2d434142-0b91-4692-88ba-662879f7153e", "status": "active", "next_scheduledAt": "2026-12-13T10:07:00.000Z", "next_local": "2026-12-13T18:07:00+08:00", "last_scheduledAt": "2026-12-12T10:07:00.000Z", "last_deliveredAt": "2026-12-12T10:07:00.186Z", "delay": "+0.186s (on time)"}
+    ]
+  },
+  "bus": {
+    "file": ".hermes/logs/lane-runs.jsonl",
+    "records": 176,
+    "mtime": "2026-12-09T18:21:41+08:00",
+    "rows_2026_12_10": 0,
+    "rows_2026_12_11": 0,
+    "rows_2026_12_12": 0,
+    "last_row": {"run_id": "ZP-daily-content-20261209T182141-10988", "verdict": "PARTIAL", "pushed": true, "head": "5dfbc8f0"}
+  },
+  "lanes": [
+    {
+      "lane": "ZP-daily-content",
+      "expected": "18:17 daily",
+      "round_reviewed": "2026-12-11",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "DSH delivered 2026-12-11 18:17:00.116 +08 (on time); next 2026-12-12 18:17 not due at 18:08 sample",
+        "wrapper": "no run start/end; cron-ZP-daily-content.log last 'run end 2026/12/09 18:21:41 exit=0'; 12-10/11/12 hits 0",
+        "bus": "0 rows for 2026-12-11 and 2026-12-12",
+        "report": ".hermes/logs/2026-12-11-ZP-daily-content.md 26,258 B @19:44:32, 4 fields present (VERDICT/CONSUMED/DELIVERED/NEXT + data source); 2026-12-12 report not due"
+      },
+      "artifacts_found": [
+        "commit cccf745b (fix(ja) {PRODUCT_NAME} x9) is ancestor of origin/main (deployed) — verified by git merge-base + live /ja/product/small-batch-stickers/ shows no {PRODUCT_NAME}",
+        "commit bc5e9b22 (docs 1211 addendum) local, not pushed",
+        ".hermes/logs/2026-12-11-gsc-recount.json / 2026-12-11-money-word-layers.json / 2026-12-11-ZP-daily-content-evidence.json"
+      ]
+    },
+    {
+      "lane": "ZP-weekly-meta",
+      "expected": "FRI 19:23",
+      "round_reviewed": "2026-12-11",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "DSH delivered 2026-12-11 19:23:00.606 +08 (on time +0.606s); next 2026-12-18 19:23",
+        "wrapper": "no run; cron-ZP-weekly-meta.log last 'run end 2026/11/27 19:32:09 exit=0'",
+        "bus": "0 rows for 2026-12-11",
+        "report": ".hermes/logs/2026-12-11-ZP-weekly-meta.md 45,594 B @19:31:43, 4 fields present"
+      },
+      "artifacts_found": [
+        ".hermes/logs/periodic-review-weekly-2026-12-11.json/.md",
+        ".hermes/logs/geo-probe-2026-12-11.json"
+      ]
+    },
+    {
+      "lane": "ZP-blog-deepfix",
+      "expected": "SAT 20:17",
+      "round_reviewed": "none (next 2026-12-12 20:17)",
+      "verdict": "PENDING",
+      "legs": {
+        "trigger": "DSH last delivery 2026-12-06T01:14:56.748Z (+12h57m56s from 12-05 20:17); next today 20:17 not due at sample",
+        "wrapper": "no run; cron-ZP-blog-deepfix.log last 'run end 2026/11/28 20:22:58 exit=0'",
+        "bus": "0 rows",
+        "report": "none for 2026-12-12 yet; carry-over .hermes/logs/2026-12-06-ZP-blog-deepfix.md 18,586 B 4-field"
+      },
+      "artifacts_found": []
+    },
+    {
+      "lane": "ZP-k3-review",
+      "expected": "12:05 daily",
+      "round_reviewed": "2026-12-12",
+      "verdict": "PARTIAL",
+      "legs": {
+        "trigger": "DSH scheduled 2026-12-12T04:05:00Z -> delivered 06:21:12.224Z (+2h16m12s; host catch-up after downtime)",
+        "wrapper": "no run; cron-ZP-k3-review.log last 'run end 2026/12/09 12:09:41 exit=0'",
+        "bus": "0 rows for 2026-12-12",
+        "report": ".hermes/logs/2026-12-12-ZP-k3-review.md 16,222 B @14:23:31, 4 fields present + data source"
+      },
+      "artifacts_found": [
+        ".hermes/logs/independent-verify-2026-12-12.json (untracked)"
+      ]
+    },
+    {
+      "lane": "ZP-cron-watchdog",
+      "expected": "18:07 daily",
+      "round_reviewed": "2026-12-12",
+      "verdict": "OK",
+      "legs": {
+        "trigger": "DSH delivered 2026-12-12 18:07:00.186 +08 (+0.186s)",
+        "wrapper": "script leg not run (Windows watchdog task Disabled); last cron-ZP-cron-watchdog.log 'watchdog run end 2026/12/09 18:07:40 exit=1'",
+        "bus": "watchdog is prompt/script type; writes no bus row",
+        "report": ".hermes/logs/2026-12-12-ZP-cron-watchdog.md (this round) + facts JSON"
+      },
+      "artifacts_found": []
+    }
+  ],
+  "lane_status": {
+    "file": ".hermes/logs/lane-status.json",
+    "generated_at": "2026-12-09T12:22:33.009Z",
+    "generated_local": "2026-12-09 20:22",
+    "staleness_days": 3,
+    "bus_records_inside": 176,
+    "problems": 7,
+    "need_human": 7,
+    "verdict_inside": "ATTENTION",
+    "refreshed_this_round": false,
+    "why_not_refreshed": "lane-status.mjs scheduler leg is Windows-only and non-elevated process cannot read it; with bus 0 rows for 12-10/11/12 a regen would emit new false MISSING entries. Facts are provided here instead.",
+    "facts_needed_by_generator": {
+      "trigger_layer": "DSH schedule_list (see trigger_layer.dsh_schedules)",
+      "bus_rows_12_10": 0,
+      "bus_rows_12_11": 0,
+      "bus_rows_12_12": 0,
+      "reports_present": [
+        "2026-12-10-ZP-k3-review.md (17,050 B)",
+        "2026-12-11-ZP-daily-content.md (26,258 B)",
+        "2026-12-11-ZP-weekly-meta.md (45,594 B)",
+        "2026-12-11-ZP-k3-review.md (16,158 B)",
+        "2026-12-12-ZP-k3-review.md (16,222 B)"
+      ],
+      "reports_absent": [
+        "2026-12-10-ZP-daily-content.md (still absent, historical)",
+        "2026-12-12-ZP-daily-content.md (not due at sample)",
+        "2026-12-12-ZP-blog-deepfix.md (not due at sample)"
+      ]
+    }
+  },
+  "git": {
+    "head": "bc5e9b22",
+    "head_subject": "docs(1211): daily report addendum + ledger deploy/verify + bypass audit",
+    "origin_main": "cccf745b",
+    "origin_ssh_main": "a8963055 (stale ref, not fetched since 2026-12-09 -> false ahead 3)",
+    "ahead_of_origin_main": 1,
+    "ahead_of_origin_ssh_main": 3,
+    "method": "double: git merge-base --is-ancestor cccf745b origin/main (exit 0) + live probe /ja/product/small-batch-stickers/ shows no {PRODUCT_NAME}",
+    "src_porcelain_lines": 0,
+    "dirty_total": 121,
+    "untracked_total": 105,
+    "untracked_lane_artifacts": 24
+  },
+  "locks": {
+    "lane_lock": "absent (.hermes/locks/lane.lock Test-Path = False)",
+    "session_lock": "top entry released 2026-12-08 07:15 (Kimi Work manual session); no newer active holder",
+    "deleted_by_this_round": false
+  },
+  "recovery_plans": [
+    {"object": "DSH rounds off the results bus (P0 recurrence)", "action": "modify_payload", "evidence": "python scripts/lane-preflight.py --lane ZP-k3-review ; python scripts/lane-git-commit.py ; tail -1 .hermes/logs/lane-runs.jsonl", "retry": "next DSH round 2026-12-12 18:17 (daily)"},
+    {"object": "lane-status / watchdog trigger leg still Windows-only", "action": "modify_payload", "evidence": "node scripts/lane-status.mjs --days=3 --no-sched ; Get-ScheduledTask -TaskName 'ZP-*' (non-elevated -> no rows)", "retry": "before 2026-12-13 12:05"},
+    {"object": "k3 2026-12-12 delivered +2h16m12s (host catch-up)", "action": "request_human", "evidence": "DSH schedule_list last_delivery for schedule-a06b8b25 ; .hermes/logs/2026-12-12-ZP-k3-review.md mtime", "retry": "monitor 2026-12-13 12:05"},
+    {"object": "push debt (1 commit + 24 untracked artifacts)", "action": "retry", "evidence": "git rev-list --left-right --count origin/main...HEAD ; git status --porcelain", "retry": "next push window (>=10min, §0.25.11)"},
+    {"object": "paper-bags 8 x '100' + ALLOWED_PATHS 3 files", "action": "request_human", "evidence": "git grep -n '100 個起' -- src/ ; Select-String scripts/lane-git-commit.py -Pattern CategoryIndustries", "retry": "after whitelist patch"}
+  ]
+}

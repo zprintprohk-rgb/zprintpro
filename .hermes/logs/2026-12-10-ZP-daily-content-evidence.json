@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "lane": "ZP-daily-content",
+  "run_date": "2026-12-10",
+  "generated_at": "2026-12-10T18:40:00+08:00",
+  "verdict": "NO_OP",
+  "run_surface": {
+    "natural_trigger": false,
+    "scheduler_state_source": ".hermes/logs/lane-status.json @ 2026-12-09T12:22:33Z (ZP-daily-content State=Disabled, Next 2026-12-10 18:17)",
+    "cron_log_last_run": ".hermes/logs/cron-ZP-daily-content.log last 'run end 2026/12/09 18:21:41 exit=0'",
+    "lane_runs_has_2026_12_10_row": false,
+    "lane_lock_present": false,
+    "run_context_generated_at": "2026-12-09 18:17:10",
+    "run_context_stale": true,
+    "src_status_porcelain_count": 0,
+    "staged_deletions": 0,
+    "head": "076fe37f",
+    "mode": "reminder_session_no_host_wrapper"
+  },
+  "gsc_query_page": {
+    "requested_window": {"start": "2026-11-12", "end": "2026-12-09", "days": 28},
+    "status": "OK",
+    "rows": 2816,
+    "distinct_queries": 2147,
+    "distinct_pages": 343,
+    "clicks": 65,
+    "impressions": 20316,
+    "csv_sha256": "c92a7b8fe7d5e2ad7d23b4d73bfe59bc72787fedcbbeff7eb8fae5cd6912b909",
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "verdicts": {"BLOG_SWALLOWS": 12, "INTENDED_HOLDS": 19, "SPLIT": 5, "INTENDED_ABSENT": 3, "NO_DATA": 13},
+    "prior_available_reading": {"date": "2026-12-09", "window": "2026-11-11..2026-12-08", "rows": 2844, "clicks": 69, "impressions": 21020, "comparable": false}
+  },
+  "gsc_excel": {
+    "batch": "GSC数据/*2026-12-06.xlsx",
+    "files": 21,
+    "exported_at": "2026-12-06T14:22:59+08:00",
+    "age_hours_at_run": 100.2,
+    "freshness_gate_hours": 72,
+    "gate": "BREACHED",
+    "windows": {
+      "24h": {"clicks": 16, "impressions": 1211, "ctr": 0.013212, "weighted_position": 22.6448, "date_range": "2026-12-05T12:00:00..2026-12-06T11:00:00"},
+      "7d": {"clicks": 135, "impressions": 9740, "ctr": 0.01386, "weighted_position": 19.8065, "date_range": "2026-11-28..2026-12-04"},
+      "28d": {"clicks": 542, "impressions": 36379, "ctr": 0.014899, "weighted_position": 19.5437, "date_range": "2026-11-07..2026-12-04"}
+    },
+    "markets_28d": {
+      "HK": {"clicks": 406, "impressions": 18889},
+      "US": {"clicks": 24, "impressions": 6144},
+      "JP": {"clicks": 41, "impressions": 4807},
+      "sum_clicks": 471,
+      "sum_impressions": 29840,
+      "summary_minus_markets_clicks": 71,
+      "summary_minus_markets_impressions": 6539,
+      "conclusion": "三站点汇总是全站口径；香港+美国+日本三市场之和小于汇总，差额为未拆分市场，不得把三市场之和当全站总量"
+    },
+    "method_a": "图表 sheet 逐日行求和（KPI 权威）",
+    "method_b": "查询数/网页 sheet 求和（样本口径，逐档均低于 chart：只含可导出/去匿名化后的行，不可当总量）",
+    "dual_method_result": "24h/7d/28d 三窗 chart 求和与既有 gsc-2026-12-08-recount.json 逐位一致（16/1211, 135/9740, 542/36379），CTR 与加权位次独立重算一致",
+    "recount_file": ".hermes/logs/gsc-2026-12-10-recount.json"
+  },
+  "money_word_layers": {
+    "source_csv": "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+    "noise_floor": "28d impressions >= 10",
+    "bands": {
+      "G1": {"queries": 54, "clicks": 29, "impressions": 1197, "zero_click": 43},
+      "G2": {"queries": 40, "clicks": 1, "impressions": 1557, "zero_click": 39},
+      "G3": {"queries": 75, "clicks": 1, "impressions": 2540, "zero_click": 74},
+      "G4": {"queries": 138, "clicks": 2, "impressions": 4615, "zero_click": 137}
+    },
+    "g1_zero_click_top": [
+      {"query": "flash collect alipay", "page": "/en/payment-methods/", "impressions": 53, "position": 7.83},
+      {"query": "ラベル 印刷 小ロット", "page": "/ja/product/small-batch-stickers/", "impressions": 52, "position": 8.12},
+      {"query": "包裝食品 裡印", "page": "/zh-hk/blog/food-packaging-printing-guide/", "impressions": 51, "position": 2.8},
+      {"query": "a1海報", "page": "/zh-hk/product/a1-posters/", "impressions": 35, "position": 1.0},
+      {"query": "small batch stickers", "page": "/en/product/small-batch-stickers/", "impressions": 34, "position": 9.56},
+      {"query": "大信封", "page": "/zh-hk/product/large-envelopes/", "impressions": 33, "position": 4.85},
+      {"query": "a2 印刷 即日", "page": "/zh-hk/", "impressions": 31, "position": 5.81},
+      {"query": "證書紙", "page": "/zh-hk/blog/certificate-printing-guide/", "impressions": 30, "position": 6.57},
+      {"query": "邊度有紙袋買", "page": "/zh-hk/product/handle-bags/", "impressions": 30, "position": 4.97},
+      {"query": "食品パッケージ 製作", "page": "/ja/product/food-boxes/", "impressions": 29, "position": 5.21},
+      {"query": "即日印刷", "page": "/zh-hk/blog/rush-printing-hk-guide/", "impressions": 28, "position": 9.82}
+    ],
+    "file": ".hermes/logs/2026-12-10-money-word-layers.json"
+  },
+  "task_selection": {
+    "ready_candidates": [
+      {
+        "task_id": "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+        "score": 92,
+        "decision": "ALREADY_DONE",
+        "evidence": "progress: executed locally 2026-11-26 commit 5ea2477c (8 src files, 59+/51-); k3 2026-12-08 §3.4 main body PASS; residual /en/category/stickers/ SC-05/SC-06 not in the card's 7-file write_scope"
+      },
+      {
+        "task_id": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+        "score": 88,
+        "decision": "ALREADY_DONE_FOR_BATCH2_PAGE1",
+        "evidence": "live https://zprintpro.com/zh-hk/product/food-boxes/ 200: first screen already carries the approved direct-answer block (100個起 / HK$2.5起/個 / 食品級 / 3-5天), and the body carries the same 直答 paragraph; pages 3/8/9/10 remain gated on PRICE-TRUTH-GAPS (WAITING_K3)"
+      },
+      {
+        "task_id": "FIX-20261126-DOUJIN-SEMANTIC-FIX",
+        "score": 90,
+        "decision": "STOP_IF_RESIDUAL",
+        "evidence": "①-class strings already closed in src (5本加急/5部急行/急行2-3日/Rush 2-3 days in doujin context = 0 hits; ja PDP bullets already Japanese; blog-data B10-B13 gone; ja sku body already order-start-price conditional). Remaining ¥7,500 violations need either price truth (products.ts:6713 shared price_range; K3 10-30 #5 + PRICE-TRUTH-GAPS excluded by card ②) or non-whitelisted files (DoujinSKU.tsx:65 '¥7500〜/部〜', comiket-c109/page.tsx:61 '単価は ¥7,500 から'); seo.ts:535/538 is a title-freeze surface."
+      }
+    ],
+    "selected_task": null,
+    "reason": "no READY task had (a) an open, un-delivered defect, (b) complete write_scope inside host ALLOWED_PATHS, and (c) no unresolved truth freeze"
+  },
+  "whitelist_gaps": [
+    "src/components/category/CategoryIndustries.tsx",
+    "src/components/CategoryPillarContent.tsx",
+    "src/components/quote/QuoteCalculator.tsx",
+    "src/components/japan/DoujinSKU.tsx",
+    "src/app/[locale]/comiket-c109/page.tsx"
+  ],
+  "blog_cards_written": 0,
+  "blog_card_reason": "no new transaction-page gap; existing WAITING_K3 card CONTENT-20261126-DEEP-BLOG-QUEUE-QPAGE covers the deep-blog cluster; daily lane must not write blog",
+  "learning": {
+    "ledger_updated": "update_log_only",
+    "experiments_touched": 0,
+    "learning_candidates_appended": 0,
+    "reason": "no production_deploy / online_verify in this run (contract §7.4.1 / §8.7)"
+  },
+  "delivered_files": [
+    "docs/assets/2026-12-10/gsc-query-page-28d.csv",
+    "docs/assets/2026-12-10/gsc-query-page-manifest.json",
+    "docs/assets/2026-12-10/slot-audit-28d.json",
+    "docs/assets/2026-12-10/slot-audit-digest.md",
+    "docs/assets/2026-12-10/ga4-organic-landing-28d.csv",
+    ".hermes/logs/gsc-2026-12-10-recount.json",
+    ".hermes/logs/2026-12-10-money-word-layers.json",
+    ".hermes/logs/2026-12-10-ZP-daily-content.md",
+    ".hermes/logs/flywheel-learning-ledger.json"
+  ],
+  "src_changes": [],
+  "no_visible_query_row_not_zero": ["書籍印刷", "宣傳單張", "custom packaging*", "同人誌印刷(ja intended row)"]
+}

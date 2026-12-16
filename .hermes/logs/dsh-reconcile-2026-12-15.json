@@ -1,0 +1,69 @@
+{
+  "action": "reconcile",
+  "day": "2026-12-15",
+  "generated_at": "2026-12-15T18:10:45+08:00",
+  "dsh_store": {
+    "status": "OK",
+    "file": "C:\\Users\\Administrator\\.dsh\\storages\\schedule.json",
+    "active_lanes": 5
+  },
+  "windows_layer": "DISABLED_BY_DESIGN_SINCE_2026-12-09",
+  "lanes": {
+    "ZP-daily-content": {
+      "dsh_status": "active",
+      "dsh_delivered_today": false,
+      "dsh_delivered_at": "2026-12-14T10:17:00.101Z",
+      "dsh_delay_minutes": 0,
+      "bus_rows_today": 0,
+      "report": null,
+      "report_error": "missing exact same-day lane report: .hermes/logs/2026-12-15-ZP-daily-content.md | .hermes/logs/2026-12-15-daily-content.md",
+      "reconciled_state": "NOT_DELIVERED_TODAY"
+    },
+    "ZP-weekly-meta": {
+      "dsh_status": "active",
+      "dsh_delivered_today": false,
+      "dsh_delivered_at": "2026-12-11T11:23:00.606Z",
+      "dsh_delay_minutes": 0,
+      "bus_rows_today": 0,
+      "report": null,
+      "report_error": "missing exact same-day lane report: .hermes/logs/2026-12-15-ZP-weekly-meta.md | .hermes/logs/2026-12-15-weekly-meta.md",
+      "reconciled_state": "NOT_DELIVERED_TODAY"
+    },
+    "ZP-blog-deepfix": {
+      "dsh_status": "active",
+      "dsh_delivered_today": false,
+      "dsh_delivered_at": "2026-12-12T12:17:00.291Z",
+      "dsh_delay_minutes": 0,
+      "bus_rows_today": 0,
+      "report": null,
+      "report_error": "missing exact same-day lane report: .hermes/logs/2026-12-15-ZP-blog-deepfix.md | .hermes/logs/2026-12-15-blog-deepfix.md",
+      "reconciled_state": "NOT_DELIVERED_TODAY"
+    },
+    "ZP-k3-review": {
+      "dsh_status": "active",
+      "dsh_delivered_today": true,
+      "dsh_delivered_at": "2026-12-15T04:05:00.390Z",
+      "dsh_delay_minutes": 0,
+      "bus_rows_today": 1,
+      "report": ".hermes/logs/2026-12-15-ZP-k3-review.md",
+      "report_error": null,
+      "reconciled_state": "PARTIAL"
+    },
+    "ZP-cron-watchdog": {
+      "dsh_status": "active",
+      "dsh_delivered_today": true,
+      "dsh_delivered_at": "2026-12-15T10:07:00.185Z",
+      "dsh_delay_minutes": 0,
+      "bus_rows_today": 1,
+      "report": ".hermes/logs/2026-12-15-ZP-cron-watchdog.md",
+      "report_error": null,
+      "reconciled_state": "PARTIAL"
+    }
+  },
+  "summary": {
+    "lanes": 5,
+    "with_bus_row": 2,
+    "bus_partial": 0,
+    "delivered_no_report": 0
+  }
+}

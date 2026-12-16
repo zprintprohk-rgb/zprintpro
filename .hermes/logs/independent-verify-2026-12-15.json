@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-15",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-15T12:05+08:00",
+ "run_mode": "DSH lane-bus start OK; finish pending",
+ "lane_bus": {
+  "start": {
+   "exit": 0,
+   "preflight_exit": 0,
+   "lock_pid": 22236,
+   "run_context": "2026-12-15 12:05:04",
+   "key": "a1b5507a8a61053f",
+   "trigger_layer": "DSH"
+  },
+  "finish": "PENDING (to run after report)"
+ },
+ "d2_paper_bags": {
+  "k3_decision": "CLOSED 2026-12-14 (Q22 valid); commits 0c1afbc8 / dd21ab0a",
+  "live_12_15": {
+   "zh_100": 0,
+   "en_100pcs": 1,
+   "ja_100mai": 0,
+   "ja_100ko": 0,
+   "zh_10": 6
+  },
+  "verdict": "execution residual: en 1 x 100 pcs not cleared"
+ },
+ "daily_12_14": {
+  "bus_row": "ZP-daily-content-20261214T193052-22704",
+  "trigger": "dsh",
+  "source": "dsh-lane-bus.py",
+  "verdict": "PARTIAL",
+  "bus_start": "19:26",
+  "bus_finish": "19:30",
+  "report": ".hermes/logs/2026-12-14-ZP-daily-content.md",
+  "first_dsh_bus_row": true
+ },
+ "k3_12_14_untracked": [
+  ".hermes/logs/2026-12-14-ZP-k3-review.md",
+  ".hermes/logs/independent-verify-2026-12-14.json"
+ ],
+ "gsc_12_14": {
+  "status": "OK",
+  "window": "2026-11-16..2026-12-13",
+  "property": {
+   "rows": 27,
+   "clicks": 524,
+   "impressions": 38414,
+   "ctr_pct": 1.3641,
+   "position": 20.8905
+  },
+  "page": {
+   "rows": 597,
+   "clicks": 530,
+   "impressions": 43077,
+   "ctr_pct": 1.2304,
+   "position": 21.7065
+  },
+  "query_page": {
+   "rows": 3020,
+   "clicks": 70,
+   "impressions": 22028,
+   "ctr_pct": 0.3178,
+   "position": 32.0504
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "closures": {
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "ja_product_name_hits": 0,
+  "old_phone_visible": 0,
+  "d2_k3_decision": true
+ },
+ "residuals": {
+  "paper_bags_en_100pcs": 1,
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live"
+ },
+ "blockers": [
+  "B1 D2 execution residual: en paper-bags 1 x 100 pcs (zh/ja 0).",
+  "B2 12-14 k3 report + independent JSON untracked; 12-14 k3 had no bus row.",
+  "B3 12-15 k3 lane-bus finish pending.",
+  "B4 no 2026-12-15 GSC bundle; latest is 12-14.",
+  "B5 D1 posters multi-price and D3 ja unsourced/24h title pending K3; D2 decision closed."
+ ],
+ "next_tasks": [
+  "daily-20261216-paper-bags-en-1",
+  "host-20261216-commit-1214-k3-and-verify-finish",
+  "k3-20261216-decide-d1-d3"
+ ],
+ "ledger_write": false
+}
