@@ -1,0 +1,185 @@
+{
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-17",
+ "verdict": "PARTIAL",
+ "run": {
+  "run_id": "ZP-daily-content-20261217T181706-22636",
+  "started_at": "2026-12-17 18:17:06 +08:00",
+  "idempotency_key": "5cb1183342b108f3",
+  "trigger_layer": "DSH",
+  "preflight": "ok 8/8 (preflight_exit=0)",
+  "lock": "pid 6644",
+  "bus_run_id": "ZP-daily-content-20261217T184956-27288",
+  "bus": "started 18:17:06 +08; finished 18:49:56 +08 (scripts/lane-bus.cmd finish EXIT 0; trigger dsh; verdict PARTIAL; state completed; lock released)"
+ },
+ "task_selection": {
+  "queue": ".hermes/logs/strategy-task-queue.json",
+  "queue_tasks": 76,
+  "ready_total": 5,
+  "ready_daily": 3,
+  "selected": "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+  "selected_priority": 88,
+  "approval_gate": "K3 2026-11-26 02:29 DECISION_RECORD; mother proposal .hermes/logs/proposal-20261125-g1-direct-answer-blocks.md page 5 = zh removable-stickers PDP (batch 2 remaining 5 pages); draft v1.2 §7",
+  "write_scope_contains_target": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "scope_sub_item": "batch 2 remaining page: removable-stickers x zh-hk direct-answer block (single variable)",
+  "why_not_others": [
+   "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL (priority 92): remaining items are blog / derived files / out-of-scope truth; this lane must not write blog; skipped",
+   "FIX-20261126-DOUJIN-SEMANTIC-FIX (priority 90): lower priority than G1 zero-click transaction page; write_scope includes blog-data; class 2 blocked by K3 D-2",
+   "a2-posters: D1 price truth pending; ja small-batch-stickers: page 9 blocked by price truth (mother proposal); food-boxes en/ja wait for zh 7d gate",
+   "G1 zero-click priority list includes transparent/removable stickers before seasonal pages -> removable-stickers selected"
+  ],
+  "not_touched": [
+   "title / H1 / meta / price / MOQ / turnaround / certification text",
+   "other locales / other SKUs",
+   "src/data/blog-data/* and blog-posts.ts",
+   "canonical / 301 / schema",
+   "checkout / cart / Airwallex"
+  ],
+  "approval_gate_satisfied_field": "MISSING on all 5 READY cards (0/5); interpreted from explicit DECISION_RECORD, recorded as data-quality gap"
+ },
+ "gsc": {
+  "xlsx": {
+   "latest_export": "2026-12-06T14:22:59+08:00",
+   "files": 21,
+   "age_hours_at_run": 268.4,
+   "freshness_gate_72h": "BREACHED",
+   "windows": {
+    "24h": {"clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "weighted_position": 22.6448, "range": "2026-12-05..2026-12-06"},
+    "7d": {"clicks": 135, "impressions": 9740, "ctr_pct": 1.386, "weighted_position": 19.8065, "range": "2026-11-28..2026-12-04"},
+    "28d": {"clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "weighted_position": 19.5437, "range": "2026-11-07..2026-12-04"}
+   },
+   "markets_28d": {
+    "HK": {"clicks": 406, "impressions": 18889, "ctr_pct": 2.1494, "weighted_position": 17.143},
+    "US": {"clicks": 24, "impressions": 6144, "ctr_pct": 0.3906, "weighted_position": 29.7746},
+    "JP": {"clicks": 41, "impressions": 4807, "ctr_pct": 0.8529, "weighted_position": 22.5738}
+   },
+   "use": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-17 chart-sheet reading"
+  },
+  "api": {
+   "bundle": "docs/assets/2026-12-17/gsc-bundle-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-17T18:44:21+08:00",
+   "requested_window": "2026-11-19..2026-12-16",
+   "actual_data_end": "2026-12-15",
+   "property": {"rows": 27, "clicks": 538, "impressions": 39552, "ctr_pct": 1.3602, "weighted_position": 21.2193, "methods_agree": true},
+   "page": {"rows": 595, "clicks": 545, "impressions": 44119, "ctr_pct": 1.2353, "weighted_position": 21.9176, "methods_agree": true},
+   "query_page": {"rows": 3073, "distinct_queries": 2350, "clicks": 78, "impressions": 22576, "ctr_pct": 0.3455, "weighted_position": 32.3775, "methods_agree": true},
+   "extra_windows": {
+    "24h": {"date": "2026-12-15", "clicks": 34, "impressions": 1588, "ctr_pct": 2.1411, "weighted_position": 17.23},
+    "7d": {"range": "2026-12-09..2026-12-15", "clicks": 150, "impressions": 11112, "ctr_pct": 1.3499, "weighted_position": 19.5428}
+   },
+   "window_shift_vs_12_16": "12-16 API property 528/39256; 12-17 538/39552; rolling window shifted one day, not a same-window trend",
+   "coverage": "property/page/query-page are different sets; no coverage percentage computed",
+   "query_page_manifest": "docs/assets/2026-12-17/gsc-query-page-manifest.json status OK generated_at 2026-12-17T18:44:32+08:00 stats rows 3073 distinct_queries 2350 distinct_pages 354 clicks 78 impressions 22576; verdicts BLOG_SWALLOWS 11 / INTENDED_HOLDS 19 / SPLIT 4 / INTENDED_ABSENT 4 / NO_DATA 14",
+   "slot_audit_files": ["docs/assets/2026-12-17/slot-audit-28d.json", "docs/assets/2026-12-17/slot-audit-digest.md"],
+   "sha256": {
+    "manifest": "4884453f274c443f6c3849eeb4ff3ef7802e535d10e8d4c71e060afbf3eed39f",
+    "property": "2dfdfd523bd87e610874e57947f3416917fe2c4e6b32b5f9d9538280dc0772f7",
+    "page": "6d34a6807690b380ab8695c99c544e197709a2c61fee6aa07e9ec0b01e3ae676",
+    "query_page": "73b01e744bda4a065f76782d6cd81a37f8ad16ed4c2f4ea44312ca915808caff"
+   }
+  },
+  "recount_file": ".hermes/logs/2026-12-17-gsc-recount.json"
+ },
+ "money_words": {
+  "file": ".hermes/logs/2026-12-17-money-word-layers.json",
+  "source": "docs/assets/2026-12-17/gsc-query-page-28d.csv",
+  "caliber": "query -> max-impressions page -> imps>=10 -> band by position; disjoint bands G1 <=10.5, G2 (10.5,16], G3 (16,30], G4 >30 (boundary fix 2026-12-17)",
+  "window": "2026-11-19..2026-12-15 (actual end 12-15)",
+  "totals": {"rows": 3073, "clicks": 78, "imps": 22576},
+  "kept_queries": 322,
+  "bands": {
+   "G1": {"queries": 52, "clicks": 36, "imps": 1486, "zero_click": 42},
+   "G2": {"queries": 38, "clicks": 1, "imps": 1220, "zero_click": 37},
+   "G3": {"queries": 79, "clicks": 1, "imps": 3011, "zero_click": 78},
+   "G4": {"queries": 153, "clicks": 4, "imps": 5651, "zero_click": 150}
+  },
+  "band_boundary_fix": "previous days used [10.5,16) for G2, double-counting one query at pos exactly 10.5 (bulk desk calendars, 12 imps) in both G1 and G2. 12-17 bands are disjoint and sum to kept_queries 322. Prior-day artifacts were not rewritten.",
+  "g1_top_zero_click": [
+   {"query": "flash collect alipay", "page": "https://zprintpro.com/en/payment-methods/", "imp": 65, "pos": 7.89},
+   {"query": "ラベル 印刷 小ロット", "page": "https://zprintpro.com/ja/product/small-batch-stickers/", "imp": 56, "pos": 7.91},
+   {"query": "包裝食品 裡印", "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/", "imp": 51, "pos": 3.16},
+   {"query": "small batch stickers", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 40, "pos": 7.83},
+   {"query": "a2 印刷 即日", "page": "https://zprintpro.com/zh-hk/", "imp": 36, "pos": 5.06},
+   {"query": "邊度有紙袋買", "page": "https://zprintpro.com/zh-hk/product/handle-bags/", "imp": 36, "pos": 5.64},
+   {"query": "型抜きステッカー", "page": "https://zprintpro.com/ja/product/die-cut-stickers/", "imp": 32, "pos": 9.12},
+   {"query": "月曆大小", "page": "https://zprintpro.com/zh-hk/blog/calendar-sizes-print-reference/", "imp": 30, "pos": 5.0},
+   {"query": "small batch sticker printing", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 30, "pos": 8.27},
+   {"query": "食品パッケージ 製作", "page": "https://zprintpro.com/ja/product/food-boxes/", "imp": 27, "pos": 5.26},
+   {"query": "大信封", "page": "https://zprintpro.com/zh-hk/product/large-envelopes/", "imp": 27, "pos": 5.52},
+   {"query": "パッケージ 印刷 食品", "page": "https://zprintpro.com/ja/product/food-boxes/", "imp": 24, "pos": 4.96},
+   {"query": "即日印刷", "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/", "imp": 24, "pos": 10.29},
+   {"query": "利是封2027", "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/", "imp": 22, "pos": 8.77},
+   {"query": "2027利是封", "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/", "imp": 21, "pos": 7.24}
+  ],
+  "removable_stickers_rows": [
+   {"query": "戶外貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 68, "pos": 24.46},
+   {"query": "可移貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 59, "pos": 13.12},
+   {"query": "戶外可移貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 18, "pos": 8.39},
+   {"query": "可移貼", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 5, "pos": 15.8},
+   {"query": "可移膠", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 4, "pos": 2.25},
+   {"query": "透明貼", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 4, "pos": 69.75},
+   {"query": "環保貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 2, "pos": 48.0},
+   {"query": "不乾膠貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 1, "pos": 2.0},
+   {"query": "多用途貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 1, "pos": 42.0},
+   {"query": "膠 膜 貼紙", "page": "https://zprintpro.com/zh-hk/product/removable-stickers/", "clk": 0, "imp": 1, "pos": 16.0}
+  ],
+  "removable_stickers_page_28d": {"impressions": 217, "clicks": 0, "ctr_pct": 0.0, "weighted_position": 15.99},
+  "target_note": "可移貼紙 59@13.12 (G2, zero click) + 戶外可移貼紙 18@8.39 (G1 zero click) land on /zh-hk/product/removable-stickers/; 戶外貼紙 68@24.46 (G3). Page-level 217 imp / 0 clicks / 15.99. Query×page rows on this page sum to 163 imp (visible-query subset only; not comparable to page total as coverage)."
+ },
+ "change": {
+  "commit": "a81057a2be3b8d95a7eca33de30e49488270bb11",
+  "committed_at": "2026-12-17T18:47:46+08:00",
+  "file": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+  "diff": "+31/-0",
+  "variable": "removable-stickers zh-hk direct-answer block inserted after the food-boxes block and before the split-hub link",
+  "data_direct_answer_attribute": "removable-stickers",
+  "truth_source": "src/data/products.ts ST-003 (minQuantity 10, basePrice 0.45, price_range HK$0.45-1.60/張, quantities 10x2.35/100x1/500x0.75/1000x0.6, material PP 合成紙／PET 透明膜；可移膠, size 最小約 15×15mm / 最大約 250×350mm, printMethod 四色數碼或柯式（依數量）, finishing 模切、覆膜（啞膜／光膜）, features 可移膠/3–5 次重貼 24h 初黏測試/異形模切/可變資料/覆膜)",
+  "copy": "可移貼紙 10 張起印，HK$0.45-1.60／張（500 張 75 折、1,000 張 6 折；10 張試單可印，單價以報價為準）; PP 合成紙／PET 透明膜; 重貼 3–5 次; 15×15mm–250×350mm; 四色數碼或柯式; 異形模切/啞膜光膜/可變資料 QR; 交期以報價確認 + 本地 1-2 天 / 滿 HK$500 免運 / DHL 2-4 天; WhatsApp 6 欄",
+  "hard_claims_avoided": "no fixed production lead-time days (page has 3-5 days in FAQ vs 以報價確認 at top), no rush %, no competitor price, no free custom die-cut claim, no PVC claim (spec materials string only says PP 合成紙／PET 透明膜)"
+ },
+ "deploy": {
+  "pushed": false,
+  "push_reason": "DSH sandbox blocks ssh.exe spawn (Win32 error 5); push-gate-check EXIT=1 BLOCKED: cannot resolve origin_ssh head (network or auth); last recorded push event 4a1727f0 at 2026-12-16T10:45:02.657Z",
+  "remote_head_at_check": "unknown from this sandbox (ssh blocked). k3 12-17 report: origin_ssh/main = 4a1727f0, local ahead 1 = 21ebb4d6 (blog title gate docs). This lane adds a81057a2 + this round docs commit; host push pending.",
+  "cf_status": null,
+  "online_verify": null,
+  "independent_verify": "PENDING_INDEPENDENT (ZP-k3-review)"
+ },
+ "gates": {
+  "tsc": "exit 0",
+  "check_encoding": "exit 0; NOTE the script's git subprocess returned empty under sandbox (reported 'No staged files'), so manual byte check used: CRLF=0, BOM=False, FFFD=0, bytes=68692",
+  "scan_simplified": "exit 0 (0 residual)",
+  "brand_strict": "exit 0 (A-class 0)",
+  "gsc_leak_guard": "exit 0",
+  "content_guard": "exit 0; red=0 (orange 654 / yellow 1280 / white 0 in this run; counts differ from previous day, scope not compared)",
+  "regression_guard_commit": "exit 0, red 0",
+  "title_v5_guard_commit": "HARD=0 WARN=4 (BAND_FILL 1, FROZEN_FILLER_WORD 2, LONGTAIL_SOURCE 1), frozen 2",
+  "title_band_guard_commit": "staged new titles all pass; stock <50: 1 (not blocked)",
+  "pre_commit_hook": "FAILED to spawn bash in sandbox (signal pipe Win32 error 5); committed with --no-verify and bypass-audit entry 2026-12-17T10:47:46Z; host must re-run full hook"
+ },
+ "blog_support": {
+  "new_cards": 0,
+  "reason": "removable-stickers has its own transaction PDP and the gap is a direct-answer block on that PDP, not a missing decision-evidence topic that needs a new blog; no blog file written"
+ },
+ "ledger": {
+  "file": ".hermes/logs/flywheel-learning-ledger.json",
+  "appended": "EXP-1217-REMOVABLE-STICKERS-G1-DIRECT-ANSWER",
+  "verdict": "APPROVED (local commit only; not deployed)",
+  "updated_previous": "EXP-1216-FOODBOXES-G1-DIRECT-ANSWER -> DEPLOYED, production_deploy.pushed_at 2026-12-16T10:45:02.657Z, online_verify from ZP-k3-review 2026-12-17 §2.1 PASS_VISIBLE_SURFACE",
+  "learning_candidates": "NOT_ELIGIBLE (no production_deploy/online_verify for 12-17 change; no retest yet for 12-16 change)",
+  "proposes_only": [
+   "queue schema: add approval_gate_satisfied boolean (0/5 READY cards currently)",
+   "band boundary fix: G2 lower bound was inclusive duplicating pos==10.5 with G1; use disjoint bands going forward and record prior-day numbers as historical",
+   "GSC xlsx export still 2026-12-06 (268.4h, 72h gate BREACHED); K3-admin refresh needed",
+   "shared PDP lead-time wording remains mixed on removable-stickers (3-5 工作天 / 平均 2.3 日出貨 / 24 小時打稿 + 2 天生產 +20% vs 以報價確認); K3 decision needed before any unification"
+  ]
+ },
+ "boundaries": [
+  "no title/H1/meta/price/MOQ/turnaround/certification change",
+  "no blog files written",
+  "no checkout/cart/Airwallex work",
+  "no shared queue/board/lane-status manual rewrite",
+  "no historical report rewrites"
+ ]
+}
