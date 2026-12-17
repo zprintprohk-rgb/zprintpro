@@ -1,0 +1,112 @@
+{
+  "experiment": "EXP-1212-DESIGN-FILE-ZH",
+  "title": "zh-hk design-file-specs deep rewrite",
+  "locale": "zh-hk",
+  "deployed_date": "2026-12-12",
+  "d7": "2026-12-19",
+  "d7_reached": false,
+  "window_days_at_data_end": 3,
+  "data_end": "2026-12-15",
+  "comparison_mode": "ROLLING_28D_BUNDLES",
+  "window_note": "two 28-day bundles overlap by ~26 days; impressions delta reflects the window shift, not only the change. Position deltas are the usable descriptive signal until a disjoint pre/post pair is pulled.",
+  "pre_post_recipe": [
+    "python scripts/fetch_gsc_data.py --days 28 --end 2026-12-11 --dimensions query,page --out .hermes/tmp/pre-EXP-1212-DESIGN-FILE-ZH.csv",
+    "python scripts/fetch_gsc_data.py --days <post_days> --end <data_end> --dimensions query,page --out .hermes/tmp/post-EXP-1212-DESIGN-FILE-ZH.csv",
+    "python scripts/same-query-same-page-cohort.py --experiment EXP-1212-DESIGN-FILE-ZH --baseline .hermes/tmp/pre-EXP-1212-DESIGN-FILE-ZH.csv --current .hermes/tmp/post-EXP-1212-DESIGN-FILE-ZH.csv --data-end <data_end>"
+  ],
+  "multi_variable_batch": true,
+  "confounders": [
+    "snippet (meta description) and body changed simultaneously -> single-variable claim impossible",
+    "en / ja same slug still the old draft (do not mix locales)"
+  ],
+  "cohort_pairs": 4,
+  "expected_cohort_pairs": null,
+  "cohort_matches_expected": true,
+  "lost_pairs": 0,
+  "added_pairs": 2,
+  "base_agg": {
+    "pairs": 4,
+    "clicks": 0.0,
+    "impressions": 18.0,
+    "ctr_pct": 0.0,
+    "weighted_position": 16.3361
+  },
+  "cur_agg": {
+    "pairs": 4,
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "ctr_pct": 0.0,
+    "weighted_position": 16.145
+  },
+  "methods_method_a": {
+    "pairs": 4,
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "ctr_pct": 0.0,
+    "weighted_position": 16.145
+  },
+  "methods_method_b": {
+    "queries": 4,
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "weighted_position": 16.145
+  },
+  "methods_agree": true,
+  "direction_counts": {
+    "improved": 0,
+    "degraded": 0,
+    "flat": 4
+  },
+  "decision": "MEASURE",
+  "requires_k3_signoff": true,
+  "reason": "pre-D7 window: data end 2026-12-15 vs D7 2026-12-19 (3d after deploy); no decision-grade direction before D7",
+  "pairs": [
+    {
+      "query": "printing specs",
+      "page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+      "impressions_base": 1.0,
+      "impressions_cur": 1.0,
+      "impressions_delta": 0.0,
+      "position_base": 7.0,
+      "position_cur": 7.0,
+      "position_delta_negative_is_better": 0.0,
+      "tag": "FLAT"
+    },
+    {
+      "query": "出血 設定",
+      "page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+      "impressions_base": 1.0,
+      "impressions_cur": 1.0,
+      "impressions_delta": 0.0,
+      "position_base": 11.0,
+      "position_cur": 11.0,
+      "position_delta_negative_is_better": 0.0,
+      "tag": "FLAT"
+    },
+    {
+      "query": "出血設定",
+      "page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+      "impressions_base": 15.0,
+      "impressions_cur": 11.0,
+      "impressions_delta": -4.0,
+      "position_base": 18.27,
+      "position_cur": 18.73,
+      "position_delta_negative_is_better": 0.46,
+      "tag": "FLAT"
+    },
+    {
+      "query": "印刷文件",
+      "page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+      "impressions_base": 1.0,
+      "impressions_cur": 1.0,
+      "impressions_delta": 0.0,
+      "position_base": 2.0,
+      "position_cur": 2.0,
+      "position_delta_negative_is_better": 0.0,
+      "tag": "FLAT"
+    }
+  ],
+  "scope": "SAME_QUERY_SAME_PAGE_ONLY_NOT_CAUSAL",
+  "baseline_file": "docs\\assets\\2026-12-12\\gsc-query-page-28d.csv",
+  "current_file": "docs\\assets\\2026-12-17\\gsc-query-page-28d.csv"
+}

@@ -126,7 +126,8 @@ def data_end_from_bundle(current: Path) -> str | None:
         return None
 
 
-def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date, d7: date) -> dict:
+def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date, d7: date,
+                   pre_days: int | None = None) -> dict:
     pats = exp["page_patterns"]
     def keep(kv):
         _q, page = kv[0]
@@ -174,6 +175,25 @@ def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date,
     multi_variable = len(exp.get("variables_changed") or []) >= 2 or len(exp.get("confounders") or []) >= 2
     lost_ratio = len(lost) / max(1, len(base_sel))
 
+    # 2026-12-17 修复（D7 实测发现）: pre 28d vs post 8d 的「消失对」= 窗长差产物, 不是路由退化。
+    # 例: 12-17 D7 干净 pre/post -> lost 40/74 (54%) -> 假 FIX_SIGNAL, 把 23 改善/10 恶化 的方向读掉。
+    # 规则: 只有当 pre 与 post 窗长匹配 (<=20% 差) 时, lost_pairs 才能触发 FIX_SIGNAL;
+    #       不匹配时 lost 只作信息字段, 决策按方向逻辑走, 并在 reason 里明确标注不可靠。
+    post_days = window_days + 1  # inclusive: deploy day .. data_end
+    deploy_minus_one = date.fromordinal(date.fromisoformat(exp["deployed_date"]).toordinal() - 1).isoformat()
+    window_mismatch = pre_days is not None and abs(pre_days - post_days) > max(1, 0.2 * post_days)
+    # 2026-12-17 第二层修复: 即使窗长匹配, raw lost 计数仍被 1-impression 的噪声对主导
+    # (实测 matched 8d/8d: 21/48 消失, 其中 16 对 pre 只有 1 次展示; 展示加权消失质量仅 ~7%).
+    # 用两个抗噪指标判 FIX_SIGNAL: (a) 展示加权消失质量 >20%, (b) pre>=5 展示的显著对消失 >20%.
+    base_imp_total = sum(v["impressions"] for v in base_sel.values())
+    lost_imp_total = sum(base_sel[k]["impressions"] for k in lost)
+    lost_mass_ratio = (lost_imp_total / base_imp_total) if base_imp_total else 0.0
+    sig_base = [k for k, v in base_sel.items() if v["impressions"] >= 5]
+    sig_lost = [k for k in lost if base_sel[k]["impressions"] >= 5]
+    sig_lost_ratio = (len(sig_lost) / len(sig_base)) if sig_base else 0.0
+    routing_loss_signal = (lost_mass_ratio > 0.2) or (sig_lost_ratio > 0.2)
+    lost_unreliable = bool(window_mismatch and lost_ratio > 0.2)
+
     if not methods_agree:
         decision = "INVALID"
         reason = "two recount methods disagree; fix the parse before reading any direction"
@@ -181,9 +201,11 @@ def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date,
         decision = "MEASURE"
         reason = (f"pre-D7 window: data end {data_end} vs D7 {d7} ({window_days}d after deploy); "
                   f"no decision-grade direction before D7")
-    elif lost_ratio > 0.2:
+    elif routing_loss_signal and not window_mismatch:
         decision = "FIX_SIGNAL"
-        reason = f"{len(lost)} of {len(base_sel)} baseline pairs disappeared from the current file ({lost_ratio:.0%}); check routing/indexation before any direction claim"
+        reason = (f"routing-loss signal: impression-weighted lost mass {lost_mass_ratio:.0%} "
+                  f"({lost_imp_total:.0f}/{base_imp_total:.0f} imps), significant lost pairs {len(sig_lost)}/{len(sig_base)} "
+                  f"(baseline >=5 imps); check routing/indexation before any direction claim")
     elif improved > degraded * 1.5 and improved >= 3:
         decision = "HOLD"
         reason = (f"direction improving ({improved} improved / {degraded} degraded / {flat} flat over {len(cohort)} pairs, "
@@ -196,6 +218,15 @@ def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date,
         decision = "MEASURE"
         reason = f"mixed/flat ({improved} improved / {degraded} degraded / {flat} flat); no decision-grade direction yet"
 
+    if lost_unreliable:
+        reason += (f" | LOST_PAIRS_UNRELIABLE: {len(lost)}/{len(base_sel)} baseline pairs absent, but the baseline window "
+                   f"({pre_days}d) and the post window ({post_days}d) differ in length; absence of low-volume rows is "
+                   f"expected with a shorter post window -> NOT a FIX_SIGNAL. Re-fetch a matched-length pre window "
+                   f"(--days {post_days} --end {deploy_minus_one}) to test routing loss properly.")
+    elif lost_ratio > 0.2 and not routing_loss_signal:
+        reason += (f" | raw lost count {len(lost)}/{len(base_sel)} is mostly low-volume noise: lost mass "
+                   f"{lost_mass_ratio:.1%}, significant (>=5 imp) lost {len(sig_lost)}/{len(sig_base)} -> not a routing signal")
+
     return {
         "experiment": exp["id"],
         "title": exp["title"],
@@ -207,10 +238,30 @@ def run_experiment(exp: dict, base_pairs: dict, cur_pairs: dict, data_end: date,
         "data_end": data_end.isoformat(),
         # 2026-12-13: 两个 28d 档是**滚动窗**, 26/28 天重叠 -> 展示量增量被窗口位移污染。
         # D7 要判方向, 位次才是可用信号; 要判量, 必须另跑 pre/post 两段不重叠的窗。
-        "comparison_mode": "ROLLING_28D_BUNDLES",
+        "comparison_mode": ("PRE_POST_DISJOINT" if pre_days is not None else "ROLLING_28D_BUNDLES"),
         "window_note": ("two 28-day bundles overlap by ~26 days; impressions delta reflects the window shift, "
                         "not only the change. Position deltas are the usable descriptive signal until a "
                         "disjoint pre/post pair is pulled."),
+        "pre_days": pre_days,
+        "post_days": post_days,
+        "window_mismatch": window_mismatch,
+        "lost_pairs_ratio": round(lost_ratio, 4),
+        "lost_mass_ratio": round(lost_mass_ratio, 4),
+        "significant_lost_pairs": len(sig_lost),
+        "significant_base_pairs": len(sig_base),
+        "significant_lost_ratio": round(sig_lost_ratio, 4),
+        "routing_loss_signal": bool(routing_loss_signal),
+        "lost_pairs_unreliable_due_to_window_mismatch": lost_unreliable,
+        # 2026-12-17: matched-length recipe (pre window = same number of days as the post window, ending deploy-1).
+        "matched_window_recipe": [
+            f"python scripts/fetch_gsc_data.py --days {post_days} --end {deploy_minus_one} "
+            f"--dimensions query,page --out .hermes/tmp/pre{post_days}-{exp['id']}.csv",
+            f"python scripts/fetch_gsc_data.py --days {post_days} --end {data_end.isoformat()} --dimensions query,page "
+            f"--out .hermes/tmp/post{post_days}-{exp['id']}.csv",
+            f"python scripts/same-query-same-page-cohort.py --experiment {exp['id']} "
+            f"--baseline .hermes/tmp/pre{post_days}-{exp['id']}.csv --current .hermes/tmp/post{post_days}-{exp['id']}.csv "
+            f"--data-end {data_end.isoformat()} --pre-days {post_days}",
+        ],
         "pre_post_recipe": [
             f"python scripts/fetch_gsc_data.py --days 28 --end "
             f"{date.fromordinal(date.fromisoformat(exp['deployed_date']).toordinal() - 1).isoformat()} "
@@ -249,6 +300,16 @@ def selftest() -> int:
            "d7": "2026-12-08", "page_patterns": ["/zh-hk/category/posters/"],
            "variables_changed": ["x"], "confounders": []}
     res = run_experiment(exp, base, cur, date(2026, 12, 3), date(2026, 12, 8))
+    # --- 2026-12-17: window-length mismatch must not produce FIX_SIGNAL ---
+    page = "https://zprintpro.com/zh-hk/category/posters/"
+    b2, c2 = {}, {}
+    for i in range(4):
+        b2[(f"imp{i}", page)] = {"clicks": 0.0, "impressions": 4.0, "pos_im": 40.0, "position": 10.0}
+        c2[(f"imp{i}", page)] = {"clicks": 0.0, "impressions": 4.0, "pos_im": 20.0, "position": 5.0}
+    for i in range(8):
+        b2[(f"lost{i}", page)] = {"clicks": 0.0, "impressions": 2.0, "pos_im": 20.0, "position": 10.0}
+    res_mismatch = run_experiment(exp, b2, c2, date(2026, 12, 10), date(2026, 12, 8), pre_days=28)
+    res_matched = run_experiment(exp, b2, c2, date(2026, 12, 10), date(2026, 12, 8), pre_days=10)
     checks = [
         ("cohort_is_intersection", res["cohort_pairs"] == 2),
         ("new_row_excluded", res["added_pairs"] == 1),
@@ -256,6 +317,8 @@ def selftest() -> int:
         ("window_before_d7_is_measure", res["decision"] == "MEASURE"),
         ("methods_agree", res["methods_agree"] is True),
         ("position_formula", abs((res["cur_agg"]["weighted_position"] or 0) - ((150 + 25) / 35)) < 0.0001),
+        ("mismatch_no_fix_signal", res_mismatch["decision"] == "HOLD" and res_mismatch["lost_pairs_unreliable_due_to_window_mismatch"] is True),
+        ("matched_allows_fix_signal", res_matched["decision"] == "FIX_SIGNAL"),
     ]
     ok = all(v for _, v in checks)
     for n, v in checks:
@@ -272,6 +335,8 @@ def main() -> int:
     ap.add_argument("--current", required=False)
     ap.add_argument("--out", help="output json path (default .hermes/reports/<date>-cohort-<id>.json)")
     ap.add_argument("--data-end", help="override the current bundle's data end (required for pre/post fixture files)")
+    ap.add_argument("--pre-days", type=int, default=None,
+                    help="number of days in the baseline (pre) window file; enables the window-length mismatch guard")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
 
@@ -308,7 +373,8 @@ def main() -> int:
         if not base_path.exists():
             print(f"[cohort] baseline missing for {exp['id']}: {base_path}", file=sys.stderr)
             return 2
-        res = run_experiment(exp, load_pairs(base_path), load_pairs(cur_path), data_end, date.fromisoformat(exp["d7"]))
+        res = run_experiment(exp, load_pairs(base_path), load_pairs(cur_path), data_end, date.fromisoformat(exp["d7"]),
+                             pre_days=args.pre_days)
         res["baseline_file"] = str(base_path.relative_to(ROOT))
         res["current_file"] = str(cur_path.relative_to(ROOT))
         results.append(res)

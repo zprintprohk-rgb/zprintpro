@@ -1,0 +1,381 @@
+{
+  "experiment": "EXP-1208-HUB-4",
+  "title": "zh-hk four hub first-screen direct answers + PDP backlinks",
+  "locale": "zh-hk",
+  "deployed_date": "2026-12-08",
+  "d7": "2026-12-15",
+  "d7_reached": true,
+  "window_days_at_data_end": 7,
+  "data_end": "2026-12-15",
+  "comparison_mode": "PRE_POST_DISJOINT",
+  "window_note": "two 28-day bundles overlap by ~26 days; impressions delta reflects the window shift, not only the change. Position deltas are the usable descriptive signal until a disjoint pre/post pair is pulled.",
+  "pre_days": 8,
+  "post_days": 8,
+  "window_mismatch": false,
+  "lost_pairs_ratio": 0.4375,
+  "lost_mass_ratio": 0.0717,
+  "significant_lost_pairs": 1,
+  "significant_base_pairs": 23,
+  "significant_lost_ratio": 0.0435,
+  "routing_loss_signal": false,
+  "lost_pairs_unreliable_due_to_window_mismatch": false,
+  "matched_window_recipe": [
+    "python scripts/fetch_gsc_data.py --days 8 --end 2026-12-07 --dimensions query,page --out .hermes/tmp/pre8-EXP-1208-HUB-4.csv",
+    "python scripts/fetch_gsc_data.py --days 8 --end 2026-12-15 --dimensions query,page --out .hermes/tmp/post8-EXP-1208-HUB-4.csv",
+    "python scripts/same-query-same-page-cohort.py --experiment EXP-1208-HUB-4 --baseline .hermes/tmp/pre8-EXP-1208-HUB-4.csv --current .hermes/tmp/post8-EXP-1208-HUB-4.csv --data-end 2026-12-15 --pre-days 8"
+  ],
+  "pre_post_recipe": [
+    "python scripts/fetch_gsc_data.py --days 28 --end 2026-12-07 --dimensions query,page --out .hermes/tmp/pre-EXP-1208-HUB-4.csv",
+    "python scripts/fetch_gsc_data.py --days <post_days> --end <data_end> --dimensions query,page --out .hermes/tmp/post-EXP-1208-HUB-4.csv",
+    "python scripts/same-query-same-page-cohort.py --experiment EXP-1208-HUB-4 --baseline .hermes/tmp/pre-EXP-1208-HUB-4.csv --current .hermes/tmp/post-EXP-1208-HUB-4.csv --data-end <data_end>"
+  ],
+  "multi_variable_batch": true,
+  "confounders": [
+    "four hubs changed in one batch (not one page / one variable)",
+    "backlink batch landed in the same window as the answer blocks",
+    "December 2026 spam update window (2026-12-08, 1d4h) overlaps the deploy day"
+  ],
+  "cohort_pairs": 27,
+  "expected_cohort_pairs": 69,
+  "cohort_matches_expected": false,
+  "lost_pairs": 21,
+  "added_pairs": 22,
+  "base_agg": {
+    "pairs": 27,
+    "clicks": 1.0,
+    "impressions": 466.0,
+    "ctr_pct": 0.2146,
+    "weighted_position": 45.5964
+  },
+  "cur_agg": {
+    "pairs": 27,
+    "clicks": 0.0,
+    "impressions": 593.0,
+    "ctr_pct": 0.0,
+    "weighted_position": 38.1724
+  },
+  "methods_method_a": {
+    "pairs": 27,
+    "clicks": 0.0,
+    "impressions": 593.0,
+    "ctr_pct": 0.0,
+    "weighted_position": 38.1724
+  },
+  "methods_method_b": {
+    "queries": 27,
+    "clicks": 0.0,
+    "impressions": 593.0,
+    "weighted_position": 38.1724
+  },
+  "methods_agree": true,
+  "direction_counts": {
+    "improved": 16,
+    "degraded": 8,
+    "flat": 3
+  },
+  "decision": "HOLD",
+  "requires_k3_signoff": true,
+  "reason": "direction improving (16 improved / 8 degraded / 3 flat over 27 pairs, 7d); multi-variable batch -> direction only, SCALE needs ZP-k3-review sign-off | raw lost count 21/48 is mostly low-volume noise: lost mass 7.2%, significant (>=5 imp) lost 1/23 -> not a routing signal",
+  "pairs": [
+    {
+      "query": "poster printing hk",
+      "page": "https://zprintpro.com/zh-hk/category/posters/",
+      "impressions_base": 1.0,
+      "impressions_cur": 2.0,
+      "impressions_delta": 1.0,
+      "position_base": 20.0,
+      "position_cur": 20.5,
+      "position_delta_negative_is_better": 0.5,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "poster 印刷",
+      "page": "https://zprintpro.com/zh-hk/category/posters/",
+      "impressions_base": 26.0,
+      "impressions_cur": 21.0,
+      "impressions_delta": -5.0,
+      "position_base": 27.38,
+      "position_cur": 32.19,
+      "position_delta_negative_is_better": 4.81,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "包裝盒",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 21.0,
+      "impressions_cur": 5.0,
+      "impressions_delta": -16.0,
+      "position_base": 29.86,
+      "position_cur": 32.4,
+      "position_delta_negative_is_better": 2.54,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "包裝盒印刷",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 18.0,
+      "impressions_cur": 20.0,
+      "impressions_delta": 2.0,
+      "position_base": 67.78,
+      "position_cur": 44.7,
+      "position_delta_negative_is_better": -23.08,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "包裝盒訂製",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 26.0,
+      "impressions_cur": 107.0,
+      "impressions_delta": 81.0,
+      "position_base": 42.62,
+      "position_cur": 25.79,
+      "position_delta_negative_is_better": -16.83,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "印海報",
+      "page": "https://zprintpro.com/zh-hk/category/posters/",
+      "impressions_base": 21.0,
+      "impressions_cur": 26.0,
+      "impressions_delta": 5.0,
+      "position_base": 50.76,
+      "position_cur": 45.77,
+      "position_delta_negative_is_better": -4.99,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "印海報一張",
+      "page": "https://zprintpro.com/zh-hk/category/posters/",
+      "impressions_base": 3.0,
+      "impressions_cur": 2.0,
+      "impressions_delta": -1.0,
+      "position_base": 46.0,
+      "position_cur": 46.0,
+      "position_delta_negative_is_better": 0.0,
+      "tag": "FLAT"
+    },
+    {
+      "query": "戶外貼紙",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 8.0,
+      "impressions_cur": 14.0,
+      "impressions_delta": 6.0,
+      "position_base": 71.25,
+      "position_cur": 53.36,
+      "position_delta_negative_is_better": -17.89,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "月曆印刷",
+      "page": "https://zprintpro.com/zh-hk/category/calendars/",
+      "impressions_base": 68.0,
+      "impressions_cur": 94.0,
+      "impressions_delta": 26.0,
+      "position_base": 40.91,
+      "position_cur": 41.2,
+      "position_delta_negative_is_better": 0.29,
+      "tag": "FLAT"
+    },
+    {
+      "query": "月曆印刷香港",
+      "page": "https://zprintpro.com/zh-hk/category/calendars/",
+      "impressions_base": 1.0,
+      "impressions_cur": 3.0,
+      "impressions_delta": 2.0,
+      "position_base": 23.0,
+      "position_cur": 15.67,
+      "position_delta_negative_is_better": -7.33,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "月曆訂製",
+      "page": "https://zprintpro.com/zh-hk/category/calendars/",
+      "impressions_base": 4.0,
+      "impressions_cur": 26.0,
+      "impressions_delta": 22.0,
+      "position_base": 65.75,
+      "position_cur": 52.54,
+      "position_delta_negative_is_better": -13.21,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "月歷印刷",
+      "page": "https://zprintpro.com/zh-hk/category/calendars/",
+      "impressions_base": 19.0,
+      "impressions_cur": 55.0,
+      "impressions_delta": 36.0,
+      "position_base": 29.68,
+      "position_cur": 29.76,
+      "position_delta_negative_is_better": 0.08,
+      "tag": "FLAT"
+    },
+    {
+      "query": "海報印刷",
+      "page": "https://zprintpro.com/zh-hk/category/posters/",
+      "impressions_base": 26.0,
+      "impressions_cur": 24.0,
+      "impressions_delta": -2.0,
+      "position_base": 59.54,
+      "position_cur": 45.46,
+      "position_delta_negative_is_better": -14.08,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "海報與印刷",
+      "page": "https://zprintpro.com/zh-hk/category/posters/",
+      "impressions_base": 17.0,
+      "impressions_cur": 7.0,
+      "impressions_delta": -10.0,
+      "position_base": 19.06,
+      "position_cur": 19.57,
+      "position_delta_negative_is_better": 0.51,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "禮盒訂做",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 14.0,
+      "impressions_cur": 11.0,
+      "impressions_delta": -3.0,
+      "position_base": 46.36,
+      "position_cur": 32.73,
+      "position_delta_negative_is_better": -13.63,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "禮盒訂製",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 12.0,
+      "impressions_cur": 14.0,
+      "impressions_delta": 2.0,
+      "position_base": 55.42,
+      "position_cur": 44.93,
+      "position_delta_negative_is_better": -10.49,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "紙盒印刷",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 27.0,
+      "impressions_cur": 19.0,
+      "impressions_delta": -8.0,
+      "position_base": 52.78,
+      "position_cur": 31.47,
+      "position_delta_negative_is_better": -21.31,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "紙盒訂製",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 31.0,
+      "impressions_cur": 15.0,
+      "impressions_delta": -16.0,
+      "position_base": 38.48,
+      "position_cur": 36.73,
+      "position_delta_negative_is_better": -1.75,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "訂制月曆",
+      "page": "https://zprintpro.com/zh-hk/category/calendars/",
+      "impressions_base": 6.0,
+      "impressions_cur": 6.0,
+      "impressions_delta": 0.0,
+      "position_base": 56.33,
+      "position_cur": 65.5,
+      "position_delta_negative_is_better": 9.17,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "貼紙",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 16.0,
+      "impressions_cur": 17.0,
+      "impressions_delta": 1.0,
+      "position_base": 81.94,
+      "position_cur": 63.24,
+      "position_delta_negative_is_better": -18.7,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "貼紙印刷",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 35.0,
+      "impressions_cur": 45.0,
+      "impressions_delta": 10.0,
+      "position_base": 48.77,
+      "position_cur": 39.2,
+      "position_delta_negative_is_better": -9.57,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "貼紙製作",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 12.0,
+      "impressions_cur": 7.0,
+      "impressions_delta": -5.0,
+      "position_base": 71.92,
+      "position_cur": 48.86,
+      "position_delta_negative_is_better": -23.06,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "貼紙訂製",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 26.0,
+      "impressions_cur": 24.0,
+      "impressions_delta": -2.0,
+      "position_base": 24.42,
+      "position_cur": 25.0,
+      "position_delta_negative_is_better": 0.58,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "透明貼",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 5.0,
+      "impressions_cur": 8.0,
+      "impressions_delta": 3.0,
+      "position_base": 78.0,
+      "position_cur": 73.62,
+      "position_delta_negative_is_better": -4.38,
+      "tag": "IMPROVED"
+    },
+    {
+      "query": "透明貼紙",
+      "page": "https://zprintpro.com/zh-hk/category/stickers/",
+      "impressions_base": 1.0,
+      "impressions_cur": 1.0,
+      "impressions_delta": 0.0,
+      "position_base": 14.0,
+      "position_cur": 67.0,
+      "position_delta_negative_is_better": 53.0,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "食品包裝印刷",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 6.0,
+      "impressions_cur": 7.0,
+      "impressions_delta": 1.0,
+      "position_base": 75.67,
+      "position_cur": 76.29,
+      "position_delta_negative_is_better": 0.62,
+      "tag": "DEGRADED"
+    },
+    {
+      "query": "食品包裝訂製",
+      "page": "https://zprintpro.com/zh-hk/category/packaging/",
+      "impressions_base": 16.0,
+      "impressions_cur": 13.0,
+      "impressions_delta": -3.0,
+      "position_base": 39.94,
+      "position_cur": 32.46,
+      "position_delta_negative_is_better": -7.48,
+      "tag": "IMPROVED"
+    }
+  ],
+  "scope": "SAME_QUERY_SAME_PAGE_ONLY_NOT_CAUSAL",
+  "baseline_file": ".hermes\\tmp\\pre8-EXP-1208-HUB-4.csv",
+  "current_file": ".hermes\\tmp\\post-EXP-1208-HUB-4.csv"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "run_date": "2026-12-17",
-  "generated_at": "2026-12-17T18:44:21+08:00",
+  "generated_at": "2026-12-17T19:14:12+08:00",
   "status": "OK",
   "trigger": "ZP-20261213-P0-002 (same-day three-dimension supply)",
   "source_type": "GSC Search Analytics API (service account, sc-domain:zprintpro.com)",
@@ -96,7 +96,7 @@
     }
   },
   "sampling": {
-    "sampled_at": "2026-12-17T18:44:10+08:00",
+    "sampled_at": "2026-12-17T19:14:05+08:00",
     "note": "files listed here existed at sampled_at; a later lane may add newer files"
   },
   "coverage_status": "COVERAGE_NOT_COMPARABLE",
