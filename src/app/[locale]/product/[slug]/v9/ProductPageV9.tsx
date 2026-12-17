@@ -634,6 +634,37 @@ export function ProductPageV9({
             </div>
           )}
 
+          {/* G1 批2 剩餘5頁之1 直答塊（2026-12-17，removable-stickers × zh-hk 單變量）。
+              K3 2026-11-26 02:29 批准直答塊方案與排程；母提案頁5 = zh removable-stickers PDP
+              （批2 其餘5頁：removable-stickers / certificates / en small-batch / red-packets / calendars）。
+              真值源: products.ts ST-003（minQuantity 10 / basePrice 0.45 / price_range HK$0.45-1.60 /
+              10×2.35·100×1·500×0.75×1000×0.6 / PP 合成紙·PET 透明膜·可移膠 /
+              15×15mm~250×350mm / 四色數碼或柯式 / 模切·覆膜（啞膜／光膜）/ 3–5 次重貼）。
+              交期不寫固定天數：products.ts 無 turnaround 字段，頁面並存 3-5 天 vs 以報價確認，
+              以報價確認為準；不新增硬承諾；不碰 title/H1/meta/價格字段。 */}
+          {product.slug === 'removable-stickers' && locale === 'zh-hk' && (
+            <div className="mt-3 border border-[#BFDBFE] bg-[#EFF6FF] rounded-[10px] px-4 py-3.5 text-[15px] text-[#17284C] leading-[1.8]" data-direct-answer="removable-stickers">
+              <p className="text-[13.5px] font-bold text-[#1D4ED8] mb-1.5">可移貼紙 · 直接答案</p>
+              <p>
+                <strong>可移貼紙 10 張起印，HK$0.45-1.60／張</strong>（按尺寸與數量；500 張 75 折、1,000 張 6 折；10 張試單可印，單價以報價為準）。
+                特殊可移膠設計，移除後不留殘膠，適合車窗、玻璃櫥窗、短期展覽及試用品包裝；
+                PP 合成紙／PET 透明膜可選，平滑面可重貼 3–5 次（24 小時初黏測試）。
+              </p>
+              <p>
+                四色數碼或柯式（依數量）印刷，支援異形模切、啞膜／光膜覆膜及可變資料（序號／條碼／QR Code）；
+                常見尺寸約 15×15mm 至 250×350mm。
+              </p>
+              <p>
+                <strong>交期</strong>：打稿與生產時效以報價確認；港九新界順豐 1-2 個工作天（滿 HK$500 免運），跨境 DHL 2-4 個工作天。
+                急件截稿與送達以報價確認。
+              </p>
+              <p>
+                <strong>WhatsApp 落單請傳</strong>：① 尺寸／形狀 ② 材質（PP 合成紙／PET 透明膜）③ 數量
+                ④ 設計檔 ⑤ 是否要覆膜／異形模切 ⑥ 交貨地址／期望日期。
+              </p>
+            </div>
+          )}
+
           {splitHubLink && (
             <div className="mt-3 text-[14.5px] leading-[1.7] text-[#475467]" data-split-hub-link={product.slug}>
               <span>需要比較同類方案？</span>{' '}
