@@ -1,0 +1,19 @@
+{
+  "action": "start",
+  "lane": "ZP-daily-content",
+  "day": "2026-12-17",
+  "run_id": "ZP-daily-content-20261217T181706-22636",
+  "idempotency_key": "5cb1183342b108f3",
+  "same_day_bus_rows": [],
+  "duplicate_idempotency_key": false,
+  "trigger_layer": "DSH",
+  "dry_run": false,
+  "preflight_exit": 0,
+  "preflight_tail": [
+    "  [OK  ] lane_status_available: verdict=ATTENTION problems=5; refreshed_stale=False; refresh=not_needed",
+    "  [OK  ] coordination_board: coordination board rebuilt",
+    "  [OK  ] lock_acquired: F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
+  ],
+  "status": "OK",
+  "started_at": "2026-12-17 18:17:06"
+}

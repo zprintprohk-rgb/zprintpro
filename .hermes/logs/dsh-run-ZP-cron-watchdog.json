@@ -1,0 +1,19 @@
+{
+  "action": "start",
+  "lane": "ZP-cron-watchdog",
+  "day": "2026-12-17",
+  "run_id": "ZP-cron-watchdog-20261217T180705-26704",
+  "idempotency_key": "abf3b3875e5505f5",
+  "same_day_bus_rows": [],
+  "duplicate_idempotency_key": false,
+  "trigger_layer": "DSH",
+  "dry_run": false,
+  "preflight_exit": 0,
+  "preflight_tail": [
+    "  [OK  ] lane_status_available: verdict=ATTENTION problems=5; refreshed_stale=False; refresh=not_needed",
+    "  [OK  ] coordination_board: coordination board rebuilt",
+    "  [OK  ] lock_acquired: F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
+  ],
+  "status": "OK",
+  "started_at": "2026-12-17 18:07:06"
+}

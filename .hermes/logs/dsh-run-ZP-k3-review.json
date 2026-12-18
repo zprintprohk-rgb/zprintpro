@@ -1,0 +1,19 @@
+{
+  "action": "start",
+  "lane": "ZP-k3-review",
+  "day": "2026-12-18",
+  "run_id": "ZP-k3-review-20261218T120505-9308",
+  "idempotency_key": "95cbd212f9792e34",
+  "same_day_bus_rows": [],
+  "duplicate_idempotency_key": false,
+  "trigger_layer": "DSH",
+  "dry_run": false,
+  "preflight_exit": 0,
+  "preflight_tail": [
+    "  [OK  ] lane_status_available: verdict=ATTENTION problems=3; refreshed_stale=True; refresh=exit=1",
+    "  [OK  ] coordination_board: coordination board rebuilt",
+    "  [OK  ] lock_acquired: F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
+  ],
+  "status": "OK",
+  "started_at": "2026-12-18 12:06:01"
+}

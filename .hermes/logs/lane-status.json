@@ -1,13 +1,26 @@
 {
-  "generated_at": "2026-12-09T12:22:33.009Z",
-  "generated_local": "2026-12-09 20:22",
+  "generated_at": "2026-12-18T04:06:52.206Z",
+  "generated_local": "2026-12-18 12:06",
   "repo": "F:\\zprintpro-nextjs",
   "source_of_truth": "docs/2026-09-19-scheduler-source-of-truth-and-results-bus.md",
-  "trigger_layer": "Windows Task Scheduler (\\ZP-*) -> .hermes/cron-run/*.cmd -> dsh --profile headless",
+  "trigger_layer": "DSH schedule store (active) + Windows Task Scheduler (\\ZP-*, DISABLED_BY_DESIGN since 2026-12-09)",
+  "trigger_layers": {
+    "dsh": {
+      "status": "OK",
+      "file": "C:\\Users\\Administrator\\.dsh\\storages\\schedule.json",
+      "note": "111 records",
+      "active_lanes": 5
+    },
+    "windows": {
+      "status": "DISABLED_BY_DESIGN",
+      "since": "2026-12-09T20:20:47+08:00",
+      "note": "ZP-* Windows tasks are intentionally disabled while DSH entities are active; do NOT re-enable them in parallel (would double-run)."
+    }
+  },
   "bus_file": ".hermes/logs/lane-runs.jsonl",
-  "bus_records": 176,
+  "bus_records": 188,
   "bus_records_test_excluded": 0,
-  "window_days": 3,
+  "window_days": 7,
   "state_machine": {
     "pending": [
       "running",
@@ -43,31 +56,19 @@
   },
   "need_human": [
     {
-      "problem": "ZP-daily-content scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
+      "problem": "ZP-daily-content 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
       "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
     },
     {
-      "problem": "ZP-weekly-meta scheduler LastTaskResult=2147946720",
+      "problem": "ZP-blog-deepfix 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
       "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
     },
     {
-      "problem": "ZP-weekly-meta scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
+      "problem": "ZP-k3-review 2026-12-18 -> PARTIAL",
       "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
     },
     {
-      "problem": "ZP-blog-deepfix scheduler LastTaskResult=2147946720",
-      "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
-    },
-    {
-      "problem": "ZP-blog-deepfix scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
-      "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
-    },
-    {
-      "problem": "ZP-k3-review 2026-12-09 -> PARTIAL",
-      "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
-    },
-    {
-      "problem": "ZP-k3-review scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
+      "problem": "ZP-k3-review 2026-12-14 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 3 天窗口内缺口)",
       "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
     }
   ],
@@ -78,17 +79,30 @@
         "kind": "DAILY"
       },
       "start": "18:17",
-      "scheduler": {
-        "Name": "ZP-daily-content",
-        "State": "Disabled",
-        "Last": "2026-12-09 18:17:02",
-        "Result": 0,
-        "Next": "2026-12-10 18:17:00"
+      "scheduler": null,
+      "dsh": {
+        "lane": "ZP-daily-content",
+        "schedule_id": "schedule-9a8c0290-8fa1-41cf-92c0-494444eebd0a",
+        "title": "ZprintPro 每日 GSC 證據與帶錢詞交易頁增長",
+        "rrule": "DTSTART;TZID=Asia/Shanghai:20261129T181700\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=18;BYMINUTE=17",
+        "status": "active",
+        "updated_at": "2026-12-17T10:17:00.195Z",
+        "next_scheduled_at_utc": "2026-12-18T10:17:00.000Z",
+        "next_scheduled_at_local": null,
+        "last_scheduled_at_utc": "2026-12-17T10:17:00.000Z",
+        "last_delivered_at_utc": "2026-12-17T10:17:00.195Z",
+        "last_delay_minutes": 0,
+        "last_target_session": "session-63c1103c-c7a7-46be-8d95-29d154974345",
+        "target_kind": "new"
       },
+      "trigger_owner": "DSH",
+      "bus_gaps": [
+        "2026-12-12"
+      ],
       "lastReportFile": {
-        "file": "2026-12-09-ZP-daily-content-reminder-addendum.md",
-        "dateToken": "2026-12-09",
-        "mtime": "2026-12-09T10:27:11.637Z"
+        "file": "2026-12-17-ZP-daily-content.md",
+        "dateToken": "2026-12-17",
+        "mtime": "2026-12-17T10:50:35.744Z"
       },
       "lastWrapperRun": {
         "start": "2026-12-09 18:17:02",
@@ -101,99 +115,172 @@
         "wrapperExit": 0
       },
       "lastRunRecord": {
-        "run_id": "ZP-daily-content-20261209T182141-10988",
+        "run_id": "ZP-daily-content-20261217T184956-27288",
         "lane": "ZP-daily-content",
-        "trigger": "schtasks",
-        "fired_at": "2026-12-09 18:21:41",
-        "ended_at": "2026-12-09 18:21:41",
-        "idempotency_key": "6afae11eb20f530b",
+        "trigger": "dsh",
+        "fired_at": "2026-12-17 18:17:06",
+        "ended_at": "2026-12-17 18:49:56",
+        "idempotency_key": "5cb1183342b108f3",
         "key_consumed": true,
-        "dsh_exit": 0,
-        "wrapper_exit": 0,
+        "dsh_exit": null,
+        "wrapper_exit": null,
         "verdict": "PARTIAL",
         "state": "completed",
         "blocked_reason": "",
         "guard": {
           "ok": true
         },
-        "report": ".hermes/logs/2026-12-09-ZP-daily-content.md",
+        "report": ".hermes/logs/2026-12-17-ZP-daily-content.md",
         "report_auto_generated": false,
-        "files": [
-          "src/components/WhatsAppFloat.tsx",
-          "src/components/category/CategorySidebar.tsx",
-          "src/components/home/HotProducts.tsx",
-          "src/lib/whatsapp.ts"
-        ],
-        "pushed": true,
-        "head": "5dfbc8f0",
-        "source": "lane-git-commit.py"
+        "files": [],
+        "pushed": false,
+        "head": "",
+        "source": "dsh-lane-bus.py",
+        "note": "",
+        "delivered_summary": "",
+        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
       },
       "days": [
         {
-          "day": "2026-12-07",
+          "day": "2026-12-12",
           "expected": "18:17",
-          "status": "MISSING",
-          "state": "blocked",
+          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "state": "completed",
           "recovery_plan": {
-            "action": "request_human",
-            "reason": "触发点已过但无任何 run 记录 (调度器/执行器未装载)",
-            "evidence": "Get-ScheduledTask -TaskName ZP-daily-content | Get-ScheduledTaskInfo",
+            "action": "modify_payload",
+            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
+            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-daily-content",
             "retry_after_days": null
           },
           "notes": [
-            "no wrapper log run-start and no bus record for this trigger"
+            "report 2026-12-12-ZP-daily-content.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
           ],
           "exit": null,
-          "report": null,
-          "reportStrict": null,
+          "report": "2026-12-12-ZP-daily-content.md",
+          "reportStrict": true,
           "idempotency_keys": []
         },
         {
-          "day": "2026-12-08",
+          "day": "2026-12-13",
           "expected": "18:17",
-          "status": "FAILED",
-          "state": "failed",
+          "status": "BLOCKED",
+          "state": "blocked",
           "recovery_plan": {
-            "action": "retry",
-            "reason": "dsh/wrapper 退出码 0",
-            "evidence": ".hermes/logs/cron-ZP-daily-content.log",
-            "retry_after_days": 0
+            "action": "request_human",
+            "reason": "dsh 凭据/模型/运行时未通过预检; 不得盲目重试",
+            "evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\repair-dsh-scheduler-credential.ps1",
+            "retry_after_days": null
           },
           "notes": [
-            "git push failed; see wrapper log"
+            "DEEPSEEK_API_KEY absent from scheduled process environment; restore it with scripts/repair-dsh-scheduler-credential.ps1",
+            "report is AUTO-FILLED or lacks a complete OK/PARTIAL/NO_OP contract (2026-12-13-ZP-daily-content.md)"
           ],
-          "exit": 0,
-          "report": "2026-12-08-ZP-daily-content-reminder-addendum.md",
+          "exit": null,
+          "report": "2026-12-13-ZP-daily-content.md",
           "reportStrict": true,
           "idempotency_keys": [
-            "bfcdf09f67001b7c"
+            "6f7d564035641c2a"
           ]
         },
         {
-          "day": "2026-12-09",
+          "day": "2026-12-14",
           "expected": "18:17",
-          "status": "NO_OP",
+          "status": "PARTIAL",
           "state": "completed",
           "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-14-ZP-daily-content.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "08ef69b7bba3b982"
+          ]
+        },
+        {
+          "day": "2026-12-15",
+          "expected": "18:17",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-15-ZP-daily-content.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "02a99f6635d1139c"
+          ]
+        },
+        {
+          "day": "2026-12-16",
+          "expected": "18:17",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-16-ZP-daily-content.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "4c9f73acc4e6f8de"
+          ]
+        },
+        {
+          "day": "2026-12-17",
+          "expected": "18:17",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-17-ZP-daily-content.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "5cb1183342b108f3"
+          ]
+        },
+        {
+          "day": "2026-12-18",
+          "expected": "18:17",
+          "status": "PENDING",
+          "state": "pending",
+          "recovery_plan": {
             "action": "none",
-            "reason": "有完整证据的合法 NO_OP, 无需重试",
+            "reason": "触发点未到或宽限期内",
             "evidence": null,
             "retry_after_days": null
           },
           "notes": [],
-          "exit": 0,
-          "report": "2026-12-09-ZP-daily-content-reminder-addendum.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "6afae11eb20f530b"
-          ]
+          "exit": null,
+          "report": null,
+          "reportStrict": null,
+          "idempotency_keys": []
         }
       ],
-      "verdict": "NO_OP",
-      "state": "completed",
+      "verdict": "PENDING",
+      "state": "pending",
       "recovery_plan": {
         "action": "none",
-        "reason": "有完整证据的合法 NO_OP, 无需重试",
+        "reason": "触发点未到或宽限期内",
         "evidence": null,
         "retry_after_days": null
       }
@@ -205,17 +292,28 @@
         "day": "FRI"
       },
       "start": "19:23",
-      "scheduler": {
-        "Name": "ZP-weekly-meta",
-        "State": "Disabled",
-        "Last": "2026-12-04 19:53:03",
-        "Result": 2147946720,
-        "Next": "2026-12-11 19:23:00"
+      "scheduler": null,
+      "dsh": {
+        "lane": "ZP-weekly-meta",
+        "schedule_id": "schedule-8596c619-64b0-4cdc-a78b-d933c4a92c62",
+        "title": "智印港｜週五 SEO/AEO/GEO 復盤與資源分配",
+        "rrule": "DTSTART;TZID=Asia/Shanghai:20261204T192300\nRRULE:FREQ=WEEKLY;INTERVAL=1;BYDAY=FR",
+        "status": "active",
+        "updated_at": "2026-12-11T11:23:00.606Z",
+        "next_scheduled_at_utc": "2026-12-18T11:23:00.000Z",
+        "next_scheduled_at_local": null,
+        "last_scheduled_at_utc": "2026-12-11T11:23:00.000Z",
+        "last_delivered_at_utc": "2026-12-11T11:23:00.606Z",
+        "last_delay_minutes": 0,
+        "last_target_session": "session-d23ce801-5339-45c2-8c78-d440be36f7c5",
+        "target_kind": "new"
       },
+      "trigger_owner": "DSH",
+      "bus_gaps": [],
       "lastReportFile": {
-        "file": "2026-12-04-ZP-weekly-meta.md",
-        "dateToken": "2026-12-04",
-        "mtime": "2026-12-04T11:56:13.628Z"
+        "file": "2026-12-11-ZP-weekly-meta.md",
+        "dateToken": "2026-12-11",
+        "mtime": "2026-12-11T11:31:43.971Z"
       },
       "lastWrapperRun": {
         "start": "2026-11-27 19:23:00",
@@ -250,13 +348,31 @@
         "head": "a9f7c72d",
         "source": "lane-git-commit.py"
       },
-      "days": [],
-      "verdict": "UNKNOWN",
+      "days": [
+        {
+          "day": "2026-12-18",
+          "expected": "19:23",
+          "status": "PENDING",
+          "state": "pending",
+          "recovery_plan": {
+            "action": "none",
+            "reason": "触发点未到或宽限期内",
+            "evidence": null,
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": null,
+          "reportStrict": null,
+          "idempotency_keys": []
+        }
+      ],
+      "verdict": "PENDING",
       "state": "pending",
       "recovery_plan": {
-        "action": "request_human",
-        "reason": "窗口内无应触发日, 但调度器 LastTaskResult=2147946720 (从未成功跑过)",
-        "evidence": "Get-ScheduledTaskInfo -TaskName ZP-weekly-meta",
+        "action": "none",
+        "reason": "触发点未到或宽限期内",
+        "evidence": null,
         "retry_after_days": null
       }
     },
@@ -267,17 +383,30 @@
         "day": "SAT"
       },
       "start": "20:17",
-      "scheduler": {
-        "Name": "ZP-blog-deepfix",
-        "State": "Disabled",
-        "Last": "2026-12-06 09:20:56",
-        "Result": 2147946720,
-        "Next": "2026-12-12 20:17:00"
+      "scheduler": null,
+      "dsh": {
+        "lane": "ZP-blog-deepfix",
+        "schedule_id": "schedule-ac2b45a5-94ec-47c4-ac84-3b225b691f33",
+        "title": "智印港 Blog 長文復活與深度增強",
+        "rrule": "DTSTART;TZID=Asia/Shanghai:20261205T201700\nRRULE:FREQ=WEEKLY;BYDAY=SA;BYHOUR=20;BYMINUTE=17",
+        "status": "active",
+        "updated_at": "2026-12-12T12:17:00.291Z",
+        "next_scheduled_at_utc": "2026-12-19T12:17:00.000Z",
+        "next_scheduled_at_local": null,
+        "last_scheduled_at_utc": "2026-12-12T12:17:00.000Z",
+        "last_delivered_at_utc": "2026-12-12T12:17:00.291Z",
+        "last_delay_minutes": 0,
+        "last_target_session": "session-55ab6c99-e3d7-474e-beb7-c4a2436f5691",
+        "target_kind": "new"
       },
+      "trigger_owner": "DSH",
+      "bus_gaps": [
+        "2026-12-12"
+      ],
       "lastReportFile": {
-        "file": "2026-12-06-ZP-blog-deepfix.md",
-        "dateToken": "2026-12-06",
-        "mtime": "2026-12-06T01:45:53.583Z"
+        "file": "2026-12-12-ZP-blog-deepfix.md",
+        "dateToken": "2026-12-12",
+        "mtime": "2026-12-12T16:23:18.790Z"
       },
       "lastWrapperRun": {
         "start": "2026-11-28 20:17:00",
@@ -316,13 +445,33 @@
         "head": "ef51b830",
         "source": "lane-git-commit.py"
       },
-      "days": [],
-      "verdict": "UNKNOWN",
-      "state": "pending",
+      "days": [
+        {
+          "day": "2026-12-12",
+          "expected": "20:17",
+          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
+            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-blog-deepfix",
+            "retry_after_days": null
+          },
+          "notes": [
+            "report 2026-12-12-ZP-blog-deepfix.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
+          ],
+          "exit": null,
+          "report": "2026-12-12-ZP-blog-deepfix.md",
+          "reportStrict": true,
+          "idempotency_keys": []
+        }
+      ],
+      "verdict": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+      "state": "completed",
       "recovery_plan": {
-        "action": "request_human",
-        "reason": "窗口内无应触发日, 但调度器 LastTaskResult=2147946720 (从未成功跑过)",
-        "evidence": "Get-ScheduledTaskInfo -TaskName ZP-blog-deepfix",
+        "action": "modify_payload",
+        "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
+        "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-blog-deepfix",
         "retry_after_days": null
       }
     },
@@ -332,17 +481,32 @@
         "kind": "DAILY"
       },
       "start": "12:05",
-      "scheduler": {
-        "Name": "ZP-k3-review",
-        "State": "Disabled",
-        "Last": "2026-12-09 12:05:01",
-        "Result": 0,
-        "Next": "2026-12-10 12:05:00"
+      "scheduler": null,
+      "dsh": {
+        "lane": "ZP-k3-review",
+        "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+        "title": "ZprintPro 每日獨立驗收與次日派單",
+        "rrule": "DTSTART;TZID=Asia/Shanghai:20261130T120500\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=12;BYMINUTE=5",
+        "status": "active",
+        "updated_at": "2026-12-18T04:05:00.236Z",
+        "next_scheduled_at_utc": "2026-12-19T04:05:00.000Z",
+        "next_scheduled_at_local": null,
+        "last_scheduled_at_utc": "2026-12-18T04:05:00.000Z",
+        "last_delivered_at_utc": "2026-12-18T04:05:00.236Z",
+        "last_delay_minutes": 0,
+        "last_target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e",
+        "target_kind": "session"
       },
+      "trigger_owner": "DSH",
+      "bus_gaps": [
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14"
+      ],
       "lastReportFile": {
-        "file": "2026-12-09-ZP-k3-review-addendum.md",
-        "dateToken": "2026-12-09",
-        "mtime": "2026-12-09T07:08:50.213Z"
+        "file": "2026-12-18-ZP-k3-review.md",
+        "dateToken": "2026-12-18",
+        "mtime": "2026-12-18T04:06:51.543Z"
       },
       "lastWrapperRun": {
         "start": "2026-12-09 12:05:02",
@@ -355,71 +519,91 @@
         "wrapperExit": 0
       },
       "lastRunRecord": {
-        "run_id": "ZP-k3-review-20261209T120941-23788",
+        "run_id": "ZP-k3-review-20261218T120648-28256",
         "lane": "ZP-k3-review",
-        "trigger": "schtasks",
-        "fired_at": "2026-12-09 12:09:41",
-        "ended_at": "2026-12-09 12:09:41",
-        "idempotency_key": "1f71532769b2c590",
+        "trigger": "dsh",
+        "fired_at": "2026-12-18 12:06:01",
+        "ended_at": "2026-12-18 12:06:48",
+        "idempotency_key": "95cbd212f9792e34",
         "key_consumed": true,
-        "dsh_exit": 0,
-        "wrapper_exit": 0,
+        "dsh_exit": null,
+        "wrapper_exit": null,
         "verdict": "PARTIAL",
         "state": "completed",
         "blocked_reason": "",
         "guard": {
           "ok": true
         },
-        "report": ".hermes/logs/2026-12-09-ZP-k3-review.md",
+        "report": ".hermes/logs/2026-12-18-ZP-k3-review.md",
         "report_auto_generated": false,
         "files": [],
-        "pushed": true,
-        "head": "2ae08516",
-        "source": "lane-git-commit.py"
+        "pushed": false,
+        "head": "",
+        "source": "dsh-lane-bus.py",
+        "note": "",
+        "delivered_summary": "",
+        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
       },
       "days": [
         {
-          "day": "2026-12-07",
+          "day": "2026-12-12",
           "expected": "12:05",
-          "status": "PARTIAL",
+          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
           "state": "completed",
           "recovery_plan": {
             "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
+            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
+            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-k3-review",
             "retry_after_days": null
-          },
-          "notes": [],
-          "exit": 0,
-          "report": "2026-12-07-ZP-k3-review.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "3f3ec292dec55535"
-          ]
-        },
-        {
-          "day": "2026-12-08",
-          "expected": "12:05",
-          "status": "FAILED",
-          "state": "failed",
-          "recovery_plan": {
-            "action": "retry",
-            "reason": "dsh/wrapper 退出码 0",
-            "evidence": ".hermes/logs/cron-ZP-k3-review.log",
-            "retry_after_days": 0
           },
           "notes": [
-            "git push failed; see wrapper log"
+            "report 2026-12-12-ZP-k3-review.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
           ],
-          "exit": 0,
-          "report": "2026-12-08-ZP-k3-review.md",
+          "exit": null,
+          "report": "2026-12-12-ZP-k3-review.md",
           "reportStrict": true,
-          "idempotency_keys": [
-            "6708971c1fb0f3ed"
-          ]
+          "idempotency_keys": []
         },
         {
-          "day": "2026-12-09",
+          "day": "2026-12-13",
+          "expected": "12:05",
+          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
+            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-k3-review",
+            "retry_after_days": null
+          },
+          "notes": [
+            "report 2026-12-13-ZP-k3-review.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
+          ],
+          "exit": null,
+          "report": "2026-12-13-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": []
+        },
+        {
+          "day": "2026-12-14",
+          "expected": "12:05",
+          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
+            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-k3-review",
+            "retry_after_days": null
+          },
+          "notes": [
+            "report 2026-12-14-ZP-k3-review.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
+          ],
+          "exit": null,
+          "report": "2026-12-14-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": []
+        },
+        {
+          "day": "2026-12-15",
           "expected": "12:05",
           "status": "PARTIAL",
           "state": "completed",
@@ -430,11 +614,68 @@
             "retry_after_days": null
           },
           "notes": [],
-          "exit": 0,
-          "report": "2026-12-09-ZP-k3-review-addendum.md",
+          "exit": null,
+          "report": "2026-12-15-ZP-k3-review.md",
           "reportStrict": true,
           "idempotency_keys": [
-            "1f71532769b2c590"
+            "a1b5507a8a61053f"
+          ]
+        },
+        {
+          "day": "2026-12-16",
+          "expected": "12:05",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-16-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "3b9d44012f614f63"
+          ]
+        },
+        {
+          "day": "2026-12-17",
+          "expected": "12:05",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-17-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "a6e44ed7be59410f"
+          ]
+        },
+        {
+          "day": "2026-12-18",
+          "expected": "12:05",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-18-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "95cbd212f9792e34"
           ]
         }
       ],
@@ -450,13 +691,7 @@
   ],
   "watchdog": {
     "task": "ZP-cron-watchdog",
-    "scheduler": {
-      "Name": "ZP-cron-watchdog",
-      "State": "Disabled",
-      "Last": "2026-12-09 18:07:02",
-      "Result": 1,
-      "Next": "2026-12-10 18:07:00"
-    }
+    "scheduler": null
   },
   "legacy_tasks_pending_removal": [
     {
@@ -476,13 +711,10 @@
     }
   ],
   "problems": [
-    "ZP-daily-content scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
-    "ZP-weekly-meta scheduler LastTaskResult=2147946720",
-    "ZP-weekly-meta scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
-    "ZP-blog-deepfix scheduler LastTaskResult=2147946720",
-    "ZP-blog-deepfix scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)",
-    "ZP-k3-review 2026-12-09 -> PARTIAL",
-    "ZP-k3-review scheduler State=Disabled (不会自然触发; 需管理员 Enable-ScheduledTask)"
+    "ZP-daily-content 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
+    "ZP-blog-deepfix 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
+    "ZP-k3-review 2026-12-18 -> PARTIAL",
+    "ZP-k3-review 2026-12-14 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 3 天窗口内缺口)"
   ],
   "warnings": [
     "DUPLICATE_IDEMPOTENCY_KEY e5038594dc97fb9f: ZP-blog-deepfix-20261010T001710 与 ZP-blog-deepfix-20261010T004733 同日同目标重复处理",

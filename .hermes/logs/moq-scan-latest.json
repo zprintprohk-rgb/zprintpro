@@ -1,9 +1,9 @@
 {
-  "scannedAt": "2026-12-08T10:22:04",
+  "scannedAt": "2026-12-17T11:16:57",
   "truthSize": 83,
   "shapeProblems": [],
-  "hits": 6,
-  "drift": 6,
+  "hits": 0,
+  "drift": 0,
   "recount": [
     {
       "kind": "zh_本起",
@@ -51,60 +51,5 @@
       "scan": 0
     }
   ],
-  "findings": [
-    {
-      "file": "src/data/category-seo-content.ts",
-      "line": 2789,
-      "slug": "〔品類級〕stickers",
-      "kind": "en_MOQ(品類級)",
-      "found": 100,
-      "truth": 10,
-      "text": "…of matte from US$0.06 each, outdoor vinyl stickers 100 pcs MOQ, removable stickers 100 pcs M…"
-    },
-    {
-      "file": "src/data/category-seo-content.ts",
-      "line": 2789,
-      "slug": "〔品類級〕stickers",
-      "kind": "en_MOQ(品類級)",
-      "found": 100,
-      "truth": 10,
-      "text": "…oor vinyl stickers 100 pcs MOQ, removable stickers 100 pcs MOQ, 5-7 day production, DHL glob…"
-    },
-    {
-      "file": "src/data/category-seo-content.ts",
-      "line": 2789,
-      "slug": "〔品類級〕stickers",
-      "kind": "en_pcs(品類級)",
-      "found": 100,
-      "truth": 10,
-      "text": "…f matte from US$0.06 each, outdoor vinyl stickers 100 pcs MOQ, removable stickers 100 p…"
-    },
-    {
-      "file": "src/data/category-seo-content.ts",
-      "line": 2789,
-      "slug": "〔品類級〕stickers",
-      "kind": "en_pcs(品類級)",
-      "found": 100,
-      "truth": 10,
-      "text": "…or vinyl stickers 100 pcs MOQ, removable stickers 100 pcs MOQ, 5-7 day production, DHL…"
-    },
-    {
-      "file": "src/data/category-seo-content.ts",
-      "line": 2880,
-      "slug": "〔品類級〕stickers",
-      "kind": "en_pcs(品類級)",
-      "found": 50,
-      "truth": 10,
-      "text": "…q: 'What is the minimum order for stickers?', a: '50 pcs (digital printing). 1,000+ pc…"
-    },
-    {
-      "file": "src/data/category-seo-content.ts",
-      "line": 2887,
-      "slug": "〔品類級〕stickers",
-      "kind": "en_pcs(品類級)",
-      "found": 500,
-      "truth": 10,
-      "text": "…for stickers?', a: 'Same-day digital printing (50–500 pcs). Standard offset: 2–3 days.'…"
-    }
-  ]
+  "findings": []
 }

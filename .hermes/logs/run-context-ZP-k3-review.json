@@ -1,11 +1,11 @@
 {
   "lane": "ZP-k3-review",
-  "generated_at": "2026-11-24 07:10:01",
+  "generated_at": "2026-12-18 12:05:05",
   "repo": "F:\\zprintpro-nextjs",
   "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
   "idempotency": {
-    "this_run_key": "2783e87fd773e454",
-    "day": "2026-11-24",
+    "this_run_key": "95cbd212f9792e34",
+    "day": "2026-12-18",
     "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
   },
   "preflight": {
@@ -23,19 +23,9 @@
         "detail": "依赖树 OK (328 个包)"
       },
       {
-        "name": "dsh_executable",
+        "name": "trigger_runtime",
         "ok": true,
-        "detail": "dsh CLI found"
-      },
-      {
-        "name": "dsh_credential_environment",
-        "ok": true,
-        "detail": "DEEPSEEK_API_KEY present in process environment (value not inspected)"
-      },
-      {
-        "name": "dsh_effective_provider_model",
-        "ok": true,
-        "detail": "effective provider=deepseek-official model=deepseek-flash; allowed"
+        "detail": "DSH_SESSION: trigger owned by the DSH scheduler; the dsh CLI credential/provider checks are Windows-wrapper-only and are not applicable (declared mode, not a silent skip)"
       },
       {
         "name": "lock_free",
@@ -45,12 +35,12 @@
       {
         "name": "prev_run_known",
         "ok": true,
-        "detail": "总线最近记录 verdict=OK @ 2026-11-13 07:16:54"
+        "detail": "总线最近记录 verdict=PARTIAL @ 2026-12-17 12:06:09"
       },
       {
         "name": "lane_status_available",
         "ok": true,
-        "detail": "verdict=ATTENTION problems=5; refreshed_stale=True; refresh=exit=1"
+        "detail": "verdict=ATTENTION problems=3; refreshed_stale=True; refresh=exit=1"
       },
       {
         "name": "coordination_board",
@@ -66,40 +56,41 @@
   },
   "lock": {
     "lane": "ZP-k3-review",
-    "pid": 32132,
-    "acquired_at": "2026-11-24 07:10:01",
-    "acquired_ts": 1795475415.4337213,
+    "pid": 13760,
+    "acquired_at": "2026-12-18 12:05:05",
+    "acquired_ts": 1797566761.8237035,
     "host": "JEROME"
   },
   "previous_run": {
     "bus_record": {
-      "run_id": "ZP-k3-review-20261113T071654-23508",
+      "run_id": "ZP-k3-review-20261217T120609-26532",
       "lane": "ZP-k3-review",
-      "trigger": "schtasks",
-      "fired_at": "2026-11-13 07:16:54",
-      "ended_at": "2026-11-13 07:16:54",
-      "idempotency_key": "4c5c4142808d8cc4",
+      "trigger": "dsh",
+      "fired_at": "2026-12-17 12:05:09",
+      "ended_at": "2026-12-17 12:06:09",
+      "idempotency_key": "a6e44ed7be59410f",
       "key_consumed": true,
-      "dsh_exit": 0,
-      "wrapper_exit": 0,
-      "verdict": "OK",
+      "dsh_exit": null,
+      "wrapper_exit": null,
+      "verdict": "PARTIAL",
       "state": "completed",
       "blocked_reason": "",
       "guard": {
         "ok": true
       },
-      "report": ".hermes/logs/2026-11-13-ZP-k3-review.md",
+      "report": ".hermes/logs/2026-12-17-ZP-k3-review.md",
       "report_auto_generated": false,
-      "files": [
-        "docs/assets/2026-11-12/"
-      ],
-      "pushed": true,
-      "head": "ce09a937",
-      "source": "lane-git-commit.py"
+      "files": [],
+      "pushed": false,
+      "head": "",
+      "source": "dsh-lane-bus.py",
+      "note": "",
+      "delivered_summary": "",
+      "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
     },
-    "latest_report": ".hermes/logs/2026-11-13-ZP-k3-review.md",
+    "latest_report": ".hermes/logs/2026-12-17-ZP-k3-review.md",
     "delivered_files_from_report": [
-      "`.hermes/logs/2026-11-13-ZP-k3-review.md`（本报告；唯一写盘；零 `src/`、零共享账本、零队列、零历史报告改动）"
+      "`.hermes/logs/2026-12-17-ZP-k3-review.md`（本文件）；`.hermes/logs/independent-verify-2026-12-17.json`（運行面 + 7 URL 斷言 + 12-16 交付核驗 + 12-16 GSC + blocker 包）；**收尾將跑 `scripts\\lane-bus.cmd finish --lane ZP-k3-review`**；零 `src/`、零 Blog、零賬本/隊列/看板/歷史報告改寫"
     ]
   },
   "sibling_lanes": [
@@ -107,24 +98,30 @@
       "lane": "ZP-daily-content",
       "status": "PENDING",
       "report": null,
-      "start": "21:17"
+      "start": "18:17"
+    },
+    {
+      "lane": "ZP-weekly-meta",
+      "status": "PENDING",
+      "report": null,
+      "start": "19:23"
     }
   ],
   "retry_queue": [
     {
-      "kind": "UNRESOLVED_DAY",
-      "day": "2026-11-24",
-      "status": "STALE",
-      "notes": [
-        "ran but no report file dated 2026-11-24"
-      ]
+      "kind": "FOLLOW_UP_PARTIAL",
+      "run_id": "ZP-k3-review-20261217T120609-26532",
+      "reason": "真实交付已完成; 仅处理 NEXT, 不得重做 DELIVERED",
+      "next": "①（host，P0）push `21ebb4d6`（blog 長文標題裁定，local ahead 1；origin_ssh=`4a1727f0`）並收 12-17 k3 報告/JSON；②（daily 下輪，P1）按 12-16 daily NEXT 選下一篇 G1 零點擊頁（ja small-batch / en small-batch 優先；food-boxes en/ja 待 zh 7d 後；a2-posters 仍卡 D1）；③（K3，P1）D1 posters 三套價 / D3 ja 無源聲明 + doujin `24h 特急` title 待拍板；D2 已完全關閉",
+      "report": ".hermes/logs/2026-12-17-ZP-k3-review.md",
+      "candidate_files": []
     }
   ],
   "suppressed_retry_queue": [],
   "coordination": {
     "board_path": ".hermes/logs/coordination-board.json",
     "available": true,
-    "run_date": "2026-11-24",
+    "run_date": "2026-12-18",
     "ready_task_ids": [
       "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL"
     ],
@@ -205,13 +202,13 @@
       },
       "weekly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-weekly-2026-11-20.json",
-        "review_date": "2026-11-20"
+        "path": ".hermes/logs/periodic-review-weekly-2026-12-11.json",
+        "review_date": "2026-12-11"
       },
       "monthly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-monthly-2026-10-28.json",
-        "review_date": "2026-10-28"
+        "path": ".hermes/logs/periodic-review-monthly-2026-12-04.json",
+        "review_date": "2026-12-04"
       }
     },
     "scheduler_recovery": "NOT_PROVEN"

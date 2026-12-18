@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-17",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-17T12:05+08:00",
+ "run_mode": "DSH lane-bus start OK; finish pending",
+ "lane_bus": {
+  "start": {
+   "exit": 0,
+   "preflight_exit": 0,
+   "lock_pid": 18160,
+   "run_context": "2026-12-17 12:05:03",
+   "key": "a6e44ed7be59410f",
+   "trigger_layer": "DSH"
+  },
+  "finish": "PENDING (to run after report)"
+ },
+ "daily_12_16": {
+  "delivery": "7733cfa4 food-boxes zh-hk G1 direct answer (+27/-5 ProductPageV9); live data-direct-answer PASS; in origin_ssh 4a1727f0",
+  "gsc_bundle": "docs/assets/2026-12-16/gsc-bundle-manifest.json OK",
+  "dsh_bus": "ZP-daily-content-20261216T182135-20876 PARTIAL (18:17->18:21)"
+ },
+ "gsc_12_16": {
+  "status": "OK",
+  "window": "2026-11-18..2026-12-15",
+  "property": {
+   "rows": 27,
+   "clicks": 528,
+   "impressions": 39256,
+   "ctr_pct": 1.345,
+   "position": 21.1598
+  },
+  "page": {
+   "rows": 595,
+   "clicks": 535,
+   "impressions": 43846,
+   "ctr_pct": 1.2202,
+   "position": 21.8639
+  },
+  "query_page": {
+   "rows": 3059,
+   "clicks": 75,
+   "impressions": 22522,
+   "ctr_pct": 0.333,
+   "position": 32.1577
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "k3_bus_rows_12_16": [
+  "ZP-k3-review-20261216T121820-24960 PARTIAL (12:17->12:18)",
+  "ZP-daily-content-20261216T182135-20876 PARTIAL",
+  "ZP-cron-watchdog-20261216T181003-3172 PARTIAL"
+ ],
+ "k3_reports_tracked": [
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16"
+ ],
+ "blog_decision_12_16": "21ebb4d6 READY_WITH_GATES (4 gates; 2 pages movable 1 HOLD); local ahead 1, not pushed; k3 does not approve",
+ "closures": {
+  "d2": true,
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "ja_product_name_hits": 0,
+  "old_phone_visible": 0
+ },
+ "residuals": {
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live (D1)",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live (D3)"
+ },
+ "blockers": [
+  "B1 21ebb4d6 (blog title decision) local ahead 1, not pushed; origin_ssh=4a1727f0.",
+  "B2 12-17 k3 finish pending (this run).",
+  "B3 12-16 k3 report had no BUS line; this run adds it (cosmetic).",
+  "B4 no 2026-12-17 GSC bundle; latest is 12-16.",
+  "B5 D1 posters multi-price and D3 ja unsourced/24h title pending K3."
+ ],
+ "next_tasks": [
+  "host-20261218-push-21ebb4d6-and-k3-report",
+  "daily-20261218-g1-next-page",
+  "k3-20261218-decide-d1-d3"
+ ],
+ "ledger_write": false
+}

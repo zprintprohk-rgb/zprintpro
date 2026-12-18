@@ -1,0 +1,168 @@
+{
+  "lane": "ZP-cron-watchdog",
+  "generated_at": "2026-12-17 18:07:05",
+  "repo": "F:\\zprintpro-nextjs",
+  "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
+  "idempotency": {
+    "this_run_key": "abf3b3875e5505f5",
+    "day": "2026-12-17",
+    "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
+  },
+  "preflight": {
+    "verdict": "ok",
+    "blocked_reason": "",
+    "checks": [
+      {
+        "name": "repo_worktree_branch",
+        "ok": true,
+        "detail": "repo OK, branch=main"
+      },
+      {
+        "name": "deps_tree_integrity",
+        "ok": true,
+        "detail": "依赖树 OK (328 个包)"
+      },
+      {
+        "name": "trigger_runtime",
+        "ok": true,
+        "detail": "DSH_SESSION: trigger owned by the DSH scheduler; the dsh CLI credential/provider checks are Windows-wrapper-only and are not applicable (declared mode, not a silent skip)"
+      },
+      {
+        "name": "lock_free",
+        "ok": true,
+        "detail": "无锁"
+      },
+      {
+        "name": "prev_run_known",
+        "ok": true,
+        "detail": "总线最近记录 verdict=PARTIAL @ 2026-12-16 18:10:03"
+      },
+      {
+        "name": "lane_status_available",
+        "ok": true,
+        "detail": "verdict=ATTENTION problems=5; refreshed_stale=False; refresh=not_needed"
+      },
+      {
+        "name": "coordination_board",
+        "ok": true,
+        "detail": "coordination board rebuilt"
+      },
+      {
+        "name": "lock_acquired",
+        "ok": true,
+        "detail": "F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
+      }
+    ]
+  },
+  "lock": {
+    "lane": "ZP-cron-watchdog",
+    "pid": 16400,
+    "acquired_at": "2026-12-17 18:07:05",
+    "acquired_ts": 1797502026.4949145,
+    "host": "JEROME"
+  },
+  "previous_run": {
+    "bus_record": {
+      "run_id": "ZP-cron-watchdog-20261216T181003-3172",
+      "lane": "ZP-cron-watchdog",
+      "trigger": "dsh",
+      "fired_at": "2026-12-16 18:07:07",
+      "ended_at": "2026-12-16 18:10:03",
+      "idempotency_key": "e28fe7ec35e5a56f",
+      "key_consumed": true,
+      "dsh_exit": null,
+      "wrapper_exit": null,
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "blocked_reason": "",
+      "guard": {
+        "ok": true
+      },
+      "report": ".hermes/logs/2026-12-16-ZP-cron-watchdog.md",
+      "report_auto_generated": false,
+      "files": [],
+      "pushed": false,
+      "head": "",
+      "source": "dsh-lane-bus.py",
+      "note": "",
+      "delivered_summary": "",
+      "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
+    },
+    "latest_report": ".hermes/logs/2026-12-16-ZP-cron-watchdog.md",
+    "delivered_files_from_report": [
+      "`.hermes/logs/2026-12-16-ZP-cron-watchdog.md`（本文件）· `.hermes/logs/2026-12-16-ZP-cron-watchdog-facts.json`（機器可讀四方事實）· `.hermes/logs/ZP-cron-watchdog-state.json` **v15**（復發計數／last_seen／next_check／evidence／result 更新；k3 BUS 標記復發 1→2、REPO_DIRTY 8→9；不重複開單）· `lane-runs.jsonl` **第 183 行**（`ZP-cron-watchdog-20261216T181003-3172`，trigger=dsh，fired 18:07:07 → ended 18:10:03，verdict=PARTIAL，key_consumed=true，source=dsh-lane-bus.py）· `lane.lock` 已由 finish 釋放（release_exit=0）· `.hermes/logs/dsh-reconcile-2026-12-16.json`（收尾自檢四方對賬）。**本輪零 `src/` 寫入、零 `git add`、零 commit、零 push；未改寫 `lane-status.json`／他人報告／歷史總線行；未代刪或代搶他人鎖；未新建／修改任何定時任務；未把「DSH 已投遞」當「內容已交付」。**"
+    ]
+  },
+  "sibling_lanes": [
+    {
+      "lane": "ZP-daily-content",
+      "status": "PENDING",
+      "report": null,
+      "start": "18:17"
+    },
+    {
+      "lane": "ZP-k3-review",
+      "status": "PARTIAL",
+      "report": "2026-12-17-ZP-k3-review.md",
+      "start": "12:05"
+    }
+  ],
+  "retry_queue": [
+    {
+      "kind": "FOLLOW_UP_PARTIAL",
+      "run_id": "ZP-cron-watchdog-20261216T181003-3172",
+      "reason": "真实交付已完成; 仅处理 NEXT, 不得重做 DELIVERED",
+      "next": "①（**daily 12-16 18:17，P0**）採樣時（18:07）尚未到點，**不得雙跑**；到點後先看 `lane.lock`，只處理 12-16 k3 NEXT②：按 12-15 daily NEXT 選下一篇 G1 零點擊頁（food-packaging／ja small-batch／en small-batch 優先；a2-posters 仍卡 D1）；D2 已由 k3 12-16 完全關閉（en `100 pcs` 是 FAQ 例子，不是 MOQ，12-15 k3「en 殘 1」是誤報）；照 STEP -2 跑 start/finish、寫當日報告四欄。②（**host，P0**）HEAD `c901441d`（12-15 daily report/evidence/GSC bundle/PDP ledger，docs-only 10 檔 +5,408/−5）**領先 origin_ssh/main `9dcd4a78` 1 個 commit（未 push）**；上次 push 12-15 18:25:27，>10 min 窗口已過；把本輪及未入庫車道產物一併攢批 commit/push（`2026-12-16-ZP-k3-review.md` + verify、12-15 watchdog report+facts、12-15 k3 report+verify、state v15、reconcile 等）。③（**k3，P2**）12-16 k3 報告**再缺**自身 `BUS: started=… finished=… verdict=…` 行（bus 行已由 finish 寫入）→ 復發 2；下輪在 finish 前補上。④（**k3 12-17 12:05，P1**）只處理 12-16 NEXT：D1 posters 三套價／D3 ja 無源聲明 + doujin `24h 特急` title 待 K3；12-14 k3 報告仍離總線（bus 0 行）。⑤（**weekly 12-18／blog 12-19，P1**）上次自然輪（12-11／12-12）四欄齊但**離總線**（bus 各 0 行）；到期輪須跑 start/finish 補收尾，歷史缺口只記診斷、不改寫成當時成功。⑥（**K3，P1**）D1 posters 三套價／D3 ja 無源聲明 + doujin title 待拍板。⑦（**lane-status，P2**）`need_human` 仍把 `PARTIAL`（k3 12-16）列入 K3 動作類；只記觀察，本輪不開新單、不改生成器。⑧（**正向，P2**）DSH 收尾鏈自 12-14 起已連續凡自然輪皆閉環（12-14 daily、12-15 k3/daily/watchdog、12-16 k3 皆有 dsh bus 行 + 報告四欄）；本輪 watchdog +0.180s 按點，k3 12-16 遲 11m22s（單條、非積壓）；watch 12-16 18:17 daily 是否維持。",
+      "report": ".hermes/logs/2026-12-16-ZP-cron-watchdog.md",
+      "candidate_files": []
+    }
+  ],
+  "suppressed_retry_queue": [],
+  "coordination": {
+    "board_path": ".hermes/logs/coordination-board.json",
+    "available": true,
+    "run_date": "2026-12-17",
+    "ready_task_ids": [],
+    "ready_tasks": [],
+    "input_availability": {
+      "strategy_queue": {
+        "available": true,
+        "path": ".hermes/logs/strategy-task-queue.json"
+      },
+      "blog_queue": {
+        "available": true,
+        "path": ".hermes/cron-prompts/blog-money-keyword-queue.json"
+      },
+      "lane_status": {
+        "available": true,
+        "path": ".hermes/logs/lane-status.json"
+      },
+      "gsc_delta": {
+        "available": true,
+        "path": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "analysis_date": "2026-11-19"
+      },
+      "weekly_review": {
+        "available": true,
+        "path": ".hermes/logs/periodic-review-weekly-2026-12-11.json",
+        "review_date": "2026-12-11"
+      },
+      "monthly_review": {
+        "available": true,
+        "path": ".hermes/logs/periodic-review-monthly-2026-12-04.json",
+        "review_date": "2026-12-04"
+      }
+    },
+    "scheduler_recovery": "NOT_PROVEN"
+  },
+  "instructions_to_lane": [
+    "先读本文件与 .hermes/logs/lane-status.json, 再决定今天做什么 (契约第 -1 优先级)",
+    "必须先消费 coordination.ready_tasks 与共享板的上游证据; 只有 status=READY 且 owner_lane=本车道的任务可执行",
+    "WAITING_K3/BLOCKED_INFRA/SCHEDULED/MEASURE_HOLD 不得被本车道改写为 READY; 复测未到不得叠加新变量",
+    "缺 GSC/周报等可选输入时保留 available=false 与 NO_CURRENT_BASELINE; 不得造数, 也不得退回独立选词/独立写文",
+    "FOLLOW_UP_PARTIAL 只处理报告 NEXT, 不重做 DELIVERED; 其他 retry_queue 项才按 RETRY_OF(<run_id>) 恢复",
+    "NO_OP 是证据完整的合法退出, 不自动重试; suppressed_retry_queue 已闭合, 不得重新派发",
+    "sibling_lanes 里今日已改过的文件, 本轮不得再次改写 (跨车道避让, 防撞车)",
+    "报告名 <YYYY-MM-DD>-<lane>.md, 首段必含 VERDICT/CONSUMED/DELIVERED/NEXT 四行; PARTIAL 不得写成 OK"
+  ]
+}

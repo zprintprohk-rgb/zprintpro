@@ -140,3 +140,40 @@
 | 2026-11-24 07:11:58 | ZP-cron-watchdog | ⚠️ 6 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | FAILED ZP-weekly-meta | MISSING ZP-blog-deepfix | STALE ZP-k3-review | — |
 | 2026-11-24 07:17:15 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-24-ZP-k3-review.md` | NONE | ✅ push |
 | 2026-11-24 07:18:24 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | FAILED ZP-weekly-meta | MISSING ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-11-25 06:43:18 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | FAILED ZP-weekly-meta | MISSING ZP-blog-deepfix | PENDING ZP-k3-review | — |
+| 2026-11-25 07:15:29 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-25-ZP-k3-review.md` | NONE | ✅ push |
+| 2026-11-25 18:07:16 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | FAILED ZP-weekly-meta | MISSING ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-11-25 18:21:56 | ZP-daily-content | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-25-ZP-daily-content.md` | NONE | NO_PUSH |
+| 2026-11-26 03:01:05 | ZP-cron-watchdog | ⚠️ 1 条告警 | `cron-watchdog-alerts.md` (告警时才写) | — | — |
+| 2026-11-26 12:11:58 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-26-ZP-k3-review.md` | NONE | ✅ push |
+| 2026-11-26 18:08:31 | ZP-cron-watchdog | ⚠️ 4 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | FAILED ZP-weekly-meta | MISSING ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-11-27 18:07:11 | ZP-cron-watchdog | ⚠️ 6 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | PENDING ZP-weekly-meta | MISSING ZP-blog-deepfix | BLOCKED ZP-k3-review | — |
+| 2026-11-27 19:32:09 | ZP-weekly-meta | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-27-ZP-weekly-meta.md` | NONE | ✅ push |
+| 2026-11-28 12:10:12 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-28-ZP-k3-review.md` | docs/assets/2026-11-28/ | ✅ push |
+| 2026-11-28 18:07:10 | ZP-cron-watchdog | ⚠️ 4 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | PARTIAL ZP-weekly-meta | PENDING ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-11-28 18:23:35 | ZP-daily-content | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-28-ZP-daily-content.md` | src/data/products.ts, src/data/sku-seo-data.ts | NO_PUSH |
+| 2026-11-28 20:22:58 | ZP-blog-deepfix | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-28-ZP-blog-deepfix.md` | src/data/blog-data/en.json, src/data/blog-data/ja.json, src/data/blog-data/zh-hk.json | ✅ push |
+| 2026-11-29 12:12:22 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-29-ZP-k3-review.md` | NONE | NO_PUSH |
+| 2026-11-29 18:07:08 | ZP-cron-watchdog | ⚠️ 3 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | PARTIAL ZP-weekly-meta | PARTIAL ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-11-29 18:21:47 | ZP-daily-content | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-29-ZP-daily-content.md` | NONE | ✅ push |
+| 2026-11-30 12:18:28 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-30-ZP-k3-review.md` | NONE | ✅ push |
+| 2026-11-30 18:07:41 | ZP-cron-watchdog | ⚠️ 3 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | PARTIAL ZP-weekly-meta | PARTIAL ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-11-30 18:22:54 | ZP-daily-content | ✅ 完成 (exit=0) | `.hermes/logs/2026-11-30-ZP-daily-content.md` | src/data/blog-data/en.json, src/data/blog-data/zh-hk.json, src/lib/seo.ts | ✅ push |
+| 2026-12-01 12:13:04 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-12-01-ZP-k3-review.md` | NONE | ✅ push |
+| 2026-12-01 18:07:12 | ZP-cron-watchdog | ⚠️ 3 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | PARTIAL ZP-weekly-meta | PARTIAL ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-12-01 18:20:44 | ZP-daily-content | FAILED(dsh) (exit=1) | `.hermes/logs/2026-12-01-ZP-daily-content.failure.md` | NONE | NO_PUSH |
+| 2026-12-02 12:05:16 | ZP-k3-review | FAILED(dsh) (exit=1) | `.hermes/logs/2026-12-02-ZP-k3-review.failure.md` | NONE | NO_PUSH |
+| 2026-12-02 18:07:15 | ZP-cron-watchdog | ⚠️ 6 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | PARTIAL ZP-weekly-meta | PARTIAL ZP-blog-deepfix | FAILED ZP-k3-review | — |
+| 2026-12-02 18:17:08 | ZP-daily-content | FAILED(dsh) (exit=1) | `.hermes/logs/2026-12-02-ZP-daily-content.failure.md` | NONE | NO_PUSH |
+| 2026-12-05 18:07:35 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | MISSING ZP-weekly-meta | PENDING ZP-blog-deepfix | MISSING ZP-k3-review | — |
+| 2026-12-05 18:21:28 | ZP-daily-content | ✅ 完成 (exit=0) | `.hermes/logs/2026-12-05-ZP-daily-content.md` | NONE | ✅ push |
+| 2026-12-07 12:09:48 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-12-07-ZP-k3-review.md` | NONE | ✅ push |
+| 2026-12-08 12:09:38 | ZP-k3-review | FAILED(push) (exit=5) | `.hermes/logs/2026-12-08-ZP-k3-review.md` | docs/assets/2026-12-08/gsc-query-page-manifest.json, docs/assets/2026-12-08/analysis-summary.json, docs/assets/2026-12-08/ga4-organic-landing-28d.csv, docs/assets/2026-12-08/gsc-date-35d.csv, docs/assets/2026-12-08/gsc-page-28d.csv, docs/assets/2026-12-08/gsc-query-28d.csv, docs/assets/2026-12-08/gsc-query-country-28d.csv, docs/assets/2026-12-08/gsc-query-page-28d.csv, docs/assets/2026-12-08/slot-audit-28d.json | NO_PUSH |
+| 2026-12-08 18:07:22 | ZP-cron-watchdog | ⚠️ 6 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | MISSING ZP-weekly-meta | MISSING ZP-blog-deepfix | FAILED ZP-k3-review | — |
+| 2026-12-08 18:22:10 | ZP-daily-content | FAILED(push) (exit=5) | `.hermes/logs/2026-12-08-ZP-daily-content.md` | docs/assets/2026-12-08/analysis-summary.json, docs/assets/2026-12-08/gsc-query-page-manifest.json, docs/assets/2026-12-08/slot-audit-28d.json, src/data/category-conversion-blocks.ts, src/data/category-seo-content.ts | NO_PUSH |
+| 2026-12-09 12:09:41 | ZP-k3-review | ✅ 完成 (exit=0) | `.hermes/logs/2026-12-09-ZP-k3-review.md` | NONE | ✅ push |
+| 2026-12-09 18:07:40 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | MISSING ZP-weekly-meta | MISSING ZP-blog-deepfix | PARTIAL ZP-k3-review | — |
+| 2026-12-09 18:21:41 | ZP-daily-content | ✅ 完成 (exit=0) | `.hermes/logs/2026-12-09-ZP-daily-content.md` | src/components/WhatsAppFloat.tsx, src/components/category/CategorySidebar.tsx, src/components/home/HotProducts.tsx, src/lib/whatsapp.ts | ✅ push |
+| 2026-12-13 08:24:00 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | CONTENT_DELIVERED_BUT_BUS_PARTIAL ZP-weekly-meta | CONTENT_DELIVERED_BUT_BUS_PARTIAL ZP-blog-deepfix | PENDING ZP-k3-review | — |
+| 2026-12-13 10:58:22 | ZP-cron-watchdog | ⚠️ 5 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PENDING ZP-daily-content | CONTENT_DELIVERED_BUT_BUS_PARTIAL ZP-weekly-meta | CONTENT_DELIVERED_BUT_BUS_PARTIAL ZP-blog-deepfix | PENDING ZP-k3-review | — |
+| 2026-12-17 19:13:57 | ZP-cron-watchdog | ⚠️ 6 条告警 | `cron-watchdog-alerts.md` (告警时才写) | PARTIAL ZP-daily-content | CONTENT_DELIVERED_BUT_BUS_PARTIAL ZP-weekly-meta | CONTENT_DELIVERED_BUT_BUS_PARTIAL ZP-blog-deepfix | PARTIAL ZP-k3-review | — |

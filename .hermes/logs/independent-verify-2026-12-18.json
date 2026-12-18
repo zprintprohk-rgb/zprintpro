@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-18",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-18T12:05+08:00",
+ "run_mode": "DSH lane-bus start OK; finish pending",
+ "lane_bus": {
+  "start": {
+   "exit": 0,
+   "preflight_exit": 0,
+   "lock_pid": 13760,
+   "run_context": "2026-12-18 12:05:05",
+   "key": "95cbd212f9792e34",
+   "trigger_layer": "DSH"
+  },
+  "finish": "PENDING (to run after report)"
+ },
+ "daily_12_17": {
+  "delivery": "a81057a2 removable-stickers zh-hk G1 direct answer (+31/-5 ProductPageV9); live data-direct-answer PASS; in origin_ssh 38e6818e",
+  "gsc_bundle": "docs/assets/2026-12-17/gsc-bundle-manifest.json OK",
+  "dsh_bus": "ZP-daily-content-20261217T184956-27288 PARTIAL (18:17->18:49)"
+ },
+ "gsc_12_17": {
+  "status": "OK",
+  "window": "2026-11-19..2026-12-16",
+  "property": {
+   "rows": 27,
+   "clicks": 538,
+   "impressions": 39552,
+   "ctr_pct": 1.3602,
+   "position": 21.2193
+  },
+  "page": {
+   "rows": 595,
+   "clicks": 545,
+   "impressions": 44119,
+   "ctr_pct": 1.2353,
+   "position": 21.9176
+  },
+  "query_page": {
+   "rows": 3073,
+   "clicks": 78,
+   "impressions": 22576,
+   "ctr_pct": 0.3455,
+   "position": 32.3775
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "k3_untracked": [
+  ".hermes/logs/2026-12-17-ZP-k3-review.md",
+  ".hermes/logs/independent-verify-2026-12-17.json"
+ ],
+ "blog_decision_21ebb4d6_pushed": true,
+ "cohort_guard_38e6818e": "D7 FIX_SIGNAL false-positive guard (selftest 8/8)",
+ "closures": {
+  "d2": true,
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "ja_product_name_hits": 0,
+  "old_phone_visible": 0,
+  "food_boxes_direct_answer": true,
+  "removable_direct_answer": true
+ },
+ "residuals": {
+  "posters_first_answer": "A2 HK$6-9 / A1 HK$10-16 bulk ladder still live (D1)",
+  "sb": "銅板紙（熱熔膠）+ HK$200-350 + From $0.05 still live (D3)"
+ },
+ "blockers": [
+  "B1 12-17 k3 report + independent JSON untracked; host commit pending.",
+  "B2 12-18 k3 finish pending (this run).",
+  "B3 no 2026-12-18 GSC bundle; latest is 12-17.",
+  "B4 D1 posters multi-price and D3 ja unsourced/24h title pending K3.",
+  "P2 cohort D7 FIX_SIGNAL guard 38e6818e selftest 8/8; D7 re-run pending."
+ ],
+ "next_tasks": [
+  "host-20261219-commit-k3-1217-1218",
+  "daily-20261219-g1-next-page",
+  "k3-20261219-decide-d1-d3"
+ ],
+ "ledger_write": false
+}

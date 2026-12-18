@@ -1,11 +1,11 @@
 {
   "lane": "ZP-blog-deepfix",
-  "generated_at": "2026-11-07 23:47:00",
+  "generated_at": "2026-11-28 20:17:00",
   "repo": "F:\\zprintpro-nextjs",
   "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
   "idempotency": {
-    "this_run_key": "e2c2a2a60f4db26d",
-    "day": "2026-11-07",
+    "this_run_key": "0dc9395a11ff8ab7",
+    "day": "2026-11-28",
     "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
   },
   "preflight": {
@@ -45,12 +45,17 @@
       {
         "name": "prev_run_known",
         "ok": true,
-        "detail": "总线最近记录 verdict=OK @ 2026-10-31 23:53:34"
+        "detail": "总线最近记录 verdict=OK @ 2026-11-07 23:53:21"
       },
       {
         "name": "lane_status_available",
         "ok": true,
-        "detail": "verdict=ATTENTION problems=9"
+        "detail": "verdict=ATTENTION problems=4; refreshed_stale=False; refresh=not_needed"
+      },
+      {
+        "name": "coordination_board",
+        "ok": true,
+        "detail": "coordination board rebuilt"
       },
       {
         "name": "lock_acquired",
@@ -61,19 +66,19 @@
   },
   "lock": {
     "lane": "ZP-blog-deepfix",
-    "pid": 44956,
-    "acquired_at": "2026-11-07 23:47:00",
-    "acquired_ts": 1794066420.8380094,
+    "pid": 31008,
+    "acquired_at": "2026-11-28 20:17:00",
+    "acquired_ts": 1795868220.8812954,
     "host": "JEROME"
   },
   "previous_run": {
     "bus_record": {
-      "run_id": "ZP-blog-deepfix-20261031T235334-21096",
+      "run_id": "ZP-blog-deepfix-20261107T235321-30504",
       "lane": "ZP-blog-deepfix",
       "trigger": "schtasks",
-      "fired_at": "2026-10-31 23:53:34",
-      "ended_at": "2026-10-31 23:53:34",
-      "idempotency_key": "b35263a09b23882e",
+      "fired_at": "2026-11-07 23:53:21",
+      "ended_at": "2026-11-07 23:53:21",
+      "idempotency_key": "e2c2a2a60f4db26d",
       "key_consumed": true,
       "dsh_exit": 0,
       "wrapper_exit": 0,
@@ -83,46 +88,127 @@
       "guard": {
         "ok": true
       },
-      "report": ".hermes/logs/2026-10-31-ZP-blog-deepfix.md",
+      "report": ".hermes/logs/2026-11-07-ZP-blog-deepfix.md",
       "report_auto_generated": false,
       "files": [
-        "src/data/blog-data/zh-hk.json"
+        "docs/assets/2026-11-07/gsc-focus-query-position-delta.png",
+        "docs/assets/2026-11-07/gsc-four-window-kpi-delta.png"
       ],
-      "pushed": false,
-      "head": "017bec8c",
+      "pushed": true,
+      "head": "911def1e",
       "source": "lane-git-commit.py"
     },
-    "latest_report": ".hermes/logs/2026-11-01-blog-deepfix.md",
+    "latest_report": ".hermes/logs/2026-11-07-ZP-blog-deepfix.md",
     "delivered_files_from_report": [
-      "**测量底座审计**（战略第 1-2 周「修测量与事实底座」动作；非内容交付）——国家分布（21",
-      "127 imps：zh-hk 57.9% / en-us 13.0% / ja 10.9% / apac 5.3% / en-other 2.9% / other 10.0%）＋ 14 条带钱词精确基线 ＋ 12 条 query×page 承接浓度（split / mixed / concentrated）→ `.hermes/logs/money-keyword-measurement-audit-2026-11-01.json`；**未改任何 src／文章**（队列无可执行内容项）"
+      "`.hermes/logs/blog-remeasure-triage-2026-11-07.json`（三项 baseline→11-03→11-07 观测、7d 交叉核对、query×page 承接、线上复核、owner/retry_at/exit_criteria、F-01 精确补丁）＋ 本报告。**零 `src/` 写入、零 `blog-data` 写入、零队列写入**（理由见 §6）"
     ]
   },
   "sibling_lanes": [
     {
       "lane": "ZP-daily-content",
-      "status": "FAILED",
-      "report": "2026-11-07-ZP-daily-content.failure.md",
-      "start": "21:17"
-    },
-    {
-      "lane": "ZP-gsc-feedback",
-      "status": "FAILED",
-      "report": "2026-11-07-ZP-gsc-feedback.md",
-      "start": "20:13"
+      "status": "PENDING",
+      "report": null,
+      "start": "18:17"
     },
     {
       "lane": "ZP-k3-review",
-      "status": "MISSING",
-      "report": null,
-      "start": "07:10"
+      "status": "PARTIAL",
+      "report": "2026-11-28-ZP-k3-review.md",
+      "start": "12:05"
     }
   ],
   "retry_queue": [],
+  "suppressed_retry_queue": [],
+  "coordination": {
+    "board_path": ".hermes/logs/coordination-board.json",
+    "available": true,
+    "run_date": "2026-11-28",
+    "ready_task_ids": [
+      "FIX-20261030-BLOG-CERT-PHRASES"
+    ],
+    "ready_tasks": [
+      {
+        "task_id": "FIX-20261030-BLOG-CERT-PHRASES",
+        "source": "strategy_task_queue",
+        "cluster": "all",
+        "query": [],
+        "baseline": {
+          "status": "NO_CURRENT_BASELINE",
+          "scope": "all-country GSC query rows; no query/page/country join inferred",
+          "window": "2026-10-14..2026-11-10",
+          "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+          "rows": {}
+        },
+        "owner_lane": "ZP-blog-deepfix",
+        "status": "READY",
+        "priority": 0.72,
+        "upstream_inputs": [
+          "`.hermes/logs/2026-10-30-blog-cert-claims-inventory.md`（唯一词组+次数+文件分布+样例; 顶层: EU REACH 259 / FDA 21 CFR 175.300 108 / FDA 食品級 27 / GB 4806.8-2022 25 / SGS 13 / Cert No. available on request 10）。口径声明: 不可与 daily-content 车道「296 处/8 文件」互证（扫描面不同）",
+          ".hermes/logs/commercial-truth-decisions-2026-11-13.json"
+        ],
+        "approval_gate": "K3 2026-11-13 CT-20261113-D1-D6 D6: A组删自有认证/测试声明并保留工艺知识；B组材料与订单合规确认；C组仅保留公共法规中性解释。禁止无上下文全局替换。",
+        "write_scope": [
+          "src/data/blog-data/zh-hk.json (certification claims only, context-reviewed)",
+          "src/data/blog-data/en.json (certification claims only, context-reviewed)",
+          "src/data/blog-data/ja.json (certification claims only, context-reviewed)"
+        ],
+        "production_deploy": null,
+        "online_verify": null,
+        "retest": {
+          "next_check": "D1/D2 + 7/14/28d after actual deployment",
+          "required_windows": [
+            "7d",
+            "14d",
+            "28d"
+          ]
+        },
+        "retry_at": null,
+        "exit_criteria": "Consume only the bounded scope, record deployment and independent online verification, then retest; DONE history is immutable.",
+        "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
+        "result": null,
+        "execution_commit": null,
+        "decision_record": ".hermes/logs/commercial-truth-decisions-2026-11-13.json"
+      }
+    ],
+    "input_availability": {
+      "strategy_queue": {
+        "available": true,
+        "path": ".hermes/logs/strategy-task-queue.json"
+      },
+      "blog_queue": {
+        "available": true,
+        "path": ".hermes/cron-prompts/blog-money-keyword-queue.json"
+      },
+      "lane_status": {
+        "available": true,
+        "path": ".hermes/logs/lane-status.json"
+      },
+      "gsc_delta": {
+        "available": true,
+        "path": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "analysis_date": "2026-11-19"
+      },
+      "weekly_review": {
+        "available": true,
+        "path": ".hermes/logs/periodic-review-weekly-2026-11-27.json",
+        "review_date": "2026-11-27"
+      },
+      "monthly_review": {
+        "available": true,
+        "path": ".hermes/logs/periodic-review-monthly-2026-10-28.json",
+        "review_date": "2026-10-28"
+      }
+    },
+    "scheduler_recovery": "NOT_PROVEN"
+  },
   "instructions_to_lane": [
     "先读本文件与 .hermes/logs/lane-status.json, 再决定今天做什么 (契约第 -1 优先级)",
-    "retry_queue 非空时优先重做其中的未完成项, 报告首段写 RETRY_OF(<run_id>)",
+    "必须先消费 coordination.ready_tasks 与共享板的上游证据; 只有 status=READY 且 owner_lane=本车道的任务可执行",
+    "WAITING_K3/BLOCKED_INFRA/SCHEDULED/MEASURE_HOLD 不得被本车道改写为 READY; 复测未到不得叠加新变量",
+    "缺 GSC/周报等可选输入时保留 available=false 与 NO_CURRENT_BASELINE; 不得造数, 也不得退回独立选词/独立写文",
+    "FOLLOW_UP_PARTIAL 只处理报告 NEXT, 不重做 DELIVERED; 其他 retry_queue 项才按 RETRY_OF(<run_id>) 恢复",
+    "NO_OP 是证据完整的合法退出, 不自动重试; suppressed_retry_queue 已闭合, 不得重新派发",
     "sibling_lanes 里今日已改过的文件, 本轮不得再次改写 (跨车道避让, 防撞车)",
-    "报告名 <YYYY-MM-DD>-<lane>.md, 首段必含 VERDICT/CONSUMED/DELIVERED/NEXT 四行"
+    "报告名 <YYYY-MM-DD>-<lane>.md, 首段必含 VERDICT/CONSUMED/DELIVERED/NEXT 四行; PARTIAL 不得写成 OK"
   ]
 }
