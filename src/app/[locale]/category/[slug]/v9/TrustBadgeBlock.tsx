@@ -58,7 +58,7 @@ const JA_INTRO =
 const JA_LOGISTICS =
   '深圳から日本へ国際配送 · DHL/FedEx追跡番号付き · 日本全国対応（時期は見積りで確認）';
 const JA_CARDS: TrustCard[] = [
-  { icon: Factory, title: '深圳自社工場', sub: '15年以上の実績', desc: '彩龍印刷が運営する深圳自社工場、ISO認証取得の品質管理' },
+  { icon: Factory, title: '深圳自社工場', sub: '長年の実績', desc: '彩龍印刷が運営する深圳自社工場、ISO認証取得の品質管理' },
   { icon: Zap, title: '即日納品', sub: '特急24時間対応', desc: '日程は見積りで確認、特急は受付・生産状況による' },
   { icon: Truck, title: '国際配送', sub: '日本全国対応', desc: 'DHL・FedExで日本全国へ配送（時期は見積りで確認）' },
   { icon: Clock, title: 'デジタル校正', sub: '本生産前に確認', desc: '無料デジタル校正、確認後に本印刷。校正時期は見積りで確認' },

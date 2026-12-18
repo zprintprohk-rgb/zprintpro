@@ -266,7 +266,7 @@ export function QuoteForm({ locale = 'zh-hk' }: QuoteFormProps) {
       trustItems: [
         { icon: 'clock', label: '2時間以内に見積回答' },
         { icon: 'check', label: '見積無料・追加料金なし' },
-        { icon: 'factory', label: '自社工場・15年以上の実績' },
+        { icon: 'factory', label: '自社工場・長年の実績' },
         { icon: 'truck', label: 'DHL・FedExで2〜4日お届け' },
       ],
     },

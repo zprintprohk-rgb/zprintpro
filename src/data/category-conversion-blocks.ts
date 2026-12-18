@@ -80,7 +80,7 @@ categoryConversionBlocks['stickers:zh-hk'] = {
   "quickAnswers": [
     {
       "q": "香港貼紙印刷 1000 張幾錢？",
-      "a": "50×50mm 光粉貼紙 1000 張約 HK$200-350，MOQ 低至 10 張，2-3 日出貨。"
+      "a": "50×50mm 光粉貼紙 MOQ 低至 10 張，2-3 日出貨；1,000 張屬量產檔，按材質同數量即時報價。"
     },
     {
       "q": "貼紙印刷最快幾日有貨？",
@@ -211,7 +211,7 @@ categoryConversionBlocks['stickers:zh-hk'] = {
     }
   ],
   "newFaqs": [
-    { "q": "香港貼紙印刷 1000 張幾錢？", "a": "50×50mm 光粉貼紙 1000 張約 HK$200-350，MOQ 低至 10 張，2-3 日出貨，WhatsApp 即時報價。" },
+    { "q": "香港貼紙印刷 1000 張幾錢？", "a": "50×50mm 光粉貼紙 MOQ 低至 10 張，2-3 日出貨；1,000 張屬量產檔，WhatsApp 即時報價。" },
     { "q": "香港最受歡迎貼紙尺寸係邊啲？", "a": "Top5 熱門尺寸：50×50mm、40×60mm、30×30mm、圓形 38mm、70×25mm，全部 100 張起可印。" },
     {
       "q": "貼紙印刷 MOQ 係幾多？小批量都接嗎？",
@@ -248,7 +248,7 @@ categoryConversionBlocks['stickers:en'] = {
     },
     {
       "q": "How much do 1000 custom stickers cost in Hong Kong?",
-      "a": "1000 pcs of 50×50mm gloss stickers cost roughly HK$200–350 — get an exact quote via WhatsApp in minutes."
+      "a": "50×50mm gloss stickers start from 10 pcs; 1,000 pcs is a production run — get an exact tiered quote via WhatsApp in minutes."
     },
     {
       "q": "Can I print different serial numbers or QR codes on each sticker?",
@@ -384,7 +384,7 @@ categoryConversionBlocks['stickers:ja'] = {
   "quickAnswers": [
     {
       "q": "ステッカー印刷 1000枚の値段は？",
-      "a": "50×50mm 光沢パウダーステッカー 1000枚 約HK$200-350。"
+      "a": "50×50mmの光沢ステッカーは10枚から。1,000枚は量産ロットで段階割引のご案内ができます。"
     },
     {
       "q": "ステッカー印刷 納期はどれくらい？",
@@ -507,7 +507,7 @@ categoryConversionBlocks['stickers:ja'] = {
     }
   ],
   "newFaqs": [
-    { "q": "ステッカー印刷 1000枚の値段は？", "a": "50×50mm 光沢パウダーステッカー 1000枚 約HK$200-350。MOQ10枚〜、2〜3日で出荷、WhatsAppで即見積もり。" },
+    { "q": "ステッカー印刷 1000枚の値段は？", "a": "50×50mmの光沢ステッカーはMOQ10枚〜、2〜3日で出荷。1,000枚は量産ロットで段階割引、WhatsAppで即見積もり。" },
     { "q": "人気のステッカーサイズは？", "a": "香港で人気Top5：50×50mm、40×60mm、30×30mm、円形38mm、70×25mm。いずれも10枚から印刷可能。" },
     {
       "q": "ステッカー印刷のMOQは何枚からですか？",
@@ -1533,11 +1533,11 @@ categoryConversionBlocks['posters:zh-hk'] = {
   "category": "posters",
   "locale": "zh-hk",
   "title": "海報印刷｜印海報 A0-A3 大圖輸出・戶外防水 PVC 1 張起｜智印港",
-  "metaDescription": "香港海報印刷｜印海報 1 張起印，A2 128g銅版紙 由 HK$16/張 起、A1 由 HK$20/張 起，500 張減 30%，1,000 張以上轉柯式再降 40%。室內銅版紙/PP，戶外防水 PVC 抗 UV，MTR 燈箱 12-sheet 大圖輸出都做，最快即日交貨，DHL 全球 2-4 天，WhatsApp 報價。",
+  "metaDescription": "香港海報印刷｜印海報 1 張起印，A2 銅版紙 10 張起印 HK$16/張 起、A1 噴繪 10 張起印 HK$29/張 起，批量訂單階梯價更低。室內銅版紙/PP，戶外防水 PVC 抗 UV，MTR 燈箱 12-sheet 大圖輸出都做，最快即日交貨，DHL 全球 2-4 天，WhatsApp 報價。",
   "quickAnswers": [
     {
       "q": "海報印刷幾多錢一張？",
-      "a": "128g 銅版紙 A2 約 HK$6-9/張、A1 約 HK$10-16/張（100 張批量價）；"
+      "a": "A2 銅版紙 10 張起 HK$16/張，100 張約 HK$5.6/張；A1 噴繪 1 張 HK$45、10 張起 HK$29/張。實際按尺寸、材質、數量報價。"
     },
     {
       "q": "海報有咩 size 同材質揀？",
@@ -1577,9 +1577,9 @@ categoryConversionBlocks['posters:zh-hk'] = {
     "rows": [
       [
         "銅版紙海報（128g）",
-        "全彩 CMYK 印刷，A2 約 HK$6-9/張（100 張價）",
+        "全彩 CMYK 印刷，A2 10 張起 HK$16/張",
         "展覽會、活動宣傳、店內裝飾，室內短期 3-6 個月",
-        "1 張起印，100 張起批量價"
+        "10 張起印，100 張約 HK$5.6/張"
       ],
       [
         "PP 合成紙海報（200g）",
@@ -1600,7 +1600,7 @@ categoryConversionBlocks['posters:zh-hk'] = {
         "1 張起印（大圖輸出）"
       ]
     ],
-    "note": "仲有背膠（可移除／永久）、KT 板／Foam 板／亞加力裱板、打孔穿繩、燙金、局部 UV、夜光等加工。A2 價以 100 張批量計，最終價錢交期以 WhatsApp 報價為準，其他海報與印刷疑問歡迎逐單傾。"
+    "note": "仲有背膠（可移除／永久）、KT 板／Foam 板／亞加力裱板、打孔穿繩、燙金、局部 UV、夜光等加工。A2 價以 10 張起印計，批量更低，最終價錢交期以 WhatsApp 報價為準，其他海報與印刷疑問歡迎逐單傾。"
   },
   "orderFlow": {
     "title": "6 步海報印刷流程",
@@ -1646,12 +1646,12 @@ categoryConversionBlocks['posters:zh-hk'] = {
     }
   ],
   "newFaqs": [
-    { "q": "海報印刷幾多錢一張？", "a": "128g 銅版紙 A2 約 HK$6-9/張、A1 約 HK$10-16/張（100 張批量價）；500 張再減 30%，1,000 張以上轉柯式再降約 40%。大圖輸出 1 張都印，實際價錢按尺寸、材質、數量報價。" },
+    { "q": "海報印刷幾多錢一張？", "a": "A2 銅版紙 10 張起 HK$16/張，100 張約 HK$5.6/張；A1 噴繪 1 張 HK$45、10 張起 HK$29/張。大圖輸出 1 張都印，實際價錢按尺寸、材質、數量報價。" },
     { "q": "海報有咩 size 同材質揀？", "a": "標準 A2（420×594mm）、A1（594×841mm）、A0（841×1189mm），訂製最大闊 1.5 米、長度不限。室內揀銅版紙或 PP 合成紙，戶外必須 PVC／帆布／網布，防水抗 UV。" },
     { "q": "印海報最快幾日有貨？", "a": "大圖輸出 1-5 張最快即日交貨，批量標準 1-2 日；柯式批量 3-5 個工作天，DHL 全球 2-4 天到。加裱板額外 1 日，趕單可以 WhatsApp 問下加急安排。" },
     {
       "q": "印海報一張幾多錢？",
-      "a": "大圖輸出 1 張都印，散張按尺寸同材質計價；批量價參考：128g 銅版紙 A2 100 張約 HK$6-9/張、A1 約 HK$10-16/張，1,000 張以上轉柯式再降約 40%。實際以 WhatsApp 報價為準。"
+      "a": "大圖輸出 1 張都印，散張按尺寸同材質計價；A2 銅版紙 10 張起 HK$16/張，100 張約 HK$5.6/張。實際以 WhatsApp 報價為準。"
     },
     {
       "q": "戶外海報用邊種材質先唔怕日曬雨淋？",

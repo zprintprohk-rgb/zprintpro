@@ -1286,7 +1286,7 @@ export const products: Product[] = [
     category: 'stickers',
     category_slug: 'stickers',
     name: '卷裝貼紙 | 卷裝標籤 / 貼標機適用', nameEn: 'Roll Labels | Custom Roll Stickers for Label Applicators', nameJa: 'ロールラベル | ラベラー対応 ロールシール', title_zh: '卷裝貼紙',
-    description: '卷裝貼紙出貨即成卷，上貼標機即用：卷芯直徑 4cm、出標方向可選、每卷 1,000 張，銅板紙熱熔膠格仔底，食品飲料、美妝、日化生產線適用。10 張起印，3,000 張低至 HK$0.20/張。', descriptionEn: 'Roll labels shipped wound on 4cm cores, unwind direction options, 1,000 labels per roll - applicator-ready for food, beverage, beauty and FMCG lines. From 10 pcs, as low as $0.03 per label at 3,000 pcs.', descriptionJa: 'ロールラベルは巻芯径4cm・繰り出し方向指定可・1巻1,000枚で出荷、食品・飲料・化粧品・日用品のラベラーラインにそのまま対応。10枚から、3,000枚で1枚¥4.1〜。', description_zh: '卷裝貼紙出貨即成卷，上貼標機即用：卷芯直徑 4cm、出標方向可選、每卷 1,000 張，銅板紙熱熔膠格仔底。',
+    description: '卷裝貼紙出貨即成卷，上貼標機即用：卷芯直徑 4cm、出標方向可選、每卷 1,000 張，銅版紙熱熔膠格仔底，食品飲料、美妝、日化生產線適用。10 張起印，3,000 張低至 HK$0.20/張。', descriptionEn: 'Roll labels shipped wound on 4cm cores, unwind direction options, 1,000 labels per roll - applicator-ready for food, beverage, beauty and FMCG lines. From 10 pcs, as low as $0.03 per label at 3,000 pcs.', descriptionJa: 'ロールラベルは巻芯径4cm・繰り出し方向指定可・1巻1,000枚で出荷、食品・飲料・化粧品・日用品のラベラーラインにそのまま対応。10枚から、3,000枚で1枚¥4.1〜。', description_zh: '卷裝貼紙出貨即成卷，上貼標機即用：卷芯直徑 4cm、出標方向可選、每卷 1,000 張，銅版紙熱熔膠格仔底。',
     features: [
       '【貼標機適用】卷芯直徑 4cm、出標方向可選（如橫版左出標）、每卷 1,000 張，上機即用',
       '【熱熔膠銅板】格仔底紙 + 熱熔膠，貼附牢、出標順，通用食品飲料與日化瓶罐',
@@ -1297,7 +1297,7 @@ export const products: Product[] = [
       '【1 小時打稿】免費數碼打稿 + 2 次免費修改，5-7 個工作天交貨',
     ],
     specs: {
-      material: '銅板紙（熱熔膠）＋格仔底紙',
+      material: '銅版紙（熱熔膠）＋格仔底紙',
       size: '常用 150×100mm 級距，任意尺寸可報',
       printMethod: 'HP Indigo 數碼／柯式（依數量）',
       finishing: '卷裝復卷（卷芯 4cm・出標方向可選・每卷 1,000 張）、異形模切(啤)',
@@ -2573,7 +2573,8 @@ export const products: Product[] = [
       finishing: 'PP 護膜、泡沫板裱貼（可選）',
     },
     price_range: 'HK$290-7,200 · 噴繪成品 · 不含安裝裱貼',
-    basePrice: 20,
+    // 2026-12-18 D1: basePrice 20->29 對齊引擎 (a1 tiers: 1張=45, 10張=290 即 29/張; 20 無引擎檔)
+    basePrice: 29,
     basePrice_en: 4.6,
     basePrice_ja: 600,
     weight_score: 92,

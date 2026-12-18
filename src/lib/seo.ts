@@ -477,7 +477,7 @@ const categorySeoData: Record<string, {
     titles: {
       // 2026-07-17 GSC CTR 修复: 机会词 海報印刷/印海報 前置
       // 2026-09-30 B2 批: 去除 GSC 校准残留 token「a1a2」, 主词前置 海報印刷
-      'zh-hk': '海報印刷 A0/A1/A2・防水1張起印・展覽/MTR 燈箱 | 智印港',
+      'zh-hk': '海報印刷 A0/A1/A2・大圖1張起・防水PVC・MTR 燈箱 | 智印港', // 2026-12-18 D1 批: 1張起印限定大圖輸出 (A2 SKU=10張起, 對齊引擎/9-19 裁决)
       'en': '2 Meter Poster Printing A0-A2 UV Rush | ZprintPro',
       'ja': '2メートル ポスター印刷 A0/A1/A2 防水UV 短納期 | ZprintPro',
     },
@@ -533,10 +533,10 @@ const categorySeoData: Record<string, {
   },
 'japan-doujin': {
     titles: {
-      'zh-hk': '同人周邊印刷 10本起 · 同人誌/明信片/托特袋 Comiket 24h特急 | 智印港',
+      'zh-hk': '同人周邊印刷 10本起 同人誌/明信片/托特袋 可加急 | 智印港', // 2026-12-18 D3 批: 24h特急→可加急 (K3 授权按最优推荐; 交期真值=標準5-7営業日/特急受付確認)
       en: 'Small Batch Doujinshi Printing · 10 MOQ Booklets/Postcards/Totes | ZprintPro',
       // 2026-09-30 D3 批: 去「USA コミッション」生硬残留, コミケ 头词与 印刷 同现强化
-      ja: '同人誌印刷 コミケ24時間特急・ポストカード/エコトート 10部〜 | ZprintPro',
+      ja: '同人誌印刷 コミケ 特急対応・A5/B5 10部〜 | ZprintPro', // 2026-12-18 D3 batch: 24h rush claim -> rush-available (quote confirm), keep MOQ/specs in keywords only
     },
     keywords: {
       'zh-hk': '同人誌印刷,同人周邊,亞克力立牌,全息貼紙,和紙膠帶,明信片套裝,環保托特袋,Comiket印刷,VTuber周邊,動漫角色周邊,推し活周邊,日系周邊訂製',

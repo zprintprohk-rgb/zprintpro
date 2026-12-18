@@ -169,7 +169,7 @@ const translations = {
     whatsappLabel: "WhatsApp",
     trustTitle: "お客様の信頼",
     trustServed: "世界各地のお客様にサービス提供",
-    trustYears: "15年以上の印刷経験",
+    trustYears: "長年の印刷経験",
     trustDelivery: "グローバル配送・納期は見積もりで確認",
     trustCountries: "30カ国以上対応",
     viewOnMap: "Google Mapsで見る",

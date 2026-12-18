@@ -133,7 +133,7 @@ const translations = {
       {
         icon: Factory,
         title: '深圳自社工場',
-        subtitle: '15年以上の実績',
+        subtitle: '長年の実績',
         subtitleColor: 'text-blue-500',
         bgColor: 'bg-blue-50',
         iconColor: 'text-blue-500',

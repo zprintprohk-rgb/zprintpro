@@ -2143,3 +2143,22 @@ EOF · v2 公共段 (2026-07-28 10:55 K3 拍板)
 - GSC 8/31 v2 真实数据: `_gsc_read_v2_2026-09-01.py` 12 文件
 - §0.30 v3 成熟度分级: 9 角色战略报告 §1.1
 
+
+
+---
+
+## 【2026-12-18 K3 授权新增 · 带钱词周表车道化 (执行层按最优推荐落地)】
+
+**STEP W-WORDMAP（每周 GSC pull 后必跑, 排在 meta refresh 之前）**:
+1. 本车道生成当日 GSC bundle 后（如 `docs/assets/<YYYY-MM-DD>/gsc-query-page-28d.csv`），运行:
+   `python scripts/money-keyword-page-map.py --current docs/assets/<当日>/gsc-query-page-28d.csv --previous <上一档>/gsc-query-page-28d.csv --out docs/assets/<当日>`
+   （不传参时脚本自动发现最新两档, 上两档间距不合法会 FAIL-fast）
+2. 验收硬判据（不达标 = 本步 FAIL, 不得报 OK）:
+   - 脚本 exit 0 且 selftest 基线不回退（`--selftest` 11/11）
+   - 三份 map 行数: zh-hk / en / ja（ja 由窗口 min_imps 过滤决定, 波动合法）
+   - 报告必含: 当日行数三 locale + comparison rows + 窗口起止 + sha256（脚本 summary JSON 已带）
+3. 产物归档 `docs/assets/<当日>/`（zh-hk/en/ja money-keyword-page-map.csv + en-category-opportunity-summary.csv + hub-experiment-same-query-page-comparison.csv + query-page-analysis-summary.json），与 GSC bundle 同批 commit。
+4. 数据来源行（§0.23）: `GSC bundle docs/assets/<当日>/ (API service account, window <start>..<end>)`。
+5. 禁止: 手搓 CSV 行数（SOP-5 派生禁手搓）; 冒充车道报告（产物是数据资产, 不是 lane 报告）; GSC 数据写入客户可见内容（§0.23.1）。
+
+**首跑记录**: 2026-12-18 由执行层人手会话完成（docs/assets/2026-12-18/，窗 11-20..12-17，zh 136/en 221/ja 9，总量 3,096/83/22,995 与 manifest 吻合）；自 2026-12-25 周五起由本车道每周执行。
