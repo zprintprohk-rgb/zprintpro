@@ -1,0 +1,168 @@
+{
+ "schema_version": 1,
+ "lane": "ZP-weekly-meta",
+ "date": "2026-12-18",
+ "run_key": "ZP-weekly-meta-20261218T192949-6484 (lane-bus start key c74f2c7374354e70)",
+ "probe_set": "固定 12 問（沿用 .hermes/logs/geo-probe-2026-11-27.json 與 geo-probe-2026-12-11.json 同集：zh-hk 4 / en 4 / ja 4）",
+ "engine_status": "UNAVAILABLE_IN_LANE",
+ "engine_note": "本會話沒有固定引擎面（Google AI Overviews／Perplexity／Bing Copilot）。2026-12-18 以 urllib 抓 Google SERP HTML：HTTP 200 但為「需要 JavaScript」頁（含 enablejs／noscript 文字），94,825 bytes，未含任何 zprintpro.com 有機結果，不能當 SERP 快照或答案原文。普通 web_search 不得替代 GEO 探針，故 12 問全部記 NO_COMPARABLE_BASELINE；不記「未被引用」。",
+ "policy": [
+  "Record NO_COMPARABLE_BASELINE when the engine or the raw answer is unavailable",
+  "Do not infer a citation rate from absence",
+  "Do not convert an uncited query into a long-article task",
+  "Do not treat an ordinary HTTP page fetch (AEO evidence) as a GEO answer",
+  "Do not use ordinary web_search as a substitute for a fixed-engine probe"
+ ],
+ "questions": [
+  {
+   "id": 1,
+   "locale": "zh-hk",
+   "question": "香港少量 A1／A2 海報即日印刷，落單前要確認甚麼？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 2,
+   "locale": "zh-hk",
+   "question": "可移貼紙、透明貼紙和防水貼紙應該怎樣按用途選？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 3,
+   "locale": "zh-hk",
+   "question": "2027 利是封訂製需要甚麼規格、文件和交期資料？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 4,
+   "locale": "zh-hk",
+   "question": "宣傳單張與摺頁印刷，尺寸、紙張和數量怎樣影響報價？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 5,
+   "locale": "en",
+   "question": "What should I compare when choosing small batch sticker printing from China?",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 6,
+   "locale": "en",
+   "question": "How do I evaluate a catalog printing China supplier, including proofing, MOQ and delivery?",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 7,
+   "locale": "en",
+   "question": "What file and material details matter for removable or clear stickers?",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 8,
+   "locale": "en",
+   "question": "What should a 2027 custom red packet quotation include?",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 9,
+   "locale": "ja",
+   "question": "ステッカー印刷を小ロットで発注する際、素材・枚数・納期を何で比較すべきですか？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 10,
+   "locale": "ja",
+   "question": "同人誌・中綴じ冊子の小ロット印刷で確認すべき仕様は何ですか？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 11,
+   "locale": "ja",
+   "question": "クラフト紙パッケージ印刷を中国から発注する際の確認点は何ですか？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  },
+  {
+   "id": 12,
+   "locale": "ja",
+   "question": "A1／A2 ポスターの短納期印刷で、入稿前に何を確認すべきですか？",
+   "status": "NO_COMPARABLE_BASELINE",
+   "reason": "ENGINE_UNAVAILABLE_IN_LANE",
+   "answer": null,
+   "citation_domains": [],
+   "citation_urls": []
+  }
+ ],
+ "coverage": {
+  "questions_total": 12,
+  "comparable_this_run": 0,
+  "zh_hk": 4,
+  "en": 4,
+  "ja": 4,
+  "answers_captured": 0,
+  "citation_domains_captured": 0,
+  "citation_urls_captured": 0
+ },
+ "evidence_attempts": [
+  {
+   "what": "Google SERP HTML fetch (urllib, q=食品包裝印刷, hl=zh-HK, gl=hk, num=20)",
+   "result": "HTTP 200 / 94,825 bytes / JavaScript-required interstitial; no organic result; not a valid SERP snapshot",
+   "file": ".hermes/tmp/weekly-2026-12-18-google-serp-test.html"
+  },
+  {
+   "what": "Google SERP basic HTML variants (gbv=1, udm=14)",
+   "result": "same JavaScript-required page; 0 zprintpro.com result links"
+  }
+ ],
+ "last_comparable_baseline": {
+  "date_range": "2026-11-20..2026-11-26",
+  "source": ".hermes/geo/geo-ai-probe-2026-11/summary-s2.md + summary-s3.md + s2-c*-aio-r*.md",
+  "question_set": "kit C1-C7 + §7.3 Q08-Q12（與本週 12 問不同）",
+  "status": "PARTIAL: 7 簇雙跑完成；citation URL 仍 PARTIAL",
+  "usable_as_todays_baseline": false,
+  "note": "問題集不同 + 引擎時段不同 + 今日無跑，只能作背景，不得寫成今日 GEO 讀數或引用率變化"
+ },
+ "data_source": "固定 12 問原文 = .hermes/logs/geo-probe-2026-12-11.json（同 lane 凍結集）；引擎不可用證據 = 2026-12-18 urllib Google fetch 結果（.hermes/tmp/weekly-2026-12-18-google-serp-test.html）；零編造答案、零 citation 猜測。"
+}

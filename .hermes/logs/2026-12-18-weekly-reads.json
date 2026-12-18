@@ -1,0 +1,2213 @@
+{
+ "generated_at": "2026-12-18 (weekly-meta run)",
+ "sources": {
+  "property": {
+   "file": "docs/assets/2026-12-18/gsc-property-28d.csv",
+   "sha256": "07be9095a001bcc41ef06f21157ddb9908072df18a68fa9b9189404b85b813c4"
+  },
+  "page": {
+   "file": "docs/assets/2026-12-18/gsc-page-28d.csv",
+   "sha256": "ea75c4ebdc58ea92b3a20df18241418d8c39c1d585d30193d56a16de6db1862b"
+  },
+  "query_page": {
+   "file": "docs/assets/2026-12-18/gsc-query-page-28d.csv",
+   "sha256": "a8cffba6d44231364dacaa00cbe6ff1afcbded6a35501ab1cc61147fbe8d7e61"
+  },
+  "prev_bundle_day": "2026-12-17"
+ },
+ "window": {
+  "requested": "2026-11-20..2026-12-17",
+  "actual_end": "2026-12-16",
+  "days_with_data": 27
+ },
+ "site": {
+  "total": {
+   "clicks": 552.0,
+   "impressions": 40164.0,
+   "ctr_pct": 1.3744,
+   "wpos": 21.2657
+  },
+  "last7_12_10_to_12_16": {
+   "clicks": 155.0,
+   "impressions": 11302.0,
+   "ctr_pct": 1.3714,
+   "wpos": 19.621
+  },
+  "prev7_12_03_to_12_09": {
+   "clicks": 151.0,
+   "impressions": 10315.0,
+   "ctr_pct": 1.4639,
+   "wpos": 19.4249
+  },
+  "last14_12_03_to_12_16": {
+   "clicks": 306.0,
+   "impressions": 21617.0,
+   "ctr_pct": 1.4156,
+   "wpos": 19.5275
+  }
+ },
+ "site_prev_bundle_total": {
+  "clicks": 538.0,
+  "impressions": 39552.0,
+  "ctr_pct": 1.3602,
+  "wpos": 21.2193
+ },
+ "site_ref_2026_12_11_report_excel_28d_data_day_12_04": {
+  "clicks": 542,
+  "impressions": 36379,
+  "ctr_pct": 1.4899,
+  "wpos": 19.5437
+ },
+ "page_reads": {
+  "https://zprintpro.com/zh-hk/services/rush-printing-delivery/": {
+   "today": {
+    "clicks": 29.0,
+    "impressions": 360.0,
+    "ctr_pct": 8.06,
+    "position": 6.52
+   },
+   "prev_day": {
+    "clicks": 30.0,
+    "impressions": 342.0,
+    "ctr_pct": 8.77,
+    "position": 6.63
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/posters/": {
+   "today": {
+    "clicks": 5.0,
+    "impressions": 413.0,
+    "ctr_pct": 1.21,
+    "position": 33.0
+   },
+   "prev_day": {
+    "clicks": 5.0,
+    "impressions": 417.0,
+    "ctr_pct": 1.2,
+    "position": 32.46
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/food-boxes/": {
+   "today": {
+    "clicks": 5.0,
+    "impressions": 950.0,
+    "ctr_pct": 0.53,
+    "position": 19.31
+   },
+   "prev_day": {
+    "clicks": 5.0,
+    "impressions": 947.0,
+    "ctr_pct": 0.53,
+    "position": 19.36
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/a1-posters/": {
+   "today": {
+    "clicks": 4.0,
+    "impressions": 281.0,
+    "ctr_pct": 1.42,
+    "position": 17.26
+   },
+   "prev_day": {
+    "clicks": 4.0,
+    "impressions": 276.0,
+    "ctr_pct": 1.45,
+    "position": 17.32
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/a2-posters/": {
+   "today": {
+    "clicks": 4.0,
+    "impressions": 794.0,
+    "ctr_pct": 0.5,
+    "position": 18.51
+   },
+   "prev_day": {
+    "clicks": 4.0,
+    "impressions": 797.0,
+    "ctr_pct": 0.5,
+    "position": 18.33
+   }
+  },
+  "https://zprintpro.com/en/product/a2-posters/": {
+   "today": {
+    "clicks": 3.0,
+    "impressions": 721.0,
+    "ctr_pct": 0.42,
+    "position": 37.1
+   },
+   "prev_day": {
+    "clicks": 3.0,
+    "impressions": 702.0,
+    "ctr_pct": 0.43,
+    "position": 37.18
+   }
+  },
+  "https://zprintpro.com/en/services/rush-printing-delivery/": {
+   "today": {
+    "clicks": 3.0,
+    "impressions": 77.0,
+    "ctr_pct": 3.9,
+    "position": 12.13
+   },
+   "prev_day": {
+    "clicks": 3.0,
+    "impressions": 77.0,
+    "ctr_pct": 3.9,
+    "position": 13.13
+   }
+  },
+  "https://zprintpro.com/ja/product/small-batch-stickers/": {
+   "today": {
+    "clicks": 3.0,
+    "impressions": 422.0,
+    "ctr_pct": 0.71,
+    "position": 17.77
+   },
+   "prev_day": {
+    "clicks": 3.0,
+    "impressions": 412.0,
+    "ctr_pct": 0.73,
+    "position": 17.96
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/calendars/": {
+   "today": {
+    "clicks": 3.0,
+    "impressions": 448.0,
+    "ctr_pct": 0.67,
+    "position": 38.03
+   },
+   "prev_day": {
+    "clicks": 3.0,
+    "impressions": 447.0,
+    "ctr_pct": 0.67,
+    "position": 38.02
+   }
+  },
+  "https://zprintpro.com/en/product/a1-posters/": {
+   "today": {
+    "clicks": 2.0,
+    "impressions": 76.0,
+    "ctr_pct": 2.63,
+    "position": 18.43
+   },
+   "prev_day": {
+    "clicks": 2.0,
+    "impressions": 70.0,
+    "ctr_pct": 2.86,
+    "position": 19.09
+   }
+  },
+  "https://zprintpro.com/ja/product/a1-posters/": {
+   "today": {
+    "clicks": 2.0,
+    "impressions": 10.0,
+    "ctr_pct": 20.0,
+    "position": 20.0
+   },
+   "prev_day": {
+    "clicks": 2.0,
+    "impressions": 10.0,
+    "ctr_pct": 20.0,
+    "position": 20.0
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/books/": {
+   "today": {
+    "clicks": 2.0,
+    "impressions": 494.0,
+    "ctr_pct": 0.4,
+    "position": 46.46
+   },
+   "prev_day": {
+    "clicks": 2.0,
+    "impressions": 478.0,
+    "ctr_pct": 0.42,
+    "position": 46.66
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/wedding-invitations/": {
+   "today": {
+    "clicks": 2.0,
+    "impressions": 96.0,
+    "ctr_pct": 2.08,
+    "position": 28.64
+   },
+   "prev_day": {
+    "clicks": 2.0,
+    "impressions": 93.0,
+    "ctr_pct": 2.15,
+    "position": 28.29
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/custom-calendars/": {
+   "today": {
+    "clicks": 2.0,
+    "impressions": 704.0,
+    "ctr_pct": 0.28,
+    "position": 23.16
+   },
+   "prev_day": {
+    "clicks": 2.0,
+    "impressions": 716.0,
+    "ctr_pct": 0.28,
+    "position": 23.05
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/transparent-stickers/": {
+   "today": {
+    "clicks": 2.0,
+    "impressions": 284.0,
+    "ctr_pct": 0.7,
+    "position": 17.58
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 279.0,
+    "ctr_pct": 0.0,
+    "position": 17.06
+   }
+  },
+  "https://zprintpro.com/en/category/packaging/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 9.0,
+    "ctr_pct": 11.11,
+    "position": 32.22
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 9.0,
+    "ctr_pct": 11.11,
+    "position": 32.22
+   }
+  },
+  "https://zprintpro.com/ja/category/books/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 14.0,
+    "ctr_pct": 7.14,
+    "position": 36.57
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 14.0,
+    "ctr_pct": 7.14,
+    "position": 36.57
+   }
+  },
+  "https://zprintpro.com/ja/product/a2-posters/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 99.0,
+    "ctr_pct": 1.01,
+    "position": 29.61
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 96.0,
+    "ctr_pct": 1.04,
+    "position": 30.12
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/flyers/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 356.0,
+    "ctr_pct": 0.28,
+    "position": 32.76
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 354.0,
+    "ctr_pct": 0.28,
+    "position": 33.18
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/packaging/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 660.0,
+    "ctr_pct": 0.15,
+    "position": 37.24
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 639.0,
+    "ctr_pct": 0.16,
+    "position": 37.49
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/paper-bags/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 757.0,
+    "ctr_pct": 0.13,
+    "position": 28.84
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 769.0,
+    "ctr_pct": 0.13,
+    "position": 29.03
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/small-batch-stickers/": {
+   "today": {
+    "clicks": 1.0,
+    "impressions": 476.0,
+    "ctr_pct": 0.21,
+    "position": 31.46
+   },
+   "prev_day": {
+    "clicks": 1.0,
+    "impressions": 479.0,
+    "ctr_pct": 0.21,
+    "position": 31.89
+   }
+  },
+  "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 611.0,
+    "ctr_pct": 0.0,
+    "position": 24.0
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 611.0,
+    "ctr_pct": 0.0,
+    "position": 23.94
+   }
+  },
+  "https://zprintpro.com/en/blog/paper-bag-printing-guide/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 90.0,
+    "ctr_pct": 0.0,
+    "position": 14.06
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 82.0,
+    "ctr_pct": 0.0,
+    "position": 14.13
+   }
+  },
+  "https://zprintpro.com/en/category/books/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 348.0,
+    "ctr_pct": 0.0,
+    "position": 64.47
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 346.0,
+    "ctr_pct": 0.0,
+    "position": 64.66
+   }
+  },
+  "https://zprintpro.com/en/category/calendars/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 40.0,
+    "ctr_pct": 0.0,
+    "position": 48.3
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 41.0,
+    "ctr_pct": 0.0,
+    "position": 47.59
+   }
+  },
+  "https://zprintpro.com/en/category/flyers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 51.0,
+    "ctr_pct": 0.0,
+    "position": 28.25
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 52.0,
+    "ctr_pct": 0.0,
+    "position": 27.75
+   }
+  },
+  "https://zprintpro.com/en/category/paper-bags/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 44.0,
+    "ctr_pct": 0.0,
+    "position": 49.77
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 35.0,
+    "ctr_pct": 0.0,
+    "position": 50.49
+   }
+  },
+  "https://zprintpro.com/en/category/posters/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 5.0,
+    "ctr_pct": 0.0,
+    "position": 27.8
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 6.0,
+    "ctr_pct": 0.0,
+    "position": 23.67
+   }
+  },
+  "https://zprintpro.com/en/category/stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 60.0,
+    "ctr_pct": 0.0,
+    "position": 38.28
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 60.0,
+    "ctr_pct": 0.0,
+    "position": 38.4
+   }
+  },
+  "https://zprintpro.com/en/category/wedding-invitations/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 36.0,
+    "ctr_pct": 0.0,
+    "position": 49.58
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 32.0,
+    "ctr_pct": 0.0,
+    "position": 49.5
+   }
+  },
+  "https://zprintpro.com/en/product/custom-calendars/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 18.0,
+    "ctr_pct": 0.0,
+    "position": 16.0
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 17.0,
+    "ctr_pct": 0.0,
+    "position": 16.76
+   }
+  },
+  "https://zprintpro.com/en/product/food-boxes/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 36.0,
+    "ctr_pct": 0.0,
+    "position": 8.33
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 35.0,
+    "ctr_pct": 0.0,
+    "position": 8.37
+   }
+  },
+  "https://zprintpro.com/en/product/removable-stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 51.0,
+    "ctr_pct": 0.0,
+    "position": 37.47
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 46.0,
+    "ctr_pct": 0.0,
+    "position": 39.5
+   }
+  },
+  "https://zprintpro.com/en/product/small-batch-stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 235.0,
+    "ctr_pct": 0.0,
+    "position": 14.7
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 246.0,
+    "ctr_pct": 0.0,
+    "position": 14.71
+   }
+  },
+  "https://zprintpro.com/en/product/transparent-stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 19.0,
+    "ctr_pct": 0.0,
+    "position": 34.37
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 20.0,
+    "ctr_pct": 0.0,
+    "position": 34.8
+   }
+  },
+  "https://zprintpro.com/ja/category/calendars/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 5.0,
+    "ctr_pct": 0.0,
+    "position": 25.0
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 5.0,
+    "ctr_pct": 0.0,
+    "position": 25.0
+   }
+  },
+  "https://zprintpro.com/ja/category/flyers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 6.0,
+    "ctr_pct": 0.0,
+    "position": 16.0
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 5.0,
+    "ctr_pct": 0.0,
+    "position": 5.6
+   }
+  },
+  "https://zprintpro.com/ja/category/packaging/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 65.0,
+    "ctr_pct": 0.0,
+    "position": 21.05
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 69.0,
+    "ctr_pct": 0.0,
+    "position": 21.55
+   }
+  },
+  "https://zprintpro.com/ja/category/paper-bags/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 8.0,
+    "ctr_pct": 0.0,
+    "position": 21.38
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 8.0,
+    "ctr_pct": 0.0,
+    "position": 21.38
+   }
+  },
+  "https://zprintpro.com/ja/category/posters/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "ctr_pct": 0.0,
+    "position": 10.64
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 14.0,
+    "ctr_pct": 0.0,
+    "position": 10.64
+   }
+  },
+  "https://zprintpro.com/ja/category/stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 22.0,
+    "ctr_pct": 0.0,
+    "position": 6.18
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 17.0,
+    "ctr_pct": 0.0,
+    "position": 4.41
+   }
+  },
+  "https://zprintpro.com/ja/category/wedding-invitations/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 4.0,
+    "ctr_pct": 0.0,
+    "position": 17.5
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 4.0,
+    "ctr_pct": 0.0,
+    "position": 17.5
+   }
+  },
+  "https://zprintpro.com/ja/product/custom-calendars/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 89.0,
+    "ctr_pct": 0.0,
+    "position": 35.9
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 84.0,
+    "ctr_pct": 0.0,
+    "position": 33.83
+   }
+  },
+  "https://zprintpro.com/ja/product/food-boxes/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 96.0,
+    "ctr_pct": 0.0,
+    "position": 6.49
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 99.0,
+    "ctr_pct": 0.0,
+    "position": 6.45
+   }
+  },
+  "https://zprintpro.com/ja/product/transparent-stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 15.0,
+    "ctr_pct": 0.0,
+    "position": 4.47
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 12.0,
+    "ctr_pct": 0.0,
+    "position": 4.58
+   }
+  },
+  "https://zprintpro.com/ja/services/rush-printing-delivery/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 6.0,
+    "ctr_pct": 0.0,
+    "position": 12.67
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 6.0,
+    "ctr_pct": 0.0,
+    "position": 12.67
+   }
+  },
+  "https://zprintpro.com/zh-hk/blog/catalog-printing-china-supplier-guide/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 3.0,
+    "ctr_pct": 0.0,
+    "position": 28.33
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 3.0,
+    "ctr_pct": 0.0,
+    "position": 28.33
+   }
+  },
+  "https://zprintpro.com/zh-hk/blog/design-file-specs/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 287.0,
+    "ctr_pct": 0.0,
+    "position": 7.29
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 321.0,
+    "ctr_pct": 0.0,
+    "position": 7.13
+   }
+  },
+  "https://zprintpro.com/zh-hk/blog/paper-bag-printing-guide/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 184.0,
+    "ctr_pct": 0.0,
+    "position": 37.91
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 182.0,
+    "ctr_pct": 0.0,
+    "position": 38.43
+   }
+  },
+  "https://zprintpro.com/zh-hk/category/stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 455.0,
+    "ctr_pct": 0.0,
+    "position": 47.96
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 440.0,
+    "ctr_pct": 0.0,
+    "position": 47.1
+   }
+  },
+  "https://zprintpro.com/zh-hk/product/removable-stickers/": {
+   "today": {
+    "clicks": 0.0,
+    "impressions": 238.0,
+    "ctr_pct": 0.0,
+    "position": 16.67
+   },
+   "prev_day": {
+    "clicks": 0.0,
+    "impressions": 217.0,
+    "ctr_pct": 0.0,
+    "position": 15.99
+   }
+  }
+ },
+ "query_agg_today": {
+  "海報印刷": {
+   "imp": 537.0,
+   "clk": 0.0,
+   "wpos": 43.17,
+   "top_page": "https://zprintpro.com/zh-hk/product/a2-posters/",
+   "top_share": 0.255,
+   "top_pos": 33.18,
+   "rows": 11
+  },
+  "印海報": {
+   "imp": 432.0,
+   "clk": 0.0,
+   "wpos": 39.53,
+   "top_page": "https://zprintpro.com/zh-hk/product/a2-posters/",
+   "top_share": 0.234,
+   "top_pos": 26.36,
+   "rows": 8
+  },
+  "宣傳單張": {
+   "imp": 178.0,
+   "clk": 0.0,
+   "wpos": 50.59,
+   "top_page": "https://zprintpro.com/zh-hk/category/flyers/",
+   "top_share": 0.646,
+   "top_pos": 47.2,
+   "rows": 4
+  },
+  "食品包裝印刷": {
+   "imp": 406.0,
+   "clk": 0.0,
+   "wpos": 14.87,
+   "top_page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "top_share": 0.547,
+   "top_pos": 14.14,
+   "rows": 3
+  },
+  "食品包裝訂製": {
+   "imp": 169.0,
+   "clk": 0.0,
+   "wpos": 21.24,
+   "top_page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "top_share": 0.651,
+   "top_pos": 17.99,
+   "rows": 3
+  },
+  "食品印刷": {
+   "imp": 189.0,
+   "clk": 0.0,
+   "wpos": 13.76,
+   "top_page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "top_share": 0.561,
+   "top_pos": 16.51,
+   "rows": 4
+  },
+  "貼紙印刷": {
+   "imp": 353.0,
+   "clk": 0.0,
+   "wpos": 45.5,
+   "top_page": "https://zprintpro.com/zh-hk/category/stickers/",
+   "top_share": 0.368,
+   "top_pos": 45.79,
+   "rows": 6
+  },
+  "月曆印刷": {
+   "imp": 613.0,
+   "clk": 0.0,
+   "wpos": 31.21,
+   "top_page": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+   "top_share": 0.54,
+   "top_pos": 20.62,
+   "rows": 4
+  },
+  "紙袋印刷": {
+   "imp": 378.0,
+   "clk": 0.0,
+   "wpos": 33.43,
+   "top_page": "https://zprintpro.com/zh-hk/category/paper-bags/",
+   "top_share": 0.479,
+   "top_pos": 31.38,
+   "rows": 7
+  },
+  "書刊印刷": {
+   "imp": 288.0,
+   "clk": 1.0,
+   "wpos": 48.13,
+   "top_page": "https://zprintpro.com/zh-hk/blog/book-buying-guide/",
+   "top_share": 0.431,
+   "top_pos": 36.97,
+   "rows": 5
+  },
+  "印書": {
+   "imp": 183.0,
+   "clk": 0.0,
+   "wpos": 46.75,
+   "top_page": "https://zprintpro.com/zh-hk/product/catalog-printing/",
+   "top_share": 0.388,
+   "top_pos": 42.0,
+   "rows": 5
+  },
+  "即日印刷": {
+   "imp": 26.0,
+   "clk": 0.0,
+   "wpos": 10.31,
+   "top_page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+   "top_share": 0.885,
+   "top_pos": 10.48,
+   "rows": 2
+  },
+  "喜帖印刷": {
+   "imp": 60.0,
+   "clk": 0.0,
+   "wpos": 35.95,
+   "top_page": "https://zprintpro.com/zh-hk/category/wedding-invitations/",
+   "top_share": 0.75,
+   "top_pos": 39.27,
+   "rows": 2
+  },
+  "small batch stickers": {
+   "imp": 40.0,
+   "clk": 0.0,
+   "wpos": 9.27,
+   "top_page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "top_share": 0.925,
+   "top_pos": 8.05,
+   "rows": 2
+  },
+  "small batch sticker printing": {
+   "imp": 33.0,
+   "clk": 0.0,
+   "wpos": 8.27,
+   "top_page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "top_share": 0.97,
+   "top_pos": 8.0,
+   "rows": 2
+  },
+  "コミケ 印刷": {
+   "imp": 64.0,
+   "clk": 1.0,
+   "wpos": 43.44,
+   "top_page": "https://zprintpro.com/ja/product/doujinshi-printing/",
+   "top_share": 0.406,
+   "top_pos": 28.23,
+   "rows": 4
+  },
+  "教材 印刷製本": {
+   "imp": 86.0,
+   "clk": 0.0,
+   "wpos": 38.43,
+   "top_page": "https://zprintpro.com/ja/product/textbooks/",
+   "top_share": 0.698,
+   "top_pos": 48.83,
+   "rows": 2
+  },
+  "a2 poster": {
+   "imp": 69.0,
+   "clk": 0.0,
+   "wpos": 44.89,
+   "top_page": "https://zprintpro.com/en/product/a2-posters/",
+   "top_share": 0.913,
+   "top_pos": 45.43,
+   "rows": 3
+  },
+  "china catalog printing": {
+   "imp": 122.0,
+   "clk": 0.0,
+   "wpos": 19.49,
+   "top_page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+   "top_share": 0.762,
+   "top_pos": 15.45,
+   "rows": 3
+  },
+  "catalog printing china": {
+   "imp": 42.0,
+   "clk": 0.0,
+   "wpos": 18.1,
+   "top_page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+   "top_share": 0.905,
+   "top_pos": 16.08,
+   "rows": 2
+  },
+  "透明貼紙": {
+   "imp": 61.0,
+   "clk": 0.0,
+   "wpos": 23.75,
+   "top_page": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+   "top_share": 0.82,
+   "top_pos": 24.88,
+   "rows": 4
+  },
+  "可移貼紙": {
+   "imp": 91.0,
+   "clk": 0.0,
+   "wpos": 19.96,
+   "top_page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "top_share": 0.67,
+   "top_pos": 13.2,
+   "rows": 4
+  },
+  "可移貼": {
+   "imp": 9.0,
+   "clk": 0.0,
+   "wpos": 21.11,
+   "top_page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "top_share": 0.778,
+   "top_pos": 14.14,
+   "rows": 2
+  },
+  "戶外可移貼紙": {
+   "imp": 31.0,
+   "clk": 0.0,
+   "wpos": 11.06,
+   "top_page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "top_share": 0.677,
+   "top_pos": 9.33,
+   "rows": 2
+  },
+  "印刷文件規範": null,
+  "出血": null,
+  "300dpi": null,
+  "印刷文件": {
+   "imp": 1.0,
+   "clk": 0.0,
+   "wpos": 2.0,
+   "top_page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+   "top_share": 1.0,
+   "top_pos": 2.0,
+   "rows": 1
+  },
+  "出血位": null,
+  "出血設定": {
+   "imp": 11.0,
+   "clk": 0.0,
+   "wpos": 18.73,
+   "top_page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+   "top_share": 1.0,
+   "top_pos": 18.73,
+   "rows": 1
+  }
+ },
+ "query_agg_prev_day": {
+  "海報印刷": {
+   "imp": 529.0,
+   "clk": 0.0,
+   "wpos": 43.13
+  },
+  "印海報": {
+   "imp": 445.0,
+   "clk": 0.0,
+   "wpos": 39.27
+  },
+  "宣傳單張": {
+   "imp": 178.0,
+   "clk": 0.0,
+   "wpos": 51.01
+  },
+  "食品包裝印刷": {
+   "imp": 398.0,
+   "clk": 0.0,
+   "wpos": 14.46
+  },
+  "食品包裝訂製": {
+   "imp": 167.0,
+   "clk": 0.0,
+   "wpos": 20.22
+  },
+  "食品印刷": {
+   "imp": 186.0,
+   "clk": 0.0,
+   "wpos": 13.87
+  },
+  "貼紙印刷": {
+   "imp": 359.0,
+   "clk": 0.0,
+   "wpos": 45.42
+  },
+  "月曆印刷": {
+   "imp": 617.0,
+   "clk": 0.0,
+   "wpos": 30.88
+  },
+  "紙袋印刷": {
+   "imp": 382.0,
+   "clk": 0.0,
+   "wpos": 33.39
+  },
+  "書刊印刷": {
+   "imp": 281.0,
+   "clk": 1.0,
+   "wpos": 47.48
+  },
+  "印書": {
+   "imp": 184.0,
+   "clk": 0.0,
+   "wpos": 46.4
+  },
+  "即日印刷": {
+   "imp": 30.0,
+   "clk": 0.0,
+   "wpos": 13.23
+  },
+  "喜帖印刷": {
+   "imp": 59.0,
+   "clk": 0.0,
+   "wpos": 35.4
+  },
+  "small batch stickers": {
+   "imp": 43.0,
+   "clk": 0.0,
+   "wpos": 8.98
+  },
+  "small batch sticker printing": {
+   "imp": 30.0,
+   "clk": 0.0,
+   "wpos": 8.27
+  },
+  "コミケ 印刷": {
+   "imp": 62.0,
+   "clk": 1.0,
+   "wpos": 43.66
+  },
+  "教材 印刷製本": {
+   "imp": 90.0,
+   "clk": 0.0,
+   "wpos": 38.59
+  },
+  "a2 poster": {
+   "imp": 66.0,
+   "clk": 0.0,
+   "wpos": 45.04
+  },
+  "china catalog printing": {
+   "imp": 115.0,
+   "clk": 0.0,
+   "wpos": 19.81
+  },
+  "catalog printing china": {
+   "imp": 42.0,
+   "clk": 0.0,
+   "wpos": 18.1
+  },
+  "透明貼紙": {
+   "imp": 59.0,
+   "clk": 0.0,
+   "wpos": 23.71
+  },
+  "可移貼紙": {
+   "imp": 90.0,
+   "clk": 0.0,
+   "wpos": 20.2
+  },
+  "可移貼": {
+   "imp": 7.0,
+   "clk": 0.0,
+   "wpos": 24.29
+  },
+  "戶外可移貼紙": {
+   "imp": 26.0,
+   "clk": 0.0,
+   "wpos": 10.0
+  },
+  "印刷文件規範": null,
+  "出血": null,
+  "300dpi": null,
+  "印刷文件": {
+   "imp": 1.0,
+   "clk": 0.0,
+   "wpos": 2.0
+  },
+  "出血位": null,
+  "出血設定": {
+   "imp": 11.0,
+   "clk": 0.0,
+   "wpos": 18.73
+  }
+ },
+ "bands_today": {
+  "G1": {
+   "queries": 52,
+   "clicks": 37,
+   "imps": 1506,
+   "zero_click": 42
+  },
+  "G2": {
+   "queries": 40,
+   "clicks": 1,
+   "imps": 1277,
+   "zero_click": 39
+  },
+  "G3": {
+   "queries": 79,
+   "clicks": 1,
+   "imps": 2986,
+   "zero_click": 78
+  },
+  "G4": {
+   "queries": 156,
+   "clicks": 3,
+   "imps": 5781,
+   "zero_click": 154
+  }
+ },
+ "bands_prev_day": {
+  "G1": {
+   "queries": 52,
+   "clicks": 36,
+   "imps": 1486,
+   "zero_click": 42
+  },
+  "G2": {
+   "queries": 38,
+   "clicks": 1,
+   "imps": 1220,
+   "zero_click": 37
+  },
+  "G3": {
+   "queries": 78,
+   "clicks": 1,
+   "imps": 2991,
+   "zero_click": 77
+  },
+  "G4": {
+   "queries": 154,
+   "clicks": 4,
+   "imps": 5671,
+   "zero_click": 151
+  }
+ },
+ "g1_g2_zero_click_top": [
+  {
+   "query": "食品包裝印刷",
+   "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "imp": 222.0,
+   "clk": 0.0,
+   "pos": 14.14,
+   "band": "G2",
+   "n_pages": 3
+  },
+  {
+   "query": "china catalog printing",
+   "page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+   "imp": 93.0,
+   "clk": 0.0,
+   "pos": 15.45,
+   "band": "G2",
+   "n_pages": 3
+  },
+  {
+   "query": "flash collect alipay",
+   "page": "https://zprintpro.com/en/payment-methods/",
+   "imp": 66.0,
+   "clk": 0.0,
+   "pos": 7.83,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "doujinshi printing",
+   "page": "https://zprintpro.com/en/product/doujinshi-printing/",
+   "imp": 65.0,
+   "clk": 0.0,
+   "pos": 12.25,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "可移貼紙",
+   "page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "imp": 61.0,
+   "clk": 0.0,
+   "pos": 13.2,
+   "band": "G2",
+   "n_pages": 4
+  },
+  {
+   "query": "ラベル 印刷 小ロット",
+   "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+   "imp": 57.0,
+   "clk": 0.0,
+   "pos": 7.89,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "包裝食品 裡印",
+   "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "imp": 52.0,
+   "clk": 0.0,
+   "pos": 3.79,
+   "band": "G1",
+   "n_pages": 5
+  },
+  {
+   "query": "paper bag print file requirements",
+   "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "imp": 49.0,
+   "clk": 0.0,
+   "pos": 12.92,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "importing paper bags faq",
+   "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "imp": 48.0,
+   "clk": 0.0,
+   "pos": 13.1,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "calendar sizes",
+   "page": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+   "imp": 47.0,
+   "clk": 0.0,
+   "pos": 12.62,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "zprint",
+   "page": "https://zprintpro.com/en/",
+   "imp": 45.0,
+   "clk": 0.0,
+   "pos": 10.64,
+   "band": "G2",
+   "n_pages": 3
+  },
+  {
+   "query": "a2 印刷 即日",
+   "page": "https://zprintpro.com/zh-hk/",
+   "imp": 37.0,
+   "clk": 0.0,
+   "pos": 5.27,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "small batch stickers",
+   "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "imp": 37.0,
+   "clk": 0.0,
+   "pos": 8.05,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "邊度有紙袋買",
+   "page": "https://zprintpro.com/zh-hk/product/handle-bags/",
+   "imp": 36.0,
+   "clk": 0.0,
+   "pos": 5.64,
+   "band": "G1",
+   "n_pages": 4
+  },
+  {
+   "query": "食品包裝袋印刷",
+   "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+   "imp": 34.0,
+   "clk": 0.0,
+   "pos": 12.59,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "small batch sticker printing",
+   "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "imp": 32.0,
+   "clk": 0.0,
+   "pos": 8.0,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "防水ステッカー",
+   "page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+   "imp": 32.0,
+   "clk": 0.0,
+   "pos": 14.16,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "型抜きステッカー",
+   "page": "https://zprintpro.com/ja/product/die-cut-stickers/",
+   "imp": 30.0,
+   "clk": 0.0,
+   "pos": 8.7,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "食品包装",
+   "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "imp": 30.0,
+   "clk": 0.0,
+   "pos": 11.93,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "大信封",
+   "page": "https://zprintpro.com/zh-hk/product/large-envelopes/",
+   "imp": 29.0,
+   "clk": 0.0,
+   "pos": 5.55,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "月曆大小",
+   "page": "https://zprintpro.com/zh-hk/blog/calendar-sizes-print-reference/",
+   "imp": 29.0,
+   "clk": 0.0,
+   "pos": 4.97,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "ラッピング フィルム 印刷",
+   "page": "https://zprintpro.com/ja/product/vehicle-wraps/",
+   "imp": 27.0,
+   "clk": 0.0,
+   "pos": 15.7,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "香港印刷",
+   "page": "https://zprintpro.com/zh-hk/",
+   "imp": 26.0,
+   "clk": 0.0,
+   "pos": 11.5,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "what affects paper bag price",
+   "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "imp": 25.0,
+   "clk": 0.0,
+   "pos": 14.72,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "食品パッケージ 製作",
+   "page": "https://zprintpro.com/ja/product/food-boxes/",
+   "imp": 25.0,
+   "clk": 0.0,
+   "pos": 5.28,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "即日急件",
+   "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+   "imp": 24.0,
+   "clk": 0.0,
+   "pos": 12.88,
+   "band": "G2",
+   "n_pages": 5
+  },
+  {
+   "query": "2027利是封",
+   "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 7.13,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "パッケージ 印刷 食品",
+   "page": "https://zprintpro.com/ja/product/food-boxes/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 5.04,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "利是封2027",
+   "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 8.65,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "即日印刷",
+   "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 10.48,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "paper bag import guide",
+   "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "imp": 21.0,
+   "clk": 0.0,
+   "pos": 15.24,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "戶外可移貼紙",
+   "page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "imp": 21.0,
+   "clk": 0.0,
+   "pos": 9.33,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "china printed and bound wholesaler",
+   "page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+   "imp": 20.0,
+   "clk": 0.0,
+   "pos": 4.55,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "cmyk",
+   "page": "https://zprintpro.com/zh-hk/blog/cmyk-guide/",
+   "imp": 20.0,
+   "clk": 0.0,
+   "pos": 15.3,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "nengajo 2027",
+   "page": "https://zprintpro.com/en/nengajo-2027/",
+   "imp": 20.0,
+   "clk": 0.0,
+   "pos": 8.65,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "環境配慮素材 紙袋",
+   "page": "https://zprintpro.com/ja/product/eco-paper-bags/",
+   "imp": 20.0,
+   "clk": 0.0,
+   "pos": 11.1,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "c109 doujinshi convention official website",
+   "page": "https://zprintpro.com/en/comiket-c109/",
+   "imp": 18.0,
+   "clk": 0.0,
+   "pos": 5.33,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "hardcover yearbook printing wholesaler",
+   "page": "https://zprintpro.com/en/product/hardcover-books/",
+   "imp": 18.0,
+   "clk": 0.0,
+   "pos": 13.61,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "z print",
+   "page": "https://zprintpro.com/en/",
+   "imp": 18.0,
+   "clk": 0.0,
+   "pos": 11.22,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "buy custom book reports",
+   "page": "https://zprintpro.com/en/product/perfect-bound-books/",
+   "imp": 17.0,
+   "clk": 0.0,
+   "pos": 1.0,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "nengajo cards 2027",
+   "page": "https://zprintpro.com/en/nengajo-2027/",
+   "imp": 17.0,
+   "clk": 0.0,
+   "pos": 7.94,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "印喜帖推薦",
+   "page": "https://zprintpro.com/zh-hk/category/wedding-invitations/",
+   "imp": 17.0,
+   "clk": 0.0,
+   "pos": 14.12,
+   "band": "G2",
+   "n_pages": 3
+  },
+  {
+   "query": "膠片餐牌",
+   "page": "https://zprintpro.com/zh-hk/product/pvc-menus/",
+   "imp": 17.0,
+   "clk": 0.0,
+   "pos": 13.82,
+   "band": "G2",
+   "n_pages": 4
+  },
+  {
+   "query": "paper bag lead time",
+   "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 12.75,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "ロールラベル",
+   "page": "https://zprintpro.com/ja/product/roll-stickers/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 2.81,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "海報a1",
+   "page": "https://zprintpro.com/zh-hk/product/a1-posters/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 1.0,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "畢業紀念冊香港",
+   "page": "https://zprintpro.com/zh-hk/product/graduation-yearbook/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 5.0,
+   "band": "G1",
+   "n_pages": 3
+  },
+  {
+   "query": "紙袋 香港",
+   "page": "https://zprintpro.com/zh-hk/product/kraft-paper-bags/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 9.06,
+   "band": "G1",
+   "n_pages": 4
+  },
+  {
+   "query": "膠卡餐牌",
+   "page": "https://zprintpro.com/zh-hk/category/menus/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 13.75,
+   "band": "G2",
+   "n_pages": 3
+  },
+  {
+   "query": "海報印刷即日",
+   "page": "https://zprintpro.com/zh-hk/product/same-day-flyers/",
+   "imp": 15.0,
+   "clk": 0.0,
+   "pos": 9.8,
+   "band": "G1",
+   "n_pages": 5
+  },
+  {
+   "query": "カタログ印刷",
+   "page": "https://zprintpro.com/ja/product/catalog-printing/",
+   "imp": 15.0,
+   "clk": 0.0,
+   "pos": 15.0,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "ステッカー印刷 小ロット ロゴ",
+   "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+   "imp": 15.0,
+   "clk": 0.0,
+   "pos": 8.13,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "a5 flyer size",
+   "page": "https://zprintpro.com/en/guide/flyer-sizes-compared/",
+   "imp": 14.0,
+   "clk": 0.0,
+   "pos": 10.57,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "self adhesive poster printing",
+   "page": "https://zprintpro.com/en/product/adhesive-posters/",
+   "imp": 14.0,
+   "clk": 0.0,
+   "pos": 14.29,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "燙金印刷",
+   "page": "https://zprintpro.com/zh-hk/blog/foil-stamping-3-applications-2026/",
+   "imp": 14.0,
+   "clk": 0.0,
+   "pos": 11.86,
+   "band": "G2",
+   "n_pages": 3
+  },
+  {
+   "query": "2027 利是封",
+   "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 10.23,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "adhesive poster print",
+   "page": "https://zprintpro.com/en/product/adhesive-posters/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 15.23,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "cheap saddle stitch booklet printing wholesaler",
+   "page": "https://zprintpro.com/en/product/saddle-stitch-booklets/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 13.08,
+   "band": "G2",
+   "n_pages": 1
+  },
+  {
+   "query": "school exercise book printing",
+   "page": "https://zprintpro.com/en/product/exercise-books/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 11.08,
+   "band": "G2",
+   "n_pages": 2
+  },
+  {
+   "query": "環境配慮 紙袋",
+   "page": "https://zprintpro.com/ja/product/eco-paper-bags/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 9.54,
+   "band": "G1",
+   "n_pages": 1
+  }
+ ],
+ "g1_all_top": [
+  {
+   "query": "c109",
+   "page": "https://zprintpro.com/zh-hk/comiket-c109/",
+   "imp": 330.0,
+   "clk": 3.0,
+   "pos": 9.94,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "flash collect alipay",
+   "page": "https://zprintpro.com/en/payment-methods/",
+   "imp": 66.0,
+   "clk": 0.0,
+   "pos": 7.83,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "ラベル 印刷 小ロット",
+   "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+   "imp": 57.0,
+   "clk": 0.0,
+   "pos": 7.89,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "包裝食品 裡印",
+   "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+   "imp": 52.0,
+   "clk": 0.0,
+   "pos": 3.79,
+   "band": "G1",
+   "n_pages": 5
+  },
+  {
+   "query": "alipay flash collect",
+   "page": "https://zprintpro.com/en/payment-methods/",
+   "imp": 50.0,
+   "clk": 2.0,
+   "pos": 7.1,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "c109 doujin",
+   "page": "https://zprintpro.com/en/comiket-c109/",
+   "imp": 44.0,
+   "clk": 2.0,
+   "pos": 4.61,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "證書紙",
+   "page": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+   "imp": 44.0,
+   "clk": 1.0,
+   "pos": 7.75,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "a1 印刷 即日",
+   "page": "https://zprintpro.com/zh-hk/",
+   "imp": 39.0,
+   "clk": 2.0,
+   "pos": 4.49,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "a2 印刷 即日",
+   "page": "https://zprintpro.com/zh-hk/",
+   "imp": 37.0,
+   "clk": 0.0,
+   "pos": 5.27,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "small batch stickers",
+   "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "imp": 37.0,
+   "clk": 0.0,
+   "pos": 8.05,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "邊度有紙袋買",
+   "page": "https://zprintpro.com/zh-hk/product/handle-bags/",
+   "imp": 36.0,
+   "clk": 0.0,
+   "pos": 5.64,
+   "band": "G1",
+   "n_pages": 4
+  },
+  {
+   "query": "智印港",
+   "page": "https://zprintpro.com/zh-hk/",
+   "imp": 33.0,
+   "clk": 20.0,
+   "pos": 1.09,
+   "band": "G1",
+   "n_pages": 21
+  },
+  {
+   "query": "small batch sticker printing",
+   "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "imp": 32.0,
+   "clk": 0.0,
+   "pos": 8.0,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "型抜きステッカー",
+   "page": "https://zprintpro.com/ja/product/die-cut-stickers/",
+   "imp": 30.0,
+   "clk": 0.0,
+   "pos": 8.7,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "大信封",
+   "page": "https://zprintpro.com/zh-hk/product/large-envelopes/",
+   "imp": 29.0,
+   "clk": 0.0,
+   "pos": 5.55,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "月曆大小",
+   "page": "https://zprintpro.com/zh-hk/blog/calendar-sizes-print-reference/",
+   "imp": 29.0,
+   "clk": 0.0,
+   "pos": 4.97,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "食品パッケージ 製作",
+   "page": "https://zprintpro.com/ja/product/food-boxes/",
+   "imp": 25.0,
+   "clk": 0.0,
+   "pos": 5.28,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "2027利是封",
+   "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 7.13,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "パッケージ 印刷 食品",
+   "page": "https://zprintpro.com/ja/product/food-boxes/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 5.04,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "利是封2027",
+   "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 8.65,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "即日印刷",
+   "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+   "imp": 23.0,
+   "clk": 0.0,
+   "pos": 10.48,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "zprintpro",
+   "page": "https://zprintpro.com/en/",
+   "imp": 21.0,
+   "clk": 4.0,
+   "pos": 6.52,
+   "band": "G1",
+   "n_pages": 34
+  },
+  {
+   "query": "戶外可移貼紙",
+   "page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "imp": 21.0,
+   "clk": 0.0,
+   "pos": 9.33,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "china printed and bound wholesaler",
+   "page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+   "imp": 20.0,
+   "clk": 0.0,
+   "pos": 4.55,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "nengajo 2027",
+   "page": "https://zprintpro.com/en/nengajo-2027/",
+   "imp": 20.0,
+   "clk": 0.0,
+   "pos": 8.65,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "證書紙材質",
+   "page": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+   "imp": 19.0,
+   "clk": 1.0,
+   "pos": 3.58,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "c109 doujinshi convention official website",
+   "page": "https://zprintpro.com/en/comiket-c109/",
+   "imp": 18.0,
+   "clk": 0.0,
+   "pos": 5.33,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "月曆尺寸",
+   "page": "https://zprintpro.com/zh-hk/blog/calendar-sizes-print-reference/",
+   "imp": 17.0,
+   "clk": 1.0,
+   "pos": 5.59,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "buy custom book reports",
+   "page": "https://zprintpro.com/en/product/perfect-bound-books/",
+   "imp": 17.0,
+   "clk": 0.0,
+   "pos": 1.0,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "nengajo cards 2027",
+   "page": "https://zprintpro.com/en/nengajo-2027/",
+   "imp": 17.0,
+   "clk": 0.0,
+   "pos": 7.94,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "ロールラベル",
+   "page": "https://zprintpro.com/ja/product/roll-stickers/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 2.81,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "海報a1",
+   "page": "https://zprintpro.com/zh-hk/product/a1-posters/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 1.0,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "畢業紀念冊香港",
+   "page": "https://zprintpro.com/zh-hk/product/graduation-yearbook/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 5.0,
+   "band": "G1",
+   "n_pages": 3
+  },
+  {
+   "query": "紙袋 香港",
+   "page": "https://zprintpro.com/zh-hk/product/kraft-paper-bags/",
+   "imp": 16.0,
+   "clk": 0.0,
+   "pos": 9.06,
+   "band": "G1",
+   "n_pages": 4
+  },
+  {
+   "query": "海報印刷即日",
+   "page": "https://zprintpro.com/zh-hk/product/same-day-flyers/",
+   "imp": 15.0,
+   "clk": 0.0,
+   "pos": 9.8,
+   "band": "G1",
+   "n_pages": 5
+  },
+  {
+   "query": "ステッカー印刷 小ロット ロゴ",
+   "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+   "imp": 15.0,
+   "clk": 0.0,
+   "pos": 8.13,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "2027 利是封",
+   "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 10.23,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "環境配慮 紙袋",
+   "page": "https://zprintpro.com/ja/product/eco-paper-bags/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 9.54,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "證書印刷",
+   "page": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+   "imp": 13.0,
+   "clk": 0.0,
+   "pos": 9.85,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "大紙袋",
+   "page": "https://zprintpro.com/zh-hk/product/large-bags/",
+   "imp": 12.0,
+   "clk": 1.0,
+   "pos": 5.58,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "bulk desk calendars",
+   "page": "https://zprintpro.com/en/product/desk-calendars/",
+   "imp": 12.0,
+   "clk": 0.0,
+   "pos": 10.5,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "シール印刷 小ロット 安い",
+   "page": "https://zprintpro.com/ja/category/stickers/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 1.0,
+   "band": "G1",
+   "n_pages": 3
+  },
+  {
+   "query": "wall calendar size",
+   "page": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 10.0,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "what are the latest custom calendar makers in 2027 and how do they compare?",
+   "page": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 3.55,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "where can i find small batch production with no minimum order quantity?",
+   "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 4.55,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "卓上カレンダーとは",
+   "page": "https://zprintpro.com/ja/product/desk-calendars/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 1.0,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "旺角 印 poster",
+   "page": "https://zprintpro.com/zh-hk/blog/retail-shop-poster-printing-guide/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 4.18,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "澳門易拉架size",
+   "page": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+   "imp": 11.0,
+   "clk": 0.0,
+   "pos": 8.91,
+   "band": "G1",
+   "n_pages": 2
+  },
+  {
+   "query": "c109日期",
+   "page": "https://zprintpro.com/zh-hk/comiket-c109/",
+   "imp": 10.0,
+   "clk": 0.0,
+   "pos": 9.8,
+   "band": "G1",
+   "n_pages": 1
+  },
+  {
+   "query": "ステッカー 激安",
+   "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+   "imp": 10.0,
+   "clk": 0.0,
+   "pos": 7.1,
+   "band": "G1",
+   "n_pages": 1
+  }
+ ]
+}
