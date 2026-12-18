@@ -8,7 +8,14 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]
+def _find_repo_root(start: Path) -> Path:
+    p = start.resolve().parent
+    for cand in (p, *p.parents):
+        if (cand / "AGENTS.md").exists() and (cand / "src").is_dir():
+            return cand
+    raise RuntimeError(f"repo root not found from {start}")
+
+ROOT = _find_repo_root(Path(__file__))
 OUT = ROOT / "docs/assets/2026-12-13"
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "Noto Sans CJK SC", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False

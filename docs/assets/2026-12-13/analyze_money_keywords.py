@@ -8,7 +8,14 @@ from urllib.parse import urlparse
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]
+def _find_repo_root(start: Path) -> Path:
+    p = start.resolve().parent
+    for cand in (p, *p.parents):
+        if (cand / "AGENTS.md").exists() and (cand / "src").is_dir():
+            return cand
+    raise RuntimeError(f"repo root not found from {start}")
+
+ROOT = _find_repo_root(Path(__file__))
 CURRENT = ROOT / "docs/assets/2026-12-12/gsc-query-page-28d.csv"
 PREVIOUS = ROOT / "docs/assets/2026-12-08/gsc-query-page-28d.csv"
 OUT = ROOT / "docs/assets/2026-12-13"

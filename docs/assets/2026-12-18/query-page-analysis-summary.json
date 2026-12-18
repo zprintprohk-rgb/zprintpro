@@ -1,0 +1,74 @@
+{
+  "generated_for": "2026-12-13 strategy · weekly keyword page-map refresh (10.2#6)",
+  "generated_at": "2026-12-18T12:45:25+08:00",
+  "source": {
+    "current_bundle": "2026-12-17",
+    "current": "docs\\assets\\2026-12-17\\gsc-query-page-28d.csv",
+    "current_sha256": "73b01e744bda4a065f76782d6cd81a37f8ad16ed4c2f4ea44312ca915808caff",
+    "previous_bundle": "2026-12-16",
+    "previous": "docs\\assets\\2026-12-16\\gsc-query-page-28d.csv",
+    "previous_sha256": "6bb5cf597e811951879074ff75b4a04df4fda822c4f05fe48d5f7023145014e5",
+    "current_window": "2026-11-19..2026-12-16",
+    "method": "sum(position*impressions)/sum(impressions); observed main = highest impressions within locale, ties by better position"
+  },
+  "joined_dimension_totals": {
+    "rows": 3073,
+    "queries": 2350,
+    "pages": 354,
+    "clicks": 78,
+    "impressions": 22576,
+    "coverage_status": "COVERAGE_NOT_COMPARABLE"
+  },
+  "locales": {
+    "zh-hk": {
+      "query_page_rows": 1369,
+      "distinct_queries": 844,
+      "distinct_pages": 169,
+      "clicks": 62,
+      "impressions": 14182,
+      "ctr_pct": 0.4372,
+      "impression_weighted_position": 31.4159,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    },
+    "en": {
+      "query_page_rows": 1195,
+      "distinct_queries": 1072,
+      "distinct_pages": 109,
+      "clicks": 11,
+      "impressions": 5516,
+      "ctr_pct": 0.1994,
+      "impression_weighted_position": 34.8882,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    },
+    "ja": {
+      "query_page_rows": 509,
+      "distinct_queries": 486,
+      "distinct_pages": 76,
+      "clicks": 5,
+      "impressions": 2878,
+      "ctr_pct": 0.1737,
+      "impression_weighted_position": 32.3043,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    }
+  },
+  "map_rows": {
+    "zh-hk": 132,
+    "en": 217,
+    "ja": 9
+  },
+  "focus_anchor": "not applicable (current bundle != 2026-12-12)",
+  "en_categories_no_visible_rows": [
+    "place-cards"
+  ],
+  "same_query_page_comparison": {
+    "rows": 80,
+    "cohort": "intersection of 2026-12-17 x 2026-12-16 hub pages; new rows excluded; descriptive only, not causal"
+  },
+  "boundaries": [
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "query×page subset must not be compared as a coverage ratio to property or page dimensions",
+    "locale en is not a country filter; no US-only query×page claim",
+    "observed_main_page and recommended_primary_page are separate fields",
+    "GSC visibility metrics are not qualified inquiries, orders, revenue, or ROI"
+  ]
+}
