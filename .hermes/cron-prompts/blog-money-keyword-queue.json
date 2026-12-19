@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T00:25:00+08:00",
+  "updated_at": "2026-12-19T20:46:51+08:00",
   "source_window": "2026-10-14..2026-11-10",
   "source_file": "GSC数据/28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-11-12.xlsx",
   "measurement_scope": "all countries; query, page and country tables are not joined",
@@ -1562,6 +1562,86 @@
           "Read 2026-12-19 before any further change; do not add a second variable in the same window.",
           "en and ja versions of this slug remain un-revived; treat as separate bounded tasks.",
           "The lane had no wrapper/bus record for the 12-12 run; host reconciliation is a separate track."
+        ]
+      }
+    },
+    {
+      "cluster": "sticker-material-pvc-vinyl-removable",
+      "locale": "zh-hk",
+      "money_queries": [
+        "防水貼紙",
+        "PVC貼紙",
+        "可移貼紙",
+        "透明貼紙"
+      ],
+      "primary_url": "/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+      "search_intent": "prepress sticker material selection: surface, moisture/UV exposure, white ink, die-cut/bleed layers, removable adhesive, proof/QC, production and international shipping",
+      "evidence_gap": "Latest available 2026-12-18 page-dimension 28d: 44 impressions / 0 clicks / average position 9.20 (query×page subset 4 rows / 5 impressions). Old body mixed unreliable claims: 4,820 orders, 99.7% residue-free, IPX7/QUV 1000h/3-year life, 50/100-piece MOQs and HK$0.30/0.25/0.45-0.80 starting prices, plus unconditional free-proof/30-day warranties and invented customer cases. products.ts ST-001/002/003/006 show 10-piece MOQ and from HK$0.22/0.38/0.45/0.78; CT-20261113-D2 requires removing unsourced stats and unbound prices. No printable checklist, white-ink/die-cut handoff, removal/weather test protocol or proof/QC gates.",
+      "target_slug": "sticker-material-pvc-vinyl-removable",
+      "action": "deep_revive_existing_article_only",
+      "status": "remeasure",
+      "last_delivered": "2026-12-19",
+      "recheck_after": "2026-12-26",
+      "source_window": "2026-11-20..2026-12-16",
+      "baseline": {
+        "page": {
+          "impressions": 44,
+          "clicks": 0,
+          "position": 9.2
+        },
+        "query_page_rows": [
+          {
+            "query": "pvc貼紙",
+            "impressions": 1,
+            "clicks": 0,
+            "position": 70.0
+          },
+          {
+            "query": "可移貼紙",
+            "impressions": 2,
+            "clicks": 0,
+            "position": 23.5
+          },
+          {
+            "query": "防水貼紙",
+            "impressions": 1,
+            "clicks": 0,
+            "position": 8.0
+          },
+          {
+            "query": "防水貼紙印刷",
+            "impressions": 1,
+            "clicks": 0,
+            "position": 39.0
+          }
+        ],
+        "source": "docs/assets/2026-12-18/gsc-page-28d.csv + gsc-query-page-28d.csv; latest available, not a 12-19 reading",
+        "data_supply_note": "2026-12-19 query-page fetch retry returned FETCH_FAILED / BLOCKED_DATA_SUPPLY; no fresh reading used"
+      },
+      "constraints": [
+        "Title text, page-rendered H1 text, canonical and URL unchanged; duplicate legacy in-content H1 removed (live H1 2 -> 1); en/ja siblings remain a separate bounded task, not a translation of this zh-hk pass.",
+        "Prices/MOQ only from products.ts ST-001/ST-002/ST-003/ST-006: all 10 pieces min; from HK$0.22/0.38/0.45/0.78; do not mix A4 sheets with individual stickers or revive category-wide 100 MOQ.",
+        "Never reintroduce unsourced 4,820 orders, 99.7% residue-free, IPX7, QUV 1000h, 3-year weather life, invented cases or own FDA/EU/ISO/FSC certificate claims.",
+        "FDA 21 CFR 175.300 and EU REACH are public-law references only; if direct food contact is claimed, market/use/material documents must be confirmed in writing.",
+        "Proof, production, shipping, tax and lead time are separate and confirmed in writing; no unconditional free proof, fixed days, free shipping or refund guarantee.",
+        "Do not add a second variable before D7; recheck 2026-12-26."
+      ],
+      "learning": {
+        "last_failure_mode": "near-first-page zero-click legacy article with trust-eroding unsourced statistics, wrong MOQ/prices, own-certification claims and no usable procurement asset",
+        "verdict": "MEASURE",
+        "retest": {
+          "first": "2026-12-26",
+          "decision_grade_by": "2027-01-16",
+          "windows": [
+            "7d",
+            "14d",
+            "28d"
+          ]
+        },
+        "next_run_constraints": [
+          "Read 2026-12-26 D7 read before adding any variable; do not change title/H1/canonical/body during measure unless a truth or safety defect is found.",
+          "en/ja siblings remain old and need separate bounded rewrites, not machine translation.",
+          "Only a full baseline/change/approval/production_deploy/online_verify/retest chain may enter learning candidates; no candidate added now."
         ]
       }
     }

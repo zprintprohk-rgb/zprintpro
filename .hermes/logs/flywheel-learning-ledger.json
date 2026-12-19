@@ -861,7 +861,15 @@
      "14d",
      "28d"
     ],
-    "note": "same page, same 28d aggregation; click/position judgement only at the 28d window"
+    "note": "same page, same 28d aggregation; click/position judgement only at the 28d window",
+    "d7_2026_12_19": {
+     "status": "BLOCKED_DATA_SUPPLY",
+     "technical_check": "PASS",
+     "checked_at": "2026-12-19T12:44:50.359Z",
+     "evidence": ".hermes/logs/2026-12-19-ZP-blog-deepfix-design-file-d7-technical.json",
+     "detail": "HTTP 200; title/META/H1/canonical unchanged; FAQPage 5 questions; 6 JSON-LD blocks parse; new meta and assets live. No 12-19 GSC read, so no performance judgement.",
+     "verdict_unchanged": "MEASURE"
+    }
    },
    "verdict": "MEASURE",
    "owner_lane": "ZP-blog-deepfix",
@@ -1254,6 +1262,80 @@
     "push confirmed late: 12-17 report correctly said not pushed at its time; 12-18 k3 records a81057a2 in origin_ssh/main via 38e6818e (push 2026-12-17T11:23:58.656Z). Production deploy updated 2026-12-19 from that independent evidence; no self-PASS for numeric detail."
    ],
    "data_source": "GSC 12-17 API bundle + 12-06 xlsx recount; live removable-stickers PDP HTML 2026-12-17; products.ts ST-003; G1 card write_scope/approval gate"
+  },
+  {
+   "id": "EXP-1219-STICKER-MATERIAL-ZH",
+   "cluster": "sticker-material-pvc-vinyl-removable",
+   "locale": "zh-hk",
+   "words": [
+    "防水貼紙",
+    "PVC貼紙",
+    "可移貼紙",
+    "透明貼紙"
+   ],
+   "baseline": {
+    "source": "docs/assets/2026-12-18/gsc-page-28d.csv + gsc-query-page-28d.csv (latest available, not a 2026-12-19 reading)",
+    "window": "requested 2026-11-20..2026-12-17; actual data end 2026-12-16; 28d page-dimension",
+    "page_metrics": "44 impressions / 0 clicks / average position 9.20",
+    "query_page_subset": "4 rows / 5 impressions: 防水貼紙 1@8.00; 可移貼紙 2@23.50; pvc貼紙 1@70.00; 防水貼紙印刷 1@39.00",
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "data_supply_note": "2026-12-19 same-day query-page fetch retry failed (FETCH_FAILED; manifest BLOCKED_DATA_SUPPLY); no fresh GSC reading is claimed."
+   },
+   "change": {
+    "commit": "a385a092b224293159af07b4dcc606493b52adf2",
+    "date": "2026-12-19",
+    "what": "zh-hk body rewritten 13,446 -> 13,841 chars: removed unsourced orders/test results/warranty/case/certification claims; added 4-SKU truthful material/MOQ/from-price table, white-ink/die-cut/bleed/handoff table, adhesive/weather test protocol, 5-gate proof/QC table, 7 rework causes, printable 10-item procurement checklist, production-vs-international-shipping split, 7 FAQs, 13 semantic internal links, neutral FDA/EU REACH wording, 4 GEO atoms; description 197 -> 94 chars and zh excerpt aligned; title text unchanged, page-rendered H1 text unchanged, duplicate in-content legacy H1 removed (live H1 count 2 -> 1); canonical untouched.",
+    "surface": "src/data/blog-data/zh-hk.json + src/data/blog-posts.ts (zh-hk excerpt only)",
+    "diff": "2 files, +4/-4; title text and page-rendered H1 text unchanged; duplicate body H1 removed; URL unchanged"
+   },
+   "approval_gate": "User scheduled 2026-12-19 ZP-blog-deepfix prompt Option A (old-article revival) + CT-20261113-D2/D4/D6; product truth from products.ts ST-001/ST-002/ST-003/ST-006; no new K3 approval needed.",
+   "production_deploy": {
+    "commit": "a385a092b224293159af07b4dcc606493b52adf2",
+    "pushed_at": "2026-12-19T20:43:30+08:00",
+    "pushed_at_utc": "2026-12-19T12:43:30.995Z",
+    "remote": "origin_ssh",
+    "remote_head": "a385a092b224293159af07b4dcc606493b52adf2",
+    "pushed_by": "ZP-blog-deepfix via scripts/safe-push.mjs",
+    "push_batch": "4 commits in one push: daily docs ccc88ddb/127e147f/1b6cb39e + this source commit a385a092"
+   },
+   "online_verify": {
+    "checked_at": "2026-12-19T12:46:17.315Z",
+    "url": "https://zprintpro.com/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+    "http": 200,
+    "bytes": 232416,
+    "pass": true,
+    "evidence": ".hermes/logs/2026-12-19-ZP-blog-deepfix-live-evidence.json",
+    "summary": "title unchanged; single H1; new meta description; canonical self; 6 JSON-LD blocks parse; FAQPage 7 questions match visible FAQ; 5 tables; new markers visible; old claims zero in visible HTML; all 11 unique internal targets present"
+   },
+   "retest": {
+    "first": "2026-12-26",
+    "windows": [
+     "7d 2026-12-26",
+     "14d 2027-01-02",
+     "28d 2027-01-16"
+    ],
+    "decision_grade_by": "2027-01-16",
+    "note": "same page, same 28d page-dimension aggregation; 7d technical/direction only, 14d direction, 28d decision grade; do not add a second variable before it is due",
+    "exit_criteria": "At 28d decision-grade window compare same-page 28d impressions/clicks/average position against 2026-12-18 baseline (44/0/9.20); FIX if truth/safety defect or technical regression; no title/H1 change during measure unless truth/safety defect"
+   },
+   "verdict": "MEASURE",
+   "owner_lane": "ZP-blog-deepfix",
+   "do_not_touch": [
+    "title",
+    "page-rendered H1 text",
+    "canonical",
+    "hreflang",
+    "en/ja sibling of this slug",
+    "price/MOQ fields of other pages",
+    "other articles"
+   ],
+   "confounders": [
+    "meta description + zh excerpt changed in same commit as body; cannot separate snippet from body effect at 7d",
+    "baseline uses latest available 12-18 bundle (data end 12-16), three days before deploy; same-day 12-19 GSC supply failed",
+    "push batch includes three earlier daily docs commits; none edits this article",
+    "duplicate legacy H1 in the content body removed (live H1 count 2 -> 1) in the same commit as the content refresh; technical SEO fix coupled with body/snippet change"
+   ],
+   "exit_criteria": "D28 decision-grade read or explicit STOP/FIX if truth/safety issue; only then may a learning candidate be proposed"
   }
  ],
  "retest_gate_2026_11_14": {
@@ -1502,7 +1584,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-19T19:18:30+08:00",
+ "updated_at": "2026-12-19T20:46:51+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1975,6 +2057,20 @@
    "action": "note",
    "id": "round-2026-12-19",
    "summary": "12-19 daily NO_OP: first lane start 19:10:50 blocked by ZP-cron-watchdog lock (preflight_exit=10; bus BLOCKED rows); watchdog finished 19:14:38, retry start 19:15:20 OK. GSC API fetch 3x SSL EOF -> today bundle/query-page manifests BLOCKED_DATA_SUPPLY; latest 12-18 bundle recounted read-only (all equal), layers from 12-18: G1 52/37/1506/42, G2 40/1/1277/39, G3 79/1/2986/78, G4 156/3/5781/154 (kept 327). No content change: queue READY lacks approval_gate_satisfied (0/5) and en small-batch truth conflict needs K3. No new experiment, no learning candidate."
+  },
+  {
+   "at": "2026-12-19T20:46:51+08:00",
+   "by": "ZP-blog-deepfix (DSH schedule 2026-12-19 20:17; lane-bus start 20:17:15)",
+   "action": "append",
+   "id": "EXP-1219-STICKER-MATERIAL-ZH",
+   "summary": "Revived old zh-hk sticker material guide: 2 src files, +4/-4, commit a385a092, pushed 20:43:30 +08 and online verified PASS. Baseline from latest available 12-18 GSC (44/0/9.20), NOT a 12-19 reading. Verdict MEASURE; not added to learning candidates; retest D7 12-26 / D14 01-02 / D28 01-16."
+  },
+  {
+   "at": "2026-12-19T20:46:51+08:00",
+   "by": "ZP-blog-deepfix (DSH schedule 2026-12-19 20:17; lane-bus start 20:17:15)",
+   "action": "update",
+   "id": "EXP-1212-DESIGN-FILE-ZH",
+   "summary": "D7 due 12-19: technical online check PASS (HTTP 200, 6 JSON-LD blocks, FAQPage 5, new meta/assets live). GSC D7 read BLOCKED_DATA_SUPPLY after same-day query-page fetch failed; old data not used as today reading. No second variable; verdict remains MEASURE."
   }
  ],
  "retest_gate_2026_11_20": {

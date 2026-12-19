@@ -1,0 +1,149 @@
+{
+  "captured_at": "2026-12-19T12:24:17.493Z",
+  "lane": "ZP-blog-deepfix",
+  "target": "/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+  "gsc_supply": {
+    "today_manifest": "docs/assets/2026-12-19/gsc-query-page-manifest.json",
+    "status": "BLOCKED_DATA_SUPPLY",
+    "blocked_reason": "FETCH_FAILED",
+    "note": "同日 API 取數失敗；不以 12-19 名義冒充，選題/基線只引用最新可得 12-18 bundle，並明示非當日新讀。"
+  },
+  "latest_available_gsc": {
+    "date": "2026-12-18",
+    "requested_window": "2026-11-20..2026-12-17",
+    "effective_data_end": "2026-12-16",
+    "page": {
+      "impressions": 44,
+      "clicks": 0,
+      "position": 9.2
+    },
+    "query_page_rows": [
+      {
+        "query": "pvc貼紙",
+        "impressions": 1,
+        "clicks": 0,
+        "position": 70
+      },
+      {
+        "query": "可移貼紙",
+        "impressions": 2,
+        "clicks": 0,
+        "position": 23.5
+      },
+      {
+        "query": "防水貼紙",
+        "impressions": 1,
+        "clicks": 0,
+        "position": 8
+      },
+      {
+        "query": "防水貼紙印刷",
+        "impressions": 1,
+        "clicks": 0,
+        "position": 39
+      }
+    ],
+    "coverage_status": "COVERAGE_NOT_COMPARABLE"
+  },
+  "source_content": {
+    "chars": 13446,
+    "description_chars": 197,
+    "lastUpdated": "2026-09-21",
+    "title": "防水貼紙材質指南: PVC / 透明 / 可移 / 燙金 | 智印港"
+  },
+  "old_claim_markers": {
+    "4,820": 4,
+    "99.7%": 2,
+    "IPX7": 4,
+    "QUV 1000": 4,
+    "100 張起印 HK$0.35": 1
+  },
+  "live_before": {
+    "status": 200,
+    "bytes": 219002,
+    "h1_count": 2,
+    "old_claim_markers": {
+      "4,820": 8,
+      "99.7%": 4,
+      "IPX7": 10,
+      "QUV 1000": 16,
+      "100 張起印 HK$0.35": 6
+    }
+  },
+  "internal_links_before": [
+    {
+      "url": "/zh-hk/category/stickers/",
+      "status": 200
+    },
+    {
+      "url": "/zh-hk/quote/",
+      "status": 200
+    },
+    {
+      "url": "/zh-hk/blog/foil-stamping-3-applications-2026/",
+      "status": 200
+    },
+    {
+      "url": "/zh-hk/product/waterproof-stickers/",
+      "status": 200
+    },
+    {
+      "url": "/zh-hk/product/transparent-stickers/",
+      "status": 200
+    },
+    {
+      "url": "/zh-hk/product/removable-stickers/",
+      "status": 200
+    }
+  ],
+  "target_internal_links_check": {
+    "at": "2026-12-19T12:24:43.620Z",
+    "expected_count": 11,
+    "results": [
+      {
+        "url": "/zh-hk/product/waterproof-stickers/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/product/transparent-stickers/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/product/removable-stickers/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/product/foil-stickers/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/category/stickers/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/blog/sticker-guide/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/blog/design-file-specs/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/blog/print-specifications-reference-guide-2026/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/blog/foil-stamping-3-applications-2026/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/blog/sticker-design/",
+        "status": 200
+      },
+      {
+        "url": "/zh-hk/quote/",
+        "status": 200
+      }
+    ]
+  }
+}

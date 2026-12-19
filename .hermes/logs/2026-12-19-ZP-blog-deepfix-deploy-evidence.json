@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-12-19T12:46:26.116Z",
+  "commit": "a385a092b224293159af07b4dcc606493b52adf2",
+  "push_event": {
+    "sha": "a385a092b224293159af07b4dcc606493b52adf2",
+    "remote": "origin_ssh",
+    "pushed_at": "2026-12-19T12:43:30.995Z"
+  },
+  "cloudflare": {
+    "project": "zprintpro",
+    "deployment_id": "0d6ff55a",
+    "created_on": "2026-12-19T12:43:34.103439Z",
+    "build_success": "2026-12-19T12:45:44.468129Z",
+    "deploy_success": "2026-12-19T12:45:58.285783Z",
+    "status": "deploy success"
+  },
+  "summary": "Cloudflare Pages build+deploy success for a385a092; online probe after deploy saved separately."
+}

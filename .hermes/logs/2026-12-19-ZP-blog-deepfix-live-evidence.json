@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-19T12:46:17.315Z",
+  "url": "https://zprintpro.com/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+  "http": 200,
+  "bytes": 232416,
+  "date_header": "Sat, 19 Dec 2026 12:46:19 GMT",
+  "cf_cache_status": "DYNAMIC",
+  "title": "防水貼紙材質指南: PVC / 透明 / 可移 / 燙金 | 智印港",
+  "h1s": [
+    "防水貼紙材質指南: PVC / 透明 / 可移 / 燙金"
+  ],
+  "meta_description": "防水貼紙材質點揀？按表面、濕水日曬同撕除時間，比較 PVC、透明 PET、可移及燙金貼紙的材質、MOQ 與加工限制；附可列印檢查表、白墨與刀模設定、打樣 QC 及運輸分段，只導向人工報價。",
+  "canonical": "https://zprintpro.com/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+  "hreflang_count": 7,
+  "jsonld_blocks": 6,
+  "schema_types": [
+    "WebSite",
+    "Article",
+    "BreadcrumbList",
+    "SpeakableSpecification",
+    "FAQPage",
+    "HowTo"
+  ],
+  "faq_question_count": 7,
+  "faq_questions": [
+    "防水貼紙最低幾張起印？",
+    "PVC 防水貼紙可以用幾多年？",
+    "透明貼紙一定要加白墨嗎？",
+    "可移貼紙真係完全不留膠嗎？",
+    "燙金貼紙是否防水耐候？",
+    "可以直接當食品接觸或出口合規標籤嗎？",
+    "打樣、交期及運費怎樣計？"
+  ],
+  "new_markers": {
+    "揀防水貼紙，先定": 1,
+    "選材四句": 1,
+    "ST-006": 7,
+    "十項": 2,
+    "H2 count": 10,
+    "table count": 5
+  },
+  "old_claims_in_visible": {
+    "4,820": 0,
+    "99.7%": 0,
+    "IPX7": 0,
+    "IPX4": 0,
+    "QUV 1000": 0,
+    "QUV 1000h": 0,
+    "100 張起印 HK$0.35": 0,
+    "茶記": 0,
+    "美研": 0,
+    "星耀": 0,
+    "3 年": 0,
+    "150 微米": 0
+  },
+  "internal_links_present_all": true,
+  "checks": {
+    "status_200": true,
+    "title_unchanged": true,
+    "single_h1_exact": true,
+    "meta_description_is_new": true,
+    "canonical_self": true,
+    "hreflang_present": true,
+    "jsonld_all_parse": true,
+    "schema_has_article": true,
+    "schema_has_faqpage": true,
+    "schema_has_breadcrumb": true,
+    "schema_has_howto": true,
+    "faq_questions_7_and_match": true,
+    "new_markers_visible": true,
+    "old_claims_zero_in_visible": true,
+    "all_11_internal_links_present": true
+  },
+  "pass": true
+}

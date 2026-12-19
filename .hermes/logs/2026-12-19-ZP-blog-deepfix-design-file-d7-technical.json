@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-19T12:44:50.359Z",
+  "experiment": "EXP-1212-DESIGN-FILE-ZH",
+  "window_due": "D7 2026-12-19",
+  "url": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+  "http": 200,
+  "bytes": 225894,
+  "title": "印刷文件檢查表：300 DPI、CMYK、3mm 出血免退件 | 智印港",
+  "h1_count": 1,
+  "desc": "上載前 10 分鐘自查：3mm 出血、5mm 安全區、300dpi、CMYK、字體轉曲、刀模與白墨圖層。附 11 項入稿檢查表、6 張規格表、打樣至出貨 5 關與 7 個返工原因，全部數值註明出處。",
+  "meta_has_new_assets": true,
+  "old_meta_phrases": {
+    "8 項檢查清單": 0,
+    "上載前 5 分鐘": 0
+  },
+  "jsonld_blocks": 6,
+  "schema_types": [
+    "WebSite",
+    "Article",
+    "BreadcrumbList",
+    "SpeakableSpecification",
+    "FAQPage",
+    "HowTo"
+  ],
+  "faq_question_count": 5,
+  "markers": {
+    "11 項入稿檢查表": 3,
+    "上載前 10 分鐘": 3,
+    "5mm 安全區": 4,
+    "6 張規格對照表": 1,
+    "資料來源": 1
+  },
+  "gsc_read": {
+    "status": "BLOCKED_DATA_SUPPLY",
+    "reason": "2026-12-19 query-page fetch FETCH_FAILED / SSL EOF; not using old files as a 12-19 reading",
+    "source": "docs/assets/2026-12-19/gsc-query-page-manifest.json"
+  },
+  "checks": {
+    "http200": true,
+    "one_h1": true,
+    "new_desc": true,
+    "old_desc_zero": true,
+    "schema_parse": true,
+    "faq5": true,
+    "markers": true
+  },
+  "pass": true
+}
