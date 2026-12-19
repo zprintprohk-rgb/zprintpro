@@ -132,11 +132,13 @@ BUS: started=19:15 finished=19:20 verdict=NO_OP
 | 生成的證據/腳本 | `.hermes/logs/2026-12-19-gsc-recount.json`、`.hermes/logs/2026-12-19-money-word-layers.json`、`.hermes/logs/2026-12-19-ZP-daily-content-evidence.json`、本報告、`.hermes/_tmp_gsc_recount_1219.py`、`.hermes/_tmp_money_1219.py`、`.hermes/_tmp_ledger_update_1219.py`、`docs/assets/2026-12-19/*.json`（blocked manifests）、ledger 更新 |
 | 編碼 | 報告 UTF-8 no BOM / LF；JSON 經 Python/Node parse 成功；GSC manifest 由工具產出（bundle manifest 內 "query脳page" 為工具既有字樣，非本報告） |
 | tsc / 品牌 / 內容門童 / regression | **未跑**（無 src 變更，無標的；不寫 PASS）。JSON/types 未改，不影響 tsc 基線 |
-| commit | 本輪 docs/evidence-only 本地 commit（subject：`docs(1219): daily NO_OP report + GSC 12-18 recount/layers + EXP-1217 DEPLOYED`）；無 src commit、無 push。hook/bypass 細節見收尾記錄 |
-| push | 無。origin_ssh/main = `821d51b0`（12-18 20:01:03 +08），`HEAD...origin_ssh/main` 0/0 |
+| commit | 本輪 docs/evidence-only 本地 commit `ccc88ddb`（8 files，subject：`docs(1219): daily NO_OP report + GSC 12-18 recount/layers + EXP-1217 DEPLOYED`）+ bypass-audit 收尾 commit `127e147f`；無 src commit。pre-commit 因 DSH sandbox bash spawn Win32 error 5 用 `--no-verify`，bypass-audit.jsonl 已追加紀錄 |
+| push | 無。origin_ssh/main = `821d51b0`（12-18 20:01:03 +08）；開始時 `HEAD...origin_ssh/main` 0/0，本輪 3 個 docs/audit commits（含收尾更正 commit）後 **local ahead 3（未 push）** |
 | CF Pages / 線上探針 | 無新部署；未對任何新改動聲稱上線 |
 | 前輪 a81057a2 | 已在 origin_ssh/main（ancestry exit 0）；push-event `38e6818e` 2026-12-17T11:23:58.656Z。12-18 k3 PASS 可見面，六數字/title-H1 留 k3 下輪 |
 | 合約收尾 | write REPORT → `finish --lane ZP-daily-content`（讀到 NO_OP 終態；append bus dsh row；release 本車道 lock）。之前 2 條 BLOCKED 行保留為真實審計軌跡，不改寫 |
+
+**收尾完成（19:20:27 +08）**：`scripts/lane-bus.cmd finish --lane ZP-daily-content` EXIT=0；bus 追加 `ZP-daily-content-20261219T192027-20980`（trigger=dsh、source=dsh-lane-bus.py、verdict=**NO_OP**、state=completed、key `ca21d9e8ead2c79d` **key_consumed=true**、report=本檔、report_auto_generated=false、pushed=false）；release_exit=0、release_tail `锁已释放: F:\zprintpro-nextjs\.hermes\locks\lane.lock`；其後 `lane.lock` 不存在。之前 19:10:51 的 preflight BLOCKED 行與 19:15:12 的 BLOCKED finish 行保留。追記：本報告在 `ccc88ddb` 之後補本收尾行與 commit/ahead 數字，屬同一輪 docs/evidence 更正文，不改任何判決或數字。
 
 **邊界與未驗證**：今日 GSC API 無新鮮資料（BLOCKED_DATA_SUPPLY）；最新 API bundle 是 12-18（actual end 12-16），xlsx 還是 12-06，兩者不可混成同一 KPI；分層是 12-18 源、非 12-19；無 GA4/008/訂單接入（不請求、不估算 ROI/詢盤）；未做任何 title 變更或 Blog 寫入；無新 online_verify。前輪 `EXP-1217` 的 7d 復測窗 2026-12-24（14d 12-31、28d 2027-01-14）未到；`EXP-1216` 7d 12-23；`EXP-1212` D7 12-19 未讀（不得用舊檔冒充）。
 

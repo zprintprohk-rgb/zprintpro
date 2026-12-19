@@ -59,12 +59,45 @@
     "method_a": "stored 12-17 recount of the same chart sheets (.hermes/logs/2026-12-17-gsc-recount.json)",
     "method_b": "fresh openpyxl recount of chart sheets in .hermes/_tmp_gsc_recount_1219.py",
     "agree": true,
-    "24h": {"clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "weighted_position": 22.6448, "date_range": "2026-12-05..2026-12-06"},
-    "7d": {"clicks": 135, "impressions": 9740, "ctr_pct": 1.386, "weighted_position": 19.8065, "date_range": "2026-11-28..2026-12-04"},
-    "28d": {"clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "weighted_position": 19.5437, "date_range": "2026-11-07..2026-12-04"},
-    "28d_hk": {"clicks": 406, "impressions": 18889, "ctr_pct": 2.1494, "weighted_position": 17.143},
-    "28d_us": {"clicks": 24, "impressions": 6144, "ctr_pct": 0.3906, "weighted_position": 29.7746},
-    "28d_jp": {"clicks": 41, "impressions": 4807, "ctr_pct": 0.8529, "weighted_position": 22.5738}
+    "24h": {
+     "clicks": 16,
+     "impressions": 1211,
+     "ctr_pct": 1.3212,
+     "weighted_position": 22.6448,
+     "date_range": "2026-12-05..2026-12-06"
+    },
+    "7d": {
+     "clicks": 135,
+     "impressions": 9740,
+     "ctr_pct": 1.386,
+     "weighted_position": 19.8065,
+     "date_range": "2026-11-28..2026-12-04"
+    },
+    "28d": {
+     "clicks": 542,
+     "impressions": 36379,
+     "ctr_pct": 1.4899,
+     "weighted_position": 19.5437,
+     "date_range": "2026-11-07..2026-12-04"
+    },
+    "28d_hk": {
+     "clicks": 406,
+     "impressions": 18889,
+     "ctr_pct": 2.1494,
+     "weighted_position": 17.143
+    },
+    "28d_us": {
+     "clicks": 24,
+     "impressions": 6144,
+     "ctr_pct": 0.3906,
+     "weighted_position": 29.7746
+    },
+    "28d_jp": {
+     "clicks": 41,
+     "impressions": 4807,
+     "ctr_pct": 0.8529,
+     "weighted_position": 22.5738
+    }
    }
   },
   "api_latest_available": {
@@ -75,11 +108,42 @@
    "actual_data": "2026-11-20..2026-12-16 (27 days; GSC publication lag)",
    "label": "LATEST AVAILABLE 12-18 read-only; NOT a 2026-12-19 fresh reading",
    "methods": "method A = manifest method_a; method B = independent independent recount in .hermes/logs/2026-12-19-gsc-recount.json; all three agree",
-   "property": {"rows": 27, "clicks": 552, "impressions": 40164, "ctr_pct": 1.3744, "weighted_position": 21.2657, "methods_agree": true},
-   "page": {"rows": 596, "clicks": 559, "impressions": 44838, "ctr_pct": 1.2467, "weighted_position": 21.9666, "methods_agree": true},
-   "query_page": {"rows": 3096, "clicks": 83, "impressions": 22995, "ctr_pct": 0.3609, "weighted_position": 32.477, "methods_agree": true},
-   "property_24h_end_1216": {"clicks": 27, "impressions": 1698, "ctr_pct": 1.5901, "weighted_position": 18.64},
-   "property_7d_end_1216": {"clicks": 155, "impressions": 11302, "ctr_pct": 1.3714, "weighted_position": 19.621},
+   "property": {
+    "rows": 27,
+    "clicks": 552,
+    "impressions": 40164,
+    "ctr_pct": 1.3744,
+    "weighted_position": 21.2657,
+    "methods_agree": true
+   },
+   "page": {
+    "rows": 596,
+    "clicks": 559,
+    "impressions": 44838,
+    "ctr_pct": 1.2467,
+    "weighted_position": 21.9666,
+    "methods_agree": true
+   },
+   "query_page": {
+    "rows": 3096,
+    "clicks": 83,
+    "impressions": 22995,
+    "ctr_pct": 0.3609,
+    "weighted_position": 32.477,
+    "methods_agree": true
+   },
+   "property_24h_end_1216": {
+    "clicks": 27,
+    "impressions": 1698,
+    "ctr_pct": 1.5901,
+    "weighted_position": 18.64
+   },
+   "property_7d_end_1216": {
+    "clicks": 155,
+    "impressions": 11302,
+    "ctr_pct": 1.3714,
+    "weighted_position": 19.621
+   },
    "coverage_status": "COVERAGE_NOT_COMPARABLE (property/page/query×page are different sets; never compute coverage %)"
   }
  },
@@ -88,23 +152,84 @@
   "source_csv": "docs/assets/2026-12-18/gsc-query-page-28d.csv",
   "window": "2026-11-20..2026-12-16 (latest available 12-18 bundle; not a 12-19 reading)",
   "caliber": "query -> max-impressions page -> imps>=10 -> disjoint G1 <=10.5; G2 (10.5,16]; G3 (16,30]; G4 >30",
-  "totals": {"rows": 3096, "clicks": 83, "imps": 22995},
+  "totals": {
+   "rows": 3096,
+   "clicks": 83,
+   "imps": 22995
+  },
   "distinct_queries": 2368,
   "kept_queries": 327,
   "band_sum_check": 327,
   "bands": {
-   "G1": {"queries": 52, "clicks": 37, "imps": 1506, "zero_click": 42},
-   "G2": {"queries": 40, "clicks": 1, "imps": 1277, "zero_click": 39},
-   "G3": {"queries": 79, "clicks": 1, "imps": 2986, "zero_click": 78},
-   "G4": {"queries": 156, "clicks": 3, "imps": 5781, "zero_click": 154}
+   "G1": {
+    "queries": 52,
+    "clicks": 37,
+    "imps": 1506,
+    "zero_click": 42
+   },
+   "G2": {
+    "queries": 40,
+    "clicks": 1,
+    "imps": 1277,
+    "zero_click": 39
+   },
+   "G3": {
+    "queries": 79,
+    "clicks": 1,
+    "imps": 2986,
+    "zero_click": 78
+   },
+   "G4": {
+    "queries": 156,
+    "clicks": 3,
+    "imps": 5781,
+    "zero_click": 154
+   }
   },
   "g1_top_zero_click": [
-   {"query": "flash collect alipay", "page": "https://zprintpro.com/en/payment-methods/", "imp": 66, "clk": 0, "pos": 7.83, "note": "payment/checkout term: excluded from transaction tasks"},
-   {"query": "ラベル 印刷 小ロット", "page": "https://zprintpro.com/ja/product/small-batch-stickers/", "imp": 57, "clk": 0, "pos": 7.89},
-   {"query": "包裝食品 裡印", "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/", "imp": 52, "clk": 0, "pos": 3.17},
-   {"query": "a2 印刷 即日", "page": "https://zprintpro.com/zh-hk/", "imp": 37, "clk": 0, "pos": 5.27},
-   {"query": "small batch stickers", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 37, "clk": 0, "pos": 8.05},
-   {"query": "small batch sticker printing", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 32, "clk": 0, "pos": 8.0}
+   {
+    "query": "flash collect alipay",
+    "page": "https://zprintpro.com/en/payment-methods/",
+    "imp": 66,
+    "clk": 0,
+    "pos": 7.83,
+    "note": "payment/checkout term: excluded from transaction tasks"
+   },
+   {
+    "query": "ラベル 印刷 小ロット",
+    "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+    "imp": 57,
+    "clk": 0,
+    "pos": 7.89
+   },
+   {
+    "query": "包裝食品 裡印",
+    "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+    "imp": 52,
+    "clk": 0,
+    "pos": 3.17
+   },
+   {
+    "query": "a2 印刷 即日",
+    "page": "https://zprintpro.com/zh-hk/",
+    "imp": 37,
+    "clk": 0,
+    "pos": 5.27
+   },
+   {
+    "query": "small batch stickers",
+    "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+    "imp": 37,
+    "clk": 0,
+    "pos": 8.05
+   },
+   {
+    "query": "small batch sticker printing",
+    "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+    "imp": 32,
+    "clk": 0,
+    "pos": 8
+   }
   ],
   "no_new_selection": true
  },
@@ -114,7 +239,11 @@
   "tasks_total": 76,
   "ready_total": 5,
   "ready_daily": 3,
-  "ready_daily_ids": ["FIX-20261125-SMALLBATCH-WORDING-RESIDUAL", "FIX-20261126-DOUJIN-SEMANTIC-FIX", "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS"],
+  "ready_daily_ids": [
+   "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+   "FIX-20261126-DOUJIN-SEMANTIC-FIX",
+   "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS"
+  ],
   "approval_gate_satisfied_present": 0,
   "approval_gate_satisfied_true": 0,
   "selected": null,
@@ -133,7 +262,7 @@
   "note": "Zero src write; no transaction-page batch selected. Only internal evidence/ledger/report artifacts were produced."
  },
  "deploy": {
-  "new_commit": "see lane report/git log (docs/evidence only); no src commit",
+  "new_commit": "docs/evidence ccc88ddb41103fc4fc8c49f70ea9c9af7db26c81 (8 files) + bypass-audit 127e147f + closeout postscript commit; no src; local ahead 3 including closeout; not pushed",
   "pushed": false,
   "origin_ssh_main_head": "821d51b0d4cc7b13daf6a39bb2c450f791621e1f (unchanged)",
   "origin_head_date": "2026-12-18 20:01:03 +08",
@@ -147,7 +276,10 @@
   "report_encoding": "UTF-8 no BOM, LF",
   "hook_note": "docs/evidence-only local commit; see report for hook/bypass detail if any"
  },
- "blog_support": {"cards_written": 0, "reason": "NO_OP round; no new first-hand evidence; lane does not write blog files"},
+ "blog_support": {
+  "cards_written": 0,
+  "reason": "NO_OP round; no new first-hand evidence; lane does not write blog files"
+ },
  "ledger": {
   "file": ".hermes/logs/flywheel-learning-ledger.json",
   "experiment_updated": "EXP-1217-REMOVABLE-STICKERS-G1-DIRECT-ANSWER: APPROVED -> DEPLOYED",
@@ -164,5 +296,19 @@
   "no GA4/008/order data requested or invented",
   "no doorways, no new pages, no canonical/301/schema changes",
   "today's GSC manifests are BLOCKED_DATA_SUPPLY evidence only; they are not data and not zero demand"
- ]
+ ],
+ "bus_finish": {
+  "run_id": "ZP-daily-content-20261219T192027-20980",
+  "ended_at": "2026-12-19 19:20:27",
+  "verdict": "NO_OP",
+  "state": "completed",
+  "key_consumed": true,
+  "report": ".hermes/logs/2026-12-19-ZP-daily-content.md",
+  "report_auto_generated": false,
+  "trigger": "dsh",
+  "source": "dsh-lane-bus.py",
+  "release_exit": 0,
+  "lock_released": true,
+  "note": "retry after watchdog lock cleared; GSC supply BLOCKED_DATA_SUPPLY; no content change; EXP-1217 updated DEPLOYED from k3 12-18 verify"
+ }
 }
