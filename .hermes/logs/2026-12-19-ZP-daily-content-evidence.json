@@ -1,0 +1,168 @@
+{
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-19",
+ "verdict": "NO_OP",
+ "verdict_meaning": "Legal no-content-change exit with full evidence. Not OK, not data-updated, not truth-resolved. GSC API supply blocked today; no eligible queue task under the literal approval_gate_satisfied=true gate; P0 en small-batch truth conflict awaits K3.",
+ "run": {
+  "scheduled_occurrence_utc": "2026-12-19T10:17:00Z",
+  "scheduled_local": "2026-12-19 18:17 +08",
+  "dsh_delivered_local": "2026-12-19 19:10:24 +08",
+  "delay_minutes": 53,
+  "first_start": {
+   "at": "2026-12-19 19:10:50 +08",
+   "run_id": "ZP-daily-content-20261219T191050-34500",
+   "preflight_exit": 10,
+   "status": "BLOCKED",
+   "blocked_reason": "锁被 ZP-cron-watchdog 持有 (0.3 min)",
+   "lock_holder": "ZP-cron-watchdog pid 35832 acquired_at 2026-12-19 19:10:34",
+   "preflight_bus_row": "ZP-daily-content-20261219T191051 (phase=preflight, wrapper_exit=10, key_consumed=false)",
+   "finish_blocked": "ZP-daily-content-20261219T191512-28772 (verdict BLOCKED, ended 19:15:12, key_consumed=false; failure report .failure.md)"
+  },
+  "watchdog_release": "ZP-cron-watchdog report 2026-12-19-ZP-cron-watchdog.md written 19:14:37; watchdog bus row ended 19:14:38 verdict PARTIAL; lane.lock gone by 19:15:12 (finish release reported no lock)",
+  "retry_start": {
+   "at": "2026-12-19 19:15:20 +08",
+   "run_id": "ZP-daily-content-20261219T191520-9492",
+   "preflight_exit": 0,
+   "status": "OK",
+   "lock": "pid 24460 acquired_at 2026-12-19 19:15:20 (held by ZP-daily-content until finish)",
+   "idempotency_key": "ca21d9e8ead2c79d",
+   "key_consumed_before_retry": false,
+   "duplicate_idempotency_key": true,
+   "duplicate_note": "same day key appeared only in two unconsumed BLOCKED rows; this is RETRY_OF blocked attempt, not a duplicate completed delivery",
+   "context": ".hermes/logs/run-context-ZP-daily-content.json @ 2026-12-19 19:15:20 (preflight ok; previous_run bus record is the 19:15:12 BLOCKED row; retry_queue RETRY_OF)",
+   "previous_real_delivery": "2026-12-17 PARTIAL: removable-stickers zh-hk G1 direct-answer block a81057a2 + docs e7a4fd04; not redone"
+  }
+ },
+ "data_supply": {
+  "today_attempts": {
+   "query_page_daily_command": "py -3 scripts/gsc-query-page-daily.py --date 2026-12-19 --days 28 (requested 2026-11-21..2026-12-18)",
+   "attempts": 3,
+   "attempt_1": "19:15:27 fetch rc=1 UnicodeEncodeError printing checkmark to GBK stdout",
+   "attempt_2": "19:15:32 with PYTHONIOENCODING=utf-8/PYTHONUTF8=1: fetch rc=1 ssl.SSLEOFError UNEXPECTED_EOF_WHILE_READING",
+   "attempt_3": "19:15:39 same SSL EOF",
+   "query_page_manifest": "docs/assets/2026-12-19/gsc-query-page-manifest.json -> status BLOCKED_DATA_SUPPLY, blocked_reason NETWORK_FETCH_FAILED",
+   "bundle_command": "py -3 scripts/gsc-three-dimension-bundle.py --date 2026-12-19 --days 28",
+   "bundle_at": "19:16:09",
+   "bundle_manifest": "docs/assets/2026-12-19/gsc-bundle-manifest.json -> status BLOCKED_DATA_SUPPLY; label NO_KEY_OR_AUTH_CONFIG but each tail is ssl.SSLEOFError (label inaccurate; credentials untouched)",
+   "connectivity": "local 127.0.0.1:7892 proxy connect timeout; no proxy env vars; direct curl to searchconsole.googleapis.com exit 28 timeout",
+   "no_12_19_fresh_gsc": true,
+   "no_old_file_masquerade": true
+  },
+  "xlsx_latest": {
+   "files": "GSC数据/*2026-12-06.xlsx (21 files of the 12-06 batch; 24h/7d/28d x 3-site summary + HK/US/JP query/page)",
+   "export_date": "2026-12-06T14:22:59+08:00",
+   "age_hours_at_19_17": 316.9,
+   "freshness_gate_72h": "BREACHED",
+   "used_as": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-19 reading",
+   "chart_sheet_method_b": {
+    "source": ".hermes/logs/2026-12-19-gsc-recount.json -> xlsx_supply",
+    "method_a": "stored 12-17 recount of the same chart sheets (.hermes/logs/2026-12-17-gsc-recount.json)",
+    "method_b": "fresh openpyxl recount of chart sheets in .hermes/_tmp_gsc_recount_1219.py",
+    "agree": true,
+    "24h": {"clicks": 16, "impressions": 1211, "ctr_pct": 1.3212, "weighted_position": 22.6448, "date_range": "2026-12-05..2026-12-06"},
+    "7d": {"clicks": 135, "impressions": 9740, "ctr_pct": 1.386, "weighted_position": 19.8065, "date_range": "2026-11-28..2026-12-04"},
+    "28d": {"clicks": 542, "impressions": 36379, "ctr_pct": 1.4899, "weighted_position": 19.5437, "date_range": "2026-11-07..2026-12-04"},
+    "28d_hk": {"clicks": 406, "impressions": 18889, "ctr_pct": 2.1494, "weighted_position": 17.143},
+    "28d_us": {"clicks": 24, "impressions": 6144, "ctr_pct": 0.3906, "weighted_position": 29.7746},
+    "28d_jp": {"clicks": 41, "impressions": 4807, "ctr_pct": 0.8529, "weighted_position": 22.5738}
+   }
+  },
+  "api_latest_available": {
+   "bundle": "docs/assets/2026-12-18/gsc-bundle-manifest.json",
+   "generated_at": "2026-12-18T19:30:41+08:00",
+   "status": "OK",
+   "requested_window": "2026-11-20..2026-12-17",
+   "actual_data": "2026-11-20..2026-12-16 (27 days; GSC publication lag)",
+   "label": "LATEST AVAILABLE 12-18 read-only; NOT a 2026-12-19 fresh reading",
+   "methods": "method A = manifest method_a; method B = independent independent recount in .hermes/logs/2026-12-19-gsc-recount.json; all three agree",
+   "property": {"rows": 27, "clicks": 552, "impressions": 40164, "ctr_pct": 1.3744, "weighted_position": 21.2657, "methods_agree": true},
+   "page": {"rows": 596, "clicks": 559, "impressions": 44838, "ctr_pct": 1.2467, "weighted_position": 21.9666, "methods_agree": true},
+   "query_page": {"rows": 3096, "clicks": 83, "impressions": 22995, "ctr_pct": 0.3609, "weighted_position": 32.477, "methods_agree": true},
+   "property_24h_end_1216": {"clicks": 27, "impressions": 1698, "ctr_pct": 1.5901, "weighted_position": 18.64},
+   "property_7d_end_1216": {"clicks": 155, "impressions": 11302, "ctr_pct": 1.3714, "weighted_position": 19.621},
+   "coverage_status": "COVERAGE_NOT_COMPARABLE (property/page/query×page are different sets; never compute coverage %)"
+  }
+ },
+ "money_words": {
+  "file": ".hermes/logs/2026-12-19-money-word-layers.json",
+  "source_csv": "docs/assets/2026-12-18/gsc-query-page-28d.csv",
+  "window": "2026-11-20..2026-12-16 (latest available 12-18 bundle; not a 12-19 reading)",
+  "caliber": "query -> max-impressions page -> imps>=10 -> disjoint G1 <=10.5; G2 (10.5,16]; G3 (16,30]; G4 >30",
+  "totals": {"rows": 3096, "clicks": 83, "imps": 22995},
+  "distinct_queries": 2368,
+  "kept_queries": 327,
+  "band_sum_check": 327,
+  "bands": {
+   "G1": {"queries": 52, "clicks": 37, "imps": 1506, "zero_click": 42},
+   "G2": {"queries": 40, "clicks": 1, "imps": 1277, "zero_click": 39},
+   "G3": {"queries": 79, "clicks": 1, "imps": 2986, "zero_click": 78},
+   "G4": {"queries": 156, "clicks": 3, "imps": 5781, "zero_click": 154}
+  },
+  "g1_top_zero_click": [
+   {"query": "flash collect alipay", "page": "https://zprintpro.com/en/payment-methods/", "imp": 66, "clk": 0, "pos": 7.83, "note": "payment/checkout term: excluded from transaction tasks"},
+   {"query": "ラベル 印刷 小ロット", "page": "https://zprintpro.com/ja/product/small-batch-stickers/", "imp": 57, "clk": 0, "pos": 7.89},
+   {"query": "包裝食品 裡印", "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/", "imp": 52, "clk": 0, "pos": 3.17},
+   {"query": "a2 印刷 即日", "page": "https://zprintpro.com/zh-hk/", "imp": 37, "clk": 0, "pos": 5.27},
+   {"query": "small batch stickers", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 37, "clk": 0, "pos": 8.05},
+   {"query": "small batch sticker printing", "page": "https://zprintpro.com/en/product/small-batch-stickers/", "imp": 32, "clk": 0, "pos": 8.0}
+  ],
+  "no_new_selection": true
+ },
+ "task_selection": {
+  "queue": ".hermes/logs/strategy-task-queue.json",
+  "queue_generated_at": "2026-12-14T20:42:06+08:00",
+  "tasks_total": 76,
+  "ready_total": 5,
+  "ready_daily": 3,
+  "ready_daily_ids": ["FIX-20261125-SMALLBATCH-WORDING-RESIDUAL", "FIX-20261126-DOUJIN-SEMANTIC-FIX", "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS"],
+  "approval_gate_satisfied_present": 0,
+  "approval_gate_satisfied_true": 0,
+  "selected": null,
+  "reason": "prompt gate requires status=READY + owner_lane=ZP-daily-content + approval_gate_satisfied=true + complete write_scope; 0/5 READY have the boolean field. Not self-approving from narrative text; not promoting weekly/k3 NEXT into READY.",
+  "p0_truth_blocker": "12-18 weekly NEXT ① (also k3 12-19 T1): en small-batch-stickers has HK$ pricing ladder (HK$38/A4 base, HK$89/sheet 10 tier), '10 sheets (MOQ)' and '10 pcs' / US$0.45-0.60 per piece simultaneously. products.ts ST-004 has basePrice 38 (HK$) vs basePrice_en 0.45 (US$) -> per-sheet vs per-piece/currency is a K3 truth decision (真值未決). Not edited.",
+  "other_blockers": [
+   "ja small-batch-stickers G1 57 imps @7.89 zero clicks still blocked by page-9 price truth (¥69 vs HK$89-196 dual currency) per mother proposal batch 1 / prior report",
+   "weekly P1 zh-hk food-boxes FAQ 1h vs 2h proofreading / 3-5 working days vs quote / free dieline vs quote-confirm not cleared",
+   "weekly P1 transparent-stickers lead-time 5-7 vs 3-5 vs quote-confirm and removable-stickers meta '100 張起' vs 10 張起 not cleared"
+  ]
+ },
+ "change": {
+  "src_changed": false,
+  "content_changed": false,
+  "files": [],
+  "note": "Zero src write; no transaction-page batch selected. Only internal evidence/ledger/report artifacts were produced."
+ },
+ "deploy": {
+  "new_commit": "see lane report/git log (docs/evidence only); no src commit",
+  "pushed": false,
+  "origin_ssh_main_head": "821d51b0d4cc7b13daf6a39bb2c450f791621e1f (unchanged)",
+  "origin_head_date": "2026-12-18 20:01:03 +08",
+  "prior_a81057a2_in_origin": true,
+  "prior_push_evidence": "push-events.jsonl 38e6818e pushed_at 2026-12-17T11:23:58.656Z; git merge-base --is-ancestor a81057a2 origin_ssh/main exit 0",
+  "online_verify_today": "none for any new change (no new change)"
+ },
+ "gates": {
+  "src_code_gates": "not applicable: no src change; tsc/encoding/brand/content/regression not run and not claimed PASS",
+  "json_validity": "ledger/recount/layers/manifests parsed OK with Python json / node require",
+  "report_encoding": "UTF-8 no BOM, LF",
+  "hook_note": "docs/evidence-only local commit; see report for hook/bypass detail if any"
+ },
+ "blog_support": {"cards_written": 0, "reason": "NO_OP round; no new first-hand evidence; lane does not write blog files"},
+ "ledger": {
+  "file": ".hermes/logs/flywheel-learning-ledger.json",
+  "experiment_updated": "EXP-1217-REMOVABLE-STICKERS-G1-DIRECT-ANSWER: APPROVED -> DEPLOYED",
+  "basis": "ZP-k3-review 2026-12-18 §2.1 independent online PASS_VISIBLE_SURFACE (block + data-direct-answer present; six numeric values and title/H1 not itemized, left to next k3 round) + origin history / push-event evidence",
+  "new_experiment_today": false,
+  "learning_candidates_written": false,
+  "reason_no_learning": "No production_deploy + online_verify for any new change today; EXP-1217 retest 7d 2026-12-24 not due; four-piece learning rule not met",
+  "data_supply_note_1219": true
+ },
+ "boundaries": [
+  "no src/ changes; no title/H1/meta/price/MOQ/turnaround edits",
+  "no blog files; no blog topic card",
+  "no queue status / coordination board / lane-status manual edits; no shared board rewrites beyond preflight's own rebuild",
+  "no GA4/008/order data requested or invented",
+  "no doorways, no new pages, no canonical/301/schema changes",
+  "today's GSC manifests are BLOCKED_DATA_SUPPLY evidence only; they are not data and not zero demand"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "run_date": "2026-12-19",
+  "generated_at": "2026-12-19T19:16:09+08:00",
+  "status": "BLOCKED_DATA_SUPPLY",
+  "trigger": "ZP-20261213-P0-002 (same-day three-dimension supply)",
+  "source_type": "GSC Search Analytics API (service account, sc-domain:zprintpro.com)",
+  "requested_window": {
+    "start_date": "2026-11-21",
+    "end_date": "2026-12-18",
+    "days": 28
+  },
+  "caliber_rules": [
+    "property / page / query×page are three different sets: never compute a coverage percentage between them",
+    "weighted_position = sum(position*impressions)/sum(impressions), never a plain mean of row positions",
+    "no_data is BLOCKED_DATA_SUPPLY, never zero demand and never silently replaced by an older file",
+    "sample time is recorded so an earlier same-day report cannot contradict a later one"
+  ],
+  "dimensions": {
+    "property": {
+      "dimension": "date",
+      "file": "docs\\assets\\2026-12-19\\gsc-property-28d.csv",
+      "fetch_exit": 1,
+      "status": "NO_KEY_OR_AUTH_CONFIG",
+      "tail": [
+        "    self._sslobj.do_handshake()",
+        "ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      ]
+    },
+    "page": {
+      "dimension": "page",
+      "file": "docs\\assets\\2026-12-19\\gsc-page-28d.csv",
+      "fetch_exit": 1,
+      "status": "NO_KEY_OR_AUTH_CONFIG",
+      "tail": [
+        "    self._sslobj.do_handshake()",
+        "ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      ]
+    },
+    "query_page": {
+      "dimension": "query,page",
+      "file": "docs\\assets\\2026-12-19\\gsc-query-page-28d.csv",
+      "fetch_exit": 1,
+      "status": "NO_KEY_OR_AUTH_CONFIG",
+      "tail": [
+        "    self._sslobj.do_handshake()",
+        "ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      ]
+    }
+  },
+  "sampling": {
+    "sampled_at": "2026-12-19T19:16:02+08:00",
+    "note": "files listed here existed at sampled_at; a later lane may add newer files"
+  },
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "blocked_reason": "NO_KEY_OR_AUTH_CONFIG"
+}

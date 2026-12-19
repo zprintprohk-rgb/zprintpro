@@ -1202,12 +1202,19 @@
    "production_deploy": {
     "commit": "a81057a2be3b8d95a7eca33de30e49488270bb11",
     "committed_at": "2026-12-17T18:47:46+08:00",
-    "pushed_at": null,
-    "remote_after": null,
+    "pushed_at": "2026-12-17T11:23:58.656Z",
+    "remote_after": "38e6818ee0165982a69074655585196902dfb636 (origin_ssh/main; includes a81057a2)",
     "cf_status": null,
-    "online_page_probe": "NOT_RUN: local commit only; push-gate blocked (cannot resolve origin_ssh head; DSH sandbox ssh spawn Win32 error 5)"
+    "online_page_probe": "ZP-k3-review 2026-12-18 §2.1 independent probe: /zh-hk/product/removable-stickers/ data-direct-answer=\"removable-stickers\" true and matching direct-answer block present; PASS_VISIBLE_SURFACE. Six numeric values and title/H1 not itemized, left to next k3 round.",
+    "late_push_evidence_1219": "2026-12-19 daily read-only: git merge-base --is-ancestor a81057a2 origin_ssh/main exit 0; HEAD == origin_ssh/main == 821d51b0 (0/0); push-events.jsonl 38e6818e pushed_at 2026-12-17T11:23:58.656Z; 12-18 k3 §2.1 says a81057a2 is in origin_ssh/main via 38e6818e."
    },
-   "online_verify": null,
+   "online_verify": {
+    "checked_at": "2026-12-18",
+    "by": "ZP-k3-review (independent)",
+    "result": "PASS_VISIBLE_SURFACE",
+    "evidence": ".hermes/logs/2026-12-18-ZP-k3-review.md §2.1",
+    "scope": "data-direct-answer=\"removable-stickers\" true + matching block present; six numeric values and title/H1 not itemized (left to next k3 round)"
+   },
    "retest": {
     "first": "2026-12-24",
     "decision_grade_by": "2027-01-14",
@@ -1218,7 +1225,7 @@
     ],
     "note": "same query same page (可移貼紙 / 戶外可移貼紙 → /zh-hk/product/removable-stickers/); D7 only describes; no ranking-lift claim"
    },
-   "verdict": "APPROVED",
+   "verdict": "DEPLOYED",
    "owner_lane": "ZP-daily-content",
    "do_not_touch": [
     "title",
@@ -1243,7 +1250,8 @@
     "page has pre-existing mixed wording (3-5 days in FAQ / 平均 2.3 日出貨 / 24 小時打稿 + 2 天生產 +20% vs 以報價確認 in the top block); the new block avoids hard claims and says 以報價確認",
     "page features list PVC in variables but specs material string says PP 合成紙／PET 透明膜；block uses the specs string only",
     "band boundary fix: previous days double-counted pos==10.5 in G1 and G2; 12-17 layers now disjoint",
-    "push not possible in DSH sandbox (ssh spawn Win32 error 5); host push pending"
+    "push not possible in DSH sandbox (ssh spawn Win32 error 5); host push pending",
+    "push confirmed late: 12-17 report correctly said not pushed at its time; 12-18 k3 records a81057a2 in origin_ssh/main via 38e6818e (push 2026-12-17T11:23:58.656Z). Production deploy updated 2026-12-19 from that independent evidence; no self-PASS for numeric detail."
    ],
    "data_source": "GSC 12-17 API bundle + 12-06 xlsx recount; live removable-stickers PDP HTML 2026-12-17; products.ts ST-003; G1 card write_scope/approval gate"
   }
@@ -1405,7 +1413,7 @@
    "EXP-STICKER-THIRD-WINDOW",
    "GEO S1 复测（11-10）"
   ],
-  "updated_at": "2026-12-18T19:37:54+08:00",
+  "updated_at": "2026-12-19T19:18:30+08:00",
   "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。",
   "query_page_join": "PRESENT_2026_12_18 (window 2026-11-20..2026-12-16; sha256 a8cffba6...fbe8d7e61; 3,096 rows; COVERAGE_NOT_COMPARABLE)",
   "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。",
@@ -1413,7 +1421,8 @@
   "note_1215": "Same-day 12-15 API bundle OK; xlsx still 2026-12-06 (220h, 72h gate BREACHED). property/page/query×page are different sets; never compute coverage. k3 12-15 B1 'en 100 pcs' is the legitimate 100-piece price FAQ, not a MOQ residual.",
   "note_1216": "same-day API bundle OK; xlsx still 2026-12-06 (243.9h, 72h gate BREACHED); property/page/query×page are different sets, no coverage %. 12-16 food-boxes zh direct-answer block committed locally (7733cfa4), push/CF/online verify pending.",
   "note_1217": "12-17 same-day API bundle OK; xlsx still 2026-12-06 (268.4h, 72h gate BREACHED); bands boundary fix (disjoint G1..G4, kept 322). 12-17 removable-stickers zh-hk direct-answer block committed locally a81057a2, push/CF/online verify pending. k3 12-17 independently confirmed 12-16 food-boxes block live; food-boxes experiment updated to DEPLOYED.",
-  "note_1218": "12-18 weekly: same-day API bundle OK; xlsx still 2026-12-06 (~293h, 72h gate BREACHED). 7d vs 7d: 155/11,302/1.3714%/19.621 vs 151/10,315/1.4639%/19.4249 (clicks +4, imp +9.6%, CTR -0.09pp, wpos +0.20 worse). query×page 3,096/83/22,995; bands G1 52/37/1506/42 zero, G2 40/1/1277/39. Retest gate 12-18: 0 SCALE, 15 HOLD, 1 FIX (poster), 0 STOP. Live AEO 4 pages PARTIAL: truth conflicts persist (en SB HK$ ladder/10 sheets; zh food-boxes 1h vs 2h; transparent 5-7 vs 3-5; removable meta 100 張起 vs 10 張起). GEO 12/12 NO_COMPARABLE_BASELINE."
+  "note_1218": "12-18 weekly: same-day API bundle OK; xlsx still 2026-12-06 (~293h, 72h gate BREACHED). 7d vs 7d: 155/11,302/1.3714%/19.621 vs 151/10,315/1.4639%/19.4249 (clicks +4, imp +9.6%, CTR -0.09pp, wpos +0.20 worse). query×page 3,096/83/22,995; bands G1 52/37/1506/42 zero, G2 40/1/1277/39. Retest gate 12-18: 0 SCALE, 15 HOLD, 1 FIX (poster), 0 STOP. Live AEO 4 pages PARTIAL: truth conflicts persist (en SB HK$ ladder/10 sheets; zh food-boxes 1h vs 2h; transparent 5-7 vs 3-5; removable meta 100 張起 vs 10 張起). GEO 12/12 NO_COMPARABLE_BASELINE.",
+  "note_1219": "12-19 daily: today's GSC API fetch attempted 3x failed (ssl.SSLEOFError / proxy 7892 down, direct blocked); docs/assets/2026-12-19 gsc-query-page-manifest.json = BLOCKED_DATA_SUPPLY(NETWORK_FETCH_FAILED), gsc-bundle-manifest.json = BLOCKED_DATA_SUPPLY (label NO_KEY_OR_AUTH_CONFIG but tail shows SSL EOF; no credential change). No 12-19 fresh GSC; latest available remains 2026-12-18 bundle (property 552/40164, page 559/44838, query×page 3096/83/22995). Read-only independent recount 12-19: method A==method B for all three dimensions. Layers recomputed from 12-18 bundle (not a 12-19 reading): G1 52/37/1506/42, G2 40/1/1277/39, G3 79/1/2986/78, G4 156/3/5781/154; kept 327; disjoint bands sum 327. xlsx 12-06 316.9h, 72h gate BREACHED. Content: NO_OP; no eligible queue task (0/5 READY have approval_gate_satisfied boolean); weekly P0 en small-batch truth conflict (HK$ sheet ladder + 10 sheets MOQ + 10 pcs) remains for K3 confirmation; no src write, no new experiment, no learning candidate."
  },
  "scheduler_truth": {
   "checked_at": "2026-11-10 01:29",
@@ -1493,7 +1502,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-18T19:37:54+08:00",
+ "updated_at": "2026-12-19T19:18:30+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -1952,6 +1961,20 @@
    "action": "append",
    "id": "retest_gate_2026_12_18",
    "summary": "12-18 weekly reads: 0 SCALE / 15 HOLD / 1 conditional FIX / 0 STOP; site trailing 7d vs prior 7d 155/11302/1.3714%/19.621 vs 151/10315/1.4639%/19.4249; API bundle OK (property 552/40164; page 559/44838; query×page 3096/83/22995); GEO 12/12 NO_COMPARABLE_BASELINE; CTR proposal 0 (HOLD)."
+  },
+  {
+   "at": "2026-12-19T19:18:30+08:00",
+   "by": "ZP-daily-content (DSH schedule 18:17 delivery; start 19:15:20 after lock cleared)",
+   "action": "update",
+   "id": "EXP-1217-REMOVABLE-STICKERS-G1-DIRECT-ANSWER",
+   "summary": "12-19 daily: applied 12-18 ZP-k3-review §2.1 independent online verify (PASS_VISIBLE_SURFACE; block + data-direct-answer present; six numeric values + title/H1 still left to next k3 round) and push evidence (a81057a2 in origin_ssh/main via 38e6818e, push event 2026-12-17T11:23:58.656Z). verdict APPROVED -> DEPLOYED. Retest 7d 2026-12-24 not due. Not added to learning candidates."
+  },
+  {
+   "at": "2026-12-19T19:18:30+08:00",
+   "by": "ZP-daily-content (DSH schedule 18:17 delivery; start 19:15:20 after lock cleared)",
+   "action": "note",
+   "id": "round-2026-12-19",
+   "summary": "12-19 daily NO_OP: first lane start 19:10:50 blocked by ZP-cron-watchdog lock (preflight_exit=10; bus BLOCKED rows); watchdog finished 19:14:38, retry start 19:15:20 OK. GSC API fetch 3x SSL EOF -> today bundle/query-page manifests BLOCKED_DATA_SUPPLY; latest 12-18 bundle recounted read-only (all equal), layers from 12-18: G1 52/37/1506/42, G2 40/1/1277/39, G3 79/1/2986/78, G4 156/3/5781/154 (kept 327). No content change: queue READY lacks approval_gate_satisfied (0/5) and en small-batch truth conflict needs K3. No new experiment, no learning candidate."
   }
  ],
  "retest_gate_2026_11_20": {
