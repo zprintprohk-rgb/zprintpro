@@ -3360,7 +3360,7 @@ const postersContent: Record<string, CategoryLocaleContent> = {
         { label: '印刷', value: 'CMYK 大幅面數碼或噴繪，戶外級顏料墨水可選' },
         { label: '起印量', value: '1 張起（視尺寸）' },
         { label: '交期', value: '標準 3-5 個工作天' },
-        { label: '參考價', value: 'A2 157g 銅版紙 HK$16 起/張，A1 HK$20 起/張' },
+        { label: '參考價', value: 'A2 157g 銅版紙 HK$16 起/張，A1 HK$45 起/張' },
       ],
     },
     serviceNodes: {
