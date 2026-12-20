@@ -5418,8 +5418,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 
 <h3>價格按產品線</h3>
 <ul>
-  <li>柯式 A1（594×841mm）：由 HK$20 起／張</li>
-  <li>噴繪成品（不含安裝裱貼）：由 HK$290 起</li>
+    <li>噴繪成品（不含安裝裱貼）：由 HK$290 起</li>
   <li>噴繪基材（Yupo／相紙單張輸出）：HK$45-56／張</li>
 </ul>
 <p>三條產品線的規格與交期不同；實際價格按尺寸、紙材、加工與數量於報價時確認。</p>
@@ -5439,7 +5438,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>A1 Posters for Global Brands</h3>
-<p>ZprintPro A1 posters (594×841mm) are large-format impact posters for retail windows, event signage, and campaign displays. Choose from 200-300g premium art paper or 250g+ for framed art quality. Heidelberg offset printing with optional lamination, mounting, and framing services available. Perfect for movie posters, art prints, retail sale signage, and trade show displays. 50-poster MOQ for stock sizes, custom MOQ varies.</p>
+<p>ZprintPro A1 posters (594×841mm) are large-format impact posters for retail windows, event signage, and campaign displays. Choose from 200-300g premium art paper or 250g+ for framed art quality. Heidelberg offset printing with optional lamination, mounting, and framing services available. Perfect for movie posters, art prints, retail sale signage, and trade show displays. 1-poster MOQ for stock sizes with volume discounts from 10; custom sizes quoted per spec.</p>
 
 <h3>Paper & Weight Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -5463,8 +5462,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 
 <h3>Pricing by Product Line</h3>
 <ul>
-  <li>Offset A1 (594×841mm): from HK$20 per sheet</li>
-  <li>Inkjet finished poster (mounting optional, installation not included): from HK$290</li>
+    <li>Inkjet finished poster (mounting optional, installation not included): from HK$290</li>
   <li>Inkjet substrate (Yupo / photo paper, single sheets): HK$45-56 per sheet</li>
 </ul>
 <p>Each line has different specs and lead times; the exact price depends on size, stock, finishing and quantity and is confirmed at quote.</p>
@@ -5498,7 +5496,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 </ul>
 
 <h3>Use Cases & Industries</h3>
-<p>A1 posters deliver high-impact visual presence at retail and event scale. ZprintPro serves retail windows (sale announcements, brand campaigns), movie and entertainment (film posters, concert promotion), art galleries (limited edition prints, exhibition signage), trade shows (booth backdrops, product posters), real estate (luxury listings, development renders), and corporate offices (brand wall, mission statement posters). For US-based brands, our 50-poster minimum supports boutique campaigns and limited drops. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
+<p>A1 posters deliver high-impact visual presence at retail and event scale. ZprintPro serves retail windows (sale announcements, brand campaigns), movie and entertainment (film posters, concert promotion), art galleries (limited edition prints, exhibition signage), trade shows (booth backdrops, product posters), real estate (luxury listings, development renders), and corporate offices (brand wall, mission statement posters). For US-based brands, our 1-poster minimum with volume discounts supports boutique campaigns and limited drops. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>What's the minimum order quantity?</strong></summary><p>From 1 poster (no minimum order quantity) for standard sizes. Volume pricing applies from 10 posters, and custom sizes are quoted per spec. For the A1 inkjet substrates the ladder runs 1 poster at HK$45 (Yupo / eco poster) or HK$56 (photo paper); 10 posters at HK$29 / HK$36 each; 50 at HK$14.50 / HK$18 each — ask for a spec-level quote above 200.</p></details>
