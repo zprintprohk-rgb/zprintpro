@@ -13,7 +13,7 @@
 
 1. **数据供给主故障已修复（5 步闭环第一实例）**。12-19 当日 GSC fetch 全线失败（`fetch_gsc_data.py` 在 GBK 控制台打印 emoji/CJK 触发 UnicodeEncodeError → manifest `BLOCKED_DATA_SUPPLY`）。已按 5 步循环归因→重构（模块级 `sys.stdout.reconfigure(utf-8, errors='replace')`）→回归（import+emoji+dry-run 全过），12-20 bundle 一次成功：**3,112 行 / 89 点击 / 23,275 曝光**，窗口 11-22…12-19 完整。
 2. **DSH 车道近 5 日"全 PARTIAL"不等于空转**：weekly 12-18 轮补抓三维 bundle + 7d 同源对照 + 16 项自进化 reads（0 SCALE/15 HOLD/1 conditional FIX）；blog-deepfix 12-19 轮实质复写 zh-hk `sticker-material-pvc-vinyl-removable`（净 +395 字符、13 条内链，`a385a092` 已 push + CF `0d6ff55a` success + 线上核验 PASS）。PARTIAL 的一致成因是三件欠账：xlsx 三窗仍 12-06（72h 门 BREACHED）、GEO 固定 12 问 12/12 `NO_COMPARABLE_BASELINE`、docs-only commit 未 push。
-3. **D1/D3 批 2 已收口**：12-19 探针 5 项 FAIL 全部归因到源头（另有 1 项 SVG 误报、1 项判据修正），批 2 8 处编辑（posters meta 三语 A1 陈旧价对齐引擎真值 45 HKD／$3.70／¥580、a1 PDP 柯式/Offset HK$20 幻影行删除、en 50-poster 叙述改 1-poster 真值、ja 材质清单机械直译改正）→ `f95b11eb` 已 push（21 门童全绿），CF build 进行中。
+3. **D1/D3 批 2 已收口**：12-19 探针 5 项 FAIL 全部归因到源头（另有 1 项 SVG 误报、1 项判据修正），批 2 8 处编辑（posters meta 三语 A1 陈旧价对齐引擎真值 45 HKD／$3.70／¥580、a1 PDP 柯式/Offset HK$20 幻影行删除、en 50-poster 叙述改 1-poster 真值、ja 材质清单机械直译改正）→ `f95b11eb` 已 push 并上生产（CF success）；批 2.5 后探针 v2.3 **12/12 PASS**。
 4. **三 locale 点击全部上升（7 天滚动窗方向）**：zh-hk 55→72（+31%）、en 10→12、ja 3→5；CTR 三语全升（zh 0.419%→0.476%）。这是方向信号，不作因果声明。
 5. **en 侧结构性改善是本周最大亮点**：213 词分带 T1（位次≤10）**9→15**、T4（>50）**79→64**——大量词从深位迁向近首页；`small batch stickers` 10.70→**9.00 进首页**（small-batch PDP 承接正确）；`china catalog printing` 19.67→18.04 进 T2（仍由 Blog 承接，PDP 弱）。
 6. **zh-hk 大词仍在 40-50 深位、多数微退**：海報印刷 43.1→43.5、貼紙印刷 44.5→45.0、書刊印刷 48.1→49.4、宣傳單張印刷 40.7→44.1。分带 T1 24→20、T2 15→22（词从首页滑向 11-20 带）。结论不变：**zh 的第一问题是深位大词的整页竞争力与承接分裂，不是缺文章**。
@@ -61,7 +61,7 @@
 
 posters zh meta/title、doujin zh/ja title 特急化、comiket desc、products.ts PO-002 basePrice 20→29、ja 无源声明清理（5,000社×12 / 30%UP×10 / 15年以上×4）、stickers FAQ HK$200-350 无源价移除、weekly 车道词表固定化。CF success（12-19 复验 run 155123044956）。
 
-### 2.2 批 2（12-20，f95b11eb，CF build 进行中）
+### 2.2 批 2（12-20，f95b11eb，已上生产 CF success）
 
 12-19 探针 5 FAIL 全部归因到源头并修复（8 处编辑，§12 三件套断言 10/10，tsc 0 error）：
 
