@@ -2162,3 +2162,10 @@ EOF · v2 公共段 (2026-07-28 10:55 K3 拍板)
 5. 禁止: 手搓 CSV 行数（SOP-5 派生禁手搓）; 冒充车道报告（产物是数据资产, 不是 lane 报告）; GSC 数据写入客户可见内容（§0.23.1）。
 
 **首跑记录**: 2026-12-18 由执行层人手会话完成（docs/assets/2026-12-18/，窗 11-20..12-17，zh 136/en 221/ja 9，总量 3,096/83/22,995 与 manifest 吻合）；自 2026-12-25 周五起由本车道每周执行。
+
+**STEP W-JA-GUARD（与 W-WORDMAP 同轮, 2026-12-20 12-13 战略复盘新增）**:
+1. 读 `docs/assets/<当日>/ja-protective-keyword-page-map.csv`，对照 12 词基线名单（`重要文件/2026-12-13/ja-protective-keyword-page-map.csv` 的 query 列）。
+2. 任一词 NO_ROW 时：记录曝光量级（12-13 基线曝光 <15 的低展示词 = 方差, 不升级）；同一词**连续两窗 NO_ROW** 才在 NEXT 升级为 P1 观察项，并在报告写明 12-13→当日 位次对照。
+3. 新进 ja map 的词照实登记（如 2026-12-20 `冊子印刷 中綴じ` 63.6），不判正面也不判负面。
+
+**GSC 供给自愈记录（2026-12-20）**: `scripts/fetch_gsc_data.py` 已内置模块级 UTF-8 守卫（GBK 控制台打印 emoji/CJK 不再 UnicodeEncodeError 崩整次 fetch; 修复 12-19 daily 轮 BLOCKED_DATA_SUPPLY 的根因）。本车道若再遇 fetch FAIL：先看 `docs/assets/<当日>/gsc-query-page-manifest.json` 的 `blocked_reason`，**不得用旧档冒充当日读数**；旧档只能标注 `latest available`。
