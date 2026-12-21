@@ -961,7 +961,7 @@ export const products: Product[] = [
     category: 'stickers',
     category_slug: 'stickers',
     name: '小批量貼紙 / label printing | 防水貼紙 / 異形貼紙', nameEn: 'Small Batch Stickers / Label Printing | Waterproof & Die-Cut Labels', nameJa: '小ロットステッカー / ラベル印刷 | 防水ステッカー / ダイカット', title_zh: '小批量貼紙 / label printing · 訂製',
-    description: '最低A4尺寸起印，無需大量庫存壓力。適合初創品牌、活動宣傳、個人創作。 適配行業: 文創IP、同人周邊、餐飲、零售品牌活動、初創電商、測試樣本、活動贈品.', descriptionEn: 'Minimum A4 size order, no bulk inventory pressure. Perfect for startups, event promotion, personal creations. Best for: Indie IP, Doujin creators, Food & Beverage, Retail events, Startup e-commerce, Test samples, Promotional gifts.', descriptionJa: '最小A4サイズから、大量在庫の心配なし。スタートアップ、イベント宣伝、個人創作に最適。 適用業界: インディーIP、同人創作、飲食、小売イベント、スタートアップEC、テストサンプル、プロモーションギフト.', description_zh: '最低A4尺寸起印，無需大量庫存壓力。適合初創品牌、活動宣傳、個人創作。 適配行業: 文創IP、同人周邊、餐飲、零售品牌活動、初創電商、測試樣本、活動贈品.',
+    description: '最低A4尺寸起印，無需大量庫存壓力。適合初創品牌、活動宣傳、個人創作。 適配行業: 文創IP、同人周邊、餐飲、零售品牌活動、初創電商、測試樣本、活動贈品.', descriptionEn: 'From just 10 stickers per design, no bulk inventory pressure. Perfect for startups, event promotion, personal creations. Best for: Indie IP, Doujin creators, Food & Beverage, Retail events, Startup e-commerce, Test samples, Promotional gifts.', descriptionJa: '最小A4サイズから、大量在庫の心配なし。スタートアップ、イベント宣伝、個人創作に最適。 適用業界: インディーIP、同人創作、飲食、小売イベント、スタートアップEC、テストサンプル、プロモーションギフト.', description_zh: '最低A4尺寸起印，無需大量庫存壓力。適合初創品牌、活動宣傳、個人創作。 適配行業: 文創IP、同人周邊、餐飲、零售品牌活動、初創電商、測試樣本、活動贈品.',
     features: [
       '【A4 起印】無最低數量壓力，適合試產與限量活動',
       '【多材質】銅版紙／PP／PVC／Kraft，匹配品牌調性',
@@ -2991,7 +2991,7 @@ export const products: Product[] = [
     category: 'packaging',
     category_slug: 'packaging',
     name: '食品包裝訂製 / 食品包裝盒 | 包裝盒 / 禮品盒 / 化妝品盒', nameEn: 'Food Packaging / Food Boxes | Custom Packaging & Gift Boxes', nameJa: '食品パッケージ / 食品包装箱 | パッケージボックス・化粧箱', title_zh: '食品包裝盒印刷 訂製 100個起 HK$2.5 防油紙卡 | 智印港',
-    description: '食品包裝盒印刷訂製，100個起印，HK$2.5起/個。食品級紙材（以訂單確認），牛皮紙白卡紙可選，支援燙金UV印刷。適合糕點茶葉巧克力月餅食品品牌，3-5天交貨。適配行業: 茶葉品牌、手搖飲品店、烘焙坊、咖啡店、月餅端午節禮盒、餐廳外賣、跨境食品電商。', descriptionEn: 'Food-grade material, safe and eco-friendly. Best for: tea brands, bubble tea shops, bakeries, coffee shops, mooncake / Dragon Boat Festival gift boxes, restaurant takeout, cross-border food e-commerce.', descriptionJa: '食品グレード素材、安全で環境に優しい。 適用業界: 茶ブランド、タピオカ店、ベーカリー、カフェ、月餅・端午節ギフト ボックス、レストラン テイクアウト、越境食品EC。', description_zh: '食品級材質，安全環保。適合糕點、茶葉、保健品。 2026 旺季: 春節年糕禮盒、端午粽、夏日冰品配送、中秋月餅聖誕禮籃。',
+    description: '食品包裝盒印刷訂製，100個起印，HK$2.5起/個。食品級紙材（以訂單確認），牛皮紙白卡紙可選，支援燙金UV印刷。適合糕點茶葉巧克力月餅食品品牌，交期以報價確認。適配行業: 茶葉品牌、手搖飲品店、烘焙坊、咖啡店、月餅端午節禮盒、餐廳外賣、跨境食品電商。', descriptionEn: 'Food-grade material, safe and eco-friendly. Best for: tea brands, bubble tea shops, bakeries, coffee shops, mooncake / Dragon Boat Festival gift boxes, restaurant takeout, cross-border food e-commerce.', descriptionJa: '食品グレード素材、安全で環境に優しい。 適用業界: 茶ブランド、タピオカ店、ベーカリー、カフェ、月餅・端午節ギフト ボックス、レストラン テイクアウト、越境食品EC。', description_zh: '食品級材質，安全環保。適合糕點、茶葉、保健品。 2026 旺季: 春節年糕禮盒、端午粽、夏日冰品配送、中秋月餅聖誕禮籃。',
     features: [
       '【食品級紙材】食品級紙材選項（以訂單確認）',
       '【350g／400g 紙板】高挺度，保護糕點與茶葉不變形',
@@ -2999,7 +2999,7 @@ export const products: Product[] = [
       '【窗口設計】PET 透明片或鏤空，展示內裝產品',
       '【燙金 LOGO】金／銀箔或局部 UV，提升品牌高級感',
       '【可變 QR Code】批次追溯與防偽，方便消費者查驗',
-      '【免費刀模】天地蓋、書型盒、折疊插口盒結構設計',
+      '【結構設計】天地蓋、書型盒、折疊插口盒結構設計（刀模費用按報價確認）',
     ],
     specs: {
       material: '350g 食品級白卡／400g 灰底白板；PE 淋膜或 PLA 內層',

@@ -1596,7 +1596,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Transparent Stickers for Premium Product Branding</h3>
-<p>ZprintPro transparent stickers are printed on clear vinyl or polyester film with white-ink underbase for vibrant colors and crisp detail. Designed for premium product labels, beverage bottles, cosmetics, and window decals where the "no-label" look is part of the brand experience. UV-resistant inks ensure outdoor durability; removable adhesive option allows clean removal within 90 days. Standard shapes in square, rectangle, circle, oval, and custom die-cut. 100-sticker MOQ, free digital color proofing.</p>
+<p>ZprintPro transparent stickers are printed on clear vinyl or polyester film with white-ink underbase for vibrant colors and crisp detail. Designed for premium product labels, beverage bottles, cosmetics, and window decals where the "no-label" look is part of the brand experience. UV-resistant inks ensure outdoor durability; removable adhesive option allows clean removal within 90 days. Standard shapes in square, rectangle, circle, oval, and custom die-cut. 10-sticker MOQ, free digital color proofing.</p>
 
 <h3>Material & Adhesive Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -1639,7 +1639,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <h3>Why Choose ZprintPro?</h3>
 <ul>
   <li><strong>White-ink underbase for true color on clear film:</strong> Standard CMYK prints look washed out on transparent vinyl. White-ink underbase ensures vibrant reproduction matching your artwork proof.</li>
-  <li><strong>100-sticker MOQ with volume pricing:</strong> 15% off at 500+, 25% off at 1,000+, 35% off at 5,000+ for product launch runs and subscription box fulfillment.</li>
+  <li><strong>10-sticker MOQ with volume pricing:</strong> volume pricing confirmed at quote for product launch runs and subscription box fulfillment.</li>
   <li><strong>Variable data printing:</strong> Per-sticker serial numbers, batch codes, or QR codes for product traceability. Submit a CSV; we handle merging and production.</li>
   <li><strong>Free digital color proofing:</strong> White-ink proof against approved artwork before production. Delta E ≤2 color management on Heidelberg digital press.</li>
 </ul>
@@ -1650,8 +1650,8 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <p>Transparent stickers deliver the "no-label" premium look for product packaging. Best fit for craft beverage brands bottling seasonal IPAs or cold brew that want label-free visual impact, indie cosmetics launching serums or fragrances in clear glass bottles, and subscription box operators needing serial-numbered QR codes on every package. Also ideal for window decals on retail storefronts, point-of-sale displays, and short-term promotional campaigns where clean removal is required. International orders ship via DHL Express in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
 
 <h3>Frequently Asked Questions</h3>
-<details class="my-2"><summary><strong>What is the minimum order quantity?</strong></summary><p>100 stickers. Sample orders of 25-50 stickers are available for design proofing (rush fee applies).</p></details>
-<details class="my-2"><summary><strong>How long does production take?</strong></summary><p>Standard production is 3-5 business days after artwork approval. Rush production (1-2 days) is available for orders up to 1,000 stickers.</p></details>
+<details class="my-2"><summary><strong>What is the minimum order quantity?</strong></summary><p>10 stickers per design. Smaller sample runs are available for design proofing (rush fee applies).</p></details>
+<details class="my-2"><summary><strong>How long does production take?</strong></summary><p>Production lead time is confirmed at quote after artwork approval, based on quantity and finishing; rush availability is confirmed at quote.</p></details>
 <details class="my-2"><summary><strong>Will colors look vibrant on clear film?</strong></summary><p>Yes. White-ink underbase is standard on all transparent stickers. CMYK prints over white for accurate color reproduction matching your artwork proof. Without white ink, colors appear washed out.</p></details>
 <details class="my-2"><summary><strong>Can I get custom die-cut shapes?</strong></summary><p>Yes. Any outline: circle, oval, bottle contour, logo silhouette, or custom shape. Submit a vector path; we cut precisely to your spec.</p></details>
 <details class="my-2"><summary><strong>How is shipping calculated to my country?</strong></summary><p>US orders over $100 ship free via DHL Express (2-4 business days). UK/AU orders over £80 / AU$150 ship free. KR/SG/AE ship via DHL Express at standard rates (calculated at checkout). Tracking provided for all shipments.</p></details>
@@ -1713,7 +1713,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Removable Stickers for Global Brands</h3>
-<p>ZprintPro removable stickers peel off cleanly without residue, perfect for short-term campaigns, rental equipment, event badges, and window decals. Built on vinyl or PP facestock with repositionable acrylic adhesive, our stickers stick securely to glass, painted walls, electronics, and smooth packaging — and remove within 90 days without surface damage. 100-sticker MOQ, with same-day digital proofing for batches under 500.</p>
+<p>ZprintPro removable stickers peel off cleanly without residue, perfect for short-term campaigns, rental equipment, event badges, and window decals. Built on vinyl or PP facestock with repositionable acrylic adhesive, our stickers stick securely to glass, painted walls, electronics, and smooth packaging — and remove within 90 days without surface damage. 10-sticker MOQ per design, with proof and production timing confirmed at quote.</p>
 
 <h3>Material & Adhesive Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -1756,7 +1756,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <h3>Why Choose ZprintPro?</h3>
 <ul>
   <li><strong>Tested Adhesion:</strong> Removable adhesive tested across glass, painted walls, electronics, and packaging. 90-day clean-removal guarantee.</li>
-  <li><strong>Low MOQ with Same-Day Sampling:</strong> 100-sticker minimum, same-day digital proofing for batches under 500.</li>
+  <li><strong>Low MOQ:</strong> From 10 stickers per design; digital proof and production timing confirmed at quote.</li>
   <li><strong>Free Die-Cut Design:</strong> Custom shapes at no extra charge. Submit your outline (AI/PDF) and we prep the file for production.</li>
   <li><strong>Variable Data Printing:</strong> Per-sticker QR codes or serial numbers for rental tracking, event check-in, and short-term campaigns.</li>
 </ul>
@@ -1776,7 +1776,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 
 `,
     longDescriptionJa: `<h3>グローバルブランド向け 再剥離ステッカー</h3>
-<p>ZprintPro の再剥離ステッカー（剥がせるステッカー）は、貼付後 90 日以内に糊残らずクリーンに剥がせる短期キャンペーン・レンタル機器・イベントバッジ・ウィンドウデカール専用設計のラベル印刷サービスです。ビニール基材または PP 基材に再剥離アクリル粘着剤を組み合せ、ガラス・塗裝壁面・電子機器・平滑パッケージにしっかり密着し、貼付から 90 日以内に表面を傷つけず綺麗に除去可能。100 枚からご注文可能、500 枚未満のロットは当日デジタル色校正を無料ご提供いたします。</p>
+<p>ZprintPro の再剥離ステッカー（剥がせるステッカー）は、貼付後 90 日以内に糊残らずクリーンに剥がせる短期キャンペーン・レンタル機器・イベントバッジ・ウィンドウデカール専用設計のラベル印刷サービスです。ビニール基材または PP 基材に再剥離アクリル粘着剤を組み合せ、ガラス・塗裝壁面・電子機器・平滑パッケージにしっかり密着し、貼付から 90 日以内に表面を傷つけず綺麗に除去可能。10 枚からご注文可能、デジタル色校正の内容・納期はお見積り時に確認いたします。</p>
 
 <h3>基材と粘着剤の比較</h3>
 <table>
@@ -1816,11 +1816,11 @@ export const productsContent: Record<string, ProductContentEntry> = {
 
 <h3>納期と MOQ（最低発注数量）</h3>
 <ul>
-  <li><strong>MOQ 100 枚</strong>：短期キャンペーン・少量テスト発注も対応、特急料金でさらに小ロットも対応可能</li>
-  <li><strong>標準納期 5-7 営業日</strong>：色校正確認後、本印刷開始</li>
-  <li><strong>特急 2-3 営業日</strong>：追加料金で特急対応、緊急イベント・展示会に最適</li>
-  <li><strong>大量発注割引</strong>：500 枚 (+15%)、1,000 枚 (+25%)、5,000 枚以上 (+35%)</li>
-  <li><strong>当日デジタル色校正</strong>：500 枚未満のロットは AI データ受領後 24 時間以内に PDF 校正納品</li>
+  <li><strong>MOQ 10 枚</strong>：短期キャンペーン・少量テスト発注も対応、特急料金でさらに小ロットも対応可能</li>
+  <li><strong>納期</strong>：色校正確認後、本印刷開始。生産・納期はお見積り時に確認</li>
+  <li><strong>特急対応</strong>：追加料金・スケジュールはお見積り時に確認</li>
+  <li><strong>大量発注割引</strong>：数量に応じたボリューム価格はお見積り時に確認</li>
+  <li><strong>デジタル色校正</strong>：校正内容・納期はお見積り時に確認</li>
 </ul>
 
 <h3>FSC 認証と国際品質保証</h3>
@@ -2013,7 +2013,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <p><strong>Certified Quality & Global Delivery:</strong> Production runs with <strong>ISO 12647-2</strong> color management and certified paper options (FSC-certified paper available on request), and 4-color offset presses. Free <strong>DHL Express</strong> worldwide shipping on qualifying orders.</p>
 
 <h3>Use Cases &amp; Industries</h3>
-<p>Best fit for Etsy and Shopify sellers running 50-200 sticker runs per product launch, wedding planners using 100-300 favor stickers per event, and indie candle/soap makers producing 200-500 product labels per batch. A 10-sticker sheet-based start supports boutique iteration. International orders ship via DHL Express after production, timing confirmed at quote.</p>
+<p>Best fit for Etsy and Shopify sellers running 50-200 sticker runs per product launch, wedding planners using 100-300 favor stickers per event, and indie candle/soap makers producing 200-500 product labels per batch. A 10-sticker-per-design start supports boutique iteration. International orders ship via DHL Express after production, timing confirmed at quote.</p>
 
 <h3>Sample Pack &amp; Tier Pricing</h3>
 <p>Digital proof is provided before production. Physical sample availability, quantity, cost and timing are confirmed at quote.</p>
@@ -2052,18 +2052,6 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>Are the stickers waterproof?</strong></summary><p>Vinyl stickers with our lamination are fully waterproof. Paper and kraft stickers are water-resistant (brief splash only). For outdoor or wet use, choose vinyl.</p></details>
 
 
-<h3>Small-Batch Sticker Unit Price Gradient (Real Quote-Engine Rates)</h3>
-<p>Derived from this page's live pricing engine: A4-sheet base price from HK$38 (≈US$5) with size multipliers and a 10-sheet minimum. PVC waterproof stock is the baseline; PP synthetic paper +HK$10, clear PET +HK$15, custom die-cut +HK$30. Final checkout quote governs.</p>
-<table>
-  <thead><tr><th>Quantity</th><th>Small (≤50mm)</th><th>Medium (51-100mm)</th><th>Large (&gt;100mm)</th></tr></thead>
-  <tbody>
-    <tr class="border-b border-gray-200"><td>10 sheets (MOQ)</td><td>HK$89/sheet</td><td>HK$134/sheet</td><td>HK$196/sheet</td></tr>
-    <tr class="border-b border-gray-200"><td>100 sheets</td><td>HK$38/sheet</td><td>HK$57/sheet</td><td>HK$84/sheet</td></tr>
-    <tr class="border-b border-gray-200"><td>500 sheets</td><td>HK$29/sheet</td><td>HK$43/sheet</td><td>HK$63/sheet</td></tr>
-    <tr><td>1000 sheets</td><td>below HK$29/sheet</td><td>by quote</td><td>by quote</td></tr>
-  </tbody>
-</table>
-<p>How to read it: the 10-sheet tier applies the MOQ factor (HK$38 × 2.35, small size); the 100-sheet tier is the base price × size multiplier (×1 / ×1.5 / ×2.2); the 500-sheet tier includes the 15% bulk discount. Add-ons price separately per the table above. MOQ is 10 stickers per design — the lowest barrier for a test run in Asia manufacturing.</p>
 `,
     longDescriptionJa: `
 <h3>素材材質対比</h3>
@@ -5561,7 +5549,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Outdoor Posters for Global Brands</h3>
-<p>ZprintPro outdoor posters withstand sun, rain, and wind with weather-resistant materials and UV-stable inks. Built on PVC banner, vinyl, or weatherproof paper with full lamination, our outdoor posters deliver 6-12 months of fade-resistant visibility. Perfect for storefront windows, event signage, construction site hoardings, and trade show exteriors. 50-poster MOQ, 3-5 day production, custom sizes up to A0.</p>
+<p>ZprintPro outdoor posters withstand sun, rain, and wind with weather-resistant materials and UV-stable inks. Built on PVC banner, vinyl, or weatherproof paper with full lamination, our outdoor posters deliver 6-12 months of fade-resistant visibility. Perfect for storefront windows, event signage, construction site hoardings, and trade show exteriors. 1-poster MOQ, production timing confirmed at quote, custom sizes up to A0.</p>
 
 <h3>Material & Durability Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -5606,7 +5594,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li><strong>Global Shipping:</strong> DHL Express 2-4 days to US/UK/AU/KR/SG/AE. Free US shipping on orders over $100.</li>
   <li><strong>6-12 Month Fade Resistance:</strong> UV-stable inks and lamination tested for tropical, temperate, and arid climates.</li>
-  <li><strong>Low MOQ with Volume Discount:</strong> 50-poster minimum, 25% off at 250+, 35% off at 1,000+.</li>
+  <li><strong>Low MOQ:</strong> From 1 poster — volume pricing confirmed at quote.</li>
   <li><strong>Free Grommet / Eyelet Installation:</strong> Reinforced edges with metal grommets every 50cm for easy mounting on fences and frames.</li>
   <li><strong>Free Wind-Slot Cutting:</strong> Mesh banners with wind-permeable cutouts for high-wind locations (fences, scaffolding).</li>
 </ul>
@@ -5614,7 +5602,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p><strong>Certified Quality & Global Delivery:</strong> Production runs on <strong>quality-managed</strong> lines with <strong>ISO 12647-2</strong> color management, <strong>FSC</strong>-certified paper, and 4-color offset presses. Free <strong>DHL Express</strong> worldwide shipping on qualifying orders.</p>
 
 <h3>Use Cases & Industries</h3>
-<p>Outdoor posters deliver brand presence in open-air environments. ZprintPro serves construction and real estate (development signage, hoarding wraps), event and entertainment (concert and festival outdoor signage), retail and restaurants (storefront sale and seasonal campaigns), sports venues (game-day signage, sponsor boards), political and advocacy (campaign posters, awareness drives), and tourism (directional signage, attraction posters). For US-based outdoor campaigns, our 50-poster minimum supports boutique events and short-term installations. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
+<p>Outdoor posters deliver brand presence in open-air environments. ZprintPro serves construction and real estate (development signage, hoarding wraps), event and entertainment (concert and festival outdoor signage), retail and restaurants (storefront sale and seasonal campaigns), sports venues (game-day signage, sponsor boards), political and advocacy (campaign posters, awareness drives), and tourism (directional signage, attraction posters). For US-based outdoor campaigns, our 1-poster minimum supports boutique events and short-term installations. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>How long will my outdoor poster last?</strong></summary><p>PVC banner with UV lamination: 2-3 years. Weatherproof paper with lamination: 6-12 months. Vinyl sticker: 3-5 years. Mesh banner: 1-2 years. Fabric: 6-12 months.</p></details>
@@ -5674,7 +5662,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Display Posters for Retail & Events</h3>
-<p>ZprintPro display posters are designed for trade shows, retail pop-ups, and event booths. Choose from rigid foam board, gator board, or PVC sintra mounting for self-standing display, or rolled paper/vinyl for table-top and easel use. Premium print quality on 200-300g paper with optional lamination. Free design service includes booth layout optimization. 50-poster MOQ for standard sizes, custom MOQ varies.</p>
+<p>ZprintPro display posters are designed for trade shows, retail pop-ups, and event booths. Choose from rigid foam board, gator board, or PVC sintra mounting for self-standing display, or rolled paper/vinyl for table-top and easel use. Premium print quality on 200-300g paper with optional lamination. Free design service includes booth layout optimization. 1-poster MOQ for standard sizes; custom sizes quoted per spec.</p>
 
 <h3>Mounting & Display Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -5719,7 +5707,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li><strong>Global Shipping:</strong> DHL Express 2-4 days to US/UK/AU/KR/SG/AE. Free US shipping on orders over $100.</li>
   <li><strong>Free Booth Layout Service:</strong> We help plan your booth layout based on poster sizes and viewing distance.</li>
-  <li><strong>Low MOQ with Volume Discount:</strong> 50-poster minimum, 25% off at 250+, 35% off at 1,000+.</li>
+  <li><strong>Low MOQ:</strong> From 1 poster — volume pricing confirmed at quote.</li>
   <li><strong>Premium Print Quality:</strong> Heidelberg offset and large-format digital for crisp text and photo-quality imagery.</li>
   <li><strong>Free Lamination:</strong> Matte or gloss lamination standard on all foam board posters for durability.</li>
 </ul>
@@ -5727,7 +5715,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p><strong>Certified Quality & Global Delivery:</strong> Production runs on <strong>quality-managed</strong> lines with <strong>ISO 12647-2</strong> color management, <strong>FSC</strong>-certified paper, and 4-color offset presses. Free <strong>DHL Express</strong> worldwide shipping on qualifying orders.</p>
 
 <h3>Use Cases & Industries</h3>
-<p>Display posters are the workhorse of trade show and retail visual marketing. ZprintPro serves trade show exhibitors (booth backdrops, product posters), retail pop-ups (window displays, hero signage), event companies (sponsor boards, wayfinding), corporate conferences (stage backdrops, sponsor walls), product launches (campaign hero posters), art exhibitions (gallery-style prints), and educational fairs (program posters, booth signage). For US-based trade show exhibitors, our 50-poster minimum and fast production support tight event timelines. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
+<p>Display posters are the workhorse of trade show and retail visual marketing. ZprintPro serves trade show exhibitors (booth backdrops, product posters), retail pop-ups (window displays, hero signage), event companies (sponsor boards, wayfinding), corporate conferences (stage backdrops, sponsor walls), product launches (campaign hero posters), art exhibitions (gallery-style prints), and educational fairs (program posters, booth signage). For US-based trade show exhibitors, our 1-poster minimum supports tight event timelines. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>What's the difference between foam and gator board?</strong></summary><p>Foam board is light, smooth-faced polystyrene — great for short-term displays, single-use. Gator board is dense, wood-fiber reinforced — much stronger, can be reused 5-10 times. Choose foam for one-off events, gator for multi-event reuse.</p></details>
@@ -5900,7 +5888,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Adhesive Posters for Easy Installation</h3>
-<p>ZprintPro adhesive posters are peel-and-stick prints for windows, walls, smooth surfaces, and short-term campaigns. Built on removable or permanent vinyl with 4-color CMYK + white ink option for clear backgrounds. Easy to install (no professional installer needed) and remove cleanly within 90 days for removable adhesive. Perfect for retail windows, vehicle advertising, event signage, and seasonal campaigns. 50-poster MOQ, 3-5 day production.</p>
+<p>ZprintPro adhesive posters are peel-and-stick prints for windows, walls, smooth surfaces, and short-term campaigns. Built on removable or permanent vinyl with 4-color CMYK + white ink option for clear backgrounds. Easy to install (no professional installer needed) and remove cleanly within 90 days for removable adhesive. Perfect for retail windows, vehicle advertising, event signage, and seasonal campaigns. 1-poster MOQ, production timing confirmed at quote.</p>
 
 <h3>Material & Adhesive Comparison</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -5945,7 +5933,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <ul>
   <li><strong>Global Shipping:</strong> DHL Express 2-4 days to US/UK/AU/KR/SG/AE. Free US shipping on orders over $100.</li>
   <li><strong>CMYK + White Ink:</strong> Print full color on clear vinyl with white underbase for vibrant, opaque designs.</li>
-  <li><strong>Low MOQ with Volume Discount:</strong> 50-poster minimum, 25% off at 250+, 35% off at 1,000+.</li>
+  <li><strong>Low MOQ:</strong> From 1 poster — volume pricing confirmed at quote.</li>
   <li><strong>Free Installation Guide:</strong> We provide step-by-step installation instructions and squeegee tool for bubble-free application.</li>
   <li><strong>Free Contour Cut:</strong> Custom shape cutting available — circles, ovals, logo outlines. Add 1-2 days to production.</li>
 </ul>
@@ -5953,7 +5941,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <p><strong>Certified Quality & Global Delivery:</strong> Production runs on <strong>quality-managed</strong> lines with <strong>ISO 12647-2</strong> color management, <strong>FSC</strong>-certified paper, and 4-color offset presses. Free <strong>DHL Express</strong> worldwide shipping on qualifying orders.</p>
 
 <h3>Use Cases & Industries</h3>
-<p>Adhesive posters are the easiest way to put brand presence on any smooth surface. ZprintPro serves retail windows (sale and seasonal decals), vehicle advertising (car and truck decals), event signage (concert, festival, conference), corporate offices (branded wall murals, wayfinding), restaurants and cafés (menu boards, daily specials), real estate (open house, sold stickers), and home decor (removable wallpaper, photo murals). For US-based brands, our 50-poster minimum supports boutique campaigns and short-term installs. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
+<p>Adhesive posters are the easiest way to put brand presence on any smooth surface. ZprintPro serves retail windows (sale and seasonal decals), vehicle advertising (car and truck decals), event signage (concert, festival, conference), corporate offices (branded wall murals, wayfinding), restaurants and cafés (menu boards, daily specials), real estate (open house, sold stickers), and home decor (removable wallpaper, photo murals). For US-based brands, our 1-poster minimum supports boutique campaigns and short-term installs. For international clients, DHL Express delivers in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
 
 <h3>Frequently Asked Questions</h3>
 <details class="my-2"><summary><strong>What's the difference between permanent and removable adhesive?</strong></summary><p>Permanent adhesive bonds aggressively — best for long-term signage, vehicle wraps, and surfaces that won't need changing. Removable adhesive bonds firmly but releases cleanly within 90 days — best for short-term campaigns, retail windows, and rental properties.</p></details>

@@ -298,8 +298,8 @@ export const packagingBoxesFAQs: FAQItem[] = [
       'ja': '箱包装のサンプルは可能ですか？',
     },
     answer: {
-      'zh-hk': '可以。針對九龍、港島及新界客戶，可安排打樣（日程以報價為準）。建議提前提供設計稿及尺寸規格。確認樣板後3-5個工作天可批量生產。',
-      'en': 'Yes. Packaging box sampling can be arranged (schedule per quote). Provide design files and dimensions in advance for white or digital samples. Bulk production takes 3-5 working days after sample approval, with 2-4 day DHL / FedEx delivery to the US.',
+      'zh-hk': '可以。針對九龍、港島及新界客戶，可安排打樣（日程以報價為準）。建議提前提供設計稿及尺寸規格。確認樣板後生產交期以報價確認。',
+      'en': 'Yes. Packaging box sampling can be arranged (schedule per quote). Provide design files and dimensions in advance for white or digital samples. Bulk production timing after sample approval and delivery are confirmed at quote.',
       'ja': 'はい。箱包装のサンプルはご注文時に日程を確認のうえ手配します。デザインデータと寸法を事前にご提供いただければ、白サンプルまたはデジタルサンプルを手配できます。',
     },
   },
@@ -335,9 +335,9 @@ export const packagingBoxesFAQs: FAQItem[] = [
       'ja': '食品用のビニール袋・真空パックは作れますか？',
     },
     answer: {
-      'zh-hk': '唔做。智印港專注紙質食品包裝——食品紙盒、食品紙袋、防油紙卡（食品級紙材可選）。膠袋同真空袋唔喺我哋服務範圍；如你需要紙質食品包裝方案，起印量按盒型而定、免費 2 小時打稿、WhatsApp 即時報價。',
-      'en': 'No — we specialise in paper food packaging: food-safe paper boxes, paper bags and greaseproof paper cards (food-grade paper options). Plastic and vacuum bags are outside our scope. If you need a paper food packaging solution, the MOQ is 100 with a free 2-hour proof and an instant WhatsApp quote.',
-      'ja': 'いいえ。当社は紙製の食品パッケージ（食品用紙箱・紙袋・耐油紙カード、食品グレード素材対応）に特化しています。ビニール袋・真空パックは対応範囲外です。紙製の食品パッケージをご希望でしたら、10 個から、無料 2 時間校正、WhatsApp で即時お見積もり。',
+      'zh-hk': '唔做。智印港專注紙質食品包裝——食品紙盒、食品紙袋、防油紙卡（食品級紙材可選）。膠袋同真空袋唔喺我哋服務範圍；如你需要紙質食品包裝方案，起印量按盒型而定、1 小時內免費數碼打稿、WhatsApp 即時報價。',
+      'en': 'No — we specialise in paper food packaging: food-safe paper boxes, paper bags and greaseproof paper cards (food-grade paper options). Plastic and vacuum bags are outside our scope. If you need a paper food packaging solution, the MOQ is 100 with a free digital proof within 1 hour and an instant WhatsApp quote.',
+      'ja': 'いいえ。当社は紙製の食品パッケージ（食品用紙箱・紙袋・耐油紙カード、食品グレード素材対応）に特化しています。ビニール袋・真空パックは対応範囲外です。紙製の食品パッケージをご希望でしたら、100 個から、1 時間以内に無料デジタル校正、WhatsApp で即時お見積もり。',
     },
   },
   {
@@ -1144,7 +1144,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
       },
       answer: {
         'zh-hk': '10 張起印（A4 版面計價，10 張屬打樣檔、單價較高）；100 張以上進入量產檔位，單價明顯下降。數碼快印常規 1-2 天交付，以即時報價確認為準。',
-        en: '10 pcs (A4-sheet pricing; a 10-pc run is proofing grade at a higher unit price — from $0.60/pc on vinyl, $0.55/pc from 50 pcs). From 100 pcs production tiers drop the unit price clearly. Digital printing typically ships in 1-2 business days, confirmed at quote.',
+        en: '10 pcs per design (a 10-pc run is proofing grade at a higher unit price — from $0.60/pc on vinyl, $0.55/pc from 50 pcs). From 100 pcs production tiers drop the unit price clearly. Digital printing typically ships in 1-2 business days, confirmed at quote.',
         ja: '10枚から（A4版面基準・サンプル的な数量で単価高め）、100枚以上で量産檔に入り単価が明確に下がります。デジタル印刷は通常1-2営業日で出荷（見積もりで確定）。',
       },
     },
@@ -1673,9 +1673,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '透明ステッカーの最小ロットと価格は？',
       },
       answer: {
-        'zh-hk': '10 張起印，HK$0.38-1.50/張（按尺寸與數量）。檔案確認後標準 3-5 個工作天。',
-        en: 'From 10 pieces at HK$0.38-1.50 each depending on size and quantity; 3-5 business days after artwork approval.',
-        ja: '10枚から、HK$0.38-1.50/枚（サイズ・数量による）。データ確定後、標準3〜5営業日。',
+        'zh-hk': '10 張起印，HK$0.38-1.50/張（按尺寸與數量）。生產交期以報價確認。',
+        en: 'From 10 pieces at HK$0.38-1.50 each depending on size and quantity; lead time confirmed at quote after artwork approval.',
+        ja: '10枚から、HK$0.38-1.50/枚（サイズ・数量による）。データ確定後の納期は見積時に確認。',
       },
     },
     {
@@ -1709,9 +1709,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '納期はどのくらいですか。校正はできますか。',
       },
       answer: {
-        'zh-hk': '標準 3-5 個工作天；1 小時內免費數碼打稿，透明材質的實際透度以打稿為準。',
-        en: 'Standard 3-5 business days; a free digital proof within 1 hour shows how the clear film reads on your artwork.',
-        ja: '標準3〜5営業日。1時間以内に無料デジタル校正をお出しし、透明感は校正で確認できます。',
+        'zh-hk': '生產交期以報價確認；1 小時內免費數碼打稿，透明材質的實際透度以打稿為準。',
+        en: 'Lead time is confirmed at quote; a free digital proof within 1 hour shows how the clear film reads on your artwork.',
+        ja: '納期は見積時に確認。1時間以内に無料デジタル校正をお出しし、透明感は校正で確認できます。',
       },
     },
   ],
@@ -1723,9 +1723,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '再剥離ステッカーの最小ロットと価格は？',
       },
       answer: {
-        'zh-hk': '10 張起印，HK$0.45-1.60/張（按尺寸與數量）。標準 3-5 個工作天。',
-        en: 'From 10 pieces at HK$0.45-1.60 each by size and quantity; 3-5 business days standard.',
-        ja: '10枚から、HK$0.45-1.60/枚（サイズ・数量による）。標準3〜5営業日。',
+        'zh-hk': '10 張起印，HK$0.45-1.60/張（按尺寸與數量）。生產交期以報價確認。',
+        en: 'From 10 pieces at HK$0.45-1.60 each by size and quantity; lead time confirmed at quote.',
+        ja: '10枚から、HK$0.45-1.60/枚（サイズ・数量による）。納期は見積時に確認。',
       },
     },
     {
@@ -1759,9 +1759,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '大量発注だと納期は延びますか。',
       },
       answer: {
-        'zh-hk': '常規 3-5 個工作天；數量特別大或需要多款分袋時，落單前先確認檔期比較穩。',
-        en: 'Normally 3-5 business days; for very large runs or multi-design packing, confirm the slot before ordering.',
-        ja: '通常3〜5営業日。極端に多い部数や複数デザインの分封が必要な場合は、発注前に枠を確認してください。',
+        'zh-hk': '生產交期以報價確認；數量特別大或需要多款分袋時，落單前先確認檔期比較穩。',
+        en: 'Lead time is confirmed at quote; for very large runs or multi-design packing, confirm the slot before ordering.',
+        ja: '納期は見積時に確認。極端に多い部数や複数デザインの分封が必要な場合は、発注前に枠を確認してください。',
       },
     },
   ],
