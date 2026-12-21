@@ -75,6 +75,9 @@ export async function generateMetadata({
   return generateCategoryMetadata(locale, category.slug, category.name, category.nameEn, category.nameJa);
 }
 
+// 2026-12-22 P1-1: FAQPage JSON-LD answer text 剥 inline markdown 链接语法 [label](url) -> label
+const stripInlineMd = (s: string) => (s || '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
+
 // 分类页组件
 // 2026-09-22 Cloudflare Workers CPU 修复: 不再服务端读 searchParams (排序/分页下沉客户端
 // CategoryProductsPanel)。此前因 searchParams 本页被强制动态 SSR, 39 个类目页每次请求烧
@@ -384,7 +387,7 @@ export default function CategoryPage({
           mainEntity.push({
             '@type': 'Question',
             name: a.q,
-            acceptedAnswer: { '@type': 'Answer', text: a.a },
+            acceptedAnswer: { '@type': 'Answer', text: stripInlineMd(a.a) },
           });
         }
         const baseMain = (baseFaq && (baseFaq as { mainEntity?: Array<{ name?: string }> }).mainEntity) || [];
@@ -397,7 +400,7 @@ export default function CategoryPage({
           mainEntity.push({
             '@type': 'Question',
             name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
+            acceptedAnswer: { '@type': 'Answer', text: stripInlineMd(f.a) },
           });
         }
         if (mainEntity.length === 0) return null;
