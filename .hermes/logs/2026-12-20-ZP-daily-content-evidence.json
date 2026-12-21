@@ -1,0 +1,409 @@
+{
+ "lane": "ZP-daily-content",
+ "run_date": "2026-12-20",
+ "verdict": "NO_OP",
+ "verdict_meaning": "Legal no-content-change exit with complete evidence. Not OK, not a new deploy. Today's GSC 3D API bundle was fetched OK (23:47:24 +08; requested 11-22..12-19, actual end 12-18) and recounted; layers recomputed from that fresh CSV. No eligible queue task: 0 tasks carry approval_gate_satisfied=true; P0 en small-batch three-caliber truth still OPEN (K3 12-20 review).",
+ "run": {
+  "scheduled_occurrence_utc": "2026-12-20T10:17:00Z",
+  "scheduled_local": "2026-12-20 18:17 +08",
+  "dsh_delivered_local": "2026-12-20 23:43:10 +08 (15:43:10Z)",
+  "delay_minutes": 326,
+  "first_start": {
+   "at": "2026-12-20 23:43:41 +08",
+   "run_id": "ZP-daily-content-20261220T234341-41104",
+   "preflight_exit": 10,
+   "status": "BLOCKED",
+   "blocked_reason": "锁被 ZP-cron-watchdog 持有 (0.4 min)",
+   "lock_holder": "ZP-cron-watchdog pid 39180 acquired_at 2026-12-20 23:43:18",
+   "preflight_bus_row": "ZP-daily-content-20261220T234341 (phase=preflight, wrapper_exit=10, verdict=BLOCKED, key_consumed=false)",
+   "auto_fill_report": ".hermes/logs/2026-12-20-ZP-daily-content.md (969 B at 23:43:41; overwritten later by the real report of this round)",
+   "no_content_work_called": true
+  },
+  "watchdog_release": "ZP-cron-watchdog report 2026-12-20-ZP-cron-watchdog.md written 23:46:40; bus row ZP-cron-watchdog-20261220T234643-39268 completed 23:46:43 verdict PARTIAL; lane.lock gone by 23:46:45",
+  "retry_start": {
+   "at": "2026-12-20 23:46:47 +08",
+   "run_id": "ZP-daily-content-20261220T234647-29168",
+   "preflight_exit": 0,
+   "status": "OK",
+   "lock": "pid 37008 acquired_at 2026-12-20 23:46:47 (held by ZP-daily-content until finish)",
+   "idempotency_key": "b8750452e02d1893",
+   "key_consumed_before_retry": false,
+   "duplicate_idempotency_key": true,
+   "duplicate_note": "same-day key appeared only in the unconsumed BLOCKED preflight row; this is RETRY_OF blocked attempt, not a duplicate completed delivery",
+   "context": ".hermes/logs/run-context-ZP-daily-content.json @ 2026-12-20 23:46:47 (preflight ok; previous_run=BLOCKED row; retry_queue RETRY_OF)",
+   "previous_real_delivery": "2026-12-19 NO_OP (GSC supply blocked that day); not redone"
+  }
+ },
+ "data_supply": {
+  "today_bundle": {
+   "command": "py -3 -X utf8 scripts/gsc-three-dimension-bundle.py --date 2026-12-20 --days 28",
+   "run_at": "2026-12-20 23:47:24 +08",
+   "manifest": "docs/assets/2026-12-20/gsc-bundle-manifest.json",
+   "status": "OK",
+   "requested_window": {
+    "start_date": "2026-11-22",
+    "end_date": "2026-12-19",
+    "days": 28
+   },
+   "effective_data_window": {
+    "start_date": "2026-11-22",
+    "end_date": "2026-12-18",
+    "days_with_data": 27
+   },
+   "window_note": "ACTUAL_DATA_ENDS_BEFORE_REQUESTED_END (GSC publication lag)",
+   "coverage_status": "COVERAGE_NOT_COMPARABLE",
+   "sha256": {
+    "property": "d67fb799f355317c8722c29557893018f01805a90fe19d5506593defd8c0b6a4",
+    "page": "58d62a8afd4dd5f6fd2b22739c94fd02651916567f61b6a881a52fe28bcbaf02",
+    "query_page": "786018fb5f2558b7e854dc6e9f938c7e8b4957e13acc5814b1698bfdd6ae558c"
+   },
+   "manifest_sha256": "a8801db227edd4a7e6cc531c87372bdcf9cdaf98404fae3508786ce6137df83b"
+  },
+  "query_page_manifest_this_morning": {
+   "file": "docs/assets/2026-12-20/gsc-query-page-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-20T09:41:26+08:00",
+   "requested_window": {
+    "start_date": "2026-11-22",
+    "end_date": "2026-12-19",
+    "days": 28
+   },
+   "stats": {
+    "rows": 3112,
+    "distinct_queries": 2361,
+    "distinct_pages": 367,
+    "clicks": 89.0,
+    "impressions": 23275.0
+   },
+   "csv_sha256": "786018fb5f2558b7e854dc6e9f938c7e8b4957e13acc5814b1698bfdd6ae558c",
+   "sha_still_matches_csv_after_bundle": true
+  },
+  "recount_file": ".hermes/logs/2026-12-20-gsc-recount.json",
+  "method_a_equals_method_b": {
+   "property_28d": true,
+   "page_28d": true,
+   "query_page_28d": true
+  },
+  "property_28d": {
+   "rows": 27,
+   "clicks": 566.0,
+   "impressions": 40665.0,
+   "ctr_pct": 1.3919,
+   "weighted_position": 20.6319
+  },
+  "page_28d": {
+   "rows": 603,
+   "clicks": 573.0,
+   "impressions": 45444.0,
+   "ctr_pct": 1.2609,
+   "weighted_position": 21.435
+  },
+  "query_page_28d": {
+   "rows": 3112,
+   "clicks": 89.0,
+   "impressions": 23275.0,
+   "ctr_pct": 0.3824,
+   "weighted_position": 32.2187
+  },
+  "property_24h": {
+   "date_range": "2026-12-18..2026-12-18",
+   "method_b": {
+    "rows": 1,
+    "clicks": 10.0,
+    "impressions": 1782.0,
+    "ctr_pct": 0.5612,
+    "weighted_position": 25.21
+   }
+  },
+  "property_7d": {
+   "date_range": "2026-12-12..2026-12-18",
+   "method_b": {
+    "rows": 7,
+    "clicks": 154.0,
+    "impressions": 11272.0,
+    "ctr_pct": 1.3662,
+    "weighted_position": 19.9203
+   }
+  },
+  "xlsx_supply": {
+   "export_date": "2026-12-06T14:22:59+08:00",
+   "age_hours_at_run": 345.4,
+   "freshness_gate_72h": "BREACHED",
+   "used_as": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-20 reading",
+   "recount_matches_1219_stored": {
+    "24h": true,
+    "7d": true,
+    "28d": true,
+    "28d_hk": true,
+    "28d_us": true,
+    "28d_jp": true
+   },
+   "windows": {
+    "24h": "2026-12-05...2026-12-06",
+    "7d": "2026-11-28...2026-12-04",
+    "28d": "2026-11-07...2026-12-04"
+   }
+  },
+  "missing_row_rule": "NO_VISIBLE_QUERY_ROW_NOT_ZERO (absence of a query row is never counted as zero demand)",
+  "previous_bundle_comparison": {
+   "previous": "docs/assets/2026-12-18/gsc-bundle-manifest.json (requested 11-20..12-17, actual end 12-16)",
+   "property": {
+    "clicks": 552,
+    "impressions": 40164,
+    "ctr_pct": 1.3744,
+    "weighted_position": 21.2657
+   },
+   "page": {
+    "clicks": 559,
+    "impressions": 44838,
+    "ctr_pct": 1.2467,
+    "weighted_position": 21.9666
+   },
+   "query_page": {
+    "clicks": 83,
+    "impressions": 22995,
+    "ctr_pct": 0.3609,
+    "weighted_position": 32.477
+   },
+   "note": "rolling window shifted actual end 12-16 -> 12-18 (overlap 26/28) — descriptive only, not a same-window trend"
+  }
+ },
+ "money_words": {
+  "file": ".hermes/logs/2026-12-20-money-word-layers.json",
+  "source": "docs/assets/2026-12-20/gsc-query-page-28d.csv",
+  "fresh_reading": true,
+  "window": "2026-11-22..2026-12-18 (requested 11-22..12-19; actual data end 12-18)",
+  "totals": {
+   "rows": 3112,
+   "clicks": 89,
+   "imps": 23275
+  },
+  "distinct_queries": 2361,
+  "kept_queries": 320,
+  "band_sum_check": 320,
+  "bands": {
+   "G1": {
+    "queries": 55,
+    "clicks": 41,
+    "imps": 1800,
+    "zero_click": 42
+   },
+   "G2": {
+    "queries": 37,
+    "clicks": 0,
+    "imps": 1151,
+    "zero_click": 37
+   },
+   "G3": {
+    "queries": 78,
+    "clicks": 1,
+    "imps": 3079,
+    "zero_click": 77
+   },
+   "G4": {
+    "queries": 150,
+    "clicks": 3,
+    "imps": 5657,
+    "zero_click": 148
+   }
+  },
+  "g1_zero_click_top15": [
+   {
+    "query": "flash collect alipay",
+    "page": "https://zprintpro.com/en/payment-methods/",
+    "imp": 67,
+    "clk": 0,
+    "pos": 7.81
+   },
+   {
+    "query": "ラベル 印刷 小ロット",
+    "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+    "imp": 60,
+    "clk": 0,
+    "pos": 7.8
+   },
+   {
+    "query": "zprint",
+    "page": "https://zprintpro.com/en/",
+    "imp": 47,
+    "clk": 0,
+    "pos": 10.4
+   },
+   {
+    "query": "包裝食品 裡印",
+    "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+    "imp": 46,
+    "clk": 0,
+    "pos": 3.26
+   },
+   {
+    "query": "small batch stickers",
+    "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+    "imp": 45,
+    "clk": 0,
+    "pos": 7.98
+   },
+   {
+    "query": "a2 印刷 即日",
+    "page": "https://zprintpro.com/zh-hk/",
+    "imp": 38,
+    "clk": 0,
+    "pos": 5.34
+   },
+   {
+    "query": "大信封",
+    "page": "https://zprintpro.com/zh-hk/product/large-envelopes/",
+    "imp": 34,
+    "clk": 0,
+    "pos": 5.91
+   },
+   {
+    "query": "small batch sticker printing",
+    "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+    "imp": 32,
+    "clk": 0,
+    "pos": 7.97
+   },
+   {
+    "query": "型抜きステッカー",
+    "page": "https://zprintpro.com/ja/product/die-cut-stickers/",
+    "imp": 28,
+    "clk": 0,
+    "pos": 9.11
+   },
+   {
+    "query": "月曆大小",
+    "page": "https://zprintpro.com/zh-hk/blog/calendar-sizes-print-reference/",
+    "imp": 27,
+    "clk": 0,
+    "pos": 5.26
+   },
+   {
+    "query": "利是封2027",
+    "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+    "imp": 24,
+    "clk": 0,
+    "pos": 8.58
+   },
+   {
+    "query": "食品パッケージ 製作",
+    "page": "https://zprintpro.com/ja/product/food-boxes/",
+    "imp": 23,
+    "clk": 0,
+    "pos": 5.3
+   },
+   {
+    "query": "2027利是封",
+    "page": "https://zprintpro.com/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+    "imp": 23,
+    "clk": 0,
+    "pos": 7.13
+   },
+   {
+    "query": "戶外可移貼紙",
+    "page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+    "imp": 23,
+    "clk": 0,
+    "pos": 9.52
+   },
+   {
+    "query": "即日印刷",
+    "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+    "imp": 23,
+    "clk": 0,
+    "pos": 10.48
+   }
+  ],
+  "previous_round_comparison": {
+   "G1": {
+    "queries": 3,
+    "clicks": 4,
+    "imps": 294,
+    "zero_click": 0
+   },
+   "G2": {
+    "queries": -3,
+    "clicks": -1,
+    "imps": -126,
+    "zero_click": -2
+   },
+   "G3": {
+    "queries": -1,
+    "clicks": 0,
+    "imps": 93,
+    "zero_click": -1
+   },
+   "G4": {
+    "queries": -6,
+    "clicks": 0,
+    "imps": -124,
+    "zero_click": -6
+   }
+  },
+  "comparison_note": "window shifted (actual end 12-16 -> 12-18) — delta is window-shift contaminated"
+ },
+ "task_selection": {
+  "queue_file": ".hermes/logs/strategy-task-queue.json",
+  "queue_generated_at": "2026-12-14T20:42:06+08:00",
+  "total_tasks": 76,
+  "status_ready_total": 5,
+  "ready_daily_owned": [
+   "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
+   "FIX-20261125-G1-DIRECT-ANSWER-BLOCKS",
+   "FIX-20261126-DOUJIN-SEMANTIC-FIX"
+  ],
+  "tasks_with_approval_gate_satisfied_true": 0,
+  "tasks_with_approval_gate_satisfied_field": 0,
+  "eligible": [],
+  "verdict": "NO_ELIGIBLE_TASK — literal gate status=READY + owner_lane=ZP-daily-content + approval_gate_satisfied=true + complete write_scope has 0 matches",
+  "note": "queue left untouched; narrative approval text was not promoted to a boolean by the lane"
+ },
+ "truth_blockers": {
+  "en_small_batch": "OPEN per K3 2026-12-20 review §0/§4 B1: online still 10 sheets x1 / 10 pcs x10 / HK$38 x3 / HK$89 x1; products.ts ST-004 basePrice 38 (HK$) vs basePrice_en 0.45 (US$) — per sheet vs per pc vs currency needs K3 truth",
+  "zh_food_boxes": "FAQ 1h vs 2h proofing; 3-5 working days vs quote-confirmed; free die vs quote-confirmed — still OPEN",
+  "zh_transparent_removable": "transparent 5-7 vs 3-5 vs quote; removable meta 100 vs 10 start — still OPEN"
+ },
+ "change": {
+  "src_changed": false,
+  "title_h1_meta_changed": false,
+  "blog_changed": false,
+  "new_experiment": false,
+  "learning_candidate_written": false,
+  "queue_changed": false
+ },
+ "deploy": {
+  "commit": "PENDING",
+  "push": "PENDING",
+  "cf_pages": "N/A (docs/evidence only)",
+  "online_probe": "N/A (no new customer-visible change)"
+ },
+ "gates": {
+  "tsc": "NOT_RUN (zero src diff)",
+  "encoding": "written UTF-8/LF; JSON parsed",
+  "brand": "NOT_RUN (zero src diff)"
+ },
+ "blog_support": {
+  "cards_added": 0,
+  "reason": "no new first-hand evidence of a transaction-page-cannot-carry procurement gap; P0 gaps are on-page truth conflicts"
+ },
+ "ledger": {
+  "file": ".hermes/logs/flywheel-learning-ledger.json",
+  "updated_at": "2026-12-20T23:48:17+08:00",
+  "fields": [
+   "data_supply.status",
+   "data_supply.latest_api",
+   "data_supply.query_page_join",
+   "data_supply.note_1220",
+   "data_supply.updated_at",
+   "updated_at",
+   "update_log+round-2026-12-20"
+  ],
+  "verdict_changes": "none (no production_deploy / new online_verify this round)"
+ },
+ "boundaries": [
+  "zero src/ writes; zero title/H1/meta; zero blog writes; zero new experiment; zero learning candidate",
+  "queue status/owner/write_scope not modified",
+  "no push/CF deploy run in this session (local docs/evidence commit only; push pending host)",
+  "xlsx still 2026-12-06 (345.4h, 72h gate BREACHED) — not a 12-20 reading"
+ ]
+}

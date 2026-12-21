@@ -1476,9 +1476,9 @@
   "next_check": "first export with data day >= 2026-11-14 (C1) or >= 2026-11-16 (C2); 2026-11-21 share check; 2026-12-04 28d business read"
  },
  "data_supply": {
-  "status": "STALE_2026_12_06_EXPORT_268H_GATE_BREACHED",
+  "status": "API_OK_2026_12_20__XLSX_STALE_345H_GATE_BREACHED",
   "latest_xlsx": "2026-12-06（24h/7d/28d × 三站汇总 + 香港/美国/日本 关键词/网页 = 21 份；window 24h 12-05..12-06、7d 11-28..12-04、28d 11-07..12-04）",
-  "latest_api": "2026-12-18 bundle OK (property 552/40,164; page 559/44,838; query×page 3,096 rows/83 clicks/22,995 imps; requested 11-20..12-17, actual end 2026-12-16)",
+  "latest_api": "2026-12-20 bundle OK (property 566/40,665/1.3919%/20.6319; page 573/45,444/1.2609%/21.435; query×page 3,112 rows/89 clicks/23,275 imps/32.2187; requested 11-22..12-19, actual end 2026-12-18)",
   "detector_latest": "2026-11-03（123.7% 官方值）",
   "index_json": "lastBuild 2026-11-05 / latestFreshData 2026-11-03（未收录 11-07 批，A47）",
   "root_cause": "Clash/mihomo 代理 127.0.0.1:7892 宕机 + 直连被墙（000）→ API 拉取不可用",
@@ -1495,16 +1495,17 @@
    "EXP-STICKER-THIRD-WINDOW",
    "GEO S1 复测（11-10）"
   ],
-  "updated_at": "2026-12-19T19:18:30+08:00",
+  "updated_at": "2026-12-20T23:48:17+08:00",
   "note_1119": "11-19 三窗导出到位（28d 数据日 11-16）；3mo 缺第 8 批（连续）；54 词差分+四窗复算双方法一致（reconciliation_all_match=true）为当前测量 SSoT：.hermes/logs/gsc-2026-11-19-money-keyword-delta.json + gsc-2026-11-19-four-window-analysis.json。counters 区保持 11-10 口径不动（避免跨词集口径漂移），11-19 快照以上述 JSON 为准。",
-  "query_page_join": "PRESENT_2026_12_18 (window 2026-11-20..2026-12-16; sha256 a8cffba6...fbe8d7e61; 3,096 rows; COVERAGE_NOT_COMPARABLE)",
+  "query_page_join": "PRESENT_2026_12_20 (window 2026-11-22..2026-12-18; sha256 786018fb...d6ae558c; 3,112 rows; COVERAGE_NOT_COMPARABLE)",
   "note_1206": "新供给已对账：图表行 vs 国家/设备 3/3 窗点击与展示一致；7d 文件 = 28d 图表末 7 行。query×page 联合档仍未提供，主 URL 份额/301/canonical 决策继续不成立。",
   "note_1211": "12-11 weekly: 28d 判決窗首次可讀（data day 12-04，11-08 批 96.4% 變更後）。同日 22 個帶錢詞 17 個位次後退 = 站級移動，不歸因單頁。query×page 已存在但窗與 Excel 差 5 天。12-07..12-11 無新導出。",
   "note_1215": "Same-day 12-15 API bundle OK; xlsx still 2026-12-06 (220h, 72h gate BREACHED). property/page/query×page are different sets; never compute coverage. k3 12-15 B1 'en 100 pcs' is the legitimate 100-piece price FAQ, not a MOQ residual.",
   "note_1216": "same-day API bundle OK; xlsx still 2026-12-06 (243.9h, 72h gate BREACHED); property/page/query×page are different sets, no coverage %. 12-16 food-boxes zh direct-answer block committed locally (7733cfa4), push/CF/online verify pending.",
   "note_1217": "12-17 same-day API bundle OK; xlsx still 2026-12-06 (268.4h, 72h gate BREACHED); bands boundary fix (disjoint G1..G4, kept 322). 12-17 removable-stickers zh-hk direct-answer block committed locally a81057a2, push/CF/online verify pending. k3 12-17 independently confirmed 12-16 food-boxes block live; food-boxes experiment updated to DEPLOYED.",
   "note_1218": "12-18 weekly: same-day API bundle OK; xlsx still 2026-12-06 (~293h, 72h gate BREACHED). 7d vs 7d: 155/11,302/1.3714%/19.621 vs 151/10,315/1.4639%/19.4249 (clicks +4, imp +9.6%, CTR -0.09pp, wpos +0.20 worse). query×page 3,096/83/22,995; bands G1 52/37/1506/42 zero, G2 40/1/1277/39. Retest gate 12-18: 0 SCALE, 15 HOLD, 1 FIX (poster), 0 STOP. Live AEO 4 pages PARTIAL: truth conflicts persist (en SB HK$ ladder/10 sheets; zh food-boxes 1h vs 2h; transparent 5-7 vs 3-5; removable meta 100 張起 vs 10 張起). GEO 12/12 NO_COMPARABLE_BASELINE.",
-  "note_1219": "12-19 daily: today's GSC API fetch attempted 3x failed (ssl.SSLEOFError / proxy 7892 down, direct blocked); docs/assets/2026-12-19 gsc-query-page-manifest.json = BLOCKED_DATA_SUPPLY(NETWORK_FETCH_FAILED), gsc-bundle-manifest.json = BLOCKED_DATA_SUPPLY (label NO_KEY_OR_AUTH_CONFIG but tail shows SSL EOF; no credential change). No 12-19 fresh GSC; latest available remains 2026-12-18 bundle (property 552/40164, page 559/44838, query×page 3096/83/22995). Read-only independent recount 12-19: method A==method B for all three dimensions. Layers recomputed from 12-18 bundle (not a 12-19 reading): G1 52/37/1506/42, G2 40/1/1277/39, G3 79/1/2986/78, G4 156/3/5781/154; kept 327; disjoint bands sum 327. xlsx 12-06 316.9h, 72h gate BREACHED. Content: NO_OP; no eligible queue task (0/5 READY have approval_gate_satisfied boolean); weekly P0 en small-batch truth conflict (HK$ sheet ladder + 10 sheets MOQ + 10 pcs) remains for K3 confirmation; no src write, no new experiment, no learning candidate."
+  "note_1219": "12-19 daily: today's GSC API fetch attempted 3x failed (ssl.SSLEOFError / proxy 7892 down, direct blocked); docs/assets/2026-12-19 gsc-query-page-manifest.json = BLOCKED_DATA_SUPPLY(NETWORK_FETCH_FAILED), gsc-bundle-manifest.json = BLOCKED_DATA_SUPPLY (label NO_KEY_OR_AUTH_CONFIG but tail shows SSL EOF; no credential change). No 12-19 fresh GSC; latest available remains 2026-12-18 bundle (property 552/40164, page 559/44838, query×page 3096/83/22995). Read-only independent recount 12-19: method A==method B for all three dimensions. Layers recomputed from 12-18 bundle (not a 12-19 reading): G1 52/37/1506/42, G2 40/1/1277/39, G3 79/1/2986/78, G4 156/3/5781/154; kept 327; disjoint bands sum 327. xlsx 12-06 316.9h, 72h gate BREACHED. Content: NO_OP; no eligible queue task (0/5 READY have approval_gate_satisfied boolean); weekly P0 en small-batch truth conflict (HK$ sheet ladder + 10 sheets MOQ + 10 pcs) remains for K3 confirmation; no src write, no new experiment, no learning candidate.",
+  "note_1220": "12-20 daily: today's 3D GSC bundle fetched at 23:47:24 +08 -> status OK (requested 2026-11-22..2026-12-19, actual data end 2026-12-18). property 27 rows 566/40,665/1.3919%/20.6319; page 603 rows 573/45,444/1.2609%/21.435; query×page 3,112 rows 89/23,275/0.3824%/32.2187. Morning query×page manifest (09:41:26 OK, sha 786018fb...) still matches the CSV after bundle re-fetch. xlsx still 2026-12-06 (345.4h, 72h gate BREACHED; chart-sheet recount = stored 12-19 values, 3 windows + 3 markets all equal). property 24h (12-18) 10/1,782/0.5612%/25.2100; 7d (12-12..12-18) 154/11,272/1.3662%/19.9203. Bands from fresh CSV: G1 55/41/1,800/42 zero, G2 37/0/1,151/37, G3 78/1/3,079/77, G4 150/3/5,657/148; kept 320; disjoint sumcheck 320. NO_OP: strategy queue has 0 tasks with approval_gate_satisfied=true; en small-batch three-caliber truth still OPEN (K3 12-20 review). No src change, no new experiment, no learning candidate."
  },
  "scheduler_truth": {
   "checked_at": "2026-11-10 01:29",
@@ -1584,7 +1585,7 @@
   "2026-11-24": "W4 GEO 探针第 4 轮（固定问题集，11-10/17/24 节奏）；nengajo 3 TBC 补拍；月曆/利是封缺口已审计待 K3（§3.5）",
   "2026-11-25": "alignment pack 交付 + nightly: small-batch 5 条已批残留批(价格值待 K3) + 貼紙第八窗 plateau 判定 HOLD; 11-26=doujin 语义类补扫; 11-27=weekly 14d 窗 + guard 9 文件解释; 12-01=数据盘点日(非算法终审)"
  },
- "updated_at": "2026-12-19T20:46:51+08:00",
+ "updated_at": "2026-12-20T23:48:17+08:00",
  "update_log": [
   {
    "at": "2026-12-11T19:45:00+08:00",
@@ -2071,6 +2072,13 @@
    "action": "update",
    "id": "EXP-1212-DESIGN-FILE-ZH",
    "summary": "D7 due 12-19: technical online check PASS (HTTP 200, 6 JSON-LD blocks, FAQPage 5, new meta/assets live). GSC D7 read BLOCKED_DATA_SUPPLY after same-day query-page fetch failed; old data not used as today reading. No second variable; verdict remains MEASURE."
+  },
+  {
+   "at": "2026-12-20T23:48:17+08:00",
+   "by": "ZP-daily-content (DSH schedule 2026-12-20 18:17; delivered 23:43:10; start 23:46:47 after watchdog lock released)",
+   "action": "note",
+   "id": "round-2026-12-20",
+   "summary": "12-20 daily NO_OP (legal, evidence complete). First start 23:43:41 blocked by ZP-cron-watchdog lock (preflight_exit=10; AUTO-FILL blocked report + preflight bus row). Watchdog finished 23:46:43; retry start 23:46:47 OK (lock acquired). GSC 3D bundle fetched this round 23:47:24 OK: window 2026-11-22..2026-12-19, actual end 2026-12-18; property 566/40,665, page 573/45,444, query×page 3,112/89/23,275; method A==B all three dimensions. xlsx unchanged 2026-12-06 (345.4h, gate BREACHED; recount equal). Fresh layers G1 55 / G2 37 / G3 78 / G4 150, kept 320 (sumcheck 320). No eligible task: 0 tasks with approval_gate_satisfied=true; P0 en small-batch three-caliber truth unresolved. No src change, no production_deploy, no online_verify, no learning candidate."
   }
  ],
  "retest_gate_2026_11_20": {
