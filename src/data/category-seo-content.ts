@@ -802,6 +802,11 @@ const booksContent: Record<string, CategoryLocaleContent> = {
         '文件準備是書籍印刷的關鍵。請確保所有文字已轉曲線或嵌入字體，圖片解析度 ≥300dpi，預留 3mm 出血位，裝訂邊留出 ≥5mm 安全距離。如果不確定，我們的印前團隊會免費檢查並提供修改建議。',
         '香港有不少「印書 香港」「畫冊 少量」「企業年報 印刷」需求來自中小企、協會與自費作者；若預算有限可先數碼短印驗證內容與裝訂手感，再視反應決定是否轉柯式大批，並同步規劃書脊厚度與封面工藝。',
       ],
+      links: [
+        { label: '書刊印刷選購完全指南：裝訂方式、紙張、封面工藝', href: '/zh-hk/blog/book-buying-guide/' },
+        { label: '騎馬釘小冊子印刷指南', href: '/zh-hk/blog/saddle-stitch-booklet-printing-guide/' },
+        { label: '學校印刷・證書', href: '/zh-hk/category/educational/' },
+      ],
     },
     faq: [
       { q: '書籍印刷最低多少本起？', a: '10 本起訂（數碼印刷）。100 本以上柯式印刷更經濟，色彩更準確。' },

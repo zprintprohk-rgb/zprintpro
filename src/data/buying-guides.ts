@@ -728,7 +728,7 @@ export const buyingGuides: BuyingGuide[] = [
     relatedProducts: ['saddle-stitch-books', 'perfect-bound-books', 'hardcover-books', 'catalogs', 'annual-reports'],
     content: {
       'zh-hk': `<p>書籍印刷是文化傳承的重要載體。無論是公司年報、品牌手冊、教輔材料還是個人出版，選擇合適的裝訂方式、紙張材質和印刷工藝都是關鍵。本文從裝訂方式、紙張選擇、封面工藝、印量價格、設計要點、印刷廠選擇 6 個維度為您系統拆解香港書籍印刷選購全攻略。</p>
-<div class="bg-amber-50 rounded-lg p-4 my-4"><p><strong>書刊印刷幾錢？</strong>騎馬釘小冊子 HK$6-32/本，膠裝書 HK$16-80/本，全部 10 本起印；印量愈大單價愈低，以 WhatsApp 30 秒報價為準。</p></div>
+<div class="bg-amber-50 rounded-lg p-4 my-4"><p><strong>書刊印刷幾錢？</strong>騎馬釘小冊子 HK$6-32/本，膠裝書 HK$16-80/本，全部 10 本起印；印量愈大單價愈低，以 WhatsApp 30 秒報價為準。完整裝訂規格、起訂量同即時報價，見 <a href="/zh-hk/category/books/">書刊印刷類目頁</a>。</p></div>
 <div class="bg-amber-50 rounded-lg p-4 my-4"><p><strong>騎馬釘定膠裝？</strong>8-64 頁薄本用騎馬釘最抵，64 頁以上用膠裝書脊更平整；預算充足可揀精裝。</p></div>
 <div class="bg-amber-50 rounded-lg p-4 my-4"><p><strong>最少訂幾多本？</strong>書刊數碼印刷 10 本起、200 本內都得；批量印刷 300 本起，500/1000/5000 本享批量折扣；30 秒 AI 即時報價，DHL 全球 2-4 天。</p></div>
 <p>想知邊種裝訂同紙張最啱您嘅書刊？立即 <a href="https://wa.me/8619880851334" target="_blank">WhatsApp 聯絡智印港</a>，30 秒 AI 即時報價！</p>
