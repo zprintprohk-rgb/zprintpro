@@ -10,10 +10,10 @@
 | 项 | 结果 |
 |---|---|
 | Commit | `1f75458`（fix(hubs): P2-1b zh poster-family single-main-receiver + hub price ladder + comparison truth；6 文件 +126/−18） |
-| Push | ✅ `546f8ef..a8d253c`（2026-12-22 13:11:18Z，`scripts/safe-push.mjs`）main → main；追補 `6d0c169`（貼紙 hub 價格階梯）待 10min 窗口推 |
+| Push | ✅ `546f8ef..a8d253c`（13:11:18Z）+ `a8d253c..690946f`（13:21:44Z：`6d0c169` 貼紙階梯、`4dacb37` 指紋輪換、`690946f` P2-4 決策檔）main → main；`031e73d`（posters 對比表）+ docs 待下一 10min 窗口 |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit` exit 0 |
 | 门童 | pre-commit 0 red（🔴0 / 🟠 shadow / 🟡 shadow）；blog-data-integrity 3 JSON PASS；title-v5 HARD=0（既有 WARN 4） |
-| 线上 | ✅ CF Pages `a8d253c` success（13:14:21Z）；探針 **5/6 PASS**（posters/flyers ladder、stickers comparison、retail blog、anchor 全 PASS；貼紙 ladder 屬追補 `6d0c169` 未推 → 預期未在場），待追補 push+CF 後復跑應 6/6 |
+| 线上 | ✅ CF Pages `690946f` success（13:25:26Z）；貼紙 hub 價格階梯上線；P2-1b 探針 **5/6**（唯一 FAIL = 本輪新加 posters 對比表真值斷言 `031e73d` 未部署，非功能回歸；舊 5 項含 stickers ladder 已 PASS） |
 
 **数据来源**:
 - `.hermes/logs/commercial-truth-decisions-2026-11-13.json` — **CT-D1**（posters：DELETE unsourced statistics and weathering-life guarantees）· **CT-D2**（stickers_and_flyers：competitor/unverified claims 复核；flyer_turnaround CONDITIONAL）
@@ -102,3 +102,9 @@ blog-posts.ts 的 zh-hk excerpt 同步改為新口徑（en/ja excerpt 未動，�
 - 本地：`tsc --noEmit` exit 0；pre-commit 門童 0 red；blog-data JSON 嚴格校驗 3/3 PASS；encoding/繁體 PASS。
 - 線上：`a8d253c` CF success（13:14:21Z）；`verify-p21b-hubs-online-20261222.py` **5/6 PASS**（唯一 FAIL = 貼紙 hub 價格階梯，屬追補 commit `6d0c169` 尚未推送；探針誤報的「50 張起」已 scoped 為「首批 50 張起」——頁面其餘 50 張起屬相關產品卡婚宴枱卡，與本博文無關）。追補 push + CF 後復跑目標 **6/6 PASS**。
 - 追補 `6d0c169`：HubPriceLadder 新增 `stickers: waterproof-stickers`（與線上 PDP 同價表同配置）；本地 tsc exit 0；pre-commit 門童 0 red。
+
+
+### 4.1 後續（13:25Z 驗證後）
+
+- `690946f` CF success（13:25:26Z）；`verify-p21b`：stickers ladder / flyers ladder / stickers comparison / retail blog / anchor 全 PASS；posters ladder 的 HK$160/HK$5.61/HK$1,450 等 PASS，唯本輪新增「posters 對比表」斷言因 `031e73d` 未推而 3 項 FAIL。
+- P2-5 頁腳探針同步 **3/3 PASS**（zh-hk / en / ja 均含 `ZP-OC-2612`、`ZP-OC-2610` 0 命中）。

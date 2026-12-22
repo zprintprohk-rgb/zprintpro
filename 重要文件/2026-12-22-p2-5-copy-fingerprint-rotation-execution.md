@@ -7,7 +7,7 @@
 | 項 | 結果 |
 |---|---|
 | Commit | `4dacb37`（chore(anti-scrape): ZP-OC-2610 → ZP-OC-2612） |
-| Push | 待 10min 窗口由 `scripts/safe-push.mjs` 推送 |
+| Push | ✅ `a8d253c..690946f`（13:21:44Z，`scripts/safe-push.mjs`） |
 | 現狀 | 線上頁腳原創檔號仍為 `ZP-OC-2610`（10 月檔）→ 本批輪換至 `ZP-OC-2612`（2026-12-22 發出） |
 | monthly-matrix 接入 | **未改共享 prompt**（原「接入建議（待 K3 拍板）」口徑 + AGENTS §0.38-1 仍列待拍板；本批只補跑 overdue 輪換，接入方式待 K3 一句拍板） |
 
@@ -26,4 +26,4 @@
 ## 3. 未決 / 待 K3
 
 - monthly-matrix 車道接入方式（在 `.hermes/cron-prompts/harness-weekly-monthly-review-20261120.md` 每月首週五段加 `rotate-copy-fingerprint.mjs --apply` 步驟）為原「待拍板」項；本批未動共享 prompt。若 K3 拍板，建議下一步：monthly 首週五 lane 先 dry-run 檢查，非當月則記為待 daily/host 執行的 1 卡（不讓 weekly lane 自改 src）。
-- 輪換後需等 CF 構建並跑頁腳探針（三 locale 頁腳含 `ZP-OC-2612`，`ZP-OC-2610` 0 命中）。
+- 線上驗證：CF Pages `690946f` success（13:25:26Z）；三語頁腳探針 **3/3 PASS**（zh-hk / en / ja 各含 `ZP-OC-2612` 1 處、`ZP-OC-2610` 0 命中；`.hermes/tmp/verify-p25-fingerprint-online.py`）。
