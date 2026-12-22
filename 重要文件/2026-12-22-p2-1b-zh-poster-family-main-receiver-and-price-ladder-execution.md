@@ -26,7 +26,7 @@
 
 ## 2. 改了什么
 
-### 2.1 ② 三 hub 價格階梯模組（本轮落地 海報／傳單；貼紙待價表清洗）
+### 2.1 ② 三 hub 價格階梯模組（海報／貼紙／傳單）
 
 新增 `src/app/[locale]/category/[slug]/v9/HubPriceLadder.tsx`，并在 `CategoryPageV9.tsx` 的 FAQ 之前以 `locale === 'zh-hk'` 門控掛載（不影響 en/ja；不影響其他品類）：
 
@@ -34,7 +34,7 @@
 - 海報 hub：`a2-posters`（A2 · 銅版紙 · 157g · 單面）+ `a1-posters`（A1 · PP/環保海報 Yupo · 單面 · 噴繪成品）；
 - 傳單 hub：`a5-flyers`（A5 210×148mm 157g 啞粉紙 雙面彩色）；
 - 每行顯示「數量 / 總價（HK$）/ 平均每件（總價 ÷ 數量）」；底部註明「最終價格、交期及急件安排以即時報價確認為準」，且列明其他尺寸/材質按各 SKU 規格即時報價；
-- **未加貼紙 hub**：`PRICE_TABLE_MAP` 的 sticker 條目為 ERP 長配置名（如 105×148 數碼標籤），與 hub 主打的 HK$0.22 起/張展示口徑屬不同規格/單位（CT-D2 sheet_vs_piece_units），且 10→5000 檔位單價非單調（10:71 / 50:73 / 100:71），直接展示會造成新矛盾 → 列入下一批「貼紙價表清洗」前置條件，不在本批硬推。
+- **貼紙 hub（後續補齊）**：`waterproof-stickers` config 0（105×148 數碼標籤 · HP Indigo 6K），與線上 PDP `/zh-hk/product/waterproof-stickers/`「Price Ladder」同一價表、同一配置口徑（10 張 HK$7.10/張 → 1,000 張 HK$0.42/張，整批 HK$419）；階梯下方註明「上表為指定配置（105×148 數碼標籤）之參考階梯價；其他尺寸／材質／異形按各 SKU 即時報價」。不與其他尺寸價格混算（CT-D2 sheet_vs_piece_units）。
 - **未加 a4-flyers**：其 tiers 在 300 張=HK$712 > 500 張=HK$522（非單調），屬價表數據疑點，跳過不展示（已記錄待查）。
 
 ### 2.2 ① 海報族「單一主承接」：錨文本歸一（不改 canonical）
@@ -80,7 +80,6 @@ blog-posts.ts 的 zh-hk excerpt 同步改為新口徑（en/ja excerpt 未動，�
 
 ## 3. 未做/下列批
 
-- **貼紙 hub 價格階梯**：待 `price-tables/stickers.json` 清洗（ERP 配置名 + 非單調單價）後再上；不硬推以免與 HK$0.22 起/張 口徑打架。
 - **a4-flyers 階梯**：`300 張 HK$712 > 500 張 HK$522` 數據疑點，待查；本批只展示 a5。
 - **en/ja 對應頁**：P2-1 範圍為 zh-hk；en/ja 留待後續 locale 批次。
 - 其他 P2 項：P2-4 GEO 引用監控、P2-5 指紋輪換接入 monthly-matrix、P1-5 ja 12-27 復測門。

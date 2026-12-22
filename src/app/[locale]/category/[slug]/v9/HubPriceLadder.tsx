@@ -15,11 +15,13 @@ interface LadderSku {
 
 const HUB_LADDERS: Record<string, LadderSku[]> = {
   posters: [{ sku: 'a2-posters' }, { sku: 'a1-posters' }],
+  stickers: [{ sku: 'waterproof-stickers' }],
   flyers: [{ sku: 'a5-flyers' }],
 };
 
 const HUB_NOTES: Record<string, string> = {
   posters: '其他尺寸／材質（A1 噴繪、戶外防水 PVC、展架海報、藝術海報、背膠海報）按各 SKU 規格與數量即時報價。',
+  stickers: '其他尺寸、材質（透明／可移／啞銀／燙金等）及異形切割按各 SKU 規格與數量即時報價；上表為指定配置（105×148 數碼標籤）之參考階梯價。',
   flyers: 'A4、其他紙材、摺頁及急件安排按各 SKU 規格與數量即時報價。',
 };
 
