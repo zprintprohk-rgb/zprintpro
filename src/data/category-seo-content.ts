@@ -2791,7 +2791,7 @@ const stickersContent: Record<string, CategoryLocaleContent> = {
     ],
   },
   en: {
-    featuredSnippet: 'Custom stickers from 10 pcs, waterproof matte from US$0.06 each, outdoor vinyl stickers 100 pcs MOQ, removable stickers 100 pcs MOQ, 5-7 day production, DHL global 2-4 days.',
+    featuredSnippet: 'Custom stickers from 10 pcs, waterproof matte from US$0.06 each, outdoor vinyl stickers from 10 pcs, removable stickers from 10 pcs, production timing confirmed at quote, DHL global 2-4 days.',
     lastUpdated: '2026-08-21',
     h2: 'Custom Stickers / Outdoor Stickers / Waterproof Stickers / Removable Stickers — From 10 pcs, 5-7 Day Turnaround',
     coreAdvantages: {
@@ -2850,8 +2850,8 @@ const stickersContent: Record<string, CategoryLocaleContent> = {
       title: 'Technical Specifications',
       items: [
         { label: 'Size Range', value: 'Minimum 10×10mm, maximum 300×400mm. Fully customizable shapes supported.' },
-        { label: 'Minimum Order', value: '50 pcs (digital printing). 1,000+ recommended for offset (more economical).' },
-        { label: 'Turnaround', value: 'Same-day (digital, 50–500 pcs); Standard 2–3 days (offset); Prototyping same day.' },
+        { label: 'Minimum Order', value: '10 pcs (digital printing). Food-label SKUs from 500 pcs; 1,000+ recommended for offset (more economical).' },
+        { label: 'Turnaround', value: 'Standard 2–3 working days (offset); digital rush timing confirmed at quote against artwork and capacity; proof timing confirmed with order.' },
         { label: 'File Requirements', value: 'AI / PDF / PNG, 300dpi, CMYK, 2mm bleed (for die-cutting).' },
         { label: 'Adhesive Options', value: 'Permanent, removable, 3M heavy-duty, low-temp (for frozen environments).' },
       ],
@@ -2867,7 +2867,7 @@ const stickersContent: Record<string, CategoryLocaleContent> = {
     buyingGuide: {
       title: 'Sticker Buying Guide',
       paragraphs: [
-        'Custom stickers in one sentence: art paper for indoors, waterproof vinyl for outdoors, removable adhesive for temporary promos, and clear stickers for a no-label look. Order from just 50 pieces with same-day digital turnaround — answer "where will it stick, and for how long?" and you will never pick the wrong stock.',
+        'Custom stickers in one sentence: art paper for indoors, waterproof vinyl for outdoors, removable adhesive for temporary promos, and clear stickers for a no-label look. Order from just 10 pieces, with production timing confirmed at quote — answer "where will it stick, and for how long?" and you will never pick the wrong stock.',
         'Art paper stickers are the budget workhorse — vivid color, perfect for packaging seals and giveaway stickers. Waterproof vinyl stickers survive sun, rain, and dishwashers; laminated versions last 2–3 years outdoors. Clear stickers (transparent vinyl or PP) disappear onto glass, bottles, and jars with no white edge — an instant premium feel.',
         'Adhesive matters more than most buyers expect. Removable stickers peel cleanly with zero residue — ideal for promo pricing, limited-time campaigns, and window displays. Permanent adhesive locks in for long-term product labels, while 3M heavy-duty grips rough or curved metal surfaces. The wrong adhesive means peeling corners or stubborn glue marks.',
         'Die-cut shapes are where brands win. Standard circles and rectangles need no die fee; custom die-cut shapes — your mascot, your logo outline — maximize recognition for a one-time die cost. Kiss-cut sheets let customers peel each design individually, perfect for sticker packs and merch.',
@@ -2879,17 +2879,18 @@ const stickersContent: Record<string, CategoryLocaleContent> = {
         { label: 'Product Label Printing Guide', href: '/en/blog/product-label-printing-guide/' },
         { label: 'Custom Paper Bags', href: '/en/category/paper-bags/' },
         { label: 'Custom Packaging', href: '/en/category/packaging/' },
+        { label: 'Waterproof Sticker Materials Guide (PVC vs synthetic paper)', href: '/en/guide/sticker-materials/' },
       ],
     },
     faq: [
-      { q: 'What is the minimum order for stickers?', a: '50 pcs (digital printing). 1,000+ pcs recommended for offset printing.' },
+      { q: 'What is the minimum order for stickers?', a: '10 pcs (digital printing). Food-label SKUs from 500 pcs; 1,000+ pcs recommended for offset printing.' },
       { q: 'What shapes can stickers be printed in?', a: 'Any shape. Standard shapes are free; custom shapes require die creation (first-time charged at cost).' },
       { q: 'Are waterproof stickers really waterproof?', a: 'PVC waterproof stickers are fully waterproof and can withstand soaking and outdoor rain. Art paper stickers are not waterproof.' },
       { q: 'Can each sticker have different content?', a: 'Yes. Variable data printing allows different serial numbers, barcodes, QR codes, or names per sticker.' },
       { q: 'Will sticker adhesive leave residue?', a: 'Removable adhesive leaves no residue. Permanent adhesive may leave minimal residue after long-term adhesion — removable with alcohol.' },
       { q: 'How long do outdoor stickers last?', a: 'Laminated PVC stickers last 2–3 years outdoors without fading. Non-laminated lasts approximately 6–12 months.' },
       { q: 'What is the effect of transparent stickers?', a: 'Transparent PVC stickers have a fully clear background — only the design and text are visible. Ideal for glass bottles and clear packaging.' },
-      { q: 'What is the fastest turnaround for stickers?', a: 'Same-day digital printing (50–500 pcs). Standard offset: 2–3 days.' },
+      { q: 'What is the fastest turnaround for stickers?', a: 'Digital rush availability and timing are confirmed at quote against artwork and capacity; standard offset 2–3 working days.' },
       { q: 'Do you deliver worldwide?', a: 'Yes. We deliver worldwide via DHL Express / FedEx in 2-4 business days. Bulk orders can be arranged for warehouse or office delivery.' },
       { q: 'Can I get a quote before uploading my design file?', a: 'Yes. Submit sticker size, material, quantity, and shape for a quote first. After confirmation, upload your AI / PDF / PNG file. Our prepress team will check resolution and color mode.' },
     ],
