@@ -18,7 +18,7 @@
 - `.hermes/logs/commercial-truth-decisions-2026-11-13.json` — **CT-D1**（posters `orders_satisfaction_weathering`: DELETE unsourced statistics and weathering-life guarantees）+ **CT-D2**（stickers_and_flyers `statistics`: DELETE unsourced orders, average delivery, satisfaction, customer ratios）（2026-12-22 读数）
 - `docs/assets/2026-12-20/zh-hk-money-keyword-page-map.csv`（2026-12-20）— 海報印刷 508 imps 主承接 a2-posters 127@33.5 / category/posters 83@52.46；印海報 416；貼紙印刷 316 主承接 category/stickers 121@46.18；宣傳單張印刷 287 主承接 category/flyers 157@34.67
 - `.hermes/tmp/p21b-*.html`（12-22 线上快照）— 三 hub 页可见无源统计
-- 校准状态：**已校准**（源码 commit d1f45c30 + bf941b3c；线上探针 3/3 PASS，12-22）
+- 校准状态：**已校准**（源码 commit d1f45c30 + bf941b3c；follow-up 2 = e9384fa；线上探针 3/3 PASS（扩展版，2026-12-22 13:03Z 复跑））
 
 ---
 
@@ -83,8 +83,8 @@ F: 盘故障后从远端 `3d57624d` 重新拉取工作克隆，重放 6 条既�
 
 - 批 1 本地：`npx tsc --noEmit` exit 0；pre-commit 门童 0 red；编码/繁体通过。
 - 批 1 线上：**已上线** — CF 构建完成后 live probe 复跑 **3/3 PASS**（`.hermes/tmp/verify-p21-hubs-online-20261222.py`：posters / stickers / flyers 三页旧无源统计 `4820`、`平均出貨 2.3 天`、`95%+`、`防 UV 2-3 年` 全 0 命中；新 stat `AI 即時報價，免註冊` / `ISO 12647 色彩管理，專色可選` / `免費數碼打稿（時效以報價確認）` 在场）。
-- 批 1.5（`e9384fa`）本地：`node node_modules/typescript/bin/tsc --noEmit` exit 0；pre-commit 门童 0 red（🔴0 / 🟠57 shadow / 🟡154 shadow）；门童 #24 MOQ PASS（新漂移 0）；编码/繁体通过。**待 push + CF 构建后复跑扩展探针**。
-- 验收状态：**✅ 已验收**（P2-1 第一批；下一批见 §5）。
+- 批 1.5（`e9384fa`，随 `546f8ef` 推送）：本地 `tsc --noEmit` exit 0；pre-commit 门童 0 red；门童 #24 MOQ PASS（新漂移 0）；编码/繁体通过。**已上线** — CF Pages `546f8ef` success（2026-12-22 13:02:34Z 完成）；扩展版线上探针 **3/3 PASS**（13:03Z：posters / stickers / flyers 旧无源统计 + 7 条残余耐候/交期声明 全 0 命中，新定性口径在场）。
+- 验收状态：**✅ 已验收**（P2-1 第一批 + follow-up 2；下一批见 P2-1b 记录 / §5）。
 
 ---
 
