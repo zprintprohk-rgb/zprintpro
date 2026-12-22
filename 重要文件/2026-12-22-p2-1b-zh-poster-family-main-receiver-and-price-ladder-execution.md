@@ -10,10 +10,10 @@
 | 项 | 结果 |
 |---|---|
 | Commit | `1f75458`（fix(hubs): P2-1b zh poster-family single-main-receiver + hub price ladder + comparison truth；6 文件 +126/−18） |
-| Push | 待推（`546f8ef` P2-1 follow-up 2 已推：`3d57624..546f8ef`；本批在 `546f8ef..1f75458`，按 §0.25.11 10min 窗口由 `scripts/safe-push.mjs` 推送） |
+| Push | ✅ `546f8ef..a8d253c`（2026-12-22 13:11:18Z，`scripts/safe-push.mjs`）main → main；追補 `6d0c169`（貼紙 hub 價格階梯）待 10min 窗口推 |
 | 类型检查 | `node node_modules/typescript/bin/tsc --noEmit` exit 0 |
 | 门童 | pre-commit 0 red（🔴0 / 🟠 shadow / 🟡 shadow）；blog-data-integrity 3 JSON PASS；title-v5 HARD=0（既有 WARN 4） |
-| 线上 | 待 CF 构建后跑 `.hermes/tmp/verify-p21b-hubs-online-20261222.py` |
+| 线上 | ✅ CF Pages `a8d253c` success（13:14:21Z）；探針 **5/6 PASS**（posters/flyers ladder、stickers comparison、retail blog、anchor 全 PASS；貼紙 ladder 屬追補 `6d0c169` 未推 → 預期未在場），待追補 push+CF 後復跑應 6/6 |
 
 **数据来源**:
 - `.hermes/logs/commercial-truth-decisions-2026-11-13.json` — **CT-D1**（posters：DELETE unsourced statistics and weathering-life guarantees）· **CT-D2**（stickers_and_flyers：competitor/unverified claims 复核；flyer_turnaround CONDITIONAL）
@@ -90,4 +90,5 @@ blog-posts.ts 的 zh-hk excerpt 同步改為新口徑（en/ja excerpt 未動，�
 ## 4. 驗證狀態
 
 - 本地：`tsc --noEmit` exit 0；pre-commit 門童 0 red；blog-data JSON 嚴格校驗 3/3 PASS；encoding/繁體 PASS。
-- 線上：待 push + CF 構建後跑 P2-1c/P2-1b 探針（見 `.hermes/tmp/verify-p21-hubs-online-20261222.py`、`verify-p21b-hubs-online-20261222.py`）。
+- 線上：`a8d253c` CF success（13:14:21Z）；`verify-p21b-hubs-online-20261222.py` **5/6 PASS**（唯一 FAIL = 貼紙 hub 價格階梯，屬追補 commit `6d0c169` 尚未推送；探針誤報的「50 張起」已 scoped 為「首批 50 張起」——頁面其餘 50 張起屬相關產品卡婚宴枱卡，與本博文無關）。追補 push + CF 後復跑目標 **6/6 PASS**。
+- 追補 `6d0c169`：HubPriceLadder 新增 `stickers: waterproof-stickers`（與線上 PDP 同價表同配置）；本地 tsc exit 0；pre-commit 門童 0 red。
