@@ -2405,7 +2405,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: 'オリジナルカレンダーの価格は？',
       },
       answer: {
-        'zh-hk': '定製年曆 1 本起印，HK$3-8/本；標準 7-10 個工作天（十二版面或燙金可變數據另計）。',
+        'zh-hk': '定製年曆 1 本起印，HK$3-8/本；數碼印刷標準 3-5 個工作天、柯式 5-7 個工作天（11-12 月旺季排期或延長，實際交期以報價確認為準）。',
         en: 'Custom calendars start at HK$3-8 each from 1 piece; standard 7-10 business days, with 12-panel or variable-data foil options.',
         ja: 'オリジナルカレンダーは1冊から、HK$3-8/冊。標準7-10営業日（12面・可変データ箔押しは別途）。',
       },
@@ -2441,7 +2441,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: 'オリジナルカレンダーの納期は？',
       },
       answer: {
-        'zh-hk': '標準 7-10 個工作天；Q4 旺季建議提前 3-4 週落單，急件可加急處理。',
+        'zh-hk': '數碼印刷標準 3-5 個工作天、柯式 5-7 個工作天；Q4 旺季建議提前 3-4 週落單，實際交期以報價確認為準。',
         en: 'Standard 7-10 business days; order 3-4 weeks ahead in the Q4 peak, with rush handling available.',
         ja: '標準7-10営業日。Q4繁忙期は3-4週間前のご注文を推奨、特急対応も可能です。',
       },
