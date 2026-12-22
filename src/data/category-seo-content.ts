@@ -3092,6 +3092,7 @@ const flyersContent: Record<string, CategoryLocaleContent> = {
         { label: '海報印刷（兄弟頁：大幅面張貼展示）', href: '/zh-hk/category/posters/' },
         { label: '摺頁印刷（兄弟頁：多面摺疊傳單）', href: '/zh-hk/product/folded-leaflets/' },
         { label: '貼紙印刷（跨簇：同為派發物料）', href: '/zh-hk/category/stickers/' },
+        { label: '即日印刷・即日急件（18:00 截單）', href: '/zh-hk/services/rush-printing-delivery/' },
       ],
     },
     faq: [
@@ -3392,6 +3393,7 @@ const postersContent: Record<string, CategoryLocaleContent> = {
         { label: '傳單印刷（返回主推頁：派發物料）', href: '/zh-hk/category/flyers/' },
         { label: '摺頁印刷（兄弟頁：多面摺疊傳單）', href: '/zh-hk/product/folded-leaflets/' },
         { label: '包裝盒印刷（跨簇：視覺展示物料）', href: '/zh-hk/category/packaging/' },
+        { label: '即日印刷・即日急件（18:00 截單）', href: '/zh-hk/services/rush-printing-delivery/' },
       ],
     },
     faq: [

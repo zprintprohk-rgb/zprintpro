@@ -40,8 +40,8 @@ type Props = {
 const metaMap: Record<string, { title: string; desc: string; keywords: string }> = {
   'zh-hk': {
     title: '即日印刷・即日急件｜18:00 截單・翌日 12:00 送到 | 智印港',
-    desc: '即日印刷・即日急件服務：每日 18:00 前落單並確認稿件，通宵印刷、順豐翌日中午前送達。急件適用：傳單 100 張起（A4 上限 200／A5 上限 400）・小冊子 10–500 本・摺頁 50–500 份等（附加費）。宣傳單張／貼紙 10 張起印，免費 2 小時打稿。30 秒 AI 報價，WhatsApp 即日回覆。',
-    keywords: '即日印刷,即日急件,急件印刷,特急快印,同日印刷,18:00截單,順豐翌日中午,免費 2 小時打稿,港九新界,免費順豐,宣傳單張,海報,貼紙,紙袋,畫冊,易拉寶,30 秒 AI 報價,WhatsApp 即日回覆,跨境電商,本地零售,品牌活動,演唱會,展覽籌備,深圳實體',
+    desc: '即日印刷・即日急件服務：每日 18:00 前落單並確認稿件，通宵印刷、順豐翌日中午前送達。急件適用：傳單 100 張起（A4 上限 200／A5 上限 400）・小冊子 10–500 本・摺頁 50–500 份等（附加費）。宣傳單張／貼紙 10 張起印，1 小時內免費數碼打稿。30 秒 AI 報價，WhatsApp 即日回覆。',
+    keywords: '即日印刷,即日急件,急件印刷,特急快印,同日印刷,18:00截單,順豐翌日中午,1 小時內免費數碼打稿,港九新界,免費順豐,宣傳單張,海報,貼紙,紙袋,畫冊,易拉寶,30 秒 AI 報價,WhatsApp 即日回覆,跨境電商,本地零售,品牌活動,演唱會,展覽籌備,深圳實體',
   },
   en: {
     title: 'Same-Day & Rush Printing | Order by 6pm, Next-Day 12pm | ZprintPro',
@@ -171,6 +171,21 @@ export default function RushDeliveryPage({ params }: Props) {
 
       {/* S5 Price — 已上 (dad3d69) */}
       <RushPriceTable locale={locale} />
+
+      {/* P1-2 (2026-12-22): zh-hk 即日印刷服務說明 block — 補即日印刷/即日急件/通宵印刷字族深度 + 品類內鏈 */}
+      {locale === 'zh-hk' && (
+        <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12" aria-label="即日印刷服務說明">
+          <div className="max-w-[80ch]">
+            <p className="text-[13px] font-bold tracking-[0.14em] text-[#2873F5] uppercase mb-2">Instant Printing Guide</p>
+            <h2 className="text-[clamp(24px,3vw,36px)] font-extrabold text-[#111827] leading-[1.25] mb-5">即日印刷係點計？即日急件、通宵印刷同截單時間一次講清</h2>
+            <p className="text-[16px] md:text-[17px] text-[#3A4250] leading-[1.9] mb-4">即日印刷（又稱即日急件、通宵印刷）係指當日截單、通宵排產、翌日中午前送到嘅急件服務。每日 <strong>18:00 截單</strong>：喺 18:00 前落單並確認稿件，廠房通宵印刷，順豐翌日中午 12:00 前送到。若係 100 張或以上傳單，而且喺 HKT 11:00 前確認稿件，可安排<strong>即日取</strong>（A4 上限 200 張、A5 上限 400 張）。</p>
+            <h3 className="text-[20px] md:text-[22px] font-bold text-[#1D3465] mb-2.5">即日印刷可印邊啲產品？</h3>
+            <p className="text-[16px] md:text-[17px] text-[#3A4250] leading-[1.9] mb-4">價目表列出嘅常用急件包括：<a href="/zh-hk/category/flyers/" className="text-[#2873F5] underline">傳單印刷</a>（10 張起）、<a href="/zh-hk/category/posters/" className="text-[#2873F5] underline">海報印刷</a>（10 張起）、<a href="/zh-hk/category/stickers/" className="text-[#2873F5] underline">貼紙印刷</a>（10 張起）、<a href="/zh-hk/category/paper-bags/" className="text-[#2873F5] underline">紙袋印刷</a>（10 個起，視乎後工）、<a href="/zh-hk/product/catalog-printing/" className="text-[#2873F5] underline">畫冊印刷</a>（10 本起）同 <a href="/zh-hk/product/roll-up-banners/" className="text-[#2873F5] underline">易拉寶 / 噴繪</a>（1 個起）。包裝盒、信封屬常規 2-5 天交期，唔適用隔夜達服務。</p>
+            <h3 className="text-[20px] md:text-[22px] font-bold text-[#1D3465] mb-2.5">即日印刷價錢點計？</h3>
+            <p className="text-[16px] md:text-[17px] text-[#3A4250] leading-[1.9]">即日急件會按品類、數量同後加工加收急件附加費，實際差價以 WhatsApp 30 秒報價為準。表列價錢係大量檔參考價；起印量愈低，單張成本愈高。想睇完整急件流程、截單時間同常見問題，可以參考 <a href="/zh-hk/blog/rush-printing-hk-guide/" className="text-[#2873F5] underline">即日急件印刷全攻略</a>。</p>
+          </div>
+        </section>
+      )}
 
       {/* S6 FAQ — 新 6 条 verbatim (⛔ 禁「自取點」) */}
       <RushFaq locale={locale} />
