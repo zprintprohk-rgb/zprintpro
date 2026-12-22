@@ -47,6 +47,16 @@
 - 其他順帶同詞替換：`design-file-specs` / `rush-printing-hk-guide` / `folded-leaflet-printing-guide` 內同類 `海報印刷類目` 錨文本（同一替換，全 zh-hk 0 殘留）。
 - **未改**：canonical（`product-seo.ts` a2-posters canonical 維持 `/zh-hk/category/posters/`）、URL、title/H1、其他 locale。
 
+### 2.2b 同族真值：posters hub 材質對比表對齊 SKU 真值（`031e73d`）
+
+對照 `products.ts` truth（CT-D1 `legacy_bulk_prices`：只保留 SKU+規格+數量綁定價）：
+
+| 位置 | 修前 | 修後 |
+|---|---|---|
+| 第 1 行材質 | 銅版紙海報（128g） | 銅版紙海報（157g）（a2-posters 規格為 157g 銅版紙） |
+| 第 2 行 PP 合成紙 | A2 約 HK$12-18/張；1 張起印，10 張起批量優惠 | 合成紙／PP 海報；A2 HK$16 起/張（按稿面規格報價）；1 張起印（按尺寸及材質報價）（對齊 outdoor-posters HK$16-55/張） |
+| 第 3 行 PVC 440g | A2 約 HK$20-35/張 | PVC／PET 戶外海報；A2 HK$16 起/張（視材質及稿面報價） |
+
 ### 2.3 ③ 對比表競品無源數字複核（stickers）
 
 `category-conversion-blocks.ts` stickers zh-hk comparisonTable：
