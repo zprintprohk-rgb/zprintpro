@@ -1619,7 +1619,7 @@ categoryConversionBlocks['posters:zh-hk'] = {
       },
       {
         "title": "印前檢查",
-        "desc": "逐檔案核對解析度、3-5mm 出血同色彩模式，Pantone 匹配 95%+"
+        "desc": "逐檔案核對解析度、3-5mm 出血同色彩模式，Pantone 專色可選（色彩以打稿確認）"
       },
       {
         "title": "落單付款",
