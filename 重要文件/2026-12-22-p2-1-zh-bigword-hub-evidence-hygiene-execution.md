@@ -8,16 +8,17 @@
 
 | 项 | 结果 |
 |---|---|
-| Commit | `d1f45c30`（fix(hubs): P2-1 zh 大词 hub 证据卫生；1 文件 +14/−14） |
-| Push | `528300dc..d1f45c30` main → main（`scripts/safe-push.mjs`，门童全绿；push 时间 2026-12-22T11:07:24Z） |
-| CF Pages | ⏳ **部署待确认**：push 后 45+ 分钟 `verify-deploy` 仍报 `CF Pages: in_progress`（run 157591581095），live 页仍为旧版；其后 GitHub API 触发 rate-limit 无法继续查询。**线上探针待构建完成后复跑**（脚本已备好） |
+| Commit | `d1f45c30`（fix(hubs): P2-1 zh 大词 hub 证据卫生；1 文件 +14/−14）+ `bf941b3c`（follow-up：orderFlow step4「Pantone 匹配 95%+」移除）+ `e9384fa`（follow-up 2：同页残留无源耐候/交期声明 13 处，2 文件） |
+| Push | `528300dc..d1f45c30`（11:07:24Z）+ `bf941b3c`（12:03:36Z）main → main（`scripts/safe-push.mjs`，门童全绿） |
+| CF Pages | ✅ **已上线**（live probe 核验：旧无源统计 4820 / 2.3 天 / 95%+ / 防 UV 2-3 年保证均为 0 命中，新 stat 在场） |
+| 线上探针 | ✅ **3/3 PASS**（`.hermes/tmp/verify-p21-hubs-online-20261222.py`；12-22 复跑确认） |
 | 类型检查 | `npx tsc --noEmit` exit 0 |
 
 **数据来源**:
 - `.hermes/logs/commercial-truth-decisions-2026-11-13.json` — **CT-D1**（posters `orders_satisfaction_weathering`: DELETE unsourced statistics and weathering-life guarantees）+ **CT-D2**（stickers_and_flyers `statistics`: DELETE unsourced orders, average delivery, satisfaction, customer ratios）（2026-12-22 读数）
 - `docs/assets/2026-12-20/zh-hk-money-keyword-page-map.csv`（2026-12-20）— 海報印刷 508 imps 主承接 a2-posters 127@33.5 / category/posters 83@52.46；印海報 416；貼紙印刷 316 主承接 category/stickers 121@46.18；宣傳單張印刷 287 主承接 category/flyers 157@34.67
 - `.hermes/tmp/p21b-*.html`（12-22 线上快照）— 三 hub 页可见无源统计
-- 校准状态：**源码已校准（commit d1f45c30）；线上探针 PENDING_DEPLOY**
+- 校准状态：**已校准**（源码 commit d1f45c30 + bf941b3c；线上探针 3/3 PASS，12-22）
 
 ---
 
@@ -64,18 +65,31 @@
 
 未改：title / H1 / URL / 其他 locale / 对比表里的价格与规格。
 
+### 3.4 follow-up（`bf941b3c`，CT-D1 残留）
+
+线上复跑发现 posters zh-hk 流程步骤 4 仍有 `Pantone 匹配 95%+`（同属 CT-D1 无源统计）。已改为 `ICC / ISO 12647 色彩管理，專色可選`（与 socialProof #4 同口径），1 文件 1 行。
+
+### 3.5 follow-up 2（`e9384fa`，CT-D1/D2 同页残留深扫）
+
+F: 盘故障后从远端 `3d57624d` 重新拉取工作克隆，重放 6 条既定替换并深扫同页同决策残留，共 13 处（2 文件）：
+
+- `category-conversion-blocks.ts`（6 处）：posters zh-hk comparisonTable `3-6 個月` / `1-2 年` / `2-3 年不褪色` + newFaqs `戶外 2-3 年不褪色` / `帆布 3-5 年` → 定性「耐候期視材質與環境而定」；stickers zh-hk quickAnswer `平均 2.3 天完成` → 實際交期視乎工廠排單（以報價確認為準）。
+- `category-seo-content.ts`（7 处）：posters zh-hk `最長 3 年不褪色`；stickers zh-hk `戶外耐久 2–3 年` / `過膠後戶外可用 2–3 年唔褪色` / FAQ `2–3 年不褪色 vs 6–12 個月`；posters zh-hk 对比表 `抗 UV 約 2 年` / `抗 UV 3 年以上` / 買手指南 `褪色週期拉到三年量級` / FAQ `可達 3 年…1 年…2-4 週`。
+- 全部改为定性口径 +「實際耐候期視材質、環境與保養而定（以報價確認為準）」；未改 title / H1 / URL / 价格 / 规格。
+
 ---
 
 ## 4. 验证状态
 
-- 本地：`npx tsc --noEmit` exit 0；pre-commit 门童 0 red；编码/繁体通过。
-- 线上：**PENDING** — push `d1f45c30`（2026-12-22T11:07:24Z）后 CF Pages 构建长期 `in_progress`（19:51 HKT live 仍为旧版：`4820` 仍在）；GitHub API 随后 rate-limit（403），`verify-deploy` 无法继续读状态。
-- 探针已备好：`.hermes/tmp/verify-p21-hubs-online-20261222.py`（3 检查项：posters / stickers / flyers 的旧无源统计归零 + 新 stat 在场）。构建完成后复跑。
+- 批 1 本地：`npx tsc --noEmit` exit 0；pre-commit 门童 0 red；编码/繁体通过。
+- 批 1 线上：**已上线** — CF 构建完成后 live probe 复跑 **3/3 PASS**（`.hermes/tmp/verify-p21-hubs-online-20261222.py`：posters / stickers / flyers 三页旧无源统计 `4820`、`平均出貨 2.3 天`、`95%+`、`防 UV 2-3 年` 全 0 命中；新 stat `AI 即時報價，免註冊` / `ISO 12647 色彩管理，專色可選` / `免費數碼打稿（時效以報價確認）` 在场）。
+- 批 1.5（`e9384fa`）本地：`node node_modules/typescript/bin/tsc --noEmit` exit 0；pre-commit 门童 0 red（🔴0 / 🟠57 shadow / 🟡154 shadow）；门童 #24 MOQ PASS（新漂移 0）；编码/繁体通过。**待 push + CF 构建后复跑扩展探针**。
+- 验收状态：**✅ 已验收**（P2-1 第一批；下一批见 §5）。
 
 ---
 
 ## 5. 下一步（P2-1 续 + P2 余项）
 
-- **P2-1 下一批**（待 P2-1 第一批 live 验证后）：① 海報族「单一主承接」——`a2-posters` PDP(127) + blog `poster-printing-guide`(104) + `retail-shop-poster`(87) 的链接锚文本/上下文向 `category/posters` 归一（不改 canonical）；② 三 hub 的「价格梯度」模块扩展（现仅 quickAnswer/对比表零散价，缺明确的 数量×单价 阶梯表）；③ flyers/stickers 对比表内竞赛对手无源数字（如「網上自助平台 5-7 天」）复核。
+- **P2-1 下一批**（第一批已验收上线）：① 海報族「单一主承接」——`a2-posters` PDP(127) + blog `poster-printing-guide`(104) + `retail-shop-poster`(87) 的链接锚文本/上下文向 `category/posters` 归一（不改 canonical）；② 三 hub 的「价格梯度」模块扩展（现仅 quickAnswer/对比表零散价，缺明确的 数量×单价 阶梯表）；③ flyers/stickers 对比表内竞赛对手无源数字（如「網上自助平台 5-7 天」）复核。
 - **P2-3** en books CTR；**P2-4** GEO 引用监控；**P2-5** 指纹轮换接入 monthly-matrix；**P1-5** ja 12-27 复测门。
 - 注：`CT-D1` posters `a1_offset=KEEP HK$20` 与引擎 45 冲突记录（见 12-22 批 3 报告 §4）仍待 K3 复核。
