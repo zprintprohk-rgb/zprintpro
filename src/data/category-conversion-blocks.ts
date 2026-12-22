@@ -4030,8 +4030,8 @@ categoryConversionBlocks['books:zh-hk'] = {
 categoryConversionBlocks['books:en'] = {
   "category": "books",
   "locale": "en",
-  "title": "Saddle Stitch Booklet Printing from $1.20 | 10 MOQ + Free Proof | ZprintPro",
-  "metaDescription": "Custom saddle stitch booklet printing from $1.20 with a 10-copy MOQ. Saddle stitch booklets, catalog book printing, exercise books, perfect bound & hardcover books. Free proof in 4 hours, DHL 2-4 day USA delivery, free shipping $99+. FSC-certified.",
+  "title": "Custom Book Printing | 10 MOQ from $1.84 | ZprintPro",
+  "metaDescription": "Custom book printing from $1.84/book, 10 MOQ. Saddle stitch, perfect bound, hardcover & spiral, 8-400 pages. Free proof, DHL 2-4 days, free US shipping $99+.",
   "quickAnswers": [
     {
       "q": "How much does booklet printing cost?",

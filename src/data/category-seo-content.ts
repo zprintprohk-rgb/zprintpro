@@ -828,7 +828,7 @@ const booksContent: Record<string, CategoryLocaleContent> = {
     // 2026-08-24 v3.17 B3 批 1 改写: 4 词 cluster (catalog book + china catalog + catalog printing china + bulk catalog) + bulk/wholesale 段
     featuredSnippet: 'Saddle stitch booklets from 10 copies, 8-64 pages (multiples of 4, switch to perfect binding beyond 64), US$1.84-7.36/pc at 500 copies, 30-second instant AI quote, DHL global 2-4 day delivery, no plate fees. Self-cover (cost-effective) vs separate cover 250gsm (+US$0.15-0.30/pc for brand catalogs). Three moats vs Alibaba yellow pages: 10-copy MOQ vs 500+, 30s quote vs 2-day email, DHL 2-4d vs 3-4 week sea freight. Use cases: 8-32 page brand catalogs, 32-48 page magazines, 48-64 page NGO reports, Africa/Middle East/Southeast Asia education ministry bulk orders. Factory-direct bulk wholesale tier 500/1000/5000 pcs 15-30% discount.',
     lastUpdated: '2026-08-24',
-    h2: 'Saddle Stitch Booklet / Catalog Printing / China Catalog Printing / Bulk Catalog Printing / Book Printing — From 50 Copies, Instant Quote, 8-64 Pages',
+    h2: 'Saddle Stitch Booklet / Catalog Printing / China Catalog Printing / Bulk Catalog Printing / Book Printing — From 10 Copies, Instant Quote, 8-64 Pages',
     coreAdvantages: {
       title: 'Why Choose ZprintPro for Books?',
       items: [
@@ -841,9 +841,9 @@ const booksContent: Record<string, CategoryLocaleContent> = {
           ],
         },
         {
-          heading: '2. Small-Batch Friendly: From 1 Copy, Digital On-Demand',
+          heading: '2. Small-Batch Friendly: From 10 Copies, Digital On-Demand',
           points: [
-            '1 copy minimum (digital printing) — ideal for self-publishing, corporate prototyping, and limited art editions.',
+            '10 copies minimum (digital printing) — ideal for self-publishing, corporate prototyping, and limited art editions.',
             '100+ copies benefit from offset printing for better economy and color accuracy.',
             'Variable data printing supported — each book can have unique content (personalized textbooks, custom annual reports).',
           ],
@@ -866,7 +866,7 @@ const booksContent: Record<string, CategoryLocaleContent> = {
         { material: 'Saddle-Stitch', features: 'Economical | Lays flat open | Best for thin books (<64pp)', scenarios: 'Programs | Manuals | Magazines | Thin catalogs' },
         { material: 'Perfect Binding', features: 'Spine is flat | Can lay open | Good for medium thickness', scenarios: 'Annual reports | Product catalogs | Novels | Textbooks' },
         { material: 'Sewn Binding', features: "High durability | Pages won't fall out | Fully lays flat", scenarios: 'Premium art books | Photography collections | Art books | Reference books' },
-        { material: 'Hardcover', features: 'Rigid cover | Premium feel | 10+ year durability', scenarios: 'Limited editions | Commemorative books | Brand catalogs | Collectibles' },
+        { material: 'Hardcover', features: 'Rigid cover | Premium archival feel', scenarios: 'Limited editions | Commemorative books | Brand catalogs | Collectibles' },
         { material: 'Wire-O Binding', features: 'Fully flips over | Easy to write in | Rebindable', scenarios: 'Notebooks | Journals | Workbooks | Menus' },
       ],
     },
@@ -885,7 +885,7 @@ const booksContent: Record<string, CategoryLocaleContent> = {
       title: 'Technical Specifications',
       items: [
         { label: 'Size Range', value: 'A5(148×210mm), B5(176×250mm), A4(210×297mm), Square(210×210mm). Fully customizable.' },
-        { label: 'Minimum Order', value: '1 copy (digital printing). 100+ recommended for offset (more economical).' },
+        { label: 'Minimum Order', value: '10 copies (digital printing). 100+ recommended for offset (more economical).' },
         { label: 'Turnaround', value: 'Digital: 2–3 days; Offset: 5–7 days; Hardcover: 7–10 days; Prototyping: 2–3 days.' },
         { label: 'File Requirements', value: 'InDesign / PDF, 300dpi, CMYK, 3mm bleed, binding safety margin ≥5mm.' },
         { label: 'Paper Options', value: 'Interior: 80g–157g book / art paper. Cover: 200g–350g art / specialty paper.' },
@@ -909,7 +909,7 @@ const booksContent: Record<string, CategoryLocaleContent> = {
       ],
     },
     faq: [
-      { q: 'What is the minimum order for books?', a: '1 copy (digital printing). 100+ copies recommended for offset printing with better color accuracy.' },
+      { q: 'What is the minimum order for books?', a: '10 copies (digital printing). 100+ copies recommended for offset printing with better color accuracy.' },
       { q: 'What binding methods are available?', a: 'Saddle-stitch, perfect binding, sewn binding, hardcover, wire-o binding, butterfly binding. Choose based on page count and usage.' },
       { q: 'How long does book printing take?', a: 'Digital: 2–3 days; Offset: 5–7 days; Hardcover: 7–10 days. Rush orders welcome.' },
       { q: 'Do you offer typesetting services?', a: 'Yes. Professional typesetting team provides InDesign layout services meeting publishing industry standards.' },

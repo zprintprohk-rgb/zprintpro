@@ -163,7 +163,7 @@ export default function CategoryPage({
     },
     'books': {
       'zh-hk': '香港書刊印刷 — 騎馬釘小冊子 / 膠裝書 / 精裝書 / 螺旋裝 / 兒童繪本',
-      'en': 'Saddle Stitch Booklet Printing Free Shipping $99+ · 10 MOQ · Perfect Bound & Hardcover · USA',
+      'en': 'Custom Book Printing Free Shipping $99+ · 10 MOQ Saddle Stitch, Perfect Bound & Hardcover · USA',
       'ja': '冊子印刷 カスタム — 中綴じ / 無線綴じ / 上製本 / スパイラル / 絵本',
     },
     'educational': {
