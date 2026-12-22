@@ -733,7 +733,7 @@ const lpRetailPoster: BlogPostMeta = {
     ja: '小売・セレクトショップ ポスター印刷ガイド2026 | ZprintPro',
   },
   excerpt: {
-    'zh-hk': '零售精品店、品牌 pop-up store、商場快閃店主理人必睇。一個高質素的店內海報決定顧客逗留時間與銷售轉化。智印港為香港零售市場提供 10-1,000 張小至大批量海報印刷,A3/A2/A1/A0 全尺寸 + 防水 PP 膠片,3-5 個工作天交付。',
+    'zh-hk': '零售精品店、品牌 pop-up store、商場快閃店主理人必睇。店內海報尺寸、材質與交期點揀？智印港提供 A2 10 張起、A1 1 張起海報印刷，另有戶外防水 PVC、展架、藝術及背膠海報，交期以報價確認為準。',
     en: 'Boutique, brand pop-up store, and mall retail owners — premium in-store posters decide customer dwell time and conversion. ZprintPro supplies 10-1,000 piece runs, A3/A2/A1/A0 full sizes, waterproof PP film options, 3-5 working day delivery from Asia factory.',
     ja: 'ブティック・ブランド pop-up・モール小売オーナー様へ。高品質店内ポスターが顧客滞在時間とコンバージョンを決める。ZprintProは10-1,000枚小〜大ロット、A3/A2/A1/A0 全サイズ、防水 PP フィルム、3-5営業日納品。',
   },
