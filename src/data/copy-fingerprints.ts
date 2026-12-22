@@ -9,8 +9,8 @@
  * 轮换登记：docs/2026-10-16-anti-scrape-hardening.md §指纹轮换账本
  */
 
-export const COPY_FINGERPRINT_CODE = 'ZP-OC-2610';
-export const COPY_FINGERPRINT_ISSUED_AT = '2026-10-16';
+export const COPY_FINGERPRINT_CODE = 'ZP-OC-2612';
+export const COPY_FINGERPRINT_ISSUED_AT = '2026-12-22';
 
 export const COPY_FINGERPRINT_NOTICE: Record<'zh-hk' | 'en' | 'ja', string> = {
   'zh-hk':
