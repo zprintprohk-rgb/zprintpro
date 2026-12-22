@@ -421,7 +421,8 @@ export function ProductPageV9({
     v === 'sku_code'
       ? product.sku_code
       : v.includes('{q}')
-        ? v.replace('{q}', moqForDisplay)
+        // 2026-12-22 P1-3: digital-line books 的 MOQ_DISPLAY 已是完整短语（自带单位），不再叠加 displayUnit（原输出 "offsetpc"）
+        ? (isDigitalBook ? v.replace('{q}' + displayUnit, moqForDisplay) : v.replace('{q}', moqForDisplay))
         : v.replace('{q}', String(product.minQuantity)),
     l,
   ]);
@@ -536,10 +537,12 @@ export function ProductPageV9({
             <div className="mt-3 border border-[#BFDBFE] bg-[#EFF6FF] rounded-[10px] px-4 py-3.5 text-[15px] text-[#17284C] leading-[1.8]" data-direct-answer="catalog-printing">
               <p className="text-[13.5px] font-bold text-[#1D4ED8] mb-1.5">Catalog Printing · Direct Answer</p>
               <p>
-                <strong>Bulk catalog printing from 10 copies, from US$4.6 per book</strong> — unit price drops at
-                100/500/1000+ tiers, final quote in 30 seconds. A4 or A5, 157-200gsm coated or matte inner pages with
-                200-250gsm covers, four-color offset (digital for short runs); saddle-stitch, perfect bound, wire or
-                case binding. Free layout and design mockup; lead time confirmed at quote, DHL 2-4 day worldwide delivery.
+                <strong>China catalog printing supplier — bulk catalog printing from 10 copies, from US$4.6 per book</strong>{' '}
+                — quantity tiers: 10-99 copies digital, 100+ offset-eligible, 500 / 1,000+ volume tiers; exact unit price
+                in a 30-second quote. A4 (210×297mm) or A5 (148×210mm), 157-200gsm coated or matte inner pages with
+                200-250gsm covers, four-color offset (digital for short runs); saddle-stitch (8-64 pages), perfect bound,
+                wire or case binding. Free layout and design mockup; files PDF/AI, 300 DPI, CMYK, 3mm bleed, fonts outlined;
+                proof and lead time confirmed at quote, DHL 2-4 day worldwide delivery.
               </p>
             </div>
           )}

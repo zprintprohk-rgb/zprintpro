@@ -9375,7 +9375,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
     longDescriptionEn: `<h3>Premium Catalog Printing for Global Brands</h3>
-<p>ZprintPro catalog printing services are designed for businesses looking to showcase their products or services with high color accuracy and professional presentation. Ideal for product catalogs, annual reports, and promotional materials, our catalogs are printed on 157g–200g glossy or matte paper with 4-color offset printing. Covers are available in 200g–250g glossy with options for lamination or foil stamping. Choose from saddle-stitching for thinner catalogs or perfect binding for thicker publications.</p>
+<p>As a China catalog printing supplier, ZprintPro helps businesses showcase their products or services with high color accuracy and professional presentation. Ideal for product catalogs, annual reports, and promotional materials, our catalogs are printed on 157g–200g glossy or matte paper with 4-color offset printing. Covers are available in 200g–250g glossy with options for lamination or foil stamping. Choose from saddle-stitching for thinner catalogs or perfect binding for thicker publications.</p>
 
 <h3>Material & GSM Specifications</h3>
 <table class="w-full border-collapse my-4 text-sm">
@@ -9408,11 +9408,13 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
     </tr>
   </thead>
   <tbody>
-    <tr class="border-b"><td class="p-2 font-medium">8.5x11</td><td class="p-2 text-center">10 (digital)</td><td class="p-2 text-center">48 hours (HK local)</td><td class="p-2 text-center">from $4.60</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">A4</td><td class="p-2 text-center">10 (digital)</td><td class="p-2 text-center">48 hours (HK local)</td><td class="p-2 text-center">from $4.60</td></tr>
+    <tr class="border-b"><td class="p-2 font-medium">8.5x11</td><td class="p-2 text-center">10 (digital)</td><td class="p-2 text-center">confirmed at quote</td><td class="p-2 text-center">from $4.60</td></tr>
+    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">A4</td><td class="p-2 text-center">10 (digital)</td><td class="p-2 text-center">confirmed at quote</td><td class="p-2 text-center">from $4.60</td></tr>
     <tr class="bg-gray-50"><td class="p-2 font-medium">Custom</td><td class="p-2 text-center">10 (digital)</td><td class="p-2 text-center">by quote</td><td class="p-2 text-center">by quote</td></tr>
   </tbody>
 </table>
+
+<p><strong>Quantity tiers:</strong> 10-99 copies print digitally (from $4.60/book); 100+ copies qualify for offset printing with a lower unit cost; 500 and 1,000+ copies are quoted as volume tiers. Exact unit price and lead time are confirmed in the 30-second quote.</p>
 
 <h3>Use Cases & Applications</h3>
 <p>ZprintPro catalogs are ideal for a variety of applications, including:
