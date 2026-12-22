@@ -84,7 +84,7 @@ categoryConversionBlocks['stickers:zh-hk'] = {
     },
     {
       "q": "貼紙印刷最快幾日有貨？",
-      "a": "常規 2-3 天交貨，平均出貨 2.3 天，加急可聯絡 WhatsApp 安排，累計 4820+ 訂單實證。"
+      "a": "常規 2-3 天交貨，加急可聯絡 WhatsApp 安排，急件時效以報價確認為準。"
     },
     {
       "q": "香港最受歡迎貼紙尺寸係邊啲？",
@@ -109,12 +109,12 @@ categoryConversionBlocks['stickers:zh-hk'] = {
   ],
   "socialProof": [
     {
-      "stat": "4820+",
-      "label": "累計訂單 真實客戶信賴"
+      "stat": "30 秒",
+      "label": "AI 即時報價，免註冊"
     },
     {
-      "stat": "2.3 天",
-      "label": "貼紙平均出貨速度"
+      "stat": "1 小時",
+      "label": "免費數碼打稿（時效以報價確認）"
     },
     {
       "stat": "10 張起",
@@ -188,7 +188,7 @@ categoryConversionBlocks['stickers:zh-hk'] = {
       },
       {
         "title": "生產製作",
-        "desc": "廠房直接印刷，平均 2.3 日出貨"
+        "desc": "廠房直接印刷，出貨時效以報價確認"
       },
       {
         "title": "收貨驗收",
@@ -837,8 +837,8 @@ categoryConversionBlocks['flyers:zh-hk'] = {
   ],
   "socialProof": [
     {
-      "stat": "4820+",
-      "label": "香港累計訂單，餐飲零售樓上舖都用"
+      "stat": "30 秒",
+      "label": "AI 即時報價，免註冊"
     },
     {
       "stat": "10張起",
@@ -1550,20 +1550,20 @@ categoryConversionBlocks['posters:zh-hk'] = {
   ],
   "socialProof": [
     {
-      "stat": "4820+",
-      "label": "香港累計訂單，展覽活動、零售餐飲都幫襯"
+      "stat": "30 秒",
+      "label": "AI 即時報價，免註冊"
     },
     {
       "stat": "1 張起印",
       "label": "大圖輸出散張都接，10 張起有批量優惠"
     },
     {
-      "stat": "2-3 年",
-      "label": "防 UV PVC 戶外海報日曬雨淋唔褪色"
+      "stat": "18:00",
+      "label": "即日急件每日截單（截稿與送達以報價確認）"
     },
     {
-      "stat": "95%+",
-      "label": "Pantone 專色匹配，品牌色一致有保證"
+      "stat": "ICC",
+      "label": "ISO 12647 色彩管理，專色可選"
     }
   ],
   "comparisonTable": {
