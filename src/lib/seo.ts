@@ -623,17 +623,17 @@ const categorySeoData: Record<string, {
   'books': {
     titles: {
       'zh-hk': '書刊印刷 10本起・騎馬釘/膠裝/精裝 教材繪本急印 | 智印港',
-      'en': 'Saddle Stitch Booklet Printing from $1.84 | 10 MOQ + Free Proof | ZprintPro',
+      'en': 'Custom Book Printing | 10 MOQ from $1.84 | ZprintPro',
       'ja': '冊子印刷｜10部〜・中綴じ・無線綴じ・上製本｜ZprintPro',
     },
     keywords: {
       'zh-hk': '小冊子印刷,小冊子 印刷,小冊子,冊子印刷,樣本印刷,樣品印刷,免費樣本,印刷樣本,書刊印刷,印書,騎馬釘書刊,騎馬釘,膠裝書,精裝書,兒童繪本,教材印刷,印刷製本,小批量書刊,宣傳冊子,公司年報,產品目錄,saddle stitch booklet,school exercise book',
-      'en': 'booklet printing,saddle stitch booklet printing,saddle stitch booklet,saddle stitch booklets,custom booklets,perfect bound books,hardcover books,children books,textbook printing,school exercise book print,school exercise book printing,small batch booklets,catalog printing,annual report,product catalog,USA book printing,booklet catalog china,company profile booklet',
+      'en': 'book printing,custom book printing,booklet printing,saddle stitch booklet printing,saddle stitch booklet,saddle stitch booklets,custom booklets,perfect bound books,hardcover books,children books,textbook printing,school exercise book print,school exercise book printing,small batch booklets,catalog printing,annual report,product catalog,USA book printing,booklet catalog china,company profile booklet',
       'ja': '冊子印刷,中綴じ冊子,無線綴じ冊子,上製本,児童書,テキスト印刷,学校教材,印刷製本,小ロット冊子,カタログ印刷,会社案内,製品カタログ',
     },
     descriptions: {
       'zh-hk': '書刊印刷 / 小冊子印刷 10 本起印，HK$6 起/本。騎馬釘 / 膠裝 / 精裝 / 兒童繪本 / 教材 / 公司年報 / 產品目錄。免費設計打稿 4 小時，港九新界滿 HK$500 免費順豐速遞，DHL 全球 2-4 天配送。WhatsApp 30 秒即時報價，FSC 認證。',
-      'en': 'Saddle stitch booklet printing from $1.84, 10 MOQ. Perfect bound / hardcover / catalogs. Free design proof, DHL 2-4 day USA delivery, free shipping $99+.',
+      'en': 'Custom book printing from $1.84/book, 10 MOQ. Saddle stitch, perfect bound, hardcover & spiral, 8-400 pages. Free proof, DHL 2-4 days, free US shipping $99+.',
       'ja': '冊子印刷 10 部から、¥258〜。中綴じ・無線綴じ・上製本・児童書・テキスト・社内報・カタログ、学校・出版・ブランド・EC 向け。無料デザイン校正 4 時間、日本全国 DHL 2-4 日配送。急ぎ注文は 24-48 時間特急対応。30 秒 AI 無料見積もり。',
     },
   },
