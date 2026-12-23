@@ -1,0 +1,75 @@
+{
+  "mode": "DRY_RUN_NO_WRITE",
+  "today": "2026-12-23",
+  "plan_to_add_count": 9,
+  "to_add_ids_and_next_check": [
+    [
+      "TASK-20261223-VERIFY-T1T2-AND-1215-1222-D7",
+      "SCHEDULED",
+      "2026-12-23"
+    ],
+    [
+      "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
+      "SCHEDULED",
+      "2026-12-29"
+    ],
+    [
+      "TASK-20261230-RUSH-EXACT-QUERY-BRIDGE",
+      "SCHEDULED",
+      "2026-12-30"
+    ],
+    [
+      "TASK-20261226-CERT-GUIDE-TRUTH-AND-MOQ-ALIGN",
+      "SCHEDULED",
+      "2026-12-26"
+    ],
+    [
+      "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+      "SCHEDULED",
+      "2026-12-26"
+    ],
+    [
+      "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
+      "SCHEDULED",
+      "2026-12-25"
+    ],
+    [
+      "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION",
+      "SCHEDULED",
+      "2026-12-31"
+    ],
+    [
+      "TASK-20270105-ZH-BOOKS-DEEP-EVIDENCE-30D",
+      "SCHEDULED",
+      "2027-01-05"
+    ],
+    [
+      "TASK-20270105-REMAINING-CJK-FEATURES-I18N",
+      "SCHEDULED",
+      "2027-01-05"
+    ]
+  ],
+  "skipped_existing_ids": [],
+  "k3_only_cards": [
+    {
+      "id": "K3-20261223-01-DEEPSEEK-402-RESTORE",
+      "reason": "K3-only or non-lane owner (not placed in lane READY)",
+      "not_before": "2026-12-23"
+    },
+    {
+      "id": "K3-20261223-02-GSC-GENAI-AND-XLSX-EXPORT",
+      "reason": "K3-only or non-lane owner (not placed in lane READY)",
+      "not_before": "2026-12-23"
+    },
+    {
+      "id": "K3-20261223-03-W1-W2-PAYMENT-AND-PRICE-TRUTH",
+      "reason": "K3-only or non-lane owner (not placed in lane READY)",
+      "not_before": "2026-12-23"
+    }
+  ],
+  "invalid_cards": [],
+  "promoted_ready_ids": [],
+  "promote_blocked_by_gate_ids": [],
+  "queue_total_tasks": 85,
+  "queue_ready_count": 5
+}

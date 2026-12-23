@@ -1,0 +1,2740 @@
+{
+  "generated_at": "2026-12-23T20:50:43",
+  "source_csv": "docs/assets/2026-12-23/gsc-query-page-28d.csv",
+  "source_csv_sha256": "92acce17b7bf70c913629dd5670ee86597c5dadc182a8167991b3cbc2d2aa28d",
+  "actual_data_end": "2026-12-21",
+  "coverage": {
+    "zh_focus_total": 37,
+    "zh_had_none_verdict": 16,
+    "en_focus_total": 23,
+    "en_had_none_verdict": 19,
+    "supplemented_verdict_counts_zh": {
+      "SPLIT": 20,
+      "INTENDED_HOLDS": 11,
+      "BLOG_DEEP_SPLIT": 2,
+      "INTENDED_ABSENT": 2,
+      "BLOG_IN_PAGE1_BRIDGE": 1,
+      "BLOG_INFORMATIONAL_BRIDGE": 1
+    },
+    "supplemented_verdict_counts_en": {
+      "INTENDED_HOLDS": 16,
+      "BLOG_DEEP_SPLIT": 2,
+      "SPLIT": 5
+    }
+  },
+  "zh_focus_60_supplement": [
+    {
+      "locale": "zh-hk",
+      "query": "月曆印刷",
+      "impressions_1223": 717,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 33.0391,
+      "previous_official_slot_verdict": "SPLIT",
+      "fresh_official_52_script_verdict": "SPLIT",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/calendars/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "非建议页 /zh-hk/product/custom-calendars/ 居首（351 曝光@21.89），建议承接 /zh-hk/category/calendars/ 自身 41.26 位",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/custom-calendars/",
+          "type": "PDP",
+          "impressions": 351,
+          "clicks": 0,
+          "position": 21.89,
+          "ctr_pct": 0.0,
+          "share": 0.4895
+        },
+        {
+          "path": "/zh-hk/category/calendars/",
+          "type": "CATEGORY",
+          "impressions": 237,
+          "clicks": 0,
+          "position": 41.26,
+          "ctr_pct": 0.0,
+          "share": 0.3305
+        },
+        {
+          "path": "/zh-hk/blog/calendar-printing-guide/",
+          "type": "BLOG",
+          "impressions": 108,
+          "clicks": 0,
+          "position": 45.88,
+          "ctr_pct": 0.0,
+          "share": 0.1506
+        },
+        {
+          "path": "/zh-hk/blog/corporate-calendar-customization-2027/",
+          "type": "BLOG",
+          "impressions": 21,
+          "clicks": 0,
+          "position": 60.57,
+          "ctr_pct": 0.0,
+          "share": 0.0293
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "海報印刷",
+      "impressions_1223": 481,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 43.1291,
+      "previous_official_slot_verdict": "SPLIT",
+      "fresh_official_52_script_verdict": "SPLIT",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/posters/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "非建议页 /zh-hk/product/a2-posters/ 居首（112 曝光@34.62），建议承接 /zh-hk/category/posters/ 自身 49.10 位",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 112,
+          "clicks": 0,
+          "position": 34.62,
+          "ctr_pct": 0.0,
+          "share": 0.2328
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 99,
+          "clicks": 0,
+          "position": 37.69,
+          "ctr_pct": 0.0,
+          "share": 0.2058
+        },
+        {
+          "path": "/zh-hk/category/posters/",
+          "type": "CATEGORY",
+          "impressions": 88,
+          "clicks": 0,
+          "position": 49.1,
+          "ctr_pct": 0.0,
+          "share": 0.183
+        },
+        {
+          "path": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 77,
+          "clicks": 0,
+          "position": 49.03,
+          "ctr_pct": 0.0,
+          "share": 0.1601
+        },
+        {
+          "path": "/zh-hk/blog/poster-buying-guide/",
+          "type": "BLOG",
+          "impressions": 48,
+          "clicks": 0,
+          "position": 63.42,
+          "ctr_pct": 0.0,
+          "share": 0.0998
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "印海報",
+      "impressions_1223": 404,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 37.8925,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/product/a2-posters/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（90 曝光，份额 22.3%，自身位次 28.06）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 90,
+          "clicks": 0,
+          "position": 28.06,
+          "ctr_pct": 0.0,
+          "share": 0.2228
+        },
+        {
+          "path": "/zh-hk/category/posters/",
+          "type": "CATEGORY",
+          "impressions": 77,
+          "clicks": 0,
+          "position": 48.09,
+          "ctr_pct": 0.0,
+          "share": 0.1906
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 64,
+          "clicks": 0,
+          "position": 35.72,
+          "ctr_pct": 0.0,
+          "share": 0.1584
+        },
+        {
+          "path": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 43.32,
+          "ctr_pct": 0.0,
+          "share": 0.1411
+        },
+        {
+          "path": "/zh-hk/blog/poster-buying-guide/",
+          "type": "BLOG",
+          "impressions": 50,
+          "clicks": 0,
+          "position": 48.58,
+          "ctr_pct": 0.0,
+          "share": 0.1238
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "poster 印刷",
+      "impressions_1223": 338,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 31.7986,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/product/a2-posters/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（77 曝光，份额 22.8%，自身位次 34.04）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 77,
+          "clicks": 0,
+          "position": 34.04,
+          "ctr_pct": 0.0,
+          "share": 0.2278
+        },
+        {
+          "path": "/zh-hk/category/posters/",
+          "type": "CATEGORY",
+          "impressions": 76,
+          "clicks": 0,
+          "position": 29.83,
+          "ctr_pct": 0.0,
+          "share": 0.2249
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 21.79,
+          "ctr_pct": 0.0,
+          "share": 0.1834
+        },
+        {
+          "path": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 56,
+          "clicks": 0,
+          "position": 37.16,
+          "ctr_pct": 0.0,
+          "share": 0.1657
+        },
+        {
+          "path": "/zh-hk/blog/poster-buying-guide/",
+          "type": "BLOG",
+          "impressions": 35,
+          "clicks": 0,
+          "position": 35.71,
+          "ctr_pct": 0.0,
+          "share": 0.1036
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "貼紙印刷",
+      "impressions_1223": 294,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 46.3265,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/stickers/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议主承接虽为第一（121 曝光@45.82），但 /zh-hk/product/small-batch-stickers/ 分流 26.9%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 121,
+          "clicks": 0,
+          "position": 45.82,
+          "ctr_pct": 0.0,
+          "share": 0.4116
+        },
+        {
+          "path": "/zh-hk/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 79,
+          "clicks": 0,
+          "position": 29.87,
+          "ctr_pct": 0.0,
+          "share": 0.2687
+        },
+        {
+          "path": "/zh-hk/blog/sticker-guide/",
+          "type": "BLOG",
+          "impressions": 71,
+          "clicks": 0,
+          "position": 56.24,
+          "ctr_pct": 0.0,
+          "share": 0.2415
+        },
+        {
+          "path": "/zh-hk/blog/sticker-buying-guide/",
+          "type": "BLOG",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 84.15,
+          "ctr_pct": 0.0,
+          "share": 0.068
+        },
+        {
+          "path": "/zh-hk/product/roll-stickers/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 16.5,
+          "ctr_pct": 0.0,
+          "share": 0.0068
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "貼紙訂製",
+      "impressions_1223": 112,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 24.983,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/category/stickers/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（69 曝光，份额 61.6%，自身位次 25.32）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 69,
+          "clicks": 0,
+          "position": 25.32,
+          "ctr_pct": 0.0,
+          "share": 0.6161
+        },
+        {
+          "path": "/zh-hk/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 26,
+          "clicks": 0,
+          "position": 21.27,
+          "ctr_pct": 0.0,
+          "share": 0.2321
+        },
+        {
+          "path": "/zh-hk/blog/sticker-guide/",
+          "type": "BLOG",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 27.6,
+          "ctr_pct": 0.0,
+          "share": 0.0893
+        },
+        {
+          "path": "/zh-hk/product/die-cut-stickers/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 27.25,
+          "ctr_pct": 0.0,
+          "share": 0.0357
+        },
+        {
+          "path": "/zh-hk/product/roll-stickers/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 25.0,
+          "ctr_pct": 0.0,
+          "share": 0.0089
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "包裝盒訂製",
+      "impressions_1223": 418,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 33.7113,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/category/packaging/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "主承接占主导（225 曝光，份额 53.8%，自身位次 31.08）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 225,
+          "clicks": 0,
+          "position": 31.08,
+          "ctr_pct": 0.0,
+          "share": 0.5383
+        },
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 90,
+          "clicks": 0,
+          "position": 33.17,
+          "ctr_pct": 0.0,
+          "share": 0.2153
+        },
+        {
+          "path": "/zh-hk/product/rigid-boxes/",
+          "type": "PDP",
+          "impressions": 70,
+          "clicks": 0,
+          "position": 37.43,
+          "ctr_pct": 0.0,
+          "share": 0.1675
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-packaging-box/",
+          "type": "PDP",
+          "impressions": 33,
+          "clicks": 0,
+          "position": 45.24,
+          "ctr_pct": 0.0,
+          "share": 0.0789
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "包裝盒印刷",
+      "impressions_1223": 200,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 40.5494,
+      "previous_official_slot_verdict": "SPLIT",
+      "fresh_official_52_script_verdict": "SPLIT",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/packaging/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "非建议页 /zh-hk/product/food-boxes/ 居首（102 曝光@25.30），建议承接 /zh-hk/category/packaging/ 自身 55.21 位",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 102,
+          "clicks": 0,
+          "position": 25.3,
+          "ctr_pct": 0.0,
+          "share": 0.51
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 68,
+          "clicks": 0,
+          "position": 55.21,
+          "ctr_pct": 0.0,
+          "share": 0.34
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-packaging-box/",
+          "type": "PDP",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 45.9,
+          "ctr_pct": 0.0,
+          "share": 0.1
+        },
+        {
+          "path": "/zh-hk/product/folding-boxes/",
+          "type": "PDP",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 85.7,
+          "ctr_pct": 0.0,
+          "share": 0.05
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "紙盒印刷",
+      "impressions_1223": 198,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 43.8182,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/category/packaging/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "主承接占主导（78 曝光，份额 39.4%，自身位次 46.41）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 78,
+          "clicks": 0,
+          "position": 46.41,
+          "ctr_pct": 0.0,
+          "share": 0.3939
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-packaging-box/",
+          "type": "PDP",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 28.43,
+          "ctr_pct": 0.0,
+          "share": 0.2121
+        },
+        {
+          "path": "/zh-hk/product/corrugated-boxes/",
+          "type": "PDP",
+          "impressions": 30,
+          "clicks": 0,
+          "position": 56.0,
+          "ctr_pct": 0.0,
+          "share": 0.1515
+        },
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 24,
+          "clicks": 0,
+          "position": 35.04,
+          "ctr_pct": 0.0,
+          "share": 0.1212
+        },
+        {
+          "path": "/zh-hk/product/folding-boxes/",
+          "type": "PDP",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 65.7,
+          "ctr_pct": 0.0,
+          "share": 0.101
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "禮盒訂製",
+      "impressions_1223": 108,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 38.9454,
+      "previous_official_slot_verdict": "SPLIT",
+      "fresh_official_52_script_verdict": "SPLIT",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/packaging/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "非建议页 /zh-hk/product/rigid-boxes/ 居首（59 曝光@32.61），建议承接 /zh-hk/category/packaging/ 自身 47.77 位",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/rigid-boxes/",
+          "type": "PDP",
+          "impressions": 59,
+          "clicks": 0,
+          "position": 32.61,
+          "ctr_pct": 0.0,
+          "share": 0.5463
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 43,
+          "clicks": 0,
+          "position": 47.77,
+          "ctr_pct": 0.0,
+          "share": 0.3981
+        },
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 6,
+          "clicks": 0,
+          "position": 38.0,
+          "ctr_pct": 0.0,
+          "share": 0.0556
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "食品包裝印刷",
+      "impressions_1223": 411,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 17.7403,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/product/food-boxes/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（214 曝光@13.63），但 /zh-hk/blog/food-packaging-printing-guide/ 分流 37.7%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 214,
+          "clicks": 0,
+          "position": 13.63,
+          "ctr_pct": 0.0,
+          "share": 0.5207
+        },
+        {
+          "path": "/zh-hk/blog/food-packaging-printing-guide/",
+          "type": "BLOG",
+          "impressions": 155,
+          "clicks": 0,
+          "position": 7.97,
+          "ctr_pct": 0.0,
+          "share": 0.3771
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 74.74,
+          "ctr_pct": 0.0,
+          "share": 0.1022
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "食品印刷",
+      "impressions_1223": 196,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 15.3507,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/product/food-boxes/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（106 曝光@16.73），但 /zh-hk/blog/food-packaging-printing-guide/ 分流 39.8%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 106,
+          "clicks": 0,
+          "position": 16.73,
+          "ctr_pct": 0.0,
+          "share": 0.5408
+        },
+        {
+          "path": "/zh-hk/blog/food-packaging-printing-guide/",
+          "type": "BLOG",
+          "impressions": 78,
+          "clicks": 0,
+          "position": 8.62,
+          "ctr_pct": 0.0,
+          "share": 0.398
+        },
+        {
+          "path": "/zh-hk/product/fruit-food-label-stickers/",
+          "type": "PDP",
+          "impressions": 5,
+          "clicks": 0,
+          "position": 4.4,
+          "ctr_pct": 0.0,
+          "share": 0.0255
+        },
+        {
+          "path": "/zh-hk/category/menus/",
+          "type": "CATEGORY",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 86.5,
+          "ctr_pct": 0.0,
+          "share": 0.0204
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 65.0,
+          "ctr_pct": 0.0,
+          "share": 0.0153
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "紙袋印刷",
+      "impressions_1223": 382,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 34.2545,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/category/paper-bags/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（178 曝光，份额 46.6%，自身位次 30.31）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/paper-bags/",
+          "type": "CATEGORY",
+          "impressions": 178,
+          "clicks": 0,
+          "position": 30.31,
+          "ctr_pct": 0.0,
+          "share": 0.466
+        },
+        {
+          "path": "/zh-hk/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 66,
+          "clicks": 0,
+          "position": 51.71,
+          "ctr_pct": 0.0,
+          "share": 0.1728
+        },
+        {
+          "path": "/zh-hk/product/handle-bags/",
+          "type": "PDP",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 27.16,
+          "ctr_pct": 0.0,
+          "share": 0.1492
+        },
+        {
+          "path": "/zh-hk/product/large-bags/",
+          "type": "PDP",
+          "impressions": 41,
+          "clicks": 0,
+          "position": 35.66,
+          "ctr_pct": 0.0,
+          "share": 0.1073
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-bags/",
+          "type": "PDP",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 32.97,
+          "ctr_pct": 0.0,
+          "share": 0.089
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "訂做紙袋",
+      "impressions_1223": 215,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 28.0657,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/category/paper-bags/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（160 曝光，份额 74.4%，自身位次 27.65）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/paper-bags/",
+          "type": "CATEGORY",
+          "impressions": 160,
+          "clicks": 0,
+          "position": 27.65,
+          "ctr_pct": 0.0,
+          "share": 0.7442
+        },
+        {
+          "path": "/zh-hk/product/handle-bags/",
+          "type": "PDP",
+          "impressions": 47,
+          "clicks": 0,
+          "position": 31.79,
+          "ctr_pct": 0.0,
+          "share": 0.2186
+        },
+        {
+          "path": "/zh-hk/product/gift-bags/",
+          "type": "PDP",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 15.57,
+          "ctr_pct": 0.0,
+          "share": 0.0326
+        },
+        {
+          "path": "/zh-hk/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 7.0,
+          "ctr_pct": 0.0,
+          "share": 0.0047
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "書刊印刷",
+      "impressions_1223": 321,
+      "clicks_1223": 1,
+      "cross_page_position_1223": 50.7427,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "BLOG_DEEP_SPLIT",
+      "recommended_primary_url": "/zh-hk/category/books/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "Blog 居首但自身也仅 40.82 位（份额 39.9%），非 Blog 独吞首页而是内耗",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/book-buying-guide/",
+          "type": "BLOG",
+          "impressions": 128,
+          "clicks": 0,
+          "position": 40.82,
+          "ctr_pct": 0.0,
+          "share": 0.3988
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 122,
+          "clicks": 1,
+          "position": 57.84,
+          "ctr_pct": 0.82,
+          "share": 0.3801
+        },
+        {
+          "path": "/zh-hk/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 46,
+          "clicks": 0,
+          "position": 69.76,
+          "ctr_pct": 0.0,
+          "share": 0.1433
+        },
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 15,
+          "clicks": 0,
+          "position": 48.27,
+          "ctr_pct": 0.0,
+          "share": 0.0467
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 9,
+          "clicks": 0,
+          "position": 7.33,
+          "ctr_pct": 0.0,
+          "share": 0.028
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "印書",
+      "impressions_1223": 192,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 49.7719,
+      "previous_official_slot_verdict": "SPLIT",
+      "fresh_official_52_script_verdict": "SPLIT",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/books/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "非建议页 /zh-hk/product/catalog-printing/ 居首（73 曝光@41.84），建议承接 /zh-hk/category/books/ 自身 63.69 位",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 73,
+          "clicks": 0,
+          "position": 41.84,
+          "ctr_pct": 0.0,
+          "share": 0.3802
+        },
+        {
+          "path": "/zh-hk/blog/book-buying-guide/",
+          "type": "BLOG",
+          "impressions": 54,
+          "clicks": 0,
+          "position": 45.83,
+          "ctr_pct": 0.0,
+          "share": 0.2812
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 45,
+          "clicks": 0,
+          "position": 63.69,
+          "ctr_pct": 0.0,
+          "share": 0.2344
+        },
+        {
+          "path": "/zh-hk/product/perfect-bound-books/",
+          "type": "PDP",
+          "impressions": 19,
+          "clicks": 0,
+          "position": 60.79,
+          "ctr_pct": 0.0,
+          "share": 0.099
+        },
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 6.0,
+          "ctr_pct": 0.0,
+          "share": 0.0052
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "騎馬釘印刷",
+      "impressions_1223": 216,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 47.9949,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（57 曝光@43.51），但 /zh-hk/product/saddle-stitch-booklets/ 分流 25.9%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 43.51,
+          "ctr_pct": 0.0,
+          "share": 0.2639
+        },
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 56,
+          "clicks": 0,
+          "position": 40.39,
+          "ctr_pct": 0.0,
+          "share": 0.2593
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 50,
+          "clicks": 0,
+          "position": 80.26,
+          "ctr_pct": 0.0,
+          "share": 0.2315
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 40,
+          "clicks": 0,
+          "position": 16.1,
+          "ctr_pct": 0.0,
+          "share": 0.1852
+        },
+        {
+          "path": "/zh-hk/blog/book-buying-guide/",
+          "type": "BLOG",
+          "impressions": 13,
+          "clicks": 0,
+          "position": 74.46,
+          "ctr_pct": 0.0,
+          "share": 0.0602
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "騎馬釘書刊",
+      "impressions_1223": 160,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 39.7991,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/product/saddle-stitch-booklets/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（79 曝光，份额 49.4%，自身位次 42.82）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 79,
+          "clicks": 0,
+          "position": 42.82,
+          "ctr_pct": 0.0,
+          "share": 0.4938
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 36,
+          "clicks": 0,
+          "position": 38.47,
+          "ctr_pct": 0.0,
+          "share": 0.225
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 31,
+          "clicks": 0,
+          "position": 34.52,
+          "ctr_pct": 0.0,
+          "share": 0.1938
+        },
+        {
+          "path": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 14,
+          "clicks": 0,
+          "position": 37.86,
+          "ctr_pct": 0.0,
+          "share": 0.0875
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "小冊子印刷",
+      "impressions_1223": 14,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 19.8571,
+      "previous_official_slot_verdict": "INTENDED_ABSENT",
+      "fresh_official_52_script_verdict": "INTENDED_ABSENT",
+      "supplemented_verdict": "INTENDED_ABSENT",
+      "recommended_primary_url": "/zh-hk/product/saddle-stitch-booklets/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议承接 /zh-hk/product/saddle-stitch-booklets/ 在该词下无曝光行；实测流量集中在 /zh-hk/category/books/（57.1% 曝光）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 8,
+          "clicks": 0,
+          "position": 18.25,
+          "ctr_pct": 0.0,
+          "share": 0.5714
+        },
+        {
+          "path": "/zh-hk/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 15.33,
+          "ctr_pct": 0.0,
+          "share": 0.2143
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 28.67,
+          "ctr_pct": 0.0,
+          "share": 0.2143
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "宣傳單張印刷",
+      "impressions_1223": 302,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 44.6105,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/flyers/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议主承接虽为第一（158 曝光@35.75），但 /zh-hk/product/a4-flyers/ 分流 25.2%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/flyers/",
+          "type": "CATEGORY",
+          "impressions": 158,
+          "clicks": 0,
+          "position": 35.75,
+          "ctr_pct": 0.0,
+          "share": 0.5232
+        },
+        {
+          "path": "/zh-hk/product/a4-flyers/",
+          "type": "PDP",
+          "impressions": 76,
+          "clicks": 0,
+          "position": 50.63,
+          "ctr_pct": 0.0,
+          "share": 0.2517
+        },
+        {
+          "path": "/zh-hk/product/a5-flyers/",
+          "type": "PDP",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 56.81,
+          "ctr_pct": 0.0,
+          "share": 0.1391
+        },
+        {
+          "path": "/zh-hk/product/same-day-flyers/",
+          "type": "PDP",
+          "impressions": 15,
+          "clicks": 0,
+          "position": 56.93,
+          "ctr_pct": 0.0,
+          "share": 0.0497
+        },
+        {
+          "path": "/zh-hk/product/eco-flyers/",
+          "type": "PDP",
+          "impressions": 8,
+          "clicks": 0,
+          "position": 61.75,
+          "ctr_pct": 0.0,
+          "share": 0.0265
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "宣傳單張",
+      "impressions_1223": 200,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 49.9855,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/flyers/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议主承接虽为第一（130 曝光@45.80），但 /zh-hk/product/a4-flyers/ 分流 28.5%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/flyers/",
+          "type": "CATEGORY",
+          "impressions": 130,
+          "clicks": 0,
+          "position": 45.8,
+          "ctr_pct": 0.0,
+          "share": 0.65
+        },
+        {
+          "path": "/zh-hk/product/a4-flyers/",
+          "type": "PDP",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 62.3,
+          "ctr_pct": 0.0,
+          "share": 0.285
+        },
+        {
+          "path": "/zh-hk/product/a5-flyers/",
+          "type": "PDP",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 47.0,
+          "ctr_pct": 0.0,
+          "share": 0.05
+        },
+        {
+          "path": "/zh-hk/product/eco-flyers/",
+          "type": "PDP",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 7.33,
+          "ctr_pct": 0.0,
+          "share": 0.015
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "摺頁印刷",
+      "impressions_1223": 128,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 29.7689,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/product/folded-leaflets/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议主承接虽为第一（66 曝光@30.20），但 /zh-hk/blog/folded-leaflet-printing-guide/ 分流 48.4%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/folded-leaflets/",
+          "type": "PDP",
+          "impressions": 66,
+          "clicks": 0,
+          "position": 30.2,
+          "ctr_pct": 0.0,
+          "share": 0.5156
+        },
+        {
+          "path": "/zh-hk/blog/folded-leaflet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 29.31,
+          "ctr_pct": 0.0,
+          "share": 0.4844
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "可移貼紙",
+      "impressions_1223": 94,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 17.976,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/product/removable-stickers/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "主承接占主导（62 曝光，份额 66.0%，自身位次 12.98）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "type": "PDP",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 12.98,
+          "ctr_pct": 0.0,
+          "share": 0.6596
+        },
+        {
+          "path": "/zh-hk/product/waterproof-stickers/",
+          "type": "PDP",
+          "impressions": 23,
+          "clicks": 0,
+          "position": 33.13,
+          "ctr_pct": 0.0,
+          "share": 0.2447
+        },
+        {
+          "path": "/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+          "type": "BLOG",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 7.57,
+          "ctr_pct": 0.0,
+          "share": 0.0745
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 35.0,
+          "ctr_pct": 0.0,
+          "share": 0.0213
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "戶外貼紙",
+      "impressions_1223": 417,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 38.6858,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/product/waterproof-stickers/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（147 曝光@18.46），但 /zh-hk/product/removable-stickers/ 分流 29.5%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/waterproof-stickers/",
+          "type": "PDP",
+          "impressions": 147,
+          "clicks": 0,
+          "position": 18.46,
+          "ctr_pct": 0.0,
+          "share": 0.3525
+        },
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "type": "PDP",
+          "impressions": 123,
+          "clicks": 0,
+          "position": 29.84,
+          "ctr_pct": 0.0,
+          "share": 0.295
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 59,
+          "clicks": 0,
+          "position": 60.83,
+          "ctr_pct": 0.0,
+          "share": 0.1415
+        },
+        {
+          "path": "/zh-hk/product/outdoor-posters/",
+          "type": "PDP",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 74.52,
+          "ctr_pct": 0.0,
+          "share": 0.1391
+        },
+        {
+          "path": "/zh-hk/blog/sticker-materials/",
+          "type": "BLOG",
+          "impressions": 30,
+          "clicks": 0,
+          "position": 61.23,
+          "ctr_pct": 0.0,
+          "share": 0.0719
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "透明貼紙",
+      "impressions_1223": 67,
+      "clicks_1223": 1,
+      "cross_page_position_1223": 25.597,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/product/transparent-stickers/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（52 曝光，份额 77.6%，自身位次 24.00）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/transparent-stickers/",
+          "type": "PDP",
+          "impressions": 52,
+          "clicks": 0,
+          "position": 24.0,
+          "ctr_pct": 0.0,
+          "share": 0.7761
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 42.86,
+          "ctr_pct": 0.0,
+          "share": 0.1045
+        },
+        {
+          "path": "/zh-hk/guide/clear-vs-matte-stickers/",
+          "type": "GUIDE",
+          "impressions": 6,
+          "clicks": 0,
+          "position": 3.83,
+          "ctr_pct": 0.0,
+          "share": 0.0896
+        },
+        {
+          "path": "/zh-hk/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 14.0,
+          "ctr_pct": 0.0,
+          "share": 0.0149
+        },
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 1,
+          "position": 130.0,
+          "ctr_pct": 100.0,
+          "share": 0.0149
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "即日印刷",
+      "impressions_1223": 24,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 10.4175,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "INTENDED_ABSENT",
+      "recommended_primary_url": "/zh-hk/services/rush-printing-delivery/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议承接 /zh-hk/services/rush-printing-delivery/ 在该词下无曝光行；实测流量集中在 /zh-hk/blog/rush-printing-hk-guide/（87.5% 曝光）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/rush-printing-hk-guide/",
+          "type": "BLOG",
+          "impressions": 21,
+          "clicks": 0,
+          "position": 10.62,
+          "ctr_pct": 0.0,
+          "share": 0.875
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 9.0,
+          "ctr_pct": 0.0,
+          "share": 0.125
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "即日急件",
+      "impressions_1223": 44,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 13.7968,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/blog/rush-printing-hk-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（22 曝光@12.73），但 /zh-hk/ 分流 34.1%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/rush-printing-hk-guide/",
+          "type": "BLOG",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 12.73,
+          "ctr_pct": 0.0,
+          "share": 0.5
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 15,
+          "clicks": 0,
+          "position": 13.2,
+          "ctr_pct": 0.0,
+          "share": 0.3409
+        },
+        {
+          "path": "/zh-hk/services/rush-printing-delivery/",
+          "type": "SERVICE",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 19.0,
+          "ctr_pct": 0.0,
+          "share": 0.0909
+        },
+        {
+          "path": "/zh-hk/product/same-day-flyers/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 16.5,
+          "ctr_pct": 0.0,
+          "share": 0.0455
+        },
+        {
+          "path": "/zh-hk/blog/rush-printing-delivery-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 20.0,
+          "ctr_pct": 0.0,
+          "share": 0.0227
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a1 印刷 即日",
+      "impressions_1223": 60,
+      "clicks_1223": 2,
+      "cross_page_position_1223": 6.046,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（36 曝光@4.19），但 /zh-hk/product/a1-posters/ 分流 40.0%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 36,
+          "clicks": 2,
+          "position": 4.19,
+          "ctr_pct": 5.56,
+          "share": 0.6
+        },
+        {
+          "path": "/zh-hk/product/a1-posters/",
+          "type": "PDP",
+          "impressions": 24,
+          "clicks": 0,
+          "position": 8.83,
+          "ctr_pct": 0.0,
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a1海報",
+      "impressions_1223": 7,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 2.4286,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/product/a1-posters/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（4 曝光@1.00），但 /zh-hk/blog/poster-printing-price-guide/ 分流 28.6%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a1-posters/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 1.0,
+          "ctr_pct": 0.0,
+          "share": 0.5714
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-price-guide/",
+          "type": "BLOG",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 1.0,
+          "ctr_pct": 0.0,
+          "share": 0.2857
+        },
+        {
+          "path": "/zh-hk/blog/poster-size-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 11.0,
+          "ctr_pct": 0.0,
+          "share": 0.1429
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a2 印刷",
+      "impressions_1223": 14,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 13.2829,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/product/a2-posters/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议主承接虽为第一（7 曝光@11.14），但 /zh-hk/ 分流 42.9%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 11.14,
+          "ctr_pct": 0.0,
+          "share": 0.5
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 6,
+          "clicks": 0,
+          "position": 12.83,
+          "ctr_pct": 0.0,
+          "share": 0.4286
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-price-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 31.0,
+          "ctr_pct": 0.0,
+          "share": 0.0714
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "證書印刷",
+      "impressions_1223": 15,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 11.404,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "BLOG_IN_PAGE1_BRIDGE",
+      "recommended_primary_url": "/zh-hk/product/certificates/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "Blog /zh-hk/blog/certificate-printing-guide/ 已在首页（9.62）且占 86.7% 曝光；加首屏采购桥接卡指向 /zh-hk/product/certificates/",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/certificate-printing-guide/",
+          "type": "BLOG",
+          "impressions": 13,
+          "clicks": 0,
+          "position": 9.62,
+          "ctr_pct": 0.0,
+          "share": 0.8667
+        },
+        {
+          "path": "/zh-hk/product/certificates/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 23.0,
+          "ctr_pct": 0.0,
+          "share": 0.1333
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "利是封印刷",
+      "impressions_1223": 128,
+      "clicks_1223": 1,
+      "cross_page_position_1223": 44.2992,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/red-packets/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "建议主承接虽为第一（67 曝光@35.24），但 /zh-hk/product/custom-red-packets/ 分流 26.6%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/red-packets/",
+          "type": "CATEGORY",
+          "impressions": 67,
+          "clicks": 1,
+          "position": 35.24,
+          "ctr_pct": 1.49,
+          "share": 0.5234
+        },
+        {
+          "path": "/zh-hk/product/custom-red-packets/",
+          "type": "PDP",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 50.74,
+          "ctr_pct": 0.0,
+          "share": 0.2656
+        },
+        {
+          "path": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 60.23,
+          "ctr_pct": 0.0,
+          "share": 0.1719
+        },
+        {
+          "path": "/zh-hk/product/large-red-packets/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 60.25,
+          "ctr_pct": 0.0,
+          "share": 0.0312
+        },
+        {
+          "path": "/zh-hk/product/embossed-red-packets/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 18.0,
+          "ctr_pct": 0.0,
+          "share": 0.0078
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "利是封訂製",
+      "impressions_1223": 94,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 39.6576,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/category/red-packets/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（53 曝光@24.79），但 /zh-hk/product/custom-red-packets/ 分流 35.1%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/red-packets/",
+          "type": "CATEGORY",
+          "impressions": 53,
+          "clicks": 0,
+          "position": 24.79,
+          "ctr_pct": 0.0,
+          "share": 0.5638
+        },
+        {
+          "path": "/zh-hk/product/custom-red-packets/",
+          "type": "PDP",
+          "impressions": 33,
+          "clicks": 0,
+          "position": 55.06,
+          "ctr_pct": 0.0,
+          "share": 0.3511
+        },
+        {
+          "path": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 8,
+          "clicks": 0,
+          "position": 74.62,
+          "ctr_pct": 0.0,
+          "share": 0.0851
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "易拉架印刷",
+      "impressions_1223": 180,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 60.8848,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "BLOG_DEEP_SPLIT",
+      "recommended_primary_url": "/zh-hk/product/roll-up-banners/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "Blog 居首但自身也仅 50.55 位（份额 45.6%），非 Blog 独吞首页而是内耗",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/roll-up-banner-printing-guide/",
+          "type": "BLOG",
+          "impressions": 82,
+          "clicks": 0,
+          "position": 50.55,
+          "ctr_pct": 0.0,
+          "share": 0.4556
+        },
+        {
+          "path": "/zh-hk/product/roll-up-banners/",
+          "type": "PDP",
+          "impressions": 48,
+          "clicks": 0,
+          "position": 69.17,
+          "ctr_pct": 0.0,
+          "share": 0.2667
+        },
+        {
+          "path": "/zh-hk/category/banners/",
+          "type": "CATEGORY",
+          "impressions": 40,
+          "clicks": 0,
+          "position": 85.5,
+          "ctr_pct": 0.0,
+          "share": 0.2222
+        },
+        {
+          "path": "/zh-hk/blog/banner-buying-guide/",
+          "type": "BLOG",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 7.4,
+          "ctr_pct": 0.0,
+          "share": 0.0556
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "學校印刷",
+      "impressions_1223": 107,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 23.618,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "BLOG_INFORMATIONAL_BRIDGE",
+      "recommended_primary_url": "/zh-hk/category/educational/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "Blog /zh-hk/blog/campus-education-printing-pillar-guide/ 自身位次 14.07 匹配信息意图（份额 54.2%）；应桥接报价不削 Blog",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/campus-education-printing-pillar-guide/",
+          "type": "BLOG",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 14.07,
+          "ctr_pct": 0.0,
+          "share": 0.5421
+        },
+        {
+          "path": "/zh-hk/category/educational/",
+          "type": "CATEGORY",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 37.18,
+          "ctr_pct": 0.0,
+          "share": 0.3178
+        },
+        {
+          "path": "/zh-hk/product/school-flyers/",
+          "type": "PDP",
+          "impressions": 13,
+          "clicks": 0,
+          "position": 28.15,
+          "ctr_pct": 0.0,
+          "share": 0.1215
+        },
+        {
+          "path": "/zh-hk/product/exercise-books/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 40.5,
+          "ctr_pct": 0.0,
+          "share": 0.0187
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "印刷公司",
+      "impressions_1223": 167,
+      "clicks_1223": 1,
+      "cross_page_position_1223": 41.1351,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/zh-hk/blog/hong-kong-printing-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（124 曝光@38.98），但 /zh-hk/ 分流 25.8%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/hong-kong-printing-guide/",
+          "type": "BLOG",
+          "impressions": 124,
+          "clicks": 0,
+          "position": 38.98,
+          "ctr_pct": 0.0,
+          "share": 0.7425
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 43,
+          "clicks": 1,
+          "position": 47.35,
+          "ctr_pct": 2.33,
+          "share": 0.2575
+        }
+      ]
+    },
+    {
+      "locale": "zh-hk",
+      "query": "香港印刷",
+      "impressions_1223": 22,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 11.05,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/zh-hk/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "主承接占主导（22 曝光，份额 100.0%，自身位次 11.05）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 11.05,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    }
+  ],
+  "en_focus_60_supplement": [
+    {
+      "locale": "en",
+      "query": "small batch stickers",
+      "impressions_1223": 54,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 8.7211,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/small-batch-stickers/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（51 曝光，份额 94.4%，自身位次 7.94）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 51,
+          "clicks": 0,
+          "position": 7.94,
+          "ctr_pct": 0.0,
+          "share": 0.9444
+        },
+        {
+          "path": "/en/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 22.0,
+          "ctr_pct": 0.0,
+          "share": 0.0556
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "small batch sticker printing",
+      "impressions_1223": 29,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 8.2717,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/small-batch-stickers/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "主承接占主导（28 曝光，份额 96.5%，自身位次 7.96）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 28,
+          "clicks": 0,
+          "position": 7.96,
+          "ctr_pct": 0.0,
+          "share": 0.9655
+        },
+        {
+          "path": "/en/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 17.0,
+          "ctr_pct": 0.0,
+          "share": 0.0345
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "bulk desk calendars",
+      "impressions_1223": 12,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 10.5,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/desk-calendars/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（12 曝光，份额 100.0%，自身位次 10.50）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/desk-calendars/",
+          "type": "PDP",
+          "impressions": 12,
+          "clicks": 0,
+          "position": 10.5,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "china catalog printing",
+      "impressions_1223": 104,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 16.5415,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "BLOG_DEEP_SPLIT",
+      "recommended_primary_url": "/en/product/catalog-printing/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "Blog 居首但自身也仅 15.14 位（份额 84.6%），非 Blog 独吞首页而是内耗",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 88,
+          "clicks": 0,
+          "position": 15.14,
+          "ctr_pct": 0.0,
+          "share": 0.8462
+        },
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 16,
+          "clicks": 0,
+          "position": 24.25,
+          "ctr_pct": 0.0,
+          "share": 0.1538
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "catalog printing china",
+      "impressions_1223": 45,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 17.4916,
+      "previous_official_slot_verdict": "BLOG_SWALLOWS",
+      "fresh_official_52_script_verdict": "BLOG_SWALLOWS",
+      "supplemented_verdict": "BLOG_DEEP_SPLIT",
+      "recommended_primary_url": "/en/product/catalog-printing/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "Blog 居首但自身也仅 16.32 位（份额 91.1%），非 Blog 独吞首页而是内耗",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 41,
+          "clicks": 0,
+          "position": 16.32,
+          "ctr_pct": 0.0,
+          "share": 0.9111
+        },
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 29.5,
+          "ctr_pct": 0.0,
+          "share": 0.0889
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "catalogue printing china",
+      "impressions_1223": 35,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 21.056,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/en/blog/catalog-printing-china-supplier-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（21 曝光@17.14），但 /en/product/catalog-printing/ 分流 40.0%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 21,
+          "clicks": 0,
+          "position": 17.14,
+          "ctr_pct": 0.0,
+          "share": 0.6
+        },
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 14,
+          "clicks": 0,
+          "position": 26.93,
+          "ctr_pct": 0.0,
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "china catalog printing for sale",
+      "impressions_1223": 19,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 23.7916,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/en/product/catalog-printing/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（14 曝光@18.36），但 /en/blog/catalog-printing-china-supplier-guide/ 分流 26.3%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 14,
+          "clicks": 0,
+          "position": 18.36,
+          "ctr_pct": 0.0,
+          "share": 0.7368
+        },
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 5,
+          "clicks": 0,
+          "position": 39.0,
+          "ctr_pct": 0.0,
+          "share": 0.2632
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "bulk catalog printing",
+      "impressions_1223": 27,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 26.26,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/catalog-printing/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（27 曝光，份额 100.0%，自身位次 26.26）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 27,
+          "clicks": 0,
+          "position": 26.26,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "wholesale catalog printing",
+      "impressions_1223": 25,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 29.68,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/catalog-printing/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（25 曝光，份额 100.0%，自身位次 29.68）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 25,
+          "clicks": 0,
+          "position": 29.68,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "exercise book printing",
+      "impressions_1223": 77,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 29.7522,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/exercise-books/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（76 曝光，份额 98.7%，自身位次 29.92）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/exercise-books/",
+          "type": "PDP",
+          "impressions": 76,
+          "clicks": 0,
+          "position": 29.92,
+          "ctr_pct": 0.0,
+          "share": 0.987
+        },
+        {
+          "path": "/en/category/educational/",
+          "type": "CATEGORY",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 17.0,
+          "ctr_pct": 0.0,
+          "share": 0.013
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "doujinshi printing",
+      "impressions_1223": 70,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 15.3024,
+      "previous_official_slot_verdict": "INTENDED_HOLDS",
+      "fresh_official_52_script_verdict": "INTENDED_HOLDS",
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/doujinshi-printing/",
+      "recommended_primary_rule_source": "official_slot_intended",
+      "pm_reason": "主承接占主导（61 曝光，份额 87.1%，自身位次 12.56）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/doujinshi-printing/",
+          "type": "PDP",
+          "impressions": 61,
+          "clicks": 0,
+          "position": 12.56,
+          "ctr_pct": 0.0,
+          "share": 0.8714
+        },
+        {
+          "path": "/en/category/japan-doujin/",
+          "type": "CATEGORY",
+          "impressions": 9,
+          "clicks": 0,
+          "position": 33.89,
+          "ctr_pct": 0.0,
+          "share": 0.1286
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "adhesive posters",
+      "impressions_1223": 58,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 12.5,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/adhesive-posters/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（58 曝光，份额 100.0%，自身位次 12.50）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/adhesive-posters/",
+          "type": "PDP",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 12.5,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "a2 poster printing",
+      "impressions_1223": 68,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 47.1807,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/a2-posters/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（67 曝光，份额 98.5%，自身位次 47.87）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 67,
+          "clicks": 0,
+          "position": 47.87,
+          "ctr_pct": 0.0,
+          "share": 0.9853
+        },
+        {
+          "path": "/en/",
+          "type": "HOME",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 1.0,
+          "ctr_pct": 0.0,
+          "share": 0.0147
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "peel and stick posters wholesale",
+      "impressions_1223": 45,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 41.4,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/adhesive-posters/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（45 曝光，份额 100.0%，自身位次 41.40）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/adhesive-posters/",
+          "type": "PDP",
+          "impressions": 45,
+          "clicks": 0,
+          "position": 41.4,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "kraft paper bags wholesale",
+      "impressions_1223": 37,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 57.49,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/kraft-paper-bags/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（37 曝光，份额 100.0%，自身位次 57.49）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/kraft-paper-bags/",
+          "type": "PDP",
+          "impressions": 37,
+          "clicks": 0,
+          "position": 57.49,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "double sided flyers",
+      "impressions_1223": 20,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 47.4,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/double-sided-flyers/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（20 曝光，份额 100.0%，自身位次 47.40）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/double-sided-flyers/",
+          "type": "PDP",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 47.4,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "hardcover menu printing",
+      "impressions_1223": 3,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 28.33,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/product/hardcover-menus/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（3 曝光，份额 100.0%，自身位次 28.33）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/product/hardcover-menus/",
+          "type": "PDP",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 28.33,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "wedding invitations hong kong online",
+      "impressions_1223": 22,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 49.55,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/category/wedding-invitations/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（22 曝光，份额 100.0%，自身位次 49.55）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/category/wedding-invitations/",
+          "type": "CATEGORY",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 49.55,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "wedding invitations hong kong supplier",
+      "impressions_1223": 22,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 51.05,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/category/wedding-invitations/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（22 曝光，份额 100.0%，自身位次 51.05）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/category/wedding-invitations/",
+          "type": "CATEGORY",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 51.05,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "calendar sizes",
+      "impressions_1223": 84,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 27.1435,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/en/blog/calendar-printing-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（47 曝光@13.96），但 /en/blog/calendar-sizes-print-reference/ 分流 44.0%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/calendar-printing-guide/",
+          "type": "BLOG",
+          "impressions": 47,
+          "clicks": 0,
+          "position": 13.96,
+          "ctr_pct": 0.0,
+          "share": 0.5595
+        },
+        {
+          "path": "/en/blog/calendar-sizes-print-reference/",
+          "type": "BLOG",
+          "impressions": 37,
+          "clicks": 0,
+          "position": 43.89,
+          "ctr_pct": 0.0,
+          "share": 0.4405
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "paper bag print file requirements",
+      "impressions_1223": 83,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 13.9742,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/en/blog/paper-bag-printing-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（49 曝光@15.24），但 /en/blog/paper-bag-buying-guide/ 分流 41.0%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 49,
+          "clicks": 0,
+          "position": 15.24,
+          "ctr_pct": 0.0,
+          "share": 0.5904
+        },
+        {
+          "path": "/en/blog/paper-bag-buying-guide/",
+          "type": "BLOG",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 12.15,
+          "ctr_pct": 0.0,
+          "share": 0.4096
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "paper bag thickness guide",
+      "impressions_1223": 81,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 14.136,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "SPLIT",
+      "recommended_primary_url": "/en/blog/eco-paper-bag-gsm/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "建议主承接虽为第一（34 曝光@16.50），但 /en/guide/eco-paper-bag-gsm/ 分流 35.8%",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/eco-paper-bag-gsm/",
+          "type": "BLOG",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 16.5,
+          "ctr_pct": 0.0,
+          "share": 0.4198
+        },
+        {
+          "path": "/en/guide/eco-paper-bag-gsm/",
+          "type": "GUIDE",
+          "impressions": 29,
+          "clicks": 0,
+          "position": 14.0,
+          "ctr_pct": 0.0,
+          "share": 0.358
+        },
+        {
+          "path": "/en/blog/paper-bag-buying-guide/",
+          "type": "BLOG",
+          "impressions": 18,
+          "clicks": 0,
+          "position": 9.89,
+          "ctr_pct": 0.0,
+          "share": 0.2222
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "query": "importing paper bags faq",
+      "impressions_1223": 43,
+      "clicks_1223": 0,
+      "cross_page_position_1223": 12.7202,
+      "previous_official_slot_verdict": null,
+      "fresh_official_52_script_verdict": null,
+      "supplemented_verdict": "INTENDED_HOLDS",
+      "recommended_primary_url": "/en/blog/paper-bag-buying-guide/",
+      "recommended_primary_rule_source": "observed_top_page",
+      "pm_reason": "主承接占主导（34 曝光，份额 79.1%，自身位次 12.94）",
+      "freeze_gate": "不动 title/meta/H1；本词承接页改动须等对应批次 D7（批次A 12-29 / 本批T1T2 12-30）复测后按单变量执行",
+      "top_pages": [
+        {
+          "path": "/en/blog/paper-bag-buying-guide/",
+          "type": "BLOG",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 12.94,
+          "ctr_pct": 0.0,
+          "share": 0.7907
+        },
+        {
+          "path": "/en/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 9,
+          "clicks": 0,
+          "position": 11.89,
+          "ctr_pct": 0.0,
+          "share": 0.2093
+        }
+      ]
+    }
+  ],
+  "cannibalization_case_studies": [
+    {
+      "query": "戶外貼紙",
+      "cross_page_pos": 38.69,
+      "intended_primary": "/zh-hk/product/waterproof-stickers/",
+      "pages": [
+        {
+          "path": "/zh-hk/product/waterproof-stickers/",
+          "impressions": 147,
+          "clicks": 0,
+          "position": 18.46,
+          "share": 0.3525
+        },
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "impressions": 123,
+          "clicks": 0,
+          "position": 29.84,
+          "share": 0.295
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "impressions": 59,
+          "clicks": 0,
+          "position": 60.83,
+          "share": 0.1415
+        },
+        {
+          "path": "/zh-hk/product/outdoor-posters/",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 74.52,
+          "share": 0.1391
+        },
+        {
+          "path": "/zh-hk/blog/sticker-materials/",
+          "impressions": 30,
+          "clicks": 0,
+          "position": 61.23,
+          "share": 0.0719
+        }
+      ],
+      "diagnosis": "跨页 38.69 严重失真：主承接 waterproof-stickers 自身 147 曝光@18.46，但 removable-stickers 错配承接 123 曝光@29.84（份额 29.5%）+ outdoor-posters 海报错配 58 曝光@74.52（13.9%）。",
+      "remediation_after_d7": "12-30（T1/T2 D7）后排查 removable-stickers 页面正文/features/相关推荐中对「戶外貼紙」的非必要锚文本与关键词指向，将其内部锚链接到 waterproof-stickers（或按材质区分「防水/戶外」与「可移除膠」语义），不在本批提前叠加变量。"
+    },
+    {
+      "query": "可移貼紙",
+      "cross_page_pos": 17.98,
+      "intended_primary": "/zh-hk/product/removable-stickers/",
+      "pages": [
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 12.98,
+          "share": 0.6596
+        },
+        {
+          "path": "/zh-hk/product/waterproof-stickers/",
+          "impressions": 23,
+          "clicks": 0,
+          "position": 33.13,
+          "share": 0.2447
+        },
+        {
+          "path": "/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 7.57,
+          "share": 0.0745
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 35.0,
+          "share": 0.0213
+        }
+      ],
+      "diagnosis": "主承接 removable-stickers 自身 62 曝光@12.98 居主导（66% 份额）；waterproof-stickers 反向分流 23 曝光@33.13（24.5% 份额），形成两个 PDP 双向分流。",
+      "remediation_after_d7": "与「戶外貼紙」同批做双向内链锚对称梳理：可移膠语义锚 → removable，防水/户外耐候语义锚 → waterproof。"
+    },
+    {
+      "query": "食品包裝印刷",
+      "cross_page_pos": 17.74,
+      "intended_primary": "/zh-hk/product/food-boxes/",
+      "pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "impressions": 214,
+          "clicks": 0,
+          "position": 13.63,
+          "share": 0.5207
+        },
+        {
+          "path": "/zh-hk/blog/food-packaging-printing-guide/",
+          "impressions": 155,
+          "clicks": 0,
+          "position": 7.97,
+          "share": 0.3771
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 74.74,
+          "share": 0.1022
+        }
+      ],
+      "diagnosis": "Blog food-packaging-printing-guide 已排首页（155 曝光@7.97），PDP food-boxes 排 214 曝光@13.63 居二页上沿，category/packaging 仅 42 曝光@74.74 基本无害。Blog 已有 3 条内链指向 food-boxes PDP，链接数量已够。",
+      "remediation_after_d7": "12-29 D7 后不再单纯堆内链，改做 Blog 首屏「按食品类型/数量选盒型与材质」规格比价桥 + PDP 首屏规格价格锚清晰化（价格只用 HK$2.5 起/100 個起已拍真值）。"
+    }
+  ]
+}

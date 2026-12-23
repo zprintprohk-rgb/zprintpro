@@ -1,0 +1,61 @@
+﻿locale,query,imps_1223,cross_pos_1223,prev_verdict,fresh_52_verdict,supplemented_verdict,recommended_primary_url,rule_source,pm_reason
+zh-hk,月曆印刷,717,33.0391,SPLIT,SPLIT,SPLIT,/zh-hk/category/calendars/,official_slot_intended,非建议页 /zh-hk/product/custom-calendars/ 居首（351 曝光@21.89），建议承接 /zh-hk/category/calendars/ 自身 41.26 位
+zh-hk,海報印刷,481,43.1291,SPLIT,SPLIT,SPLIT,/zh-hk/category/posters/,official_slot_intended,非建议页 /zh-hk/product/a2-posters/ 居首（112 曝光@34.62），建议承接 /zh-hk/category/posters/ 自身 49.10 位
+zh-hk,印海報,404,37.8925,,,INTENDED_HOLDS,/zh-hk/product/a2-posters/,observed_top_page,主承接占主导（90 曝光，份额 22.3%，自身位次 28.06）
+zh-hk,poster 印刷,338,31.7986,,,INTENDED_HOLDS,/zh-hk/product/a2-posters/,observed_top_page,主承接占主导（77 曝光，份额 22.8%，自身位次 34.04）
+zh-hk,貼紙印刷,294,46.3265,INTENDED_HOLDS,INTENDED_HOLDS,SPLIT,/zh-hk/category/stickers/,official_slot_intended,建议主承接虽为第一（121 曝光@45.82），但 /zh-hk/product/small-batch-stickers/ 分流 26.9%
+zh-hk,貼紙訂製,112,24.983,,,INTENDED_HOLDS,/zh-hk/category/stickers/,observed_top_page,主承接占主导（69 曝光，份额 61.6%，自身位次 25.32）
+zh-hk,包裝盒訂製,418,33.7113,INTENDED_HOLDS,INTENDED_HOLDS,INTENDED_HOLDS,/zh-hk/category/packaging/,official_slot_intended,主承接占主导（225 曝光，份额 53.8%，自身位次 31.08）
+zh-hk,包裝盒印刷,200,40.5494,SPLIT,SPLIT,SPLIT,/zh-hk/category/packaging/,official_slot_intended,非建议页 /zh-hk/product/food-boxes/ 居首（102 曝光@25.30），建议承接 /zh-hk/category/packaging/ 自身 55.21 位
+zh-hk,紙盒印刷,198,43.8182,INTENDED_HOLDS,INTENDED_HOLDS,INTENDED_HOLDS,/zh-hk/category/packaging/,official_slot_intended,主承接占主导（78 曝光，份额 39.4%，自身位次 46.41）
+zh-hk,禮盒訂製,108,38.9454,SPLIT,SPLIT,SPLIT,/zh-hk/category/packaging/,official_slot_intended,非建议页 /zh-hk/product/rigid-boxes/ 居首（59 曝光@32.61），建议承接 /zh-hk/category/packaging/ 自身 47.77 位
+zh-hk,食品包裝印刷,411,17.7403,,,SPLIT,/zh-hk/product/food-boxes/,observed_top_page,建议主承接虽为第一（214 曝光@13.63），但 /zh-hk/blog/food-packaging-printing-guide/ 分流 37.7%
+zh-hk,食品印刷,196,15.3507,,,SPLIT,/zh-hk/product/food-boxes/,observed_top_page,建议主承接虽为第一（106 曝光@16.73），但 /zh-hk/blog/food-packaging-printing-guide/ 分流 39.8%
+zh-hk,紙袋印刷,382,34.2545,,,INTENDED_HOLDS,/zh-hk/category/paper-bags/,observed_top_page,主承接占主导（178 曝光，份额 46.6%，自身位次 30.31）
+zh-hk,訂做紙袋,215,28.0657,,,INTENDED_HOLDS,/zh-hk/category/paper-bags/,observed_top_page,主承接占主导（160 曝光，份额 74.4%，自身位次 27.65）
+zh-hk,書刊印刷,321,50.7427,BLOG_SWALLOWS,BLOG_SWALLOWS,BLOG_DEEP_SPLIT,/zh-hk/category/books/,official_slot_intended,Blog 居首但自身也仅 40.82 位（份额 39.9%），非 Blog 独吞首页而是内耗
+zh-hk,印書,192,49.7719,SPLIT,SPLIT,SPLIT,/zh-hk/category/books/,official_slot_intended,非建议页 /zh-hk/product/catalog-printing/ 居首（73 曝光@41.84），建议承接 /zh-hk/category/books/ 自身 63.69 位
+zh-hk,騎馬釘印刷,216,47.9949,,,SPLIT,/zh-hk/blog/saddle-stitch-booklet-printing-guide/,observed_top_page,建议主承接虽为第一（57 曝光@43.51），但 /zh-hk/product/saddle-stitch-booklets/ 分流 25.9%
+zh-hk,騎馬釘書刊,160,39.7991,,,INTENDED_HOLDS,/zh-hk/product/saddle-stitch-booklets/,observed_top_page,主承接占主导（79 曝光，份额 49.4%，自身位次 42.82）
+zh-hk,小冊子印刷,14,19.8571,INTENDED_ABSENT,INTENDED_ABSENT,INTENDED_ABSENT,/zh-hk/product/saddle-stitch-booklets/,official_slot_intended,建议承接 /zh-hk/product/saddle-stitch-booklets/ 在该词下无曝光行；实测流量集中在 /zh-hk/category/books/（57.1% 曝光）
+zh-hk,宣傳單張印刷,302,44.6105,INTENDED_HOLDS,INTENDED_HOLDS,SPLIT,/zh-hk/category/flyers/,official_slot_intended,建议主承接虽为第一（158 曝光@35.75），但 /zh-hk/product/a4-flyers/ 分流 25.2%
+zh-hk,宣傳單張,200,49.9855,INTENDED_HOLDS,INTENDED_HOLDS,SPLIT,/zh-hk/category/flyers/,official_slot_intended,建议主承接虽为第一（130 曝光@45.80），但 /zh-hk/product/a4-flyers/ 分流 28.5%
+zh-hk,摺頁印刷,128,29.7689,INTENDED_HOLDS,INTENDED_HOLDS,SPLIT,/zh-hk/product/folded-leaflets/,official_slot_intended,建议主承接虽为第一（66 曝光@30.20），但 /zh-hk/blog/folded-leaflet-printing-guide/ 分流 48.4%
+zh-hk,可移貼紙,94,17.976,INTENDED_HOLDS,INTENDED_HOLDS,INTENDED_HOLDS,/zh-hk/product/removable-stickers/,official_slot_intended,主承接占主导（62 曝光，份额 66.0%，自身位次 12.98）
+zh-hk,戶外貼紙,417,38.6858,,,SPLIT,/zh-hk/product/waterproof-stickers/,observed_top_page,建议主承接虽为第一（147 曝光@18.46），但 /zh-hk/product/removable-stickers/ 分流 29.5%
+zh-hk,透明貼紙,67,25.597,,,INTENDED_HOLDS,/zh-hk/product/transparent-stickers/,observed_top_page,主承接占主导（52 曝光，份额 77.6%，自身位次 24.00）
+zh-hk,即日印刷,24,10.4175,BLOG_SWALLOWS,BLOG_SWALLOWS,INTENDED_ABSENT,/zh-hk/services/rush-printing-delivery/,official_slot_intended,建议承接 /zh-hk/services/rush-printing-delivery/ 在该词下无曝光行；实测流量集中在 /zh-hk/blog/rush-printing-hk-guide/（87.5% 曝光）
+zh-hk,即日急件,44,13.7968,,,SPLIT,/zh-hk/blog/rush-printing-hk-guide/,observed_top_page,建议主承接虽为第一（22 曝光@12.73），但 /zh-hk/ 分流 34.1%
+zh-hk,a1 印刷 即日,60,6.046,,,SPLIT,/zh-hk/,observed_top_page,建议主承接虽为第一（36 曝光@4.19），但 /zh-hk/product/a1-posters/ 分流 40.0%
+zh-hk,a1海報,7,2.4286,,,SPLIT,/zh-hk/product/a1-posters/,observed_top_page,建议主承接虽为第一（4 曝光@1.00），但 /zh-hk/blog/poster-printing-price-guide/ 分流 28.6%
+zh-hk,a2 印刷,14,13.2829,INTENDED_HOLDS,INTENDED_HOLDS,SPLIT,/zh-hk/product/a2-posters/,official_slot_intended,建议主承接虽为第一（7 曝光@11.14），但 /zh-hk/ 分流 42.9%
+zh-hk,證書印刷,15,11.404,BLOG_SWALLOWS,BLOG_SWALLOWS,BLOG_IN_PAGE1_BRIDGE,/zh-hk/product/certificates/,official_slot_intended,Blog /zh-hk/blog/certificate-printing-guide/ 已在首页（9.62）且占 86.7% 曝光；加首屏采购桥接卡指向 /zh-hk/product/certificates/
+zh-hk,利是封印刷,128,44.2992,INTENDED_HOLDS,INTENDED_HOLDS,SPLIT,/zh-hk/category/red-packets/,official_slot_intended,建议主承接虽为第一（67 曝光@35.24），但 /zh-hk/product/custom-red-packets/ 分流 26.6%
+zh-hk,利是封訂製,94,39.6576,,,SPLIT,/zh-hk/category/red-packets/,observed_top_page,建议主承接虽为第一（53 曝光@24.79），但 /zh-hk/product/custom-red-packets/ 分流 35.1%
+zh-hk,易拉架印刷,180,60.8848,BLOG_SWALLOWS,BLOG_SWALLOWS,BLOG_DEEP_SPLIT,/zh-hk/product/roll-up-banners/,official_slot_intended,Blog 居首但自身也仅 50.55 位（份额 45.6%），非 Blog 独吞首页而是内耗
+zh-hk,學校印刷,107,23.618,BLOG_SWALLOWS,BLOG_SWALLOWS,BLOG_INFORMATIONAL_BRIDGE,/zh-hk/category/educational/,official_slot_intended,Blog /zh-hk/blog/campus-education-printing-pillar-guide/ 自身位次 14.07 匹配信息意图（份额 54.2%）；应桥接报价不削 Blog
+zh-hk,印刷公司,167,41.1351,,,SPLIT,/zh-hk/blog/hong-kong-printing-guide/,observed_top_page,建议主承接虽为第一（124 曝光@38.98），但 /zh-hk/ 分流 25.8%
+zh-hk,香港印刷,22,11.05,INTENDED_HOLDS,INTENDED_HOLDS,INTENDED_HOLDS,/zh-hk/,official_slot_intended,主承接占主导（22 曝光，份额 100.0%，自身位次 11.05）
+en,small batch stickers,54,8.7211,,,INTENDED_HOLDS,/en/product/small-batch-stickers/,observed_top_page,主承接占主导（51 曝光，份额 94.4%，自身位次 7.94）
+en,small batch sticker printing,29,8.2717,INTENDED_HOLDS,INTENDED_HOLDS,INTENDED_HOLDS,/en/product/small-batch-stickers/,official_slot_intended,主承接占主导（28 曝光，份额 96.5%，自身位次 7.96）
+en,bulk desk calendars,12,10.5,,,INTENDED_HOLDS,/en/product/desk-calendars/,observed_top_page,主承接占主导（12 曝光，份额 100.0%，自身位次 10.50）
+en,china catalog printing,104,16.5415,BLOG_SWALLOWS,BLOG_SWALLOWS,BLOG_DEEP_SPLIT,/en/product/catalog-printing/,official_slot_intended,Blog 居首但自身也仅 15.14 位（份额 84.6%），非 Blog 独吞首页而是内耗
+en,catalog printing china,45,17.4916,BLOG_SWALLOWS,BLOG_SWALLOWS,BLOG_DEEP_SPLIT,/en/product/catalog-printing/,official_slot_intended,Blog 居首但自身也仅 16.32 位（份额 91.1%），非 Blog 独吞首页而是内耗
+en,catalogue printing china,35,21.056,,,SPLIT,/en/blog/catalog-printing-china-supplier-guide/,observed_top_page,建议主承接虽为第一（21 曝光@17.14），但 /en/product/catalog-printing/ 分流 40.0%
+en,china catalog printing for sale,19,23.7916,,,SPLIT,/en/product/catalog-printing/,observed_top_page,建议主承接虽为第一（14 曝光@18.36），但 /en/blog/catalog-printing-china-supplier-guide/ 分流 26.3%
+en,bulk catalog printing,27,26.26,,,INTENDED_HOLDS,/en/product/catalog-printing/,observed_top_page,主承接占主导（27 曝光，份额 100.0%，自身位次 26.26）
+en,wholesale catalog printing,25,29.68,,,INTENDED_HOLDS,/en/product/catalog-printing/,observed_top_page,主承接占主导（25 曝光，份额 100.0%，自身位次 29.68）
+en,exercise book printing,77,29.7522,,,INTENDED_HOLDS,/en/product/exercise-books/,observed_top_page,主承接占主导（76 曝光，份额 98.7%，自身位次 29.92）
+en,doujinshi printing,70,15.3024,INTENDED_HOLDS,INTENDED_HOLDS,INTENDED_HOLDS,/en/product/doujinshi-printing/,official_slot_intended,主承接占主导（61 曝光，份额 87.1%，自身位次 12.56）
+en,adhesive posters,58,12.5,,,INTENDED_HOLDS,/en/product/adhesive-posters/,observed_top_page,主承接占主导（58 曝光，份额 100.0%，自身位次 12.50）
+en,a2 poster printing,68,47.1807,,,INTENDED_HOLDS,/en/product/a2-posters/,observed_top_page,主承接占主导（67 曝光，份额 98.5%，自身位次 47.87）
+en,peel and stick posters wholesale,45,41.4,,,INTENDED_HOLDS,/en/product/adhesive-posters/,observed_top_page,主承接占主导（45 曝光，份额 100.0%，自身位次 41.40）
+en,kraft paper bags wholesale,37,57.49,,,INTENDED_HOLDS,/en/product/kraft-paper-bags/,observed_top_page,主承接占主导（37 曝光，份额 100.0%，自身位次 57.49）
+en,double sided flyers,20,47.4,,,INTENDED_HOLDS,/en/product/double-sided-flyers/,observed_top_page,主承接占主导（20 曝光，份额 100.0%，自身位次 47.40）
+en,hardcover menu printing,3,28.33,,,INTENDED_HOLDS,/en/product/hardcover-menus/,observed_top_page,主承接占主导（3 曝光，份额 100.0%，自身位次 28.33）
+en,wedding invitations hong kong online,22,49.55,,,INTENDED_HOLDS,/en/category/wedding-invitations/,observed_top_page,主承接占主导（22 曝光，份额 100.0%，自身位次 49.55）
+en,wedding invitations hong kong supplier,22,51.05,,,INTENDED_HOLDS,/en/category/wedding-invitations/,observed_top_page,主承接占主导（22 曝光，份额 100.0%，自身位次 51.05）
+en,calendar sizes,84,27.1435,,,SPLIT,/en/blog/calendar-printing-guide/,observed_top_page,建议主承接虽为第一（47 曝光@13.96），但 /en/blog/calendar-sizes-print-reference/ 分流 44.0%
+en,paper bag print file requirements,83,13.9742,,,SPLIT,/en/blog/paper-bag-printing-guide/,observed_top_page,建议主承接虽为第一（49 曝光@15.24），但 /en/blog/paper-bag-buying-guide/ 分流 41.0%
+en,paper bag thickness guide,81,14.136,,,SPLIT,/en/blog/eco-paper-bag-gsm/,observed_top_page,建议主承接虽为第一（34 曝光@16.50），但 /en/guide/eco-paper-bag-gsm/ 分流 35.8%
+en,importing paper bags faq,43,12.7202,,,INTENDED_HOLDS,/en/blog/paper-bag-buying-guide/,observed_top_page,主承接占主导（34 曝光，份额 79.1%，自身位次 12.94）

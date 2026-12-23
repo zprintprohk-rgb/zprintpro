@@ -1,0 +1,68 @@
+{
+  "passed": 11,
+  "total": 11,
+  "all_pass": true,
+  "performance_local_ssr_ms": {
+    "n": 4,
+    "median": 118.4,
+    "max": 127.6
+  },
+  "port_cleaned_closed": true,
+  "checks": [
+    {
+      "name": "zh-hk certificates HTTP 200 & title/meta/H1/canonical unchanged vs prod",
+      "ok": true,
+      "detail": "title=證書印刷 | 專業印刷 品質保證 | 10張起 HK$8起 | 智印港 h1n=1"
+    },
+    {
+      "name": "zh-hk certificates FAQ schema==visible mismatch=0",
+      "ok": true,
+      "detail": "n=10 mm=0"
+    },
+    {
+      "name": "zh certificates textbook & proof SLA strings removed",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "en certificates HTTP 200 & title/meta/H1/canonical unchanged vs prod",
+      "ok": true,
+      "detail": "title=Certificates | 10 MOQ $2.76 | 4-Day Proo h1n=1"
+    },
+    {
+      "name": "en certificates FAQ schema==visible mismatch=0",
+      "ok": true,
+      "detail": "n=10 mm=0"
+    },
+    {
+      "name": "en certificates features localized & hard SLAs removed",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "ja certificates HTTP 200 & title/meta/H1/canonical unchanged vs prod",
+      "ok": true,
+      "detail": "title=賞状印刷｜金箔 銀箔 箔押し｜10枚〜¥386〜｜ZprintPro h1n=1"
+    },
+    {
+      "name": "ja certificates FAQ schema==visible mismatch=0",
+      "ok": true,
+      "detail": "n=10 mm=0"
+    },
+    {
+      "name": "ja certificates features localized & hard SLAs removed",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "blog certificates title/meta/H1/H2 list unchanged vs prod",
+      "ok": true,
+      "detail": "h2n=13"
+    },
+    {
+      "name": "blog certificates unverified numbers & wrong self-page anchor removed",
+      "ok": true,
+      "detail": "bad=[]"
+    }
+  ]
+}
