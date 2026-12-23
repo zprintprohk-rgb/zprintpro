@@ -765,3 +765,50 @@ zh-hk 真正有曝光规模的头部行业词，**目前没有一个是靠改一
 ---
 
 > **报告完。** 下一步优先级收敛为一句话：**K3 先完成「DeepSeek 额度恢复（拍板 1）+ GSC 后台导出与生成式 AI 纳入确认（拍板 2）+ W1/W2 真值拍板（拍板 3、4）」，执行层在 12-29 / 12-30 复测门控之后按 G2 优先级（食品包裝 → 可移/戶外貼紙 → rush/證書）逐单放量，用固定词集 GSC KPI 验收每一环。**
+---
+
+## 十五、第二轮执行补记（2026-12-23 20:42～21:05，按本报告推荐优先顺序继续执行并已上线）
+
+> **校准日期**: 2026-12-23 21:05（Asia/Shanghai；本轮 Cloudflare Pages 部署完成于 20:59:42，线上探针在其后实抓）
+> **GSC 来源行**: 沿用 `docs/assets/2026-12-23/gsc-query-page-28d.csv`（实际数据止于 2026-12-21）· [證書印刷] · 15 imps · pos 11.40 · 0 clicks（主承接 Blog 行 13@9.62）；[戶外貼紙] · 417 imps · pos 38.69 · 0 clicks
+
+### 15.1 前置边界核查（哪些仍未具备执行条件，未擅自动）
+
+- 被动核查 `GSC数据/`：三语 xlsx 导出最新 mtime 仍为 **2026-12-06**，K3 尚未放入新导出；被动核查 DSH 结果总线与 `dsh-run-*.json`：最后运行仍为 12-23 18:17 daily（402 失败），无新自然运行——因此 **402 额度是否恢复未知，本报告不假定已恢复，也未主动触发付费 DSH 测试**。
+- W2 价格具体数值（`a1_offset`、waterproof `$0.32` vs `$0.05`、月曆区间）K3 尚未给准数，**价格与 MOQ 数字一律未改**（证书 MOQ 维持 K3 11-21 已拍的 10）。
+- W1 支付措辞 K3 未单独回复选项字母，本批**未改支付正文措辞**（仅清理了证书 Blog 内未获拍板的「驗收後支付 50% 尾款」「工商區免費」等无来源交易条款句，将其收敛为「貨款收付方式與運費以訂單確認為準」的中性真值表述）。
+
+### 15.2 已上线交付：证书 SKU 全链路真值整包（提前合并原 12-26 证书卡核心内容，单批一次构建）
+
+- **提交与推送**：本地 4 个 commit（`6ffb766f` 主报告归档、`469432d1` 证书 PDP 与 Blog 第一轮真值、`82d59a3c` Blog 残余价格/付款条款补清、`5d196719` 桥接脚本与 slot 诊断）经 `safe-push.mjs origin_ssh` **一次批量推送**（pre-push GUARD #14 段级 **324 PASS / 0 FAIL**，GUARD #21 规则翻译层 **0 漂移**；每次 commit 的 pre-commit 均为 **0 red**）。远端 main = **`5d196719a0208999931484bab689e2d81b221273`**。
+- **Cloudflare Pages**：`check-runs` 实测 `completed` / `success`，完成时间 **`2026-12-23T12:59:42Z`**（20:59:42 本地，构建约 2m37s）。
+- **改动范围（6 个源码文件，全部只动可见正文，不碰 title/meta/H1/TSV）**：
+  1. `src/data/products.ts`：`certificates` 4 条书刊残留 features（80g–100g 書紙、內頁清晰、騎馬釘或膠裝、頁碼章節習題欄位）替换为严格源自本 SKU `specs`/`description` 的事实（200g–250g 水印紙或棉質紙、四色全彩、燙金/壓凹/局部 UV 以印前確認、A4/A3 標準尺寸）。
+  2. `src/data/product-specs-i18n.ts`：此前 `certificates` **7 条 features 在 SPEC_I18N 中 0 条映射**（en/ja 页直接显示中文书刊特性）；现已为 7 条全部补齐三语映射。
+  3. `src/data/products-content.ts`：仅改 `certificates` 块（同模板的 `school-flyers` 零改动），清除材質/工藝表中的教材行（道林紙教材、書紙作業本、騎馬釘 8-32 頁、膠裝 48 頁）、ISBN 加值服務、`48 小時快遞`、手抄 `<details>` 里的错配起订数（`50 stickers` 等）与 `3-5 days` 硬交期、`$3.00/$5.00` 与基础价不符单价、`2-4 天` 硬配送、日页 `$99` 美国免邮与全額退款/海德堡承诺。**保持 `<h3>` 标题列表与 `<details>` 数量逐字不变**。
+  4. `src/data/product-faqs.ts`：`skuMoneyFAQs.certificates` 第 1 条三语答案去掉 `3-5 個工作天` 与 `1 小時免費打稿`/`1時間無料校正`，保留已拍 MOQ 10 与价格锚（`HK$8`/`$2.76`/`¥386`）改为报价确认；因同源驱动 schema 与可见 FAQ，线上三页 FAQ schema↔可见 mismatch 均为 **0（各 n=10）**。
+  5. `src/data/sku-seo-data.ts`：仅改 ts 权威域 `body` 三语（**TSV 与 `seo.description` meta 未碰**），清除 zh `1 小時內免費數碼打稿` 与 `3–5 個工作天`，清除 en 同页自相矛盾的 `proof within 4 hours` 与 `proof within 1 hour`、`exercise fields` 与 `$99 ship free`，清除 ja `3〜5 営業日`/`24〜48 時間`/`2〜4 日` 硬时效与 `30 秒の AI 即時見積もり`。
+  6. `src/data/blog-data/zh-hk.json`：仅改 `certificate-printing-guide` 的 `content` 字段（raw JSON 字符串内替换，全文件 diff 各次均仅 1 行变化）。清除 `60-70%` 占比、`15-20%`/`50-100%`/`20-30%` 加价率、`年增長率 > 30%` 无源统计、`10 年不退色`、低于 `basePrice=8` 的 `HK$3.5` 单价与 20/30/50 张起订矛盾、未拍板 `15% 批量折扣`、`30 秒回覆正式報價單`、硬交期与未拍付款条款；修正错误内链锚——原来 `href="/zh-hk/product/certificates/"` 却写「證書印刷完整攻略（即本頁）」，已改为准确指向 PDP 的「證書印刷產品頁（規格、10 張起訂與報價）」。`title`/`description`/`H1`/`H2` 列表均未动。
+- **验证结果（本地与线上分开陈述，均为 PASS）**：
+  - 本地：类型检查 `tsc` exit 0、品牌 strict A 类 0、Blog JSON 完整性 3/3 过、MOQ 门 **新漂移 0**；`next build` 成功（First Load JS 共享 87.6 kB 未增）；本地 SSR 断言 **11/11 PASS**（`docs/assets/2026-12-23/certificate-truth-ssr-verification.json`），验证服务器已整树关闭。
+  - 线上生产（`ZP-TruthAudit/1.0` UA，`?cb=5d196719` 缓存穿透，`cf-cache-status: DYNAMIC`）：**证书专项线上探针 10/10 PASS**（`docs/assets/2026-12-23/certificate-truth-live-probe.json`，SHA-256 `76383edbe7f07e77de5f4f92ba5c1c6da84d67e36f85b809db94ad14ccb32eca`），其中 `<title>`、canonical、H1 与线上一致，zh meta description 与原 TSV 值**字节级一致**（meta 冻结硬证）；随后复跑上一轮 T1/T2 的 25 项线上回归断言，**25/25 PASS 无回归**。
+- **存量提醒（本批未动 meta，留给后续单变量窗口）**：证书 TSV `SEO描述(ZH)` 仍含旧「157g 銅版紙 / 3-5 工作天」字样（进 meta description），en title 仍含 `4-Day Proof`——因 title/meta 冻结纪律未在本批触碰，已列入 D7（2026-12-30）后经标题当量与 meta 单变量门控处理的候选事项，切勿让车道提前偷改。
+
+### 15.3 已交付：任务卡→队列桥接脚本与 60 词 slot 补盲（消除「卡写了但车道读不到」与 slot 漏管）
+
+1. **`scripts/k3-cards-to-queue-bridge.py`**（纯标准库，`--selftest` **11/11 PASS**，默认 dry-run 一字不写）：
+   - 已用 `--apply` 将 12 张卡中的 **9 张车道卡**登记进 `.hermes/logs/strategy-task-queue.json`，全部创建为 **`SCHEDULED`** 并附精确 `next_check` 日期（由卡 ID `YYYYMMDD` 解析：12-23、12-25、12-26、12-29、12-30、12-31、2027-01-05 等）。队列 diff 为 **+180 / −0 纯新增**（脚本内已按原件 `indent=1` + LF 无损序列化，不改写 `last_review` 元数据），**READY 数维持原 5 条不变**，既有任务零修改。
+   - **3 张 K3 专属卡**（402 充值、GSC 导出、W1/W2 拍板）不注入车道 READY，单列在桥接报告的 `k3_only_cards`。
+   - 严格遵守队列 `status_policy`：**执行器不得把 SCHEDULED 改写为 READY**。脚本 `--promote-due` 仅设计给 K3/host 在审核 D7 数据后显式调用，且只提升本脚本自建、已到期、非 K3 审批门禁的 SCHEDULED 项；车道日常只读 SCHEDULED 了解后续排期即可。
+2. **slot 补盲与分流深审**：`docs/assets/2026-12-23/deep-review/slot-gap-and-cannibalization-supplement-1223.json` 与同名 `.csv`：
+   - 查明此前 37 个 zh focus 中 16 个、23 个 en focus 中 19 个 `slot_audit_verdict=None` 的原因：`scripts/gsc-query-page-slot-audit.py` 只硬编码审 **52 个固定词**（其中 `flyer printing` 等 10 个老词在 12-23 已 NO_DATA），未覆盖新 G2 词。
+   - 已用同一 verdict 词表为全部 **60 个 focus 词**补齐确定性补充裁决（含规则来源、PM 理由与 D7 冻结门控），`None` 清零。
+   - **`戶外貼紙`（417 曝光，跨页 38.69）错配分流实锤**：`waterproof-stickers` 自身 **147 曝光@18.46**，但 `removable-stickers` 错配承接 **123 曝光@29.84（份额 29.5%）**、`outdoor-posters`（海报页）错配 **58 曝光@74.52**、分类页 59@60.83。跨页 38.69 主要是 29.5% 错配 PDP 拉低的；按冻结纪律，内链锚对称梳理排在 **12-30 D7 之后**执行（让「可移」锚去 removable、「防水/戶外」锚去 waterproof），不提前叠加变量。
+   - **`食品包裝印刷` 修正认知**：Blog `food-packaging-printing-guide`（155 曝光@7.97）**已经有 3 条内链**指向 `food-boxes` PDP（`食品包裝盒` / `食品包裝盒訂製產品頁` 锚）。因此 12-29 卡的重点不是「再补链接数量」，而是 Blog 首屏规格比价桥与 PDP 价格/材质锚吸引力。
+
+### 15.4 下一轮执行优先级更新（12-24 起）
+
+1. **K3 后台两项（不变，仍为最高优先）**：DeepSeek 额度恢复（拍板 1）与 GSC 导出 / Generative AI 纳入确认（拍板 2）。
+2. **12-25 19:23 weekly 车道**：若额度已恢复，首次执行固定词集 KPI + 固定 12 行 ja 保护 + W-GEO-GSC；若仍 402，按契约只写 BLOCKED 立即收尾。
+3. **12-29 批次 A D7 与 12-30 批次 B D7 复测**：把本轮已上线的证书真值整包并入批次 B 观察（证书词复测日与批次 B 对齐，首测抓数时记录 `actual_data_end`）；12-30 后依次评估 `食品包裝` G2 桥、证书 TSV meta 与 en title 单变量清理（过 meta/标题当量门）、`戶外貼紙`/`可移貼紙` 双向内链锚对称梳理。
+4. **K3 未拍项保持冻结**：W1 支付措辞、W2 各价格数值、meta/title 修改在拿到 K3 明确选项前，任何车道与人工会话均不得擅自执行。

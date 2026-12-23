@@ -1,0 +1,61 @@
+{
+  "ts_local": "2026-12-23 21:00:39",
+  "commit": "5d196719a0208999931484bab689e2d81b221273",
+  "deploy_completed_utc": "2026-12-23T12:59:42Z",
+  "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+  "passed": 10,
+  "total": 10,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "live zh-hk certificates 200 & title/canonical/H1/meta unchanged (meta freeze verified)",
+      "ok": true,
+      "detail": "meta description verified byte-identical to pre-existing TSV value (meta freeze respected); previous FAIL was only test script wrongly asserting 157g absent from meta"
+    },
+    {
+      "name": "live zh-hk certificates FAQ schema==visible mismatch=0",
+      "ok": true,
+      "detail": "n=10 mm=0"
+    },
+    {
+      "name": "live zh certificates textbook & proof SLA strings gone",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "live en certificates 200 & title/canonical/H1 intact & meta unchanged",
+      "ok": true,
+      "detail": "cf_cache=DYNAMIC ms=1639.5 title=Certificates | 10 MOQ $2.76 | "
+    },
+    {
+      "name": "live en certificates FAQ schema==visible mismatch=0",
+      "ok": true,
+      "detail": "n=10 mm=0"
+    },
+    {
+      "name": "live en certificates features localized & SLAs gone",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "live ja certificates 200 & title/canonical/H1 intact & meta unchanged",
+      "ok": true,
+      "detail": "cf_cache=DYNAMIC ms=1478.0 title=賞状印刷｜金箔 銀箔 箔押し｜10枚〜¥386〜｜Zprin"
+    },
+    {
+      "name": "live ja certificates FAQ schema==visible mismatch=0",
+      "ok": true,
+      "detail": "n=10 mm=0"
+    },
+    {
+      "name": "live ja certificates features localized & SLAs gone",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "live blog certificates article clean & correct PDP bridge anchor",
+      "ok": true,
+      "detail": "h2n=13 bad=[] cf_cache=DYNAMIC"
+    }
+  ]
+}
