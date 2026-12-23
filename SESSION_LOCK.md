@@ -1,3 +1,29 @@
+## ✅ 已释放 — 2026-12-23 20:25 Kimi Work 主会话（释放方）
+
+- **完成范围**：12-23 战略复盘证据、总线 recover/checkpoint 与 402 lane-status 识别、固定词集词页口径与契约同步、T1/T2 残片有界修复全部完成并落盘。
+- **Git 与部署**：Commit A `f09db2dc`（总线/固定词集/契约）、Commit B `00e4e6ec`（T1/T2 src+TSV）、台账 `e87581ad` 已经 `safe-push.mjs origin_ssh` 推送至远端 main（远端 sha 核实一致）。Cloudflare Pages 于 `2026-12-23T12:09:55Z` 构建成功（success）。
+- **线上实测**：`ZP-TruthAudit/1.0` UA 生产探针 25/25 PASS + hreflang 目标 5/5 HTTP 200 + 3 个缓存穿透 `?cb=e87581ad` 校验全过（证据 `docs/assets/2026-12-23/live-probe-after-push-1223.json`）。
+- **未碰/未夹带**：未 stage 也未回滚他人 dirty 文件（`public/sitemap-image.xml`、`.hermes/_regen-merge-preview.ts`、他人未提交 logs、本地构建生成的 `public/sitemap*.xml` lastmod 变动）；未改 `middleware` 301、贺卡、价格/MOQ 未拍项、checkout/Airwallex。主战略报告与线上探针证据随后做本地归档 commit（不单独 push，节省 CF Pages build 配额）。
+- **后续读锁提示**：本块以下为原持有记录，仅作历史留存；本块顶部即最新状态。
+
+---
+
+## 🔒 持有中 — 2026-12-23 19:46 Kimi Work 主会话（12/23 战略复盘 + T1/T2 有界修复 + 总线自愈）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（本轮接手 12-23 12:35 未提交 T1 残片并完成 T2） |
+| **意图** | ① 完成 k3-review T1（R1–R7/R9 真值与语种残片、R8 中文材质映射；不动 R8 `$0.05` 价格锚）；② 完成 T2（O1–O5 schema/H1/canonical/x-default 同源修复）；③ 总线孤儿锁 recover/checkpoint + 402 lane-status 识别 + 固定词集带钱词统计口径与定时任务契约同步 |
+| **写入范围** | `src/data/product-faqs.ts`、`products-content.ts`、`products.ts`、`sku-seo-data.ts`、`product-specs-i18n.ts`、`src/app/[locale]/services/rush-printing-delivery/page.tsx`、`src/data/category-seo-content.ts`（仅 :1779）、`src/app/[locale]/category/[slug]/page.tsx`（仅 baseMain schema push）、`src/data/blog-data/zh-hk.json`（仅 :132 内嵌 h1→h2）、`src/app/[locale]/payment-methods/page.tsx`（仅 canonical/alternates）、`zprintpro-sku-seo-data.csv`（仅 food-boxes SEO描述(JA)）、`scripts/`（dsh-lane-bus.py / dsh-delivery-index.mjs / lane-status.mjs / money-keyword-page-map.py / fetch_gsc_data.py）、`.hermes/cron-lanes.json`、`.hermes/cron-prompts/` 指定契约文件、报告与 GSC 资产 |
+| **不碰** | R8 `$0.05` 与任何未拍板价格/折扣/MOQ、W1 支付正文措辞、W2 真值未决项、checkout/cart/Airwallex、middleware/301、贺卡资产、名片展示层、Blog→PDP canonical、`public/sitemap-image.xml`、`.hermes/_regen-merge-preview.ts`、他人未提交改动；`git add` 仅精确路径 |
+| **双条件核验** | 2026-12-23 19:41 `src/` MM=0、staged 删除=0；最近 src 写入 12:35:59（静默 >427 min）；18:17 daily 孤儿锁已先经 recover 写真实 FAILED 后回收，当前无 `lane.lock` ✓ |
+| **预计时长** | 120 min（含 tsc + next build + 门禁 + safe-push 尝试） |
+| **释放条件** | 门禁与构建通过、精确 commit 完成、safe-push 尝试结果落盘后，在顶部追加释放记录；线上部署生效与否以实抓证据区分 |
+
+## ✅ 已释放 — 2026-12-08 07:15 Kimi Work 人手会话（四 hub 首屏直答组件独立批 + P0/P1 任务卡）
+
+> **释放结果**：commit `87753d70`（5 文件，+240/−2）已 push（虚拟网卡拦 22 端口，临时走 ssh.github.com:443，推送后 origin/origin_ssh 已恢复标准地址；push-gate OK）。生产 12 URL 探针全 PASS：四 zh-hk hub 首屏直答条在位（组件 HTML 位于正文 hero 图之前）、CTA/H1 未丢，en/ja 同 hub 无此组件（单变量未越界）。CF check-run 号因 GitHub API 匿名限流未取到，以生产探针为部署生效证据。P0/P1 五卡全部 WAITING_K3 落盘，未翻 READY。D7=12-15 复测前不再叠加变量。释放前已在报告 `.hermes/logs/2026-12-08-hub-first-answer-batch.md` 补记上线记录。
+
 ## 🔒 持有中 — 2026-12-08 06:35 Kimi Work 人手会话（四 hub 首屏直答组件独立批 + P0/P1 任务卡）
 
 | 项 | 值 |

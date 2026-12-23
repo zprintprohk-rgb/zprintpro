@@ -1,0 +1,202 @@
+{
+  "label": "post-deploy-live-e87581ad",
+  "ts_local": "2026-12-23 20:12:40",
+  "base": "https://zprintpro.com",
+  "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+  "passed": 25,
+  "total": 25,
+  "all_pass": true,
+  "performance": {
+    "requests": 18,
+    "min_ms": 736.1,
+    "median_ms": 1301.2,
+    "p90_ms": 1688.6,
+    "max_ms": 6777.7,
+    "note": "production live HTTP wall time from local machine via ZP-TruthAudit UA; not edge-internal benchmark"
+  },
+  "checks": [
+    {
+      "name": "rush zh-hk FAQ schema==visible 0 mismatch (6/6)",
+      "ok": true,
+      "detail": "n=6 mismatch=0 []"
+    },
+    {
+      "name": "rush zh-hk canonical self & 1 H1",
+      "ok": true,
+      "detail": "can=https://zprintpro.com/zh-hk/services/rush-printing-delivery/ h1=1"
+    },
+    {
+      "name": "rush en FAQ schema==visible 0 mismatch (6/6)",
+      "ok": true,
+      "detail": "n=6 mismatch=0 []"
+    },
+    {
+      "name": "rush en canonical self & 1 H1",
+      "ok": true,
+      "detail": "can=https://zprintpro.com/en/services/rush-printing-delivery/ h1=1"
+    },
+    {
+      "name": "rush ja FAQ schema==visible 0 mismatch (6/6)",
+      "ok": true,
+      "detail": "n=6 mismatch=0 []"
+    },
+    {
+      "name": "rush ja canonical self & 1 H1",
+      "ok": true,
+      "detail": "can=https://zprintpro.com/ja/services/rush-printing-delivery/ h1=1"
+    },
+    {
+      "name": "zh category/calendars FAQ markdown & mismatch = 0",
+      "ok": true,
+      "detail": "md=0 mismatch=0 totalQ=27"
+    },
+    {
+      "name": "poster-printing-guide exactly 1 H1 and h2 replacement present",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "name": "payment-methods zh-hk self canonical + hreflang x-default/zh-Hant-HK/en/ja",
+      "ok": true,
+      "detail": "can=https://zprintpro.com/zh-hk/payment-methods/"
+    },
+    {
+      "name": "payment-methods en self canonical + hreflang x-default/zh-Hant-HK/en/ja",
+      "ok": true,
+      "detail": "can=https://zprintpro.com/en/payment-methods/"
+    },
+    {
+      "name": "payment-methods ja self canonical + hreflang x-default/zh-Hant-HK/en/ja",
+      "ok": true,
+      "detail": "can=https://zprintpro.com/ja/payment-methods/"
+    },
+    {
+      "name": "en removable visible features localized (no 【可移膠】/當日打樣 in DOM text, has Digital short runs)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en small-batch en bullet updated & title unchanged",
+      "ok": true,
+      "detail": "title=Small Batch Stickers from $0.45 | 10pcs | ZprintPro"
+    },
+    {
+      "name": "ja food-boxes body & meta desc clean (title kept)",
+      "ok": true,
+      "detail": "title=食品包装箱印刷 小ロット 防油 100個〜 ¥101〜 | ZprintPro"
+    },
+    {
+      "name": "ja removable proof 24h string removed (legit reposition window allowed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zh transparent-stickers related card 5-7天交期 removed & new card present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zh removable-stickers related card 5-7天交期 removed & new card present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en category/stickers Chinese roll material localized & R8 $0.05 untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en outdoor-posters R1/R2 target strings absent & canonical self",
+      "ok": true,
+      "detail": "remaining=[]"
+    },
+    {
+      "name": "en display-posters R1/R2 target strings absent & canonical self",
+      "ok": true,
+      "detail": "remaining=[]"
+    },
+    {
+      "name": "en adhesive-posters R1/R2 target strings absent & canonical self",
+      "ok": true,
+      "detail": "remaining=[]"
+    },
+    {
+      "name": "FAQ schema==visible on /en/product/removable-stickers/",
+      "ok": true,
+      "detail": "n=13 mismatch=0 []"
+    },
+    {
+      "name": "FAQ schema==visible on /ja/product/removable-stickers/",
+      "ok": true,
+      "detail": "n=13 mismatch=0 []"
+    },
+    {
+      "name": "FAQ schema==visible on /en/product/small-batch-stickers/",
+      "ok": true,
+      "detail": "n=11 mismatch=0 []"
+    },
+    {
+      "name": "FAQ schema==visible on /ja/product/food-boxes/",
+      "ok": true,
+      "detail": "n=12 mismatch=0 []"
+    }
+  ],
+  "commit_verified_live": "e87581ad00e2a680e85350a056186cbe4ce7b9a6",
+  "deploy_completed_utc": "2026-12-23T12:09:55Z",
+  "hreflang_target_checks": [
+    {
+      "hreflang": "zh-Hant-HK",
+      "url": "https://zprintpro.com/zh-hk/payment-methods/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "hreflang": "zh-HK",
+      "url": "https://zprintpro.com/zh-hk/payment-methods/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "hreflang": "en",
+      "url": "https://zprintpro.com/en/payment-methods/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "hreflang": "ja",
+      "url": "https://zprintpro.com/ja/payment-methods/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "hreflang": "x-default",
+      "url": "https://zprintpro.com/zh-hk/payment-methods/",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "cache_bust_checks": [
+    {
+      "url": "/en/category/stickers/?cb=e87581ad",
+      "status": 200,
+      "needle": "Coated paper (hot-melt adhesive)",
+      "ok": true,
+      "cf_cache": "DYNAMIC"
+    },
+    {
+      "url": "/en/product/removable-stickers/?cb=e87581ad",
+      "status": 200,
+      "needle": "Digital short runs",
+      "ok": true,
+      "cf_cache": "DYNAMIC"
+    },
+    {
+      "url": "/zh-hk/payment-methods/?cb=e87581ad",
+      "status": 200,
+      "needle": "https://zprintpro.com/zh-hk/payment-methods/",
+      "ok": true,
+      "cf_cache": "DYNAMIC"
+    }
+  ],
+  "all_pass_including_alts_and_cb": true
+}
