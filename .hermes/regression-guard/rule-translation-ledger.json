@@ -1,7 +1,7 @@
 {
  "schema": "rule-translation-ledger/v1",
  "note": "SSoT 变更必须同步刷新「生成位置」与「门禁位置」；本台账是三者绑定的唯一凭据 (门童 #21)",
- "updated_at": "2026-12-20T02:03:45.159Z",
+ "updated_at": "2026-12-23T12:06:28.750Z",
  "bindings": {
   "blog-12-segment-skeleton": {
    "title": "深度 blog 12 段骨架 (SSoT §3.1 + §5.3)",
@@ -39,7 +39,7 @@
    "producers": [
     {
      "path": ".hermes/cron-prompts/zprintpro-weekly-meta-refresh.md",
-     "sha256": "3027a16afb276e015eba341f50d1c835d2e2dc37485fe2a0d2452293f918144a"
+     "sha256": "910fd28dd9d17029de7da4eeabe9bd4e05e6dca8d679e3e285004a6a0c7f9ae4"
     }
    ],
    "guards": [
