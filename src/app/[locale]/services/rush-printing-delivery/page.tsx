@@ -14,6 +14,7 @@ import RushPriceTable from '@/components/services/RushPriceTable';
 import RushFaq from '@/components/services/RushFaq';
 import RushCtaForm from '@/components/services/RushCtaForm';
 import RushFloating from '@/components/services/RushFloating';
+import { RUSH } from '@/components/services/rush-data';
 
 // 2026-10-15 A2 CPU 治理: 本页参数全部构建期确定, 未知参数一律静态 404 (dynamicParams=false),
 // 消除 Node fallback 函数 (next-on-pages 要求动态路由全 edge, 带 fallback 即构建失败)
@@ -99,33 +100,17 @@ export default function RushDeliveryPage({ params }: Props) {
         })}
       />
 
-      {/* JSON-LD 2/3: FAQPage (per K3 卡 §2 Step 5 — mainEntity 换成 RushFaq 新 6 条 verbatim) */}
+      {/* JSON-LD 2/3: FAQPage — 同源 RUSH.faqs（与 RushFaq 可见 6 条逐字一致） */}
       <JsonLd
         data={{
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: locale === 'zh-hk' ? [
-            { '@type': 'Question', name: '即日印刷最快幾耐到？', acceptedAnswer: { '@type': 'Answer', text: '兩檔急件，24 小時內送到：100 張或以上傳單 HKT 11:00 前確認稿件，可當天交付（即日取，A4 上限 200 張、A5 上限 400 張）；其他急件每日 18:00 前落單並確認稿件，通宵印刷，順豐翌日中午 12:00 前送到。急件適用：傳單 100 張起（A4 上限 200／A5 上限 400）、小冊子 10–500 本、摺頁 50–500 份、紙袋 10 個起（翌日中午檔，視乎後工序）等，附加費另計。' } },
-            { '@type': 'Question', name: '即日同普通件價錢差幾多？', acceptedAnswer: { '@type': 'Answer', text: '即日急件優先排產會有附加費，實際差價視乎品類同數量，WhatsApp 30 秒攞精準報價最準。' } },
-            { '@type': 'Question', name: '過咗 18:00 仲得唔得？', acceptedAnswer: { '@type': 'Answer', text: '過咗截單時間可以 WhatsApp 我哋盡力協調，視乎排產情況安排，唔一定保證翌日中午前到。' } },
-            { '@type': 'Question', name: '點樣收貨？', acceptedAnswer: { '@type': 'Answer', text: '順豐送貨上門，全港配送，我哋冇門市自取，落單時確認收貨地址即可。' } },
-            { '@type': 'Question', name: '要準備咩文件？', acceptedAnswer: { '@type': 'Answer', text: 'PDF 或 AI 檔，300dpi，預留 3mm 出血位。唔熟排版可以 WhatsApp 我哋，免費幫你檢查稿件。' } },
-            { '@type': 'Question', name: '落單後可唔可以改稿？', acceptedAnswer: { '@type': 'Answer', text: '上機印刷前都可以免費改稿，開印後就冇得改，所以落單後請盡快確認最終版本。' } },
-          ] : locale === 'en' ? [
-            { '@type': 'Question', name: 'How fast is same-day delivery?', acceptedAnswer: { '@type': 'Answer', text: 'Two rush tiers, delivered within 24 hours. Tier 1: 100+ flyers with artwork confirmed before 11AM HKT — same-day delivery (A4 up to 200 / A5 up to 400). Tier 2: order before 6PM with artwork confirmed — overnight print, SF Express delivers before noon next day. Rush eligible: flyers 100+ (A4 up to 200 / A5 up to 400), booklets 10–500, folded leaflets 50–500 (surcharge applies).' } },
-            { '@type': 'Question', name: 'How much more is rush vs standard?', acceptedAnswer: { '@type': 'Answer', text: 'Rush priority production has a surcharge. Delta depends on product and quantity. 30-second WhatsApp quote is the fastest way.' } },
-            { '@type': 'Question', name: 'Can I order after 6PM?', acceptedAnswer: { '@type': 'Answer', text: 'After cut-off please WhatsApp us, we will try to coordinate. Next-day-noon delivery is not guaranteed.' } },
-            { '@type': 'Question', name: 'How do I receive?', acceptedAnswer: { '@type': 'Answer', text: 'SF Express door-to-door or SF Express delivery. No storefront self-pickup, choose your delivery method at order time.' } },
-            { '@type': 'Question', name: 'What files do I need?', acceptedAnswer: { '@type': 'Answer', text: 'PDF or AI, 300dpi, 3mm bleed. Not sure about layout? WhatsApp us for free file check.' } },
-            { '@type': 'Question', name: 'Can I change artwork after ordering?', acceptedAnswer: { '@type': 'Answer', text: 'Free revisions before printing. Once on press, no changes. Please confirm final version promptly.' } },
-          ] : [
-            { '@type': 'Question', name: '当日印刷の最速納期は？', acceptedAnswer: { '@type': 'Answer', text: '特急は2段階、どちらも24時間以内にお届け。1段目：チラシ100枚以上・データを11時（HKT）までに確定で当日仕上げ（A4 上限 200 枚・A5 上限 400 枚）。2段目：毎日18時までのご注文で徹夜印刷、SF翌朝12時前配送。特急対象：チラシ 100枚〜（A4 200枚／A5 400枚上限）・冊子 10–500 部・折りたたみリーフレット 50–500 部など（割増料金）。' } },
-            { '@type': 'Question', name: '通常印刷との価格差は？', acceptedAnswer: { '@type': 'Answer', text: '特急割増料金あり。差額は商品と数量により異なります。WhatsApp 30秒見積もりで確定。' } },
-            { '@type': 'Question', name: '18時過ぎでも対応できますか？', acceptedAnswer: { '@type': 'Answer', text: '締切後は WhatsApp でご相談ください。状況により対応、翌日午前中配送は保証できません。' } },
-            { '@type': 'Question', name: '配送方法は？', acceptedAnswer: { '@type': 'Answer', text: 'SF配送または提携先受取。店舗受取はございません、ご注文時にお選びください。' } },
-            { '@type': 'Question', name: '必要なデータは？', acceptedAnswer: { '@type': 'Answer', text: 'PDF または AI、300dpi、塗り足し 3mm。データ確認は WhatsApp で無料対応。' } },
-            { '@type': 'Question', name: '発注後のデータ変更は？', acceptedAnswer: { '@type': 'Answer', text: '印刷開始前なら無料修正可能。刷了後は変更不可。最終版を速やかにご確認ください。' } },
-          ],
+          // 2026-12-23 T2 O1/O2: schema 与 RushFaq 可见组件同源 (RUSH.faqs)，消除三语 schema/可见不一致
+          mainEntity: RUSH.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
         }}
       />
 

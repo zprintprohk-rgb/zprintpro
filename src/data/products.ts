@@ -715,7 +715,7 @@ export const products: Product[] = [
     slug: 'waterproof-stickers',
     category: 'stickers',
     category_slug: 'stickers',
-    name: '防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙', nameEn: 'Waterproof Stickers / Outdoor Stickers | Waterproof & Die-Cut', nameJa: '防水ステッカー / 屋外ステッカー | 防水ステッカー / ダイカット', title_zh: '防水貼紙 / 戶外貼紙 訂製 10個起印 · 5-7天交期 · 智印港',
+    name: '防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙', nameEn: 'Waterproof Stickers / Outdoor Stickers | Waterproof & Die-Cut', nameJa: '防水ステッカー / 屋外ステッカー | 防水ステッカー / ダイカット', title_zh: '防水貼紙 / 戶外貼紙 訂製 10個起印 · 時效以報價確認 · 智印港',
     description: '防水貼紙 / 戶外貼紙 PVC材質，防水防曬耐磨，適合戶外使用、產品標籤、車身貼紙、設備標識、活動紀念。5-7 天交期，DHL 全球 2-4 天。', descriptionEn: 'Waterproof stickers / outdoor stickers PVC with excellent water, UV, and abrasion resistance. Perfect for outdoor use, product labels, car decals, equipment signs, event souvenirs. 5-7 day turnaround, DHL global 2-4 days.', descriptionJa: '防水ステッカー / 屋外ステッカー PVC、防水・UV・耐摩耗性に優れる。屋外使用、製品ラベル、車用ステッカー、設備サイン、記念品に最適。5-7日納期, DHL グローバル 2-4日。', description_zh: '防水貼紙 / 戶外貼紙 PVC材質，防水防曬耐磨，適合戶外使用、產品標籤、車身貼紙、設備標識、活動紀念。',
     features: [
       '面材：PVC 防水或 PP 合成紙，戶外短期耐候',
@@ -887,7 +887,7 @@ export const products: Product[] = [
       '【3–5 次重貼】24 小時初黏測試，平滑面可反覆調整位置',
       '【異形模切】支援任意形狀裁切，活動分區管理更方便',
       '【可變資料】序號／條碼／QR Code，批次追蹤與防偽',
-      '【數碼快印】10 張起印，當日打樣，適合急件與試產',
+      '【數碼快印】10 張起印，打樣時效以報價確認為準，適合急件與試產',
       '【覆膜選項】啞膜／光膜，提升耐磨與抗污能力',
     ],
     specs: {

@@ -392,8 +392,15 @@ export default function CategoryPage({
         }
         const baseMain = (baseFaq && (baseFaq as { mainEntity?: Array<{ name?: string }> }).mainEntity) || [];
         for (const q of baseMain) {
-          if (!q.name || isDup(q.name)) continue;
-          mainEntity.push(q);
+          if (!q.name || isDup(stripInlineMd(q.name))) continue;
+          const bq = q as { name?: string; acceptedAnswer?: { text?: string; [key: string]: unknown } };
+          mainEntity.push({
+            ...q,
+            name: stripInlineMd(q.name),
+            ...(bq.acceptedAnswer
+              ? { acceptedAnswer: { ...bq.acceptedAnswer, text: stripInlineMd(bq.acceptedAnswer.text || '') } }
+              : {}),
+          });
         }
         for (const f of extraFaqs) {
           if (isDup(f.q)) continue;

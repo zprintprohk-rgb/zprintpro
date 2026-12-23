@@ -574,7 +574,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：紙材・箔色・サイズ・数量・両面/片面・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで出血・解像度・CMYK 色彩を事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -811,7 +811,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：紙質・UV パターン・サイズ・数量・両面/片面・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで UV エリアを事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -1044,7 +1044,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：紙質・ラミネーション・サイズ・数量・両面/片面・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -1276,7 +1276,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：紙質・角丸半径・サイズ・数量・両面/片面・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -1656,7 +1656,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <details class="my-2"><summary><strong>Can I get custom die-cut shapes?</strong></summary><p>Yes. Any outline: circle, oval, bottle contour, logo silhouette, or custom shape. Submit a vector path; we cut precisely to your spec.</p></details>
 <details class="my-2"><summary><strong>How is shipping calculated to my country?</strong></summary><p>US orders over $100 ship free via DHL Express (2-4 business days). UK/AU orders over £80 / AU$150 ship free. KR/SG/AE ship via DHL Express at standard rates (calculated at checkout). Tracking provided for all shipments.</p></details>
 <details class="my-2"><summary><strong>What if I'm not happy with the print quality?</strong></summary><p>We provide free digital color proofing before production. If the final print drifts from approved proof, we reprint at no cost or refund in full, within 14 days of receipt.</p></details>`,
-    longDescriptionJa: `透明ステッカーをZprintProでご注文。PET素材+防水・防晒・耐磨耗+プロ4色印刷+変形カット対応のプレミアム透明ステッカー印刷です。食品ブランド・化粧品・商品ラベル・容器裝飾・アーティスト・クリエイター向けに、無地感ラベルやガラス容器でのラベルレス効果を実現します。【素材】PET（透明/乳白半透明/艶消し）、接着剤は一般強粘着/再剥離/耐水強粘着から選択。【サイズ】最小20mm～最大300mmまで対応。【印刷方式】顔料インクUV印刷（耐候性◎）、CMYK+特色（白インク/メタリック）対応。透明フィルムに白を下刷りして上からCMYK印刷することで、透明素材でも発色鮮明に再現できます。【カット】標準カット（四角/円/楕円）、変形カット（オリジナル形状/型抜き）、部分型抜き対応。Cut lineパスを含めてIllustrator/PDFでご支給ください。【屋外耐久性】PET素材+UVインクで3年以上、直射日光・雨風に強く自動車ボディや屋外看板にも対応可能。【利用シーン】商品ラベル（食品/化粧品/雑貨）、容器裝飾（ボトル/ジャー/ガラス容器）、アート・クリエイター作品、店舗裝飾（窓・ショーケース）。【納期】20枚から対応（個人のクリエイター少量製作から、法人商品ラベルの10,000枚大量発注まで対応）、最短3営業日で出荷。500枚以上の大量発注は5-7営業日。変形カットや白インク印刷を含む場合はさらに1-2日かかる場合がございます。ご興味の方はサンプル請求（無料）または詳細をご覧ください。
+    longDescriptionJa: `透明ステッカーをZprintProでご注文。PET素材+防水・防晒・耐磨耗+プロ4色印刷+変形カット対応のプレミアム透明ステッカー印刷です。食品ブランド・化粧品・商品ラベル・容器裝飾・アーティスト・クリエイター向けに、無地感ラベルやガラス容器でのラベルレス効果を実現します。【素材】PET（透明/乳白半透明/艶消し）、接着剤は一般強粘着/再剥離/耐水強粘着から選択。【サイズ】最小20mm～最大300mmまで対応。【印刷方式】顔料インクUV印刷（耐候性◎）、CMYK+特色（白インク/メタリック）対応。透明フィルムに白を下刷りして上からCMYK印刷することで、透明素材でも発色鮮明に再現できます。【カット】標準カット（四角/円/楕円）、変形カット（オリジナル形状/型抜き）、部分型抜き対応。Cut lineパスを含めてIllustrator/PDFでご支給ください。【屋外耐久性】PET素材+UVインクで3年以上、直射日光・雨風に強く自動車ボディや屋外看板にも対応可能。【利用シーン】商品ラベル（食品/化粧品/雑貨）、容器裝飾（ボトル/ジャー/ガラス容器）、アート・クリエイター作品、店舗裝飾（窓・ショーケース）。【納期】10枚から対応（個人のクリエイター少量製作から、法人商品ラベルの10,000枚大量発注まで対応）。生産・納期はお見積り時に確認いたします。ご興味の方はサンプル請求（無料）または詳細をご覧ください。
 
 <p><em>ジープリント（ZprintPro）は彩龍印刷が運営する国際印刷ブランドで、アジア自社工場から DHL Express / FedEx で全世界 2-4 日配送。日本向けは国際速達便で 2-4 日お届け。FSC 認証紙、ISO 12647 カラー管理、品質管理。</em></p>
 <h3>よくある質問 (FAQ)</h3>
@@ -1844,7 +1844,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：基材・粘着剤・サイズ・数量・ラミネ・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -2628,7 +2628,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：箔色・基材・サイズ・数量・ラミネ・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、箔押しエリアを別レイヤーで明確に分離して ご入稿</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -3937,7 +3937,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：素材・ハンドル色・サイズ・数量・印刷色・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで展開図・ブリード・CMYK を事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -4178,7 +4178,7 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <ol>
   <li><strong>仕様選択</strong>：素材・補強構造・ハンドルスタイル・サイズ・数量・印刷色・オプションを画面上で簡単設定</li>
   <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、構造展開図・ブリード・CMYK を AI 自動チェックで事前検証</li>
-  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF を 24 時間以内にお届け</li>
+  <li><strong>確定・発注</strong>：総額表示を確認、決済方法で完了。色校正 PDF の内容・納期はお見積り時に確認いたします</li>
 </ol>
 
 <h3>失敗しない発注のための 5 つのポイント</h3>
@@ -5723,7 +5723,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 <details class="my-2"><summary><strong>What's the maximum size?</strong></summary><p>Single-piece up to 1200×2400mm (foam board, gator board). Larger formats split into panels and seam together. Sintra PVC up to 1500×3000mm single-piece.</p></details>
 <details class="my-2"><summary><strong>Do you offer double-sided printing?</strong></summary><p>Yes. Double-sided printing on foam, gator, and sintra. Mounting hardware and bases available for self-standing displays.</p></details>
 <details class="my-2"><summary><strong>Can I get free-standing displays?</strong></summary><p>Yes. We offer easel backs, A-frame stands, and table-top holders for select sizes. Custom display hardware available for 100+ orders.</p></details>
-<details class="my-2"><summary><strong>How long does production take?</strong></summary><p>Standard 3-5 days for foam board, 5-7 days for gator/sintra. Rush 2-3 day available for select sizes.</p></details>
+<details class="my-2"><summary><strong>How long does production take?</strong></summary><p>Production timing and rush availability are confirmed at quote.</p></details>
 
 <p><em>Printed in our Asia facility, shipped worldwide via DHL Express. ZprintPro — your global printing partner for trade show displays, retail pop-ups, and event signage.</em></p>
 

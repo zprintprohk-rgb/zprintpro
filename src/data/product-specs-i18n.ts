@@ -282,7 +282,7 @@ export const SPEC_I18N: Record<string, SpecI18nValue> = {
   "最小約 15×15mm，最大約 250×350mm": { 'zh-hk': "最小約 15×15mm，最大約 250×350mm", en: "Min. approx. 15×15mm, max. approx. 250×350mm", ja: "最小約 15×15mm、最大約 250×350mm" },
   "A4 起印；單張尺寸最小 10×10mm，最大 300×400mm": { 'zh-hk': "A4 起印；單張尺寸最小 10×10mm，最大 300×400mm", en: "From A4; single-sheet min. 10×10mm, max. 300×400mm", ja: "A4 から対応；単片最小 10×10mm、最大 300×400mm" },
   // 2026-11-26 SMALLBATCH B4：features 7 條三語映射（k3-review 11-25 §3.2 B4，en 頁 zh-Hant bullet 移除；en/ja 交期條按批准口徑條件化，zh-hk 原文逐字不變）
-  "【A4 起印】無最低數量壓力，適合試產與限量活動": { 'zh-hk': "【A4 起印】無最低數量壓力，適合試產與限量活動", en: "【From one A4 sheet】No bulk inventory pressure — ideal for test runs and limited events", ja: "【A4 から】大量ロットの在庫圧力なし。試作・限定イベントに最適" },
+  "【A4 起印】無最低數量壓力，適合試產與限量活動": { 'zh-hk': "【A4 起印】無最低數量壓力，適合試產與限量活動", en: "Small batch from 10 pcs per design — no bulk inventory pressure, ideal for test runs and limited events (A4 sheet imposition available)", ja: "【A4 から】大量ロットの在庫圧力なし。試作・限定イベントに最適" },
   "【多材質】銅版紙／PP／PVC／Kraft，匹配品牌調性": { 'zh-hk': "【多材質】銅版紙／PP／PVC／Kraft，匹配品牌調性", en: "【Multiple stocks】Coated paper / PP / PVC / Kraft to match your brand tone", ja: "【多素材】コート紙／PP／PVC／クラフト紙をブランドのトーンに合わせて選択" },
   "【Delta E ≤3】ICC 色彩管理，品牌色穩定還原": { 'zh-hk': "【Delta E ≤3】ICC 色彩管理，品牌色穩定還原", en: "【Delta E ≤3】ICC color management for faithful brand-color reproduction", ja: "【Delta E ≤3】ICCカラーマネジメントでブランドカラーを安定再現" },
   "【免費刀模】異形模切與圓角設計，印前免費檢查": { 'zh-hk': "【免費刀模】異形模切與圓角設計，印前免費檢查", en: "【Free die-cut setup】Custom shapes and rounded corners with free prepress file check", ja: "【刀型無料】変形カット・角丸デザインに対応、入稿前チェックは無料" },
@@ -354,6 +354,15 @@ export const SPEC_I18N: Record<string, SpecI18nValue> = {
   "A7 (74×105mm) / 90×120mm / 自訂": { 'zh-hk': "A7 (74×105mm) / 90×120mm / 自訂", en: "A7 (74×105mm) / 90×120mm / custom", ja: "A7（74×105mm）／90×120mm／カスタム" },
   "A6 (105×148mm) / A5 對摺 / 自訂站立": { 'zh-hk': "A6 (105×148mm) / A5 對摺 / 自訂站立", en: "A6 (105×148mm) / A5 folded / custom standing", ja: "A6（105×148mm）／A5 二つ折り／自立型カスタム" },
   "A1 (594×841mm) / A2 (420×594mm) / 自訂": { 'zh-hk': "A1 (594×841mm) / A2 (420×594mm) / 自訂", en: "A1 (594×841mm) / A2 (420×594mm) / custom", ja: "A1（594×841mm）／A2（420×594mm）／カスタム" },
+  // 2026-12-23 T1 R4/R8 (zh-hk 原文保持 products.ts 逐字不變, en/ja 補齊本地化映射, 消除 fallback 中文 bullet / 中文材質)
+  "【可移膠】移除不留殘膠，保護車漆與玻璃表面": { 'zh-hk': "【可移膠】移除不留殘膠，保護車漆與玻璃表面", en: "Removable adhesive — clean removal without residue, protects car paint and glass surfaces", ja: "はがせる粘着剤 — 糊残りが少なく、車両塗装やガラス面を保護" },
+  "【PP/PET 面材】可選合成紙或透明膜，適配不同展示需求": { 'zh-hk': "【PP/PET 面材】可選合成紙或透明膜，適配不同展示需求", en: "PP/PET face stock — synthetic paper or clear film options for different display needs", ja: "PP/PET 面材 — 合成紙または透明フィルムから用途に合わせて選択" },
+  "【3–5 次重貼】24 小時初黏測試，平滑面可反覆調整位置": { 'zh-hk': "【3–5 次重貼】24 小時初黏測試，平滑面可反覆調整位置", en: "Repositionable 3–5 times — 24-hour initial adhesion check on smooth surfaces for position adjustment", ja: "3〜5回の貼り直し対応 — 平滑面で初期接着を確認しながら位置調整が可能" },
+  "【異形模切】支援任意形狀裁切，活動分區管理更方便": { 'zh-hk': "【異形模切】支援任意形狀裁切，活動分區管理更方便", en: "Custom die-cut shapes — cut to artwork outline for easier event zoning and sorting", ja: "型抜きカット — オリジナル形状に対応し、イベント別の仕分けを簡略化" },
+  "【可變資料】序號／條碼／QR Code，批次追蹤與防偽": { 'zh-hk': "【可變資料】序號／條碼／QR Code，批次追蹤與防偽", en: "Variable data — serial numbers, barcodes or QR codes for batch tracking and anti-counterfeit", ja: "可変データ印刷 — 連番・バーコード・QRコードでロット管理と偽装防止に対応" },
+  "【數碼快印】10 張起印，打樣時效以報價確認為準，適合急件與試產": { 'zh-hk': "【數碼快印】10 張起印，打樣時效以報價確認為準，適合急件與試產", en: "Digital short runs — from 10 pcs, proof timing confirmed at quote; suited to urgent orders and test runs", ja: "デジタル短納期 — 10枚から対応、校正時期は見積時に確定。急ぎのご注文・試作に最適" },
+  "【覆膜選項】啞膜／光膜，提升耐磨與抗污能力": { 'zh-hk': "【覆膜選項】啞膜／光膜，提升耐磨與抗污能力", en: "Lamination options — matte or gloss film to improve abrasion and stain resistance", ja: "ラミネーション選択可 — マット・グロスから選べ、耐摩耗・耐汚染性を向上" },
+  "銅版紙（熱熔膠）＋格仔底紙": { 'zh-hk': "銅版紙（熱熔膠）＋格仔底紙", en: "Coated paper (hot-melt adhesive) + glassine release liner", ja: "コート紙（ホットメルト接着剤）＋グラシン剥離紙" }
 };
 
 /**

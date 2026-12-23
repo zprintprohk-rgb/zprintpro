@@ -21,7 +21,7 @@ const META = {
     title: '付款方式 · 銀行電匯 / 微信 / 支付寶 / PayPal / 跨境匯款 | ZprintPro 智印港',
     description:
       '智印港 接受 5 種付款通道：銀行電匯 (DBS HK)、微信、支付寶、PayPal、支付寶閃速收款。所有訂單經 WhatsApp／電郵人工報價與確認，確認後按指定通道付款，收款後安排生產；交期以報價確認。',
-    canonical: 'https://zprintpro.com/payment-methods/',
+    canonical: 'https://zprintpro.com/zh-hk/payment-methods/',
   },
   en: {
     title: 'Payment Methods · Bank Wire / WeChat Pay / Alipay / PayPal / Flash Collect | ZprintPro',
@@ -43,7 +43,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: m.title,
     description: m.description,
-    alternates: { canonical: m.canonical },
+    alternates: {
+      canonical: m.canonical,
+      languages: {
+        'zh-Hant-HK': 'https://zprintpro.com/zh-hk/payment-methods/',
+        'zh-HK': 'https://zprintpro.com/zh-hk/payment-methods/',
+        'en': 'https://zprintpro.com/en/payment-methods/',
+        'ja': 'https://zprintpro.com/ja/payment-methods/',
+        'x-default': 'https://zprintpro.com/zh-hk/payment-methods/',
+      },
+    },
   };
 }
 

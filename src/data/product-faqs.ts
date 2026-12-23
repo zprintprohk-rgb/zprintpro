@@ -363,9 +363,9 @@ export const postersFAQs: FAQItem[] = [
       'ja': 'ポスター印刷の最小ロットは何枚からですか？',
     },
     answer: {
-      'zh-hk': '智印港提供A2海報印刷服務，最低10張起訂。無論是戶外防水海報、展覽海報或燙金海報，均可少批量定製，適合活動宣傳及零售推廣。詳情請參閱《海報印刷完全指南》。',
-      'en': 'ZprintPro offers A2 poster printing with a minimum order of 10 copies. Whether outdoor waterproof posters, exhibition posters, or foil-stamped posters, we support small orders perfect for event promotion and retail advertising. See our Poster Printing Guide for details.',
-      'ja': 'ZprintProではA2ポスター印刷に対応しており、最小ロットは10枚からです。屋外防水ポスター、展示会用ポスター、箔押しポスターなど、イベント宣伝や小売広告に最適です。詳しくは「ポスター印刷ガイド」をご覧ください。',
+      'zh-hk': '智印港海報印刷：A2 標準海報 10 張起訂；戶外防水、展架、藝術及背膠海報 1 張起訂。規格與交期以報價確認為準。詳情請參閱《海報印刷完全指南》。',
+      'en': 'ZprintPro poster printing: A2 standard posters start from 10 copies; outdoor waterproof, display-stand, art and adhesive posters start from 1. Specs and timing are confirmed at quote. See our Poster Printing Guide for details.',
+      'ja': 'ZprintProのポスター印刷：A2標準ポスターは10枚から、屋外防水・展示用・アート・粘着ポスターは1枚から対応します。仕様と納期はお見積り時に確認いたします。詳しくは「ポスター印刷ガイド」をご覧ください。',
     },
   },
   {
@@ -387,9 +387,9 @@ export const postersFAQs: FAQItem[] = [
       'ja': '屋外防水ポスターの即日対応はありますか？',
     },
     answer: {
-      'zh-hk': '可以。針對九龍、港島及新界客戶，A2海報印刷（10-100張）最快即日可取。戶外防水海報採用防水PP紙或帆布材質，適合長期戶外展示。建議上午11時前確認稿件。',
-      'en': 'Yes. A2 poster printing (10-100 copies) is available with same-day production. Outdoor waterproof posters use waterproof PP paper or canvas, suitable for long-term outdoor display. Confirm artwork before 11 AM (HKT).',
-      'ja': 'はい。A2ポスター印刷（10〜100枚）は即日生産対応可能です。屋外防水ポスターは防水PP紙またはキャンバスを使用し、長期間の屋外展示に適しています。DHL・FedExで日本全国へお届けします。',
+      'zh-hk': '即日生產視乎尺寸、數量與檔期安排，可否及交期以報價確認為準；建議上午 11 時前確認稿件。戶外防水海報採用防水 PP 紙或帆布材質，適合戶外展示。',
+      'en': 'Same-day production availability depends on size, quantity and schedule; confirm timing at quote and send artwork before 11 AM (HKT). Outdoor waterproof posters use waterproof PP paper or canvas for outdoor display.',
+      'ja': '即日生産の可否・納期はサイズ・数量・スケジュールにより異なり、お見積り時に確認いたします。入稿は午前11時（香港時間）までにお願いします。屋外防水ポスターは防水PP紙またはキャンバスを使用しています。',
     },
   },
   {
@@ -1067,7 +1067,7 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
       answer: {
         'zh-hk': '食品包裝盒 100 個起印、HK$2.5 起/個。流程：提交檔案 → 1 小時免費數碼打稿 → 確認 → 生產交期以報價為準。食品級紙材；大部分盒型為非直接接觸，如需直接接觸可選食品級 BOPP 覆膜；材質證書隨訂單提供。免費刀模線模板。',
         en: 'Food boxes from $0.74/pc at 100 MOQ. Process: submit files, free digital proof in 1 hour, approve, then production lead time is confirmed per order. Food-grade board; most box styles are indirect-contact, and food-grade BOPP lamination is available for direct contact. Material certificates are provided with your order. Free dieline templates.',
-        ja: '食品包装箱は100個〜¥101〜。入稿→1時間無料デジタル校正→確認→生産リードタイムはご注文時に確認。食品グレード紙材を使用し、ほとんどの箱型は間接接触です。直接接触が必要な場合は食品グレード BOPP ラミネートをご利用いただけます。材質証明書はご注文時にご提供します。型紙無料。',
+        ja: '食品包装箱は100個〜¥101〜。入稿→デジタル校正（校正納期はお見積り時に確認）→ご確認後に生産リードタイムを確定。食品グレード紙材を使用し、ほとんどの箱型は間接接触です。直接接触が必要な場合は食品グレード BOPP ラミネートをご利用いただけます。材質証明書はご注文時にご提供します。型紙無料。',
       },
     },
     {
