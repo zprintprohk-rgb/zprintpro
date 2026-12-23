@@ -1195,9 +1195,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '賞状印刷の料金と納期は？',
       },
       answer: {
-        'zh-hk': '證書 10 張起印、HK$8 起/張，3-5 個工作天交貨。燙金/壓紋/局部UV 工藝可選，可加序號印刷，提交檔案後 1 小時免費打稿。',
-        en: 'Certificates from $2.76/pc at 10 MOQ, 3-5 business days. Foil stamping, embossing, spot UV and serial numbering available, free digital proof in 1 hour.',
-        ja: '10枚〜¥386〜、3-5営業日。金箔押し・エンボス・部分UV・通し番号対応、1時間無料校正。',
+        'zh-hk': '證書 10 張起印、HK$8 起/張（實際單價按尺寸與工藝以報價確認為準）。燙金、壓凹、局部 UV 等工藝可選，打稿與生產交期於報價確認時一併確定。',
+        en: 'Certificates from $2.76/pc at 10 MOQ (final unit price confirmed by size and finishing). Foil stamping, embossing and spot UV are available; proof and production timing are confirmed at quotation.',
+        ja: '10枚〜・¥386〜（サイズ・加工により見積もり時に確定）。箔押し・エンボス・部分UVに対応し、校正と生産納期は見積もり時に確定します。',
       },
     },
     {

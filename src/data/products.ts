@@ -5837,11 +5837,11 @@ export const products: Product[] = [
     name: '香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書', nameEn: 'Certificate Printing for Diplomas, Awards & Training Programs', nameJa: '証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書', title_zh: '香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書',
     description: '證書印刷服務，畢業證書、獎狀、校友會證書、培訓證書、榮譽證書首選。封面可加燙金/壓凹/UV 局部工藝。', descriptionEn: 'Certificate printing service for diplomas, awards, alumni certificates, training certificates, honor certificates. Foil stamping, embossing & spot UV available.', descriptionJa: '証明書印刷サービス、卒業証書、賞状、同窓会証書、研修証明書、栄誉証明書に最適。箔押し・エンボス・スポット UV 加工対応。', description_zh: '證書印刷服務，畢業證書、獎狀、校友會證書、培訓證書、榮譽證書首選。封面可加燙金/壓凹/UV 局部工藝。',
     features: [
-      '【80g–100g書紙或道林紙】書寫流暢，不滲墨',
-      '【四色印刷】封面色彩鮮豔，內頁清晰',
-      '【騎馬釘或膠裝】牢固耐用，翻頁順暢',
+      '【200g–250g 水印紙／棉質紙】常規高克重紙材選項，實際紙樣以印前確認為準',
+      '【四色全彩印刷】校徽、徽章與文字圖案色彩清晰',
+      '【燙金／壓凹／局部 UV】表面工藝可選，細節效果以印前確認為準',
       '【浮水印紙】防偽性強，官方認證適用',
-      '【免費排版】頁碼、章節與習題欄位',
+      '【A4／A3 標準尺寸】210×297mm 或 297×420mm 兩種常規尺寸',
       '【10張起訂】小批量數碼，大量柯式',
       '【學期檔期】開學前2週為高峰期'
     ],

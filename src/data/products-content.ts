@@ -10463,42 +10463,42 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
   },
   'certificates': {
     longDescription: `<h3>材質與紙張對比</h3>
-<p>本類產品常用 3 種紙材，分別適用不同預算與使用場景：</p>
+<p>本證書商品常規採用 200g–250g 水印紙或棉質紙，選擇時可參考以下重點：</p>
 <table>
   <thead><tr><th>紙材</th><th>特性</th><th>適用場景</th></tr></thead>
   <tbody>
-    <tr class="border-b border-gray-200"><td>道林紙</td><td>100% 化學漿，紙面光滑細緻，書寫流暢不滲墨，長時間閱讀眼睛不易疲勞</td><td>補習社皇牌教材、學生長時間閱讀的參考書</td></tr>
-    <tr class="border-b border-gray-200"><td>書紙</td><td>機械漿為主，紙面略粗糙但成本較低，吸墨性強適合大量文字</td><td>暑期作業、補充練習、大批量低預算教材</td></tr>
-    <tr><td>水印紙 / 棉質紙 / 無酸紙</td><td>200g-250g，質感高檔，防偽性強</td><td>證書、畢業證書、獎狀、資格證明</td></tr>
+    <tr class="border-b border-gray-200"><td>水印紙（200g–250g）</td><td>紙面帶浮水印特徵，紙質挺括</td><td>畢業證書、資格證明、正式文件</td></tr>
+    <tr class="border-b border-gray-200"><td>棉質紙（200g–250g）</td><td>觸感厚實細緻，適合正式頒授場合</td><td>榮譽獎狀、嘉許證書、紀念證書</td></tr>
+    <tr><td>紙樣與克重確認</td><td>200g 或 250g 實際備貨紙色以確認為準</td><td>大批量訂單建議先確認紙樣再排產</td></tr>
   </tbody>
 </table>
 
 <h3>工藝選擇</h3>
-<p>可選 4 種印刷與後加工藝組合，根據品牌定位與使用場景搭配：</p>
+<p>本證書商品支援四色全彩印刷及多種表面加工工藝，常見組合如下：</p>
 <table>
   <thead><tr><th>工藝</th><th>效果說明</th></tr></thead>
   <tbody>
-    <tr class="border-b border-gray-200"><td>騎馬釘</td><td>8-32 頁，練習簿、單元測驗卷、操卷用書</td></tr>
-    <tr class="border-b border-gray-200"><td>膠裝（無線裝）</td><td>48 頁以上，書脊不易鬆脫，教科書、年度教材</td></tr>
-    <tr class="border-b border-gray-200"><td>燙金 / 燙銀 / 玫瑰金</td><td>證書、獎狀防偽</td></tr>
-    <tr><td>浮水印 / 獨立序號</td><td>證書防偽認證</td></tr>
+    <tr class="border-b border-gray-200"><td>四色全彩印刷</td><td>校徽、徽章、邊框與文字以四色呈現</td></tr>
+    <tr class="border-b border-gray-200"><td>壓凹 / 局部 UV</td><td>局部立體壓紋或光澤點綴，效果以印前確認為準</td></tr>
+    <tr class="border-b border-gray-200"><td>燙金 / 燙銀</td><td>徽章與標題字樣金屬光澤，色樣以印前確認為準</td></tr>
+    <tr><td>浮水印 / 防偽底紋</td><td>提升證書防偽辨識度，可變序號需求以報價確認為準</td></tr>
   </tbody>
 </table>
 
 <h3>印刷工藝說明</h3>
 <ul>
-  <li>封面四色印刷 CMYK 全彩，內頁可選單色或雙色降低成本</li>
-  <li>練習簿內頁可印橫線、方格、田字格或空白，紙張書寫流暢不滲墨</li>
-  <li>教科書與教輔材料印刷對紙張、印刷品質、裝訂耐用度均有嚴格要求</li>
+  <li>採用四色全彩印刷，適用於機構標誌、校徽與證書文字</li>
+  <li>標準尺寸為 A4（210×297mm）或 A3（297×420mm），屬單張證書規格</li>
+  <li>燙金、壓凹、局部 UV 與浮水印防偽底紋的組合細節以印前確認為準</li>
 </ul>
 
 <h3>已服務的本地客戶</h3>
-<p>智印港長期為香港中小學、大學、連鎖補習社、教科書商及企業培訓機構提供學年教材印製服務。10 件起印，48 小時快遞，紙材選用 FSC 認證環保紙。</p>
+<p>常見應用於中小學及大學畢業典禮、培訓機構結業、校友會與企業年度表彰。本商品 10 張起印，打樣、生產與配送時效均以報價確認為準。</p>
 
 <h3>可選加值服務</h3>
-<p>可加印 ISBN 國際標準書號條碼、版權頁、版權聲明、學校 Logo、班級名稱、科目、學年。</p>
+<p>可按稿件加印機構名稱、徽章、年份、簽名欄位與裝飾邊框；每張不同姓名或編號等可變資料需求，其起訂量與費用以報價確認為準。</p>
 
-<p><em>智印港 (ZprintPro) 為彩龍印刷旗下國際印刷服務品牌，深圳平湖廠房，DHL Express / FedEx 全球配送（運費與時效以報價確認）。FSC 認證紙材、ISO 12647 色彩管理、品質管理。</em></p>
+<p><em>由深圳平湖生產基地印製，支援國際配送（運費與配送時效以報價確認），印前規格與色彩以稿件確認為準。</em></p>
 
 
 <h3>適配行業 (Best For)</h3>
@@ -10511,9 +10511,9 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
   <li><strong>競賽頒獎</strong> — 學科比賽獎狀、運動會獎牌證書、才藝比賽獎</li>
 </ul>
 <h3>常見問題 (FAQ)</h3>
-<details class="my-2"><summary><strong>智印港 的最低起印量是多少？</strong></summary><p>智印港支援小批量印刷，貼紙 10 張起、信封 100 張起、禮品包裝盒 100 個起。所有訂單均享 30 秒 AI 智能報價，無需註冊即可獲取即時價格。</p></details>
+<details class="my-2"><summary><strong>智印港 的最低起印量是多少？</strong></summary><p>本證書商品最低起訂量為 10 張。其它品類起訂量各有不同，以各產品頁標示為準；最終報價由人工按規格確認。</p></details>
 <details class="my-2"><summary><strong>印刷交貨期需要多久？特急最快幾耐？</strong></summary><p>標準訂單的生產與交期以報價確認；急件按稿件、數量、工藝與截單時間報價確認。批量大宗訂單可享優先排程。</p></details>
-<details class="my-2"><summary><strong>智印港支援哪些材質和工藝？</strong></summary><p>材質涵蓋銅版紙、啞粉紙、棉質紙、牛皮紙、PET、PVC 等。工藝包括四色柯式印刷、燙金、燙銀、局部 UV、壓凹、壓紋、圓角模切、騎馬釘、無線膠裝、PUR 裝等多種選擇，免費數碼打樣確認。</p></details>
+<details class="my-2"><summary><strong>智印港支援哪些材質和工藝？</strong></summary><p>本證書商品常規紙材為 200g–250g 水印紙或棉質紙，工藝支援燙金、壓凹、局部 UV 與防偽底紋，具體組合與打樣安排以印前及報價確認為準。</p></details>
 <details class="my-2"><summary><strong>香港本地配送怎麼安排？免運費嗎？</strong></summary><p>智印港（ZprintPro）為彩龍印刷旗下國際印刷服務品牌，深圳平湖廠房直送。國際訂單透過 DHL Express / FedEx 全球配送（運費與時效以報價確認），日本客戶 2-4 個工作天到貨。</p></details>
 <details class="my-2"><summary><strong>印刷品質有問題怎麼辦？</strong></summary><p>智印港提供品質保證——色彩不符免費重印，品質問題全額退款。所有訂單均經 FSC 認證紙材、ISO 12647 色彩管理、進口印刷設備把關。提供免費 AI 預檢與打樣確認。</p></details>
 `,
@@ -10551,8 +10551,8 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
     </tr>
   </thead>
   <tbody>
-    <tr class="border-b"><td class="p-2 font-medium">A4</td><td class="p-2 text-center">10</td><td class="p-2 text-center">3-5 days</td><td class="p-2 text-center">$3.00</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">A3</td><td class="p-2 text-center">10</td><td class="p-3 text-center">3-5 days</td><td class="p-2 text-center">$5.00</td></tr>
+    <tr class="border-b"><td class="p-2 font-medium">A4</td><td class="p-2 text-center">10</td><td class="p-2 text-center">Confirmed at quote</td><td class="p-2 text-center">From $2.76 (quote)</td></tr>
+    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">A3</td><td class="p-2 text-center">10</td><td class="p-3 text-center">Confirmed at quote</td><td class="p-2 text-center">Confirmed at quote</td></tr>
   </tbody>
 </table>
 
@@ -10565,12 +10565,12 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 </ul>
 
 <h3>Quality, Compliance, NAP Closing</h3>
-<p>ZprintPro Certificates are made with FSC-certified paper and manufactured under international quality standards. We offer DHL Express global shipping, ensuring your order arrives within 2-4 days. Our 30-second AI quote system provides instant pricing, and our ISO 12647 color management ensures consistent and accurate colors.</p>
+<p>These certificates are produced with 4-color printing on 200g–250g watermarked or cotton paper. Global shipping is available via DHL Express or FedEx, with freight and transit time confirmed at quotation. Final unit pricing and proof arrangements are confirmed per order specification.</p>
 
 <h3>Frequently Asked Questions</h3>
-<details class="my-2"><summary><strong>What is the minimum order quantity (MOQ)?</strong></summary><p>ZprintPro supports small batches: 50 stickers, 100 stickers/envelopes, 100 gift boxes. Get an instant AI quote in 30 seconds with no signup required.</p></details>
-<details class="my-2"><summary><strong>What is the production lead time? Do you offer rush service?</strong></summary><p>Standard production is 3-5 business days. ZprintPro operates from our Asia production facility with 2-4 business day worldwide delivery via DHL Express / FedEx. Rush orders can be completed same-day. Bulk orders get priority scheduling.</p></details>
-<details class="my-2"><summary><strong>What materials and finishes do you offer?</strong></summary><p>Materials include coated paper, matte paper, cotton paper, kraft paper, PET, PVC, and more. Finishes: 4-color CMYK offset printing, foil stamping, spot UV, embossing, die-cutting, rounded corners...</p></details>
+<details class="my-2"><summary><strong>What is the minimum order quantity (MOQ)?</strong></summary><p>The minimum order quantity for this certificate product is 10 pieces. MOQ for other categories varies by product page, and final pricing and schedule are confirmed manually per quotation.</p></details>
+<details class="my-2"><summary><strong>What is the production lead time? Do you offer rush service?</strong></summary><p>Production lead time depends on paper, quantity and finishing, and is confirmed at quotation. Rush availability is assessed per order based on artwork readiness, quantity and current schedule; shipping transit time is confirmed separately.</p></details>
+<details class="my-2"><summary><strong>What materials and finishes do you offer?</strong></summary><p>Standard paper options for these certificates are 200g–250g watermarked paper or cotton paper. Available finishes include 4-color printing, foil stamping, embossing, spot UV and anti-counterfeit background patterns, subject to prepress confirmation.</p></details>
 
 <h3>Best For — Industries &amp; Use Cases</h3>
 <p>This certificate printing service fits:</p>
@@ -10584,7 +10584,7 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
 `,
     longDescriptionJa: `証書をZprintProでご注文。200g-250gクリームまたは白色透かし紙またはコットン紙+4色印刷+箔押しで高級感のある質感と強い偽造防止性。卒業証書・栄誉証書・資格認定・企業表彰様に最適。アジア自社工場印刷、国際検品体製・日本語サポート対応で日本市場に最適化されています。Illustrator / PDF / 高解像度 PNG / JPG に対応、スタッフが無料でデータチェックを行い、CMYK変換・色校正も承ります。大量印刷はさらにお得、数量に応じた段階割引をご用意。ご興味の方はサンプル請求（無料）または詳細をご覧ください。納期は商品・数量・加工により異なり、見積もり時に確定。JPY決済・国内検品・特定商取引法に基づく表記。
 
-<p><em>ジープリント（ZprintPro）は彩龍印刷が運営する国際印刷ブランドで、アジア自社工場から DHL Express / FedEx で全世界 2-4 日配送。日本向けは国際速達便で 2-4 日お届け。FSC 認証紙、ISO 12647 カラー管理、品質管理。</em></p>
+<p><em>深圳の生産拠点から DHL Express / FedEx にて国際配送に対応しています。送料・配送日数・紙材の詳細仕様は、ご注文前のお見積もり確認時に確定いたします。</em></p>
 
 
 <h3>適用業界・利用シーン</h3>
@@ -10597,11 +10597,11 @@ A5 チラシ 印刷 テンプレート 無料をご希望の方へ。飲食・�
   <li><strong>コンクール表彰</strong> — 學科コンテスト賞状、運動会表彰、才能コンテスト賞</li>
 </ul>
 <h3>よくある質問 (FAQ)</h3>
-<details class="my-2"><summary><strong>ZprintPro の最小注文数量は？</strong></summary><p>ジープリントは小ロット対応可能。ステッカー 10枚〜、封筒 100枚〜、ギフトボックス 100個〜。30秒 AI 見積もり、登録不要で即時価格取得。</p></details>
-<details class="my-2"><summary><strong>印刷の納期は？急ぎ対応は最短何日？</strong></summary><p>標準納期は商品・数量・加工により異なり、見積もり時に確定。校正 PDF 承認後は優先スケジュールで生産し、DHL / FedEx 国際速達便で日本全国 2-4 日配送。大口注文は優先スケジュール対応。</p></details>
-<details class="my-2"><summary><strong>対応素材と加工は？</strong></summary><p>素材はアート紙、マット紙、コットン紙、クラフト紙、PET、PVC など。加工は4色オフセット印刷、箔押し、スポット UV、エンボス、型抜き、丸角、断裁、無線綴じ、PUR 綴じ等多種対応、無料サンプル。</p></details>
-<details class="my-2"><summary><strong>国際配送は？DHL 速達？</strong></summary><p>DHL Express で全世界 2-4 日配送。日本向けは大阪・東京・名古屋・福岡など主要都市へ最短 2-3 営業日。$99 以上のご注文で米国向け送料無料。</p></details>
-<details class="my-2"><summary><strong>印刷品質に問題があった場合は？</strong></summary><p>ジープリントは品質保証——色違いは無料再印刷、品質問題は全額返金。FSC 認証紙、ISO 12647 カラー管理、ハイデルベルグ印刷機で品質保証。無料 AI データチェックとプルーフ確認付き。</p></details>
+<details class="my-2"><summary><strong>ZprintPro の最小注文数量は？</strong></summary><p>本証明書商品の最小注文数は 10 枚です。他の商品の最小注文数は各商品ページの表示に準じ、見積金額と納期はご注文前に確認いたします。</p></details>
+<details class="my-2"><summary><strong>印刷の納期は？急ぎ対応は最短何日？</strong></summary><p>生産納期は用紙・数量・加工内容により異なり、お見積もり時に確定します。国際配送の送料と到着日数も別途お見積もりにてご案内いたします。</p></details>
+<details class="my-2"><summary><strong>対応素材と加工は？</strong></summary><p>本証明書の標準用紙は 200g〜250g の浮水印紙またはコットン紙です。箔押し・エンボス・部分 UV・偽造防止地紋などの加工に対応し、組み合わせは入稿確認時に確定いたします。</p></details>
+<details class="my-2"><summary><strong>国際配送は？DHL 速達？</strong></summary><p>国際配送は DHL Express / FedEx 等を利用します。配送料金・所要日数・送料無料条件の有無は、配送先と注文内容に応じてお見積もり時に確定します。</p></details>
+<details class="my-2"><summary><strong>印刷品質に問題があった場合は？</strong></summary><p>印刷仕上がりにご不安がある場合は、ご注文内容と確認済み仕様をもとに対応方針をご相談いたします。色味・加工の基準は入稿後の確認内容に準じます。</p></details>
 `,
   },
   'school-flyers': {

@@ -362,6 +362,13 @@ export const SPEC_I18N: Record<string, SpecI18nValue> = {
   "【可變資料】序號／條碼／QR Code，批次追蹤與防偽": { 'zh-hk': "【可變資料】序號／條碼／QR Code，批次追蹤與防偽", en: "Variable data — serial numbers, barcodes or QR codes for batch tracking and anti-counterfeit", ja: "可変データ印刷 — 連番・バーコード・QRコードでロット管理と偽装防止に対応" },
   "【數碼快印】10 張起印，打樣時效以報價確認為準，適合急件與試產": { 'zh-hk': "【數碼快印】10 張起印，打樣時效以報價確認為準，適合急件與試產", en: "Digital short runs — from 10 pcs, proof timing confirmed at quote; suited to urgent orders and test runs", ja: "デジタル短納期 — 10枚から対応、校正時期は見積時に確定。急ぎのご注文・試作に最適" },
   "【覆膜選項】啞膜／光膜，提升耐磨與抗污能力": { 'zh-hk': "【覆膜選項】啞膜／光膜，提升耐磨與抗污能力", en: "Lamination options — matte or gloss film to improve abrasion and stain resistance", ja: "ラミネーション選択可 — マット・グロスから選べ、耐摩耗・耐汚染性を向上" },
+  "【200g–250g 水印紙／棉質紙】常規高克重紙材選項，實際紙樣以印前確認為準": { 'zh-hk': "【200g–250g 水印紙／棉質紙】常規高克重紙材選項，實際紙樣以印前確認為準", en: "Standard 200g–250g paper options — watermarked or cotton paper; physical paper sample confirmed before production", ja: "標準 200g–250g 用紙選択肢 — 浮水印紙またはコットン紙。実際の紙見本は入稿後の確認に準じます" },
+  "【四色全彩印刷】校徽、徽章與文字圖案色彩清晰": { 'zh-hk': "【四色全彩印刷】校徽、徽章與文字圖案色彩清晰", en: "Full-color CMYK printing — crisp school crests, emblems and lettering", ja: "4色フルカラー印刷 — 校章・エンブレム・文字を鮮明に再現" },
+  "【燙金／壓凹／局部 UV】表面工藝可選，細節效果以印前確認為準": { 'zh-hk': "【燙金／壓凹／局部 UV】表面工藝可選，細節效果以印前確認為準", en: "Optional surface finishes — foil stamping, embossing or spot UV; final effect confirmed at prepress", ja: "表面加工オプション — 箔押し・エンボス・部分UVに対応。仕上がりは入稿確認時に確定" },
+  "【浮水印紙】防偽性強，官方認證適用": { 'zh-hk': "【浮水印紙】防偽性強，官方認證適用", en: "Watermarked security paper — built-in watermark feature for formal certificates and awards", ja: "浮水印紙 — 透かし入りで偽造防止性を高め、公式証明書や賞状に適する" },
+  "【A4／A3 標準尺寸】210×297mm 或 297×420mm 兩種常規尺寸": { 'zh-hk': "【A4／A3 標準尺寸】210×297mm 或 297×420mm 兩種常規尺寸", en: "Standard A4 / A3 sizes — 210×297mm or 297×420mm", ja: "標準 A4／A3 サイズ — 210×297mm または 297×420mm" },
+  "【10張起訂】小批量數碼，大量柯式": { 'zh-hk': "【10張起訂】小批量數碼，大量柯式", en: "From 10 pcs — small-batch runs available, with volume pricing confirmed per order", ja: "10枚から対応 — 少量ロット可、数量に応じた単価は見積もり時に確定" },
+  "【學期檔期】開學前2週為高峰期": { 'zh-hk': "【學期檔期】開學前2週為高峰期", en: "School term peak — demand rises about 2 weeks before term starts, early confirmation advised", ja: "学期のピーク — 開校前約2週間は混み合うため、早めのご相談を推奨" },
   "銅版紙（熱熔膠）＋格仔底紙": { 'zh-hk': "銅版紙（熱熔膠）＋格仔底紙", en: "Coated paper (hot-melt adhesive) + glassine release liner", ja: "コート紙（ホットメルト接着剤）＋グラシン剥離紙" }
 };
 
