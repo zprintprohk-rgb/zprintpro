@@ -1,6 +1,6 @@
 # ZP-weekly-meta｜周复盘＋月度资源分配＋GEO 2026-11-20 精简版
 
-调度：每周五 20:52，Asia/Shanghai；每月第一个周五在同一入口追加月度复盘。执行位置：DeepSeek Harness，不调用 Windows 旧 wrapper。
+调度：每周五 **19:23** Asia/Shanghai（以 DSH schedule store 与 `.hermes/cron-lanes.json` 实读为准；旧 20:52 文案作废）；每月第一个周五在同一入口追加月度复盘。执行位置：DeepSeek Harness（DSH 内联 prompt 为真入口），Windows `\ZP-*` Disabled 不启用。
 唯一角色：汇总完整证据、提出最多一个 CTR 单变量、运行固定 GEO 问题集并重新分配资源；不是第二生产入口。
 
 ## 0. 共同输入
@@ -57,3 +57,11 @@ ja：
 
 报告落 `.hermes/logs/<YYYY-MM-DD>-ZP-weekly-meta.md`；月度同文件加 `MONTHLY_RESOURCE_REVIEW` 段，不另造 monthly 报告冒充旧车道。
 首段写 `VERDICT / CONSUMED / DELIVERED / NEXT / 数据来源`。所有派单回原 owner，含 retry_at／cooldown／exit；证据不足就 HOLD／NO_OP，不新建 cron、不改共享 prompt。
+
+## 5. 2026-12-23 口径补丁（优先级高于上文旧口径，细则见总线契约 〇.五节）
+
+1. **带钱词首页词数 KPI 只用固定词集**：先跑 `python scripts/money-keyword-page-map.py --current <MM-DD> --previous <MM-DD>`（`--selftest` 基线 **14/14**）。T1/T2/T3/T4 与 pos≤10 词数**只准读 `query-page-analysis-summary.json` 的 `fixed_set_summary`**（126/213/12 固定成员）；动态 map 行数波动不作跨窗 SEO 效果结论（12-20「en T1 9→15」已被证明 7/15 是成员漂移）。重点词同时报告跨页加权位次与主承接页 `main_position`。`synthetic_mm_pattern` 与 alipay 支付导航词单列剔除出效果归因。
+2. **KPI 口径（K3 §0.37）**：执行 KPI = GSC 点击、曝光、CTR、平均排名、固定带钱词首页词数与行数；property / page / query×page 三层分开，不混算。不再向 K3 请求 GA4 / 008 / 询盘或 ROI 数据；合格询盘无人工台账写 UNKNOWN（不阻塞周验收）。`NO_VISIBLE_QUERY_ROW_NOT_ZERO` 不当作 0 需求。
+3. **GEO 基线走官方第一方报告（W-GEO-GSC）**：Google 官方 AI features 文档（2026-12-02）明确 GSC **Generative AI performance / Insights report**（query groups 与 impression share）为官方度量，且网站须开启 GSC 的 Search generative AI features 纳入、`llms.txt` 被忽略。每周五先在 `GSC数据/` 查 K3 新导出的官方 Generative AI / AI performance 文件：有则记录 sha256、窗口与 query groups 基线/环比；无则写一行 `NO_COMPARABLE_BASELINE` 提醒 K3 导出，**不用普通 WebSearch 或 SERP 冒充 GEO**，不再反复撞登录墙。固定 12 问仅在环境布尔存在 `PERPLEXITY_API_KEY` 时可跑 `python scripts/geo-perplexity-probe.py --apply` 补充（无 key 不阻塞）。
+4. **P2-5 指纹轮换**：每周五先 `node scripts/rotate-copy-fingerprint.mjs`（dry-run 不加 `--apply`）检查是否非当月档；需轮换写进 NEXT 交 daily/host 执行 `--apply`，weekly 不改 src。
+5. **冻结与复测纪律**：12-22 P1-2…P2-5 批次 D7=12-29 / D14=2027-01-05 / D28=2027-01-19，在数据窗覆盖满 D7 前不动 title/meta/H1/结构变量；`INTENDED_HOLDS` 不动；W1/W2 未拍板不碰。

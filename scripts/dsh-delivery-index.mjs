@@ -61,7 +61,12 @@ export function readDshStore(file = DSH_SCHEDULE_PATH) {
         updatedAt: entry.updatedAt ?? record.updatedAt ?? null,
         target: entry.target ?? record.target ?? null,
         lastDelivery: entry.lastDelivery ?? record.lastDelivery ?? null,
-        deliveryHistory: Array.isArray(entry.deliveryHistory) ? entry.deliveryHistory : null,
+        deliveryHistory: Array.isArray(entry.deliveryHistory)
+          ? entry.deliveryHistory
+          : (Array.isArray(entry?.deliveryHistory?.records)
+            ? entry.deliveryHistory.records
+            : (Array.isArray(record.deliveryHistory) ? record.deliveryHistory
+              : (Array.isArray(record?.deliveryHistory?.records) ? record.deliveryHistory.records : []))),
       };
     })
     .filter(Boolean);
@@ -104,6 +109,22 @@ export function dshLaneIndex(file = DSH_SCHEDULE_PATH) {
       last_target_session: last?.targetSessionId || null,
       target_kind: record.target?.kind || null,
     };
+    const hist = (Array.isArray(record.deliveryHistory) ? record.deliveryHistory : [])
+      .filter((h) => h && h.deliveredAt)
+      .sort((a, b) => String(a.deliveredAt).localeCompare(String(b.deliveredAt)))
+      .slice(-25)
+      .map((h) => ({ scheduled_at_utc: h.scheduledAt || null, delivered_at_utc: h.deliveredAt, target_session: h.targetSessionId || null }));
+    if (!hist.length && last?.deliveredAt) {
+      hist.push({ scheduled_at_utc: last.scheduledAt || null, delivered_at_utc: last.deliveredAt, target_session: last.targetSessionId || null });
+    }
+    const localDay = (iso) => {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return null;
+      const p2 = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    };
+    entry.delivery_history = hist;
+    entry.delivery_dates_local = [...new Set(hist.map((h) => localDay(h.delivered_at_utc)).filter(Boolean))].sort();
     // A lane can hold many historical schedules (one-shot checks etc.); prefer an
     // active rrule schedule, then the most recently updated entry.
     const prev = byLane[lane];
@@ -121,6 +142,8 @@ export function dshLaneIndex(file = DSH_SCHEDULE_PATH) {
     next_scheduled_at_local: null,
     last_delivered_at_utc: null,
     last_delay_minutes: null,
+    delivery_history: [],
+    delivery_dates_local: [],
   });
   return {
     status: store.status,

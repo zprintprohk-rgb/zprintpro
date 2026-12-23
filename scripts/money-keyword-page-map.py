@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import hashlib
 import json
 import re
@@ -133,6 +134,14 @@ MAP_COLUMNS = [
     "recommended_primary_page", "action_band", "priority_reason", "data_status", "window",
 ]
 
+FIXED_EXTRA_COLUMNS = [
+    "status", "synthetic_mm_pattern",
+    "baseline_1213_impressions", "baseline_1213_clicks", "baseline_1213_weighted_position",
+    "position_delta_vs_1213_positive_is_worse", "impressions_delta_vs_1213",
+]
+MM_SYNTHETIC_RE = re.compile(r"\d{2,3}\s*[x×]\s*\d{2,3}\s*mm\b", re.I)
+BRAND_RE = re.compile(r"(?:智印港|智印印港|zprint|z\s+print)", re.I)
+
 # 12-13 交付（docs/assets/2026-12-12 档）焦点值回归锚点
 FOCUS_ANCHOR_BUNDLE = "2026-12-12"
 FOCUS_VALUES = {
@@ -169,6 +178,69 @@ def discover_bundles(root: Path) -> tuple[Path, Path]:
     if len(files) < 2:
         raise FileNotFoundError(f"need >=2 GSC query×page bundles under docs/assets/, found {len(files)}")
     return files[-1], files[-2]
+
+
+def resolve_bundle_arg(arg, repo_root: Path, default_path: Path | None = None) -> Path:
+    """把 --current / --previous 解析成真实的 gsc-query-page-28d.csv 文件。
+
+    支持: 直接 CSV 路径 / docs/assets/<dir> / 目录名 '2026-12-23' / 短日期 '12-23'。
+    修复旧版直接 Path('12-23') -> F:\\zprintpro-nextjs\\12-23 FileNotFoundError 的坑。
+    """
+    if arg is None:
+        assert default_path is not None
+        return default_path.resolve()
+    raw = Path(arg)
+    if raw.is_absolute() and raw.is_file():
+        return raw.resolve()
+    s = str(arg).strip().replace("\\", "/").rstrip("/")
+    candidates: list[Path] = []
+    if raw.is_absolute():
+        candidates.append(raw)
+    else:
+        candidates.extend([repo_root / raw, Path.cwd() / raw])
+    names: list[str] = []
+    if re.fullmatch(r"\d{1,2}-\d{1,2}", s):
+        mm, dd = s.split("-")
+        names.append(f"{datetime.now().year}-{int(mm):02d}-{int(dd):02d}")
+    elif re.fullmatch(r"\d{4}-\d{1,2}-\d{1,2}", s):
+        yy, mm, dd = s.split("-")
+        names.append(f"{int(yy):04d}-{int(mm):02d}-{int(dd):02d}")
+    for n in names:
+        candidates.append(repo_root / "docs/assets" / n)
+        candidates.append(repo_root / "docs/assets" / n / "gsc-query-page-28d.csv")
+    for c in candidates:
+        if c.is_file():
+            return c.resolve()
+        if c.is_dir() and (c / "gsc-query-page-28d.csv").is_file():
+            return (c / "gsc-query-page-28d.csv").resolve()
+    raise FileNotFoundError(
+        f"bundle argument {arg!r} could not be resolved to gsc-query-page-28d.csv "
+        f"(accepted: full CSV path, docs/assets/YYYY-MM-DD dir, YYYY-MM-DD, MM-DD). "
+        f"Tried: {[str(c) for c in candidates[:8]]}"
+    )
+
+
+def load_fixed_baselines(root: Path) -> tuple[dict[str, pd.DataFrame], dict[str, str]]:
+    """读取版本化的 2026-12-13 冻结词表 (126 / 213 / 12)。"""
+    tracked = root / "docs/assets/2026-12-13/fixed-keyword-baseline"
+    fallback = root / "重要文件/2026-12-13"
+    mapping = {
+        "zh-hk": "zh-hk-money-keyword-page-map.csv",
+        "en": "en-money-keyword-page-map.csv",
+        "ja": "ja-protective-keyword-page-map.csv",
+    }
+    out: dict[str, pd.DataFrame] = {}
+    srcs: dict[str, str] = {}
+    for loc, name in mapping.items():
+        cand = tracked / name
+        if not cand.is_file():
+            cand = fallback / name
+        if not cand.is_file():
+            raise FileNotFoundError(f"fixed 2026-12-13 baseline missing for {loc}: tried {tracked / name} and {fallback / name}")
+        df = pd.read_csv(cand)
+        out[loc] = df
+        srcs[loc] = str(cand.relative_to(root)).replace("\\", "/") if cand.is_relative_to(root) else str(cand)
+    return out, srcs
 
 
 def read_window(csv_path: Path) -> str:
@@ -408,7 +480,7 @@ def build_en_category_summary(df: pd.DataFrame, en_map: pd.DataFrame) -> pd.Data
         if sub.empty:
             rows.append({
                 "locale": "en", "category": cat, "data_status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
-                "visible_queries": 0, "clicks": None, "impressions": None,
+                "visible_queries": 0, "mapped_queries_in_map": 0, "clicks": None, "impressions": None,
                 "weighted_position": None, "top_money_query": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
                 "top_informational_query": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
                 "observed_or_recommended_primary_page": f"/en/category/{cat}/",
@@ -423,7 +495,7 @@ def build_en_category_summary(df: pd.DataFrame, en_map: pd.DataFrame) -> pd.Data
         chosen = top_money if not top_money.empty else top_any
         rows.append({
             "locale": "en", "category": cat, "data_status": "OBSERVED_QUERY_PAGE_ROWS",
-            "visible_queries": int(sub["query_key"].nunique()), "clicks": int(sub["clicks"].sum()),
+            "visible_queries": int(sub["query_key"].nunique()), "mapped_queries_in_map": int(qrows["query"].nunique()), "clicks": int(sub["clicks"].sum()),
             "impressions": int(sub["impressions"].sum()),
             "weighted_position": round(weighted(sub), 4) if sub["impressions"].sum() else None,
             "top_money_query": top_money.iloc[0]["query"] if not top_money.empty else "NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO",
@@ -432,6 +504,136 @@ def build_en_category_summary(df: pd.DataFrame, en_map: pd.DataFrame) -> pd.Data
             "next_action": "见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。",
         })
     return pd.DataFrame(rows)
+
+
+def build_fixed_map(df: pd.DataFrame, locale: str, baseline_df: pd.DataFrame, window: str) -> pd.DataFrame:
+    """固定词集映射：严格输出 len(baseline_df) 行，缺行写 NO_VISIBLE_QUERY_ROW_NOT_ZERO（≠0 需求）。"""
+    loc = df[df["locale"] == locale]
+    rows = []
+    for b in baseline_df.itertuples():
+        q_text = str(b.query)
+        group = loc[loc["query_key"] == q_text.lower()].copy()
+        b_imps = float(b.impressions)
+        b_clicks = float(b.clicks)
+        b_pos = float(b.query_weighted_position)
+        if not group.empty:
+            main_idx = group.sort_values(["impressions", "position"], ascending=[False, True]).index[0]
+            main = group.loc[main_idx]
+            imps = group["impressions"].sum()
+            clicks = group["clicks"].sum()
+            candidates = group.sort_values(["impressions", "position"], ascending=[False, True])
+            all_pages = " ; ".join(
+                f"{path_of(r.page)}| clicks={int(r.clicks)}| imps={int(r.impressions)}| ctr={r.ctr_pct:.2f}%| pos={r.position:.2f}"
+                for r in candidates.itertuples()
+            )
+            cross = df[(df["query_key"] == q_text.lower()) & (df["locale"] != locale)].sort_values(
+                ["impressions", "position"], ascending=[False, True]
+            )
+            cross_pages = " ; ".join(
+                f"{path_of(r.page)}| clicks={int(r.clicks)}| imps={int(r.impressions)}| ctr={r.ctr_pct:.2f}%| pos={r.position:.2f}"
+                for r in cross.itertuples()
+            ) or "NO_CROSS_LOCALE_QUERY_PAGE_ROW"
+            query_intent = intent(q_text)
+            tp = topic(q_text)
+            rec = recommended_primary(locale, q_text, main["page"], tp, query_intent)
+            wpos = round(weighted(group), 4)
+            r = {
+                "locale": locale, "query": q_text, "topic": tp, "intent_class": query_intent,
+                "clicks": int(clicks), "impressions": int(imps),
+                "query_ctr_pct": round(100 * clicks / imps, 4) if imps else 0,
+                "query_weighted_position": wpos,
+                "observed_main_page": path_of(main["page"]), "main_page_type": page_type(main["page"]),
+                "main_clicks": int(main["clicks"]), "main_impressions": int(main["impressions"]),
+                "main_ctr_pct": round(main["ctr_pct"], 4), "main_position": round(main["position"], 4),
+                "main_impression_share": round(main["impressions"] / imps, 4) if imps else 0,
+                "all_candidate_pages": all_pages, "cross_locale_candidate_pages": cross_pages,
+                "recommended_primary_page": rec,
+                "action_band": action_band(wpos, path_of(main["page"]), rec, page_type(main["page"]), query_intent),
+                "priority_reason": "",
+                "data_status": "OBSERVED_QUERY_PAGE_ROWS", "window": window,
+                "status": "OBSERVED_QUERY_PAGE_ROWS",
+            }
+            r["priority_reason"] = priority_reason(pd.Series(r))
+        else:
+            q_int = intent(q_text)
+            tp = topic(q_text)
+            rec = recommended_primary(locale, q_text, f"/{locale}/", tp, q_int)
+            r = {
+                "locale": locale, "query": q_text, "topic": tp, "intent_class": q_int,
+                "clicks": None, "impressions": None, "query_ctr_pct": None, "query_weighted_position": None,
+                "observed_main_page": "NO_VISIBLE_QUERY_ROW", "main_page_type": "NONE",
+                "main_clicks": None, "main_impressions": None, "main_ctr_pct": None, "main_position": None,
+                "main_impression_share": None,
+                "all_candidate_pages": "NO_VISIBLE_QUERY_ROW", "cross_locale_candidate_pages": "NOT_COMPUTED_FOR_NO_ROW",
+                "recommended_primary_page": rec, "action_band": "NO_VISIBLE_ROW",
+                "priority_reason": "本窗 query×page 無可見行；NO_VISIBLE_QUERY_ROW_NOT_ZERO（≠零需求），下窗繼續同詞追蹤",
+                "data_status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO", "window": window,
+                "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+            }
+        cur_pos = r["query_weighted_position"]
+        cur_imps = r["impressions"]
+        r["synthetic_mm_pattern"] = bool(MM_SYNTHETIC_RE.search(q_text))
+        r["baseline_1213_impressions"] = int(b_imps)
+        r["baseline_1213_clicks"] = int(b_clicks)
+        r["baseline_1213_weighted_position"] = round(b_pos, 4)
+        r["position_delta_vs_1213_positive_is_worse"] = round(float(cur_pos) - b_pos, 4) if cur_pos is not None else None
+        r["impressions_delta_vs_1213"] = int(cur_imps - b_imps) if cur_imps is not None else None
+        rows.append(r)
+    cols = MAP_COLUMNS + [c for c in FIXED_EXTRA_COLUMNS if c not in MAP_COLUMNS]
+    out = pd.DataFrame(rows, columns=cols)
+    # 可見行在前（G1→G4、按曝光降序），NO_ROW 統一置尾，方便人工閱讀且行數恆定
+    obs = out[out["status"] == "OBSERVED_QUERY_PAGE_ROWS"].copy()
+    miss = out[out["status"] == "NO_VISIBLE_QUERY_ROW_NOT_ZERO"]
+    band_order = {"G1": 1, "G2": 2, "G3": 3, "G4": 4}
+    obs["_band"] = obs["action_band"].str[:2].map(band_order).fillna(9)
+    obs = obs.sort_values(["_band", "impressions", "query_weighted_position"], ascending=[True, False, True]).drop(columns="_band")
+    return pd.concat([obs, miss], ignore_index=True)
+
+
+def fixed_set_summary(fixed_df: pd.DataFrame) -> dict:
+    obs = fixed_df[fixed_df["status"] == "OBSERVED_QUERY_PAGE_ROWS"]
+    non_brand = obs[~obs["query"].map(lambda q: bool(BRAND_RE.search(str(q))))]
+    imps = float(obs["impressions"].sum())
+    clicks = float(obs["clicks"].sum())
+    pos = obs["query_weighted_position"].astype(float)
+    nb_imps = float(non_brand["impressions"].sum())
+    nb_clicks = float(non_brand["clicks"].sum())
+    mm = fixed_df[fixed_df["synthetic_mm_pattern"]]
+    mm_obs = mm[mm["status"] == "OBSERVED_QUERY_PAGE_ROWS"]
+    wpos = round(float((pos * obs["impressions"].astype(float)).sum() / imps), 4) if imps > 0 else None
+    return {
+        "fixed_total": int(len(fixed_df)),
+        "observed": int(len(obs)),
+        "no_row": int(len(fixed_df) - len(obs)),
+        "T1_le10": int((pos <= 10).sum()),
+        "T2_11_20": int(((pos > 10) & (pos <= 20)).sum()),
+        "T3_21_50": int(((pos > 20) & (pos <= 50)).sum()),
+        "T4_gt50": int((pos > 50).sum()),
+        "clicks": int(clicks),
+        "impressions": int(imps),
+        "ctr_pct": round(100.0 * clicks / imps, 4) if imps > 0 else None,
+        "impression_weighted_position": wpos,
+        "non_brand_observed": int(len(non_brand)),
+        "non_brand_T1_le10": int((non_brand["query_weighted_position"].astype(float) <= 10).sum()),
+        "non_brand_clicks": int(nb_clicks),
+        "non_brand_impressions": int(nb_imps),
+        "mm_pattern_fixed_queries": int(len(mm)),
+        "mm_pattern_observed_rows": int(len(mm_obs)),
+        "mm_pattern_observed_impressions": int(mm_obs["impressions"].sum()) if len(mm_obs) else 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position",
+    }
+
+
+def assert_fixed_shapes(df: pd.DataFrame, expected_n: int, window: str, label: str) -> None:
+    assert len(df) == expected_n, f"{label} fixed map must have exactly {expected_n} rows, got {len(df)}"
+    assert df["query"].is_unique, f"{label} fixed map has duplicate query rows"
+    for c in MAP_COLUMNS + FIXED_EXTRA_COLUMNS:
+        assert c in df.columns, f"{label} fixed map missing column {c}"
+    assert (df["window"] == window).all(), f"{label} window mismatch"
+    obs = df[df["status"] == "OBSERVED_QUERY_PAGE_ROWS"]
+    miss = df[df["status"] == "NO_VISIBLE_QUERY_ROW_NOT_ZERO"]
+    assert obs["impressions"].gt(0).all(), f"{label} observed rows must have positive impressions"
+    assert miss["impressions"].isna().all(), f"{label} NO_ROW rows must keep null impressions (never fake 0)"
 
 
 def build_comparison(cur: pd.DataFrame, prev: pd.DataFrame, cur_label: str, prev_label: str) -> pd.DataFrame:
@@ -613,6 +815,59 @@ def selftest() -> int:
         raise AssertionError("shape gate must reject empty zh/en maps")
     t("shape_gate_blocks_empty_zh_en", _shape_gate)
 
+    def _resolve_bundle() -> None:
+        import tempfile
+        tmp_root = Path(tempfile.mkdtemp(prefix="wm-selftest-", dir=str(find_repo_root(Path(__file__)) / ".hermes" / "tmp")))
+        try:
+            d = tmp_root / "docs" / "assets" / "2026-12-23"
+            d.mkdir(parents=True)
+            csv_p = d / "gsc-query-page-28d.csv"
+            csv_p.write_text("q,p\n", encoding="utf-8")
+            assert resolve_bundle_arg("12-23", tmp_root) == csv_p.resolve()
+            assert resolve_bundle_arg("2026-12-23", tmp_root) == csv_p.resolve()
+            assert resolve_bundle_arg("docs/assets/2026-12-23", tmp_root) == csv_p.resolve()
+            assert resolve_bundle_arg(csv_p, tmp_root) == csv_p.resolve()
+            raised = False
+            try:
+                resolve_bundle_arg("12-99", tmp_root)
+            except FileNotFoundError:
+                raised = True
+            assert raised
+        finally:
+            shutil.rmtree(tmp_root, ignore_errors=True)
+    t("resolve_bundle_arg_short_and_dir", _resolve_bundle)
+
+    def _fixed_map_shape() -> None:
+        df = pd.DataFrame({
+            "query": ["月曆印刷"], "page": ["https://zprintpro.com/zh-hk/product/custom-calendars/"],
+            "clicks": [0.0], "impressions": [10.0], "ctr_pct": [0.0], "position": [8.0],
+        })
+        df["query_key"] = df["query"].str.lower()
+        df["locale"] = df["page"].map(page_locale)
+        b = pd.DataFrame([
+            {"query": "月曆印刷", "impressions": 20, "clicks": 0, "query_weighted_position": 30.0},
+            {"query": "證書印刷", "impressions": 15, "clicks": 0, "query_weighted_position": 11.0},
+        ])
+        fm = build_fixed_map(df, "zh-hk", b, "W")
+        assert len(fm) == 2
+        st = fixed_set_summary(fm)
+        assert st["fixed_total"] == 2 and st["observed"] == 1 and st["no_row"] == 1
+        assert st["T1_le10"] == 1 and st["impressions"] == 10 and st["impression_weighted_position"] == 8.0
+        no_row = fm[fm["query"] == "證書印刷"].iloc[0]
+        assert no_row["status"] == "NO_VISIBLE_QUERY_ROW_NOT_ZERO" and pd.isna(no_row["impressions"])
+        assert_fixed_shapes(fm, 2, "W", "test")
+        try:
+            assert_fixed_shapes(fm, 3, "W", "test")
+        except AssertionError:
+            return
+        raise AssertionError("assert_fixed_shapes must reject wrong row count")
+    t("build_fixed_map_no_row_and_summary", _fixed_map_shape)
+
+    def _mm_flag() -> None:
+        assert bool(MM_SYNTHETIC_RE.search("export 190x260mm school textbook printing"))
+        assert not bool(MM_SYNTHETIC_RE.search("海報印刷"))
+    t("synthetic_mm_pattern_flag", _mm_flag)
+
     passed = sum(1 for _, ok in checks if ok)
     for n, ok in checks:
         print(f"[selftest] {'PASS' if ok else 'FAIL'} {n}")
@@ -626,8 +881,8 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     ap = argparse.ArgumentParser(description="三语带钱词词页映射周更生成器")
-    ap.add_argument("--current", type=Path, default=None, help="当前档 gsc-query-page-28d.csv（默认取最新档）")
-    ap.add_argument("--previous", type=Path, default=None, help="对照档（默认取次新档）")
+    ap.add_argument("--current", default=None, help="当前档 CSV 路径 / docs/assets/<dir> / 目录名 / 短日期 MM-DD（默认最新档）")
+    ap.add_argument("--previous", default=None, help="对照档（支持 MM-DD / 目录名 / CSV 路径；默认次新档）")
     ap.add_argument("--out", type=Path, default=None, help="输出目录（默认 docs/assets/<今天>）")
     ap.add_argument("--selftest", action="store_true", help="离线自检（不读 GSC 数据）")
     args = ap.parse_args()
@@ -637,8 +892,8 @@ def main() -> int:
 
     root = find_repo_root(Path(__file__))
     cur_b, prev_b = discover_bundles(root)
-    cur_path = (args.current or cur_b).resolve()
-    prev_path = (args.previous or prev_b).resolve()
+    cur_path = resolve_bundle_arg(args.current, root, cur_b)
+    prev_path = resolve_bundle_arg(args.previous, root, prev_b)
 
     def rel(p: Path) -> str:
         try:
@@ -661,6 +916,18 @@ def main() -> int:
     ja = build_map(cur, "ja", set(), min_imps=10, window=window_c)
     en_cat = build_en_category_summary(cur, en)
     comparison = build_comparison(cur, prev, cur_label, prev_label)
+    baselines, baseline_srcs = load_fixed_baselines(root)
+    fixed_zh = build_fixed_map(cur, "zh-hk", baselines["zh-hk"], window_c)
+    fixed_en = build_fixed_map(cur, "en", baselines["en"], window_c)
+    fixed_ja = build_fixed_map(cur, "ja", baselines["ja"], window_c)
+    assert_fixed_shapes(fixed_zh, len(baselines["zh-hk"]), window_c, "zh-hk")
+    assert_fixed_shapes(fixed_en, len(baselines["en"]), window_c, "en")
+    assert_fixed_shapes(fixed_ja, len(baselines["ja"]), window_c, "ja")
+    fixed_summary = {
+        "zh-hk": fixed_set_summary(fixed_zh),
+        "en": fixed_set_summary(fixed_en),
+        "ja": fixed_set_summary(fixed_ja),
+    }
 
     # 历史回归锚点：只有 current 档是 2026-12-12 时才校验 12-13 交付焦点值
     if cur_label == FOCUS_ANCHOR_BUNDLE:
@@ -672,7 +939,11 @@ def main() -> int:
     zh.to_csv(out / "zh-hk-money-keyword-page-map.csv", index=False, encoding="utf-8-sig")
     en.to_csv(out / "en-money-keyword-page-map.csv", index=False, encoding="utf-8-sig")
     en_cat.to_csv(out / "en-category-opportunity-summary.csv", index=False, encoding="utf-8-sig")
-    ja.to_csv(out / "ja-protective-keyword-page-map.csv", index=False, encoding="utf-8-sig")
+    # ja 主文件固定输出 12 个保护词（含 NO_ROW 状态行），消除动态 min_imps 过滤导致 W-JA-GUARD 基线对不上
+    fixed_ja.to_csv(out / "ja-protective-keyword-page-map.csv", index=False, encoding="utf-8-sig")
+    ja.to_csv(out / "ja-dynamic-discovered-keyword-map.csv", index=False, encoding="utf-8-sig")
+    fixed_zh.to_csv(out / "fixed-zh126-keyword-page-map.csv", index=False, encoding="utf-8-sig")
+    fixed_en.to_csv(out / "fixed-en213-keyword-page-map.csv", index=False, encoding="utf-8-sig")
     comparison.to_csv(out / "hub-experiment-same-query-page-comparison.csv", index=False, encoding="utf-8-sig")
 
     summary = {
@@ -694,7 +965,11 @@ def main() -> int:
             "coverage_status": "COVERAGE_NOT_COMPARABLE",
         },
         "locales": {loc: locale_summary(cur, loc) for loc in ("zh-hk", "en", "ja")},
-        "map_rows": {"zh-hk": int(len(zh)), "en": int(len(en)), "ja": int(len(ja))},
+        "map_rows": {"zh-hk": int(len(zh)), "en": int(len(en)), "ja": int(len(fixed_ja)), "ja_dynamic_discovered": int(len(ja))},
+        "kpi_rule": "T1/T2/T3/T4 and page-1 keyword counts MUST be read from fixed_set_summary (same query membership across windows); dynamic map_rows T1 counts mix membership changes and must not be compared across windows as SEO effect (lesson: 2026-12-20 false 'en T1 9->15' from member drift).",
+        "fixed_baseline_sources": baseline_srcs,
+        "fixed_set_summary": fixed_summary,
+        "en_category_scope_note": "en-category-opportunity-summary.visible_queries counts ALL visible query rows matching topic regex (incl. <min_imps and spec/other queries); mapped_queries_in_map counts queries present in filtered en_money map. Different scopes, not an error.",
         "focus_anchor": "validated against 2026-12-13 delivery" if cur_label == FOCUS_ANCHOR_BUNDLE else "not applicable (current bundle != 2026-12-12)",
         "en_categories_no_visible_rows": en_cat.loc[en_cat["data_status"] == "NO_VISIBLE_QUERY_ROW_NOT_ZERO", "category"].tolist(),
         "same_query_page_comparison": {
@@ -707,6 +982,8 @@ def main() -> int:
             "locale en is not a country filter; no US-only query×page claim",
             "observed_main_page and recommended_primary_page are separate fields",
             "GSC visibility metrics are not qualified inquiries, orders, revenue, or ROI",
+            "fixed_set_summary cross-page weighted position != specific page's own position (main_position); report both",
+            "synthetic_mm_pattern flags mechanical size-combination queries (e.g. 190x260mm) whose disappearance shifts dynamic averages without SEO action",
         ],
     }
     (out / "query-page-analysis-summary.json").write_text(

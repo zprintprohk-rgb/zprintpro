@@ -27,6 +27,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { dshLaneIndex } from './dsh-delivery-index.mjs';
 
@@ -99,6 +101,10 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
   const n = (notes || []).join(' ');
   const seatbelt = 'node scripts/lane-status.mjs --days=7';
   if (status === 'MISSING') {
+    if (/DSH_DELIVERED_ZERO_EXECUTION/.test(n)) {
+      return { action: 'request_human', reason: 'DSH 已投递到会话但无报告/无 bus（非 402 的零执行或未写完证据链）；先查目标会话日志再决定重试，禁止盲跑',
+               evidence: notes.slice(0, 3).join(' ; ').slice(0, 320), retry_after_days: null };
+    }
     return { action: 'request_human', reason: '触发点已过但无任何 run 记录 (调度器/执行器未装载)',
              evidence: `Get-ScheduledTask -TaskName ${lane} | Get-ScheduledTaskInfo`, retry_after_days: null };
   }
@@ -109,6 +115,11 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
     return { action: 'retry', reason: '前置不过, 下轮重试', evidence: seatbelt, retry_after_days: 0 };
   }
   if (status === 'FAILED') {
+    if (/Insufficient Balance|\bQUOTA\b|status["']?\s*[:=]\s*402|余额不足/i.test(n)) {
+      return { action: 'request_human',
+               reason: 'DeepSeek 官方额度 402 Insufficient Balance：需 K3 充值或更换有效 provider key；恢复前禁止自动重试内容任务',
+               evidence: (notes.join(' ; ') || `lane=${lane} day=${day}`).slice(0, 360), retry_after_days: null };
+    }
     if (/credential|DEEPSEEK_API_KEY|provider|model|dsh CLI/i.test(n)) return { action: 'request_human', reason: 'dsh 凭据/模型/运行时失败; 需管理员修复后做一次受控 smoke test', evidence: 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\repair-dsh-scheduler-credential.ps1', retry_after_days: null };
     if (exitCode === 5) return { action: 'retry', reason: 'push 失败 (网络/远端)', evidence: `.hermes/logs/cron-${lane}.log`, retry_after_days: 0 };
     if (exitCode === 3) return { action: 'modify_payload', reason: 'encoding guard 拒绝 (需先修文件编码)', evidence: 'node scripts/check-encoding.js', retry_after_days: null };
@@ -141,6 +152,144 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
   return { action: 'none', reason: '触发点未到或宽限期内', evidence: null, retry_after_days: null };
 }
 
+
+
+// 2026-12-23: DSH session logs are multi-frame zstd (one frame per append flush).
+// Node's zlib.zstdDecompressSync(buf) only decodes the first frame -> returned 2 lines instead of 326.
+// Parse standard zstd frame headers + blocks to slice exact frames, then decompress each frame.
+function splitZstdFrames(buf) {
+  const frames = [];
+  let p = 0;
+  while (p + 4 <= buf.length) {
+    const magic = buf.readUInt32LE(p);
+    if (magic >= 0x184d2a50 && magic <= 0x184d2a5f) {
+      const sz = buf.readUInt32LE(p + 4);
+      p += 8 + sz;
+      continue;
+    }
+    if (magic !== 0xfd2fb528) throw new Error(`bad zstd magic at ${p}: ${magic.toString(16)}`);
+    const start = p;
+    p += 4;
+    const fhd = buf[p++];
+    const fcsFlag = fhd >> 6;
+    const single = (fhd >> 5) & 1;
+    const checksum = (fhd >> 2) & 1;
+    const dictFlag = fhd & 3;
+    if (!single) p += 1;
+    p += [0, 1, 2, 4][dictFlag];
+    p += fcsFlag === 0 ? (single ? 1 : 0) : (fcsFlag === 1 ? 2 : (fcsFlag === 2 ? 4 : 8));
+    while (true) {
+      if (p + 3 > buf.length) throw new Error('truncated zstd block header');
+      const bh = buf.readUIntLE(p, 3);
+      p += 3;
+      const last = bh & 1;
+      const type = (bh >> 1) & 3;
+      const bs = bh >> 3;
+      if (type === 0 || type === 2) p += bs;
+      else if (type === 1) p += 1;
+      else throw new Error('reserved zstd block type');
+      if (last) break;
+    }
+    if (checksum) p += 4;
+    if (p > buf.length) throw new Error('truncated zstd frame');
+    frames.push(buf.subarray(start, p));
+  }
+  return frames;
+}
+
+const sessionDirsCache = { list: null };
+const sessionFileCache = new Map();
+const sessionEventsCache = new Map();
+
+function findSessionLogFile(sessionId) {
+  if (!sessionId || typeof sessionId !== 'string' || !/^[A-Za-z0-9-]+$/.test(sessionId)) return null;
+  if (sessionFileCache.has(sessionId)) return sessionFileCache.get(sessionId);
+  const root = process.env.DSH_SESSIONS_DIR || path.join(os.homedir(), '.dsh', 'sessions');
+  if (!sessionDirsCache.list) {
+    try {
+      sessionDirsCache.list = fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(root, e.name));
+    } catch { sessionDirsCache.list = []; }
+  }
+  let found = null;
+  for (const dir of sessionDirsCache.list) {
+    const cand = path.join(dir, sessionId, 'session.v4.jsonl.zstd');
+    try {
+      const st = fs.statSync(cand);
+      if (st.isFile() && st.size > 0 && st.size <= 25 * 1024 * 1024) { found = cand; break; }
+    } catch { /* try next */ }
+  }
+  sessionFileCache.set(sessionId, found);
+  return found;
+}
+
+function sessionEvents(sessionId) {
+  if (sessionEventsCache.has(sessionId)) return sessionEventsCache.get(sessionId);
+  const file = findSessionLogFile(sessionId);
+  if (!file) { sessionEventsCache.set(sessionId, null); return null; }
+  let events = [];
+  try {
+    const buf = fs.readFileSync(file);
+    const text = Buffer.concat(splitZstdFrames(buf).map((f) => zlib.zstdDecompressSync(f))).toString('utf8');
+    for (const line of text.split('\n')) {
+      if (line.includes('"type":"turn/end"')) {
+        try {
+          const j = JSON.parse(line);
+          const t = Number(j.time);
+          const r = j.data?.reason || {};
+          const err = r.error || r.failure || {};
+          if (Number.isFinite(t)) events.push({ t, kind: 'turn_end', endKind: r.kind || null, message: err.message || '', code: err.code || '', status: err.status || null });
+        } catch { /* ignore malformed line */ }
+      } else if (line.includes('"assistant/attempt"') && (line.includes('Insufficient Balance') || line.includes('"QUOTA"'))) {
+        const tm = line.match(/"time":(\d+)/);
+        const mm = line.match(/"message":"((?:[^"\\]|\\.)*)"/);
+        if (tm) events.push({ t: Number(tm[1]), kind: 'attempt_error', message: mm ? mm[1] : 'Insufficient Balance', code: 'QUOTA', status: 402 });
+      } else if (line.includes('"type":"tool/call"')) {
+        const tm = line.match(/"time":(\d+)/);
+        if (tm) events.push({ t: Number(tm[1]), kind: 'tool_call' });
+      }
+    }
+  } catch { events = null; }
+  sessionEventsCache.set(sessionId, events);
+  return events;
+}
+
+function inspectDshSessionOutcome(sessionIds, day) {
+  const ids = [...new Set((sessionIds || []).filter(Boolean))].slice(-3);
+  const [y, m, d] = day.split('-').map(Number);
+  const startMs = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+  const endMs = startMs + 24 * 3600 * 1000;
+  let logsFound = 0; let quota = false; let toolCalls = 0;
+  const messages = new Set(); const requestIds = new Set(); const endKinds = new Set(); const quotaRequestIds = new Set();
+  for (const id of ids) {
+    const ev = sessionEvents(id);
+    if (!ev) continue;
+    logsFound++;
+    for (const e of ev) {
+      if (e.t < startMs || e.t >= endMs) continue;
+      if (e.kind === 'tool_call') toolCalls++;
+      if (e.kind === 'turn_end' && e.endKind) endKinds.add(e.endKind);
+      const msg = e.message || '';
+      const isQuota = e.status === 402 || /Insufficient Balance/i.test(msg) || String(e.code || '').toUpperCase() === 'QUOTA';
+      if (isQuota) {
+        quota = true;
+        if (msg) messages.add(msg.slice(0, 180));
+        const rm = msg.match(/request_id:\s*([0-9a-f-]+)/i);
+        if (rm) quotaRequestIds.add(rm[1]);
+      }
+      const rmAny = msg.match(/request_id:\s*([0-9a-f-]+)/i);
+      if (rmAny) requestIds.add(rmAny[1]);
+    }
+  }
+  return {
+    logs_found: logsFound,
+    sessions_checked: ids,
+    quota,
+    tool_calls_in_day: toolCalls,
+    turn_end_kinds: [...endKinds],
+    quota_messages: [...messages].slice(0, 3),
+    request_ids: [...quotaRequestIds].slice(0, 5),
+  };
+}
 
 function readJson(p, fallback = null) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; }
@@ -290,7 +439,12 @@ function main() {
     const ranOn = logRunDays(lane);
     const laneRuns = runsReal.filter((r) => r.lane === lane.task);
     const dshLane = dshByLane.get(lane.task) || null;
-    const dshDeliveredDay = dshLane?.last_delivered_at_utc ? dayKey(new Date(dshLane.last_delivered_at_utc)) : null;
+    const dshDeliveries = (Array.isArray(dshLane?.delivery_history) ? dshLane.delivery_history : [])
+      .concat(dshLane?.last_delivered_at_utc ? [{ delivered_at_utc: dshLane.last_delivered_at_utc, target_session: dshLane.last_target_session || null }] : [])
+      .filter((x) => x && x.delivered_at_utc && !Number.isNaN(Date.parse(x.delivered_at_utc)))
+      .map((x) => ({ delivered_at_utc: x.delivered_at_utc, target_session: x.target_session || null, day: dayKey(new Date(x.delivered_at_utc)) }))
+      .sort((a, b) => a.delivered_at_utc.localeCompare(b.delivered_at_utc));
+    const dshDeliveredDays = new Set(dshDeliveries.map((x) => x.day));
 
     // 本车道当日报告判定 (K3 口径, 见 cron-lanes.json._report_naming_rule):
     //   strict = 文件名以「目标日 YYYY-MM-DD」开头 且 以车道后缀结尾 (e.g. 2026-09-19-blog-deepfix.md)
@@ -320,7 +474,7 @@ function main() {
           && Boolean(reportVerdict);
         return { ...f, dateToken, laneOwned, owned: laneOwned && Boolean(dateToken), strict: Boolean(strict) && laneOwned, loose: Boolean(anyDate) && laneOwned && endsOk, autoFilled, contractOk, reportVerdict };
       })
-      .filter((f) => f.owned)
+      .filter((f) => f.owned && !f.name.endsWith('.failure.md'))
       .sort((a, b) => Number(b.contractOk && !b.autoFilled) - Number(a.contractOk && !a.autoFilled)
         || Number(b.strict) - Number(a.strict) || b.dateToken.localeCompare(a.dateToken) || b.mtime - a.mtime);
 
@@ -337,6 +491,8 @@ function main() {
       const rec = [...laneRuns].reverse().find((r) => (r.fired_at || r.ended_at || '').startsWith(day)) || null;
       const rep = mdFiles.find((f) => f.dateToken === day && (f.strict || f.loose)) || null;
       const hasRun = Boolean(rec) || ranOn.has(day);
+      const dayDshDeliveries = dshDeliveries.filter((x) => x.day === day);
+      let dshOutcome = null;
 
       let status; const notes = [];
       const dayLog = logRuns[day] || null;
@@ -362,18 +518,34 @@ function main() {
         status = 'RUNNING';
         notes.push(`in-flight: wrapper run started ${dayLog.start}, no run end yet`);
       } else if (!hasRun) {
-        // 2026-12-13 P0-001: DSH runs bypassed preflight/lock/bus. A same-day report or a
-        // recorded DSH delivery proves the lane really ran; calling that MISSING hides the
-        // actual defect (no evidence chain) behind a false "never ran".
-        const partial = Boolean(rep) || dshDeliveredDay === day;
-        if (partial) {
+        // 2026-12-23: DSH delivery != lane execution success. Only a same-day real report with
+        // no bus row is CONTENT_DELIVERED_BUT_BUS_PARTIAL. A DSH delivery without report/bus
+        // is checked against the target session's actual turn/end (402 QUOTA vs zero execution).
+        if (rep) {
           status = 'CONTENT_DELIVERED_BUT_BUS_PARTIAL';
-          notes.push(rep
-            ? `report ${rep.name} exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)`
-            : `DSH delivered ${dshLane.last_delivered_at_utc} (delay ${dshLane.last_delay_minutes ?? '?'} min) but no report, run-context, lock or bus row found`);
+          notes.push(`report ${rep.name} exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)`);
+        } else if (dayDshDeliveries.length) {
+          const lastDel = dayDshDeliveries[dayDshDeliveries.length - 1];
+          if (!graceOver) {
+            status = 'PENDING';
+            notes.push(`DSH delivered ${lastDel.delivered_at_utc} within ${GRACE_MIN}min grace period; awaiting report/bus`);
+          } else {
+            dshOutcome = inspectDshSessionOutcome(dayDshDeliveries.map((x) => x.target_session), day);
+            if (dshOutcome.quota) {
+              status = 'FAILED';
+              notes.push(`QUOTA 402 Insufficient Balance: DSH delivered ${lastDel.delivered_at_utc} but session turn ended with 402 (${dshOutcome.quota_messages.join(' | ') || 'Insufficient Balance'}; sessions=${dshOutcome.sessions_checked.join(',')})`);
+              if (dshOutcome.tool_calls_in_day > 0) notes.push(`interrupted mid-run after ${dshOutcome.tool_calls_in_day} tool calls that local day; check checkpoint before redoing work`);
+            } else {
+              status = 'MISSING';
+              notes.push(`DSH_DELIVERED_ZERO_EXECUTION: delivered ${dayDshDeliveries.map((x) => x.delivered_at_utc).join(', ')} but no report/run-context/bus (logs_found=${dshOutcome.logs_found}, tool_calls=${dshOutcome.tool_calls_in_day}, turn_end_kinds=${dshOutcome.turn_end_kinds.join('/') || 'none'})`);
+            }
+          }
         } else {
           status = graceOver ? 'MISSING' : 'PENDING';
-          if (graceOver) notes.push('no DSH delivery, no wrapper log run-start and no bus record for this trigger');
+          if (graceOver) {
+            const otherDays = [...dshDeliveredDays].sort();
+            notes.push(`no DSH delivery on this local day, no wrapper log run-start and no bus record for this trigger (known DSH delivery days: ${otherDays.slice(-5).join(', ') || 'none'})`);
+          }
         }
       } else {
         const logExit = dayLog ? dayLog.dshExit : null;
@@ -418,6 +590,8 @@ function main() {
           report: rep ? rep.rel : null,
           reportStrict: rep ? rep.strict : null,
           idempotency_keys: laneRuns.filter((r) => (r.fired_at || r.ended_at || '').startsWith(day)).map((r) => r.idempotency_key).filter(Boolean),
+          dsh_delivered_at: dayDshDeliveries.length ? dayDshDeliveries[dayDshDeliveries.length - 1].delivered_at_utc : null,
+          dsh_session_outcome: dshOutcome,
         });
       }
       if (!hasRun) days.push({
@@ -427,6 +601,8 @@ function main() {
         // and turned every no-bus day into "report=no" (fixed 2026-12-13, P0-001).
         exit: null, report: rep ? rep.rel : null, reportStrict: rep ? rep.strict : null,
         idempotency_keys: [],
+        dsh_delivered_at: dayDshDeliveries.length ? dayDshDeliveries[dayDshDeliveries.length - 1].delivered_at_utc : null,
+        dsh_session_outcome: dshOutcome,
       });
     }
 

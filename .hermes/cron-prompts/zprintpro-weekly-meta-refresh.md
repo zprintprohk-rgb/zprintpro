@@ -2149,23 +2149,30 @@ EOF · v2 公共段 (2026-07-28 10:55 K3 拍板)
 
 ## 【2026-12-18 K3 授权新增 · 带钱词周表车道化 (执行层按最优推荐落地)】
 
-**STEP W-WORDMAP（每周 GSC pull 后必跑, 排在 meta refresh 之前）**:
+**STEP W-WORDMAP（每周 GSC pull 后必跑, 排在 meta refresh 之前；2026-12-23 口径升级）**:
 1. 本车道生成当日 GSC bundle 后（如 `docs/assets/<YYYY-MM-DD>/gsc-query-page-28d.csv`），运行:
-   `python scripts/money-keyword-page-map.py --current docs/assets/<当日>/gsc-query-page-28d.csv --previous <上一档>/gsc-query-page-28d.csv --out docs/assets/<当日>`
-   （不传参时脚本自动发现最新两档, 上两档间距不合法会 FAIL-fast）
+   `python scripts/money-keyword-page-map.py --current <MM-DD或CSV路径> --previous <上一档MM-DD> --out docs/assets/<当日>`
+   （不传参时脚本自动发现最新两档；现已支持 `MM-DD` 短日期与目录名解析，不会再把 `12-23` 拼成根目录文件报 FileNotFoundError）
 2. 验收硬判据（不达标 = 本步 FAIL, 不得报 OK）:
-   - 脚本 exit 0 且 selftest 基线不回退（`--selftest` 11/11）
-   - 三份 map 行数: zh-hk / en / ja（ja 由窗口 min_imps 过滤决定, 波动合法）
-   - 报告必含: 当日行数三 locale + comparison rows + 窗口起止 + sha256（脚本 summary JSON 已带）
-3. 产物归档 `docs/assets/<当日>/`（zh-hk/en/ja money-keyword-page-map.csv + en-category-opportunity-summary.csv + hub-experiment-same-query-page-comparison.csv + query-page-analysis-summary.json），与 GSC bundle 同批 commit。
-4. 数据来源行（§0.23）: `GSC bundle docs/assets/<当日>/ (API service account, window <start>..<end>)`。
-5. 禁止: 手搓 CSV 行数（SOP-5 派生禁手搓）; 冒充车道报告（产物是数据资产, 不是 lane 报告）; GSC 数据写入客户可见内容（§0.23.1）。
+   - 脚本 exit 0 且 selftest 基线不回退（`--selftest` **14/14**）
+   - `ja-protective-keyword-page-map.csv` **固定 12 行**（固定保护词基线，缺行保留 `status=NO_VISIBLE_QUERY_ROW_NOT_ZERO`、曝光/位次为 null）；另有 `ja-dynamic-discovered-keyword-map.csv` 记录动态发现词
+   - **首页词数与 T1/T2/T3/T4 KPI 只准引用 `query-page-analysis-summary.json` 的 `fixed_set_summary`**（zh 126 / en 213 / ja 12 固定成员跨窗可比；禁止再用不同成员动态 map 的 T1 行数跨窗比较——12-20 动态 en T1=15 中 7 词不在固定 213 内，固定 213 实为 9→10→11）
+   - 重点词报告同时给 `query_weighted_position`（跨页加权）与 `main_position`（主承接页自身位次）；`synthetic_mm_pattern`（如 `190x260mm` 机械组合词）与 alipay 支付导航词单列，不进 SEO 效果归因
+   - 报告必含: 三语 `fixed_set_summary` 的 observed/no_row/T1/T2/T3/T4、comparison rows、窗口起止与 `actual_data_end`、sha256
+3. 产物归档 `docs/assets/<当日>/`（zh-hk/en money map + fixed-zh126 / fixed-en213 / ja 固定 12 行 map + en-category-opportunity-summary + comparison + summary JSON），与 GSC bundle 同批 commit。
+4. 数据来源行（§0.23）: `GSC bundle docs/assets/<当日>/ (API service account, window <start>..<end>, actual_data_end <末日>)`。
+5. 禁止: 手搓 CSV 行数（SOP-5 派生禁手搓）; 把 `NO_VISIBLE_QUERY_ROW_NOT_ZERO` 当零需求; 用 property 总量算 map 覆盖率; GSC 数据写入客户可见内容（§0.23.1）。
 
 **首跑记录**: 2026-12-18 由执行层人手会话完成（docs/assets/2026-12-18/，窗 11-20..12-17，zh 136/en 221/ja 9，总量 3,096/83/22,995 与 manifest 吻合）；自 2026-12-25 周五起由本车道每周执行。
 
-**STEP W-JA-GUARD（与 W-WORDMAP 同轮, 2026-12-20 12-13 战略复盘新增）**:
-1. 读 `docs/assets/<当日>/ja-protective-keyword-page-map.csv`，对照 12 词基线名单（`重要文件/2026-12-13/ja-protective-keyword-page-map.csv` 的 query 列）。
-2. 任一词 NO_ROW 时：记录曝光量级（12-13 基线曝光 <15 的低展示词 = 方差, 不升级）；同一词**连续两窗 NO_ROW** 才在 NEXT 升级为 P1 观察项，并在报告写明 12-13→当日 位次对照。
-3. 新进 ja map 的词照实登记（如 2026-12-20 `冊子印刷 中綴じ` 63.6），不判正面也不判负面。
+**STEP W-JA-GUARD（与 W-WORDMAP 同轮；2026-12-23 改为固定 12 词硬对账）**:
+1. 读当日 `docs/assets/<当日>/ja-protective-keyword-page-map.csv`（现已由生成器保证**恰好 12 行**），基线名单来自版本化文件 `docs/assets/2026-12-13/fixed-keyword-baseline/ja-protective-keyword-page-map.csv`（与 `重要文件/2026-12-13/` 原件 sha256 相同）。行数 != 12 或词集不一致 = 数据门 FAIL。
+2. 某词 `status` / `data_status` = `NO_VISIBLE_QUERY_ROW_NOT_ZERO` 时：按基线曝光判断（基线曝光 <15 的低展示词 = 方差, 不升级）；同一词**连续两窗 NO_ROW**（对照前一日/上一周五产物 status）才在 NEXT 升级为 P1 观察项，并写明 12-13 基线→当日的位次与可见性对照。
+3. 动态新冒出的 ja 词在 `ja-dynamic-discovered-keyword-map.csv` 照实登记（只观察，不混进 12 保护词 T1 计算）。
+
+**STEP W-GEO-GSC（与周复盘 GEO 项同轮，2026-12-23 新增）**:
+1. 依据 Google 官方 AI features 文档（2026-12-02 更新）：GSC **Generative AI performance / Insights report**（query groups 与 impression share）是官方 GEO 度量；网站须被纳入 Search generative AI features；`llms.txt` 被 Google 忽略，不堆 FAQ schema、不建 fan-out 变体页。
+2. 在 `GSC数据/` 查找 K3 新导出的官方 Generative AI / AI performance 文件（记录 sha256、导出日、窗口、query groups / impression share / 点击页）：有则作为 GEO 第一方基线与环比写进报告。
+3. 找不到则写一行 `NO_COMPARABLE_BASELINE（待 K3 在 GSC 开启 Search generative AI features 纳入并导出 Generative AI performance 报告）`，**不用普通 WebSearch / SERP 冒充 GEO 引用**，不反复撞登录墙。若环境布尔存在 `PERPLEXITY_API_KEY`（绝不打印 key）可选跑 `python scripts/geo-perplexity-probe.py --apply` 作补充，无 key 不阻塞。
 
 **GSC 供给自愈记录（2026-12-20）**: `scripts/fetch_gsc_data.py` 已内置模块级 UTF-8 守卫（GBK 控制台打印 emoji/CJK 不再 UnicodeEncodeError 崩整次 fetch; 修复 12-19 daily 轮 BLOCKED_DATA_SUPPLY 的根因）。本车道若再遇 fetch FAIL：先看 `docs/assets/<当日>/gsc-query-page-manifest.json` 的 `blocked_reason`，**不得用旧档冒充当日读数**；旧档只能标注 `latest available`。

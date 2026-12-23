@@ -25,6 +25,19 @@ import io
 import json
 import os
 import sys
+
+# Windows GBK console guard (2026-12-20): printing Unicode (emoji ❌ / CJK) on a
+# GBK console raises UnicodeEncodeError and kills the whole fetch run — this
+# blocked the 2026-12-19 daily GSC supply (BLOCKED_DATA_SUPPLY, FETCH_FAILED).
+# Force UTF-8 with lossy replacement so ANY caller (lane wrapper / cron / manual
+# Git Bash / PowerShell) is safe without needing PYTHONIOENCODING set.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        try:
+            _s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 from datetime import date, datetime, timedelta
 from pathlib import Path
 

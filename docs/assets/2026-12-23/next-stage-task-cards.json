@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-12-23",
+  "rule": "All cards are PROPOSED_NOT_QUEUED and NOT auto-written into strategy-task-queue.json. Lanes must follow lane-results-bus-contract.md §〇.五 (ALREADY_VERIFIED_LIVE idempotency check, 402 QUOTA circuit breaker, checkpoint inheritance).",
+  "retest_calendar_fixed": {
+    "P1_2_to_P2_5_deployed_2026_12_22": {
+      "D7": "2026-12-29",
+      "D14": "2027-01-05",
+      "D28": "2027-01-19"
+    },
+    "T1_T2_if_deployed_2026_12_23": {
+      "D7": "2026-12-30",
+      "D14": "2027-01-06",
+      "D28": "2027-01-20"
+    }
+  },
+  "cards": [
+    {
+      "id": "K3-20261223-01-DEEPSEEK-402-RESTORE",
+      "priority": "P0",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "K3_DECISION_REQUIRED",
+      "owner": "K3 / host（C 盘或 DeepSeek 控制台）",
+      "title": "恢复 DeepSeek 官方模型额度（402 Insufficient Balance 根因解除）",
+      "baseline": "12-21 k3/watchdog/daily、12-22 watchdog/daily、12-23 daily(step 37) 共 6 次已定位 402 turn/end；request_id 见 .hermes/logs/2026-12-23-dsh-quota-incident-evidence.json；DSH 5 实体均 active 且投递延迟 ~0.2s",
+      "approval_gate": "K3 本人执行充值或提供有效 provider key（不在本仓库保存凭据）",
+      "write_scope": "仅 DeepSeek 官方账户充值或经 K3 授权的 DSH provider 配置（C:\\Users\\Administrator\\.dsh\\）；车道禁改",
+      "forbidden": "禁止车道自行修改 C 盘凭据、禁止 Enable Windows \\ZP-* 防双跑设计、禁止用历史成功 bus 行回填 12-21/22",
+      "verify": "下一自然窗（12-24 12:05 k3 / 18:07 watchdog / 18:17 daily）四件齐：DSH delivered → run-context + 非 preflight 总线终态行 → 同日非 AUTO-FILL 报告；lane-status 对应日不再为 QUOTA FAILED",
+      "retest_dates": {
+        "D1": "2026-12-24",
+        "D7": "2026-12-30"
+      },
+      "exit_criteria": "连续 3 个自然触发窗不再出现 402 turn/end 且 start/finish 闭环"
+    },
+    {
+      "id": "K3-20261223-02-GSC-GENAI-AND-XLSX-EXPORT",
+      "priority": "P0",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "K3_DECISION_REQUIRED",
+      "owner": "K3（GSC UI 导出，无需 API 开发）",
+      "title": "确认 GSC Search generative AI features 纳入并导出官方生成式 AI 报告 + 最新 24h/7d/28d xlsx",
+      "baseline": "xlsx 最新为 2026-12-06 14:22（超 72h 门 >400h）；GEO 12 问在 12-22 因登录墙写 NO_COMPARABLE_BASELINE；Google 2026-12-02 官方文档给出 GSC Generative AI performance / Insights report 为第一方度量",
+      "approval_gate": "K3 在 GSC 后台点击导出并放入 GSC数据/（纯 UI 操作，无代码权限风险）",
+      "write_scope": "GSC数据/ 下新增导出文件（命名含 Generative AI 或官方原名 + 日期；xlsx 按既有命名规范）",
+      "forbidden": "不得用普通 WebSearch / SERP 抓取冒充 GEO 引用；不得为通过 72h 门而把 API 档改名成 GSC UI xlsx（如需 API 生成同构 xlsx 必须明确标注来源 API）",
+      "verify": "weekly W-GEO-GSC 读取文件 sha256 与 query groups / impression share 写基线；xlsx 导出日期距当前 ≤72h 或如实记 BLOCKED_DATA_SUPPLY",
+      "retest_dates": {
+        "next_weekly": "2026-12-25"
+      },
+      "exit_criteria": "至少一份官方生成式 AI 报告进入仓库并产生第一版可复算基线（或 K3 截图确认该 property 暂无该报告模块）"
+    },
+    {
+      "id": "K3-20261223-03-W1-W2-PAYMENT-AND-PRICE-TRUTH",
+      "priority": "P0",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "K3_DECISION_REQUIRED",
+      "owner": "K3 拍板 → daily 单变量执行",
+      "title": "W1 支付措辞与 W2 价格/MOQ 真值（含证书 1 张 vs 10 张商业起订量策略）",
+      "baseline": "首页仍写「確認並安全付款 Stripe / PayPal」类在线支付成交暗示，与主链路线下收款冲突；waterproof en 卡 $0.05 vs basePrice_en $0.32 未决；月曆掛曆/檯曆价格两处不一致；证书竞品 1 张起而我方 products.ts minQuantity=10",
+      "approval_gate": "K3 明确选项：W1 推荐 A（只改文案对齐人工确认+线下付款，不删 checkout/cart/Airwallex）；W2 逐项给数值或选项",
+      "write_scope": "拍板后由 owner lane 限定在对应数据源文件（W1 文案源 / sku-seo CSV→regen / price-tables / products.ts 仅经拍板后改 minQuantity）",
+      "forbidden": "任何车道在 K3 拍板前不得改 R8 $0.05、不得改证书 minQuantity、不得删除或下线 checkout/cart/Airwallex",
+      "verify": "线上探针目标句替换 + 价格锚与 products.ts/price-tables 一致 + MOQ 门童 #24 与 tsc/门童全过",
+      "retest_dates": {
+        "D7_from_deploy": "+7d",
+        "D14_from_deploy": "+14d"
+      },
+      "exit_criteria": "K3 拍板项全部在线且 W1 相关页面不再暗示「在线支付即成交」"
+    },
+    {
+      "id": "TASK-20261223-VERIFY-T1T2-AND-1215-1222-D7",
+      "priority": "P0",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "READONLY_VERIFICATION",
+      "owner": "ZP-k3-review",
+      "title": "独立验收本批 T1/T2 + 12-22 P1-2…P2-5 批次到期复测（D7 窗）",
+      "baseline": "T1/T2 本批已本地 build + SSR 断言；12-22 P1-2…P2-5 在 12-23 GSC（data end 12-21）零个完整天覆盖",
+      "approval_gate": "只读验收权限已有；只有线上探针 PASS 才能把 T1/T2 卡标记关闭",
+      "write_scope": "仅 .hermes/logs/<date>-ZP-k3-review.md、independent-verify JSON、flywheel-learning-ledger 规定范围（按契约）",
+      "forbidden": "不改 src、不因滚动窗重叠直接判 SCALE、不把 FAIL 的 K3 402 项重派为内容任务",
+      "verify": "用 ZP-TruthAudit UA 实抓：R1–R7/R9 与 R8 中文材质在线 0 命中、R8 $0.05 仍按原值在（未拍不动）、O1–O5 mismatch=0、H1=1、payment canonical self + x-default；跑 same-query-same-page-cohort.py 对 EXP cohort 复测 + 固定词集 fixed_set_summary",
+      "retest_dates": {
+        "1215_1222_batch_D7": "2026-12-29",
+        "1215_1222_batch_D14": "2027-01-05",
+        "1215_1222_batch_D28": "2027-01-19",
+        "t1t2_if_deploy_1223_D7": "2026-12-30"
+      },
+      "exit_criteria": "技术断言全 PASS；实验 verdict 按证据写 HOLD/FIX/SCALE（SCALE 只能 k3 签字）"
+    },
+    {
+      "id": "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
+      "priority": "P1",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "G2_RANKING_PUSH",
+      "owner": "ZP-daily-content（若涉 Blog 文件由 ZP-blog-deepfix 或经明确授权车道执行）",
+      "title": "食品包裝印刷 G2 冲首页：Blog 桥接 + food-boxes PDP 采购规格比价卡",
+      "baseline": "12-23：食品包裝印刷 跨页 17.74 / 411 曝光 / 0 点击，但 food-boxes 自身行 214 曝光@13.63、blog food-packaging-printing-guide 行 155@7.97 已在 Page 1；食品印刷 跨页 15.35（food-boxes 行 16.73）",
+      "approval_gate": "① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认",
+      "write_scope": "建议分两步单变量：先只在 food-boxes PDP 增「尺寸×数量×材质」报价构成说明/规格对比模块（非 title）；Blog 侧桥接卡交 blog lane 按单篇规则挂载（1 主 PDP = food-boxes）",
+      "forbidden": "不改 food-boxes title（冻结）、不写 HK$ 跨境误导运费承诺、不新建食品包装同义页",
+      "verify": "线上卡片与内链 href 实测在位；Blog→PDP 点击路径可达；FAQ schema↔visible mismatch=0",
+      "retest_dates": {
+        "D7": "2027-01-05",
+        "D14": "2027-01-12",
+        "D28": "2027-01-26"
+      },
+      "decision_rule": "SCALE: food-boxes 自身行 query_weighted_position 连续改善且向 ≤10 推进、点击 >0；HOLD: 位次 ±3 内震荡；FIX: food-boxes 行位次退步 >5 位且 Blog 行同时下滑则回查 SERP 与价格锚"
+    },
+    {
+      "id": "TASK-20261230-RUSH-EXACT-QUERY-BRIDGE",
+      "priority": "P1",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "G2_RANKING_PUSH",
+      "owner": "ZP-blog-deepfix（Blog 内链接与规格边界模块）",
+      "title": "即日印刷（10.42）与即日急件（13.80）：rush Blog 指南与 rush 服务页精确词桥接",
+      "baseline": "rush 服务页 page 维度 34 点击/420 曝光/CTR 8.10%/pos 6.68，但精确词「即日印刷」在 query×page 由 Blog rush-printing-hk-guide（21@10.62）与首页（3@9.0）承接，rush 服务页自身 absent",
+      "approval_gate": "错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块",
+      "write_scope": "src/data/blog-data/zh-hk.json 仅 rush-printing-hk-guide 对应条目内新增一段「截單時間與交付時段分類」H2/H3 模块 + 指向 /zh-hk/services/rush-printing-delivery/ 的精确锚链接",
+      "forbidden": "不改首页 title、不合并/删除 Blog、不承诺无条件 1 小时打稿或全线即日",
+      "verify": "Blog 页 1 H1、内链 href 200、锚文本精确包含「即日印刷」；schema 与可见 FAQ 一致",
+      "retest_dates": {
+        "D7": "2027-01-06",
+        "D14": "2027-01-13",
+        "D28": "2027-01-27"
+      },
+      "decision_rule": "SCALE: rush 服务页在精确词「即日印刷」下开始出现可见 query×page 行或该词跨页位次进入 ≤10；HOLD: Blog 仍稳在 10–13 且服务页无明显变化（维持辅助不硬切）"
+    },
+    {
+      "id": "TASK-20261226-CERT-GUIDE-TRUTH-AND-MOQ-ALIGN",
+      "priority": "P1",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "TRUTH_AND_G2_PUSH",
+      "owner": "ZP-blog-deepfix",
+      "title": "證書印刷：清 Blog 无来源比例数字、MOQ 对齐 products.ts 并桥接 certificates PDP",
+      "baseline": "證書印刷跨页 11.40：Blog certificate-printing-guide 13 行@9.62（已在 Page 1），certificates PDP 仅 2@23.0；竞品普遍 1 张起，我方 products.ts certificates minQuantity=10（HK$8 起）；Blog 含「佔 60-70%」「年增長 >30%」「10 年不退色」「貴 15-20%」等无来源数字",
+      "approval_gate": "MOQ 文案只准写 products.ts minQuantity=10（除非 K3 另拍新 MOQ）；若 K3 拍证书降 MOQ 卡，则另批先改 products.ts 再改文案；不编造烫金/UV 工艺兼容参数",
+      "write_scope": "src/data/blog-data/zh-hk.json 仅 certificate-printing-guide 一篇；内链目标 https://zprintpro.com/zh-hk/product/certificates/",
+      "forbidden": "不照抄竞品 1 张起进我方文案；不新增未拍价格；不删文章不 canonical；禁 meta 出现 GSC/排名词",
+      "verify": "过 blog-data-integrity-guard、blog-quality-12-rules-guard、check-brand-mentions --strict；线上 MOQ 与 products.ts 一致、无来源比例清零、内链到 certificates PDP 在位",
+      "retest_dates": {
+        "D7": "2027-01-02",
+        "D14": "2027-01-09",
+        "D28": "2027-01-23"
+      },
+      "decision_rule": "SCALE: Blog 行保持 ≤10 且 certificates PDP 自身行位次从 23 进入 ≤16；FIX: Blog 行跌出前 10 则先回查改动幅度"
+    },
+    {
+      "id": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+      "priority": "P1",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "AEO_CTR_OPTIMIZATION",
+      "owner": "ZP-blog-deepfix（每周单篇，分两轮不并批）",
+      "title": "en 高曝光零点击规格词簇 AEO 直答与首屏速查资产（calendar sizes / paper bag thickness）",
+      "baseline": "calendar sizes 84 曝光跨页 27.14（guide 自身行@13.96，另 sizes-reference 文分流）；paper bag print file requirements 83 曝光@13.97（主行 15.24）0 点击；paper bag thickness guide 81 曝光@14.14（eco-paper-bag-gsm 行 16.50）0 点击；多篇指南互分",
+      "approval_gate": "每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表",
+      "write_scope": "第一轮只改 calendar-printing-guide（或 calendar sizes 实测主承接的 guide 页，按开工时 GSC 主行决定）首屏直答 + 尺寸速查表 + 与 calendar-sizes-reference 文的双向分工锚文本；paper bag 簇下一周再单独做",
+      "forbidden": "不删文、不合并 canonical、不为长尾 fan-out 建变体页、不塞 FAQ schema",
+      "verify": "线上首屏（前 3 个 H2 内）直接出现尺寸对照表；两篇分工锚文本 href 互链存在；JSON 门童通过",
+      "retest_dates": {
+        "D14": "+14d",
+        "D28": "+28d"
+      },
+      "decision_rule": "SCALE: 目标词 Blog 主行 CTR 从 0 升至 >1%（以 GSC query×page 该词该 URL 行计算）且位次不跌出前 20；HOLD: 曝光变化但 CTR 仍 0（检查 SERP 是否有 Google 自带表格抢答）"
+    },
+    {
+      "id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
+      "priority": "P1",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "LANE_ROUTINE_UPGRADE",
+      "owner": "ZP-weekly-meta",
+      "title": "12-25 周复盘首次执行固定词集 KPI + W-JA-GUARD 固定 12 行 + W-GEO-GSC + P2-5 dry-run",
+      "baseline": "money-keyword-page-map.py 已升级（selftest 14/14）；lane-results-bus-contract.md 〇.五节已写规则；但 DeepSeek 402 未解除前该自然轮可能仍 BLOCKED",
+      "approval_gate": "若 lane-status 仍显示 402 QUOTA request_human 未解除 → 按契约写 BLOCKED 立即收尾，不烧额度重试",
+      "write_scope": "docs/assets/<当日>/ 生成器产物、.hermes/logs/<date>-ZP-weekly-meta.md、strategy-feedback 规定输出",
+      "forbidden": "不用动态 map T1 跨窗比、不改 src（指纹只 dry-run）、不把 WebSearch 当 GEO",
+      "verify": "报告含 fixed_set_summary 三语 T1/T2/T3/T4/observed/no_row、ja 固定 12 行核验、W-GEO-GSC sha256 或 NO_COMPARABLE_BASELINE、P2-5 dry-run 结果",
+      "retest_dates": {
+        "run_date": "2026-12-25",
+        "fallback_next_fri": "2027-01-01"
+      },
+      "exit_criteria": "四项检查全写入报告；脚本命令均为 exit 0"
+    },
+    {
+      "id": "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION",
+      "priority": "P1",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "D7_GATED_DECISION",
+      "owner": "ZP-k3-review 评估签字 → ZP-daily-content 执行",
+      "title": "en catalog China 簇 P1-3 PDP 改版 D7 后裁决，决定是否复制规格模块到 exercise-books / adhesive-posters",
+      "baseline": "china catalog printing 104 曝光跨页 16.54（Blog 自身 15.14 vs PDP 24.25）；china catalog printing for sale 19 曝光 PDP 已主承接@18.36；adhesive posters 58 曝光 PDP 自身@12.50；exercise book printing 77 曝光 PDP 自身@29.92",
+      "approval_gate": "必须等 12-29 数据（届时 data end 约 12-27，覆盖 P1-3 上线后 5 个有效日）由 k3-review 判 READ_ONLY 方向：PDP 行相对 Blog 行是否收窄位次差距",
+      "write_scope": "只允许选一个胜者动作：① 若 PDP 行位次改善但未超 Blog → 仅给 Blog 页补指向 PDP 的「报价获取/数量阶梯」模块（blog lane）；② 若 PDP 行已进 ≤20 → 把同类「采购规格清单」模块单变量复用到 adhesive-posters PDP（12.50 最接近首页）",
+      "forbidden": "不同时改 exercise-books + adhesive-posters + catalog 三页 title/meta；small batch stickers T1 页不改 title/meta",
+      "verify": "同词同页 same-query-same-page-cohort.py 输出与 GSC manifest 双方法核对；部署 commit + CF check-run + 线上实抓分离记录",
+      "retest_dates": {
+        "gate_check": "2026-12-29",
+        "D14": "2027-01-12",
+        "D28": "2027-01-26"
+      },
+      "exit_criteria": "有明确 k3-review 的 SCALE/HOLD/FIX 签字与对应单变量任务卡后才执行内容写入"
+    },
+    {
+      "id": "TASK-20270105-ZH-BOOKS-DEEP-EVIDENCE-30D",
+      "priority": "P2",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "LONG_HORIZON_DEEP_REBUILD",
+      "owner": "ZP-blog-deepfix（内容证据）+ host/外链资源（权重）",
+      "title": "zh 書刊印刷 / 騎馬釘印刷深位簇 30/60 天权重与一手工艺资产建设（不靠改内链幻想速进首页）",
+      "baseline": "書刊印刷 321 曝光跨页 50.74：book-buying-guide 128@40.82、category/books 122@57.84、catalog-printing PDP 46@69.76；騎馬釘印刷 216 曝光 Blog 行@43.51。Blog 与类目均深，属全簇权重与产品证据弱",
+      "approval_gate": "30 天窗口（不承诺 30 天进首页）；装订页数倍数/骑马钉装订上限等数字先用 products.ts 与已核实规格资料，缺真值标「以印前确认」",
+      "write_scope": "选一篇既有書刊采购指南（优先 book-buying-guide，按现有内链位置）补装订选型矩阵（骑马钉/胶装/铁圈 × 页数范围 × 使用场景）+ 骑马钉飞边与内缩工艺原理及页眉安全边距检查清单；内链分别指向 /zh-hk/category/books/ 与 /zh-hk/product/saddle-stitch-booklets/",
+      "forbidden": "不新建「香港書刊印刷推薦」同义 doorway 页、不删 Blog、不编无来源百分比或印厂设备型号",
+      "verify": "12 段骨架质量门 + 至少 5 条精准内链 + 1 主 PDP 与 1 类目明确分工 + 线上 H1=1/JSON 合法",
+      "retest_dates": {
+        "D28": "+28d",
+        "D60": "+60d"
+      },
+      "decision_rule": "SCALE 候选（仅 k3 签字）: category/books 与 saddle-stitch PDP 自身行位次均前移且未出现新 URL 分流；否则继续 FIX 内容证据，不叠加外链/标题变量"
+    },
+    {
+      "id": "TASK-20270105-REMAINING-CJK-FEATURES-I18N",
+      "priority": "P2",
+      "status": "PROPOSED_NOT_QUEUED",
+      "kind": "LOCALE_HYGIENE_BACKLOG",
+      "owner": "ZP-daily-content（仅在额度恢复且无更高优先 P0 后）",
+      "title": "en outdoor / display / adhesive 与 ja transparent 等 SKU 其余中文 features 补 SPEC_I18N 映射（语种卫生）",
+      "baseline": "12-23 本批审计发现 outdoor-posters 7 条、display-posters 7 条、adhesive-posters 7 条、transparent-stickers 7 条 features 在 SPEC_I18N 无键 → en 页 fallback 中文（含 adhesive「【當日可取】」与 6–12 个月不褪色承诺）；不在 12-23 T1 最小 write_scope 内故本批未顺手扩改",
+      "approval_gate": "逐条翻译 en/ja 时同步检查承诺真值（如 adhesive「當日可取」与耐候数字必须改条件化报价确认口径而非直译硬承诺）；zh-hk 原文不动",
+      "write_scope": "src/data/product-specs-i18n.ts（仅 SPEC_I18N 映射键）+ 若改源承诺需同步 products.ts 对应 feature 键名",
+      "forbidden": "不改 zh-hk 卡片显示、不改价格/MOQ、不与 T1/T2 同 commit 混变量",
+      "verify": "tsx 脚本遍历目标 SKU features 调用 localizeSpecValue(f, \"en\") 全部无 CJK 汉字（英文中的品牌缩写除外，按汉字正则 [一-鿿] 判）",
+      "retest_dates": {
+        "D7_from_deploy": "+7d"
+      },
+      "exit_criteria": "目标 SKU en 可见 features CJK 汉字数 = 0 且 tsc/SSR FAQ 断言全过"
+    }
+  ]
+}

@@ -18,10 +18,12 @@
   python scripts/dsh-lane-bus.py finish --lane ZP-daily-content --verdict BLOCKED --reason "GSC 无新档"
   python scripts/dsh-lane-bus.py status --lane ZP-daily-content
   python scripts/dsh-lane-bus.py reconcile --date 2026-12-13               # 四方对账 JSON
+  python scripts/dsh-lane-bus.py recover --lane ZP-daily-content --apply --reason "..."  # 只收 >3600s 孤儿锁, 先写真实 FAILED 总线再删锁
+  python scripts/dsh-lane-bus.py checkpoint --lane ZP-daily-content --stage data_supplied --detail "bundle=2026-12-23"
   python scripts/dsh-lane-bus.py selftest                                  # 隔离夹具, 不碰真总线
 
-退出码: 0 成功 / 2 参数错 / 6 当日报告无效或缺失 / 10 preflight 不过 (未调用内容工作) /
-        11 锁被占用 / 12 总线写入失败
+退出码: 0 成功 / 2 参数错 / 6 当日报告无效或缺失 / 10 preflight 不过或锁未达陈旧阈值/TOCTOU 跳过 /
+        11 锁被占用或车道不匹配 / 12 总线或文件写入失败
 """
 from __future__ import annotations
 
@@ -46,6 +48,8 @@ LOGS = os.path.join(REPO, ".hermes", "logs")
 BUS = os.path.join(LOGS, "lane-runs.jsonl")
 LOCK = os.path.join(REPO, ".hermes", "locks", "lane.lock")
 PREFLIGHT = os.path.join(SCRIPTS, "lane-preflight.py")
+STALE_LOCK_SECONDS = 3600
+TERMINAL_VERDICTS = {"OK", "PARTIAL", "NO_OP", "FAILED", "BLOCKED", "STALE"}
 
 STATE = {
     "OK": "completed", "PARTIAL": "completed", "NO_OP": "completed",
@@ -111,6 +115,217 @@ def lock_present():
         return {"lane": "unreadable", "pid": None, "acquired_at": None, "acquired_ts": None}
 
 
+def checkpoint_path(repo, lane):
+    safe_lane = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in str(lane))
+    return os.path.join(repo, ".hermes", "logs", f"checkpoint-{safe_lane}.json")
+
+
+def read_checkpoint(repo, lane):
+    try:
+        with open(checkpoint_path(repo, lane), "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def write_checkpoint(repo, lane, stage, detail=""):
+    path = checkpoint_path(repo, lane)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    payload = {
+        "lane": lane,
+        "stage": str(stage)[:80],
+        "detail": str(detail or "")[:500],
+        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "updated_ts": time.time(),
+        "writer_pid": os.getpid(),
+    }
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+    return payload
+
+
+def _parse_local_ts(value):
+    if not value or not isinstance(value, str):
+        return None
+    try:
+        return datetime.strptime(value[:19], "%Y-%m-%d %H:%M:%S").timestamp()
+    except ValueError:
+        return None
+
+
+def recover_stale_lane(repo, lane=None, reason="", force=False, apply=False, now_ts=None, _test_hook=None):
+    """回收超时未闭合的 lane.lock。所有路径只基于参数 repo, 便于隔离自测。
+
+    铁律 (2026-12-23 事故): lock.pid 是 preflight 子进程 PID, 退出即失效, 绝不能拿 PID 不存在判死。
+    只按锁年龄 (>3600s) + ledger/checkpoint/bus 终态判定; 写 FAILED 总线先于删锁, 删锁前重读原文防 TOCTOU。
+    """
+    repo = os.path.abspath(repo)
+    lock_path = os.path.join(repo, ".hermes", "locks", "lane.lock")
+    logs_dir = os.path.join(repo, ".hermes", "logs")
+    bus_path = os.path.join(logs_dir, "lane-runs.jsonl")
+    now_ts = float(now_ts if now_ts is not None else time.time())
+    out = {"action": "recover", "repo": repo, "apply": bool(apply), "dry_run": not bool(apply)}
+    if not os.path.exists(lock_path):
+        out.update({"status": "NO_LOCK", "recovered_lock": False})
+        return 0, out
+    try:
+        with open(lock_path, "rb") as fh:
+            raw_lock = fh.read()
+        cur = json.loads(raw_lock.decode("utf-8"))
+    except (OSError, ValueError) as e:
+        out.update({"status": "LOCK_UNREADABLE", "recovered_lock": False, "error": f"{type(e).__name__}: {e}"})
+        return 12, out
+
+    lock_lane = cur.get("lane")
+    lock_ts = float(cur.get("acquired_ts") or 0)
+    age = now_ts - lock_ts
+    out.update({"lock_lane": lock_lane, "lock_acquired_at": cur.get("acquired_at"), "age_seconds": round(age, 1)})
+    if lane and lock_lane != lane:
+        out.update({"status": "LANE_MISMATCH", "recovered_lock": False})
+        return 11, out
+    if age < STALE_LOCK_SECONDS and not force:
+        out.update({"status": "FRESH_LOCK_SKIPPED", "recovered_lock": False})
+        return 10, out
+
+    ledger = {}
+    try:
+        with open(os.path.join(logs_dir, f"dsh-run-{lock_lane}.json"), "r", encoding="utf-8") as fh:
+            ledger = json.load(fh)
+    except (OSError, ValueError):
+        ledger = {}
+    ledger_started_ts = _parse_local_ts(ledger.get("started_at"))
+    ledger_matches_lock = bool(ledger_started_ts is not None and abs(ledger_started_ts - lock_ts) <= 600)
+    cp = read_checkpoint(repo, lock_lane)
+
+    rows = []
+    try:
+        with open(bus_path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    continue
+    except OSError:
+        rows = []
+    existing_terminal = []
+    for r in rows:
+        if r.get("lane") != lock_lane or r.get("verdict") not in TERMINAL_VERDICTS:
+            continue
+        if r.get("phase") == "preflight" or str(r.get("source", "")).endswith("lane-preflight.py"):
+            continue
+        if str(r.get("source", "")).endswith("#recover"):
+            continue
+        f_ts = _parse_local_ts(r.get("fired_at"))
+        if f_ts is not None and lock_ts - 300 <= f_ts <= lock_ts + STALE_LOCK_SECONDS:
+            existing_terminal.append(r)
+
+    lock_day = (str(cur.get("acquired_at") or "")[:10] if _parse_local_ts(cur.get("acquired_at")) else time.strftime("%Y-%m-%d"))
+    reason_text = reason or "Orphan lane.lock exceeded 3600s wall-clock TTL without a terminal bus row"
+    out.update({"ledger_matches_lock": ledger_matches_lock, "existing_terminal_rows": len(existing_terminal),
+                "checkpoint_stage": (cp or {}).get("stage")})
+
+    if not apply:
+        out["status"] = "DRY_RUN_WOULD_CLEAR_EXISTING_TERMINAL" if existing_terminal else "DRY_RUN_WOULD_RECOVER_FAILED"
+        out["recovered_lock"] = False
+        return 0, out
+
+    fz = load_finalizer()
+    if existing_terminal:
+        bus_written = False
+        record = None
+    else:
+        report_rel = fz.write_failure_report(repo, lock_lane, lock_day, "FAILED", reason_text, None)
+        record = {
+            "run_id": f"{lock_lane}-recover-{time.strftime('%Y%m%dT%H%M%S', time.localtime(now_ts))}-{os.getpid()}",
+            "lane": lock_lane,
+            "trigger": "dsh",
+            "phase": "recovery",
+            "fired_at": cur.get("acquired_at") or time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(lock_ts)),
+            "ended_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now_ts)),
+            "idempotency_key": fz.idempotency_key(lock_lane, "run", "lane-default", lock_day),
+            "key_consumed": False,
+            "dsh_exit": None,
+            "wrapper_exit": None,
+            "verdict": "FAILED",
+            "state": STATE["FAILED"],
+            "blocked_reason": reason_text,
+            "guard": {"ok": True},
+            "report": report_rel,
+            "report_auto_generated": True,
+            "files": [],
+            "pushed": False,
+            "head": "",
+            "source": "dsh-lane-bus.py#recover",
+            "note": "Stale lock (>3600s) closed by recover with truthful FAILED record; no historical bus rows backfilled.",
+            "delivered_summary": "",
+            "host_finalize": "NONE_RECOVERY_ONLY",
+            "recovery_context": {
+                "lock_pid": cur.get("pid"),
+                "lock_host": cur.get("host"),
+                "ledger_run_id": ledger.get("run_id"),
+                "ledger_started_at": ledger.get("started_at"),
+                "ledger_matches_lock": ledger_matches_lock,
+                "last_checkpoint": cp,
+            },
+        }
+        try:
+            os.makedirs(logs_dir, exist_ok=True)
+            with open(bus_path, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+        except OSError as e:
+            out.update({"status": "BUS_WRITE_FAILED", "recovered_lock": False, "error": str(e)})
+            return 12, out
+        bus_written = True
+
+    # TOCTOU guard: if another process replaced the lock while we appended the bus row, never unlink the new lock.
+    if _test_hook is not None:
+        _test_hook(lock_path)
+    try:
+        with open(lock_path, "rb") as fh:
+            still_same = fh.read() == raw_lock
+    except OSError:
+        still_same = False
+    if still_same:
+        try:
+            os.remove(lock_path)
+        except OSError as e:
+            out.update({"status": "LOCK_REMOVE_FAILED", "recovered_lock": False, "bus_written": bus_written, "error": str(e)})
+            return 12, out
+    else:
+        out.update({"status": "TOCTOU_LOCK_CHANGED", "recovered_lock": False, "bus_written": bus_written})
+        return 10, out
+
+    out.update({
+        "status": "LOCK_CLEARED_EXISTING_TERMINAL" if existing_terminal else "RECOVERED_FAILED",
+        "recovered_lock": True,
+        "bus_written": bus_written,
+        "record_verdict": record.get("verdict") if record else None,
+        "report": (record or {}).get("report"),
+        "fired_at": (record or {}).get("fired_at"),
+    })
+    return 0, out
+
+
+def cmd_checkpoint(lane, stage, detail):
+    try:
+        payload = write_checkpoint(REPO, lane, stage, detail)
+    except OSError as e:
+        print(f"[dsh-bus] checkpoint 写入失败: {e}", file=sys.stderr)
+        return 12
+    print(json.dumps({"status": "OK", "checkpoint": payload}, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_start(lane, intent, target, dry_run):
     fz = load_finalizer()
     day = time.strftime("%Y-%m-%d")
@@ -127,6 +342,18 @@ def cmd_start(lane, intent, target, dry_run):
         "trigger_layer": "DSH",
         "dry_run": bool(dry_run),
     }
+    rec_rc, rec_out = recover_stale_lane(
+        REPO, lane=None,
+        reason="Auto-recovered stale unfinished lane lock (>3600s wall-clock TTL) before preflight; prior round did not write finish",
+        force=False, apply=not dry_run,
+    )
+    out["stale_lock_recovery"] = {k: rec_out.get(k) for k in (
+        "status", "lock_lane", "lock_acquired_at", "age_seconds", "bus_written", "recovered_lock", "checkpoint_stage")}
+    if not dry_run and rec_rc not in (0, 10):
+        out["status"] = "BLOCKED"
+        out["hint"] = "stale lock recovery failed; lock left in place for human review"
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 11
     if not dry_run:
         rc, log = preflight(lane, acquire=True)
         out["preflight_exit"] = rc
@@ -143,6 +370,7 @@ def cmd_start(lane, intent, target, dry_run):
         with open(ledger, "w", encoding="utf-8", newline="\n") as fh:
             json.dump({**out, "started_at": time.strftime("%Y-%m-%d %H:%M:%S")}, fh, ensure_ascii=False, indent=2)
             fh.write("\n")
+        write_checkpoint(REPO, lane, "started", out["run_id"])
     except OSError as e:  # noqa: BLE001
         print(f"[dsh-bus] ledger 写入失败: {e}", file=sys.stderr)
     print(json.dumps(out, ensure_ascii=False, indent=2))
@@ -223,6 +451,10 @@ def cmd_finish(lane, verdict, reason, note, delivered, dry_run):
     except OSError as e:  # noqa: BLE001
         print(f"[dsh-bus] 总线写入失败: {e}", file=sys.stderr)
         return 12
+    try:
+        write_checkpoint(REPO, lane, "finished", f"{final}: {reason or note or ''}")
+    except OSError:
+        pass
     rc, log = preflight(lane, acquire=False, release=True)
     out["release_exit"] = rc
     out["release_tail"] = log.strip().splitlines()[-2:]
@@ -340,6 +572,61 @@ def cmd_selftest():
             fh.write("VERDICT: STALE (AUTO-FILL)\nCONSUMED: x\nDELIVERED: NONE\nNEXT: x\n")
         rel2, err2 = fz.validate_lane_report(tmp, lane, day)
         checks.append(("auto_fill_rejected", rel2 is None and bool(err2)))
+        # recover / TOCTOU / checkpoint 隔离自测 (全部在 tmp repo 内)
+        def mk_stale(lane_name, age_s, with_terminal=False):
+            ldir = os.path.join(tmp, ".hermes", "locks")
+            os.makedirs(ldir, exist_ok=True)
+            now = time.time()
+            acq_ts = now - age_s
+            acq_str = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(acq_ts))
+            lp2 = os.path.join(ldir, "lane.lock")
+            with open(lp2, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump({"lane": lane_name, "pid": 999999, "acquired_at": acq_str, "acquired_ts": acq_ts, "host": "SELFTEST"}, fh)
+            with open(os.path.join(tmp, ".hermes", "logs", f"dsh-run-{lane_name}.json"), "w", encoding="utf-8") as fh:
+                json.dump({"run_id": f"{lane_name}-fixture", "started_at": acq_str, "lane": lane_name}, fh)
+            write_checkpoint(tmp, lane_name, "data_supplied", "fixture checkpoint")
+            if with_terminal:
+                with open(os.path.join(tmp, ".hermes", "logs", "lane-runs.jsonl"), "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"lane": lane_name, "fired_at": acq_str, "ended_at": acq_str, "verdict": "PARTIAL", "source": "fixture"}) + "\n")
+
+        lp = os.path.join(tmp, ".hermes", "locks", "lane.lock")
+        bp = os.path.join(tmp, ".hermes", "logs", "lane-runs.jsonl")
+        mk_stale("ZP-stale-a", 4200)
+        rc_a, out_a = recover_stale_lane(tmp, lane="ZP-stale-a", reason="selftest stale 402", apply=True)
+        bus_rows = [json.loads(x) for x in open(bp, encoding="utf-8").read().splitlines() if x.strip()]
+        rec_a = bus_rows[-1]
+        checks.append(("stale_recover_writes_failed_bus_and_removes_lock",
+                       rc_a == 0 and out_a["status"] == "RECOVERED_FAILED" and not os.path.exists(lp)
+                       and rec_a["verdict"] == "FAILED" and rec_a["phase"] == "recovery"
+                       and rec_a["fired_at"] == rec_a["recovery_context"]["ledger_started_at"]
+                       and (rec_a["recovery_context"].get("last_checkpoint") or {}).get("stage") == "data_supplied"))
+        checks.append(("stale_recover_failure_report_created",
+                       isinstance(rec_a.get("report"), str) and os.path.exists(os.path.join(tmp, rec_a["report"]))))
+
+        mk_stale("ZP-fresh-b", 60)
+        rc_b, out_b = recover_stale_lane(tmp, lane="ZP-fresh-b", apply=True)
+        checks.append(("fresh_lock_not_recovered_without_force",
+                       rc_b == 10 and out_b["status"] == "FRESH_LOCK_SKIPPED" and os.path.exists(lp)))
+        rc_c, out_c = recover_stale_lane(tmp, lane="ZP-other-lane", force=True, apply=True)
+        checks.append(("lane_mismatch_refused", rc_c == 11 and out_c["status"] == "LANE_MISMATCH" and os.path.exists(lp)))
+        os.remove(lp)
+
+        mk_stale("ZP-toctou-d", 5000)
+        def touch_lock(path):
+            cur = json.load(open(path, encoding="utf-8"))
+            cur["acquired_ts"] = float(cur["acquired_ts"]) + 50
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(cur, fh)
+        rc_d, out_d = recover_stale_lane(tmp, lane="ZP-toctou-d", apply=True, _test_hook=touch_lock)
+        checks.append(("toctou_new_lock_not_unlinked", rc_d == 10 and out_d["status"] == "TOCTOU_LOCK_CHANGED" and os.path.exists(lp)))
+        os.remove(lp)
+
+        n_before = len([json.loads(x) for x in open(bp, encoding="utf-8").read().splitlines() if x.strip()])
+        mk_stale("ZP-term-e", 5000, with_terminal=True)
+        rc_e, out_e = recover_stale_lane(tmp, lane="ZP-term-e", apply=True)
+        n_after = len([json.loads(x) for x in open(bp, encoding="utf-8").read().splitlines() if x.strip()])
+        checks.append(("existing_terminal_clears_lock_without_duplicate_bus",
+                       rc_e == 0 and out_e["status"] == "LOCK_CLEARED_EXISTING_TERMINAL" and n_before == n_after - 1 and not os.path.exists(lp)))
     finally:
         shutil.rmtree(os.path.join(REPO, ".hermes", "tmp", f"selftest-dsh-bus-{os.getpid()}"), ignore_errors=True)
 
@@ -377,6 +664,19 @@ def main():
     r = sub.add_parser("reconcile")
     r.add_argument("--date", default=time.strftime("%Y-%m-%d"))
 
+    rc_p = sub.add_parser("recover")
+    rc_p.add_argument("--lane")
+    rc_p.add_argument("--reason", default="")
+    rc_p.add_argument("--force", action="store_true")
+    rc_p.add_argument("--apply", action="store_true", help="不加则只 dry-run 预览")
+    rc_p.add_argument("--repo", default=REPO)
+
+    cp = sub.add_parser("checkpoint")
+    cp.add_argument("--lane", required=True)
+    cp.add_argument("--stage", required=True)
+    cp.add_argument("--detail", default="")
+    cp.add_argument("--repo", default=REPO)
+
     sub.add_parser("selftest")
 
     args = ap.parse_args()
@@ -398,6 +698,13 @@ def main():
         return cmd_reconcile(args.date)
     if args.cmd == "selftest":
         return cmd_selftest()
+    if args.cmd == "recover":
+        rc, out = recover_stale_lane(REPO, lane=args.lane, reason=args.reason, force=args.force, apply=args.apply)
+        out["exit_code"] = rc
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return rc
+    if args.cmd == "checkpoint":
+        return cmd_checkpoint(args.lane, args.stage, args.detail)
     return 2
 
 

@@ -1,6 +1,6 @@
 # ZP-k3-review｜每日獨立驗收與次日派單（2026-11-29 修訂版）
 
-調度：每日 12:05（Asia/Shanghai），Windows Task Scheduler `\ZP-k3-review` → `.hermes/cron-run/ZP-k3-review.cmd` → dsh headless。
+調度：每日 12:05（Asia/Shanghai），由 DSH schedule 五實體觸發（唯一真觸發層）；Windows `\ZP-*` 自 2026-12-09 Disabled 屬防雙跑設計，不得 Enable。開工/收尾走 `scripts\lane-bus.cmd start/finish --lane ZP-k3-review`（詳見總線契約 STEP -2 與 〇.五節）。
 角色：獨立驗收官。不改 `src/`，不寫 Blog，不批准 WAITING_K3，不替其他車道自我驗收；產出 = 事實驗收 + 次日 bounded 指令。
 （檔名沿用 `harness-independent-review-20261120.md` 以兼容 wrapper；內容以本版為準。）
 
@@ -66,4 +66,10 @@ GSC 無新檔 = 當日復測／經營判斷所需的新導出缺失；僅引用�
 - 不改 `src/`、不寫 Blog、不批准 WAITING_K3、不改共享 queue/ledger/board（只讀）。
 - 只寫當日報告與（可選）`.hermes/logs/independent-verify-<date>.json`；不覆寫他車道或歷史報告。
 - 本 lane sandbox 封鎖 `pwsh`，不要重試；用 file 工具（read/glob/grep/write/edit）與 web 工具。
-- 不執行 git commit／git push；host wrapper 在本輪結束後負責 commit/push 與總線寫入。
+- 不執行 git commit／git push；收尾自行跑 `scripts\lane-bus.cmd finish --lane ZP-k3-review` 寫總線並釋放鎖（本機常見坑：pwsh 被沙箱封鎖時用 cmd/bash 或 file 工具，不要無限重試同一工具）。
+
+## 2026-12-23 獨立驗收補充規則（與總線契約 〇.五節同效）
+
+1. **402 QUOTA 優先升級、不重派內容**：先跑 `node scripts/lane-status.mjs --days=7` 或直接讀 `lane-status.json`；凡 `recovery_plan.action == request_human` 且帶 `402 / Insufficient Balance / QUOTA` 的車道，放入 NEXT/WAITING_K3 的**最高優先 K3 動作**（充值或換有效 provider key），**不得**把它們重派成「補做內容」的 daily/blog 任務繼續燒請求。判零執行看 `dsh_session_outcome` 與會話 `turn/end`，不看 `lane.lock.pid` 是否存在（PID 是 preflight 子進程）。
+2. **派單防重複（ALREADY_VERIFIED_LIVE）**：派 T1/T2 或任何修復卡前，先用 `Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)` UA 實抓目標生產頁核對目標串/結構；若 2026-12-23 人手批的 T1/T2 已在線且 PASS，標 `ALREADY_VERIFIED_LIVE` 關閉，不再派發。T1 卡發現的 R8 `$0.05` 價格錨屬 W2 未拍板，永遠不派 daily 改。檢查 T1 殘留時注意 `24 時間以内` 在 removable ja 有「貼付後 24 小時內可重貼」的合理物理語境，不能一刀切當打稿時效誤判。
+3. **帶錢詞與 KPI 口徑**：驗收首頁詞數用 `docs/assets/<日期>/query-page-analysis-summary.json` 的 `fixed_set_summary`（固定 126/213/12 詞），不用動態 map 行數跨窗比；區分跨頁 `query_weighted_position` 與頁自身 `main_position`；三層 GSC 指標分開，KPI 以 GSC 為準（§0.37），不要求 GA4/008/訂單數據。GEO 基線優先讀 K3 導出的 GSC 官方 Generative AI performance 報告（見契約 〇.五節第 6 條）。

@@ -9,44 +9,44 @@
     {
       "task": "ZP-daily-content",
       "schedule": { "kind": "DAILY" },
-      "start": "21:17",
+      "start": "18:17",
       "timeoutSeconds": 3600,
       "prompt": "harness-daily-growth-20261120.md",
       "reportGlob": "*-daily-content.md",
-      "_note": "2026-11-23 consolidation: GSC feedback merged into this lane (step 1 of harness-daily-growth-20261120.md); ZP-gsc-feedback retired. Schedule 21:17 unchanged (off-peak)."
+      "_note": "2026-11-25 K3 active-hours schedule: 21:17 -> 18:17. GSC feedback remains merged; ZP-gsc-feedback retired. Worst-case timeout ends 19:17, before Friday weekly at 19:23."
     },
     {
       "task": "ZP-weekly-meta",
       "schedule": { "kind": "WEEKLY", "day": "FRI" },
-      "start": "20:52",
+      "start": "19:23",
       "timeoutSeconds": 3600,
       "prompt": "harness-weekly-monthly-review-20261120.md",
       "reportGlob": "*-weekly-meta.md",
-      "_note": "2026-11-23 consolidation: monthly matrix merged into this lane on the first Friday of each month; ZP-monthly-matrix retired. Timeout raised 1800->3600 to cover monthly add-on. gsc-feedback retired, so Friday overlap watch is obsolete."
+      "_note": "2026-11-25 K3 active-hours schedule: 20:52 -> Fri 19:23, six minutes after daily's 19:17 worst-case cap. Monthly matrix remains merged on the first Friday; ZP-monthly-matrix retired."
     },
     {
       "task": "ZP-blog-deepfix",
       "schedule": { "kind": "WEEKLY", "day": "SAT" },
-      "start": "23:47",
+      "start": "20:17",
       "timeoutSeconds": 3600,
       "prompt": "harness-blog-single-fix-20261120.md",
       "reportGlob": "*-blog-deepfix.md",
-      "_note": "2026-11-23 consolidation: prompt switched to single-article production (max 1 per run, NO_OP legal). Schedule 23:47 unchanged."
+      "_note": "2026-11-25 K3 active-hours schedule: 23:47 -> Sat 20:17. Single-article production and NO_OP remain unchanged; one-hour gap after daily's worst-case cap."
     },
     {
       "task": "ZP-k3-review",
       "schedule": { "kind": "DAILY" },
-      "start": "07:10",
+      "start": "12:05",
       "timeoutSeconds": 1800,
       "prompt": "harness-independent-review-20261120.md",
       "reportGlob": "*-k3-daily-review.md",
-      "_note": "2026-11-23 consolidation: prompt switched to independent verification + next-day bounded directives. Schedule 07:10 unchanged (fires after watchdog 06:43)."
+      "_note": "2026-11-25 K3 active-hours schedule: 07:10 -> 12:05 (explicit requested minute). Independent review consumes the previous evening's daily and watchdog evidence."
     }
   ],
   "watchdog": {
     "task": "ZP-cron-watchdog",
     "schedule": { "kind": "DAILY" },
-    "start": "06:43",
+    "start": "18:07",
     "script": "scripts\\cron-watchdog.py"
   },
   "legacyTasksToRemove": [

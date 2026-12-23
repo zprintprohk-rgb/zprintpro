@@ -51,6 +51,47 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 
 ---
 
+## 〇.五、2026-12-23 运行自愈、402 熔断与当前阶段口径（DSH 五车道最高执行优先）
+
+> 为什么写在这里：DSH 工作区指令预算只有 65,536 bytes，`AGENTS.md`（约 228KB）在车道上下文里**被截断到前 65,142 bytes**，
+> 尾部规则（含 §0.37 KPI 口径）车道默认看不到；而 DSH 内联 prompt 第 -1 步**全部强制全读本文件**。
+> 所以长期执行铁律写进本契约或机器门禁，不靠往 AGENTS.md 末尾追加长文。
+
+### 1. 锁、recover 与 checkpoint（不再被孤儿锁卡死，不再无痕吞掉崩溃）
+- `lane.lock` 里的 `pid` 是 **preflight 子进程自己的 PID**，preflight 退出后该 PID 就不存在——**严禁用「PID 不存在」判定车道已死**。判断孤儿锁只看：锁年龄（>3600s TTL）+ `dsh-run-<lane>.json` ledger + `checkpoint-<lane>.json` + `lane-runs.jsonl` 是否已有该轮终态。
+- `scripts\lane-bus.cmd start` 已在 preflight 前内置自动回收超 3600s 的未闭合锁：先向总线追加真实 `FAILED` 行（含 `fired_at` = 原轮开始时间、锁年龄、最后 checkpoint）并生成 `.failure.md`，再做 TOCTOU 原文校验后删锁。手工查看用 `scripts\lane-bus.cmd recover --lane <车道>`（不加 `--apply` 只预览）。**禁止手工裸删他人新鲜锁，禁止补写历史成功 bus 行，禁止 Enable Windows `\ZP-*`**。
+- **checkpoint 进度纪律**：`start` 成功会自动写 `stage="started"`；GSC 三档拉取完成后跑 `scripts\lane-bus.cmd checkpoint --lane <本车道> --stage data_supplied --detail "<bundle date / actual_data_end>"`；选定本批任务后写 `--stage task_selected --detail "<card id / query>"`；push 后写 `--stage pushed --detail "<commit sha>"`；`finish` 自动写 `finished`。若上一轮中途崩溃/断连，本轮先读 `.hermes/logs/checkpoint-<本车道>.json` 继承断点，已完成步骤不重做。
+
+### 2. 402 QUOTA 熔断铁律（见到额度不足立即停止内容重试）
+- 根因取证（2026-12-23 已落 `.hermes/logs/2026-12-23-dsh-quota-incident-evidence.json`）：12-21、12-22 多条车道以及 12-23 18:17 daily（跑到第 37 步、抓完 GSC 后）并非没触发，而是 `deepseek-official / deepseek-flash` 返回 HTTP **402 `Insufficient Balance`（code `QUOTA`）**中断。
+- `lane-status.json` 现已用多帧 zstd 解压目标会话日志识别 `turn/end`：402 记为 `FAILED` 且 `recovery_plan.action = request_human`（带具体 `request_id`）；投递后非额度零执行记 `MISSING`（notes 含 `DSH_DELIVERED_ZERO_EXECUTION`）；只有「有同日真实报告但缺 bus」才是 `CONTENT_DELIVERED_BUT_BUS_PARTIAL`。
+- **车道读到 `lane-status.json` 中存在本车道或全局 402 `request_human` 时**：先做一次轻量状态核对；若额度阻塞仍未被新成功轮解除，本轮只做只读诊断、写 `VERDICT: BLOCKED`（或 `finish --verdict BLOCKED --reason "DeepSeek 402 QUOTA..."`）报告并**立即收尾结束**——**禁止**为补做昨日任务反复发起内容调用烧余额，**禁止**修改 `C:\Users\Administrator\.dsh\` 下任何凭据或 provider 配置。充值/换有效 provider key 属 K3 动作，恢复后下一自然轮自动执行。
+
+### 3. 任务来源与幂等（修 T1/T2 拿不到卡的结构性原因）
+- 除 `strategy-task-queue.json`（`READY` + 本车道 `owner_lane` + `approval_gate_satisfied=true`）外，daily 每轮还要读**最新一期 `ZP-k3-review` 报告中的 T1/T2 bounded 卡**与 `docs/assets/2026-12-23/next-stage-task-cards.json`（及最新主战略报告的任务表）。
+- **任何卡动手前必须先做「线上是否已完成」幂等核验**：线上目标串/结构探针已 PASS → 在报告记 `ALREADY_VERIFIED_LIVE` 并跳过，绝不重做。2026-12-23 人手会话已提交 T1/T2（R1–R7/R9 真值与语种残片 + O1–O5 schema/H1/canonical/hreflang），上线前车道不要同时改同一批文件；上线且探针 PASS 后所有车道均按 `ALREADY_VERIFIED_LIVE` 关闭。
+- 标记 `PROPOSED_NOT_QUEUED` 或 `WAITING_K3` 的卡不得自行执行；W1 支付正文措辞、W2 价格锚（如 `$0.05` 与 `0.32` 冲突）未拍板前禁止改；R8 的 `$0.05` 任何车道不得当普通 bug 顺手改。
+
+### 4. 带钱词与首页词数 KPI 铁律（纠正 12-20「en T1 9→15」伪信号）
+- 统一命令（现已支持短日期）：`python scripts/money-keyword-page-map.py --current <MM-DD或CSV路径> --previous <上一档MM-DD>`；`--selftest` 基线 = **14/14**。
+- **首页词数与 T1/T2/T3/T4 只准引用 `query-page-analysis-summary.json` 的 `fixed_set_summary`**（固定 126 / 213 / 12 词成员不变；缺行保留为 `NO_VISIBLE_QUERY_ROW_NOT_ZERO` 计入 `no_row`，绝不踢出词集缩小分母）。动态 `*-money-keyword-page-map.csv` 行数随 `min_imps` 过滤与入池规则波动——**禁止**拿不同成员表的 T1 行数跨窗比（实证：12-20 动态 en T1=15 里有 **7 个词不在固定 213 内**；固定 213 同期 T1 为 9→10→11）。
+- `ja-protective-keyword-page-map.csv` 现在**固定输出 12 个保护词行**（含 `status` / `data_status` = `NO_VISIBLE_QUERY_ROW_NOT_ZERO` 的缺行，曝光位次留 null 不伪造 0）；W-JA-GUARD 对照版本化基线 `docs/assets/2026-12-13/fixed-keyword-baseline/`。另有 `ja-dynamic-discovered-keyword-map.csv` 记录新冒出的 ja 词，只作观察不入保护词基线。
+- 每个重点词必须同时区分 `query_weighted_position`（跨页查询加权位次）与 `main_position`（主承接页自身行位次，如 `食品包裝印刷` 跨页 17.74 但 food-boxes 自身行 13.63、Blog 行 7.97）。
+- `synthetic_mm_pattern=true`（如 `190x260mm` 毫米机械组合查询：en query×page 中 12-13 为 105 行/707 曝光，12-22 与 12-23 已整批归零，且 12-22 bundle 抓取早于当日 12:35 的任何人工上线，证明是外部查询源变化而非 SEO 效果）与支付工具导航词（`alipay flash collect`、`flash collect alipay` 落 payment-methods 页）**单列、不进 SEO 效果归因词池、不据此建页或改 title**。`en-category-opportunity-summary.csv` 的 `visible_queries`（全部可见词，含低展示与规格词）与新增的 `mapped_queries_in_map`（入带钱词 map 的词数）是不同集合，不得混比。
+- 复测节奏：2026-12-22 上线的 P1-2…P2-5 在 **12-23 GSC（actual_data_end=2026-12-21）里一个完整天都没覆盖**——既不能宣称已见效，也不能判失败。统一 D7=**2026-12-29**、D14=**2027-01-05**、D28=**2027-01-19** 复测。12-23 上线的批次自部署日起 D7/D14/D28。窗口到期前不改 title/meta/H1/结构变量（只修已证实的真值/schema 硬伤并记录 confounder），`INTENDED_HOLDS` 不动，冻结 title 不动。
+
+### 5. KPI 口径（K3 §0.37 显式下沉到车道可读位置）与线上探针纪律
+- **自然搜索 KPI = GSC 点击、曝光、CTR、平均排名 + 固定词集带钱词首页词数（pos≤10）与关键词行数**。property（date 维度）、page、query×page 三层指标**分开报告、绝不互算覆盖率**；`actual_data_end` 与请求窗末日分开写；`en` 是语言站不是国家过滤（没有 `country`×`page` 数据时不得说「美国用户搜索习惯如何」）。`NO_VISIBLE_QUERY_ROW_NOT_ZERO` ≠ 0 需求。
+- **不再向 K3 请求 GA4、008、询盘台账或订单/ROI 对齐拍板**。weekly 内联 prompt 中「主指标是每周合格询盘数」按 K3 §0.37 调整为：业务终态参考（无人工台账写 `UNKNOWN`、不作每周验收阻塞项）；**每周执行与排名验收 KPI 以 GSC 点击/曝光/CTR/平均排名与固定带钱词首页词数为准**。主链路（搜索/AI → 落地页 → 规格与预期管理 → WhatsApp/邮件/报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款）的 CTA 预填与可到达性仍照常检查。
+- **线上探针 UA**：HTTP 请求统一带 `Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)`——默认 Python-urllib UA 会拿到 HTTP 200 的 Cloudflare `Just a moment...` 假页。判断字符串命中须区分主内容 vs 页脚/related 卡片等共享区；FAQ schema↔可见文字须逐条比对。`git commit` 走精确 pathspec 与仓库门童，push 只走 `node scripts/safe-push.mjs`（遵守攒批与远端防撞窗），绝不 `--no-verify` 或 raw `git push`。
+
+### 6. GEO 官方第一方基线（W-GEO-GSC）与 P2-5 指纹轮换
+- 依据 Google 官方 AI features 文档（2026-12-02 更新）：① SEO 在 Google Search 仍适用（AEO/GEO 不是另一套作弊捷径）；② 页面须被索引且 snippet eligible，且网站在 Search Console 中被纳入 **Search generative AI features**；③ Google **忽略 `llms.txt`**，不要求 chunking，不要求塞满 FAQ schema，不建 fan-out 长尾变体页（防 scaled content abuse）；④ 官方度量通道是 **GSC 的 Generative AI performance report 与 Insights report**（query groups、query groups 的 impression share、持续获得点击的页面）。
+- 每周五 weekly 查找 `GSC数据/` 下 K3 导出的官方生成式 AI 报告（文件名含 `Generative` / `Generative AI` / `AI performance` / `gsc-ai` / `Insights`，且为近期新增文件）：找到则记录文件名、sha256、窗口、query groups / impression share / 点击页面数作为 GEO 官方基线与环比；找不到则诚实写 `NO_COMPARABLE_BASELINE（等 K3 从 GSC UI 导出官方 Generative AI performance 报告）`，**每轮最多一行提醒**，不用普通 SERP / WebSearch 冒充 AI 引用，也不反复撞 Perplexity/Copilot/AIO 登录墙。若环境中布尔存在 `PERPLEXITY_API_KEY`（绝不打印 key），可选跑 `python scripts/geo-perplexity-probe.py --apply` 作第 4 方补充，无 key 不阻塞。
+- P2-5 指纹轮换：每周五先跑 dry-run `node scripts/rotate-copy-fingerprint.mjs`（不加 `--apply`）查看输出是否需要轮换；需要则写进报告交 daily/host 在写窗口执行 `--apply`，weekly 自身不改 src。
+
+---
+
 ## 〇之二、固定复测口径（2026-12-13 起，weekly / k3 / daily 复测必用同一套命令）
 
 > 背景：战略 §11.3 已定「同词同页变化在 D7 前只能描述」。但手搓对比 CSV 时口径会漂移（哪些 pair 算同一对、

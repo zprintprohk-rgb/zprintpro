@@ -1,0 +1,4131 @@
+{
+  "generated_at": "2026-12-23T19:58:32.881154",
+  "gsc_source": {
+    "qxp_csv": "docs/assets/2026-12-23/gsc-query-page-28d.csv",
+    "qxp_sha256": "92acce17b7bf70c913629dd5670ee86597c5dadc182a8167991b3cbc2d2aa28d",
+    "requested_window": {
+      "start_date": "2026-11-25",
+      "end_date": "2026-12-22",
+      "days": 28
+    },
+    "actual_data_end": "2026-12-21",
+    "effective_data_window": {
+      "start_date": "2026-11-25",
+      "end_date": "2026-12-21",
+      "days_with_data": 27
+    },
+    "qxp_stats": {
+      "rows": 2968,
+      "distinct_queries": 2224,
+      "distinct_pages": 364,
+      "clicks": 87.0,
+      "impressions": 23081.0
+    },
+    "three_layers_never_mix": {
+      "property_date_dimension_27_valid_days": {
+        "rows": 27,
+        "clicks": 544.0,
+        "impressions": 40476.0,
+        "ctr_pct": 1.344,
+        "weighted_position": 19.9671
+      },
+      "page_dimension": {
+        "status": "OK",
+        "rows": 604,
+        "method_a": {
+          "rows": 604,
+          "clicks": 550.0,
+          "impressions": 45424.0,
+          "ctr_pct": 1.2108,
+          "weighted_position": 20.967
+        }
+      },
+      "query_x_page_subset": {
+        "rows": 2968,
+        "clicks": 87.0,
+        "impressions": 23081.0,
+        "ctr_pct": 0.3769
+      }
+    }
+  },
+  "dynamic_vs_fixed_t1": {
+    "en_dynamic_t1": {
+      "12-13_frozen_dynamic_then": 9,
+      "12-20_dynamic": 15,
+      "12-23_dynamic": 19
+    },
+    "en_fixed_213_t1": {
+      "12-13": 9,
+      "12-20": 10,
+      "12-23": 11
+    },
+    "zh_dynamic_t1": {
+      "12-20": 20,
+      "12-23_dynamic": 21
+    },
+    "zh_fixed_126_t1": {
+      "12-13": 24,
+      "12-20": 20,
+      "12-23": 21
+    },
+    "ja_dynamic_t1": {
+      "12-20": 1,
+      "12-23_dynamic": 1
+    },
+    "ja_fixed_12_t1": {
+      "12-13": 1,
+      "12-20": 3,
+      "12-23": 3
+    }
+  },
+  "en_generic_head_check": {
+    "book printing": {
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "impressions": 1,
+      "pos": 15.0,
+      "main_page": "/en/product/perfect-bound-books/"
+    },
+    "custom book printing": {
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "impressions": 2,
+      "pos": 7.5,
+      "main_page": "/en/product/perfect-bound-books/"
+    },
+    "flyer printing": {
+      "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+      "impressions": null,
+      "pos": null,
+      "main_page": null
+    },
+    "custom sticker printing": {
+      "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+      "impressions": null,
+      "pos": null,
+      "main_page": null
+    },
+    "poster printing": {
+      "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+      "impressions": null,
+      "pos": null,
+      "main_page": null
+    },
+    "custom boxes": {
+      "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+      "impressions": null,
+      "pos": null,
+      "main_page": null
+    },
+    "custom packaging": {
+      "status": "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+      "impressions": null,
+      "pos": null,
+      "main_page": null
+    },
+    "sticker printing": {
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "impressions": 8,
+      "pos": 61.6238,
+      "main_page": "/en/blog/sticker-guide/"
+    },
+    "catalog printing": {
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "impressions": 1,
+      "pos": 43.0,
+      "main_page": "/en/product/catalog-printing/"
+    }
+  },
+  "zh_focus": [
+    {
+      "locale": "zh-hk",
+      "query": "月曆印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 31.7664,
+      "imps_1213_frozen": 470,
+      "pos_1220": 31.9169,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 33.0391,
+      "impressions_1223": 717,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/custom-calendars/",
+      "observed_main_pos": 21.89,
+      "observed_main_imps": 351,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/custom-calendars/",
+          "type": "PDP",
+          "impressions": 351,
+          "clicks": 0,
+          "position": 21.89,
+          "ctr_pct": 0.0,
+          "share": 0.4895
+        },
+        {
+          "path": "/zh-hk/category/calendars/",
+          "type": "CATEGORY",
+          "impressions": 237,
+          "clicks": 0,
+          "position": 41.26,
+          "ctr_pct": 0.0,
+          "share": 0.3305
+        },
+        {
+          "path": "/zh-hk/blog/calendar-printing-guide/",
+          "type": "BLOG",
+          "impressions": 108,
+          "clicks": 0,
+          "position": 45.88,
+          "ctr_pct": 0.0,
+          "share": 0.1506
+        },
+        {
+          "path": "/zh-hk/blog/corporate-calendar-customization-2027/",
+          "type": "BLOG",
+          "impressions": 21,
+          "clicks": 0,
+          "position": 60.57,
+          "ctr_pct": 0.0,
+          "share": 0.0293
+        }
+      ],
+      "slot_audit_verdict": "SPLIT",
+      "slot_intended_url": "/zh-hk/category/calendars/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/custom-calendars/ 或 /zh-hk/category/calendars/（须K3裁定唯一主承接）",
+      "pm_action_note": "717曝光最高但0点击、跨页33.04；PDP自身21.89 vs hub 41.26，先在D7窗内观察P2-2效果，不叠加title变量；统一月曆价格/交期真值W2"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "海報印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 43.1183,
+      "imps_1213_frozen": 520,
+      "pos_1220": 43.5286,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 43.1291,
+      "impressions_1223": 481,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/a2-posters/",
+      "observed_main_pos": 34.62,
+      "observed_main_imps": 112,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 112,
+          "clicks": 0,
+          "position": 34.62,
+          "ctr_pct": 0.0,
+          "share": 0.2328
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 99,
+          "clicks": 0,
+          "position": 37.69,
+          "ctr_pct": 0.0,
+          "share": 0.2058
+        },
+        {
+          "path": "/zh-hk/category/posters/",
+          "type": "CATEGORY",
+          "impressions": 88,
+          "clicks": 0,
+          "position": 49.1,
+          "ctr_pct": 0.0,
+          "share": 0.183
+        },
+        {
+          "path": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 77,
+          "clicks": 0,
+          "position": 49.03,
+          "ctr_pct": 0.0,
+          "share": 0.1601
+        },
+        {
+          "path": "/zh-hk/blog/poster-buying-guide/",
+          "type": "BLOG",
+          "impressions": 48,
+          "clicks": 0,
+          "position": 63.42,
+          "ctr_pct": 0.0,
+          "share": 0.0998
+        }
+      ],
+      "slot_audit_verdict": "SPLIT",
+      "slot_intended_url": "/zh-hk/category/posters/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/posters/",
+      "pm_action_note": "P2-1b主承接hub已在12-22晚上线；SPLIT（a2 PDP 112行@34.62 vs blog 99@37.69 vs hub 88@49.10）；等12-29 D7"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "印海報",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 38.7773,
+      "imps_1213_frozen": 427,
+      "pos_1220": 38.8831,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 37.8925,
+      "impressions_1223": 404,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/a2-posters/",
+      "observed_main_pos": 28.06,
+      "observed_main_imps": 90,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 90,
+          "clicks": 0,
+          "position": 28.06,
+          "ctr_pct": 0.0,
+          "share": 0.2228
+        },
+        {
+          "path": "/zh-hk/category/posters/",
+          "type": "CATEGORY",
+          "impressions": 77,
+          "clicks": 0,
+          "position": 48.09,
+          "ctr_pct": 0.0,
+          "share": 0.1906
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 64,
+          "clicks": 0,
+          "position": 35.72,
+          "ctr_pct": 0.0,
+          "share": 0.1584
+        },
+        {
+          "path": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 43.32,
+          "ctr_pct": 0.0,
+          "share": 0.1411
+        },
+        {
+          "path": "/zh-hk/blog/poster-buying-guide/",
+          "type": "BLOG",
+          "impressions": 50,
+          "clicks": 0,
+          "position": 48.58,
+          "ctr_pct": 0.0,
+          "share": 0.1238
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/posters/",
+      "pm_action_note": "a2 PDP主行@28.06；随海報印刷同一hub策略复测"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "poster 印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 32.3345,
+      "imps_1213_frozen": 333,
+      "pos_1220": 32.4666,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 31.7986,
+      "impressions_1223": 338,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/a2-posters/",
+      "observed_main_pos": 34.04,
+      "observed_main_imps": 77,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 77,
+          "clicks": 0,
+          "position": 34.04,
+          "ctr_pct": 0.0,
+          "share": 0.2278
+        },
+        {
+          "path": "/zh-hk/category/posters/",
+          "type": "CATEGORY",
+          "impressions": 76,
+          "clicks": 0,
+          "position": 29.83,
+          "ctr_pct": 0.0,
+          "share": 0.2249
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 21.79,
+          "ctr_pct": 0.0,
+          "share": 0.1834
+        },
+        {
+          "path": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "type": "BLOG",
+          "impressions": 56,
+          "clicks": 0,
+          "position": 37.16,
+          "ctr_pct": 0.0,
+          "share": 0.1657
+        },
+        {
+          "path": "/zh-hk/blog/poster-buying-guide/",
+          "type": "BLOG",
+          "impressions": 35,
+          "clicks": 0,
+          "position": 35.71,
+          "ctr_pct": 0.0,
+          "share": 0.1036
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/posters/",
+      "pm_action_note": "a2 PDP主行@34.04；与印海報合并看簇趋势"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "貼紙印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 44.4755,
+      "imps_1213_frozen": 390,
+      "pos_1220": 45.045,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 46.3265,
+      "impressions_1223": 294,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/stickers/",
+      "observed_main_pos": 45.82,
+      "observed_main_imps": 121,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 121,
+          "clicks": 0,
+          "position": 45.82,
+          "ctr_pct": 0.0,
+          "share": 0.4116
+        },
+        {
+          "path": "/zh-hk/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 79,
+          "clicks": 0,
+          "position": 29.87,
+          "ctr_pct": 0.0,
+          "share": 0.2687
+        },
+        {
+          "path": "/zh-hk/blog/sticker-guide/",
+          "type": "BLOG",
+          "impressions": 71,
+          "clicks": 0,
+          "position": 56.24,
+          "ctr_pct": 0.0,
+          "share": 0.2415
+        },
+        {
+          "path": "/zh-hk/blog/sticker-buying-guide/",
+          "type": "BLOG",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 84.15,
+          "ctr_pct": 0.0,
+          "share": 0.068
+        },
+        {
+          "path": "/zh-hk/product/roll-stickers/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 16.5,
+          "ctr_pct": 0.0,
+          "share": 0.0068
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/category/stickers/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/stickers/",
+      "pm_action_note": "INTENDED_HOLDS，hub主行121@45.82；品类深位靠整页价格阶梯与比较表（P2-1b已上线），不拆单URL"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "貼紙訂製",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 27.4085,
+      "imps_1213_frozen": 153,
+      "pos_1220": 24.4297,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 24.983,
+      "impressions_1223": 112,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/stickers/",
+      "observed_main_pos": 25.32,
+      "observed_main_imps": 69,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 69,
+          "clicks": 0,
+          "position": 25.32,
+          "ctr_pct": 0.0,
+          "share": 0.6161
+        },
+        {
+          "path": "/zh-hk/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 26,
+          "clicks": 0,
+          "position": 21.27,
+          "ctr_pct": 0.0,
+          "share": 0.2321
+        },
+        {
+          "path": "/zh-hk/blog/sticker-guide/",
+          "type": "BLOG",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 27.6,
+          "ctr_pct": 0.0,
+          "share": 0.0893
+        },
+        {
+          "path": "/zh-hk/product/die-cut-stickers/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 27.25,
+          "ctr_pct": 0.0,
+          "share": 0.0357
+        },
+        {
+          "path": "/zh-hk/product/roll-stickers/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 25.0,
+          "ctr_pct": 0.0,
+          "share": 0.0089
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/stickers/",
+      "pm_action_note": "hub主行@25.32；G2边缘观察，优先复用hub权威"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "包裝盒訂製",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 38.428,
+      "imps_1213_frozen": 204,
+      "pos_1220": 33.7726,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 33.7113,
+      "impressions_1223": 418,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/packaging/",
+      "observed_main_pos": 31.08,
+      "observed_main_imps": 225,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 225,
+          "clicks": 0,
+          "position": 31.08,
+          "ctr_pct": 0.0,
+          "share": 0.5383
+        },
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 90,
+          "clicks": 0,
+          "position": 33.17,
+          "ctr_pct": 0.0,
+          "share": 0.2153
+        },
+        {
+          "path": "/zh-hk/product/rigid-boxes/",
+          "type": "PDP",
+          "impressions": 70,
+          "clicks": 0,
+          "position": 37.43,
+          "ctr_pct": 0.0,
+          "share": 0.1675
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-packaging-box/",
+          "type": "PDP",
+          "impressions": 33,
+          "clicks": 0,
+          "position": 45.24,
+          "ctr_pct": 0.0,
+          "share": 0.0789
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/category/packaging/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/packaging/",
+      "pm_action_note": "INTENDED_HOLDS：hub 225行@31.08为主承接；强G2资产"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "包裝盒印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 41.8997,
+      "imps_1213_frozen": 178,
+      "pos_1220": 40.979,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 40.5494,
+      "impressions_1223": 200,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/food-boxes/",
+      "observed_main_pos": 25.3,
+      "observed_main_imps": 102,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 102,
+          "clicks": 0,
+          "position": 25.3,
+          "ctr_pct": 0.0,
+          "share": 0.51
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 68,
+          "clicks": 0,
+          "position": 55.21,
+          "ctr_pct": 0.0,
+          "share": 0.34
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-packaging-box/",
+          "type": "PDP",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 45.9,
+          "ctr_pct": 0.0,
+          "share": 0.1
+        },
+        {
+          "path": "/zh-hk/product/folding-boxes/",
+          "type": "PDP",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 85.7,
+          "ctr_pct": 0.0,
+          "share": 0.05
+        }
+      ],
+      "slot_audit_verdict": "SPLIT",
+      "slot_intended_url": "/zh-hk/category/packaging/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/packaging/",
+      "pm_action_note": "SPLIT：food-boxes 102行@25.30抢走主承接且hub 68@55.21；需要hub首屏/内链分工而非新建页"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "紙盒印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 45.5863,
+      "imps_1213_frozen": 159,
+      "pos_1220": 43.7218,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 43.8182,
+      "impressions_1223": 198,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/packaging/",
+      "observed_main_pos": 46.41,
+      "observed_main_imps": 78,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 78,
+          "clicks": 0,
+          "position": 46.41,
+          "ctr_pct": 0.0,
+          "share": 0.3939
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-packaging-box/",
+          "type": "PDP",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 28.43,
+          "ctr_pct": 0.0,
+          "share": 0.2121
+        },
+        {
+          "path": "/zh-hk/product/corrugated-boxes/",
+          "type": "PDP",
+          "impressions": 30,
+          "clicks": 0,
+          "position": 56.0,
+          "ctr_pct": 0.0,
+          "share": 0.1515
+        },
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 24,
+          "clicks": 0,
+          "position": 35.04,
+          "ctr_pct": 0.0,
+          "share": 0.1212
+        },
+        {
+          "path": "/zh-hk/product/folding-boxes/",
+          "type": "PDP",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 65.7,
+          "ctr_pct": 0.0,
+          "share": 0.101
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/category/packaging/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/packaging/",
+      "pm_action_note": "INTENDED_HOLDS，hub主行46.41；深位整页建设"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "禮盒訂製",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 49.3621,
+      "imps_1213_frozen": 33,
+      "pos_1220": 45.8512,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 38.9454,
+      "impressions_1223": 108,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/rigid-boxes/",
+      "observed_main_pos": 32.61,
+      "observed_main_imps": 59,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/rigid-boxes/",
+          "type": "PDP",
+          "impressions": 59,
+          "clicks": 0,
+          "position": 32.61,
+          "ctr_pct": 0.0,
+          "share": 0.5463
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 43,
+          "clicks": 0,
+          "position": 47.77,
+          "ctr_pct": 0.0,
+          "share": 0.3981
+        },
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 6,
+          "clicks": 0,
+          "position": 38.0,
+          "ctr_pct": 0.0,
+          "share": 0.0556
+        }
+      ],
+      "slot_audit_verdict": "SPLIT",
+      "slot_intended_url": "/zh-hk/category/packaging/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/packaging/",
+      "pm_action_note": "12-20 45.85→38.95改善，rigid-boxes主行32.61；观察保留"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "食品包裝印刷",
+      "category_tag": "带钱词/G2金矿",
+      "pos_1213_frozen": 13.8754,
+      "imps_1213_frozen": 386,
+      "pos_1220": 15.7643,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 17.7403,
+      "impressions_1223": 411,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/food-boxes/",
+      "observed_main_pos": 13.63,
+      "observed_main_imps": 214,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 214,
+          "clicks": 0,
+          "position": 13.63,
+          "ctr_pct": 0.0,
+          "share": 0.5207
+        },
+        {
+          "path": "/zh-hk/blog/food-packaging-printing-guide/",
+          "type": "BLOG",
+          "impressions": 155,
+          "clicks": 0,
+          "position": 7.97,
+          "ctr_pct": 0.0,
+          "share": 0.3771
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 74.74,
+          "ctr_pct": 0.0,
+          "share": 0.1022
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/food-boxes/",
+      "pm_action_note": "最优先G2：跨页17.74但food-boxes自身行214曝光@13.63、blog行155@7.97已上首页；Blog→PDP桥接卡+规格比价表推PDP进前10"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "食品印刷",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 11.3812,
+      "imps_1213_frozen": 224,
+      "pos_1220": 14.9059,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 15.3507,
+      "impressions_1223": 196,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/food-boxes/",
+      "observed_main_pos": 16.73,
+      "observed_main_imps": 106,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/food-boxes/",
+          "type": "PDP",
+          "impressions": 106,
+          "clicks": 0,
+          "position": 16.73,
+          "ctr_pct": 0.0,
+          "share": 0.5408
+        },
+        {
+          "path": "/zh-hk/blog/food-packaging-printing-guide/",
+          "type": "BLOG",
+          "impressions": 78,
+          "clicks": 0,
+          "position": 8.62,
+          "ctr_pct": 0.0,
+          "share": 0.398
+        },
+        {
+          "path": "/zh-hk/product/fruit-food-label-stickers/",
+          "type": "PDP",
+          "impressions": 5,
+          "clicks": 0,
+          "position": 4.4,
+          "ctr_pct": 0.0,
+          "share": 0.0255
+        },
+        {
+          "path": "/zh-hk/category/menus/",
+          "type": "CATEGORY",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 86.5,
+          "ctr_pct": 0.0,
+          "share": 0.0204
+        },
+        {
+          "path": "/zh-hk/category/packaging/",
+          "type": "CATEGORY",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 65.0,
+          "ctr_pct": 0.0,
+          "share": 0.0153
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/food-boxes/",
+      "pm_action_note": "food-boxes主行@16.73，近Page 1边缘，随食品包裝印刷同簇推进"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "紙袋印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 31.1753,
+      "imps_1213_frozen": 348,
+      "pos_1220": 33.5143,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 34.2545,
+      "impressions_1223": 382,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/paper-bags/",
+      "observed_main_pos": 30.31,
+      "observed_main_imps": 178,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/paper-bags/",
+          "type": "CATEGORY",
+          "impressions": 178,
+          "clicks": 0,
+          "position": 30.31,
+          "ctr_pct": 0.0,
+          "share": 0.466
+        },
+        {
+          "path": "/zh-hk/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 66,
+          "clicks": 0,
+          "position": 51.71,
+          "ctr_pct": 0.0,
+          "share": 0.1728
+        },
+        {
+          "path": "/zh-hk/product/handle-bags/",
+          "type": "PDP",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 27.16,
+          "ctr_pct": 0.0,
+          "share": 0.1492
+        },
+        {
+          "path": "/zh-hk/product/large-bags/",
+          "type": "PDP",
+          "impressions": 41,
+          "clicks": 0,
+          "position": 35.66,
+          "ctr_pct": 0.0,
+          "share": 0.1073
+        },
+        {
+          "path": "/zh-hk/product/kraft-paper-bags/",
+          "type": "PDP",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 32.97,
+          "ctr_pct": 0.0,
+          "share": 0.089
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/paper-bags/",
+      "pm_action_note": "hub主行178@30.31、handle-bags 57@27.16；PDP/hub分工明确（handle-bags高单价承接）"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "訂做紙袋",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 29.3749,
+      "imps_1213_frozen": 200,
+      "pos_1220": 29.2484,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 28.0657,
+      "impressions_1223": 215,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/paper-bags/",
+      "observed_main_pos": 27.65,
+      "observed_main_imps": 160,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/paper-bags/",
+          "type": "CATEGORY",
+          "impressions": 160,
+          "clicks": 0,
+          "position": 27.65,
+          "ctr_pct": 0.0,
+          "share": 0.7442
+        },
+        {
+          "path": "/zh-hk/product/handle-bags/",
+          "type": "PDP",
+          "impressions": 47,
+          "clicks": 0,
+          "position": 31.79,
+          "ctr_pct": 0.0,
+          "share": 0.2186
+        },
+        {
+          "path": "/zh-hk/product/gift-bags/",
+          "type": "PDP",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 15.57,
+          "ctr_pct": 0.0,
+          "share": 0.0326
+        },
+        {
+          "path": "/zh-hk/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 7.0,
+          "ctr_pct": 0.0,
+          "share": 0.0047
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/paper-bags/",
+      "pm_action_note": "215曝光、跨页28.07、hub自身行27.65；近第2页上沿"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "書刊印刷",
+      "category_tag": "行业大词",
+      "pos_1213_frozen": 48.1263,
+      "imps_1213_frozen": 286,
+      "pos_1220": 49.41,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 50.7427,
+      "impressions_1223": 321,
+      "clicks_1223": 1,
+      "ctr_1223_pct": 0.3115,
+      "observed_main_page": "/zh-hk/blog/book-buying-guide/",
+      "observed_main_pos": 40.82,
+      "observed_main_imps": 128,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/book-buying-guide/",
+          "type": "BLOG",
+          "impressions": 128,
+          "clicks": 0,
+          "position": 40.82,
+          "ctr_pct": 0.0,
+          "share": 0.3988
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 122,
+          "clicks": 1,
+          "position": 57.84,
+          "ctr_pct": 0.82,
+          "share": 0.3801
+        },
+        {
+          "path": "/zh-hk/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 46,
+          "clicks": 0,
+          "position": 69.76,
+          "ctr_pct": 0.0,
+          "share": 0.1433
+        },
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 15,
+          "clicks": 0,
+          "position": 48.27,
+          "ctr_pct": 0.0,
+          "share": 0.0467
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 9,
+          "clicks": 0,
+          "position": 7.33,
+          "ctr_pct": 0.0,
+          "share": 0.028
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/zh-hk/category/books/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/books/",
+      "pm_action_note": "BLOG_SWALLOWS但Blog自身也40.82（book-buying-guide 128@40.82 vs hub 122@57.84）：不是Blog抢了首页，是全站词簇权重与采购证明不足，需30/60天深修"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "印書",
+      "category_tag": "行业大词",
+      "pos_1213_frozen": 45.5107,
+      "imps_1213_frozen": 182,
+      "pos_1220": 48.1218,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 49.7719,
+      "impressions_1223": 192,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/catalog-printing/",
+      "observed_main_pos": 41.84,
+      "observed_main_imps": 73,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 73,
+          "clicks": 0,
+          "position": 41.84,
+          "ctr_pct": 0.0,
+          "share": 0.3802
+        },
+        {
+          "path": "/zh-hk/blog/book-buying-guide/",
+          "type": "BLOG",
+          "impressions": 54,
+          "clicks": 0,
+          "position": 45.83,
+          "ctr_pct": 0.0,
+          "share": 0.2812
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 45,
+          "clicks": 0,
+          "position": 63.69,
+          "ctr_pct": 0.0,
+          "share": 0.2344
+        },
+        {
+          "path": "/zh-hk/product/perfect-bound-books/",
+          "type": "PDP",
+          "impressions": 19,
+          "clicks": 0,
+          "position": 60.79,
+          "ctr_pct": 0.0,
+          "share": 0.099
+        },
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 6.0,
+          "ctr_pct": 0.0,
+          "share": 0.0052
+        }
+      ],
+      "slot_audit_verdict": "SPLIT",
+      "slot_intended_url": "/zh-hk/category/books/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/books/",
+      "pm_action_note": "catalog-printing PDP主行@41.84，深位词簇整体弱"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "騎馬釘印刷",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 48.2462,
+      "imps_1213_frozen": 170,
+      "pos_1220": 48.1811,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 47.9949,
+      "impressions_1223": 216,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+      "observed_main_pos": 43.51,
+      "observed_main_imps": 57,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 43.51,
+          "ctr_pct": 0.0,
+          "share": 0.2639
+        },
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 56,
+          "clicks": 0,
+          "position": 40.39,
+          "ctr_pct": 0.0,
+          "share": 0.2593
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 50,
+          "clicks": 0,
+          "position": 80.26,
+          "ctr_pct": 0.0,
+          "share": 0.2315
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 40,
+          "clicks": 0,
+          "position": 16.1,
+          "ctr_pct": 0.0,
+          "share": 0.1852
+        },
+        {
+          "path": "/zh-hk/blog/book-buying-guide/",
+          "type": "BLOG",
+          "impressions": 13,
+          "clicks": 0,
+          "position": 74.46,
+          "ctr_pct": 0.0,
+          "share": 0.0602
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/saddle-stitch-booklets/",
+      "pm_action_note": "Blog指南行43.51分流但Blog也不在前排；强化saddle-stitch PDP规格/装订工艺表与内链"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "騎馬釘書刊",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 44.9798,
+      "imps_1213_frozen": 160,
+      "pos_1220": 40.7701,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 39.7991,
+      "impressions_1223": 160,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/saddle-stitch-booklets/",
+      "observed_main_pos": 42.82,
+      "observed_main_imps": 79,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/saddle-stitch-booklets/",
+          "type": "PDP",
+          "impressions": 79,
+          "clicks": 0,
+          "position": 42.82,
+          "ctr_pct": 0.0,
+          "share": 0.4938
+        },
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 36,
+          "clicks": 0,
+          "position": 38.47,
+          "ctr_pct": 0.0,
+          "share": 0.225
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 31,
+          "clicks": 0,
+          "position": 34.52,
+          "ctr_pct": 0.0,
+          "share": 0.1938
+        },
+        {
+          "path": "/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 14,
+          "clicks": 0,
+          "position": 37.86,
+          "ctr_pct": 0.0,
+          "share": 0.0875
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/saddle-stitch-booklets/",
+      "pm_action_note": "PDP主行@42.82；工艺细节对标（飞边/内缩/页数倍数）补进PDP与博客"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "小冊子印刷",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 24.8867,
+      "imps_1213_frozen": 18,
+      "pos_1220": 25.335,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 19.8571,
+      "impressions_1223": 14,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/books/",
+      "observed_main_pos": 18.25,
+      "observed_main_imps": 8,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/books/",
+          "type": "CATEGORY",
+          "impressions": 8,
+          "clicks": 0,
+          "position": 18.25,
+          "ctr_pct": 0.0,
+          "share": 0.5714
+        },
+        {
+          "path": "/zh-hk/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 15.33,
+          "ctr_pct": 0.0,
+          "share": 0.2143
+        },
+        {
+          "path": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 28.67,
+          "ctr_pct": 0.0,
+          "share": 0.2143
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_ABSENT",
+      "slot_intended_url": "/zh-hk/product/saddle-stitch-booklets/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/books/ 或 saddle-stitch PDP（核对slot意图后统一）",
+      "pm_action_note": "跨页19.86近Page 1、category/books自身行18.25；低成本G2推进池"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "宣傳單張印刷",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 40.7274,
+      "imps_1213_frozen": 247,
+      "pos_1220": 44.1198,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 44.6105,
+      "impressions_1223": 302,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/flyers/",
+      "observed_main_pos": 35.75,
+      "observed_main_imps": 158,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/flyers/",
+          "type": "CATEGORY",
+          "impressions": 158,
+          "clicks": 0,
+          "position": 35.75,
+          "ctr_pct": 0.0,
+          "share": 0.5232
+        },
+        {
+          "path": "/zh-hk/product/a4-flyers/",
+          "type": "PDP",
+          "impressions": 76,
+          "clicks": 0,
+          "position": 50.63,
+          "ctr_pct": 0.0,
+          "share": 0.2517
+        },
+        {
+          "path": "/zh-hk/product/a5-flyers/",
+          "type": "PDP",
+          "impressions": 42,
+          "clicks": 0,
+          "position": 56.81,
+          "ctr_pct": 0.0,
+          "share": 0.1391
+        },
+        {
+          "path": "/zh-hk/product/same-day-flyers/",
+          "type": "PDP",
+          "impressions": 15,
+          "clicks": 0,
+          "position": 56.93,
+          "ctr_pct": 0.0,
+          "share": 0.0497
+        },
+        {
+          "path": "/zh-hk/product/eco-flyers/",
+          "type": "PDP",
+          "impressions": 8,
+          "clicks": 0,
+          "position": 61.75,
+          "ctr_pct": 0.0,
+          "share": 0.0265
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/category/flyers/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/flyers/",
+      "pm_action_note": "INTENDED_HOLDS，hub自身158@35.75为主；P2-1b价格阶梯已上线待D7"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "宣傳單張",
+      "category_tag": "行业大词",
+      "pos_1213_frozen": 51.4233,
+      "imps_1213_frozen": 162,
+      "pos_1220": 50.1628,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 49.9855,
+      "impressions_1223": 200,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/flyers/",
+      "observed_main_pos": 45.8,
+      "observed_main_imps": 130,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/flyers/",
+          "type": "CATEGORY",
+          "impressions": 130,
+          "clicks": 0,
+          "position": 45.8,
+          "ctr_pct": 0.0,
+          "share": 0.65
+        },
+        {
+          "path": "/zh-hk/product/a4-flyers/",
+          "type": "PDP",
+          "impressions": 57,
+          "clicks": 0,
+          "position": 62.3,
+          "ctr_pct": 0.0,
+          "share": 0.285
+        },
+        {
+          "path": "/zh-hk/product/a5-flyers/",
+          "type": "PDP",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 47.0,
+          "ctr_pct": 0.0,
+          "share": 0.05
+        },
+        {
+          "path": "/zh-hk/product/eco-flyers/",
+          "type": "PDP",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 7.33,
+          "ctr_pct": 0.0,
+          "share": 0.015
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/category/flyers/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/flyers/",
+      "pm_action_note": "hub自身行45.80；行业大词长线"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "摺頁印刷",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 30.6564,
+      "imps_1213_frozen": 111,
+      "pos_1220": 30.4253,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 29.7689,
+      "impressions_1223": 128,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/folded-leaflets/",
+      "observed_main_pos": 30.2,
+      "observed_main_imps": 66,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/folded-leaflets/",
+          "type": "PDP",
+          "impressions": 66,
+          "clicks": 0,
+          "position": 30.2,
+          "ctr_pct": 0.0,
+          "share": 0.5156
+        },
+        {
+          "path": "/zh-hk/blog/folded-leaflet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 29.31,
+          "ctr_pct": 0.0,
+          "share": 0.4844
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/product/folded-leaflets/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/folded-leaflets/",
+      "pm_action_note": "folded-leaflets PDP自身行@30.20，承接正确"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "可移貼紙",
+      "category_tag": "带钱词/G2金矿",
+      "pos_1213_frozen": 18.9687,
+      "imps_1213_frozen": 105,
+      "pos_1220": 17.9131,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 17.976,
+      "impressions_1223": 94,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/removable-stickers/",
+      "observed_main_pos": 12.98,
+      "observed_main_imps": 62,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "type": "PDP",
+          "impressions": 62,
+          "clicks": 0,
+          "position": 12.98,
+          "ctr_pct": 0.0,
+          "share": 0.6596
+        },
+        {
+          "path": "/zh-hk/product/waterproof-stickers/",
+          "type": "PDP",
+          "impressions": 23,
+          "clicks": 0,
+          "position": 33.13,
+          "ctr_pct": 0.0,
+          "share": 0.2447
+        },
+        {
+          "path": "/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+          "type": "BLOG",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 7.57,
+          "ctr_pct": 0.0,
+          "share": 0.0745
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 35.0,
+          "ctr_pct": 0.0,
+          "share": 0.0213
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/product/removable-stickers/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/removable-stickers/",
+      "pm_action_note": "INTENDED_HOLDS，跨页17.98但PDP自身行@12.98（近Page 1上沿）；本批T1已修其features真值与语种，属干净底座改善"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "戶外貼紙",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 34.8342,
+      "imps_1213_frozen": 166,
+      "pos_1220": 35.181,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 38.6858,
+      "impressions_1223": 417,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/waterproof-stickers/",
+      "observed_main_pos": 18.46,
+      "observed_main_imps": 147,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/waterproof-stickers/",
+          "type": "PDP",
+          "impressions": 147,
+          "clicks": 0,
+          "position": 18.46,
+          "ctr_pct": 0.0,
+          "share": 0.3525
+        },
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "type": "PDP",
+          "impressions": 123,
+          "clicks": 0,
+          "position": 29.84,
+          "ctr_pct": 0.0,
+          "share": 0.295
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 59,
+          "clicks": 0,
+          "position": 60.83,
+          "ctr_pct": 0.0,
+          "share": 0.1415
+        },
+        {
+          "path": "/zh-hk/product/outdoor-posters/",
+          "type": "PDP",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 74.52,
+          "ctr_pct": 0.0,
+          "share": 0.1391
+        },
+        {
+          "path": "/zh-hk/blog/sticker-materials/",
+          "type": "BLOG",
+          "impressions": 30,
+          "clicks": 0,
+          "position": 61.23,
+          "ctr_pct": 0.0,
+          "share": 0.0719
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/waterproof-stickers/ 或 outdoor（按SKU意图核对）",
+      "pm_action_note": "与防水貼紙区分购买场景（户外耐候 vs 移除残胶），内链精准锚"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "透明貼紙",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 23.3882,
+      "imps_1213_frozen": 57,
+      "pos_1220": 26.1918,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 25.597,
+      "impressions_1223": 67,
+      "clicks_1223": 1,
+      "ctr_1223_pct": 1.4925,
+      "observed_main_page": "/zh-hk/product/transparent-stickers/",
+      "observed_main_pos": 24.0,
+      "observed_main_imps": 52,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/transparent-stickers/",
+          "type": "PDP",
+          "impressions": 52,
+          "clicks": 0,
+          "position": 24.0,
+          "ctr_pct": 0.0,
+          "share": 0.7761
+        },
+        {
+          "path": "/zh-hk/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 42.86,
+          "ctr_pct": 0.0,
+          "share": 0.1045
+        },
+        {
+          "path": "/zh-hk/guide/clear-vs-matte-stickers/",
+          "type": "GUIDE",
+          "impressions": 6,
+          "clicks": 0,
+          "position": 3.83,
+          "ctr_pct": 0.0,
+          "share": 0.0896
+        },
+        {
+          "path": "/zh-hk/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 14.0,
+          "ctr_pct": 0.0,
+          "share": 0.0149
+        },
+        {
+          "path": "/zh-hk/product/removable-stickers/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 1,
+          "position": 130.0,
+          "ctr_pct": 100.0,
+          "share": 0.0149
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/transparent-stickers/",
+      "pm_action_note": "本批保留12:35 transparent残片方向，观察D7"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "即日印刷",
+      "category_tag": "带钱词/首页边缘",
+      "pos_1213_frozen": 12.4831,
+      "imps_1213_frozen": 35,
+      "pos_1220": 10.3092,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 10.4175,
+      "impressions_1223": 24,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/blog/rush-printing-hk-guide/",
+      "observed_main_pos": 10.62,
+      "observed_main_imps": 21,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/rush-printing-hk-guide/",
+          "type": "BLOG",
+          "impressions": 21,
+          "clicks": 0,
+          "position": 10.62,
+          "ctr_pct": 0.0,
+          "share": 0.875
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 9.0,
+          "ctr_pct": 0.0,
+          "share": 0.125
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/zh-hk/services/rush-printing-delivery/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/services/rush-printing-delivery/",
+      "pm_action_note": "跨页10.42、rush服务页page维度34点击/8.10% CTR/pos 6.68，但精确词被Blog rush指南(21@10.62)与首页(3@9.0)承接、rush服务页自身absent——补rush服务页与精确词桥接（不改title，D7前）"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "即日急件",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 13.5605,
+      "imps_1213_frozen": 61,
+      "pos_1220": 13.8043,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 13.7968,
+      "impressions_1223": 44,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/blog/rush-printing-hk-guide/",
+      "observed_main_pos": 12.73,
+      "observed_main_imps": 22,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/rush-printing-hk-guide/",
+          "type": "BLOG",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 12.73,
+          "ctr_pct": 0.0,
+          "share": 0.5
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 15,
+          "clicks": 0,
+          "position": 13.2,
+          "ctr_pct": 0.0,
+          "share": 0.3409
+        },
+        {
+          "path": "/zh-hk/services/rush-printing-delivery/",
+          "type": "SERVICE",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 19.0,
+          "ctr_pct": 0.0,
+          "share": 0.0909
+        },
+        {
+          "path": "/zh-hk/product/same-day-flyers/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 16.5,
+          "ctr_pct": 0.0,
+          "share": 0.0455
+        },
+        {
+          "path": "/zh-hk/blog/rush-printing-delivery-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 20.0,
+          "ctr_pct": 0.0,
+          "share": 0.0227
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/services/rush-printing-delivery/",
+      "pm_action_note": "44曝光跨页13.80、Blog行12.73；同上轻桥接"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a1 印刷 即日",
+      "category_tag": "带钱词/T1",
+      "pos_1213_frozen": 6.8057,
+      "imps_1213_frozen": 67,
+      "pos_1220": 6.1952,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 6.046,
+      "impressions_1223": 60,
+      "clicks_1223": 2,
+      "ctr_1223_pct": 3.3333,
+      "observed_main_page": "/zh-hk/",
+      "observed_main_pos": 4.19,
+      "observed_main_imps": 36,
+      "top_pages": [
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 36,
+          "clicks": 2,
+          "position": 4.19,
+          "ctr_pct": 5.56,
+          "share": 0.6
+        },
+        {
+          "path": "/zh-hk/product/a1-posters/",
+          "type": "PDP",
+          "impressions": 24,
+          "clicks": 0,
+          "position": 8.83,
+          "ctr_pct": 0.0,
+          "share": 0.4
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/a1-posters/（现状首页承接强，先保护）",
+      "pm_action_note": "跨页6.05/60曝光/2点击CTR 3.33%：首页自身行36@4.19截住交易词、A1 PDP 24@8.83；保护现有点击，不贸然改首页title"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a1海報",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 1.0,
+      "imps_1213_frozen": 25,
+      "pos_1220": 1.0,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 2.4286,
+      "impressions_1223": 7,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/a1-posters/",
+      "observed_main_pos": 1.0,
+      "observed_main_imps": 4,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a1-posters/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 1.0,
+          "ctr_pct": 0.0,
+          "share": 0.5714
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-price-guide/",
+          "type": "BLOG",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 1.0,
+          "ctr_pct": 0.0,
+          "share": 0.2857
+        },
+        {
+          "path": "/zh-hk/blog/poster-size-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 11.0,
+          "ctr_pct": 0.0,
+          "share": 0.1429
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/a1-posters/",
+      "pm_action_note": "跨页2.43为跨页统计假象警示：A1 PDP自身行@1.00排第1，跨页被其他URL拉低——必须双指标看"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a2 印刷",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 9.7761,
+      "imps_1213_frozen": 18,
+      "pos_1220": 13.0754,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 13.2829,
+      "impressions_1223": 14,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/product/a2-posters/",
+      "observed_main_pos": 11.14,
+      "observed_main_imps": 7,
+      "top_pages": [
+        {
+          "path": "/zh-hk/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 7,
+          "clicks": 0,
+          "position": 11.14,
+          "ctr_pct": 0.0,
+          "share": 0.5
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 6,
+          "clicks": 0,
+          "position": 12.83,
+          "ctr_pct": 0.0,
+          "share": 0.4286
+        },
+        {
+          "path": "/zh-hk/blog/poster-printing-price-guide/",
+          "type": "BLOG",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 31.0,
+          "ctr_pct": 0.0,
+          "share": 0.0714
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/product/a2-posters/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/a2-posters/",
+      "pm_action_note": "跨页13.28仍未回T1，A2 PDP自身行@11.14；不要写成「已守住T1」"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "證書印刷",
+      "category_tag": "带钱词",
+      "pos_1213_frozen": 11.3711,
+      "imps_1213_frozen": 19,
+      "pos_1220": 11.404,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 11.404,
+      "impressions_1223": 15,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/blog/certificate-printing-guide/",
+      "observed_main_pos": 9.62,
+      "observed_main_imps": 13,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/certificate-printing-guide/",
+          "type": "BLOG",
+          "impressions": 13,
+          "clicks": 0,
+          "position": 9.62,
+          "ctr_pct": 0.0,
+          "share": 0.8667
+        },
+        {
+          "path": "/zh-hk/product/certificates/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 23.0,
+          "ctr_pct": 0.0,
+          "share": 0.1333
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/zh-hk/product/certificates/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/certificates/",
+      "pm_action_note": "跨页11.40：Blog指南13行@9.62已在首页，PDP仅2@23.0——典型Blog位置好/PDP弱；先给Blog清无来源数字+强化到PDP桥接（1张起竞品压力，PDP MOQ真值按products核对）"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "利是封印刷",
+      "category_tag": "带钱词/季节",
+      "pos_1213_frozen": 42.108,
+      "imps_1213_frozen": 83,
+      "pos_1220": 44.1722,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 44.2992,
+      "impressions_1223": 128,
+      "clicks_1223": 1,
+      "ctr_1223_pct": 0.7812,
+      "observed_main_page": "/zh-hk/category/red-packets/",
+      "observed_main_pos": 35.24,
+      "observed_main_imps": 67,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/red-packets/",
+          "type": "CATEGORY",
+          "impressions": 67,
+          "clicks": 1,
+          "position": 35.24,
+          "ctr_pct": 1.49,
+          "share": 0.5234
+        },
+        {
+          "path": "/zh-hk/product/custom-red-packets/",
+          "type": "PDP",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 50.74,
+          "ctr_pct": 0.0,
+          "share": 0.2656
+        },
+        {
+          "path": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 60.23,
+          "ctr_pct": 0.0,
+          "share": 0.1719
+        },
+        {
+          "path": "/zh-hk/product/large-red-packets/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 60.25,
+          "ctr_pct": 0.0,
+          "share": 0.0312
+        },
+        {
+          "path": "/zh-hk/product/embossed-red-packets/",
+          "type": "PDP",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 18.0,
+          "ctr_pct": 0.0,
+          "share": 0.0078
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/category/red-packets/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/red-packets/",
+      "pm_action_note": "128曝光/1点击跨页44.30但category自身行@35.24；季节性旺前内链支持"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "利是封訂製",
+      "category_tag": "带钱词/季节",
+      "pos_1213_frozen": 30.8888,
+      "imps_1213_frozen": 83,
+      "pos_1220": 36.9487,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 39.6576,
+      "impressions_1223": 94,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/category/red-packets/",
+      "observed_main_pos": 24.79,
+      "observed_main_imps": 53,
+      "top_pages": [
+        {
+          "path": "/zh-hk/category/red-packets/",
+          "type": "CATEGORY",
+          "impressions": 53,
+          "clicks": 0,
+          "position": 24.79,
+          "ctr_pct": 0.0,
+          "share": 0.5638
+        },
+        {
+          "path": "/zh-hk/product/custom-red-packets/",
+          "type": "PDP",
+          "impressions": 33,
+          "clicks": 0,
+          "position": 55.06,
+          "ctr_pct": 0.0,
+          "share": 0.3511
+        },
+        {
+          "path": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+          "type": "BLOG",
+          "impressions": 8,
+          "clicks": 0,
+          "position": 74.62,
+          "ctr_pct": 0.0,
+          "share": 0.0851
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/red-packets/",
+      "pm_action_note": "category自身行@24.79（跨页39.66），第2页可推"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "易拉架印刷",
+      "category_tag": "行业大词",
+      "pos_1213_frozen": 57.3881,
+      "imps_1213_frozen": 77,
+      "pos_1220": 59.7301,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 60.8848,
+      "impressions_1223": 180,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/blog/roll-up-banner-printing-guide/",
+      "observed_main_pos": 50.55,
+      "observed_main_imps": 82,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/roll-up-banner-printing-guide/",
+          "type": "BLOG",
+          "impressions": 82,
+          "clicks": 0,
+          "position": 50.55,
+          "ctr_pct": 0.0,
+          "share": 0.4556
+        },
+        {
+          "path": "/zh-hk/product/roll-up-banners/",
+          "type": "PDP",
+          "impressions": 48,
+          "clicks": 0,
+          "position": 69.17,
+          "ctr_pct": 0.0,
+          "share": 0.2667
+        },
+        {
+          "path": "/zh-hk/category/banners/",
+          "type": "CATEGORY",
+          "impressions": 40,
+          "clicks": 0,
+          "position": 85.5,
+          "ctr_pct": 0.0,
+          "share": 0.2222
+        },
+        {
+          "path": "/zh-hk/blog/banner-buying-guide/",
+          "type": "BLOG",
+          "impressions": 10,
+          "clicks": 0,
+          "position": 7.4,
+          "ctr_pct": 0.0,
+          "share": 0.0556
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/zh-hk/product/roll-up-banners/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/product/roll-up-banners/",
+      "pm_action_note": "持续恶化至60.88/180曝光；BLOG_SWALLOWS（roll-up指南50.55，PDP 69.17），产品页整页竞争力重建"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "學校印刷",
+      "category_tag": "行业词",
+      "pos_1213_frozen": 22.8881,
+      "imps_1213_frozen": 89,
+      "pos_1220": 26.8973,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 23.618,
+      "impressions_1223": 107,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/blog/campus-education-printing-pillar-guide/",
+      "observed_main_pos": 14.07,
+      "observed_main_imps": 58,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/campus-education-printing-pillar-guide/",
+          "type": "BLOG",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 14.07,
+          "ctr_pct": 0.0,
+          "share": 0.5421
+        },
+        {
+          "path": "/zh-hk/category/educational/",
+          "type": "CATEGORY",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 37.18,
+          "ctr_pct": 0.0,
+          "share": 0.3178
+        },
+        {
+          "path": "/zh-hk/product/school-flyers/",
+          "type": "PDP",
+          "impressions": 13,
+          "clicks": 0,
+          "position": 28.15,
+          "ctr_pct": 0.0,
+          "share": 0.1215
+        },
+        {
+          "path": "/zh-hk/product/exercise-books/",
+          "type": "PDP",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 40.5,
+          "ctr_pct": 0.0,
+          "share": 0.0187
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/zh-hk/category/educational/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/category/educational/",
+      "pm_action_note": "跨页23.62改善；campus Blog自身行14.07远强于category 37.18——Blog做采购规格桥接回类目，不削Blog"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "印刷公司",
+      "category_tag": "行业大词",
+      "pos_1213_frozen": 36.6039,
+      "imps_1213_frozen": 165,
+      "pos_1220": 39.993,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 41.1351,
+      "impressions_1223": 167,
+      "clicks_1223": 1,
+      "ctr_1223_pct": 0.5988,
+      "observed_main_page": "/zh-hk/blog/hong-kong-printing-guide/",
+      "observed_main_pos": 38.98,
+      "observed_main_imps": 124,
+      "top_pages": [
+        {
+          "path": "/zh-hk/blog/hong-kong-printing-guide/",
+          "type": "BLOG",
+          "impressions": 124,
+          "clicks": 0,
+          "position": 38.98,
+          "ctr_pct": 0.0,
+          "share": 0.7425
+        },
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 43,
+          "clicks": 1,
+          "position": 47.35,
+          "ctr_pct": 2.33,
+          "share": 0.2575
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/",
+      "pm_action_note": "41.14深位、1点击；品牌与工厂信任实体建设（对标差异化须深圳实体如实）"
+    },
+    {
+      "locale": "zh-hk",
+      "query": "香港印刷",
+      "category_tag": "行业大词",
+      "pos_1213_frozen": null,
+      "imps_1213_frozen": null,
+      "pos_1220": 10.83,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 11.05,
+      "impressions_1223": 22,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/zh-hk/",
+      "observed_main_pos": 11.05,
+      "observed_main_imps": 22,
+      "top_pages": [
+        {
+          "path": "/zh-hk/",
+          "type": "HOME",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 11.05,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/zh-hk/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/zh-hk/",
+      "pm_action_note": "首页自身22曝光@约11位边缘，保护"
+    }
+  ],
+  "en_focus": [
+    {
+      "locale": "en",
+      "query": "small batch stickers",
+      "category_tag": "T1带钱资产",
+      "pos_1213_frozen": 10.7071,
+      "imps_1213_frozen": 41,
+      "pos_1220": 9.0019,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 8.7211,
+      "impressions_1223": 54,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/small-batch-stickers/",
+      "observed_main_pos": 7.94,
+      "observed_main_imps": 51,
+      "top_pages": [
+        {
+          "path": "/en/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 51,
+          "clicks": 0,
+          "position": 7.94,
+          "ctr_pct": 0.0,
+          "share": 0.9444
+        },
+        {
+          "path": "/en/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 22.0,
+          "ctr_pct": 0.0,
+          "share": 0.0556
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/small-batch-stickers/",
+      "pm_action_note": "HOLD保护：跨页8.72、PDP自身@7.94；按P1-4规则不改title/meta，仅保真值"
+    },
+    {
+      "locale": "en",
+      "query": "small batch sticker printing",
+      "category_tag": "T1带钱资产",
+      "pos_1213_frozen": 6.75,
+      "imps_1213_frozen": 28,
+      "pos_1220": 8.2436,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 8.2717,
+      "impressions_1223": 29,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/small-batch-stickers/",
+      "observed_main_pos": 7.96,
+      "observed_main_imps": 28,
+      "top_pages": [
+        {
+          "path": "/en/product/small-batch-stickers/",
+          "type": "PDP",
+          "impressions": 28,
+          "clicks": 0,
+          "position": 7.96,
+          "ctr_pct": 0.0,
+          "share": 0.9655
+        },
+        {
+          "path": "/en/category/stickers/",
+          "type": "CATEGORY",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 17.0,
+          "ctr_pct": 0.0,
+          "share": 0.0345
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/en/product/small-batch-stickers/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/small-batch-stickers/",
+      "pm_action_note": "HOLD保护：跨页8.27、PDP自身@7.96"
+    },
+    {
+      "locale": "en",
+      "query": "bulk desk calendars",
+      "category_tag": "带钱边缘",
+      "pos_1213_frozen": 10.5,
+      "imps_1213_frozen": 12,
+      "pos_1220": 10.5,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 10.5,
+      "impressions_1223": 12,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/desk-calendars/",
+      "observed_main_pos": 10.5,
+      "observed_main_imps": 12,
+      "top_pages": [
+        {
+          "path": "/en/product/desk-calendars/",
+          "type": "PDP",
+          "impressions": 12,
+          "clicks": 0,
+          "position": 10.5,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/desk-calendars/",
+      "pm_action_note": "10.50边缘观察（季节性已过峰，按数据判）"
+    },
+    {
+      "locale": "en",
+      "query": "china catalog printing",
+      "category_tag": "Page2主攻/带钱",
+      "pos_1213_frozen": 19.6789,
+      "imps_1213_frozen": 127,
+      "pos_1220": 18.0443,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 16.5415,
+      "impressions_1223": 104,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+      "observed_main_pos": 15.14,
+      "observed_main_imps": 88,
+      "top_pages": [
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 88,
+          "clicks": 0,
+          "position": 15.14,
+          "ctr_pct": 0.0,
+          "share": 0.8462
+        },
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 16,
+          "clicks": 0,
+          "position": 24.25,
+          "ctr_pct": 0.0,
+          "share": 0.1538
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/en/product/catalog-printing/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/catalog-printing/",
+      "pm_action_note": "104曝光跨页16.54：Blog自身88@15.14 vs PDP 16@24.25；P1-3 PDP改版未进数据窗，D7(12-29)先看PDP能否超Blog"
+    },
+    {
+      "locale": "en",
+      "query": "catalog printing china",
+      "category_tag": "Page2主攻/带钱",
+      "pos_1213_frozen": 17.5253,
+      "imps_1213_frozen": 34,
+      "pos_1220": 17.699,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 17.4916,
+      "impressions_1223": 45,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+      "observed_main_pos": 16.32,
+      "observed_main_imps": 41,
+      "top_pages": [
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 41,
+          "clicks": 0,
+          "position": 16.32,
+          "ctr_pct": 0.0,
+          "share": 0.9111
+        },
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 29.5,
+          "ctr_pct": 0.0,
+          "share": 0.0889
+        }
+      ],
+      "slot_audit_verdict": "BLOG_SWALLOWS",
+      "slot_intended_url": "/en/product/catalog-printing/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/catalog-printing/",
+      "pm_action_note": "45曝光跨页17.49：Blog 41@16.32 vs PDP 4@29.5"
+    },
+    {
+      "locale": "en",
+      "query": "catalogue printing china",
+      "category_tag": "Page2主攻/带钱",
+      "pos_1213_frozen": 18.2062,
+      "imps_1213_frozen": 29,
+      "pos_1220": 20.7267,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 21.056,
+      "impressions_1223": 35,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+      "observed_main_pos": 17.14,
+      "observed_main_imps": 21,
+      "top_pages": [
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 21,
+          "clicks": 0,
+          "position": 17.14,
+          "ctr_pct": 0.0,
+          "share": 0.6
+        },
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 14,
+          "clicks": 0,
+          "position": 26.93,
+          "ctr_pct": 0.0,
+          "share": 0.4
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/catalog-printing/",
+      "pm_action_note": "35曝光跨页21.06：Blog 21@17.14 vs PDP 14@26.93（英式拼写长尾同簇）"
+    },
+    {
+      "locale": "en",
+      "query": "china catalog printing for sale",
+      "category_tag": "交易意图/带钱",
+      "pos_1213_frozen": 24.155,
+      "imps_1213_frozen": 26,
+      "pos_1220": 22.67,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 23.7916,
+      "impressions_1223": 19,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/catalog-printing/",
+      "observed_main_pos": 18.36,
+      "observed_main_imps": 14,
+      "top_pages": [
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 14,
+          "clicks": 0,
+          "position": 18.36,
+          "ctr_pct": 0.0,
+          "share": 0.7368
+        },
+        {
+          "path": "/en/blog/catalog-printing-china-supplier-guide/",
+          "type": "BLOG",
+          "impressions": 5,
+          "clicks": 0,
+          "position": 39.0,
+          "ctr_pct": 0.0,
+          "share": 0.2632
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/catalog-printing/",
+      "pm_action_note": "19曝光PDP已是主承接14@18.36（Blog仅5@39.0）——证明交易意图PDP已接得住"
+    },
+    {
+      "locale": "en",
+      "query": "bulk catalog printing",
+      "category_tag": "带钱",
+      "pos_1213_frozen": 32.47,
+      "imps_1213_frozen": 19,
+      "pos_1220": 29.82,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 26.26,
+      "impressions_1223": 27,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/catalog-printing/",
+      "observed_main_pos": 26.26,
+      "observed_main_imps": 27,
+      "top_pages": [
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 27,
+          "clicks": 0,
+          "position": 26.26,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/catalog-printing/",
+      "pm_action_note": "27曝光跨页26.26，PDP主承接"
+    },
+    {
+      "locale": "en",
+      "query": "wholesale catalog printing",
+      "category_tag": "带钱",
+      "pos_1213_frozen": 25.28,
+      "imps_1213_frozen": 18,
+      "pos_1220": 26.27,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 29.68,
+      "impressions_1223": 25,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/catalog-printing/",
+      "observed_main_pos": 29.68,
+      "observed_main_imps": 25,
+      "top_pages": [
+        {
+          "path": "/en/product/catalog-printing/",
+          "type": "PDP",
+          "impressions": 25,
+          "clicks": 0,
+          "position": 29.68,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/catalog-printing/",
+      "pm_action_note": "25曝光跨页29.68（12-20为22曝光26.27，方向混合只描述不归因）"
+    },
+    {
+      "locale": "en",
+      "query": "exercise book printing",
+      "category_tag": "行业大词/带钱",
+      "pos_1213_frozen": 34.9,
+      "imps_1213_frozen": 72,
+      "pos_1220": 31.3363,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 29.7522,
+      "impressions_1223": 77,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/exercise-books/",
+      "observed_main_pos": 29.92,
+      "observed_main_imps": 76,
+      "top_pages": [
+        {
+          "path": "/en/product/exercise-books/",
+          "type": "PDP",
+          "impressions": 76,
+          "clicks": 0,
+          "position": 29.92,
+          "ctr_pct": 0.0,
+          "share": 0.987
+        },
+        {
+          "path": "/en/category/educational/",
+          "type": "CATEGORY",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 17.0,
+          "ctr_pct": 0.0,
+          "share": 0.013
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/exercise-books/",
+      "pm_action_note": "77曝光跨页29.75（12-13 35.20→12-20 31.34→12-23 29.75缓步前进仍第3页）；PDP自身@29.92，补采购规格/纸张/装订/贸易条款证据"
+    },
+    {
+      "locale": "en",
+      "query": "doujinshi printing",
+      "category_tag": "细分带钱",
+      "pos_1213_frozen": 13.7525,
+      "imps_1213_frozen": 72,
+      "pos_1220": 14.3231,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 15.3024,
+      "impressions_1223": 70,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/doujinshi-printing/",
+      "observed_main_pos": 12.56,
+      "observed_main_imps": 61,
+      "top_pages": [
+        {
+          "path": "/en/product/doujinshi-printing/",
+          "type": "PDP",
+          "impressions": 61,
+          "clicks": 0,
+          "position": 12.56,
+          "ctr_pct": 0.0,
+          "share": 0.8714
+        },
+        {
+          "path": "/en/category/japan-doujin/",
+          "type": "CATEGORY",
+          "impressions": 9,
+          "clicks": 0,
+          "position": 33.89,
+          "ctr_pct": 0.0,
+          "share": 0.1286
+        }
+      ],
+      "slot_audit_verdict": "INTENDED_HOLDS",
+      "slot_intended_url": "/en/product/doujinshi-printing/",
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/doujinshi-printing/",
+      "pm_action_note": "70曝光跨页15.30但PDP自身行61@12.56——跨页被其他URL拉高；保护PDP并做Page 1桥接"
+    },
+    {
+      "locale": "en",
+      "query": "adhesive posters",
+      "category_tag": "带钱边缘",
+      "pos_1213_frozen": 26.91,
+      "imps_1213_frozen": 22,
+      "pos_1220": 15.63,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 12.5,
+      "impressions_1223": 58,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/adhesive-posters/",
+      "observed_main_pos": 12.5,
+      "observed_main_imps": 58,
+      "top_pages": [
+        {
+          "path": "/en/product/adhesive-posters/",
+          "type": "PDP",
+          "impressions": 58,
+          "clicks": 0,
+          "position": 12.5,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/adhesive-posters/",
+      "pm_action_note": "58曝光跨页12.50、PDP自身行@12.50——最接近首页的真实en产品词之一"
+    },
+    {
+      "locale": "en",
+      "query": "a2 poster printing",
+      "category_tag": "带钱/规格",
+      "pos_1213_frozen": 47.15,
+      "imps_1213_frozen": 71,
+      "pos_1220": 47.4535,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 47.1807,
+      "impressions_1223": 68,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/a2-posters/",
+      "observed_main_pos": 47.87,
+      "observed_main_imps": 67,
+      "top_pages": [
+        {
+          "path": "/en/product/a2-posters/",
+          "type": "PDP",
+          "impressions": 67,
+          "clicks": 0,
+          "position": 47.87,
+          "ctr_pct": 0.0,
+          "share": 0.9853
+        },
+        {
+          "path": "/en/",
+          "type": "HOME",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 1.0,
+          "ctr_pct": 0.0,
+          "share": 0.0147
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/a2-posters/",
+      "pm_action_note": "68曝光跨页47.18、A2 PDP深位"
+    },
+    {
+      "locale": "en",
+      "query": "peel and stick posters wholesale",
+      "category_tag": "批发带钱",
+      "pos_1213_frozen": 27.05,
+      "imps_1213_frozen": 20,
+      "pos_1220": 39.0,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 41.4,
+      "impressions_1223": 45,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/adhesive-posters/",
+      "observed_main_pos": 41.4,
+      "observed_main_imps": 45,
+      "top_pages": [
+        {
+          "path": "/en/product/adhesive-posters/",
+          "type": "PDP",
+          "impressions": 45,
+          "clicks": 0,
+          "position": 41.4,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/adhesive-posters/（核对批发意图承接）",
+      "pm_action_note": "45曝光@41.40落在adhesive PDP；另22曝光wholesale supplier@42.55——意图明确但承接页深，先补批发规格阶梯而非新建页"
+    },
+    {
+      "locale": "en",
+      "query": "kraft paper bags wholesale",
+      "category_tag": "批发带钱",
+      "pos_1213_frozen": 68.0,
+      "imps_1213_frozen": 5,
+      "pos_1220": 58.65,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 57.49,
+      "impressions_1223": 37,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/kraft-paper-bags/",
+      "observed_main_pos": 57.49,
+      "observed_main_imps": 37,
+      "top_pages": [
+        {
+          "path": "/en/product/kraft-paper-bags/",
+          "type": "PDP",
+          "impressions": 37,
+          "clicks": 0,
+          "position": 57.49,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/kraft-paper-bags/",
+      "pm_action_note": "37曝光@57.49深位"
+    },
+    {
+      "locale": "en",
+      "query": "double sided flyers",
+      "category_tag": "带钱规格",
+      "pos_1213_frozen": 47.43,
+      "imps_1213_frozen": 28,
+      "pos_1220": 47.52,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 47.4,
+      "impressions_1223": 20,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/double-sided-flyers/",
+      "observed_main_pos": 47.4,
+      "observed_main_imps": 20,
+      "top_pages": [
+        {
+          "path": "/en/product/double-sided-flyers/",
+          "type": "PDP",
+          "impressions": 20,
+          "clicks": 0,
+          "position": 47.4,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/double-sided-flyers/",
+      "pm_action_note": "20曝光@47.40落在double-sided相关页"
+    },
+    {
+      "locale": "en",
+      "query": "hardcover menu printing",
+      "category_tag": "带钱长尾",
+      "pos_1213_frozen": 44.4,
+      "imps_1213_frozen": 5,
+      "pos_1220": 35.75,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 28.33,
+      "impressions_1223": 3,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/product/hardcover-menus/",
+      "observed_main_pos": 28.33,
+      "observed_main_imps": 3,
+      "top_pages": [
+        {
+          "path": "/en/product/hardcover-menus/",
+          "type": "PDP",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 28.33,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/product/hardcover-menus/",
+      "pm_action_note": "3曝光但位次从44.4→28.33改善，样本小只描述"
+    },
+    {
+      "locale": "en",
+      "query": "wedding invitations hong kong online",
+      "category_tag": "地区+带钱",
+      "pos_1213_frozen": 48.86,
+      "imps_1213_frozen": 7,
+      "pos_1220": 49.19,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 49.55,
+      "impressions_1223": 22,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/category/wedding-invitations/",
+      "observed_main_pos": 49.55,
+      "observed_main_imps": 22,
+      "top_pages": [
+        {
+          "path": "/en/category/wedding-invitations/",
+          "type": "CATEGORY",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 49.55,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/category/wedding-invitations/",
+      "pm_action_note": "22曝光@49.55；地区意图落英文类目"
+    },
+    {
+      "locale": "en",
+      "query": "wedding invitations hong kong supplier",
+      "category_tag": "地区+带钱",
+      "pos_1213_frozen": 49.71,
+      "imps_1213_frozen": 7,
+      "pos_1220": 50.4,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 51.05,
+      "impressions_1223": 22,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/category/wedding-invitations/",
+      "observed_main_pos": 51.05,
+      "observed_main_imps": 22,
+      "top_pages": [
+        {
+          "path": "/en/category/wedding-invitations/",
+          "type": "CATEGORY",
+          "impressions": 22,
+          "clicks": 0,
+          "position": 51.05,
+          "ctr_pct": 0.0,
+          "share": 1.0
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/category/wedding-invitations/",
+      "pm_action_note": "22曝光@51.05，同簇"
+    },
+    {
+      "locale": "en",
+      "query": "calendar sizes",
+      "category_tag": "规格信息词",
+      "pos_1213_frozen": 32.1336,
+      "imps_1213_frozen": 66,
+      "pos_1220": 28.142,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 27.1435,
+      "impressions_1223": 84,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/calendar-printing-guide/",
+      "observed_main_pos": 13.96,
+      "observed_main_imps": 47,
+      "top_pages": [
+        {
+          "path": "/en/blog/calendar-printing-guide/",
+          "type": "BLOG",
+          "impressions": 47,
+          "clicks": 0,
+          "position": 13.96,
+          "ctr_pct": 0.0,
+          "share": 0.5595
+        },
+        {
+          "path": "/en/blog/calendar-sizes-print-reference/",
+          "type": "BLOG",
+          "impressions": 37,
+          "clicks": 0,
+          "position": 43.89,
+          "ctr_pct": 0.0,
+          "share": 0.4405
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "/en/blog/calendar-printing-guide/（guide自身行@13.96）",
+      "pm_action_note": "84曝光跨页27.14：guide自身行@13.96，另有calendar-sizes参考文43位分流——AEO首屏尺寸速查表合并内链"
+    },
+    {
+      "locale": "en",
+      "query": "paper bag print file requirements",
+      "category_tag": "规格信息词",
+      "pos_1213_frozen": 13.8646,
+      "imps_1213_frozen": 59,
+      "pos_1220": 13.67,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 13.9742,
+      "impressions_1223": 83,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/paper-bag-printing-guide/",
+      "observed_main_pos": 15.24,
+      "observed_main_imps": 49,
+      "top_pages": [
+        {
+          "path": "/en/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 49,
+          "clicks": 0,
+          "position": 15.24,
+          "ctr_pct": 0.0,
+          "share": 0.5904
+        },
+        {
+          "path": "/en/blog/paper-bag-buying-guide/",
+          "type": "BLOG",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 12.15,
+          "ctr_pct": 0.0,
+          "share": 0.4096
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "既有paper-bag-printing-guide（主承接自身@15.24）",
+      "pm_action_note": "83曝光跨页13.97但0点击：Page 1–2 CTR短板，优化首屏PDF出血/模切线直接下载资产与snippet"
+    },
+    {
+      "locale": "en",
+      "query": "paper bag thickness guide",
+      "category_tag": "规格信息词",
+      "pos_1213_frozen": 15.2443,
+      "imps_1213_frozen": 94,
+      "pos_1220": 14.337,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 14.136,
+      "impressions_1223": 81,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/eco-paper-bag-gsm/",
+      "observed_main_pos": 16.5,
+      "observed_main_imps": 34,
+      "top_pages": [
+        {
+          "path": "/en/blog/eco-paper-bag-gsm/",
+          "type": "BLOG",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 16.5,
+          "ctr_pct": 0.0,
+          "share": 0.4198
+        },
+        {
+          "path": "/en/guide/eco-paper-bag-gsm/",
+          "type": "GUIDE",
+          "impressions": 29,
+          "clicks": 0,
+          "position": 14.0,
+          "ctr_pct": 0.0,
+          "share": 0.358
+        },
+        {
+          "path": "/en/blog/paper-bag-buying-guide/",
+          "type": "BLOG",
+          "impressions": 18,
+          "clicks": 0,
+          "position": 9.89,
+          "ctr_pct": 0.0,
+          "share": 0.2222
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "既有gsm指南（多指南分流）",
+      "pm_action_note": "81曝光跨页14.14但0点击：两篇纸袋克重指南互分流量，选主指南并内链收拢（不改canonical）"
+    },
+    {
+      "locale": "en",
+      "query": "importing paper bags faq",
+      "category_tag": "采购FAQ",
+      "pos_1213_frozen": 13.3316,
+      "imps_1213_frozen": 64,
+      "pos_1220": 12.89,
+      "observed_1223": true,
+      "status": "OBSERVED_QUERY_PAGE_ROWS",
+      "pos_1223": 12.7202,
+      "impressions_1223": 43,
+      "clicks_1223": 0,
+      "ctr_1223_pct": 0.0,
+      "observed_main_page": "/en/blog/paper-bag-buying-guide/",
+      "observed_main_pos": 12.94,
+      "observed_main_imps": 34,
+      "top_pages": [
+        {
+          "path": "/en/blog/paper-bag-buying-guide/",
+          "type": "BLOG",
+          "impressions": 34,
+          "clicks": 0,
+          "position": 12.94,
+          "ctr_pct": 0.0,
+          "share": 0.7907
+        },
+        {
+          "path": "/en/blog/paper-bag-printing-guide/",
+          "type": "BLOG",
+          "impressions": 9,
+          "clicks": 0,
+          "position": 11.89,
+          "ctr_pct": 0.0,
+          "share": 0.2093
+        }
+      ],
+      "slot_audit_verdict": null,
+      "slot_intended_url": null,
+      "synthetic_mm_pattern": false,
+      "pm_target_primary": "既有paper-bag-buying-guide",
+      "pm_action_note": "43曝光@12.72，跨境采购FAQ意图"
+    }
+  ],
+  "en_excluded_noise": {
+    "payment_navigation_not_seo_intent": [
+      {
+        "pos": 7.4,
+        "impressions": 78,
+        "clicks": 0,
+        "ctr_pct": 0.0,
+        "main_page": "/en/payment-methods/",
+        "main_pos": 7.4,
+        "main_imps": 78,
+        "main_type": "OTHER",
+        "top_pages": [
+          {
+            "path": "/en/payment-methods/",
+            "type": "OTHER",
+            "impressions": 78,
+            "clicks": 0,
+            "position": 7.4,
+            "ctr_pct": 0.0,
+            "share": 1.0
+          }
+        ]
+      },
+      {
+        "pos": 7.55,
+        "impressions": 51,
+        "clicks": 0,
+        "ctr_pct": 0.0,
+        "main_page": "/en/payment-methods/",
+        "main_pos": 7.55,
+        "main_imps": 51,
+        "main_type": "OTHER",
+        "top_pages": [
+          {
+            "path": "/en/payment-methods/",
+            "type": "OTHER",
+            "impressions": 51,
+            "clicks": 0,
+            "position": 7.55,
+            "ctr_pct": 0.0,
+            "share": 1.0
+          }
+        ]
+      }
+    ],
+    "brand_variants": [
+      {
+        "pos": 11.06,
+        "impressions": 52,
+        "clicks": 0,
+        "ctr_pct": 0.0,
+        "main_page": "/en/",
+        "main_pos": 11.06,
+        "main_imps": 52,
+        "main_type": "HOME",
+        "top_pages": [
+          {
+            "path": "/en/",
+            "type": "HOME",
+            "impressions": 52,
+            "clicks": 0,
+            "position": 11.06,
+            "ctr_pct": 0.0,
+            "share": 1.0
+          }
+        ]
+      },
+      {
+        "pos": 12.57,
+        "impressions": 21,
+        "clicks": 0,
+        "ctr_pct": 0.0,
+        "main_page": "/en/",
+        "main_pos": 12.57,
+        "main_imps": 21,
+        "main_type": "HOME",
+        "top_pages": [
+          {
+            "path": "/en/",
+            "type": "HOME",
+            "impressions": 21,
+            "clicks": 0,
+            "position": 12.57,
+            "ctr_pct": 0.0,
+            "share": 1.0
+          }
+        ]
+      }
+    ],
+    "seasonal_campaign_pages_with_clicks": [
+      {
+        "pos": 5.08,
+        "impressions": 60,
+        "clicks": 2,
+        "ctr_pct": 3.3333,
+        "main_page": "/en/comiket-c109/",
+        "main_pos": 5.08,
+        "main_imps": 60,
+        "main_type": "OTHER",
+        "top_pages": [
+          {
+            "path": "/en/comiket-c109/",
+            "type": "OTHER",
+            "impressions": 60,
+            "clicks": 2,
+            "position": 5.08,
+            "ctr_pct": 3.33,
+            "share": 1.0
+          }
+        ],
+        "query": "c109 doujin"
+      },
+      {
+        "pos": 7.85,
+        "impressions": 20,
+        "clicks": 1,
+        "ctr_pct": 5.0,
+        "main_page": "/en/nengajo-2027/",
+        "main_pos": 7.85,
+        "main_imps": 20,
+        "main_type": "OTHER",
+        "top_pages": [
+          {
+            "path": "/en/nengajo-2027/",
+            "type": "OTHER",
+            "impressions": 20,
+            "clicks": 1,
+            "position": 7.85,
+            "ctr_pct": 5.0,
+            "share": 1.0
+          }
+        ],
+        "query": "nengajo cards 2027"
+      }
+    ]
+  },
+  "ja_protected_12": [
+    {
+      "query": "紙袋 強度",
+      "pos_1213_frozen": 10.0,
+      "pos_1220": 16.0,
+      "pos_1223": 37.33,
+      "impressions_1223": 3,
+      "clicks_1223": 0,
+      "main_page": "/ja/guide/eco-paper-bag-gsm/",
+      "main_pos": 37.33,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "環境配慮素材 紙袋",
+      "pos_1213_frozen": 10.75,
+      "pos_1220": 9.6,
+      "pos_1223": 9.0,
+      "impressions_1223": 20,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/eco-paper-bags/",
+      "main_pos": 9.0,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "環境配慮 紙袋",
+      "pos_1213_frozen": 13.8,
+      "pos_1220": 8.3,
+      "pos_1223": 5.62,
+      "impressions_1223": 8,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/eco-paper-bags/",
+      "main_pos": 5.62,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "チラシ 即日",
+      "pos_1213_frozen": 10.304,
+      "pos_1220": 13.0012,
+      "pos_1223": 15.5,
+      "impressions_1223": 6,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/same-day-flyers/",
+      "main_pos": 15.2,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "教材 印刷製本",
+      "pos_1213_frozen": 39.6573,
+      "pos_1220": 38.3242,
+      "pos_1223": 38.7001,
+      "impressions_1223": 83,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/textbooks/",
+      "main_pos": 47.41,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "教材 テキスト印刷",
+      "pos_1213_frozen": 47.84,
+      "pos_1220": 48.9457,
+      "pos_1223": 51.6247,
+      "impressions_1223": 94,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/textbooks/",
+      "main_pos": 48.46,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "教材 印刷 製本",
+      "pos_1213_frozen": 39.8217,
+      "pos_1220": 38.1895,
+      "pos_1223": 40.3137,
+      "impressions_1223": 38,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/textbooks/",
+      "main_pos": 48.48,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "中綴じ 冊子印刷",
+      "pos_1213_frozen": 59.96,
+      "pos_1220": 63.09,
+      "pos_1223": 65.53,
+      "impressions_1223": 32,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/saddle-stitch-booklets/",
+      "main_pos": 65.53,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "教材 印刷",
+      "pos_1213_frozen": 35.65,
+      "pos_1220": 37.74,
+      "pos_1223": 39.08,
+      "impressions_1223": 63,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/textbooks/",
+      "main_pos": 39.08,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "教材 製本",
+      "pos_1213_frozen": 47.14,
+      "pos_1220": 62.78,
+      "pos_1223": 63.25,
+      "impressions_1223": 28,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/textbooks/",
+      "main_pos": 63.25,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "中綴じ 冊子",
+      "pos_1213_frozen": 60.0,
+      "pos_1220": 62.07,
+      "pos_1223": 64.17,
+      "impressions_1223": 18,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/saddle-stitch-booklets/",
+      "main_pos": 64.17,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "query": "中 綴じ 冊子 印刷 激安",
+      "pos_1213_frozen": 45.42,
+      "pos_1220": 8.0,
+      "pos_1223": 8.0,
+      "impressions_1223": 5,
+      "clicks_1223": 0,
+      "main_page": "/ja/product/saddle-stitch-booklets/",
+      "main_pos": 8.0,
+      "status": "OBSERVED_QUERY_PAGE_ROWS"
+    }
+  ],
+  "dsh_matrix_5days": [
+    {
+      "lane": "ZP-k3-review",
+      "days": {
+        "2026-12-19": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        },
+        "2026-12-20": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        },
+        "2026-12-21": {
+          "status": "FAILED_402_QUOTA",
+          "bus_verdicts": [],
+          "has_report": false
+        },
+        "2026-12-22": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        },
+        "2026-12-23": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        }
+      }
+    },
+    {
+      "lane": "ZP-cron-watchdog",
+      "days": {
+        "2026-12-19": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        },
+        "2026-12-20": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        },
+        "2026-12-21": {
+          "status": "FAILED_402_QUOTA",
+          "bus_verdicts": [],
+          "has_report": false
+        },
+        "2026-12-22": {
+          "status": "FAILED_402_QUOTA",
+          "bus_verdicts": [],
+          "has_report": false
+        },
+        "2026-12-23": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        }
+      }
+    },
+    {
+      "lane": "ZP-daily-content",
+      "days": {
+        "2026-12-19": {
+          "status": "NO_OP",
+          "bus_verdicts": [
+            "BLOCKED",
+            "NO_OP"
+          ],
+          "has_report": true
+        },
+        "2026-12-20": {
+          "status": "BLOCKED",
+          "bus_verdicts": [],
+          "has_report": true
+        },
+        "2026-12-21": {
+          "status": "FAILED_402_QUOTA",
+          "bus_verdicts": [],
+          "has_report": false
+        },
+        "2026-12-22": {
+          "status": "FAILED_402_QUOTA",
+          "bus_verdicts": [],
+          "has_report": false
+        },
+        "2026-12-23": {
+          "status": "FAILED_402_QUOTA",
+          "bus_verdicts": [
+            "FAILED"
+          ],
+          "has_report": false
+        }
+      }
+    },
+    {
+      "lane": "ZP-weekly-meta",
+      "days": {
+        "2026-12-19": {
+          "status": "NOT_DUE",
+          "note": "上次 12-18 PARTIAL 合法闭环，下次 12-25 19:23"
+        },
+        "2026-12-20": {
+          "status": "NOT_DUE",
+          "note": "上次 12-18 PARTIAL 合法闭环，下次 12-25 19:23"
+        },
+        "2026-12-21": {
+          "status": "NOT_DUE",
+          "note": "上次 12-18 PARTIAL 合法闭环，下次 12-25 19:23"
+        },
+        "2026-12-22": {
+          "status": "NOT_DUE",
+          "note": "上次 12-18 PARTIAL 合法闭环，下次 12-25 19:23"
+        },
+        "2026-12-23": {
+          "status": "NOT_DUE",
+          "note": "上次 12-18 PARTIAL 合法闭环，下次 12-25 19:23"
+        }
+      }
+    },
+    {
+      "lane": "ZP-blog-deepfix",
+      "days": {
+        "2026-12-19": {
+          "status": "PARTIAL",
+          "bus_verdicts": [
+            "PARTIAL"
+          ],
+          "has_report": true
+        },
+        "2026-12-20": {
+          "status": "NOT_DUE",
+          "note": "非周六到期（下次 12-26 20:17）"
+        },
+        "2026-12-21": {
+          "status": "NOT_DUE",
+          "note": "非周六到期（下次 12-26 20:17）"
+        },
+        "2026-12-22": {
+          "status": "NOT_DUE",
+          "note": "非周六到期（下次 12-26 20:17）"
+        },
+        "2026-12-23": {
+          "status": "NOT_DUE",
+          "note": "非周六到期（下次 12-26 20:17）"
+        }
+      }
+    }
+  ],
+  "page_dimension_top_pages": {
+    "zh-hk": [
+      {
+        "page": "https://zprintpro.com/zh-hk/",
+        "clicks": 73,
+        "impressions": 1651,
+        "ctr_pct": 4.42,
+        "position": 16.78,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+        "clicks": 34,
+        "impressions": 420,
+        "ctr_pct": 8.1,
+        "position": 6.68,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+        "clicks": 28,
+        "impressions": 418,
+        "ctr_pct": 6.7,
+        "position": 5.89,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+        "clicks": 12,
+        "impressions": 265,
+        "ctr_pct": 4.53,
+        "position": 8.08,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+        "clicks": 11,
+        "impressions": 494,
+        "ctr_pct": 2.23,
+        "position": 8.97,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+        "clicks": 10,
+        "impressions": 429,
+        "ctr_pct": 2.33,
+        "position": 6.3,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/",
+        "clicks": 9,
+        "impressions": 739,
+        "ctr_pct": 1.22,
+        "position": 10.16,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/",
+        "clicks": 9,
+        "impressions": 225,
+        "ctr_pct": 4.0,
+        "position": 6.15,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/category/red-packets/",
+        "clicks": 8,
+        "impressions": 524,
+        "ctr_pct": 1.53,
+        "position": 21.0,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/",
+        "clicks": 8,
+        "impressions": 267,
+        "ctr_pct": 3.0,
+        "position": 14.13,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+        "clicks": 6,
+        "impressions": 976,
+        "ctr_pct": 0.61,
+        "position": 13.74,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/product/foil-stickers/",
+        "clicks": 6,
+        "impressions": 69,
+        "ctr_pct": 8.7,
+        "position": 10.49,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/product/die-cut-stickers/",
+        "clicks": 6,
+        "impressions": 48,
+        "ctr_pct": 12.5,
+        "position": 6.02,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/calendar-sizes-print-reference/",
+        "clicks": 5,
+        "impressions": 410,
+        "ctr_pct": 1.22,
+        "position": 6.64,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+        "clicks": 5,
+        "impressions": 203,
+        "ctr_pct": 2.46,
+        "position": 14.91,
+        "locale": "zh-hk"
+      }
+    ],
+    "zh-hk_high_imp_zero_click_near_page1": [
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/poster-size-guide/",
+        "clicks": 0,
+        "impressions": 284,
+        "ctr_pct": 0.0,
+        "position": 7.58,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/design-file-specs/",
+        "clicks": 0,
+        "impressions": 245,
+        "ctr_pct": 0.0,
+        "position": 7.67,
+        "locale": "zh-hk"
+      },
+      {
+        "page": "https://zprintpro.com/zh-hk/blog/2027-monthly-calendar-printing-timetable/",
+        "clicks": 0,
+        "impressions": 134,
+        "ctr_pct": 0.0,
+        "position": 11.15,
+        "locale": "zh-hk"
+      }
+    ],
+    "en": [
+      {
+        "page": "https://zprintpro.com/en/",
+        "clicks": 10,
+        "impressions": 310,
+        "ctr_pct": 3.23,
+        "position": 8.24,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/comiket-c109/",
+        "clicks": 8,
+        "impressions": 281,
+        "ctr_pct": 2.85,
+        "position": 6.52,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/nengajo-2027/",
+        "clicks": 6,
+        "impressions": 145,
+        "ctr_pct": 4.14,
+        "position": 8.74,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+        "clicks": 5,
+        "impressions": 955,
+        "ctr_pct": 0.52,
+        "position": 18.37,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/a2-posters/",
+        "clicks": 3,
+        "impressions": 704,
+        "ctr_pct": 0.43,
+        "position": 37.03,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/doujinshi-printing/",
+        "clicks": 3,
+        "impressions": 234,
+        "ctr_pct": 1.28,
+        "position": 13.66,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/comiket-printing-prep-guide/",
+        "clicks": 3,
+        "impressions": 195,
+        "ctr_pct": 1.54,
+        "position": 9.19,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/poster-printing-price-guide/",
+        "clicks": 3,
+        "impressions": 96,
+        "ctr_pct": 3.12,
+        "position": 7.46,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/a1-posters/",
+        "clicks": 2,
+        "impressions": 107,
+        "ctr_pct": 1.87,
+        "position": 18.73,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/services/rush-printing-delivery/",
+        "clicks": 2,
+        "impressions": 71,
+        "ctr_pct": 2.82,
+        "position": 12.87,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/category/red-packets/",
+        "clicks": 2,
+        "impressions": 27,
+        "ctr_pct": 7.41,
+        "position": 18.3,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/perfect-bound-books/",
+        "clicks": 1,
+        "impressions": 144,
+        "ctr_pct": 0.69,
+        "position": 21.47,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/exercise-books/",
+        "clicks": 1,
+        "impressions": 129,
+        "ctr_pct": 0.78,
+        "position": 26.91,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/category/japan-doujin/",
+        "clicks": 1,
+        "impressions": 105,
+        "ctr_pct": 0.95,
+        "position": 22.3,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/a5-flyers/",
+        "clicks": 1,
+        "impressions": 68,
+        "ctr_pct": 1.47,
+        "position": 18.71,
+        "locale": "en"
+      }
+    ],
+    "en_high_imp_zero_click_near_page1": [
+      {
+        "page": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+        "clicks": 0,
+        "impressions": 418,
+        "ctr_pct": 0.0,
+        "position": 12.38,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+        "clicks": 0,
+        "impressions": 281,
+        "ctr_pct": 0.0,
+        "position": 16.61,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+        "clicks": 0,
+        "impressions": 229,
+        "ctr_pct": 0.0,
+        "position": 18.32,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+        "clicks": 0,
+        "impressions": 225,
+        "ctr_pct": 0.0,
+        "position": 14.36,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/payment-methods/",
+        "clicks": 0,
+        "impressions": 181,
+        "ctr_pct": 0.0,
+        "position": 7.81,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/paper-bag-printing-guide/",
+        "clicks": 0,
+        "impressions": 111,
+        "ctr_pct": 0.0,
+        "position": 13.7,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/blog/book-buying-guide/",
+        "clicks": 0,
+        "impressions": 106,
+        "ctr_pct": 0.0,
+        "position": 16.16,
+        "locale": "en"
+      },
+      {
+        "page": "https://zprintpro.com/en/product/large-envelopes/",
+        "clicks": 0,
+        "impressions": 103,
+        "ctr_pct": 0.0,
+        "position": 16.93,
+        "locale": "en"
+      }
+    ],
+    "ja": [
+      {
+        "page": "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+        "clicks": 7,
+        "impressions": 237,
+        "ctr_pct": 2.95,
+        "position": 15.78,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/category/red-packets/",
+        "clicks": 5,
+        "impressions": 36,
+        "ctr_pct": 13.89,
+        "position": 11.47,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/comiket-c109/",
+        "clicks": 4,
+        "impressions": 72,
+        "ctr_pct": 5.56,
+        "position": 8.62,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "clicks": 3,
+        "impressions": 458,
+        "ctr_pct": 0.66,
+        "position": 18.88,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/doujinshi-printing/",
+        "clicks": 3,
+        "impressions": 148,
+        "ctr_pct": 2.03,
+        "position": 14.35,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/foil-stickers/",
+        "clicks": 3,
+        "impressions": 50,
+        "ctr_pct": 6.0,
+        "position": 13.6,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/blog/calendar-sizes-print-reference/",
+        "clicks": 2,
+        "impressions": 503,
+        "ctr_pct": 0.4,
+        "position": 12.68,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/desk-calendars/",
+        "clicks": 2,
+        "impressions": 95,
+        "ctr_pct": 2.11,
+        "position": 13.44,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/magnetic-closure-gift-box/",
+        "clicks": 2,
+        "impressions": 37,
+        "ctr_pct": 5.41,
+        "position": 7.57,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/kraft-paper-bags/",
+        "clicks": 2,
+        "impressions": 32,
+        "ctr_pct": 6.25,
+        "position": 7.47,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/a1-posters/",
+        "clicks": 2,
+        "impressions": 20,
+        "ctr_pct": 10.0,
+        "position": 22.85,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/category/place-cards/",
+        "clicks": 2,
+        "impressions": 10,
+        "ctr_pct": 20.0,
+        "position": 11.2,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/guide/flyer-sizes-compared/",
+        "clicks": 1,
+        "impressions": 172,
+        "ctr_pct": 0.58,
+        "position": 29.4,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/cosmetic-boxes/",
+        "clicks": 1,
+        "impressions": 99,
+        "ctr_pct": 1.01,
+        "position": 15.62,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/a2-posters/",
+        "clicks": 1,
+        "impressions": 98,
+        "ctr_pct": 1.02,
+        "position": 28.83,
+        "locale": "ja"
+      }
+    ],
+    "ja_high_imp_zero_click_near_page1": [
+      {
+        "page": "https://zprintpro.com/ja/product/waterproof-stickers/",
+        "clicks": 0,
+        "impressions": 178,
+        "ctr_pct": 0.0,
+        "position": 19.67,
+        "locale": "ja"
+      },
+      {
+        "page": "https://zprintpro.com/ja/product/laminated-menus/",
+        "clicks": 0,
+        "impressions": 114,
+        "ctr_pct": 0.0,
+        "position": 17.71,
+        "locale": "ja"
+      }
+    ]
+  }
+}

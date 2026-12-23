@@ -1,0 +1,253 @@
+{
+  "note": "Apples-to-apples fixed cohorts from frozen 2026-12-13 handover CSVs. 12-13 columns come directly from the frozen CSV (NOT the later-overwritten docs/assets/2026-12-13/gsc-query-page-28d.csv raw file).",
+  "windows": {
+    "2026-12-13_frozen_delivery": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 126,
+        "no_row": 0,
+        "T1_le10": 24,
+        "T2_11_20": 15,
+        "T3_21_50": 75,
+        "T4_gt50": 12,
+        "clicks": 13,
+        "impressions": 10456,
+        "ctr_pct": 0.1243,
+        "impression_weighted_position": 33.5039,
+        "non_brand_T1_le10": 24,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_impressions": 0
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 213,
+        "no_row": 0,
+        "T1_le10": 9,
+        "T2_11_20": 37,
+        "T3_21_50": 88,
+        "T4_gt50": 79,
+        "clicks": 1,
+        "impressions": 3176,
+        "ctr_pct": 0.0315,
+        "impression_weighted_position": 39.9272,
+        "non_brand_T1_le10": 9,
+        "mm_pattern_fixed_queries": 43,
+        "mm_pattern_impressions": 572
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 1,
+        "T2_11_20": 3,
+        "T3_21_50": 6,
+        "T4_gt50": 2,
+        "clicks": 0,
+        "impressions": 337,
+        "ctr_pct": 0.0,
+        "impression_weighted_position": 39.4594,
+        "non_brand_T1_le10": 1,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_impressions": 0
+      }
+    },
+    "2026-12-20_bundle": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 125,
+        "no_row": 1,
+        "T1_le10": 20,
+        "T2_11_20": 17,
+        "T3_21_50": 76,
+        "T4_gt50": 12,
+        "clicks": 19,
+        "impressions": 11689,
+        "ctr_pct": 0.1625,
+        "impression_weighted_position": 34.5963,
+        "non_brand_observed": 125,
+        "non_brand_T1_le10": 20,
+        "non_brand_clicks": 19,
+        "non_brand_impressions": 11689,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 200,
+        "no_row": 13,
+        "T1_le10": 10,
+        "T2_11_20": 39,
+        "T3_21_50": 78,
+        "T4_gt50": 73,
+        "clicks": 2,
+        "impressions": 2958,
+        "ctr_pct": 0.0676,
+        "impression_weighted_position": 36.7087,
+        "non_brand_observed": 200,
+        "non_brand_T1_le10": 10,
+        "non_brand_clicks": 2,
+        "non_brand_impressions": 2958,
+        "mm_pattern_fixed_queries": 43,
+        "mm_pattern_observed_rows": 42,
+        "mm_pattern_observed_impressions": 413,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 3,
+        "T2_11_20": 2,
+        "T3_21_50": 4,
+        "T4_gt50": 3,
+        "clicks": 0,
+        "impressions": 385,
+        "ctr_pct": 0.0,
+        "impression_weighted_position": 41.9805,
+        "non_brand_observed": 12,
+        "non_brand_T1_le10": 3,
+        "non_brand_clicks": 0,
+        "non_brand_impressions": 385,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      }
+    },
+    "2026-12-23_bundle_data_end_2026-12-21": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 125,
+        "no_row": 1,
+        "T1_le10": 21,
+        "T2_11_20": 19,
+        "T3_21_50": 68,
+        "T4_gt50": 17,
+        "clicks": 16,
+        "impressions": 12124,
+        "ctr_pct": 0.132,
+        "impression_weighted_position": 35.3801,
+        "non_brand_observed": 125,
+        "non_brand_T1_le10": 21,
+        "non_brand_clicks": 16,
+        "non_brand_impressions": 12124,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 104,
+        "no_row": 109,
+        "T1_le10": 11,
+        "T2_11_20": 33,
+        "T3_21_50": 50,
+        "T4_gt50": 10,
+        "clicks": 2,
+        "impressions": 2069,
+        "ctr_pct": 0.0967,
+        "impression_weighted_position": 25.9209,
+        "non_brand_observed": 104,
+        "non_brand_T1_le10": 11,
+        "non_brand_clicks": 2,
+        "non_brand_impressions": 2069,
+        "mm_pattern_fixed_queries": 43,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 3,
+        "T2_11_20": 1,
+        "T3_21_50": 4,
+        "T4_gt50": 4,
+        "clicks": 0,
+        "impressions": 398,
+        "ctr_pct": 0.0,
+        "impression_weighted_position": 44.0999,
+        "non_brand_observed": 12,
+        "non_brand_T1_le10": 3,
+        "non_brand_clicks": 0,
+        "non_brand_impressions": 398,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      }
+    }
+  },
+  "mm_pattern_en_query_page_totals": {
+    "12-13_current_overwritten_raw": {
+      "en_total_rows": 1115,
+      "en_total_imps": 5018,
+      "mm_rows": 105,
+      "mm_imps": 707
+    },
+    "12-20": {
+      "en_total_rows": 1157,
+      "en_total_imps": 5136,
+      "mm_rows": 99,
+      "mm_imps": 518
+    },
+    "12-22": {
+      "en_total_rows": 949,
+      "en_total_imps": 4098,
+      "mm_rows": 0,
+      "mm_imps": 0
+    },
+    "12-23": {
+      "en_total_rows": 941,
+      "en_total_imps": 4136,
+      "mm_rows": 0,
+      "mm_imps": 0
+    }
+  },
+  "en_dynamic_t1_1220_decomposition": {
+    "dynamic_1220_t1_total": 15,
+    "members_in_fixed_213_with_t1_in_fixed_1220": 8,
+    "members_outside_fixed_213": 7,
+    "outside_queries": [
+      {
+        "query": "c109 doujinshi convention official website",
+        "impressions": 18,
+        "query_weighted_position": 5.33
+      },
+      {
+        "query": "best paper for calendar printing",
+        "impressions": 17,
+        "query_weighted_position": 2.41
+      },
+      {
+        "query": "what are the latest custom calendar makers in 2027 and how do they compare?",
+        "impressions": 11,
+        "query_weighted_position": 3.55
+      },
+      {
+        "query": "c109 doujinshi",
+        "impressions": 8,
+        "query_weighted_position": 6.88
+      },
+      {
+        "query": "how do i choose the right size for a wall calendar?",
+        "impressions": 8,
+        "query_weighted_position": 7.5
+      },
+      {
+        "query": "comiket c109",
+        "impressions": 6,
+        "query_weighted_position": 9.83
+      },
+      {
+        "query": "is pvc sticker waterproof",
+        "impressions": 5,
+        "query_weighted_position": 8.8
+      }
+    ]
+  }
+}

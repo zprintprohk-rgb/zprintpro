@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-12-23",
+  "purpose": "Immutable fixed keyword cohort baseline from the 2026-12-13 handover deliverables (126 zh-hk / 213 en / 12 ja protective). Used by scripts/money-keyword-page-map.py fixed_set_summary so T1/T2/T3/T4 comparisons do not drift with dynamic min_imps filtering.",
+  "source_files": "重要文件/2026-12-13",
+  "files": {
+    "zh-hk-money-keyword-page-map.csv": {
+      "sha256": "54b05a4fa8779825a328c05b0d18dfbe4321fba31391c12078099e9e455f5035",
+      "bytes": 73068
+    },
+    "en-money-keyword-page-map.csv": {
+      "sha256": "390b376b27844f72cb164a81b586ade885f67aab3a0c9b75b57a6c1e5fc2a96e",
+      "bytes": 85798
+    },
+    "ja-protective-keyword-page-map.csv": {
+      "sha256": "402cedbd2181dfa45d7b4c85bd0df6cba664a184f7a38d8f9fe306a9a2c95cba",
+      "bytes": 5094
+    }
+  }
+}

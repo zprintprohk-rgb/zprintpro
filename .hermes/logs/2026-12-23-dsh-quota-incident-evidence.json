@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-12-23T11:43:43.514Z",
+  "conclusion": "DSH schedules delivered on time; DeepSeek official provider (deepseek-official/deepseek-flash) returned HTTP 402 Insufficient Balance (code QUOTA). Zero tool calls on 12-21/12-22 lane runs; 12-23 daily crashed at step 37 after GSC bundle fetch leaving orphan lane.lock.",
+  "agent_context_budget_finding": "Workspace instruction budget 65536 bytes truncates 228708-byte AGENTS.md to ~65142 bytes: tail rules (§0.37/§0.38 etc.) never reach DSH default context. Rules must live in lane-results-bus-contract.md or machine gates.",
+  "incidents": [
+    {
+      "lane": "ZP-cron-watchdog",
+      "day": "2026-12-21",
+      "request_id": "985a52df-a940-4d29-9eb0-2c84dbb8a092",
+      "error_time_local": "2026-12-21 18:07:00",
+      "turn": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "code": "QUOTA",
+      "status": 402,
+      "session_id": "session-b335c96d-aaed-41d5-b2dd-564e306a5582",
+      "tool_calls_same_day": 0,
+      "max_step_same_day": null
+    },
+    {
+      "lane": "ZP-daily-content",
+      "day": "2026-12-21",
+      "request_id": "f07b803e-b18c-4961-9ea7-e7732c0568ff",
+      "error_time_local": "2026-12-21 18:17:00",
+      "turn": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "code": "QUOTA",
+      "status": 402,
+      "session_id": "session-9958f22c-cbce-437b-a184-0051c305bac3",
+      "tool_calls_same_day": 0,
+      "max_step_same_day": null
+    },
+    {
+      "lane": "ZP-k3-review",
+      "day": "2026-12-21",
+      "request_id": "4b5475a2-f985-4e28-b2e4-53ebf549c5eb",
+      "error_time_local": "2026-12-21 12:05:05",
+      "turn": 22,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "code": "QUOTA",
+      "status": 402,
+      "session_id": "session-74b32d9e-495e-4222-b862-2e3643bf528e",
+      "tool_calls_same_day": 0,
+      "max_step_same_day": null
+    },
+    {
+      "lane": "ZP-cron-watchdog",
+      "day": "2026-12-22",
+      "request_id": "055162ac-b8cf-49b9-881a-73f864da45ca",
+      "error_time_local": "2026-12-22 18:07:03",
+      "turn": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "code": "QUOTA",
+      "status": 402,
+      "session_id": "session-cb875cce-f945-434a-9598-0e2019532e42",
+      "tool_calls_same_day": 0,
+      "max_step_same_day": null
+    },
+    {
+      "lane": "ZP-daily-content",
+      "day": "2026-12-22",
+      "request_id": "e91565e0-1b92-4fc7-91b5-713eb9923d4d",
+      "error_time_local": "2026-12-22 18:17:00",
+      "turn": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "code": "QUOTA",
+      "status": 402,
+      "session_id": "session-d5219142-b425-40c1-b316-5791ce3c9771",
+      "tool_calls_same_day": 0,
+      "max_step_same_day": null
+    },
+    {
+      "lane": "ZP-daily-content",
+      "day": "2026-12-23",
+      "request_id": "74063ef6-f650-43f3-917d-4a30e7558405",
+      "error_time_local": "2026-12-23 18:19:38",
+      "turn": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "code": "QUOTA",
+      "status": 402,
+      "session_id": "session-6b558412-d98c-4010-9b4c-fb8ca1101222",
+      "tool_calls_same_day": 47,
+      "max_step_same_day": 36
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "session-b335c96d-aaed-41d5-b2dd-564e306a5582",
+      "lane": "ZP-cron-watchdog",
+      "day": "2026-12-21",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "log_lines": 20,
+      "agents_md_truncation": {
+        "from_bytes": 228708,
+        "to_bytes": 65142
+      },
+      "quota_turn_ends": [
+        {
+          "turn": 1,
+          "epoch_ms": 1797847620741,
+          "local_time": "2026-12-21 18:07:00",
+          "day": "2026-12-21",
+          "message": "Insufficient Balance (request_id: 985a52df-a940-4d29-9eb0-2c84dbb8a092)",
+          "code": "QUOTA",
+          "status": 402
+        }
+      ]
+    },
+    {
+      "session_id": "session-9958f22c-cbce-437b-a184-0051c305bac3",
+      "lane": "ZP-daily-content",
+      "day": "2026-12-21",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "log_lines": 20,
+      "agents_md_truncation": {
+        "from_bytes": 228708,
+        "to_bytes": 65142
+      },
+      "quota_turn_ends": [
+        {
+          "turn": 1,
+          "epoch_ms": 1797848220699,
+          "local_time": "2026-12-21 18:17:00",
+          "day": "2026-12-21",
+          "message": "Insufficient Balance (request_id: f07b803e-b18c-4961-9ea7-e7732c0568ff)",
+          "code": "QUOTA",
+          "status": 402
+        }
+      ]
+    },
+    {
+      "session_id": "session-74b32d9e-495e-4222-b862-2e3643bf528e",
+      "lane": "ZP-k3-review",
+      "day": "2026-12-21",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "log_lines": 3397,
+      "agents_md_truncation": {
+        "from_bytes": 226068,
+        "to_bytes": 65142
+      },
+      "quota_turn_ends": [
+        {
+          "turn": 3,
+          "epoch_ms": 1796184302335,
+          "local_time": "2026-12-02 12:05:02",
+          "day": "2026-12-02",
+          "message": "Insufficient Balance (request_id: 1e6bb540-b3a5-42b7-9f4a-e0aebb7060d7)",
+          "code": "QUOTA",
+          "status": 402
+        },
+        {
+          "turn": 4,
+          "epoch_ms": 1796322505895,
+          "local_time": "2026-12-04 02:28:25",
+          "day": "2026-12-04",
+          "message": "Insufficient Balance (request_id: 6cf611d9-cc4d-4015-b401-43a558fba95c)",
+          "code": "QUOTA",
+          "status": 402
+        },
+        {
+          "turn": 22,
+          "epoch_ms": 1797825905173,
+          "local_time": "2026-12-21 12:05:05",
+          "day": "2026-12-21",
+          "message": "Insufficient Balance (request_id: 4b5475a2-f985-4e28-b2e4-53ebf549c5eb)",
+          "code": "QUOTA",
+          "status": 402
+        }
+      ]
+    },
+    {
+      "session_id": "session-cb875cce-f945-434a-9598-0e2019532e42",
+      "lane": "ZP-cron-watchdog",
+      "day": "2026-12-22",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "log_lines": 21,
+      "agents_md_truncation": {
+        "from_bytes": 228708,
+        "to_bytes": 65142
+      },
+      "quota_turn_ends": [
+        {
+          "turn": 1,
+          "epoch_ms": 1797934023192,
+          "local_time": "2026-12-22 18:07:03",
+          "day": "2026-12-22",
+          "message": "Insufficient Balance (request_id: 055162ac-b8cf-49b9-881a-73f864da45ca)",
+          "code": "QUOTA",
+          "status": 402
+        }
+      ]
+    },
+    {
+      "session_id": "session-d5219142-b425-40c1-b316-5791ce3c9771",
+      "lane": "ZP-daily-content",
+      "day": "2026-12-22",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "log_lines": 21,
+      "agents_md_truncation": {
+        "from_bytes": 228708,
+        "to_bytes": 65142
+      },
+      "quota_turn_ends": [
+        {
+          "turn": 1,
+          "epoch_ms": 1797934620733,
+          "local_time": "2026-12-22 18:17:00",
+          "day": "2026-12-22",
+          "message": "Insufficient Balance (request_id: e91565e0-1b92-4fc7-91b5-713eb9923d4d)",
+          "code": "QUOTA",
+          "status": 402
+        }
+      ]
+    },
+    {
+      "session_id": "session-6b558412-d98c-4010-9b4c-fb8ca1101222",
+      "lane": "ZP-daily-content",
+      "day": "2026-12-23",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "log_lines": 326,
+      "agents_md_truncation": {
+        "from_bytes": 228708,
+        "to_bytes": 65142
+      },
+      "quota_turn_ends": [
+        {
+          "turn": 1,
+          "epoch_ms": 1798021178623,
+          "local_time": "2026-12-23 18:19:38",
+          "day": "2026-12-23",
+          "message": "Insufficient Balance (request_id: 74063ef6-f650-43f3-917d-4a30e7558405)",
+          "code": "QUOTA",
+          "status": 402
+        }
+      ]
+    }
+  ]
+}

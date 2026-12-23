@@ -1,6 +1,8 @@
 # ZP-daily-content｜每日增长总控（GSC＋交易页）2026-11-20 精简版
 
-调度：每天 21:17，Asia/Shanghai（2026-11-23 对齐现行排程，原草稿 18:17 作废）。执行位置：DeepSeek Harness 模型入口，不调用 Windows 旧 wrapper。
+调度：每天 **18:17** Asia/Shanghai（以 DSH schedule store 与 `.hermes/cron-lanes.json` 实读为准；旧 21:17 文案作废）。执行位置：DeepSeek Harness（DSH 内联 prompt 为真入口），Windows `\ZP-*` 自 12-09 Disabled（防双跑设计，不得 Enable）。
+
+> 2026-12-23 起强制先读并执行 `.hermes/cron-prompts/lane-results-bus-contract.md` **〇.五节**（402 QUOTA 熔断、recover/checkpoint、固定词集 fixed_set_summary KPI、幂等跳过 ALREADY_VERIFIED_LIVE、GSC-only KPI）。
 唯一角色：先更新搜索证据，再完成最多一个已批准的交易页小批；不是 Blog 生产者，也不是自我验收者。
 
 ## 0. 开工必读与停止条件
@@ -24,7 +26,7 @@
 
 ## 2. 每轮最多一个交易页 bounded task
 
-只从协同板／队列选择 `status=READY`、`owner_lane=ZP-daily-content`、`approval_gate_satisfied=true` 且 write_scope 完整的一项。优先级如下，但不能越权把候选变成 READY：
+主选：从协同板／队列选择 `status=READY`、`owner_lane=ZP-daily-content`、`approval_gate_satisfied=true` 且 write_scope 完整的一项。补充源：还须消费最新 `ZP-k3-review` 报告的 T1/T2 bounded 卡与 `docs/assets/2026-12-23/next-stage-task-cards.json`（非 PROPOSED 冻结项且已过 gate 者），并按契约 〇.五节做线上 `ALREADY_VERIFIED_LIVE` 幂等核验与 checkpoint 断点继承。优先级如下，但不能越权把候选变成 READY：
 
 1. P0 商业真值与报价路径：A2 海报、即日传单、贴纸类目／small-batch en+ja、可移贴纸、catalog 的 MOQ、价格、交期、打样、免邮、退款、认证和 WhatsApp 口径冲突。
 2. P1 首页零点击与小单承接：食品包裝印刷、海報印刷一張／即日、a1／a2 印刷即日、透明／可移貼紙、small batch sticker printing、ステッカー 小ロット。
