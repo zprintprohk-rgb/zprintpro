@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-24T10:41:25+08:00",
+  "source_csv": "docs\\assets\\2026-12-24\\gsc-query-page-28d.csv",
+  "source_sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
+  "window": "2026-11-26..2026-12-23",
+  "actual_data_end": "2026-12-23",
+  "method": "Independent csv.DictReader recomputation; position=sum(position×impressions)/sum(impressions).",
+  "joined_dimension_subset": {
+    "rows": 3065,
+    "queries": 2298,
+    "pages": 364,
+    "clicks": 84,
+    "impressions": 23377,
+    "ctr_pct": 0.3593,
+    "impression_weighted_position": 31.8195
+  },
+  "locales": {
+    "zh-hk": {
+      "rows": 1551,
+      "queries": 969,
+      "pages": 170,
+      "clicks": 65,
+      "impressions": 16074,
+      "ctr_pct": 0.4044,
+      "impression_weighted_position": 32.6084
+    },
+    "en": {
+      "rows": 984,
+      "queries": 884,
+      "pages": 111,
+      "clicks": 13,
+      "impressions": 4228,
+      "ctr_pct": 0.3075,
+      "impression_weighted_position": 25.9505
+    },
+    "ja": {
+      "rows": 529,
+      "queries": 501,
+      "pages": 82,
+      "clicks": 6,
+      "impressions": 3074,
+      "ctr_pct": 0.1952,
+      "impression_weighted_position": 35.7762
+    }
+  },
+  "fixed_set_summary": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 125,
+      "no_row": 1,
+      "T1_le10": 20,
+      "T2_11_20": 20,
+      "T3_21_50": 66,
+      "T4_gt50": 19,
+      "clicks": 15,
+      "impressions": 12208,
+      "ctr_pct": 0.1229,
+      "impression_weighted_position": 35.5462
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 106,
+      "no_row": 107,
+      "T1_le10": 11,
+      "T2_11_20": 33,
+      "T3_21_50": 53,
+      "T4_gt50": 9,
+      "clicks": 3,
+      "impressions": 2057,
+      "ctr_pct": 0.1458,
+      "impression_weighted_position": 26.0266
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 3,
+      "T2_11_20": 1,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 401,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 44.3679
+    }
+  },
+  "fixed_set_delta_vs_previous": {
+    "zh-hk": {
+      "T1_le10": -1,
+      "T2_11_20": 1,
+      "clicks": -1,
+      "impressions": 84,
+      "ctr_pct": -0.0091,
+      "impression_weighted_position": 0.1661
+    },
+    "en": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "clicks": 1,
+      "impressions": -12,
+      "ctr_pct": 0.0491,
+      "impression_weighted_position": 0.1057
+    },
+    "ja": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "clicks": 0,
+      "impressions": 3,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 0.268
+    }
+  },
+  "validation": "PASS: all raw-locale and fixed-set fields match query-page-analysis-summary.json; 126/213/12 unique queries preserved.",
+  "limitations": [
+    "28-day rolling query×page subset, not 2026-12-23 single day or property total",
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "GSC visibility is not inquiry/order/revenue",
+    "en is a locale, not a country filter"
+  ]
+}

@@ -91,9 +91,17 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 - **线上探针 UA**：HTTP 请求统一带 `Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)`——默认 Python-urllib UA 会拿到 HTTP 200 的 Cloudflare `Just a moment...` 假页。判断字符串命中须区分主内容 vs 页脚/related 卡片等共享区；FAQ schema↔可见文字须逐条比对。`git commit` 走精确 pathspec 与仓库门童，push 只走 `node scripts/safe-push.mjs`（遵守攒批与远端防撞窗），绝不 `--no-verify` 或 raw `git push`。
 
 ### 6. GEO 官方第一方基线（W-GEO-GSC）与 P2-5 指纹轮换
-- 依据 Google 官方 AI features 文档（2026-12-02 更新）：① SEO 在 Google Search 仍适用（AEO/GEO 不是另一套作弊捷径）；② 页面须被索引且 snippet eligible，且网站在 Search Console 中被纳入 **Search generative AI features**；③ Google **忽略 `llms.txt`**，不要求 chunking，不要求塞满 FAQ schema，不建 fan-out 长尾变体页（防 scaled content abuse）；④ 官方度量通道是 **GSC 的 Generative AI performance report 与 Insights report**（query groups、query groups 的 impression share、持续获得点击的页面）。
-- 每周五 weekly 查找 `GSC数据/` 下 K3 导出的官方生成式 AI 报告（文件名含 `Generative` / `Generative AI` / `AI performance` / `gsc-ai` / `Insights`，且为近期新增文件）：找到则记录文件名、sha256、窗口、query groups / impression share / 点击页面数作为 GEO 官方基线与环比；找不到则诚实写 `NO_COMPARABLE_BASELINE（等 K3 从 GSC UI 导出官方 Generative AI performance 报告）`，**每轮最多一行提醒**，不用普通 SERP / WebSearch 冒充 AI 引用，也不反复撞 Perplexity/Copilot/AIO 登录墙。若环境中布尔存在 `PERPLEXITY_API_KEY`（绝不打印 key），可选跑 `python scripts/geo-perplexity-probe.py --apply` 作第 4 方补充，无 key 不阻塞。
+- 依据 Google 官方 AI features 文档（2026-12-10 更新）与 GSC Generative AI performance report 官方说明：① SEO 在 Google Search 仍适用，重视独特、非商品化内容；② 不需要 `llms.txt`、特殊 AI schema、机械 chunking 或为 fan-out 变体批量造页；③ 官方报告提供 **clicks / impressions / CTR**，维度为 **Pages / Countries / Dates / Devices**，可导出。该报告与传统 `query×page` 位次表是不同数据集，**不得相加、互替或冒充逐词排名**。
+- 每周五 weekly 查找 `GSC数据/` 下 K3 导出的官方生成式 AI 报告（文件名含 `Generative` / `Generative AI` / `AI performance` / `gsc-ai` / `Insights`，且为近期新增文件）：找到则记录文件名、sha256、窗口、点击／曝光／CTR、Pages／Countries／Dates／Devices 维度与导出范围作为 GEO 官方基线与环比；Insights 的 query groups / impression share 可另列，不能与逐词排名混算。找不到则诚实写 `NO_COMPARABLE_BASELINE（等 K3 从 GSC UI 导出官方 Generative AI performance 报告）`，**每轮最多一行提醒**，不用普通 SERP / WebSearch 冒充 AI 引用，也不反复撞 Perplexity/Copilot/AIO 登录墙。若环境中布尔存在 `PERPLEXITY_API_KEY`（绝不打印 key），可选跑 `python scripts/geo-perplexity-probe.py --apply` 作第 4 方补充，无 key 不阻塞。
 - P2-5 指纹轮换：每周五先跑 dry-run `node scripts/rotate-copy-fingerprint.mjs`（不加 `--apply`）查看输出是否需要轮换；需要则写进报告交 daily/host 在写窗口执行 `--apply`，weekly 自身不改 src。
+
+### 7. 优先级队列消费与递归学习门（2026-12-24 起；五车道共用）
+- 每轮消费当日最新 `docs/assets/<YYYY-MM-DD>/priority-action-queue.json` 前，先核对其 `source_window / actual_data_end` 与原始 CSV SHA-256；同日缺失时可运行 `python scripts/build-priority-action-queue.py --date <YYYY-MM-DD> --previous <上一数据日>` 生成，禁止拿旧窗口冒充新证据。
+- 每个词必须同时读取跨页 `cross_page_position` 与目标页自身 `main_page_position`，并保留 `observed_main_page` 与 `target_url` 的区别。`authority=ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`：**队列分类、READY 或报告建议均不等于改页面授权**。
+- 冻结期只读；每轮每页最多一个变量。报告必须回写 `query / target_url / action / evidence / eligible_after / next_retest`；缺 `eligible_after` 或未过 D7／K3 门，只能 `HOLD / OBSERVE / SCHEDULED`。
+- `NO_ROW` 不等于零需求；曝光 `<10` 只能 `OBSERVE`，即使 pos≤10 也不得 SCALE。深位大词进入 DEPTH，不能用一次 title 修改替代整页竞争力工程。
+- Blog 按「首页桥接／全簇深位／信息意图」三分型处理；不删 Blog、不把 Blog canonical 到 PDP。食品包装已有链接数量不得再当缺口，优先判断采购／比价桥是否真正帮助询价。
+- 索引发现与排名分开：IndexNow 仅是已支持搜索引擎的 URL 变更通知，不保证抓取、索引或排名；Google 排名证据只认同窗 GSC。技术上线、GSC 复测、GEO 报告和业务询盘分别验收，任何 CTA／支付页访问不得写成询盘或订单。
 
 ---
 

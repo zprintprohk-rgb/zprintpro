@@ -1,0 +1,337 @@
+# ZprintPro 三语带钱词复盘与递归 SEO／AEO／GEO 首页飞轮增强战略（2026-12-24）
+
+> **角色**：ZprintPro 首席 SEO／AEO／GEO 数据战略分析师 × 产品经理 × 项目负责人。
+> **承接文件**：12-13 三语带钱词主报告与 zh-hk 126／en 213／ja 12 冻结词表、en 16 品类摘要；12-20 与 12-23 首页飞轮战略；12-24 AutoClaw／DSH 执行审计。
+> **唯一经营主链路**：`搜索／AI 推荐 → 落地页 → 规格与预期管理 → WhatsApp／邮件／报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款`。
+> **数据来源（强制行）**：GSC Search Analytics API `dimensions=query,page`，`docs/assets/2026-12-24/gsc-query-page-28d.csv`；DSH `lane-runs.jsonl`／`lane-status.json`／`dsh-run-*.json` 与会话证据；AutoClaw2 近三日执行审计；本报告列出的 Google 官方文档与竞品公开页面。
+> **校准时间**：2026-12-24 10:36（Asia/Shanghai）。GSC 抓取于 09:44，28 天请求窗为 **2026-11-26…2026-12-23**，实际数据截止 **2026-12-23**。
+> **边界**：本轮 `src/` 改动为 **0**；仍在批次 A／B 的 D7 冻结期，不提前修改 title／meta／H1／结构变量，不改 W1 支付正文、W2 未拍价格、301、贺卡资产或调度时间。报告建议不等于执行授权。
+
+---
+
+## 一、总裁决：下一阶段不是“多发内容”，而是“保护首页资产、推进近首页词、修复采购承接”
+
+1. **真实流量盘仍小，不能把曝光当订单。** 当前 query×page 联合子集只有 **84 点击／23,377 曝光／CTR 0.3593%／加权位次 31.8195**。 zh-hk 贡献 65 点击，en 13，ja 6；这些数字不含完整 property 匿名查询，也不是全站总盘。
+2. **固定词集首页数为 zh-hk 20／126、en 11／213、ja 3／12。** 相比上一包，zh 21→20、en 11→11、ja 3→3。 zh 唯一变动是 `海報印刷即日` 跨页 9.63→11.51，但 same-day-flyers PDP 自身 9.25→9.21，仍在首页且微升，裁决 **HOLD**，不是目标页掉首页。
+3. **en 的 26.0266 加权位次存在明显分母效应。** 固定 213 词中 **107 词 NO_ROW**，可见词只有 106；不能把它解释为整组排名大涨。NO_ROW 不等于零需求，也不进入 T1。
+4. **最近的首页增量在 G2，不在泛行业大词。** zh 的食品包裝、可移／戶外／防水貼紙，en 的 doujinshi、adhesive posters、China catalog、纸袋规格问答，是现实优先项；月曆、海報、書刊、ja 教材仍是深位整页工程。
+5. **Blog 不是敌人。** 食品包装 Blog 自身 7.82、证书 Blog 9.62、rush Blog 10.61，说明答案页已有搜索资产。正确动作是保留答案意图并建立规格报价桥；不删 Blog、不把 Blog canonical 到 PDP。
+6. **en 的有效搜索台阶已经清晰**：`small batch` → `doujinshi printing`／`adhesive posters` → `china catalog printing`／`catalog printing china` → 规格问答 → bulk／wholesale。泛 `custom boxes`、`poster printing` 等短期不作为首页承诺目标。
+7. **执行层主要瓶颈已从 DeepSeek 402 转为“新模型自然轮是否形成完整证据链”。** K3.2 Flash 于 12-23 21:20 后生效，晚于当日最后定时轮；隔离冒烟测试通过只证明配置可调用。截至本报告证据截点，12-24 12:05 自然首跑尚未到点，状态必须写 **PENDING**。
+8. **飞轮必须增加“分析不等于授权”的机器闸。** 新增 351 项优先级队列：18 HOLD、23 BRIDGE、14 CTR、117 DEPTH、179 OBSERVE；每项带证据、目标页、可执行日期和复测日，但统一标记 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`。
+9. **GEO 回到官方第一方度量。** Google 仍以核心 SEO、索引与独特非商品化内容为地基；不需要 llms.txt、特殊 AI schema、机械 chunking 或为每个 query fan-out 变体造页。GSC Generative AI 报告与传统 query×page 排名表不能相加或互替。[Google AI features](kimi-cite://web?url=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fai-features "citation") [Google spam policies](kimi-cite://web?url=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fessentials%2Fspam-policies "citation")
+10. **30／60 天目标用可验证台阶表达**：先保护既有 T1，再增加固定词集 T1／T2、改善同词同页 CTR 与位次，最后把验证过的规格报价模块复制到同构品类。任何“保证首页”“已带来询盘订单”的说法都没有证据支持。
+
+![固定词集首页词数与可见性](../docs/assets/2026-12-24/01-fixed-cohort-t1-and-visibility.png)
+
+---
+
+## 二、执行复盘：AutoClaw、旧 DSH 与 K3.2 Flash 必须分开记账
+
+### 2.1 近三日执行事实
+
+| 执行层 | 已核实事实 | 结果与断点 | 本轮处置 |
+|---|---|---|---|
+| AutoClaw2 | 近三日 46 个 run：19 completed、17 merged、9 failed、1 stopped；近三日无启用中的定时任务 | 失败含 zai 402／403、DeepSeek 402、context exceeded；部分 P0／P1／P2 页面批次已真实交付并入远端 | 不重跑旧 `.zwork/k3_fix_apply*.py`；避免在超大旧上下文上继续叠加 |
+| DSH 12-22 | k3-review PARTIAL；daily 等仍有旧 DeepSeek 通道问题 | 不是 K3.2 自然轮 | 历史事实保留，不改写为成功 |
+| DSH 12-23 | k3-review PARTIAL；daily 在 47 次工具调用后 402 FAILED | 切换发生在 21:20 后，因此当天没有 K3.2 自然定时轮 | 只对当前轮真实额度错误熔断，历史 DeepSeek 402 不再让新模型自锁 |
+| K3.2 Flash 隔离测试 | 请求证据为 `provider=kimi-coding`、`model=k3d2-flash`、`reasoningEffort=low`，正常完成 | 只证明隔离调用链可行 | **不得冒充自然轮验收** |
+| K3.2 Flash 自然首跑 | 预定 12-24 12:05 k3-review，之后 18:07 watchdog、18:17 daily | 本报告 10:36 截点时未到 12:05 | 到点后核 request header、当日 bus、当日报告、lastDelivery 与锁释放五件证据 |
+
+### 2.2 自然轮验收标准
+
+只有以下五项同时成立，才可写“自然轮完整通过”：
+
+1. 新会话请求头确为 `kimi-coding／k3d2-flash／low`；
+2. `lane-runs.jsonl` 有当日真实 run 终态，且不是 AUTO-FILL；
+3. 当日 `<YYYY-MM-DD>-<lane>.md` 报告存在，含 VERDICT／CONSUMED／DELIVERED／NEXT；
+4. 调度记录 `lastDelivery` 与本轮对应；
+5. 收尾后 `.hermes/locks/lane.lock` 释放，技术交付与排名效果分开记录。
+
+---
+
+## 三、GSC 统一口径：总点击、CTR、平均排名与固定词集分开看
+
+### 3.1 数据边界
+
+- 原始文件 SHA-256：`99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769`。
+- 这是 **28 天滚动 query×page 联合维度可见子集**，不是 12-23 单日，也不是 property 总量；本包没有同窗 property 总盘，故不计算覆盖率。
+- CTR＝`sum(clicks) / sum(impressions)`；位次＝`sum(position × impressions) / sum(impressions)`，不是行平均。
+- 同一查询要同时报告 `query_weighted_position`（跨页）与 `main_position`（某承接页自身行）；手工搜索只是单点快照，不替代 GSC。[GSC 指标说明](kimi-cite://web?url=https%3A%2F%2Fsupport.google.com%2Fwebmasters%2Fanswer%2F7042828%3Fhl%3Den "citation")
+
+### 3.2 三语联合子集
+
+| locale | 行／查询／页 | 点击 | 曝光 | CTR | 曝光加权位次 |
+|---|---|---:|---:|---:|---:|
+| zh-hk | 1,551／969／170 | 65 | 16,074 | 0.4044% | 32.6084 |
+| en | 984／884／111 | 13 | 4,228 | 0.3075% | 25.9505 |
+| ja | 529／501／82 | 6 | 3,074 | 0.1952% | 35.7762 |
+| **合计（含非三语路径余量）** | **3,065／2,298／364** | **84** | **23,377** | **0.3593%** | **31.8195** |
+
+### 3.3 固定词集：锁定分母后再比较
+
+| 固定词集 | T1≤10 | T2 11–20 | T3 21–50 | T4>50 | NO_ROW | 点击 | 曝光 | CTR | 加权位次 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zh-hk 126 | 20 | 20 | 66 | 19 | 1 | 15 | 12,208 | 0.1229% | 35.5462 |
+| en 213 | 11 | 33 | 53 | 9 | 107 | 3 | 2,057 | 0.1458% | 26.0266（分母受限） |
+| ja 12 | 3 | 1 | 4 | 4 | 0 | 0 | 401 | 0% | 44.3679 |
+
+固定 T1 四窗轨迹：zh-hk **24→20→21→20**；en **9→10→11→11**；ja **1→3→3→3**。相邻 28 天窗高度重叠，只作描述，不作单日改版因果。
+
+Slot audit 52 词：`BLOG_SWALLOWS 13／INTENDED_HOLDS 18／SPLIT 5／INTENDED_ABSENT 6／NO_DATA 10`。它是分流诊断，不是页面删除清单。
+
+---
+
+## 四、zh-hk：行业大词、带钱词与精确词页关系
+
+完整 126 词见 [fixed-zh126-keyword-page-map.csv](../docs/assets/2026-12-24/fixed-zh126-keyword-page-map.csv)。下表“位次”均为 28 天跨页曝光加权值；“主行”是该观测承接页自身行。
+
+| 关键词 | 曝光／点击 | 跨页位次 | 观测主承接与主行位次 | 裁决与下一动作 |
+|---|---:|---:|---|---|
+| 月曆印刷 | 726／0 | 33.46 | `/zh-hk/product/custom-calendars/` 22.37 | DEPTH；P2-2 等 D7，PDP／hub 主次不能凭规则脱离实测 |
+| 海報印刷 | 469／0 | 42.79 | `/zh-hk/product/a2-posters/` 34.72 | DEPTH；海报 hub 批次等 D7，不叠标题变量 |
+| 書刊印刷 | 329／1 | 50.92 | `/zh-hk/blog/book-buying-guide/` 41.88 | DEPTH；整簇权重与一手工艺证据，非 Blog 抢首页 |
+| 包裝盒訂製 | 419／0 | 33.66 | `/zh-hk/category/packaging/` 31.06 | DEPTH；规格、打样与采购清单整页建设 |
+| 紙袋印刷 | 377／0 | 34.58 | `/zh-hk/category/paper-bags/` 30.94 | DEPTH；hub 与 PDP 按材质／用途分工 |
+| 宣傳單張印刷 | 300／0 | 44.67 | `/zh-hk/category/flyers/` 36.52 | DEPTH；不以一次 title 修改替代整页竞争力 |
+| **食品包裝印刷** | **416／0** | **18.25** | PDP `/product/food-boxes/` **13.67**；Blog **7.82** | **BRIDGE 首选**；已有 3 条 Blog→PDP 链接，D7 后做采购／比价桥，不继续堆链接数 |
+| **可移貼紙** | **93／0** | **17.82** | `/product/removable-stickers/` **12.98** | **BRIDGE**；D7 后内链锚与规格相关性，不先改 title |
+| **戶外貼紙** | **446／0** | **39.89** | `/product/waterproof-stickers/` **18.29** | **BRIDGE**；可移、户外海报等错配页稀释，先做锚对称 |
+| 防水貼紙 | 18／0 | 33.45 | waterproof PDP **15.88** | BRIDGE；按 PDP 自身行判断，不按跨页深位重写标题 |
+| 即日印刷 | 26／0 | 10.42 | rush Blog **10.61** | BRIDGE；保留答案页并桥接 rush 服务页 |
+| 證書印刷 | 15／0 | 11.40 | certificate Blog **9.62**；PDP 23.00 | CTR；D7 后才处理证书 TSV meta 单变量 |
+| 海報印刷即日 | 39／1 | 11.51 | same-day-flyers PDP **9.21** | **HOLD**；跨页跌出 T1，但目标页仍在首页 |
+| 透明貼紙印刷 | 5／0 | 5.80 | transparent PDP **5.25** | HOLD 但低曝光，不做 SCALE |
+| 學校印刷 | 111／0 | 22.97 | campus Blog **14.12** | 信息意图桥接物料包与批量询价，不强改交易页 |
+
+**PM 结论**：`月曆／海報／書刊` 合计曝光高但位次深，不能用“再写一篇 Blog”解决；`食品包裝／戶外貼紙` 的跨页与主行背离，证明词页路由和采购桥比标题微调更值钱。
+
+![G2 曝光与位次机会矩阵](../docs/assets/2026-12-24/02-g2-impression-position-matrix.png)
+
+---
+
+## 五、en：真实搜索习惯、16 品类与重点词页排名
+
+### 5.1 en 语言站搜索习惯（不是美国国家维度）
+
+1. **小批量／试单**：`small batch stickers`、`small batch sticker printing` 已首页，是应保护的资产。
+2. **明确品类与使用场景**：`doujinshi printing`、`adhesive posters`、`exercise book printing` 比泛 `printing` 更有可见承接。
+3. **供应来源与跨境采购**：`china catalog printing` 与 `catalog printing china` 两种词序都真实存在，应在同一强页自然覆盖，不建词序门页。
+4. **批量／批发**：bulk／wholesale 词需要数量阶梯、打样、量产、运输与报价输入，不是简单在标题塞 wholesale。
+5. **规格与避坑问答**：calendar sizes、纸袋文件要求／克重／进口 FAQ 有高曝光近首页行，是 AEO 与采购桥的直接入口。
+6. **泛行业大词未突破**：`custom boxes`、`poster printing` 等无可见行不等于零需求；`a2 poster printing` 65 曝光 @47.34、`kraft paper bags wholesale` 41 @58.27，均属深位工程。
+
+### 5.2 en 16 个现有品类机会摘要
+
+完整表：[en-category-opportunity-summary.csv](../docs/assets/2026-12-24/en-category-opportunity-summary.csv)。`visible_queries` 是主题聚类可见词，`mapped_queries_in_map` 才是带钱 map 词数，二者不混用。
+
+| 品类 | 可见词／入 map | 点击 | 曝光 | 加权位次 | 主承接／头部机会 | 资源裁决 |
+|---|---:|---:|---:|---:|---|---|
+| paper-bags | 43／19 | 0 | 543 | 26.09 | kraft-paper-bags；文件／克重／进口问答 | AEO 桥＋规格报价，优先 |
+| flyers | 97／9 | 0 | 243 | 26.14 | double-sided-flyers | 规格页提质，不押泛词 |
+| stickers | 86／14 | 0 | 294 | 25.22 | small-batch-stickers | T1 HOLD＋近首页扩展 |
+| packaging | 21／2 | 0 | 37 | 10.65 | kraft-paper-packaging-box | 小样本观察，不因均值 SCALE |
+| posters | 94／17 | 0 | 554 | 34.08 | a2-posters；adhesive posters | adhesive 优先，a2 深修 |
+| banners | 12／0 | 0 | 23 | 20.74 | category/banners | 低曝光观察，不造新页 |
+| books | 83／23 | 0 | 488 | 22.71 | catalog-printing；China catalog | D7 后采购桥，优先 |
+| menus | 29／3 | 0 | 75 | 36.00 | laminated-menus | 深位维护，非首批 |
+| envelopes | 42／2 | 0 | 73 | 28.60 | colored-envelopes | 深位维护 |
+| calendars | 99／26 | 0 | 565 | 27.61 | calendars；calendar sizes | 先解决双指南主次与 CTR |
+| red-packets | 1／0 | 0 | 1 | 9.00 | category/red-packets | 仅 1 曝光，OBSERVE |
+| educational | 10／4 | 0 | 114 | 31.85 | exercise-books | 规格与装订证据，30／60 天 |
+| greeting-cards | 3／0 | 0 | 3 | 32.00 | category/greeting-cards | 维持既有资产，不改名片展示层 |
+| wedding-invitations | 2／2 | 0 | 48 | 50.32 | category/wedding-invitations | 深位，不短期承诺 |
+| place-cards | 0／0 | — | — | — | category/place-cards | NO_ROW≠零需求，不造 doorway |
+| japan-doujin | 12／7 | 6 | 198 | 9.48 | doujinshi-printing | 常青词与 C109 活动词分开；PDP BRIDGE |
+
+### 5.3 en 重点词页作战表
+
+完整 213 词：[fixed-en213-keyword-page-map.csv](../docs/assets/2026-12-24/fixed-en213-keyword-page-map.csv)。
+
+| 查询 | 曝光／点击 | 跨页位次 | 观测主承接与主行位次 | 动作 |
+|---|---:|---:|---|---|
+| small batch stickers | 53／0 | 8.75 | small-batch-stickers PDP 7.96 | **HOLD**，不改 title／meta |
+| small batch sticker printing | 29／0 | 8.42 | 同 PDP 8.11 | **HOLD** |
+| china catalog printing | 96／0 | 17.22 | supplier Blog 15.42；catalog PDP 26.93 | **BRIDGE**，保留供应商指南并强化采购桥 |
+| catalog printing china | 45／0 | 17.49 | supplier Blog 16.32；PDP 29.50 | **BRIDGE** |
+| doujinshi printing | 67／0 | 15.66 | doujinshi PDP **12.83** | **BRIDGE**，内链锚与规格相关性优先 |
+| adhesive posters | 63／0 | 11.89 | adhesive PDP **11.89** | **CTR**，首屏答案、使用环境与询价输入 |
+| calendar sizes | 82／0 | 27.86 | 主指南 15.48；尺寸参考文 43.69 | **BRIDGE**，一次只改一篇，理顺主次 |
+| paper bag print file requirements | 85／0 | 13.94 | printing Blog 15.14；buying Blog 12.15 | **BRIDGE**，确定唯一主答案页并桥接报价参数 |
+| paper bag thickness guide | 78／0 | 14.19 | 克重指南 16.56；另有 14.00／10.06 行 | CTR＋主次收拢，不批量造新内容 |
+| importing paper bags faq | 43／0 | 12.72 | buying Blog 12.94 | CTR，保留一手进口问答并连规格报价 |
+| exercise book printing | 75／0 | 29.68 | exercise-books PDP 29.85 | DEPTH，纸张／装订／贸易条款证据 |
+| a2 poster printing | 65／0 | 47.34 | a2 PDP 48.06 | DEPTH |
+| kraft paper bags wholesale | 41／0 | 58.27 | kraft-paper-bags PDP 58.27 | DEPTH |
+| double sided flyer printing | 14／0 | 31.57 | double-sided-flyers PDP 31.57 | DEPTH |
+| bulk desk calendars | 12／0 | 10.50 | desk-calendars PDP 10.50 | 近首页低曝光，观察后不贸然改标题 |
+
+---
+
+## 六、ja：固定 12 保护词逐词复盘
+
+完整表：[ja-protective-keyword-page-map.csv](../docs/assets/2026-12-24/ja-protective-keyword-page-map.csv)。
+
+| 查询 | 曝光 | 跨页位次 | 观测主承接／主行位次 | 裁决 |
+|---|---:|---:|---|---|
+| 環境配慮素材 紙袋 | 21 | 9.57 | eco-paper-bags／9.57 | HOLD |
+| 環境配慮 紙袋 | 8 | 5.62 | eco-paper-bags／5.62 | HOLD，低曝光不 SCALE |
+| 中 綴じ 冊子 印刷 激安 | 4 | 7.75 | saddle-stitch-booklets／7.75 | **OBSERVE**，仅 4 曝光 |
+| チラシ 即日 | 6 | 15.50 | same-day-flyers／15.20 | 低曝光观察 |
+| 教材 テキスト印刷 | 91 | 52.45 | textbooks／49.29 | DEPTH |
+| 教材 印刷製本 | 83 | 38.62 | textbooks／47.88；Blog 14.48 | DEPTH，Blog 可桥接但不替代整页重构 |
+| 教材 印刷 | 67 | 38.97 | textbooks／38.97 | DEPTH |
+| 教材 印刷 製本 | 38 | 40.31 | textbooks／48.48；Blog 14.00 | DEPTH |
+| 中綴じ 冊子印刷 | 33 | 66.03 | saddle-stitch-booklets／66.03 | DEPTH |
+| 教材 製本 | 28 | 63.39 | textbooks／63.39 | DEPTH |
+| 中綴じ 冊子 | 19 | 64.95 | saddle-stitch-booklets／64.95 | DEPTH |
+| 紙袋 強度 | 3 | 37.33 | eco-paper-bag-gsm guide／37.33 | 低曝光 OBSERVE，不改标题 |
+
+ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与低价骑马钉长尾只观察；教材／中綴じ裸词走尺寸、页数、用纸、装订、部数、校样、纳期的整页竞争力工程，不以 4 次曝光的长尾首页推断全品类突破。
+
+---
+
+## 七、Blog 三分型与 CTR 机会：先修点击理由，再谈扩内容
+
+| 类型 | 实测例子 | 正确动作 | 禁止 |
+|---|---|---|---|
+| 首页／近首页答案页 | 食品包装 Blog 7.82；证书 Blog 9.62；rush Blog 10.61；China catalog Blog 15.42 | 首屏给规格速查、采购输入与 WhatsApp／邮件／报价入口，桥到 PDP／服务页 | 不删、不 canonical 到 PDP、不强改硬交易标题 |
+| 全簇深位 | 書刊印刷 Blog 41.88、PDP／hub 更深；ja 教材多词 38–66 | 30／60 天独特工艺资产、内链与权重建设 | 不把“Blog 吞流”误写成它抢了首页 |
+| 信息意图合理承接 | calendar sizes、纸袋文件／克重／进口 FAQ、学校印刷 | 保留答案意图，增加可下载速查与询价参数模板 | 不为每个问答变体造薄页 |
+
+**CTR 优先级**：纸袋文件要求 85@13.94、calendar sizes 主指南自身 15.48、纸袋克重 78@14.19、进口 FAQ 43@12.72、adhesive posters 63@11.89，均已具备“有曝光＋近首页”的诊断价值。低曝光 T1 的 0 点击不能简单归因为标题失败；先核查询意图、snippet 与首屏信息是否一致，再每页每轮只改一个变量。
+
+---
+
+## 八、竞品与官方规则：只借鉴决策结构，不抄商业承诺
+
+| 赛道 | 公开对标 | 可借鉴的信息架构 | 我方落地约束 |
+|---|---|---|---|
+| 香港贴纸 | [PrintingBanana](kimi-cite://web?url=https%3A%2F%2Fprintingbanana.com%2Fsticker_set "citation") | 承贴表面、使用环境、材质／胶水、白墨、刀线与 WhatsApp 传稿报价 | 价格、MOQ、交期只用我方真值；未拍 `$0.05/$0.32` 不动 |
+| 包装 | [BMPACK](kimi-cite://web?url=https%3A%2F%2Fbmpack.com%2F "citation") | 结构、材质样、打样、数量与行业用途；报价资料清单 | 打样费、刀模费、天数未核实则写报价确认 |
+| en 书刊 | [China Best Printing](kimi-cite://web?url=https%3A%2F%2Fwww.chinabestprinting.com%2Fbook-printing%2F "citation") [Yader Print](kimi-cite://web?url=https%3A%2F%2Fyaderprint.com%2Fproducts%2Fbook-printing%2F "citation") | 尺寸／页数／纸张／装订／数量／目的地输入，文件预检→打样→量产→运输节点 | 不抄对方 MOQ 与价格；P1-3 先过 D7 再横向复制 |
+| en 贴纸 | [VistaPrint](kimi-cite://web?url=https%3A%2F%2Fwww.vistaprint.com%2Flabels-stickers%2Fcustom-stickers "citation") | proof→批准后生产→shipping 三段预期管理 | 竞品时限不写成我方保证 |
+| ja 印刷 | [Lowcost Print](kimi-cite://web?url=https%3A%2F%2Fwww.lowcost-print.com%2F "citation") [Printpac](kimi-cite://web?url=https%3A%2F%2Fprintpac.co.jp%2Fcontents%2Flineup%2Fondemand_nakatoji%2F "citation") | 尺寸／页数／用纸／装订／部数／校样／纳期 | 日方促销与交期不照搬， ja 教材先补整页采购决策能力 |
+
+官方规则转化为五条执行纪律：
+
+1. **SEO 是 GEO 地基**：可索引、snippet eligible、独特信息增量优先，没有独立“AI 魔法标签”。
+2. **不批量造门页**：不为尺寸×材质×城市×词序组合生成低增量页面；scaled content／doorway abuse 的红线针对操纵排名的低价值规模化页面，不是禁止一切自动化。[Google spam policies](kimi-cite://web?url=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fessentials%2Fspam-policies "citation")
+3. **GEO 独立报表**：GSC Generative AI performance 提供 clicks／impressions／CTR，维度 Pages／Countries／Dates／Devices，可导出；不与逐词位次相加。[GSC Generative AI report](kimi-cite://web?url=https%3A%2F%2Fsupport.google.com%2Fwebmasters%2Fanswer%2F16984139%3Fhl%3Den "citation")
+4. **IndexNow 只负责通知**：可加速支持引擎发现 URL 变更，不保证索引或排名；Google 排名只认同窗 GSC。[IndexNow FAQ](kimi-cite://web?url=https%3A%2F%2Fwww.indexnow.org%2Ffaq "citation")
+5. **一手资产优先**：刀模／出血速查、纸张与用途决策、打样签样节点、装订页数与爬移、急件三时钟、跨境报价输入，比泛改 FAQ 更有搜索与 AI 引用价值。
+
+---
+
+## 九、真实主链路 8 环：每环只验收自己能证明的事实
+
+| 环节 | 当前主要问题 | 下一轮杠杆 | 可接受证据 |
+|---|---|---|---|
+| ① 搜索／AI 推荐 | 固定 T1 少、深位大词多、NO_ROW 分母变化 | 固定词集、G2 优先、官方 GEO 报表 | GSC 点击／曝光／CTR／位次；AI 报告独立 |
+| ② 落地页 | PDP／hub／Blog 分流，en 泛词弱 | 一词一主承接，双位次裁决，保留合理 Blog | query→actual URL→target URL→action |
+| ③ 规格与预期 | 采购输入与打样／生产／运输节点不够直观 | 规格速查、报价资料清单、真值边界 | 线上可见正文、schema↔可见一致、无编造承诺 |
+| ④ 询盘入口 | 有点击理由但未必然形成规格完整询盘 | CTA 预填尺寸／数量／材质／工艺／交货日 | 入口可到达与预填正确；**CTA 点击不是询盘** |
+| ⑤ 合格询盘 | 站外人工判定，本包无台账 | 提高规格完整度 | 无台账写 UNKNOWN，不由站内事件推断 |
+| ⑥ 人工报价 | 来回补资料成本 | 报价参数模板与打样边界 | 人工记录，本站不虚构 |
+| ⑦ 人工确认订单 | 站外确认 | 预期一致、条款清晰 | 人工确认，不由支付页访问推断 |
+| ⑧ 线下收款 | 真实终态在站外 | W1 文案待拍后对齐 | 真实收款记录；不由按钮或支付页访问推断 |
+
+![真实主链路与递归学习飞轮](../docs/assets/2026-12-24/03-main-chain-recursive-flywheel.png)
+
+---
+
+## 十、最优执行顺序与 30／60 天路线图
+
+### 10.1 已排期的最近动作
+
+| 日期／门禁 | 最优动作 | 明确不做 |
+|---|---|---|
+| **12-24** | 只观察 K3.2 Flash 自然轮五件证据；weekly 前置数据与规则已备好 | 不用隔离冒烟代替自然轮；不改冻结页面 |
+| **12-25 weekly** | 抓新包，固定 126／213／12、ja 固定 12 行、官方 GEO／GSC 基线、队列 SHA／actual_data_end 核验 | 不拿动态词集 T1 或旧 xlsx 冒充现状 |
+| **12-26** | 已到期的证书卡做 ALREADY_VERIFIED_LIVE 幂等关闭；AEO 每周最多一篇单变量 | 不重复改已上线证书正文 |
+| **12-29／12-30** | 批次 A／B D7 复测，记录实际数据截止与有效覆盖天数；同词同页判断 | 不把 28 天滚动窗差值直接当归因 |
+| **D7 后第 1 批** | 证书 TSV meta 与 en `4-Day Proof` title 分别做单变量；TSV 源头修改再生成，过当量门 | 不手搓派生 TS，不顺带改正文 |
+| **D7 后第 2 批** | en rush CJK i18n 与 rush 精确词桥；按页面分别登记变量，可攒同一发布批 | 不改 rush title，不硬承诺时效 |
+| **D7 后第 3 批** | food-boxes G2 采购／比价桥：Blog 首屏采购输入与 PDP 规格吸引力 | 不再以“已有 3 条链接还要加链接”为任务 |
+| **D7 后第 4 批** | 戶外／可移貼紙锚对称；doujinshi／adhesive／China catalog 按队列逐页推进 | 不跨页同时改多个变量 |
+| **2027-01-05 起** | 书刊、月曆、海报、ja 教材等 DEPTH 30／60 天工程；只复制已验证模块 | 不承诺靠单行标题短期进首页 |
+
+### 10.2 30 天（至 2027-01-22）
+
+- 目标：自然调度证据链稳定；固定词集复测无口径漂移；完成 4 个优先批次的单变量实验；形成食品包装、rush、证书、en 规格问答的可复测样本。
+- 先行指标：目标 PDP 自身行由 11–20 向 ≤10 移动；T2 词数、同词同页 CTR、有效采购入口可到达性。
+- 约束：D7 看技术与早期方向，D14 看趋势，D28 才做较稳经营判断；冻结页不因短期波动反复改。
+
+### 10.3 60 天（至 2027-02-21）
+
+- 仅当某模块在 D14／D28 同窗复测成立，才复制到 1–2 个同构品类。
+- 深位簇以 T3→T2、目标页自身位次和高质量曝光为先行目标，不强行设“全部首页”。
+- GEO 有官方导出后按 Pages／Countries／Dates／Devices 复盘；没有则持续写 `NO_COMPARABLE_BASELINE`，不拿普通 SERP 冒充 AI 推荐。
+
+### 10.4 SCALE／HOLD／FIX／STOP
+
+| 决策 | 条件 | 动作 |
+|---|---|---|
+| SCALE | 同词同页在 D14／D28 均达到预定门槛，曝光／点击无异常塌缩，且 k3-review 签核 | 复制模块到最多 1–2 个同构页；执行器不得自批 SCALE |
+| HOLD | 当前 T1、上线未满 D7、低曝光或变量混杂 | 不改 title／meta／H1；small-batch、透明貼紙、海報即日主行属此类 |
+| FIX | 近首页高曝光 0 点击、跨页与主行显著背离、规格／意图错配 | 一次只修内链／首屏／规格之一，重新计时 |
+| STOP | 机械 mm 组合造页、fan-out 门页、无源价格／MOQ／交期、把 CTA 当询盘、把 IndexNow 当排名证据 | 停止投入或停止错误解释；STOP 不等于删页／noindex |
+
+---
+
+## 十一、递归自进化已落地：从“写报告”升级为“可消费、可复算、可阻断”的机器闭环
+
+1. **共享契约 §7 已更新**：五车道消费队列前必须核对窗口、actual_data_end、SHA；双位次并读；冻结期只读；每页每轮一个变量；报告回写 query／target_url／action／evidence／eligible_after／next_retest。
+2. **行动队列已生成**：351 个固定词逐项分类，18 HOLD／23 BRIDGE／14 CTR／117 DEPTH／179 OBSERVE。低曝光即使首页也只 OBSERVE；分流词只有至少一条主承接行 ≤20 才进入 BRIDGE，避免月曆／海报等双深位词误入近首页池。
+3. **数据窗口技术债已修复**：队列生成器不再硬编码 2026-12-23，而是从当日 `gsc-query-page-manifest.json` 读取，并校验 run_date、status、CSV SHA-256 与 summary 窗口一致。
+4. **防误执行**：队列权威字段固定为 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`；BRIDGE／CTR／DEPTH 仍受 D7／K3／冻结门控。
+5. **GEO 与业务事实隔离**：官方 AI 报告、传统 GSC、技术上线、询盘订单分别验收；IndexNow 只作通知；无人工台账就写 UNKNOWN。
+6. **图表与数据同源**：三张图由队列与固定词集 JSON 生成；doujinshi 为 BRIDGE 蓝点，adhesive 为 CTR 金点，标签错位已修正并目视复核。
+
+机器产物：
+
+- [priority-action-queue.json](../docs/assets/2026-12-24/priority-action-queue.json)
+- [independent-gsc-recount.json](../docs/assets/2026-12-24/independent-gsc-recount.json)
+- [build-priority-action-queue.py](../scripts/build-priority-action-queue.py)
+- [lane-results-bus-contract.md](../.hermes/cron-prompts/lane-results-bus-contract.md)
+
+---
+
+## 十二、K3 待拍／待操作项（不阻塞本轮已完成的分析与编排）
+
+1. **GSC UI 导出**：确认并导出 Generative AI performance／Insights，更新 24h／7d／28d xlsx 到 `GSC数据/`；代码不能替代后台点击。
+2. **W1 支付措辞**：推荐 A，只把可见文案对齐“人工报价确认→按确认方式线下付款”，保留 checkout／cart／Airwallex 代码。
+3. **W2 数值真值**：waterproof `$0.32` vs `$0.05`、a1_offset、月曆价格区间仍需明确数值；执行层不代填。
+4. **遗留管理员清理**：`\ZprintPro-CronWatchdog-2125` 需管理员按既有脚本清理；五条 Windows `\ZP-*` 继续 Disabled。
+5. **品牌混淆域名**：可先整理公开被动证据包供法务评估，不在客户可见页面点名竞品或混淆站。
+
+---
+
+## 十三、最终验证与交付索引
+
+### 13.1 本轮实测结果
+
+| 检查 | 结果 |
+|---|---|
+| `build-priority-action-queue.py --date 2026-12-24 --previous 2026-12-23` | PASS；原始 locale 与固定词集字段独立复算一致，351 唯一词保留 |
+| Python `py_compile`（队列／图表脚本） | PASS |
+| `dsh-lane-bus.py selftest` | **10/10 PASS**，隔离目录，不碰生产锁 |
+| `money-keyword-page-map.py --selftest` | **14/14 PASS** |
+| `npx tsc --noEmit` | exit 0 |
+| `check-brand-mentions.mjs --strict` | A 类 0 命中 PASS |
+| `rule-translation-guard.js` | 0 命中，3 条 SHA-256 绑定一致 |
+| `node --check scripts/lane-status.mjs` | PASS |
+| 4 份核心 JSON 解析 | PASS |
+| `git diff -- src/` 与 staged `src/` | 均为空，本轮页面源码改动 **0** |
+
+本轮无 `src/` 改动，因此不额外运行构建、不单独 push 触发 Cloudflare Pages build；本地精确归档后，待有正常源码批次或车道 push 时按 `safe-push.mjs origin_ssh` 顺带推送。
+
+### 13.2 三语完整词页表
+
+- zh-hk 126：[fixed-zh126-keyword-page-map.csv](../docs/assets/2026-12-24/fixed-zh126-keyword-page-map.csv)
+- en 213：[fixed-en213-keyword-page-map.csv](../docs/assets/2026-12-24/fixed-en213-keyword-page-map.csv)
+- ja 12：[ja-protective-keyword-page-map.csv](../docs/assets/2026-12-24/ja-protective-keyword-page-map.csv)
+- en 16 品类：[en-category-opportunity-summary.csv](../docs/assets/2026-12-24/en-category-opportunity-summary.csv)
+- 原始联合子集：[gsc-query-page-28d.csv](../docs/assets/2026-12-24/gsc-query-page-28d.csv)
+
+> **最终一句话**：先把 K3.2 自然轮证据链跑实，再在 D7 后按“证书／rush → 食品包装 → 贴纸锚对称 → en G2／AEO → 深位整页工程”逐页单变量推进；用固定词集 T1／T2、同词同页 CTR／位次与真实人工询盘链路验收，绝不以内容数量、动态分母或 CTA 点击冒充增长。
