@@ -1,0 +1,61 @@
+{
+  "status": "VERIFIED_PASS",
+  "lane": "ZP-k3-review",
+  "day": "2026-12-24",
+  "expected_start_local": "2026-12-24 12:05",
+  "grace_end_local": "2026-12-24 12:50",
+  "evaluated_at": "2026-12-24T04:18:52.415Z",
+  "all_five_evidence_pass": true,
+  "evidence": {
+    "model_header": {
+      "ok": true,
+      "expected": {
+        "provider": "kimi-coding",
+        "model": "k3d2-flash",
+        "reasoningEffort": "low"
+      },
+      "observed": {
+        "time": 1798085102059,
+        "provider": "kimi-coding",
+        "model": "k3d2-flash",
+        "reasoningEffort": "low"
+      },
+      "headers_after_delivery": 1,
+      "session_log_error": null
+    },
+    "bus_run": {
+      "ok": true,
+      "run_id": "ZP-k3-review-20261224T121601-24796",
+      "verdict": "PARTIAL",
+      "ended_at": "2026-12-24 12:16:01",
+      "blocked_reason": null
+    },
+    "daily_report": {
+      "ok": true,
+      "file": ".hermes/logs/2026-12-24-ZP-k3-review.md",
+      "fields_complete": true,
+      "verdict": "PARTIAL",
+      "auto_filled": false,
+      "mtime": 1798085802969.611
+    },
+    "schedule_delivery": {
+      "ok": true,
+      "scheduled_at": "2026-12-24T04:05:00.000Z",
+      "delivered_at": "2026-12-24T04:05:01.971Z",
+      "target_session": "session-24295761-90a6-4455-a3f6-9bd37bb0a513",
+      "last_delivery_now": "2026-12-24T04:05:01.971Z"
+    },
+    "lock_release": {
+      "ok": true,
+      "lock": null
+    },
+    "turn_ends": [
+      {
+        "time": 1798085817044,
+        "kind": "completed",
+        "status": null,
+        "code": null
+      }
+    ]
+  }
+}

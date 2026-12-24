@@ -2191,6 +2191,89 @@
    "status": "SCHEDULED",
    "next_check": "2027-01-05",
    "result": ""
+  },
+  {
+   "task_id": "TASK-20261230-CERT-GENERIC-FAQ-TRUTH",
+   "source_strategy": "2026-12-24-ZP-k3-review §4 T2（首輪 K3.2 自然輪獨立實抓）",
+   "market": "zh-hk/en/ja certificates PDP shared FAQ truth",
+   "target": "仅对 certificates 切断 educational 泛用 FAQ 兜底并隐藏 school 6 步 conversion 块；保留 2 条证书专属 FAQ 与 MOQ 10 真值",
+   "evidence": [
+    ".hermes/logs/2026-12-24-ZP-k3-review.md §2.4 N1/N2 and §4 T2",
+    ".hermes/logs/independent-verify-2026-12-24.json",
+    ".hermes/tmp/k3-review-2026-12-24/html/{zh-hk,en,ja}__product__certificates.html（线上 2 SKU FAQ + 8 通用 FAQ）",
+    "src/app/[locale]/product/[slug]/page.tsx L246–252",
+    "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx L350 与 L921–938（conv 仅用于 conv?.orderFlow）",
+    "docs/assets/2026-12-24/cert-faq-d7-prep-audit.json"
+   ],
+   "score": 95,
+   "write_scope": [
+    "仅两文件两行级 certificates 专属条件：src/app/[locale]/product/[slug]/page.tsx 的 coreFaqs 选择（certificates 时不合并 coreFaqs）；src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx 的 conv 赋值（certificates 时为 null）。不改 product-faqs.ts 或 category-conversion-blocks.ts 共享文本。"
+   ],
+   "approval_gate": "D7 硬門：2026-12-30 D7 數據已讀且 K3/主控核準；若 product-faqs 泛用塊為共享源，禁止全局改文字；title/meta/H1/價格/MOQ 數值不變；不碰 exercise-books/textbooks 原文",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2026-12-30",
+   "result": "",
+   "online_verify": "三证书页 FAQ 主数组仅保留 2 条证书专属 Q/A、mm=0；50–100/NET30/全纸 FSC/急件不加价等泛用 FAQ 串及 school 6 步/exercise fields/習題欄均 0；反向核对至少 3 个其它 educational/general SKU 的通用 FAQ 与 conversion 块仍存在；100 pcs 当前线上本为 0 不要求误删其它语境；title/meta/H1/价格 0 diff",
+   "retest": {
+    "if_deployed_2026_12_30": [
+     "2027-01-06",
+     "2027-01-13",
+     "2027-01-27"
+    ]
+   },
+   "pre_execution_notes": "只读盘点确认：skuMoneyFAQs.certificates=2，educational coreFaqs=8（generalProductFAQs 共 8 条而非注释写 6）。V9 中 conv 只被 conv?.orderFlow 使用，故 conv=null 类型安全。comparisonTable 的 Certificates 100 pcs 在线上 HTML 实测 0，不列线上缺陷。"
+  },
+  {
+   "task_id": "TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N",
+   "source_strategy": "2026-12-24-ZP-k3-review §4 T3（首輪 K3.2 自然輪獨立實抓）",
+   "market": "en/ja rush-printing-delivery locale i18n",
+   "target": "第一阶段只修 en/ja rush FAQ：建立 per-locale 同一 FAQ 数组，同时驱动 RushFaq 可见组件与 FAQPage schema；整页其余 CJK 另卡后续",
+   "evidence": [
+    ".hermes/logs/2026-12-24-ZP-k3-review.md §2.3 O2 and §4 T3",
+    "git commit 00e4e6ec"
+   ],
+   "score": 92,
+   "write_scope": [
+    "仅 rush-data.ts（导出 getRushFaqs(locale) 与 en/ja 条件化 FAQ 数组，zh 保持现值）、RushFaq.tsx（使用 locale 与同一数组、locale 标签）、rush page.tsx（schema 用同一 getRushFaqs(locale) 且给 RushFaq 传 locale）；不在本卡混入整页其它组件翻译"
+   ],
+   "approval_gate": "雙 D7 硬門：12-22 P1-2 rush D7=2026-12-29、12-23 T2 rush D7=2026-12-30；須 2026-12-30 D7 讀數後核準；不改 title/meta/H1/canonical/hreflang、價格/MOQ/時效數值；條件化/以報價確認不得譯丟",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2026-12-30",
+   "result": "",
+   "online_verify": "en 可见 FAQ 为英文、ja 为日文，三页 FAQ schema 与对应可见 FAQ mm=0；en FAQ 区粵語 Q 全 0；zh RUSH.faqs 与 zh FAQ 0 变化；title/meta/H1/数值 0 变化；记录整页 main CJK 剩余值供下一独立卡，不承诺本卡后整页 <20",
+   "retest": {
+    "if_deployed_2026_12_30": [
+     "2027-01-06",
+     "2027-01-13",
+     "2027-01-27"
+    ]
+   },
+   "pre_execution_notes": "RushFaq.tsx 当前接受 locale prop 但忽略它并直接 map RUSH.faqs，标题也硬编码中文；RUSH.faqs 为 zh-only。原 00e4e6ec 前的 en/ja schema 含旧硬时效文案，不可原样回退；en/ja 新 FAQ 必须从现行条件化真值翻译。"
+  },
+  {
+   "task_id": "TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N",
+   "source_strategy": "2026-12-24 K3.2 first natural run post-audit sequential gate",
+   "market": "en rush-printing-delivery residual body i18n",
+   "target": "在 T3 FAQ 同源本地化完成并线上核验后，单独收斂 en rush 其余可见正文中文残块；不把 FAQ 与全页翻译混成一个大变量批",
+   "evidence": [
+    "2026-12-24 ZP-k3-review O2: en main CJK 988 baseline",
+    "docs/assets/2026-12-24/cert-faq-d7-prep-audit.json"
+   ],
+   "score": 78,
+   "write_scope": [
+    "先只读盘点 en main 剩余 CJK 所属组件；仅对确认组件的 en 文案字典做最小本地化，不碰 FAQ 刚完成源、title/meta/H1、价格/MOQ/时效数值"
+   ],
+   "approval_gate": "前置依赖全部满足：① 2026-12-30 的 T3 FAQ 卡已上线且 k3 独立探针 PASS；② FAQ 批上线满 7 天且无回滚/HOLD 信号；③ 本卡升 READY 须经 K3/主控核準，执行层不得自升；条件化承诺保留",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-06",
+   "result": "",
+   "online_verify": "en 正文 CJK 由 T3 后实测残留进一步收敛并逐项登记；FAQ 保持 T3 后 mm=0 与英文；zh/ja 不变；200/canonical/H1=1"
   }
  ],
  "last_review": {

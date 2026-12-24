@@ -1,9 +1,12 @@
 {
-  "generated_at": "2026-12-24T10:41:25+08:00",
+  "generated_at": "2026-12-24T12:23:07+08:00",
   "source_csv": "docs\\assets\\2026-12-24\\gsc-query-page-28d.csv",
   "source_sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
   "window": "2026-11-26..2026-12-23",
-  "actual_data_end": "2026-12-23",
+  "requested_end_date": "2026-12-23",
+  "actual_data_end": "2026-12-22",
+  "effective_data_window": "2026-11-26..2026-12-22",
+  "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end (cross-checked against property CSV last date and SHA-256)",
   "method": "Independent csv.DictReader recomputation; position=sum(position×impressions)/sum(impressions).",
   "joined_dimension_subset": {
     "rows": 3065,
@@ -112,7 +115,7 @@
   },
   "validation": "PASS: all raw-locale and fixed-set fields match query-page-analysis-summary.json; 126/213/12 unique queries preserved.",
   "limitations": [
-    "28-day rolling query×page subset, not 2026-12-23 single day or property total",
+    "28-day rolling query×page subset, not 2026-12-22 single day or property total",
     "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
     "GSC visibility is not inquiry/order/revenue",
     "en is a locale, not a country filter"

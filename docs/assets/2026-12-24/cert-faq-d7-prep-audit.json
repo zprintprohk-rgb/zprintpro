@@ -1,0 +1,74 @@
+{
+  "audit_type": "READ_ONLY_D7_PREPARATION_NOT_EXECUTION_APPROVAL",
+  "prepared_at": "2026-12-24T12:22:21+08:00",
+  "online_html_source": "2026-12-24 12:07–12:10 ZP-k3-review captured production HTML",
+  "faq_merge": {
+    "sku_money_faqs_certificates_count": 2,
+    "core_product_faq_map_educational_count": 8,
+    "current_certificate_all_faqs_count": 10,
+    "general_product_faqs_actual_count": 8,
+    "comment_claimed_count_stale": 6,
+    "direct_general_map_categories": [
+      "greeting-cards",
+      "books",
+      "menus",
+      "banners",
+      "red-packets",
+      "educational"
+    ],
+    "fallback_from_page": "coreProductFAQMap[product.category_slug] || coreProductFAQMap.educational"
+  },
+  "live_html_checks": {
+    "zh-hk": {
+      "sha256": "1d9373836e8b24c4ad5cc94aee8c30944c836e426289f256bb1c084f5dc7faab",
+      "generic_summary_questions_present": 1,
+      "50_100_hits": 1,
+      "exercise_context_hits": 1,
+      "comparison_100_pcs_hits": 0,
+      "net30_hits": 1,
+      "all_paper_fsc_claim_hits": 1
+    },
+    "en": {
+      "sha256": "405bc667f47dff00113058838e149f1907e3bf8d0480bc2b9a48222f5e5c6fe5",
+      "generic_summary_questions_present": 1,
+      "50_100_hits": 1,
+      "exercise_context_hits": 1,
+      "comparison_100_pcs_hits": 0,
+      "net30_hits": 1,
+      "all_paper_fsc_claim_hits": 1
+    },
+    "ja": {
+      "sha256": "33205784fea6948b07393826296064f903792aa0a56742d93a83417c406f5a71",
+      "generic_summary_questions_present": 1,
+      "50_100_hits": 1,
+      "exercise_context_hits": 1,
+      "comparison_100_pcs_hits": 0,
+      "net30_hits": 1,
+      "all_paper_fsc_claim_hits": 1
+    }
+  },
+  "minimal_write_points_after_d7": [
+    {
+      "file": "src/app/[locale]/product/[slug]/page.tsx",
+      "lines": "246–252",
+      "change": "product.slug === \"certificates\" 时 coreFaqs 取 []，moneyFaqs 不变；allFaqs 同时驱动 faqItems 与 faqJsonLd"
+    },
+    {
+      "file": "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx",
+      "lines": "350, 921–938",
+      "change": "product.slug === \"certificates\" 时 conv 为 null；conv 在 V9 中仅用于 conv?.orderFlow，类型与 JSX 兼容"
+    }
+  ],
+  "negative_controls": [
+    "exercise-books/textbooks/school-flyers/graduation-yearbook 的 educational FAQ 与 orderFlow 不被修改",
+    "greeting-cards/books/menus/banners/red-packets 的 generalProductFAQs 不被全局修改",
+    "certificates title/meta/H1/price/MOQ=10 保持"
+  ],
+  "forbidden_now": "D7 before 2026-12-30: read-only only; zero src writes",
+  "rush_faq_root_cause": {
+    "RushFaq.tsx": "ignores locale and maps RUSH.faqs; labels hardcoded zh",
+    "rush-data.ts": "RUSH is zh-hk only",
+    "page.tsx_schema": "maps RUSH.faqs directly after 00e4e6ec",
+    "recommended_phase_1": "one getRushFaqs(locale) function shared by RushFaq and schema; do not restore 00e4e6ec pre-edit hard-time strings verbatim"
+  }
+}

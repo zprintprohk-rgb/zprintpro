@@ -70,7 +70,8 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 - **当前轮真实 402/额度错误仍熔断**：若**本轮自身**在运行中真实返回 402 / `QUOTA` / 模型额度错误，立即把已完成部分写入当日报告（`VERDICT: BLOCKED`）并 `scripts\lane-bus.cmd finish` 释放锁收尾，**禁止原地反复重试烧额度**。
 
 ### 3. 任务来源与幂等（修 T1/T2 拿不到卡的结构性原因）
-- 除 `strategy-task-queue.json`（`READY` + 本车道 `owner_lane` + `approval_gate_satisfied=true`）外，daily 每轮还要读**最新一期 `ZP-k3-review` 报告中的 T1/T2 bounded 卡**与 `docs/assets/2026-12-23/next-stage-task-cards.json`（及最新主战略报告的任务表）。
+- 除 `strategy-task-queue.json`（`READY` + 本车道 `owner_lane` + `approval_gate_satisfied=true`）外，daily 每轮还要读**最新一期 `ZP-k3-review` 报告中的 T1／T2／T3 bounded 卡**与 `docs/assets/2026-12-23/next-stage-task-cards.json`（及最新主战略报告的任务表）。报告里的 T2/T3 若写明 D7 后启动，先按只读/SCHEDULED 理解，绝不在到期前改 `src/`。
+- **幂等已完成项**：`daily-20261224-fix-queue-actual-data-end-caliber`（T1）已于 2026-12-24 12:2x 由 host 完成并复算通过（`actual_data_end=2026-12-22`、`requested_end_date=2026-12-23`）；后续车道遇到该 T1 只做只读断言并写 `ALREADY_DONE`，不得重写脚本或再生成无关 diff。K3 新 T2 `TASK-20261230-CERT-GENERIC-FAQ-TRUTH` 与 T3 `TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N` 已登记为 **SCHEDULED、approval_gate_satisfied=false、next_check=2026-12-30**，车道不得自行提升为 READY。两者已做只读函数级收敛，严格按卡内 `write_scope` 与 `pre_execution_notes` 执行：T2 只在 `page.tsx` FAQ 合并与 `ProductPageV9` `conv` 选择对 certificates 做专属排除（2 条专属 FAQ 保留、school orderFlow 隐藏），禁止全局改共享 FAQ；T3 第一阶段只修 `getRushFaqs(locale)` 同源可见 FAQ 与 schema，不在同批混入整页正文 i18n，也不原样恢复 00e4e6ec 前的旧硬时效句。只读证据：`docs/assets/2026-12-24/cert-faq-d7-prep-audit.json`。
 - **任何卡动手前必须先做「线上是否已完成」幂等核验**：线上目标串/结构探针已 PASS → 在报告记 `ALREADY_VERIFIED_LIVE` 并跳过，绝不重做。2026-12-23 人手会话已提交 T1/T2（R1–R7/R9 真值与语种残片 + O1–O5 schema/H1/canonical/hreflang），上线前车道不要同时改同一批文件；上线且探针 PASS 后所有车道均按 `ALREADY_VERIFIED_LIVE` 关闭。
 - **2026-12-24 存量 5 张 11 月 `READY` 卡冻结避让与幂等护栏**：`strategy-task-queue.json` 中 `status == "READY"` 的 5 张 2026-10/11 旧卡不得被车道直接照单全收——
   ① `ASSET-20261030-PACKAGING-PROCUREMENT-ASSETS` 已于 2026-12-24 线上精确组件标题核验 **4/4 PASS**（`paper-bags`/`books`/`educational`/`posters` 均渲染完整资产标题），属 `ALREADY_VERIFIED_LIVE`，**必须幂等跳过、禁止重建**；
@@ -96,12 +97,14 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 - P2-5 指纹轮换：每周五先跑 dry-run `node scripts/rotate-copy-fingerprint.mjs`（不加 `--apply`）查看输出是否需要轮换；需要则写进报告交 daily/host 在写窗口执行 `--apply`，weekly 自身不改 src。
 
 ### 7. 优先级队列消费与递归学习门（2026-12-24 起；五车道共用）
-- 每轮消费当日最新 `docs/assets/<YYYY-MM-DD>/priority-action-queue.json` 前，先核对其 `source_window / actual_data_end` 与原始 CSV SHA-256；同日缺失时可运行 `python scripts/build-priority-action-queue.py --date <YYYY-MM-DD> --previous <上一数据日>` 生成，禁止拿旧窗口冒充新证据。
+- 每轮消费当日最新 `docs/assets/<YYYY-MM-DD>/priority-action-queue.json` 前，先核对其 `source_window`（requested window）／`actual_data_end`／`requested_end_date` 与原始 CSV SHA-256。`actual_data_end` **必须**取同日 `gsc-bundle-manifest.json` 的 property `actual_data_end`，并与 property CSV 最后日期及 SHA 交叉核对；`requested_window.end_date` 只是请求截止，绝不能冒充 actual_data_end（2026-12-24 实例：请求到 12-23，实际 property 数据止 12-22）。缺 bundle 时生成器 fail-closed，不回退。同日缺失时可运行 `python scripts/build-priority-action-queue.py --date <YYYY-MM-DD> --previous <上一数据日>` 生成，禁止拿旧窗口冒充新证据。
 - 每个词必须同时读取跨页 `cross_page_position` 与目标页自身 `main_page_position`，并保留 `observed_main_page` 与 `target_url` 的区别。`authority=ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`：**队列分类、READY 或报告建议均不等于改页面授权**。
 - 冻结期只读；每轮每页最多一个变量。报告必须回写 `query / target_url / action / evidence / eligible_after / next_retest`；缺 `eligible_after` 或未过 D7／K3 门，只能 `HOLD / OBSERVE / SCHEDULED`。
 - `NO_ROW` 不等于零需求；曝光 `<10` 只能 `OBSERVE`，即使 pos≤10 也不得 SCALE。深位大词进入 DEPTH，不能用一次 title 修改替代整页竞争力工程。
 - Blog 按「首页桥接／全簇深位／信息意图」三分型处理；不删 Blog、不把 Blog canonical 到 PDP。食品包装已有链接数量不得再当缺口，优先判断采购／比价桥是否真正帮助询价。
 - 索引发现与排名分开：IndexNow 仅是已支持搜索引擎的 URL 变更通知，不保证抓取、索引或排名；Google 排名证据只认同窗 GSC。技术上线、GSC 复测、GEO 报告和业务询盘分别验收，任何 CTA／支付页访问不得写成询盘或订单。
+- **内联 prompt 旧口径覆盖（防止新模型按旧句自我误拦）**：① `ZP-k3-review` 内联 A 项的「Task Scheduler／wrapper」在 DSH 触发下应读作「DSH schedule lastDelivery + 目标会话 request/header／turn end + lane-runs + 当日报告」；内联「GSC 无新档」中的三檔以当日 API 包为优先事实，`GSC数据/` 旧 xlsx（如仍停在 12-06）只代表 UI 导出未更新，**不得单独作为 BLOCKED／NO_OP 停止条件**。k3 无新 UI 导出时继续完成线上只读探针、队列／冻结门复核与 learning ledger 证据审计，报告如实写 `NO_COMPARABLE_GEO_BASELINE`／`UI_XLSX_STALE`。② `ZP-blog-deepfix` 内联候选列表只是候选示例，不是写授权；凡在 `cohort-experiments.json`、`flywheel-learning-ledger` 或共享契约中仍属活跃复测／D7 冻结／HOLD 的页面（含 `design-file-specs` 到其既有窗口结束、`food-packaging-printing-guide` 在 12-30 门控前、以及已标 `SKIPPED_DUE_TO_D7_FREEZE_WINDOW` 的页面）一律不得改 `src/`。没有非冻结、真值清楚且允许单变量的一篇时，写证据充分的 `NO_OP`／`HOLD`，禁止为了「每周一篇」硬选示例 URL。
+- **K3.2 Flash 自然轮验收统一入口**：只读运行 `node scripts/verify-k32-natural-run.mjs --date=<YYYY-MM-DD> --lane=<车道>`（自检加 `--selftest`）。只有五项全过且退出码 0（`VERIFIED_PASS`）才可称自然轮通过：投递后目标会话最新 request/header 为 `kimi-coding/k3d2-flash/low`、当日有效 bus run（OK/PARTIAL/NO_OP 且非 AUTO-FILL）、当日报告四字段完整且非 AUTO-FILL、对应 DSH delivery 与目标 session、收尾锁已释放。退出码 3 是未到期／宽限期／运行中，不得写成失败或成功；隔离冒烟测试永不替代自然轮。
 
 ---
 

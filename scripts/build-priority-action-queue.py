@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import math
+import tempfile
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -94,8 +95,8 @@ def classify(locale: str, r: dict[str, str]) -> tuple[str, str]:
     band = r.get("action_band", "")
     if imps < 10:
         return "OBSERVE", "曝光低于 10，只记录方向，避免把低展示波动当放大信号。"
-    if pos <= 10 and "INTENDED_HOLDS" in band:
-        return "HOLD", "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。"
+    if pos <= 10 and ((main_pos is not None and main_pos <= 10) or "INTENDED_HOLDS" in band):
+        return "HOLD", "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。"
     if "BLOG_SWALLOWS_OR_ASSISTS" in band and (main_pos is not None and main_pos <= 20):
         return "BRIDGE", "答案页在近首页/首页；保留答案意图并建立到主转化页的规格报价桥。"
     if "ROUTE_SPLIT_OR_MISMATCH" in band and min(x for x in (pos, main_pos) if x is not None) <= 20:
@@ -139,11 +140,64 @@ def build_queue(all_rows: dict[str, list[dict[str, str]]], source_date: str) -> 
     return queue
 
 
+def resolve_actual_data_end(asset: Path, manifest: dict, run_date: str, raw_path: Path) -> tuple[str, str]:
+    """Resolve effective data end from property date rows; never fall back to requested end."""
+    bundle_path = asset / "gsc-bundle-manifest.json"
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    assert bundle.get("run_date") == run_date and bundle.get("status") == "OK", (bundle.get("run_date"), bundle.get("status"))
+    prop = bundle["dimensions"]["property"]
+    assert prop.get("status") == "OK" and prop.get("methods_agree") is True, prop
+    requested = manifest["requested_window"]
+    assert bundle["requested_window"] == requested, "qxp/bundle requested windows differ"
+    candidates = {str(bundle.get("actual_data_end")), str(prop.get("actual_data_end"))}
+    assert len(candidates) == 1 and None not in candidates, candidates
+    actual_data_end = next(iter(candidates))
+    assert actual_data_end != "None" and requested["start_date"] <= actual_data_end <= requested["end_date"], (actual_data_end, requested)
+    prop_path = asset / Path(prop["file"]).name
+    assert hashlib.sha256(prop_path.read_bytes()).hexdigest() == prop["sha256"], "property CSV SHA-256 mismatch"
+    with prop_path.open(encoding="utf-8-sig", newline="") as fh:
+        prop_rows = list(csv.DictReader(fh))
+    assert prop_rows, "property CSV has no date rows"
+    last_date = max(next(iter(row.values())) for row in prop_rows)
+    assert last_date == actual_data_end, ("property last date != actual_data_end", last_date, actual_data_end)
+    assert bundle.get("effective_data_window", {}).get("end_date", actual_data_end) == actual_data_end
+    return actual_data_end, requested["end_date"]
+
+
+def _selftest() -> int:
+    with tempfile.TemporaryDirectory(prefix="priority-queue-") as td:
+        asset = Path(td)
+        raw = asset / "gsc-query-page-28d.csv"
+        raw.write_text("query\n", encoding="utf-8")
+        prop = asset / "gsc-property-28d.csv"
+        prop.write_text("date,clicks\n2026-12-21,10\n2026-12-22,21\n", encoding="utf-8")
+        sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+        requested = {"start_date": "2026-11-26", "end_date": "2026-12-23", "days": 28}
+        manifest = {"run_date": "2026-12-24", "status": "OK", "csv_sha256": sha(raw), "requested_window": requested}
+        prop_info = {"file": "gsc-property-28d.csv", "status": "OK", "methods_agree": True, "sha256": sha(prop), "actual_data_end": "2026-12-22"}
+        bundle = {"run_date": "2026-12-24", "status": "OK", "requested_window": requested, "actual_data_end": "2026-12-22", "effective_data_window": {"start_date": "2026-11-26", "end_date": "2026-12-22", "days_with_data": 27}, "dimensions": {"property": prop_info}}
+        bundle_path = asset / "gsc-bundle-manifest.json"
+        bundle_path.write_text(json.dumps(bundle), encoding="utf-8")
+        got = resolve_actual_data_end(asset, manifest, "2026-12-24", raw)
+        assert got == ("2026-12-22", "2026-12-23"), got
+        bundle_path.unlink()
+        try:
+            resolve_actual_data_end(asset, manifest, "2026-12-24", raw)
+            raise SystemExit("selftest: missing bundle must fail closed")
+        except FileNotFoundError:
+            pass
+    print("selftest PASS: actual_data_end=property date end; requested end separated; missing bundle fails closed")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="2026-12-24")
     ap.add_argument("--previous", default="2026-12-23")
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
     asset = ROOT / "docs" / "assets" / args.date
     previous_path = ROOT / "docs" / "assets" / args.previous / "query-page-analysis-summary.json"
     raw_path = asset / "gsc-query-page-28d.csv"
@@ -158,13 +212,12 @@ def main() -> int:
         assert len({r["query"] for r in rows}) == EXPECTED_TOTAL[loc], (loc, "duplicate query")
     expected = json.loads((asset / "query-page-analysis-summary.json").read_text(encoding="utf-8"))
     manifest = json.loads((asset / "gsc-query-page-manifest.json").read_text(encoding="utf-8"))
-    actual_data_end = manifest["requested_window"]["end_date"]
     assert manifest["run_date"] == args.date, (manifest["run_date"], args.date)
     assert manifest["status"] == "OK", manifest["status"]
     assert manifest["csv_sha256"] == hashlib.sha256(raw_path.read_bytes()).hexdigest(), "source SHA-256 mismatch"
-    assert expected["source"]["current_window"] == (
-        f'{manifest["requested_window"]["start_date"]}..{actual_data_end}'
-    ), "summary/manifest window mismatch"
+    actual_data_end, requested_end = resolve_actual_data_end(asset, manifest, args.date, raw_path)
+    requested_window_text = f'{manifest["requested_window"]["start_date"]}..{requested_end}'
+    assert expected["source"]["current_window"] == requested_window_text, "summary/manifest requested window mismatch"
     for loc in FILES:
         for key, value in fixed[loc].items():
             assert expected["fixed_set_summary"][loc][key] == value, (loc, key, value, expected["fixed_set_summary"][loc][key])
@@ -183,7 +236,9 @@ def main() -> int:
     recount = {
         "generated_at": now, "source_csv": str(raw_path.relative_to(ROOT)),
         "source_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest(),
-        "window": expected["source"]["current_window"], "actual_data_end": actual_data_end,
+        "window": requested_window_text, "requested_end_date": requested_end, "actual_data_end": actual_data_end,
+        "effective_data_window": f'{manifest["requested_window"]["start_date"]}..{actual_data_end}',
+        "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end (cross-checked against property CSV last date and SHA-256)",
         "method": "Independent csv.DictReader recomputation; position=sum(position×impressions)/sum(impressions).",
         "joined_dimension_subset": summarize_raw(raw), "locales": raw_locale,
         "fixed_set_summary": fixed, "fixed_set_delta_vs_previous": deltas,
@@ -192,7 +247,9 @@ def main() -> int:
     }
     queue_doc = {
         "schema_version": 1, "generated_at": now, "source_date": args.date,
-        "source_window": expected["source"]["current_window"], "actual_data_end": actual_data_end,
+        "source_window": requested_window_text, "requested_end_date": requested_end, "actual_data_end": actual_data_end,
+        "effective_data_window": f'{manifest["requested_window"]["start_date"]}..{actual_data_end}',
+        "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end",
         "source_csv_sha256": manifest["csv_sha256"],
         "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
         "consumer_rule": "Classify by target-page row and cross-page row first. Observe only during freeze. One page/one variable per round; record action, evidence and retest date.",

@@ -4,7 +4,7 @@
 > **承接文件**：12-13 三语带钱词主报告与 zh-hk 126／en 213／ja 12 冻结词表、en 16 品类摘要；12-20 与 12-23 首页飞轮战略；12-24 AutoClaw／DSH 执行审计。
 > **唯一经营主链路**：`搜索／AI 推荐 → 落地页 → 规格与预期管理 → WhatsApp／邮件／报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款`。
 > **数据来源（强制行）**：GSC Search Analytics API `dimensions=query,page`，`docs/assets/2026-12-24/gsc-query-page-28d.csv`；DSH `lane-runs.jsonl`／`lane-status.json`／`dsh-run-*.json` 与会话证据；AutoClaw2 近三日执行审计；本报告列出的 Google 官方文档与竞品公开页面。
-> **校准时间**：2026-12-24 10:36（Asia/Shanghai）。GSC 抓取于 09:44，28 天请求窗为 **2026-11-26…2026-12-23**，实际数据截止 **2026-12-23**。
+> **校准时间**：主分析 2026-12-24 10:36；12:05 自然轮后复核至 **12:26**（Asia/Shanghai）。query×page CSV 首抓 09:44、12:06 由 K3.2 自然轮幂等重抓（SHA 相同），28 天请求窗 **2026-11-26…2026-12-23**；同日三维 bundle 的 property 日期维与 CSV 最后日期共同证明 **actual_data_end = 2026-12-22**，与请求末日分开报告。
 > **边界**：本轮 `src/` 改动为 **0**；仍在批次 A／B 的 D7 冻结期，不提前修改 title／meta／H1／结构变量，不改 W1 支付正文、W2 未拍价格、301、贺卡资产或调度时间。报告建议不等于执行授权。
 
 ---
@@ -17,8 +17,8 @@
 4. **最近的首页增量在 G2，不在泛行业大词。** zh 的食品包裝、可移／戶外／防水貼紙，en 的 doujinshi、adhesive posters、China catalog、纸袋规格问答，是现实优先项；月曆、海報、書刊、ja 教材仍是深位整页工程。
 5. **Blog 不是敌人。** 食品包装 Blog 自身 7.82、证书 Blog 9.62、rush Blog 10.61，说明答案页已有搜索资产。正确动作是保留答案意图并建立规格报价桥；不删 Blog、不把 Blog canonical 到 PDP。
 6. **en 的有效搜索台阶已经清晰**：`small batch` → `doujinshi printing`／`adhesive posters` → `china catalog printing`／`catalog printing china` → 规格问答 → bulk／wholesale。泛 `custom boxes`、`poster printing` 等短期不作为首页承诺目标。
-7. **执行层主要瓶颈已从 DeepSeek 402 转为“新模型自然轮是否形成完整证据链”。** K3.2 Flash 于 12-23 21:20 后生效，晚于当日最后定时轮；隔离冒烟测试通过只证明配置可调用。截至本报告证据截点，12-24 12:05 自然首跑尚未到点，状态必须写 **PENDING**。
-8. **飞轮必须增加“分析不等于授权”的机器闸。** 新增 351 项优先级队列：18 HOLD、23 BRIDGE、14 CTR、117 DEPTH、179 OBSERVE；每项带证据、目标页、可执行日期和复测日，但统一标记 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`。
+7. **K3.2 Flash 首个 k3-review 自然轮已五证据验收通过（VERIFIED_PASS）。** 12:05:01.971 投递至 `session-24295761-90a6-4455-a3f6-9bd37bb0a513`，投递后请求头为 `kimi-coding／k3d2-flash／low`，12:16:01 总线收尾 `PARTIAL`（真实交付，非 AUTO-FILL），当日报告完整，锁已释放。它验证了模型与执行链可用，但其报告也揭示新的真值与口径待办，不能把 PARTIAL 解读为全站问题清零。
+8. **飞轮必须增加“分析不等于授权”的机器闸。** 新增 351 项优先级队列：23 HOLD、18 BRIDGE、14 CTR、117 DEPTH、179 OBSERVE；每项带证据、目标页、可执行日期和复测日，但统一标记 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`。
 9. **GEO 回到官方第一方度量。** Google 仍以核心 SEO、索引与独特非商品化内容为地基；不需要 llms.txt、特殊 AI schema、机械 chunking 或为每个 query fan-out 变体造页。GSC Generative AI 报告与传统 query×page 排名表不能相加或互替。[Google AI features](kimi-cite://web?url=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fai-features "citation") [Google spam policies](kimi-cite://web?url=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fessentials%2Fspam-policies "citation")
 10. **30／60 天目标用可验证台阶表达**：先保护既有 T1，再增加固定词集 T1／T2、改善同词同页 CTR 与位次，最后把验证过的规格报价模块复制到同构品类。任何“保证首页”“已带来询盘订单”的说法都没有证据支持。
 
@@ -36,7 +36,7 @@
 | DSH 12-22 | k3-review PARTIAL；daily 等仍有旧 DeepSeek 通道问题 | 不是 K3.2 自然轮 | 历史事实保留，不改写为成功 |
 | DSH 12-23 | k3-review PARTIAL；daily 在 47 次工具调用后 402 FAILED | 切换发生在 21:20 后，因此当天没有 K3.2 自然定时轮 | 只对当前轮真实额度错误熔断，历史 DeepSeek 402 不再让新模型自锁 |
 | K3.2 Flash 隔离测试 | 请求证据为 `provider=kimi-coding`、`model=k3d2-flash`、`reasoningEffort=low`，正常完成 | 只证明隔离调用链可行 | **不得冒充自然轮验收** |
-| K3.2 Flash 自然首跑 | 预定 12-24 12:05 k3-review，之后 18:07 watchdog、18:17 daily | 本报告 10:36 截点时未到 12:05 | 到点后核 request header、当日 bus、当日报告、lastDelivery 与锁释放五件证据 |
+| K3.2 Flash k3-review 自然首跑 | 12-24 12:05 实际投递，12:16:01 finish | 五证据 `VERIFIED_PASS`（VERDICT PARTIAL，属合法完整交付） | 已落地只读验收器并补契约；下一观察窗 18:07 watchdog／18:17 daily |
 
 ### 2.2 自然轮验收标准
 
@@ -55,7 +55,7 @@
 ### 3.1 数据边界
 
 - 原始文件 SHA-256：`99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769`。
-- 这是 **28 天滚动 query×page 联合维度可见子集**，不是 12-23 单日，也不是 property 总量；本包没有同窗 property 总盘，故不计算覆盖率。
+- 这是 **28 天滚动 query×page 联合维度可见子集**，不是单日或 property 总量。12-06／12:06 同日三维 bundle 补齐后，property 日期维为 27 个有效日（2026-11-26…**2026-12-22**，actual_data_end=12-22），请求窗仍写至 12-23；query×page 本身无日期列，因此用同日 property 有效数据窗作为整体保守截止口径。property／page／query×page 三套数据不互算覆盖率。
 - CTR＝`sum(clicks) / sum(impressions)`；位次＝`sum(position × impressions) / sum(impressions)`，不是行平均。
 - 同一查询要同时报告 `query_weighted_position`（跨页）与 `main_position`（某承接页自身行）；手工搜索只是单点快照，不替代 GSC。[GSC 指标说明](kimi-cite://web?url=https%3A%2F%2Fsupport.google.com%2Fwebmasters%2Fanswer%2F7042828%3Fhl%3Den "citation")
 
@@ -246,7 +246,7 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 
 | 日期／门禁 | 最优动作 | 明确不做 |
 |---|---|---|
-| **12-24** | 只观察 K3.2 Flash 自然轮五件证据；weekly 前置数据与规则已备好 | 不用隔离冒烟代替自然轮；不改冻结页面 |
+| **12-24** | k3-review 自然轮五证据已 `VERIFIED_PASS`；其 T1 数据口径非 src 修复已完成；18:07／18:17 继续观察 watchdog／daily 自然轮 | 不提前改 T2／T3 的 `src/`；不把后续未到点车道写成成功 |
 | **12-25 weekly** | 抓新包，固定 126／213／12、ja 固定 12 行、官方 GEO／GSC 基线、队列 SHA／actual_data_end 核验 | 不拿动态词集 T1 或旧 xlsx 冒充现状 |
 | **12-26** | 已到期的证书卡做 ALREADY_VERIFIED_LIVE 幂等关闭；AEO 每周最多一篇单变量 | 不重复改已上线证书正文 |
 | **12-29／12-30** | 批次 A／B D7 复测，记录实际数据截止与有效覆盖天数；同词同页判断 | 不把 28 天滚动窗差值直接当归因 |
@@ -282,8 +282,8 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 ## 十一、递归自进化已落地：从“写报告”升级为“可消费、可复算、可阻断”的机器闭环
 
 1. **共享契约 §7 已更新**：五车道消费队列前必须核对窗口、actual_data_end、SHA；双位次并读；冻结期只读；每页每轮一个变量；报告回写 query／target_url／action／evidence／eligible_after／next_retest。
-2. **行动队列已生成**：351 个固定词逐项分类，18 HOLD／23 BRIDGE／14 CTR／117 DEPTH／179 OBSERVE。低曝光即使首页也只 OBSERVE；分流词只有至少一条主承接行 ≤20 才进入 BRIDGE，避免月曆／海报等双深位词误入近首页池。
-3. **数据窗口技术债已修复**：队列生成器不再硬编码 2026-12-23，而是从当日 `gsc-query-page-manifest.json` 读取，并校验 run_date、status、CSV SHA-256 与 summary 窗口一致。
+2. **行动队列已生成**：351 个固定词逐项分类，23 HOLD／18 BRIDGE／14 CTR／117 DEPTH／179 OBSERVE。低曝光即使首页也只 OBSERVE；分流词只有至少一条主承接行 ≤20 才进入 BRIDGE，避免月曆／海报等双深位词误入近首页池；跨页 T1 且主行也 T1（或官方 INTENDED_HOLDS）先保护，避免把双首页资产误排为桥接改造。
+3. **数据窗口技术债二次修复并 fail-closed**：初版只把硬编码改为读 qxp manifest 的 `requested_window.end_date`，仍把请求末日误当 actual。经 K3.2 自然轮复核后已改为读同日 `gsc-bundle-manifest.json` 的 property `actual_data_end`，并交叉验证 property CSV 最后日期与 SHA；`source_window/requested_end_date` 保留请求窗 `…12-23`，`actual_data_end` 为 `2026-12-22`。缺 bundle 直接报错，不回退。
 4. **防误执行**：队列权威字段固定为 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`；BRIDGE／CTR／DEPTH 仍受 D7／K3／冻结门控。
 5. **GEO 与业务事实隔离**：官方 AI 报告、传统 GSC、技术上线、询盘订单分别验收；IndexNow 只作通知；无人工台账就写 UNKNOWN。
 6. **图表与数据同源**：三张图由队列与固定词集 JSON 生成；doujinshi 为 BRIDGE 蓝点，adhesive 为 CTR 金点，标签错位已修正并目视复核。
@@ -313,7 +313,7 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 
 | 检查 | 结果 |
 |---|---|
-| `build-priority-action-queue.py --date 2026-12-24 --previous 2026-12-23` | PASS；原始 locale 与固定词集字段独立复算一致，351 唯一词保留 |
+| `build-priority-action-queue.py --selftest` 及正式重算 | PASS；actual_data_end 取自 property 有效数据截止（12-22）并与 CSV 末日／SHA 一致，缺 bundle fail-closed；351 唯一词保留 |
 | Python `py_compile`（队列／图表脚本） | PASS |
 | `dsh-lane-bus.py selftest` | **10/10 PASS**，隔离目录，不碰生产锁 |
 | `money-keyword-page-map.py --selftest` | **14/14 PASS** |
@@ -322,6 +322,7 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 | `rule-translation-guard.js` | 0 命中，3 条 SHA-256 绑定一致 |
 | `node --check scripts/lane-status.mjs` | PASS |
 | 4 份核心 JSON 解析 | PASS |
+| `verify-k32-natural-run.mjs --selftest` 与正式验收 | 自检 5/5 PASS；12:05 k3-review 正式验收 exit 0、`VERIFIED_PASS` |
 | `git diff -- src/` 与 staged `src/` | 均为空，本轮页面源码改动 **0** |
 
 本轮无 `src/` 改动，因此不额外运行构建、不单独 push 触发 Cloudflare Pages build；本地精确归档后，待有正常源码批次或车道 push 时按 `safe-push.mjs origin_ssh` 顺带推送。
@@ -334,4 +335,18 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 - en 16 品类：[en-category-opportunity-summary.csv](../docs/assets/2026-12-24/en-category-opportunity-summary.csv)
 - 原始联合子集：[gsc-query-page-28d.csv](../docs/assets/2026-12-24/gsc-query-page-28d.csv)
 
-> **最终一句话**：先把 K3.2 自然轮证据链跑实，再在 D7 后按“证书／rush → 食品包装 → 贴纸锚对称 → en G2／AEO → 深位整页工程”逐页单变量推进；用固定词集 T1／T2、同词同页 CTR／位次与真实人工询盘链路验收，绝不以内容数量、动态分母或 CTA 点击冒充增长。
+---
+
+## 十四、执行后补记（2026-12-24 12:22）：K3.2 首自然轮通过与其驱动的递归修正
+
+1. **自然轮事实**：`ZP-k3-review` 在 12:05 真实触发，`kimi-coding/k3d2-flash/low` 请求头核验通过，12:16:01 完成 `PARTIAL` 闭环；验收器退出码 0（`VERIFIED_PASS`）。详见 [12-24 自然轮与递归门禁执行审计](2026-12-24-k32-first-natural-run-and-recursive-gate-audit.md) 与 [机器验收 JSON](../docs/assets/2026-12-24/k32-natural-run-k3-review-verification.json)。
+2. **K3 独立验收的业务价值立即兑现**：它抓出了 host 队列脚本把请求窗 12-23 误写为 `actual_data_end` 的错误。本项非 src T1 已由 host 当场修复并复算通过，契约已写幂等 `ALREADY_DONE`，今晚 daily 不得重做。
+3. **G2 队列额外修正**：5 个跨页与主行均 T1 的词从 BRIDGE 回到 HOLD；最终分布保持 **23 HOLD／18 BRIDGE／14 CTR／117 DEPTH／179 OBSERVE**。
+4. **内联 prompt 冲突已用共享契约覆盖**：旧 xlsx 不触发 k3 自锁；Blog 示例候选中的冻结页不可写；K3 报告 T3 也纳入消费范围。
+5. **后续任务已排队但绝不提前执行**：任务队列总数 85→88，`READY` 仍 5 不变，原有 85 卡均未被改状态。
+   - `TASK-20261230-CERT-GENERIC-FAQ-TRUTH`（SCHEDULED）：已收敛为两个文件的 certificates-only 条件（2 条专属 FAQ 保留、8 条 general FAQ 与 school orderFlow 仅在此页关闭）；只读证据见 [cert-faq-d7-prep-audit.json](../docs/assets/2026-12-24/cert-faq-d7-prep-audit.json)。
+   - `TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N`（SCHEDULED）：第一阶段只做 per-locale FAQ 同一数组驱动 schema 与可见，不原样恢复旧硬时效，不混入整页正文翻译。
+   - `TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N`（SCHEDULED）：须 FAQ 批上线满 7 天、探针 PASS 且 K3／主控核準后才可升级，按最小组件范围处理其余 CJK。
+6. **下一观察窗口**：今天 18:07 `ZP-cron-watchdog` 与 18:17 `ZP-daily-content` 是它们各自的首个 K3.2 自然轮。届时逐条运行验收器；daily 的非 src T1 应幂等 `ALREADY_DONE`，其余 src 仍受 12-30 冻结门约束。
+
+> **最终一句话**：K3.2 已证明能通过自然调度真实验收并反向抓出策略执行错误；下一阶段让它持续干这种“证据闭环＋独立挑错”的活，把页面改动严格留到过门后的最小单变量批次。

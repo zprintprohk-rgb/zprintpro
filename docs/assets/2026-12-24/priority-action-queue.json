@@ -1,15 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T10:41:25+08:00",
+  "generated_at": "2026-12-24T12:23:07+08:00",
   "source_date": "2026-12-24",
   "source_window": "2026-11-26..2026-12-23",
-  "actual_data_end": "2026-12-23",
+  "requested_end_date": "2026-12-23",
+  "actual_data_end": "2026-12-22",
+  "effective_data_window": "2026-11-26..2026-12-22",
+  "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end",
   "source_csv_sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
   "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
   "consumer_rule": "Classify by target-page row and cross-page row first. Observe only during freeze. One page/one variable per round; record action, evidence and retest date.",
   "counts": {
-    "HOLD": 18,
-    "BRIDGE": 23,
+    "HOLD": 23,
+    "BRIDGE": 18,
     "CTR": 14,
     "DEPTH": 117,
     "OBSERVE": 179
@@ -35,7 +38,7 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
@@ -60,7 +63,7 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
@@ -85,11 +88,36 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
       "priority_rank": 3
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a1 印刷 即日",
+      "topic": "posters",
+      "intent_class": "TRANSACTIONAL_MONEY",
+      "action": "HOLD",
+      "recommended_wave": "PROTECT",
+      "target_url": "/zh-hk/product/a1-posters/",
+      "observed_main_page": "/zh-hk/",
+      "clicks": 1,
+      "impressions": 58,
+      "query_ctr_pct": 1.7241,
+      "cross_page_position": 6.1686,
+      "main_page_position": 4.29,
+      "main_page_impressions": 34,
+      "action_band": "G1_NEAR_OR_ON_PAGE1+ROUTE_SPLIT_OR_MISMATCH",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+      "eligible_after": null,
+      "next_retest": "2026-12-30",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
+      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
+      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
+      "source_date": "2026-12-24",
+      "priority_rank": 4
     },
     {
       "locale": "en",
@@ -110,11 +138,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 4
+      "priority_rank": 5
     },
     {
       "locale": "zh-hk",
@@ -135,11 +163,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 5
+      "priority_rank": 6
     },
     {
       "locale": "zh-hk",
@@ -164,7 +192,32 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 6
+      "priority_rank": 7
+    },
+    {
+      "locale": "zh-hk",
+      "query": "a2 印刷 即日",
+      "topic": "posters",
+      "intent_class": "TRANSACTIONAL_MONEY",
+      "action": "HOLD",
+      "recommended_wave": "PROTECT",
+      "target_url": "/zh-hk/category/posters/",
+      "observed_main_page": "/zh-hk/",
+      "clicks": 0,
+      "impressions": 34,
+      "query_ctr_pct": 0.0,
+      "cross_page_position": 6.5874,
+      "main_page_position": 6.09,
+      "main_page_impressions": 33,
+      "action_band": "G1_NEAR_OR_ON_PAGE1+ROUTE_SPLIT_OR_MISMATCH",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+      "eligible_after": null,
+      "next_retest": "2026-12-30",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
+      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
+      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
+      "source_date": "2026-12-24",
+      "priority_rank": 8
     },
     {
       "locale": "zh-hk",
@@ -185,11 +238,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 7
+      "priority_rank": 9
     },
     {
       "locale": "en",
@@ -210,11 +263,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 8
+      "priority_rank": 10
     },
     {
       "locale": "zh-hk",
@@ -235,11 +288,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 9
+      "priority_rank": 11
     },
     {
       "locale": "zh-hk",
@@ -260,11 +313,36 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 10
+      "priority_rank": 12
+    },
+    {
+      "locale": "zh-hk",
+      "query": "利是封2027",
+      "topic": "red-packets",
+      "intent_class": "CATEGORY_OR_DISCOVERY",
+      "action": "HOLD",
+      "recommended_wave": "PROTECT",
+      "target_url": "/zh-hk/category/red-packets/",
+      "observed_main_page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+      "clicks": 0,
+      "impressions": 21,
+      "query_ctr_pct": 0.0,
+      "cross_page_position": 8.29,
+      "main_page_position": 8.29,
+      "main_page_impressions": 21,
+      "action_band": "G1_NEAR_OR_ON_PAGE1+BLOG_SWALLOWS_OR_ASSISTS",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+      "eligible_after": null,
+      "next_retest": "2026-12-30",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
+      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
+      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
+      "source_date": "2026-12-24",
+      "priority_rank": 13
     },
     {
       "locale": "ja",
@@ -285,11 +363,36 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-27",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 11
+      "priority_rank": 14
+    },
+    {
+      "locale": "zh-hk",
+      "query": "2027利是封",
+      "topic": "red-packets",
+      "intent_class": "CATEGORY_OR_DISCOVERY",
+      "action": "HOLD",
+      "recommended_wave": "PROTECT",
+      "target_url": "/zh-hk/category/red-packets/",
+      "observed_main_page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+      "clicks": 0,
+      "impressions": 18,
+      "query_ctr_pct": 0.0,
+      "cross_page_position": 8.17,
+      "main_page_position": 8.17,
+      "main_page_impressions": 18,
+      "action_band": "G1_NEAR_OR_ON_PAGE1+BLOG_SWALLOWS_OR_ASSISTS",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+      "eligible_after": null,
+      "next_retest": "2026-12-30",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
+      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
+      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
+      "source_date": "2026-12-24",
+      "priority_rank": 15
     },
     {
       "locale": "zh-hk",
@@ -310,11 +413,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 12
+      "priority_rank": 16
     },
     {
       "locale": "zh-hk",
@@ -335,11 +438,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 13
+      "priority_rank": 17
     },
     {
       "locale": "en",
@@ -360,11 +463,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 14
+      "priority_rank": 18
     },
     {
       "locale": "zh-hk",
@@ -385,11 +488,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 15
+      "priority_rank": 19
     },
     {
       "locale": "zh-hk",
@@ -410,11 +513,36 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 16
+      "priority_rank": 20
+    },
+    {
+      "locale": "zh-hk",
+      "query": "同人本印刷",
+      "topic": "japan-doujin",
+      "intent_class": "TRANSACTIONAL_MONEY",
+      "action": "HOLD",
+      "recommended_wave": "PROTECT",
+      "target_url": "/zh-hk/category/japan-doujin/",
+      "observed_main_page": "/zh-hk/blog/doujin-circle-printing-guide/",
+      "clicks": 2,
+      "impressions": 12,
+      "query_ctr_pct": 16.6667,
+      "cross_page_position": 4.25,
+      "main_page_position": 2.5,
+      "main_page_impressions": 8,
+      "action_band": "G1_NEAR_OR_ON_PAGE1+BLOG_SWALLOWS_OR_ASSISTS",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+      "eligible_after": null,
+      "next_retest": "2026-12-30",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
+      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
+      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
+      "source_date": "2026-12-24",
+      "priority_rank": 21
     },
     {
       "locale": "zh-hk",
@@ -435,11 +563,11 @@
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": null,
       "next_retest": "2026-12-30",
-      "reason": "固定词集 T1 且主承接待保护；冻结标题，保留当前搜索资产。",
+      "reason": "跨页 T1 且（观测主行也在首页或官方裁决保护主承接）；保护现有搜索资产，不因 Blog 辅助标签误做桥接或深位改造。",
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 17
+      "priority_rank": 22
     },
     {
       "locale": "zh-hk",
@@ -464,7 +592,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 18
+      "priority_rank": 23
     },
     {
       "locale": "zh-hk",
@@ -489,7 +617,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 19
+      "priority_rank": 24
     },
     {
       "locale": "zh-hk",
@@ -514,7 +642,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 20
+      "priority_rank": 25
     },
     {
       "locale": "zh-hk",
@@ -539,7 +667,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 21
+      "priority_rank": 26
     },
     {
       "locale": "en",
@@ -564,7 +692,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 22
+      "priority_rank": 27
     },
     {
       "locale": "zh-hk",
@@ -589,7 +717,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 23
+      "priority_rank": 28
     },
     {
       "locale": "en",
@@ -614,7 +742,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 24
+      "priority_rank": 29
     },
     {
       "locale": "en",
@@ -639,7 +767,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 25
+      "priority_rank": 30
     },
     {
       "locale": "zh-hk",
@@ -664,7 +792,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 26
+      "priority_rank": 31
     },
     {
       "locale": "en",
@@ -689,32 +817,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 27
-    },
-    {
-      "locale": "zh-hk",
-      "query": "a1 印刷 即日",
-      "topic": "posters",
-      "intent_class": "TRANSACTIONAL_MONEY",
-      "action": "BRIDGE",
-      "recommended_wave": "WAVE_1_NEAR_PAGE1",
-      "target_url": "/zh-hk/product/a1-posters/",
-      "observed_main_page": "/zh-hk/",
-      "clicks": 1,
-      "impressions": 58,
-      "query_ctr_pct": 1.7241,
-      "cross_page_position": 6.1686,
-      "main_page_position": 4.29,
-      "main_page_impressions": 34,
-      "action_band": "G1_NEAR_OR_ON_PAGE1+ROUTE_SPLIT_OR_MISMATCH",
-      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
-      "eligible_after": "2026-12-30",
-      "next_retest": "2026-12-30",
-      "reason": "至少一条主承接行在近首页且存在分流；先理顺词页分工，不删页、不改 canonical。",
-      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
-      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
-      "source_date": "2026-12-24",
-      "priority_rank": 28
+      "priority_rank": 32
     },
     {
       "locale": "zh-hk",
@@ -739,7 +842,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 29
+      "priority_rank": 33
     },
     {
       "locale": "en",
@@ -764,7 +867,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 30
+      "priority_rank": 34
     },
     {
       "locale": "en",
@@ -789,32 +892,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 31
-    },
-    {
-      "locale": "zh-hk",
-      "query": "a2 印刷 即日",
-      "topic": "posters",
-      "intent_class": "TRANSACTIONAL_MONEY",
-      "action": "BRIDGE",
-      "recommended_wave": "WAVE_1_NEAR_PAGE1",
-      "target_url": "/zh-hk/category/posters/",
-      "observed_main_page": "/zh-hk/",
-      "clicks": 0,
-      "impressions": 34,
-      "query_ctr_pct": 0.0,
-      "cross_page_position": 6.5874,
-      "main_page_position": 6.09,
-      "main_page_impressions": 33,
-      "action_band": "G1_NEAR_OR_ON_PAGE1+ROUTE_SPLIT_OR_MISMATCH",
-      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
-      "eligible_after": "2026-12-30",
-      "next_retest": "2026-12-30",
-      "reason": "至少一条主承接行在近首页且存在分流；先理顺词页分工，不删页、不改 canonical。",
-      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
-      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
-      "source_date": "2026-12-24",
-      "priority_rank": 32
+      "priority_rank": 35
     },
     {
       "locale": "zh-hk",
@@ -839,57 +917,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 33
-    },
-    {
-      "locale": "zh-hk",
-      "query": "利是封2027",
-      "topic": "red-packets",
-      "intent_class": "CATEGORY_OR_DISCOVERY",
-      "action": "BRIDGE",
-      "recommended_wave": "WAVE_2_CONTROLLED",
-      "target_url": "/zh-hk/category/red-packets/",
-      "observed_main_page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
-      "clicks": 0,
-      "impressions": 21,
-      "query_ctr_pct": 0.0,
-      "cross_page_position": 8.29,
-      "main_page_position": 8.29,
-      "main_page_impressions": 21,
-      "action_band": "G1_NEAR_OR_ON_PAGE1+BLOG_SWALLOWS_OR_ASSISTS",
-      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
-      "eligible_after": "2026-12-30",
-      "next_retest": "2026-12-30",
-      "reason": "答案页在近首页/首页；保留答案意图并建立到主转化页的规格报价桥。",
-      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
-      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
-      "source_date": "2026-12-24",
-      "priority_rank": 34
-    },
-    {
-      "locale": "zh-hk",
-      "query": "2027利是封",
-      "topic": "red-packets",
-      "intent_class": "CATEGORY_OR_DISCOVERY",
-      "action": "BRIDGE",
-      "recommended_wave": "WAVE_2_CONTROLLED",
-      "target_url": "/zh-hk/category/red-packets/",
-      "observed_main_page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
-      "clicks": 0,
-      "impressions": 18,
-      "query_ctr_pct": 0.0,
-      "cross_page_position": 8.17,
-      "main_page_position": 8.17,
-      "main_page_impressions": 18,
-      "action_band": "G1_NEAR_OR_ON_PAGE1+BLOG_SWALLOWS_OR_ASSISTS",
-      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
-      "eligible_after": "2026-12-30",
-      "next_retest": "2026-12-30",
-      "reason": "答案页在近首页/首页；保留答案意图并建立到主转化页的规格报价桥。",
-      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
-      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
-      "source_date": "2026-12-24",
-      "priority_rank": 35
+      "priority_rank": 36
     },
     {
       "locale": "en",
@@ -914,7 +942,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 36
+      "priority_rank": 37
     },
     {
       "locale": "zh-hk",
@@ -939,7 +967,7 @@
       "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
       "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
       "source_date": "2026-12-24",
-      "priority_rank": 37
+      "priority_rank": 38
     },
     {
       "locale": "zh-hk",
@@ -957,31 +985,6 @@
       "main_page_position": 11.82,
       "main_page_impressions": 17,
       "action_band": "G2_PAGE1_TO_PAGE2+BLOG_SWALLOWS_OR_ASSISTS",
-      "data_status": "OBSERVED_QUERY_PAGE_ROWS",
-      "eligible_after": "2026-12-30",
-      "next_retest": "2026-12-30",
-      "reason": "答案页在近首页/首页；保留答案意图并建立到主转化页的规格报价桥。",
-      "forbidden": "D7 前不改 title/meta/H1；不删页、不改 canonical/301；不发明价格、MOQ、交期或 AI 引用；READY 不等于授权。",
-      "acceptance": "同词同页复测并分别报告跨页位次与目标页自身位次；记录点击/曝光/CTR，技术上线与排名效果分开验收。",
-      "source_date": "2026-12-24",
-      "priority_rank": 38
-    },
-    {
-      "locale": "zh-hk",
-      "query": "同人本印刷",
-      "topic": "japan-doujin",
-      "intent_class": "TRANSACTIONAL_MONEY",
-      "action": "BRIDGE",
-      "recommended_wave": "WAVE_2_CONTROLLED",
-      "target_url": "/zh-hk/category/japan-doujin/",
-      "observed_main_page": "/zh-hk/blog/doujin-circle-printing-guide/",
-      "clicks": 2,
-      "impressions": 12,
-      "query_ctr_pct": 16.6667,
-      "cross_page_position": 4.25,
-      "main_page_position": 2.5,
-      "main_page_impressions": 8,
-      "action_band": "G1_NEAR_OR_ON_PAGE1+BLOG_SWALLOWS_OR_ASSISTS",
       "data_status": "OBSERVED_QUERY_PAGE_ROWS",
       "eligible_after": "2026-12-30",
       "next_retest": "2026-12-30",
