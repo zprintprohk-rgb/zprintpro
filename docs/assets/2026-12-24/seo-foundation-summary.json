@@ -1,0 +1,880 @@
+{
+ "generated_at_local": "2026-12-24 20:51:53",
+ "source_gsc": {
+  "csv": "docs/assets/2026-12-24/gsc-query-page-28d.csv",
+  "requested_window_pt": "2026-11-26..2026-12-23 (actual_data_end=2026-12-22 per 12-24 crosscheck)",
+  "joined_dimension_caveat": "query×page is an anonymized/joined subset; sums of bucket impressions do not equal property total clicks. CTA/impressions != orders."
+ },
+ "money_definition_note": "Brand queries containing 智印港/ZprintPro excluded; commercial modifier/printing terms per locale; buckets grouped by URL locale (cross-locale impressions reported separately as other_locale_imps). Same-locale sum and (-imps, pos) tie-break verified against fixed maps.",
+ "gsc_routing_summary": {
+  "csv_path": "docs\\assets\\2026-12-24\\gsc-query-page-28d.csv",
+  "total_query_page_rows_read": 3065,
+  "unique_queries_total": 2298,
+  "money_buckets_with_imps_gt_0": 986,
+  "unique_money_queries": 955,
+  "by_locale": {
+   "zh-hk": {
+    "money_buckets": 342,
+    "money_bucket_imps_sum": 9672,
+    "money_bucket_clicks_sum": 18,
+    "action_class_counts": {
+     "ROUTE_FROM_BLOG_OR_FIX_INTENT": 21,
+     "WATCH_LOW_VOLUME_OR_OTHER": 275,
+     "DIFFERENTIATE_MULTI_URL_INTENT": 25,
+     "PROTECT_COMMERCIAL_WINNER": 20,
+     "PROTECT_INFO_GUIDE_AND_GEO_BRIDGE": 1
+    },
+    "action_class_imps": {
+     "DIFFERENTIATE_MULTI_URL_INTENT": 5394,
+     "PROTECT_COMMERCIAL_WINNER": 1277,
+     "PROTECT_INFO_GUIDE_AND_GEO_BRIDGE": 1,
+     "ROUTE_FROM_BLOG_OR_FIX_INTENT": 1639,
+     "WATCH_LOW_VOLUME_OR_OTHER": 1361
+    },
+    "split_two_urls_count": 44,
+    "blog_top_over_commercial_count": 26,
+    "cross_locale_share_count": 10
+   },
+   "en": {
+    "money_buckets": 406,
+    "money_bucket_imps_sum": 1849,
+    "money_bucket_clicks_sum": 1,
+    "action_class_counts": {
+     "WATCH_LOW_VOLUME_OR_OTHER": 360,
+     "PROTECT_COMMERCIAL_WINNER": 30,
+     "PROTECT_INFO_GUIDE_AND_GEO_BRIDGE": 10,
+     "ROUTE_FROM_BLOG_OR_FIX_INTENT": 6
+    },
+    "action_class_imps": {
+     "PROTECT_COMMERCIAL_WINNER": 693,
+     "PROTECT_INFO_GUIDE_AND_GEO_BRIDGE": 137,
+     "ROUTE_FROM_BLOG_OR_FIX_INTENT": 232,
+     "WATCH_LOW_VOLUME_OR_OTHER": 787
+    },
+    "split_two_urls_count": 3,
+    "blog_top_over_commercial_count": 6,
+    "cross_locale_share_count": 6
+   },
+   "ja": {
+    "money_buckets": 238,
+    "money_bucket_imps_sum": 1660,
+    "money_bucket_clicks_sum": 5,
+    "action_class_counts": {
+     "WATCH_LOW_VOLUME_OR_OTHER": 201,
+     "DIFFERENTIATE_MULTI_URL_INTENT": 1,
+     "PROTECT_COMMERCIAL_WINNER": 36
+    },
+    "action_class_imps": {
+     "DIFFERENTIATE_MULTI_URL_INTENT": 51,
+     "PROTECT_COMMERCIAL_WINNER": 1086,
+     "WATCH_LOW_VOLUME_OR_OTHER": 523
+    },
+    "split_two_urls_count": 4,
+    "blog_top_over_commercial_count": 0,
+    "cross_locale_share_count": 4
+   }
+  },
+  "fixed_map_crosscheck": {
+   "zh126": {
+    "present": true,
+    "overlap": 125,
+    "main_match": 125,
+    "imps_match": 125,
+    "clicks_match": 125,
+    "all_match": true
+   },
+   "en213": {
+    "present": true,
+    "overlap": 106,
+    "main_match": 106,
+    "imps_match": 106,
+    "clicks_match": 106,
+    "all_match": true
+   }
+  }
+ },
+ "routing_action_examples": {
+  "route_from_blog_or_intent_top30": [
+   {
+    "query": "書刊印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 329,
+    "top_url": "https://zprintpro.com/zh-hk/blog/book-buying-guide/",
+    "top_pos": 41.88,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/category/books/",
+    "best_commercial_pos": 56.99,
+    "commercial_share": 0.5805,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "騎馬釘印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 216,
+    "top_url": "https://zprintpro.com/zh-hk/blog/saddle-stitch-booklet-printing-guide/",
+    "top_pos": 43.61,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/saddle-stitch-booklets/",
+    "best_commercial_pos": 40.39,
+    "commercial_share": 0.4907,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "易拉架印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 196,
+    "top_url": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+    "top_pos": 50.72,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/roll-up-banners/",
+    "best_commercial_pos": 68.73,
+    "commercial_share": 0.4847,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "印刷公司",
+    "url_locale": "zh-hk",
+    "bucket_imps": 162,
+    "top_url": "https://zprintpro.com/zh-hk/blog/hong-kong-printing-guide/",
+    "top_pos": 38.59,
+    "best_commercial_url": "",
+    "best_commercial_pos": null,
+    "commercial_share": 0.0,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "膠裝書印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 146,
+    "top_url": "https://zprintpro.com/zh-hk/blog/book-buying-guide/",
+    "top_pos": 50.72,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/category/books/",
+    "best_commercial_pos": 81.69,
+    "commercial_share": 0.589,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "學校印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 111,
+    "top_url": "https://zprintpro.com/zh-hk/blog/campus-education-printing-pillar-guide/",
+    "top_pos": 14.12,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/category/educational/",
+    "best_commercial_pos": 37.47,
+    "commercial_share": 0.4234,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "易拉架製作",
+    "url_locale": "zh-hk",
+    "bucket_imps": 109,
+    "top_url": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+    "top_pos": 65.08,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/roll-up-banners/",
+    "best_commercial_pos": 46.39,
+    "commercial_share": 0.2569,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "china catalog printing",
+    "url_locale": "en",
+    "bucket_imps": 96,
+    "top_url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+    "top_pos": 15.42,
+    "best_commercial_url": "https://zprintpro.com/en/product/catalog-printing/",
+    "best_commercial_pos": 26.93,
+    "commercial_share": 0.1562,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "食品包裝袋印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 79,
+    "top_url": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+    "top_pos": 11.96,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "best_commercial_pos": 43.91,
+    "commercial_share": 0.4051,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "易拉架價錢",
+    "url_locale": "zh-hk",
+    "bucket_imps": 46,
+    "top_url": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+    "top_pos": 28.7,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/roll-up-banners/",
+    "best_commercial_pos": 45.5,
+    "commercial_share": 0.0435,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "catalog printing china",
+    "url_locale": "en",
+    "bucket_imps": 45,
+    "top_url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+    "top_pos": 16.32,
+    "best_commercial_url": "https://zprintpro.com/en/product/catalog-printing/",
+    "best_commercial_pos": 29.5,
+    "commercial_share": 0.0889,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "即日急件",
+    "url_locale": "zh-hk",
+    "bucket_imps": 45,
+    "top_url": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+    "top_pos": 12.43,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+    "best_commercial_pos": 19.0,
+    "commercial_share": 0.1333,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "餐牌製作",
+    "url_locale": "zh-hk",
+    "bucket_imps": 41,
+    "top_url": "https://zprintpro.com/zh-hk/blog/restaurant-menu-printing-guide/",
+    "top_pos": 39.89,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/category/menus/",
+    "best_commercial_pos": 79.16,
+    "commercial_share": 0.5366,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "catalogue printing china",
+    "url_locale": "en",
+    "bucket_imps": 35,
+    "top_url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+    "top_pos": 17.14,
+    "best_commercial_url": "https://zprintpro.com/en/product/catalog-printing/",
+    "best_commercial_pos": 26.93,
+    "commercial_share": 0.4,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "paper bag manufacturer faq",
+    "url_locale": "en",
+    "bucket_imps": 31,
+    "top_url": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+    "top_pos": 17.03,
+    "best_commercial_url": "",
+    "best_commercial_pos": null,
+    "commercial_share": 0.0,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "教科書 印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 30,
+    "top_url": "https://zprintpro.com/zh-hk/blog/textbook-printing-guide/",
+    "top_pos": 63.2,
+    "best_commercial_url": "",
+    "best_commercial_pos": null,
+    "commercial_share": 0.0,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "即日印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 26,
+    "top_url": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+    "top_pos": 10.61,
+    "best_commercial_url": "",
+    "best_commercial_pos": null,
+    "commercial_share": 0.0,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "what affects paper bag price",
+    "url_locale": "en",
+    "bucket_imps": 15,
+    "top_url": "https://zprintpro.com/en/blog/paper-bag-buying-guide/",
+    "top_pos": 13.33,
+    "best_commercial_url": "",
+    "best_commercial_pos": null,
+    "commercial_share": 0.0,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "證書印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 15,
+    "top_url": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+    "top_pos": 9.62,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/certificates/",
+    "best_commercial_pos": 23.0,
+    "commercial_share": 0.1333,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "急件",
+    "url_locale": "zh-hk",
+    "bucket_imps": 14,
+    "top_url": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+    "top_pos": 9.11,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+    "best_commercial_pos": 32.0,
+    "commercial_share": 0.3571,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "燙金印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 14,
+    "top_url": "https://zprintpro.com/zh-hk/blog/foil-stamping-3-applications-2026/",
+    "top_pos": 11.92,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/foil-stickers/",
+    "best_commercial_pos": 35.0,
+    "commercial_share": 0.1429,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "a1 poster printing prices",
+    "url_locale": "zh-hk",
+    "bucket_imps": 13,
+    "top_url": "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/",
+    "top_pos": 51.38,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+    "best_commercial_pos": 36.25,
+    "commercial_share": 0.3846,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "同人本印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 12,
+    "top_url": "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+    "top_pos": 2.5,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/doujinshi-printing/",
+    "best_commercial_pos": 7.75,
+    "commercial_share": 0.3333,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "易拉架訂製",
+    "url_locale": "zh-hk",
+    "bucket_imps": 12,
+    "top_url": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+    "top_pos": 38.44,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/roll-up-banners/",
+    "best_commercial_pos": 14.0,
+    "commercial_share": 0.25,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "特急印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 12,
+    "top_url": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+    "top_pos": 9.2,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/product/doujinshi-printing/",
+    "best_commercial_pos": 25.6,
+    "commercial_share": 0.5,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "a3海報印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 11,
+    "top_url": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+    "top_pos": 13.88,
+    "best_commercial_url": "https://zprintpro.com/zh-hk/category/posters/",
+    "best_commercial_pos": 56.0,
+    "commercial_share": 0.0909,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "catalogs printing china",
+    "url_locale": "en",
+    "bucket_imps": 10,
+    "top_url": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+    "top_pos": 19.17,
+    "best_commercial_url": "https://zprintpro.com/en/product/catalog-printing/",
+    "best_commercial_pos": 41.75,
+    "commercial_share": 0.4,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   }
+  ],
+  "multi_url_split_top25": [
+   {
+    "query": "月曆印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 726,
+    "top_url": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+    "top_share": 0.478,
+    "second_url": "https://zprintpro.com/zh-hk/category/calendars/",
+    "second_share": 0.3292,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "海報印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 469,
+    "top_url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+    "top_share": 0.2239,
+    "second_url": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+    "second_share": 0.2047,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "包裝盒訂製",
+    "url_locale": "zh-hk",
+    "bucket_imps": 419,
+    "top_url": "https://zprintpro.com/zh-hk/category/packaging/",
+    "top_share": 0.537,
+    "second_url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "second_share": 0.2148,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "食品包裝印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 416,
+    "top_url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "top_share": 0.5144,
+    "second_url": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+    "second_share": 0.375,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "poster 印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 333,
+    "top_url": "https://zprintpro.com/zh-hk/category/posters/",
+    "top_share": 0.2312,
+    "second_url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+    "second_share": 0.2252,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "宣傳單張印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 300,
+    "top_url": "https://zprintpro.com/zh-hk/category/flyers/",
+    "top_share": 0.51,
+    "second_url": "https://zprintpro.com/zh-hk/product/a4-flyers/",
+    "second_share": 0.2733,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "貼紙印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 278,
+    "top_url": "https://zprintpro.com/zh-hk/category/stickers/",
+    "top_share": 0.4317,
+    "second_url": "https://zprintpro.com/zh-hk/blog/sticker-guide/",
+    "second_share": 0.2518,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "月歷印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 275,
+    "top_url": "https://zprintpro.com/zh-hk/category/calendars/",
+    "top_share": 0.4145,
+    "second_url": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+    "second_share": 0.3418,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "印刷紙袋",
+    "url_locale": "zh-hk",
+    "bucket_imps": 262,
+    "top_url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+    "top_share": 0.4275,
+    "second_url": "https://zprintpro.com/zh-hk/product/handle-bags/",
+    "second_share": 0.2557,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "食品包裝訂製",
+    "url_locale": "zh-hk",
+    "bucket_imps": 220,
+    "top_url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "top_share": 0.5409,
+    "second_url": "https://zprintpro.com/zh-hk/category/packaging/",
+    "second_share": 0.3182,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "食品印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 204,
+    "top_url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "top_share": 0.5343,
+    "second_url": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+    "second_share": 0.3922,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "包裝盒印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 200,
+    "top_url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "top_share": 0.505,
+    "second_url": "https://zprintpro.com/zh-hk/category/packaging/",
+    "second_share": 0.345,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "紙盒印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 191,
+    "top_url": "https://zprintpro.com/zh-hk/category/packaging/",
+    "top_share": 0.3979,
+    "second_url": "https://zprintpro.com/zh-hk/product/kraft-paper-packaging-box/",
+    "second_share": 0.2147,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "利是封印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 132,
+    "top_url": "https://zprintpro.com/zh-hk/category/red-packets/",
+    "top_share": 0.5152,
+    "second_url": "https://zprintpro.com/zh-hk/product/custom-red-packets/",
+    "second_share": 0.2803,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "摺頁印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 129,
+    "top_url": "https://zprintpro.com/zh-hk/product/folded-leaflets/",
+    "top_share": 0.5194,
+    "second_url": "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/",
+    "second_share": 0.4806,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "膠裝書價格",
+    "url_locale": "zh-hk",
+    "bucket_imps": 124,
+    "top_url": "https://zprintpro.com/zh-hk/category/books/",
+    "top_share": 0.5565,
+    "second_url": "https://zprintpro.com/zh-hk/product/catalog-printing/",
+    "second_share": 0.4032,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "禮盒訂製",
+    "url_locale": "zh-hk",
+    "bucket_imps": 120,
+    "top_url": "https://zprintpro.com/zh-hk/product/rigid-boxes/",
+    "top_share": 0.5917,
+    "second_url": "https://zprintpro.com/zh-hk/category/packaging/",
+    "second_share": 0.3583,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "餐牌印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 117,
+    "top_url": "https://zprintpro.com/zh-hk/product/hardcover-menus/",
+    "top_share": 0.4444,
+    "second_url": "https://zprintpro.com/zh-hk/category/menus/",
+    "second_share": 0.3761,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "海報與印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 109,
+    "top_url": "https://zprintpro.com/zh-hk/category/posters/",
+    "top_share": 0.3578,
+    "second_url": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+    "second_share": 0.2018,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "利是封訂製",
+    "url_locale": "zh-hk",
+    "bucket_imps": 95,
+    "top_url": "https://zprintpro.com/zh-hk/category/red-packets/",
+    "top_share": 0.5474,
+    "second_url": "https://zprintpro.com/zh-hk/product/custom-red-packets/",
+    "second_share": 0.3684,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "喜帖印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 79,
+    "top_url": "https://zprintpro.com/zh-hk/category/wedding-invitations/",
+    "top_share": 0.5696,
+    "second_url": "https://zprintpro.com/zh-hk/product/foil-wedding-invitations/",
+    "second_share": 0.4304,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "貼紙製作",
+    "url_locale": "zh-hk",
+    "bucket_imps": 72,
+    "top_url": "https://zprintpro.com/zh-hk/category/stickers/",
+    "top_share": 0.5139,
+    "second_url": "https://zprintpro.com/zh-hk/blog/sticker-guide/",
+    "second_share": 0.4444,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "a1 印刷 即日",
+    "url_locale": "zh-hk",
+    "bucket_imps": 58,
+    "top_url": "https://zprintpro.com/zh-hk/",
+    "top_share": 0.5862,
+    "second_url": "https://zprintpro.com/zh-hk/product/a1-posters/",
+    "second_share": 0.4138,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "コミケ 印刷",
+    "url_locale": "ja",
+    "bucket_imps": 51,
+    "top_url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+    "top_share": 0.5098,
+    "second_url": "https://zprintpro.com/ja/category/japan-doujin/",
+    "second_share": 0.2549,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   },
+   {
+    "query": "海報印刷即日",
+    "url_locale": "zh-hk",
+    "bucket_imps": 39,
+    "top_url": "https://zprintpro.com/zh-hk/product/same-day-flyers/",
+    "top_share": 0.359,
+    "second_url": "https://zprintpro.com/zh-hk/product/a1-posters/",
+    "second_share": 0.3333,
+    "d7_eligible_after_no_exemption": "2027-01-01"
+   }
+  ],
+  "cross_locale_top20": [
+   {
+    "query": "china catalog printing",
+    "url_locale": "zh-hk",
+    "bucket_imps": 3,
+    "other_locale_imps": 96,
+    "top_url": "https://zprintpro.com/zh-hk/services/catalog-printing-china/"
+   },
+   {
+    "query": "教科書 印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 30,
+    "other_locale_imps": 79,
+    "top_url": "https://zprintpro.com/zh-hk/blog/textbook-printing-guide/"
+   },
+   {
+    "query": "教材 印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 1,
+    "other_locale_imps": 67,
+    "top_url": "https://zprintpro.com/zh-hk/category/educational/"
+   },
+   {
+    "query": "a2 poster printing",
+    "url_locale": "zh-hk",
+    "bucket_imps": 3,
+    "other_locale_imps": 65,
+    "top_url": "https://zprintpro.com/zh-hk/product/a2-posters/"
+   },
+   {
+    "query": "コミケ 印刷",
+    "url_locale": "zh-hk",
+    "bucket_imps": 1,
+    "other_locale_imps": 51,
+    "top_url": "https://zprintpro.com/zh-hk/blog/comiket-printing-prep-guide/"
+   },
+   {
+    "query": "z print",
+    "url_locale": "zh-hk",
+    "bucket_imps": 2,
+    "other_locale_imps": 22,
+    "top_url": "https://zprintpro.com/zh-hk/"
+   },
+   {
+    "query": "シール印刷 小ロット 安い",
+    "url_locale": "en",
+    "bucket_imps": 1,
+    "other_locale_imps": 16,
+    "top_url": "https://zprintpro.com/en/"
+   },
+   {
+    "query": "a2 printing",
+    "url_locale": "zh-hk",
+    "bucket_imps": 1,
+    "other_locale_imps": 16,
+    "top_url": "https://zprintpro.com/zh-hk/"
+   },
+   {
+    "query": "a1 poster printing prices",
+    "url_locale": "en",
+    "bucket_imps": 4,
+    "other_locale_imps": 13,
+    "top_url": "https://zprintpro.com/en/product/a1-posters/"
+   },
+   {
+    "query": "a1 poster print",
+    "url_locale": "en",
+    "bucket_imps": 1,
+    "other_locale_imps": 9,
+    "top_url": "https://zprintpro.com/en/product/a1-posters/"
+   },
+   {
+    "query": "a1 poster print cost",
+    "url_locale": "en",
+    "bucket_imps": 1,
+    "other_locale_imps": 9,
+    "top_url": "https://zprintpro.com/en/product/a2-posters/"
+   },
+   {
+    "query": "sticker roll printing",
+    "url_locale": "zh-hk",
+    "bucket_imps": 3,
+    "other_locale_imps": 9,
+    "top_url": "https://zprintpro.com/zh-hk/product/roll-stickers/"
+   },
+   {
+    "query": "poster print a2",
+    "url_locale": "en",
+    "bucket_imps": 6,
+    "other_locale_imps": 7,
+    "top_url": "https://zprintpro.com/en/product/a2-posters/"
+   },
+   {
+    "query": "poster print a2",
+    "url_locale": "zh-hk",
+    "bucket_imps": 7,
+    "other_locale_imps": 6,
+    "top_url": "https://zprintpro.com/zh-hk/product/a2-posters/"
+   },
+   {
+    "query": "poster print same day",
+    "url_locale": "en",
+    "bucket_imps": 1,
+    "other_locale_imps": 6,
+    "top_url": "https://zprintpro.com/en/services/rush-printing-delivery/"
+   },
+   {
+    "query": "print sticker",
+    "url_locale": "zh-hk",
+    "bucket_imps": 2,
+    "other_locale_imps": 5,
+    "top_url": "https://zprintpro.com/zh-hk/category/stickers/"
+   }
+  ]
+ },
+ "live_foundation_summary": {
+  "pages_selected_seed": 117,
+  "pages_http_200_analyzed": 117,
+  "seed_html_cache_hits": 117,
+  "seed_non_200_urls": [],
+  "hreflang_all_targets_ok_pages": 117,
+  "hreflang_pages_with_non200_target": [],
+  "hreflang_pages_with_redirect_target": [],
+  "hreflang_pages_with_noncanonical_target": [],
+  "hreflang_pages_with_missing_return_link": [],
+  "hreflang_pages_missing_self_lang_target": [],
+  "canonical_mismatch_pages": [],
+  "internal_broken_unique_urls": [],
+  "internal_broken_page_count": 0,
+  "internal_broken_instances": [],
+  "internal_redirecting_unique_urls": [
+   {
+    "url": "https://zprintpro.com/quote/",
+    "status": 301,
+    "location": "https://zprintpro.com/zh-hk/quote/",
+    "linking_pages_total": 5,
+    "linking_pages_sample": [
+     "https://zprintpro.com/en/blog/comiket-printing-prep-guide/",
+     "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+     "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/",
+     "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/",
+     "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/"
+    ]
+   },
+   {
+    "url": "https://zprintpro.com/about/",
+    "status": 301,
+    "location": "https://zprintpro.com/zh-hk/about/",
+    "linking_pages_total": 2,
+    "linking_pages_sample": [
+     "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/",
+     "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/"
+    ]
+   },
+   {
+    "url": "https://zprintpro.com/ja/guide/flyer-guide",
+    "status": 308,
+    "location": "https://zprintpro.com/ja/guide/flyer-guide/",
+    "linking_pages_total": 1,
+    "linking_pages_sample": [
+     "https://zprintpro.com/ja/guide/flyer-sizes-compared/"
+    ]
+   },
+   {
+    "url": "https://zprintpro.com/services/rush-printing-delivery/",
+    "status": 301,
+    "location": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+    "linking_pages_total": 1,
+    "linking_pages_sample": [
+     "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/"
+    ]
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/product/mesh-banners/",
+    "status": 308,
+    "location": "https://zprintpro.com/zh-hk/product/outdoor-vinyl-banners/",
+    "linking_pages_total": 1,
+    "linking_pages_sample": [
+     "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/"
+    ]
+   }
+  ],
+  "internal_redirecting_page_count": 6,
+  "meta_lang_issue_pages": [
+   {
+    "url": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+    "flag": "zh_meta_mostly_english",
+    "meta": "2026 Certificate Printing 8000+ word guide: 7 scenarios (academic/corporate/institutional/event/training/wedding/medical) + 4 materials (200-300gsm C2S/parchmen"
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/blog/hong-kong-printing-guide/",
+    "flag": "zh_meta_mostly_english",
+    "meta": "Compare printing companies across Hong Kong from pricing to quality to find your ideal partner."
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+    "flag": "zh_meta_mostly_english",
+    "meta": "Detailed specifications and strategies for MTR advertising across Hong Kong."
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+    "flag": "zh_meta_mostly_english",
+    "meta": "From A3 to A0 posters, art paper to PP film, UV printing to foil stamping — ZprintPro breaks down poster printing sizes, paper choices, finishing options, and d"
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/blog/restaurant-menu-printing-guide/",
+    "flag": "zh_meta_mostly_english",
+    "meta": "Restaurant, cafe, dessert shop, and banquet owners — premium menu is the last gate before order and brand identity. ZprintPro supplies 50-5,000 piece runs, wate"
+   }
+  ],
+  "title_brand_issue_pages": [],
+  "faq_schema_visible_mismatch_pages": [],
+  "product_aggregate_rating_pages": [],
+  "entity_non_whitelist_phone_pages": [],
+  "entity_addr_tokens_seen": [
+   "addressLocality:Shenzhen",
+   "addressRegion:Guangdong"
+  ],
+  "jsonld_parse_error_pages": [],
+  "pages_with_cross_locale_main_links": 4,
+  "pages_with_http_scheme_main_links": 0,
+  "hreflang_zh_lang_tag_variants": {
+   "zh-Hant-HK": 112,
+   "zh-HK": 4,
+   "zh-hk": 1
+  },
+  "hreflang_x_default_target_locales": {
+   "zh-hk": 114,
+   "ja": 3
+  }
+ },
+ "boundaries": "Read-only SSR HTML + link status GET (redirects NOT followed for status classification). No form POST, no browser rendering of client-only accordions (FAQ visibility compared against <main> DOM text), no src changes. Recommendations frozen by d7_eligible_after_no_exemption unless K3 explicitly exempts."
+}

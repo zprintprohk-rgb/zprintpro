@@ -554,3 +554,166 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 - `src/` 改动 **0**、staged 仅本轮目标非 src 文件、不单独 push。
 
 **数据来源**：GSC page 28d 导出 `docs/assets/2026-12-24/gsc-page-28d.csv`（上游 CSV 首列表头为「热门查询」但值是页面 URL）；42 个 URL 线上 SSR HTML 只读 GET（2026-12-24 19:48:10–19:49:45 Asia/Shanghai，`ZP-TruthAudit/1.0` UA，0 表单 POST）；源码文件 `src/lib/whatsapp.ts`、`src/components/quote/QuoteForm.tsx`、`src/components/services/Rush*.tsx`、`src/components/services/rush-data.ts`、`src/app/api/quote/route.ts`、`src/app/api/quote-notify/route.ts`、`src/app/[locale]/services/rush-printing-delivery/page.tsx`、7 处 WA 调用组件；コミケット官方页 FetchURL（`https://www.comiket.co.jp/info-a/C109/C109Info.html`，Last updated Dec. 4, 2026）；竞品公开站点检索样本（hengmingpackaging.com、custompackaginglane.com、Muge/ZHY 公开 RFQ 页，仅作结构参考）。CTA 点击数不等于询盘或订单；合格询盘、订单与线下收款仍在站外人工链路，无台账处保持 `UNKNOWN`。
+
+---
+
+## 十八、执行后补记（2026-12-24 20:54）：三语技术地基 117 页实测、zh Blog 英文 meta 运行时根因与钱词多 URL 分流全量地图
+
+> **本轮边界**：继续严守 D7 冻结——未收到 K3 对 §十七 三项修复的豁免原话，因此 **`src/` 改动仍为 0、不单独 push、不触发 Cloudflare 构建、不向生产提交任何测试表单**。本轮全部产出为只读测量工具、线上实测证据、门禁后任务卡与车道契约护栏。数据校准日期：2026-12-24。
+
+### 18.1 新增可复用递归能力：`seo-foundation-audit.py`（自检 15/15，带双缓存可秒级复跑）
+
+本轮新增 `scripts/seo-foundation-audit.py`（注意命名刻意避开 `.gitignore` 的 `audit-*.py` 一次性脚本规则，与 `inquiry-entry-audit.py` 一样可正式入库跟踪）：
+- **模块 A（钱词路由与多 URL 分流）**：直接消费本地 `gsc-query-page-28d.csv`（请求窗 `2026-11-26..2026-12-23`，`actual_data_end=2026-12-22`），完全复用 `money-keyword-page-map.py` 已核实的口径（同 locale 页面行求和、按 `(-曝光, 位次升序)` 破平局）。交叉核对固定词表：zh126 中有行的 **125/125** 词、en213 中有行的 **106/106** 词，`main_page`／`impressions`／`clicks` 三项 **100% 逐词吻合**（交叉核对结果持久化在 `seo-foundation-summary.json`）。每个目标页附带复用 `cohort-exact-window-retest.py:compute_schedule` 算出的 `d7_eligible_after_no_exemption`（清洁窗口 D7 满 7 个 PT 日后按 lag2 推算的最早就绪日，默认基线 `2027-01-01`）。
+- **模块 B（线上技术地基）**：抽取钱词曝光 Top 每语 30 个落地 URL 并集、首页与前期 42 页审计样本，共 **117 个唯一 URL**（全部 HTTP 200），用属性解析器（大小写不敏感、正确区分 `rel=alternate` 与带 `hrefLang` 的 `rel=manifest`）审计 canonical、hreflang 全套互链/回链/目标状态/目标 canonical、`<main>` 内链真实 HTTP 状态（不自动跟随重定向，记录 301/308 的 `Location`）、JSON-LD（FAQ 问题与答案可见性、Product 币种与评分、实体电话与地址）、meta 语种与 title 品牌分层。HTML 缓存与链接状态缓存分离，正式复算全命中缓存仅约 2 秒。
+
+### 18.2 先报硬底盘：技术地基大面积是健康的（避免把健康项当病灶乱改）
+
+| 检查项 | 117 个高流量页实测结果 | 结论 |
+|---|---|---|
+| HTTP 可用性 | **117/117 HTTP 200**，non-200 种子页 0 | 通过 |
+| 自引用 canonical | **117/117** 与自身 URL 一致（0 错配） | 通过 |
+| title 品牌分层（zh 不带 ZprintPro、en/ja 不带繁中品牌名） | **0 违规页**（117 页全过） | 通过 |
+| hreflang 目标非 200／重定向目标／非 canonical 目标／缺双向回链 | **全部 0 页**（分别检查 243 个唯一 hreflang 目标 URL） | 通过 |
+| `<main>` 内链真实 404/410 | **0 个真实死链目标**（覆盖 412 个排除 `/cdn-cgi/` 后的唯一内链目标） | 通过 |
+| FAQPage JSON-LD 问题与答案是否在 `<main>` 可见文本中 | 117 页中带 FAQ schema 的页面**问题缺失 0、答案缺失 0**（0 页不一致） | 通过 |
+| Product schema 虚假/未核验 `aggregateRating` | **0 页** | 通过（符合数据诚信） |
+| JSON-LD 实体电话与地址 | 非白名单电话页 **0**；`Organization`/`LocalBusiness` 的地址 locality 全部只有 `Shenzhen` / region `Guangdong`（无遗留香港观塘地址） | 通过 |
+
+> **审计自纠错记录**：① 初版内链扫描曾报 1 个 404 `https://zprintpro.com/cdn-cgi/l/email-protection`——那是 Cloudflare 邮箱混淆链接去掉 `#` 哈希后的伪路径（真实浏览器由 CF 脚本拦截唤起邮件），排除 `/cdn-cgi/` 后真实内链 404 归零，并补了自检断言；② 初版「缺自语言 hreflang」报了 27 页——核查实际标签发现 en 页用的是合法区域码 `en-US`/`en-GB`/`en-AU`（URL 均指向自身），改为前缀匹配后归零。自检数也从 12 扩充到 **15/15 PASS**。
+
+### 18.3 本轮最大发现：zh-hk 有 25 篇 Blog 的 meta description 是英文，且门童审的根本不是线上那条
+
+**1. 运行时被内联旧字典压制（Node `vm` 精确求值 + 13/13 线上逐字实抓双证）**
+- 源头在 `src/app/[locale]/blog/[slug]/page.tsx`：
+  - title 的优先序（L834）：`meta?.title?.[locale] || legacyPost?.title || ...`（`blog-posts.ts` 优先）；
+  - **description 的优先序（L844）却是**：`legacyPost?.description || jsonEntry?.description || meta?.excerpt?.[locale] || ''`——`legacyPost`（`page.tsx` 内联 `posts` 常量）排第一，**只要它非空，就盖过 `blog-data/zh-hk.json` 里已写好的繁中 description 和 `blog-posts.ts` 的 excerpt**。
+- **为什么一直没人发现**：反审门童 #20 只扫 `blog-data/*.json` 的 `description` 字段——对这批 URL，**门童审的字符串不是线上实际输出的字符串**；而且 `page.tsx` 顶部有 `@ts-nocheck`（L841 注释自承），`posts` 字面量内大量重复键在 TS 编译期也不报错（用 Node `vm` 按 JS 运行时求值：`posts['zh-hk']` 原始字面量重复写入很多，运行时只剩 **40 个唯一键**）。
+- **波及面与流量代价**：运行时 40 个 zh-hk legacy 键中，**25 个 slug 的 `legacyPost.description` 是英文为主且与 JSON 中文 description 不同**。这 25 个 URL 的页级 GSC 28d 数据（全查询合计，非单查询）为 **3,283 曝光 / 34 点击，混合 CTR 仅 1.04%**。我们先做了 13 篇线上 SSR 实抓（5 篇 117 页审计内 + 8 篇额外补抓），13/13 与英文 legacy 串逐字相等；随后用新入库的一键验收器 `scripts/verify-blog-meta-shadow.mjs`（自检 5/5 PASS）对全部 27 个目标 URL 做线上全量实抓（`--online` 基线模式）：**27/27 HTTP 200、pre-fix `pass_count=0` / `fail_count=27`**——即 25 篇英文 meta 与 2 篇残迹 meta **全部 27 个在产出目标上得到线上确认**，不再只是抽样推定。卡 1 的 `online_verify` 已绑定部署后一键命令 `node scripts/verify-blog-meta-shadow.mjs --online --expect-fixed`（要求 `pass_count=27` 且 exit 0；卡 1 的 `online_verify` 字段本次仅这一处更新并做了断言）。
+
+曝光 Top 12 受影响页面（精确词页对应：这些 URL 承接的 zh-hk 搜索流量直接看到英文 snippet）：
+
+| Blog slug（URL 为 `/zh-hk/blog/<slug>/`） | 28d 点击 | 28d 曝光 | 页 CTR | 页均位 | 对应 JSON description 状态 |
+|---|---:|---:|---:|---:|---|
+| `poster-printing-guide` | 7 | 974 | 0.72% | 13.63 | 清洁可用 |
+| `certificate-printing-guide` | 10 | 420 | 2.38% | 6.3 | 清洁可用 |
+| `hong-kong-printing-guide` | 2 | 344 | 0.58% | 19.71 | 清洁可用 |
+| `retail-shop-poster-printing-guide` | 0 | 260 | 0.0% | 35.64 | 清洁可用 |
+| `sticker-guide` | 0 | 257 | 0.0% | 34.25 | 清洁可用 |
+| `mtr-advertising-specs` | 12 | 250 | 4.8% | 8.3 | 清洁可用 |
+| `cmyk-guide` | 2 | 198 | 1.01% | 10.4 | 清洁可用 |
+| `paper-bag-printing-guide` | 0 | 182 | 0.0% | 39.85 | 清洁可用 |
+| `sticker-design` | 0 | 120 | 0.0% | 23.11 | 清洁可用 |
+| `restaurant-menu-printing-guide` | 1 | 106 | 0.94% | 14.65 | 清洁可用 |
+| `paper-materials` | 0 | 83 | 0.0% | 16.39 | 清洁可用 |
+| `wedding-red-packet-printing-guide` | 0 | 28 | 0.0% | 10.07 | **须先修/补 JSON 再切换** |
+
+- 最典型对比：`certificate-printing-guide` 已排在 **pos 6.30**（首屏页一），但输出约 **480 字符长的英文 meta**（`2026 Certificate Printing 8000+ word guide...`）且含 ZprintPro 双品牌字样，在中文 SERP 中被严重截断且与中文标题不搭；`poster-printing-guide` 有 **974 曝光、均位 13.63、CTR 仅 0.72%**，而 `blog-data/zh-hk.json` 里其实早就写好了一段干净繁中 meta（`從A3海報到A0大型海報…`）被英文 legacy 挡住了。
+
+**2. 为什么不能简单把 L844 一行改成 JSON 优先（关键排雷，已写进任务卡防呆）**
+- 若一刀切把 `zh-hk` 全部改为 JSON 优先：① 会影响 `en`（6 处覆寫）/`ja`（23 处覆寫）及 `zh-hk` 另外 10 个中文 legacy 覆寫页（扩大到 64 个 URL 的 meta  churn）；② 更危险的是，历史「数字清洗」在 `blog-data` 的 JSON description 里留下了一批**病句残迹**（如把区间上限数字洗掉变成 `100-多個`／`1,000-多個`、把年限洗掉变成 `超過多年`）——目前有些是被英文 legacy 盖住才没露出来，盲目翻转优先级会把 `100-多年件 MOQ`、`超過多年` 直接推上 SERP。
+- 本轮同时线上实抓确认：**已有 2 个未被 legacy 覆盖的 zh-hk 页 meta 正在线上暴露清洗残迹**：
+  - `/zh-hk/blog/wedding-invitation-envelope-printing-guide/`：meta 含「**100-多個**小批量」；
+  - `/zh-hk/blog/cosmetic-card-boxes-gang-run-japan/`：中文 meta 含「**型代不要** … **500-多個**」（日文词混入中文句 + 区间残迹）。
+- ja 也有 1 个正在线上暴露的同类 meta：`/ja/blog/cosmetic-card-boxes-gang-run-japan/` 含「**500-多個**小〜大ロット」（注：同句的「型代不要・版代不要」是日文正常「制版费」用语，审计已明确标注不得误删；另 3 个 ja JSON 的 `100-多個` 目前被 legacy 日文盖住未上线，只记录防未来引爆）。
+
+**3. 已登记门禁卡（全部 2027-01-01 检查点、`SCHEDULED`、`approval_gate_satisfied=false`）**
+- `TASK-20270101-ZH-BLOG-META-LEGACY-SHADOW-TRUTH`（score 97）：`write_scope` 严格限 2 个文件——① `blog-data/zh-hk.json` **只改点名的 7 个 slug 的 `description`**（5 个被影子覆盖的非干净 JSON 补修干净 + 2 个线上暴露残迹修复，MOQ 未核实就写无具体数字描述，严禁编数字）；② `page.tsx` 的 `getPostData` 只加一个**窄条件**：`locale==='zh-hk'` 且 JSON description 通过清洁检查且 legacy 为英文主导时才用 `jsonEntry.description`，**其余所有情况（含 en/ja 全部）保持原表达式逐字不动**。`approval_gate` 特别写明：**`poster-printing-guide`（12-23 `00e4e6ec`）与 `certificate-printing-guide`（12-23 `469432d1`/`82d59a3c`）在 12-23 刚改过 `content`**（已用 `git show sha~1 vs sha` 逐键反序列化比对证实只有这两篇 content 被改），其清洁后测 PT 窗 `12-24..12-30` 的数据约在 **2027-01-01 才到齐**——若届时尚未完成其 content D7 读数，**本卡首發必须剔除这 2 个 slug**，严禁在 content D7 成熟当天叠加 meta 变量。
+- `TASK-20270101-JA-BLOG-META-500DUO-ARTIFACT-FIX`（score 72）：只修 `blog-data/ja.json` 里那 1 个 slug 的 `description` 字段。
+
+### 18.4 内链 301/308 与语种跳转：en/ja 读者点「报价」被送进中文报价页
+
+在 `<main>` 内链状态检查中，0 个真实 404，但抓到 **5 个返回 301/308 的跳转目标**（均已实测其直跳目标返回 HTTP 200）：
+
+| 内链目标原 URL | 状态与 Location | 引用它的页面数与代表来源 | 根因与后果 |
+|---|---|---|---|
+| `https://zprintpro.com/quote/` | **301 → `/zh-hk/quote/`** | 5 页（含 `/en/blog/comiket-printing-prep-guide/`、`/ja/blog/comiket-printing-prep-guide/`） | `getPostData` L809–812 只自动给 `href="/product/`、`href="/category/` 补 locale 前缀，**不补 `/quote/`** → en/ja 文章里的 `/quote/` 原样输出，英文/日文读者点报价后被 301 送到**中文报价页**，转化漏斗跨语断裂 |
+| `https://zprintpro.com/about/` | **301 → `/zh-hk/about/`** | 2 页（zh 文章） | 同上机制，多跳一次且浪费爬虫内链权重 |
+| `https://zprintpro.com/services/rush-printing-delivery/` | **301 → `/zh-hk/services/rush-printing-delivery/`** | 1 页（zh 儿童绘本文章） | 无 locale 前缀内链 301 |
+| `https://zprintpro.com/zh-hk/product/mesh-banners/` | **308 → `/zh-hk/product/outdoor-vinyl-banners/`** | 1 页（`roll-up-banner-printing-guide`） | 产品旧 slug 残留（JSON 内原字面量为 `href="/product/mesh-banners/"`） |
+
+- **已登记 `TASK-20270101-BLOG-INTERNAL-LINK-LOCALE-PREFIX-DIRECT`**：只改 `blog-data/{en,ja,zh-hk}.json` 中 **5 个点名 slug 的 `content` 里精确的 `href` 字面量**（每条 `old → new` 已逐一在 JSON `content` 中验证存在、新 URL 已实测 200），不改锚文本、不改 `title`/`description`；且已用脚本断言 **与上面 meta 卡的 25 个 slug 集合交集为 0**，两批互不污染。
+- **轻量观察（只记录，不建急卡）**：
+  - hreflang 语言标签写法分布：全站主流为 `zh-Hant-HK`（112 页），少数为 `zh-HK`（4 页）或 `zh-hk`（1 页，zh-hk C109）；`x-default` 指向 `zh-hk` 的有 114 页，而 C109 三页 `x-default` 指向了 `ja`（3 页）。Google 接受 `zh-HK` 与 `zh-hk` 作 BCP-47 标签，不构成索引阻断；C109 页又在 D7/临期卡保护内，故只记录待 C109 会后卡一并统一，不单独立项。
+  - `/ja/guide/flyer-sizes-compared/` 链到 `/ja/guide/flyer-guide`（无尾斜杠）触发 308（`pillar-content.ts` L104 的 `canonical` 字段无尾斜杠，内链生成若直接复用 `canonical` 就会带出 308），仅记录供下次 pillar 链接生成器卫生批参考。
+  - `<main>` 内跨 locale 正文链接共 4 页：其中 `en/ja services/rush-printing-delivery/` 底部那 5 条 `/zh-hk/category/` 链接已归入既有 `TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N` 卡；另 `/zh-hk/blog/restaurant-menu-printing-guide/` 正文有一条指向 `/en/services/catalog-printing-china/` 的跨语种链接（菜牌指南链到英文画册中国服务页，主题相关性弱，列观察）；`/en/blog/calendar-sizes-print-reference/` 链向一篇 zh-hk 月曆文（若未标语言提示读者会跳中文页，列观察）。
+
+### 18.5 GSC 钱词「词 → 页」多 URL 分流与意图路由全景（955 个钱词 / 986 个语言桶）
+
+口径重申：在 3,065 行 `query×page`（2,298 个唯一查询）中剔除含品牌名的导航查询并按钱词修饰词识别后，得到 **955 个钱词、986 个 `(query, url_locale)` 桶**。联合维度子集行不能相加冒充全站 property 总点击。各语言桶分布：
+
+| URL locale | 钱词桶数 | 桶内曝光合计 | 桶内点击合计 | `PROTECT_COMMERCIAL_WINNER` | `ROUTE_FROM_BLOG_OR_FIX_INTENT` | `DIFFERENTIATE_MULTI_URL_INTENT` | `PROTECT_INFO_GUIDE_AND_GEO_BRIDGE` | 其余观察桶 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| zh-hk | 342 | 9672 | 18 | 20 | 21 | 25 | 1 | 275 |
+| en | 406 | 1849 | 1 | 30 | 6 | 0 | 10 | 360 |
+| ja | 238 | 1660 | 5 | 36 | 0 | 1 | 0 | 201 |
+
+**（1）关键方法论自律：信息型查询排 Blog 是好事，不能硬改成卖货页**
+宽钱词正则会匹配到 `best paper for calendar printing`（我们的 Blog 排在 **pos 2.09**）、`paper bag print file requirements`（Blog pos 15.14）这类词——用户搜规格/材质方法就是要看指南，Google 把 Blog 排在前面是**正确匹配**，硬把 Blog 改卖货或把流量强推到 PDP 反而违背搜索意图与 GEO 引用逻辑。因此审计器引入 `query_intent_subtype`：含规格/方法词的分到 `INFO_SPEC`，Blog 居首且 ≤30 位的标为 `PROTECT_INFO_GUIDE_AND_GEO_BRIDGE`（本轮共 **11 桶 / 138 曝光**），动作原则是**保护指南排名 + 保持答案块可引用性 + 正文自然内链承接**；行动类命名也从 `CONSOLIDATE_MULTI_URL_SPLIT` 改为 `DIFFERENTIATE_MULTI_URL_INTENT`（**严禁被理解成合并页面、noindex 或 301**）。
+
+**（2）交易意图 Blog 居首（`ROUTE_FROM_BLOG_OR_FIX_INTENT`，imps≥10）共 27 桶：近首页 16 桶里 12 桶已在固定池，故不重复建卡**
+- **近首页（top Blog pos ≤20）16 桶**：zh-hk 10、en 6、ja 0；其中 **12 桶的查询已在 351 固定词集内**（由 `priority-action-queue.json` 与 slot-audit 持续跟踪，避免双套任务互踩），**仅 4 桶为池外新增**（全部是 11–14 次曝光的小流量词）：
+  - `急件`（zh-hk，14 曝光）：Blog `rush-printing-hk-guide` pos **9.11** vs rush 服务页 pos **32.0**；`特急印刷`（12 曝光）Blog pos **9.2**——两者属同一 rush 词簇，**已作为证据追加进既有 `TASK-20261230-RUSH-EXACT-QUERY-BRIDGE`**（`next_check=2027-01-01` 不变、`write_scope` 不扩），到期统一评估，不在 rush 服务页 D7 满窗前抢跑。
+  - `燙金印刷`（14 曝光）：Blog `foil-stamping-3-applications-2026` pos 11.92 vs `foil-stickers` PDP pos 35.0（烫金工艺与烫金贴纸产品词义不完全等同）；`a3海報印刷`（11 曝光）：`poster-printing-guide` pos 13.88 vs posters 分类 pos 56.0——两者只列观察（见 `gsc-money-query-routing-map.csv`），**不建低信号新卡**。
+- **双深位（top URL 位次 >20）的 11 桶**：按主战略既有规则（分流词至少一条主承接行 ≤20 才进 BRIDGE），双深位不急于做桥接改造，先走 DEPTH 内容厚度积累。
+
+近首页 16 桶完整「词 → 实际 top 页 → 商业目标页」对应表：
+
+| 查询词 | URL locale | 桶内曝光 | Google 当前主要给的页面（位次 / 桶内份额） | 对应商业承接页（同桶位次） | 队列归属 |
+|---|---|---:|---|---|---|
+| `學校印刷` | zh-hk | 111 | `/zh-hk/blog/campus-education-printing-pillar-guide/`（pos 14.12，份额 57.7%） | `/zh-hk/category/educational/`（pos 37.47） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `china catalog printing` | en | 96 | `/en/blog/catalog-printing-china-supplier-guide/`（pos 15.42，份额 84.4%） | `/en/product/catalog-printing/`（pos 26.93） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `食品包裝袋印刷` | zh-hk | 79 | `/zh-hk/blog/food-packaging-printing-guide/`（pos 11.96，份额 59.5%） | `/zh-hk/product/food-boxes/`（pos 43.91） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `catalog printing china` | en | 45 | `/en/blog/catalog-printing-china-supplier-guide/`（pos 16.32，份额 91.1%） | `/en/product/catalog-printing/`（pos 29.5） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `即日急件` | zh-hk | 45 | `/zh-hk/blog/rush-printing-hk-guide/`（pos 12.43，份额 51.1%） | `/zh-hk/services/rush-printing-delivery/`（pos 19.0） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `catalogue printing china` | en | 35 | `/en/blog/catalog-printing-china-supplier-guide/`（pos 17.14，份额 60.0%） | `/en/product/catalog-printing/`（pos 26.93） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `paper bag manufacturer faq` | en | 31 | `/en/blog/paper-bag-buying-guide/`（pos 17.03，份额 96.8%） | `（无商业页曝光）`（pos -） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `即日印刷` | zh-hk | 26 | `/zh-hk/blog/rush-printing-hk-guide/`（pos 10.61，份额 88.5%） | `（无商业页曝光）`（pos -） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `what affects paper bag price` | en | 15 | `/en/blog/paper-bag-buying-guide/`（pos 13.33，份额 100.0%） | `（无商业页曝光）`（pos -） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `證書印刷` | zh-hk | 15 | `/zh-hk/blog/certificate-printing-guide/`（pos 9.62，份额 86.7%） | `/zh-hk/product/certificates/`（pos 23.0） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `急件` | zh-hk | 14 | `/zh-hk/blog/rush-printing-hk-guide/`（pos 9.11，份额 64.3%） | `/zh-hk/services/rush-printing-delivery/`（pos 32.0） | **池外新增观察** |
+| `燙金印刷` | zh-hk | 14 | `/zh-hk/blog/foil-stamping-3-applications-2026/`（pos 11.92，份额 85.7%） | `/zh-hk/product/foil-stickers/`（pos 35.0） | **池外新增观察** |
+| `同人本印刷` | zh-hk | 12 | `/zh-hk/blog/doujin-circle-printing-guide/`（pos 2.5，份额 66.7%） | `/zh-hk/product/doujinshi-printing/`（pos 7.75） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+| `特急印刷` | zh-hk | 12 | `/zh-hk/blog/rush-printing-hk-guide/`（pos 9.2，份额 41.7%） | `/zh-hk/product/doujinshi-printing/`（pos 25.6） | **池外新增观察** |
+| `a3海報印刷` | zh-hk | 11 | `/zh-hk/blog/poster-printing-guide/`（pos 13.88，份额 72.7%） | `/zh-hk/category/posters/`（pos 56.0） | **池外新增观察** |
+| `catalogs printing china` | en | 10 | `/en/blog/catalog-printing-china-supplier-guide/`（pos 19.17，份额 60.0%） | `/en/product/catalog-printing/`（pos 41.75） | 固定池内（既有 BRIDGE/OBSERVE 跟踪） |
+
+**（3）多 URL 曝光分流（`DIFFERENTIATE_MULTI_URL_INTENT`）：zh 25 桶（5,394 曝光）、ja 1 桶（51 曝光）、en 0 桶**
+曝光 Top 10（注意：多为**泛类目词同时试分类页与某规格 PDP**，或 Blog 与 PDP 各有匹配，属于 Google 意图测试与站内承接未分工叠加，不等于要合并页面）：
+
+| 查询词 | locale | 桶内曝光 | Top1 URL（份额） | Top2 URL（份额） | 已在固定池 |
+|---|---|---:|---|---|---|
+| `月曆印刷` | zh-hk | 726 | `/zh-hk/product/custom-calendars/`（47.8%） | `/zh-hk/category/calendars/`（32.9%） | 是 |
+| `海報印刷` | zh-hk | 469 | `/zh-hk/product/a2-posters/`（22.4%） | `/zh-hk/blog/poster-printing-guide/`（20.5%） | 是 |
+| `包裝盒訂製` | zh-hk | 419 | `/zh-hk/category/packaging/`（53.7%） | `/zh-hk/product/food-boxes/`（21.5%） | 是 |
+| `食品包裝印刷` | zh-hk | 416 | `/zh-hk/product/food-boxes/`（51.4%） | `/zh-hk/blog/food-packaging-printing-guide/`（37.5%） | 是 |
+| `poster 印刷` | zh-hk | 333 | `/zh-hk/category/posters/`（23.1%） | `/zh-hk/product/a2-posters/`（22.5%） | 是 |
+| `宣傳單張印刷` | zh-hk | 300 | `/zh-hk/category/flyers/`（51.0%） | `/zh-hk/product/a4-flyers/`（27.3%） | 是 |
+| `貼紙印刷` | zh-hk | 278 | `/zh-hk/category/stickers/`（43.2%） | `/zh-hk/blog/sticker-guide/`（25.2%） | 是 |
+| `月歷印刷` | zh-hk | 275 | `/zh-hk/category/calendars/`（41.4%） | `/zh-hk/product/custom-calendars/`（34.2%） | 否 |
+| `印刷紙袋` | zh-hk | 262 | `/zh-hk/category/paper-bags/`（42.8%） | `/zh-hk/product/handle-bags/`（25.6%） | 是 |
+| `食品包裝訂製` | zh-hk | 220 | `/zh-hk/product/food-boxes/`（54.1%） | `/zh-hk/category/packaging/`（31.8%） | 是 |
+
+正确动作原则（写入 §十路线图原则，本輪不改頁）：① 坚决不合并、不 301、不 noindex；② 先看目标商业页自身的 `query×page` 行位次与 CTR（若 PDP 与分类一高一低且都 ≤30 才考虑意图分工，像 `包裝盒訂製` 是 packaging 分类拿 53.7% 而 food-boxes 拿 21.5%，本质是泛包装词对子类盒型的正常兴趣分布）；③ D7 后单变量只做「锚文本意图对称」——泛类目词内链锚指向分类 hub、具体规格/尺寸/材质词锚指向对应 PDP，观察同一 query 的主承接行是否集中上升。
+
+**（4）跨 locale 曝光分流核查：0 个需要干预的案例**
+20 个跨 locale 份额标记样本核查后，主要是两类正常/噪音现象：① **日文汉字词自然流向 ja 页**（如 `教材 印刷`：zh 桶仅 1 曝光、`/ja/` 侧拿 67 曝光；`教科書 印刷`：zh Blog 30 曝光 vs ja 侧 79 曝光——日语也用「教科書」汉字，Google 匹配日文页合理）；② 英文词在 zh URL 上的 1–4 曝光长尾（如 `china catalog printing` 在 en URL 拿 96 曝光、zh URL 仅 3 曝光）。**没有任何一例需要现在改 hreflang、加 301 或改 canonical**，避免了盲目按脚本判语言导致的误修。
+
+### 18.6 队列与契约同步状态、当前全部待 K3 拍板项汇总
+
+- **队列**：`.hermes/logs/strategy-task-queue.json` 现为 **97 卡**（94 + 本轮新增 3 张）；`READY` 仍为 **5** 且其 `approval_gate_satisfied` 全部 **false**。深比较断言确认除 3 张新增卡和 1 张 rush 桥卡仅 `evidence` 追加外，其余卡与 HEAD 逐字节一致；`brand-guard` 扫队列 **0 命中**。
+- **共享契约**：`lane-results-bus-contract.md` 已写入本轮队列变更、禁改 `getPostData`/Blog `description` 护栏与「信息词不强推卖货页、多 URL 不合并」纪律。五车道即使到点运行也不会提前碰这些修复。
+- **当前完整待 K3 拍板清单（按推荐顺序）**：
+  1. **（立即可做，零可见文案变化）**「批准 WA 预填标签清理」：修 §十七 全站 WA 技术标签污染与 `hasContext` 归因污染（`TASK-WA-GENERIC-PREFILL-LABEL-LEAK`）。
+  2. **（立即可做，零可见文案变化）**「批准 rush 表单断链修复」：修全站点击第一 rush 页内嵌表单 100% HTTP 400 丢单问题（`TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR`）；并请顺手在 CF Pages 后台确认 `RESEND_API_KEY` 与 `RESEND_NOTIFY_TO` 已配置（主 `/quote/`、`/contact/` 邮件通知依赖它）。
+  3. **（二选一）** C109 临期处理：回「C109 路径 A」（豁免加临期可行性说明 + 人读品名 WA 预填）或「C109 路径 B」（不动页，只出客服 SOP）。
+  4. **（默认已排期 2027-01-01，无需现在豁免，除非想提前批）** 本轮 3 张 D7 后卡：zh Blog 25 篇英文 meta 根因修复（注意其中 2 篇 content D7 隔离）、ja 1 篇 `500-多個` meta 修复、5 篇 Blog 内链 locale 直达修复。若不提前豁免，它们在 2027-01-01 门禁满足并经 K3/主控放行后自动进入可执行池，不会提前偷跑。
+
+### 18.7 本轮验证与数据来源
+
+- 自检与交叉验证：`python scripts/seo-foundation-audit.py --selftest` **15/15 PASS**；`--run` 正式跑（首轮 live 抓取 117 页 + 476 个唯一链接状态目标）与缓存复跑均 exit 0，固定词表交叉核对 `all_match=true`（zh 125/125、en 106/106）。
+- 元数据根因复核：Node `vm` 对 `posts` 字面量运行时求值与 13 个线上 SSR `<meta name="description">` 逐字比对 13/13 一致；`git show` 反序列化前后 JSON 确认 12-23 仅 `poster-printing-guide` 与 `certificate-printing-guide` 两篇 `content` 被改（其余字段未改）。
+- 内链与可达性：所有新内链目标 URL 均以独立 HTTP 请求验证直接返回 **200**；`clean_internal_url` 排除 `/cdn-cgi/` 有自检覆盖。
+- 边界与诚信：全程未改 `src/`、未单独 push、未向任何表单 API 发 POST；CTA/曝光/点击不等于询盘或订单。
+
+**数据来源**：GSC Search Analytics API `dimensions=query,page` 本地导出 `docs/assets/2026-12-24/gsc-query-page-28d.csv`（manifest 请求窗 2026-11-26…2026-12-23，`actual_data_end=2026-12-22`，SHA256 `99f464ea…`）与 `gsc-page-28d.csv`（页级 28d）；`fixed-zh126-keyword-page-map.csv`、`fixed-en213-keyword-page-map.csv`、`ja-protective-keyword-page-map.csv`；`priority-action-queue.json`；`scripts/cohort-exact-experiments.json` 与 `scripts/cohort-exact-window-retest.py`；117 个线上 SSR HTML 只读 GET 及 476 个内链/hreflang 目标的只读无重定向跟随状态查询（2026-12-24 20:38–20:46 Asia/Shanghai）；Node `vm` 对 `src/app/[locale]/blog/[slug]/page.tsx` 内联 `posts` 字面量求值；`src/data/blog-data/{zh-hk,en,ja}.json`、`src/data/blog-posts.ts`、`src/data/pillar-content.ts` 源码只读核对。产物文件：`docs/assets/2026-12-24/seo-foundation-summary.json`、`seo-foundation-page-audit.json`、`gsc-money-query-routing-map.csv`、`gsc-money-query-action-queue.csv`、`legacy-blog-meta-override-audit.json`。

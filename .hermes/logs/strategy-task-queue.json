@@ -2067,7 +2067,8 @@
    "target": "即日印刷（10.42）与即日急件（13.80）：rush Blog 指南与 rush 服务页精确词桥接",
    "evidence": [
     "docs/assets/2026-12-23/next-stage-task-cards.json",
-    "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+    "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+    "2026-12-24 host 全量錢詞 query×page 路由審計（gsc-money-query-routing-map.csv，口徑與固定詞表 100% 交叉核對一致）補充：在 351 固定詞池之外發現同屬急件簇的小流量詞『急件』14 曝光，top 頁為 /zh-hk/blog/rush-printing-hk-guide/（pos 9.11）而 rush 服務頁同詞僅 pos 32.0；『特急印刷』12 曝光同樣 Blog 居首（pos 9.2）。二者屬既有 rush 橋接同一變量簇，僅作本卡到期評估時的觀察查詢清單補充，不擴大本卡 write_scope，也不在滿窗前提前改橋。"
    ],
    "score": 80,
    "score_model": "k3-cards-to-queue-bridge-v1",
@@ -2523,6 +2524,96 @@
    "result": "",
    "online_verify": "階段 1：產出只讀盤點報告且 git diff src/ 為空；盤點含三語當前 title/H1、最近 14 天 GSC query×page 對照、主辦方官網最新日程核實截圖/URL 引用。",
    "pre_execution_notes": "嚴禁把 C109 URL 改名為 c110 URL 或新建重複 URL 導致自我競爭；遵循一 URL 一主題長青積累原則。"
+  },
+  {
+   "task_id": "TASK-20270101-ZH-BLOG-META-LEGACY-SHADOW-TRUTH",
+   "source_strategy": "2026-12-24 主戰略 §十八 SEO/AEO 技術地基審計 + Node vm 運行時 posts 求值根因定位",
+   "market": "zh-hk 25 篇 Blog meta description 被 page.tsx 內聯舊字典英文條目劫持（另帶 2 篇現行 JSON 清洗殘跡）",
+   "target": "讓 25 個中文 Blog URL 的線上 meta description 由目前錯配的英文 legacy 文案改為受控的繁體中文文案（優先採用已存在且通過清潔檢查的 blog-data/zh-hk.json description），同時修掉 2 個當前已線上暴露的 JSON 清洗殘跡 meta；不改任何 title/H1/content 正文，不改 en/ja 的 description 優先序與非英文 legacy 覆寫行為。",
+   "evidence": [
+    "根因文件 src/app/[locale]/blog/[slug]/page.tsx：getPostData 的 title 優先序為 meta?.title?.[locale] || legacyPost?.title，但 description 優先序（約 L844）寫成 legacyPost?.description || jsonEntry?.description || meta?.excerpt?.[locale] || '' —— 只要內聯 posts[locale][slug].description 非空，就同時蓋過 blog-data JSON 的 description 與 blog-posts.ts 的 excerpt。",
+    "門童盲區：反審門童 #20 只掃 src/data/blog-data/*.json 的 description 欄位，對被 legacyPost.description 覆蓋的頁面，門童審查的字符串與線上實際發射的 meta description 不是同一條（門童 0 命中 ≠ 線上乾淨的又一實證）。此外 page.tsx L1 有 @ts-nocheck，posts 字面量內重複鍵不報 TS1117（zh-hk 原始字面量鍵條目 112 個、運行時去重後僅 40 個鍵）。",
+    "Node vm 運行時精確求值 posts 字面量 + 線上實抓雙重證實：zh-hk 40 個 legacy 鍵中有 25 個 slug 的 legacyPost.description 為英文為主（CJK<10 且拉丁字母>25）且與 JSON description 不同；抽 13 篇做線上 SSR GET（5 篇在前期 117 頁審計、8 篇額外補抓 sticker-guide/sticker-design/packaging-trends/cmyk-guide/paper-materials/eco-printing/brand-materials-checklist/flyer-printing-guide），13/13 線上 meta content 與 legacy 英文串逐字相等（legacy-blog-meta-override-audit.json -> live_sample_verification_8_additional_pages 與 seo-foundation-page-audit.json）。",
+    "流量影響（GSC page 28d，頁級全查詢口徑，非單詞）：25 個 URL 合計 3,283 曝光 / 34 點擊，混合 CTR 僅 1.04%。其中 poster-printing-guide 974 曝光 / 7 點擊 / 均位 13.63 / CTR 0.72%，certificate-printing-guide 420 曝光 / 10 點擊 / 均位 6.30 / 現行英文 meta 長達約 480 字元（遠超 SERP 展示長度且含英文長串），hong-kong-printing-guide 344 曝光 / 2 點擊 / CTR 0.58%；另有 4 篇 83–260 曝光頁 0 點擊（retail-shop-poster 260、sticker-guide 257、paper-bag 182、sticker-design 120 曝光均 0 點擊）。",
+    "不能直接盲目全局翻轉優先序的排雷證據：blog-data/zh-hk.json 的 description 中也有歷史數字清洗殘跡（如 \\d+-多 變成 100-多個 / 1,000-多個、超過多年），25 個目標中有 5 個 JSON description 非乾淨（wedding-red-packet-printing-guide, wedding-favor-bag-printing-guide, cross-border-ecommerce-shipping-box-guide, ecommerce-shipping-bag-printing-guide, media-merchandise-box-printing-guide）；另有 7 個同類殘跡 JSON description 目前僅因被 legacy 英文蓋住才未上線（如 company-intro 的 超過多年）。若無清潔謂詞直接翻轉優先序會把這些病句放到 SERP。",
+    "線上實抓當前正在暴露清洗殘跡的 2 個 zh-hk meta（非 legacy 覆蓋頁，由 JSON 直接輸出）：/zh-hk/blog/wedding-invitation-envelope-printing-guide/ 的 meta 含「100-多個小批量」；/zh-hk/blog/cosmetic-card-boxes-gang-run-japan/ 的 meta 含「型代不要 … 500-多個」（日文詞混入中文 meta）。來源均為 blog-data/zh-hk.json 的 description 欄位。",
+    "與既有卡去重：既有 TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR 改的是 TSV 驅動的證書 PDP meta，本卡改的是 Blog 頁，URL 與源文件完全不同；本卡與 TASK-20270101-BLOG-INTERNAL-LINK-LOCALE-PREFIX-DIRECT 的 slug 集合交集為 0（已斷言）。",
+    "產物文件：docs/assets/2026-12-24/legacy-blog-meta-override-audit.json、docs/assets/2026-12-24/seo-foundation-summary.json。數據校準日期：2026-12-24。"
+   ],
+   "score": 97,
+   "score_model": "meta_ctr_root_cause_and_governance_alignment: fixes runtime-vs-guard blind spot affecting 25 zh pages with 3,283 monthly impressions; meta-only variable on affected URLs, zero title/H1/body edits",
+   "write_scope": [
+    "僅允許修改以下 2 個文件的指定位置（禁止改 title、content 正文、H1、slug、結構與 en/ja 分支）：",
+    "① src/data/blog-data/zh-hk.json —— 只允許修改下列 slug 的 description 欄位（不得改這些條目的 content 或其他條目）：a) 5 個非乾淨目標 slug（wedding-red-packet-printing-guide、ecommerce-shipping-bag-printing-guide、media-merchandise-box-printing-guide、wedding-favor-bag-printing-guide、cross-border-ecommerce-shipping-box-guide）把清洗殘跡（如 100-多個）修正為與該文正文及產品真值一致的數字區間（若數值未核實則改為不含具體起印量的描述句，禁憑空編 MOQ/價格），空字串的 2 個依據本文已核實正文補寫 70–155 字元繁中 meta；b) 2 個當前線上已暴露殘跡的 slug（wedding-invitation-envelope-printing-guide、cosmetic-card-boxes-gang-run-japan）修正 description 中的 100-多個／型代不要 等錯字並對齊真值 MOQ。",
+    "② src/app/[locale]/blog/[slug]/page.tsx —— 只在 getPostData 的 description 表達式引入一個純本地判斷（不改 title 表達式、不改 openGraph 結構）：僅當 locale === 'zh-hk' 且 jsonEntry?.description 通過清潔檢查（長度>=30、CJK 字數>=15、不含 /\\d+\\s*-\\s*多|超過多年/ 殘跡）且 legacyPost?.description 屬英文為主（CJK<10 且拉丁字母>25）時，採用 jsonEntry.description；其餘所有情況（含 en、ja 全部條目與 zh-hk 非英文 legacy 條目）保持原表達式 legacyPost?.description || jsonEntry?.description || meta?.excerpt?.[locale] || '' 逐字不變。"
+   ],
+   "approval_gate": "① 須在 2027-01-01 或之後由 host/K3 核準並將 status 升 READY 且 approval_gate_satisfied=true，車道不得自升；② 逐 URL 內容 D7 隔離硬門：poster-printing-guide（12-23 T2 commit 00e4e6ec 改過 content，CF 上線約 12-23 20:09 +08，清潔 PT 起點 12-24）與 certificate-printing-guide（commit 469432d1 與 82d59a3c 改過 content，12-23 晚）在 2027-01-01 正處於其 content D7 數據就緒點——若其 12-23 content 改動尚未完成同窗 D7 讀數（actual_data_end>=2026-12-30 PT 且有書面讀數），本批必須先把這 2 個 slug 排除在首發之外（其餘乾淨 slug 先行），或明確與其串行間隔滿 7 個完整 PT 日後再補發，嚴禁在 D7 就緒當天疊加 meta 變量冒充單變量；③ 執行前重查 lane.lock 無鎖且其餘目標 slug 自 12-23 以來無新 content 觸碰（有觸碰者同樣延後滿 7 個完整 PT 日）。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-01",
+   "result": "",
+   "online_verify": "部署後一鍵線上驗收：執行 node scripts/verify-blog-meta-shadow.mjs --online --expect-fixed，必須 exit 0 且 JSON 輸出 pass_count=27、fail_count=0（該腳本已隨本批入庫、不依賴臨時文件；2026-12-24 修復前基線實跑 --online 為 urls_checked=27 / pass_count=0 / fail_count=27，25 篇英文 meta + 2 篇殘跡 meta 已全量 27/27 線上實錘，不再只是抽樣）。同時核對：上述 27 頁 <title>、H1、content 正文與改前線上快照逐字 0 差異；en 與 ja Blog 各抽 10 頁線上 meta description 與改前 0 差異（驗證未誤傷 en/ja 優先序）。",
+   "pre_execution_notes": "頁面 <title> 來自 meta.title[locale]（blog-posts.ts），本卡刻意不動 title 以免混入第二變量。修復後門童 #20 所審的 JSON description 才真正與被切換頁面的線上 meta 同源。若 D7 排期與 2027-01-04 C109 只讀盤點或其他 Blog 批同日，嚴禁把同一 slug 的 title/content/meta 多變量塞進同一 push 卻宣稱單變量。"
+  },
+  {
+   "task_id": "TASK-20270101-JA-BLOG-META-500DUO-ARTIFACT-FIX",
+   "source_strategy": "2026-12-24 主戰略 §十八 三語 Blog description 數字清洗殘跡審計（線上實抓證實）",
+   "market": "ja 單篇 Blog cosme 彩盒合版指南頁 meta 含中文語感數字殘跡 500-多個",
+   "target": "修正 https://zprintpro.com/ja/blog/cosmetic-card-boxes-gang-run-japan/ 線上 meta description 中的「500-多個」（及同句中文語感表達）為自然日文且與產品真值 MOQ 一致的表述；只改這 1 個 URL 的 description 一個變量。",
+   "evidence": [
+    "線上 SSR GET 實抓確認 meta description 原句片段：「…パッケージの高級感を演出し棚前転換率アップ。型代不要・版代不要、500-多個小〜大ロット、8-15 日生産、ヤマト運輸…」——其中「500-多個」是中文「多個」直接混入日文句（由歷史區間上限數字清洗把第二個數字洗成「多」所致），同句另有「型代不要・版代不要」屬日文合法詞不誤刪（型代・版代＝製版費，日文正常用語）。",
+    "源頭定位：src/data/blog-data/ja.json 條目 cosmetic-card-boxes-gang-run-japan 的 description 欄位（該 slug 未被 posts['ja'] legacy description 覆蓋，JSON 直接上線，已實抓驗證線上與 JSON 一致）。",
+    "同類但未上線殘跡（預防性記錄，不列入本卡單變量範圍）：ja.json 另有 wedding-red-packet-printing-guide、media-merchandise-box-printing-guide、industrial-nameplate-printing-guide 的 JSON description 也含 100-多個，但當前被 posts['ja'] legacy 日文 description 蓋住未上線；日後若改 legacy 優先序須先清理這 3 處。數據校準日期：2026-12-24。"
+   ],
+   "score": 72,
+   "score_model": "single_url_meta_truth_hygiene: narrow 1-page meta cleanup with verified source field and clear JA wording rule",
+   "write_scope": [
+    "僅允許修改 src/data/blog-data/ja.json 中 cosmetic-card-boxes-gang-run-japan 一個條目的 description 欄位（禁止改 content、title 或其他任何 slug/欄位；不改 page.tsx 優先序）。",
+    "將 500-多個 改為該產品在 products.ts 核實後的真值區間日文表達（如真值為 500～1,000 部則寫 500～1,000個 或對應單位；若真值未核實則寫 小ロットから対応 等不帶虛假數字的表達）；保留 型代不要・版代不要 等正確日文用語與既有條件限制，不新增未拍板承諾。"
+   ],
+   "approval_gate": "須滿足 2027-01-01 日期門且由 host/K3 核準後升 READY + approval_gate_satisfied=true；執行前核查該 slug 自上次正文/描述觸碰以來已滿 7 個完整 PT 日或不在其他 D7 實驗 watch 集合中，車道不得自升。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-01",
+   "result": "",
+   "online_verify": "部署後線上 GET /ja/blog/cosmetic-card-boxes-gang-run-japan/ HTTP 200，meta description 不再含 500-多個 或任何 \\d+-多 中文殘跡、保留日文假名且長度 60–155 字元；title/H1/正文與改前 0 差異。",
+   "pre_execution_notes": "本卡只修 1 個當前線上可見的 meta；不得順手改另外 3 個被 legacy 蓋住的 ja JSON 條目以免擴大 diff（另外 3 個留作純數據衛生批另案處理）。"
+  },
+  {
+   "task_id": "TASK-20270101-BLOG-INTERNAL-LINK-LOCALE-PREFIX-DIRECT",
+   "source_strategy": "2026-12-24 主戰略 §十八 <main> 內鏈 404/301/308 狀態審計（117 頁 412 個唯一內鏈目標）",
+   "market": "5 篇 Blog content 內硬編碼無 locale 前綴或舊 slug 內鏈導致 301/308 且 en/ja 讀者被導到中文頁",
+   "target": "把 5 篇 Blog 正文 content 中的無 locale 前綴 /quote/、/about/、/services/rush-printing-delivery/ 舊鏈接改為對應語種直達 200 URL，並把已更名產品的舊 slug /product/mesh-banners/ 換為直達現行 slug；消除無謂 301/308 跳轉，尤其消除 en/ja 讀者點報價鏈接被 301 送到中文 /zh-hk/quote/ 的轉化摩擦。只改指定 href 字符串，不改錨文本與正文。",
+   "evidence": [
+    "117 個高流量承接頁實測：hreflang 目標非 200、重定向目標、非 canonical 目標、缺回鏈全部為 0；排除 Cloudflare /cdn-cgi/ 郵箱混淆偽路徑後，<main> 內真實 404/410 頁面內鏈為 0；僅發現 5 個返回 301/308 的唯一內鏈目標（來自本輪 seo-foundation-page-audit.json）。",
+    "架構根因：src/app/[locale]/blog/[slug]/page.tsx getPostData L809–812 會把 content 中 href=\"/product/ 與 href=\"/category/ 自動補成當前 locale 前綴，但不處理 href=\"/quote/、/about/、/services/。因此 JSON 中無前綴的 /quote/ 原樣進入 SSR HTML，再被站級跳轉 301 到 https://zprintpro.com/zh-hk/quote/（實測無跳轉狀態查詢返回 301，Location 指向 zh-hk）。",
+    "線上實測跳轉清單（全部經直接目標 URL 無跳轉/HEAD 驗證直達返回 HTTP 200）：① https://zprintpro.com/quote/ → 301 至 /zh-hk/quote/，在 <main> 中被 5 篇頁面引用：/en/blog/comiket-printing-prep-guide/（en 讀者被導到中文報價頁）、/ja/blog/comiket-printing-prep-guide/（ja 讀者同樣被導到中文報價頁）、以及 3 篇 zh-hk 文章；② /about/ → 301 至 /zh-hk/about/（被 2 篇 zh 文章引用）；③ /services/rush-printing-delivery/ → 301 至 /zh-hk/services/rush-printing-delivery/（被 1 篇 zh 文章引用）；④ /zh-hk/product/mesh-banners/ → 308 至 /zh-hk/product/outdoor-vinyl-banners/（JSON 原字面量為 href=\"/product/mesh-banners/\"，在 roll-up-banner-printing-guide 中）。",
+    "另有一條非 Blog 類輕微觀察（不納入本卡 Blog 範圍）：/ja/guide/flyer-sizes-compared/ 引用 /ja/guide/flyer-guide 無尾斜杠鏈接導致 308 到 /ja/guide/flyer-guide/，其源與 pillar 連結構建使用 canonical 字串相關（pillar-content.ts L104 canonical 本身無尾斜杠），僅記錄於主戰略 §十八，不混入本卡 5 篇 Blog 範圍。數據校準日期：2026-12-24。"
+   ],
+   "score": 80,
+   "score_model": "internal_link_directness_and_cross_locale_conversion: eliminates 301/308 hops and cross-locale quote-form redirection with exact verified href replacements; zero visible anchor text changes",
+   "write_scope": [
+    "src/data/blog-data/en.json → 条目 comiket-printing-prep-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/en/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/ja.json → 条目 comiket-printing-prep-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/ja/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 childrens-picture-book-printing-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/zh-hk/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 childrens-picture-book-printing-guide 的 content 中把 href=\"/services/rush-printing-delivery/\" 替换为 href=\"https://zprintpro.com/zh-hk/services/rush-printing-delivery/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 childrens-picture-book-printing-guide 的 content 中把 href=\"/about/\" 替换为 href=\"https://zprintpro.com/zh-hk/about/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 folded-leaflet-printing-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/zh-hk/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 folded-leaflet-printing-guide 的 content 中把 href=\"/about/\" 替换为 href=\"https://zprintpro.com/zh-hk/about/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 roll-up-banner-printing-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/zh-hk/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "src/data/blog-data/zh-hk.json → 条目 roll-up-banner-printing-guide 的 content 中把 href=\"/product/mesh-banners/\" 替换为 href=\"/product/outdoor-vinyl-banners/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+    "嚴格限制在上述 5 個 (文件, slug) 條目的 content 欄位中替換上列精確 href 字符串；不新增/刪除連結數量、不改錨文本、不改 title/description 字段（與 meta 卡 slug 零重疊已斷言），不改 page.tsx 或 pillar-content.ts。"
+   ],
+   "approval_gate": "須在 2027-01-01 或之後由 host/K3 核準並升 READY + approval_gate_satisfied=true；執行前逐個核對這 5 個 slug 在最近 7 個完整 PT 日內未因其他批次改過 content（若某 slug 有其他未滿 D7 的正文改動，將其從本批暫緩或串行排期），車道不得自升 READY。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-01",
+   "result": "",
+   "online_verify": "部署後對 5 個來源 Blog URL 實抓 <main>：不再出現 href=\"/quote/\"、href=\"/about/\"、href=\"/services/rush-printing-delivery/\" 或 mesh-banners 舊鏈；所有替換後 href 用不跟隨跳轉的請求實測直接返回 HTTP 200（無 301/308）；5 個頁面的錨文本、<title>、meta description、H1 與改前線上快照 0 差異。",
+   "pre_execution_notes": "en.json 與 ja.json 的單行 JSON 修改須保持原有壓縮格式與 UTF-8 無 BOM，嚴禁手改整行格式導致全文件重排。ja/guide/flyer-guide 尾斜杠 308 另記錄觀察，不在本卡執行。"
   }
  ],
  "last_review": {
