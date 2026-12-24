@@ -1,3 +1,17 @@
+## 🔒 持有中 — 2026-12-24 21:06 Kimi Work 主会话（K3 批准 WA 预填清理 + rush 表单断链修复 + C109 路径 A）
+
+| 项 | 值 |
+|---|---|
+| **持有者** | Kimi Work 主会话（host 单批执行） |
+| **意图** | 执行 K3 2026-12-24 21:05 明确批准的 WA 预填标签清理与 rush 表单断链修复，以及 K3 授权由 host 择优选定的 C109 路径 A 临期真值说明；本地攒入既有未推 commit 一次 safe-push 上线并用生产探针验收 |
+| **写入范围** | `src/components/layout/Header.tsx`(:302)、`src/components/layout/Footer.tsx`(:223,:417)、`src/components/home/HotProducts.tsx`(:203)、`src/components/category/CategorySidebar.tsx`(:225)、`src/components/WhatsAppFloat.tsx`(:44,:48) 仅泛用 WA ctx 的伪 productName 删除；`src/components/services/RushCtaForm.tsx` 仅 onSubmit 提交/降级逻辑（零可见文案变化）；`src/app/[locale]/comiket-c109/page.tsx` 仅新增临期条件说明常量与首屏 div + WA CTA ctx（不改 title/meta/h1/canonical/sub/qa/blocks/faq）；非 src 配套脚本/队列/契约/报告与本锁文件 |
+| **不碰** | 任何未列 src 文件、title/meta/H1（C109 H1 与 sub 不动）、价格/MOQ/时效数值、checkout/cart/Airwallex、middleware/301、贺卡、他人 dirty 文件（不 stage 不回滚）、`zprintpro-sku-seo-data.csv` 派生源 |
+| **双条件核验** | 2026-12-24 21:06 `src/` porcelain 为空、staged=0、`.hermes/locks/lane.lock` 不存在、最近 lane 收尾在 18:19（对端静默远超 15 min） |
+| **预计时长** | 90 min |
+| **释放条件** | tsc 与门童通过、精确 pathspec commit、safe-push 成功且线上生产探针验收完成后，在顶部追加释放记录 |
+
+---
+
 ## ✅ 已释放 — 2026-12-23 20:25 Kimi Work 主会话（释放方）
 
 - **完成范围**：12-23 战略复盘证据、总线 recover/checkpoint 与 402 lane-status 识别、固定词集词页口径与契约同步、T1/T2 残片有界修复全部完成并落盘。

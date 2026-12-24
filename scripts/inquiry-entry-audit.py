@@ -340,18 +340,114 @@ def evaluate_form_contract(frontend_tsx: str, backend_route_ts: str, schema_mark
     }
 
 
+def extract_object_literal_keys(src: str, pattern: str) -> list[str]:
+    m = re.search(pattern, src)
+    if not m:
+        return []
+    op = src.find("{", m.end() - 1)
+    if op < 0:
+        return []
+    d = 0
+    end = -1
+    for i in range(op, len(src)):
+        if src[i] == "{":
+            d += 1
+        elif src[i] == "}":
+            d -= 1
+            if d == 0:
+                end = i
+                break
+    if end < 0:
+        return []
+    block = re.sub(r"//[^\n]*", "", src[op + 1:end])
+    keys = []
+    pd = 0
+    cur = []
+    for ch in block:
+        if ch in "({[":
+            pd += 1
+        elif ch in ")}]":
+            pd = max(0, pd - 1)
+        if ch == "," and pd == 0:
+            keys.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    keys.append("".join(cur))
+    out = []
+    for k in keys:
+        ks = k.strip()
+        if not ks:
+            continue
+        km = re.match(r"^(\w+)\s*:", ks)
+        out.append(km.group(1) if km else ks.split()[0].strip("'\""))
+    return out
+
+
+def evaluate_rush_form_channels(rush_form_tsx: str, quote_form_tsx: str, notify_route_ts: str) -> dict:
+    """Verify RushCtaForm now uses the proven QuoteForm Supabase quotes + /api/quote-notify/ channels."""
+    calls_broken_api_quote = bool(re.search(r"fetch\s*\(\s*['\"]\/api\/quote\/?['\"]", rush_form_tsx))
+    uses_supabase_quotes = bool(re.search(r"\.from\s*\(\s*['\"]quotes['\"]\s*\)\s*\.insert", rush_form_tsx))
+    rush_insert_keys = extract_object_literal_keys(rush_form_tsx, r"\.from\s*\(\s*['\"]quotes['\"]\s*\)\s*\.insert\s*\(")
+    qf_insert_keys = extract_object_literal_keys(quote_form_tsx, r"\.from\s*\(\s*['\"]quotes['\"]\s*\)\s*\.insert\s*\(")
+    unknown_insert_cols = [k for k in rush_insert_keys if qf_insert_keys and k not in qf_insert_keys]
+
+    notify_idx = rush_form_tsx.find("/api/quote-notify/")
+    notify_keys = []
+    if notify_idx >= 0:
+        seg = rush_form_tsx[notify_idx:notify_idx + 1800]
+        notify_keys = extract_object_literal_keys(seg, r"JSON\.stringify\s*\(")
+
+    m_destruct = re.search(r"const\s*\{([^}]+)\}\s*=\s*body", notify_route_ts)
+    allowed_notify_keys = []
+    if m_destruct:
+        allowed_notify_keys = [x.strip() for x in m_destruct.group(1).split(",") if x.strip()]
+    unknown_notify = [k for k in notify_keys if allowed_notify_keys and k not in allowed_notify_keys]
+    has_phone_email = ("phone" in notify_keys and "email" in notify_keys) if notify_keys else False
+
+    company_in_formdata = 'fd.get("company")' in rush_form_tsx or "fd.get('company')" in rush_form_tsx
+    uses_wa_sheet_fallback = "generateQuoteSheetLink" in rush_form_tsx
+
+    ok = (
+        not calls_broken_api_quote
+        and uses_supabase_quotes
+        and len(rush_insert_keys) > 0
+        and not unknown_insert_cols
+        and not unknown_notify
+        and has_phone_email
+        and company_in_formdata
+        and uses_wa_sheet_fallback
+    )
+    return {
+        "static_schema_contract_status": "PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS" if ok else "CONTRACT_CHECK_FAIL",
+        "calls_broken_api_quote_endpoint": calls_broken_api_quote,
+        "uses_supabase_quotes_insert": uses_supabase_quotes,
+        "rush_supabase_insert_keys": rush_insert_keys,
+        "quote_form_reference_insert_keys": qf_insert_keys,
+        "unknown_supabase_columns_vs_quoteform": unknown_insert_cols,
+        "notify_payload_keys": notify_keys,
+        "unknown_notify_keys_vs_route_destructure": unknown_notify,
+        "company_field_included_in_formdata": company_in_formdata,
+        "wa_quote_sheet_fallback_present": uses_wa_sheet_fallback,
+    }
+
+
 def audit_static_source_contracts() -> dict:
     rush_form_path = ROOT / "src/components/services/RushCtaForm.tsx"
     route_path = ROOT / "src/app/api/quote/route.ts"
-    form_contract = evaluate_form_contract(rush_form_path.read_text(encoding="utf-8"), route_path.read_text(encoding="utf-8"))
+    qf_path = ROOT / "src/components/quote/QuoteForm.tsx"
+    notify_path = ROOT / "src/app/api/quote-notify/route.ts"
+    form_contract = evaluate_rush_form_channels(
+        rush_form_path.read_text(encoding="utf-8"),
+        qf_path.read_text(encoding="utf-8"),
+        notify_path.read_text(encoding="utf-8"),
+    )
 
-    # Rush components locale prop usage & hardcoded data-locale audit
     comp_results = []
     for p in sorted((ROOT / "src/components/services").glob("Rush*.tsx")):
         src = p.read_text(encoding="utf-8")
         sig_m = re.search(r"\(\s*\{\s*locale\s*\}\s*:\s*[^)]+\)", src)
         accepts_prop = bool(sig_m)
-        # count occurrences of 'locale' variable token outside parameter signature and data-locale="..." literals
         sig_removed = (src[:sig_m.start()] + src[sig_m.end():]) if sig_m else src
         sig_removed = re.sub(r"data-locale\s*=\s*['\"][^'\"]*['\"]", "", sig_removed)
         locale_uses = len(re.findall(r"\blocale\b", sig_removed))
@@ -368,16 +464,16 @@ def audit_static_source_contracts() -> dict:
     rush_wa_url = decode_href(m_wa.group(1)) if m_wa else ""
     rush_wa_text = urllib.parse.parse_qs(urllib.parse.urlsplit(rush_wa_url).query).get("text", [""])[0] if rush_wa_url else ""
     page_tsx = (ROOT / "src/app/[locale]/services/rush-printing-delivery/page.tsx").read_text(encoding="utf-8")
-    bottom_block_hardcoded_zh = "最後更新：</strong>2026" in page_tsx and "href=\"/zh-hk/category/posters/\"" in page_tsx
+    bottom_block_hardcoded_zh = "最後更新：</strong>2026" in page_tsx and 'href="/zh-hk/category/posters/"' in page_tsx
 
     return {
-        "rush_cta_form_vs_api_quote": form_contract,
+        "rush_form_submission_check": form_contract,
         "rush_components_locale_audit": comp_results,
         "rush_components_ignoring_locale": [c["file"] for c in comp_results if c["accepts_locale_prop"] and c["locale_refs_after_signature"] == 0],
         "rush_hardcoded_whatsapp_prefill_text": rush_wa_text,
         "rush_hardcoded_whatsapp_prefill_missing_zi_consult": ("我想詢" in rush_wa_text and "諮詢" not in rush_wa_text),
         "rush_page_bottom_related_links_hardcoded_zh_hk": bottom_block_hardcoded_zh,
-        "note": "Static source audit only; no POST requests were sent to production APIs. Fix must preserve visible labels/title/meta/H1 unless separately approved.",
+        "note": "Static source audit only; no POST requests were sent to production APIs. Form check now verifies RushCtaForm uses Supabase quotes columns subset of QuoteForm + /api/quote-notify/ contract.",
     }
 
 
@@ -507,6 +603,18 @@ def selftest() -> int:
     ev_bad = evaluate_form_contract(fe_bad, be)
     ev_ok = evaluate_form_contract('body: JSON.stringify({ productSlug: "rush", quantity: 10, customerName: name })', be)
     ck("form_contract_checker_detects_mismatch_and_pass", ev_bad["static_schema_contract_status"] == "MISMATCH_GUARANTEED_400" and ev_bad["missing_required_keys_in_frontend"] == ["customerName", "productSlug", "quantity"] and ev_ok["static_schema_contract_status"] == "PASS_SCHEMA_KEYS")
+
+    # 16. Repaired rush form channel evaluator detects pass vs legacy broken pattern
+    qf_ref = "const r = await supabase.from('quotes').insert({ customer_name: a, customer_email: b, quantity: 1 });"
+    nt_ref = "const { ref, name, phone, email, product } = body; if (!phone || !email) {}"
+    fe_new = """const { supabase } = await import("@/lib/supabase");
+      await supabase.from("quotes").insert({ customer_name: name, customer_email: email, quantity: 2 });
+      await fetch("/api/quote-notify/", { method: "POST", body: JSON.stringify({ name, phone, email }) });
+      generateQuoteSheetLink(loc, sheet);
+      const company = String(fd.get("company") || "");"""
+    ev_new = evaluate_rush_form_channels(fe_new, qf_ref, nt_ref)
+    ev_old = evaluate_rush_form_channels('await fetch("/api/quote", { body: JSON.stringify({ name }) })', qf_ref, nt_ref)
+    ck("repaired_rush_channel_evaluator_pass_and_catches_broken", ev_new["static_schema_contract_status"] == "PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS" and ev_old["static_schema_contract_status"] == "CONTRACT_CHECK_FAIL")
 
     ok = all(v for _, v in checks)
     for n, v in checks:

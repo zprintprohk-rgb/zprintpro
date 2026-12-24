@@ -4,10 +4,12 @@ import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import styles from "./rush-page.module.css";
 import { RUSH, track } from "./rush-data";
+import { generateQuoteRef, generateQuoteSheetLink, type QuoteSheetContext } from "@/lib/whatsapp";
 
 export default function RushCtaForm({ locale }: { locale?: string } = {}) {
   const [ok, setOk] = useState(false);
   const [sending, setSending] = useState(false);
+  const loc: "zh-hk" | "en" | "ja" = locale === "en" || locale === "ja" ? locale : "zh-hk";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,27 +19,99 @@ export default function RushCtaForm({ locale }: { locale?: string } = {}) {
     const email = String(fd.get("email") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
     const product = String(fd.get("product") || "").trim();
+    const company = String(fd.get("company") || "").trim();
+    const qty = String(fd.get("qty") || "").trim();
+    const time = String(fd.get("time") || "").trim();
+    const note = String(fd.get("note") || "").trim();
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!name || !email || !phone || !product) { alert("請填寫姓名、電郵、電話同產品類型"); return; }
     if (!re.test(email)) { alert("請填寫有效嘅電郵地址"); return; }
-    track("form_submit", "rush-printing");
+
+    // 與主 QuoteForm 同源的業務表欄位 + 結構化 WA 降級單（先建 sheet，任何落庫異常都不丟客戶已填資料）
+    const quantityNum = parseInt(qty.replace(/[^\d]/g, ""), 10) || 1;
+    const ref = generateQuoteRef();
+    const detailLines = [
+      company ? `公司：${company}` : null,
+      note || null,
+      `頁面：${typeof window !== "undefined" ? window.location.href : ""}`,
+    ].filter(Boolean).join("\n");
+    const sheet: QuoteSheetContext = {
+      ref,
+      name,
+      phone,
+      email,
+      productName: product,
+      quantity: qty,
+      turnaround: time || undefined,
+      message: detailLines || "（待補充）",
+    };
+
+    track("form_submit", "rush-printing", loc);
     setSending(true);
     try {
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name, email, phone, product,
-          qty: String(fd.get("qty") || "").trim(),
-          time: String(fd.get("time") || "").trim(),
-          note: String(fd.get("note") || "").trim(),
-        }),
+      if (!process.env.NEXT_PUBLIC_SUPABASE_URL) throw new Error("Supabase not configured");
+      const { supabase } = await import("@/lib/supabase");
+      const { error } = await supabase.from("quotes").insert({
+        customer_name: name,
+        customer_email: email,
+        customer_phone: phone,
+        product_id: "rush-printing",
+        product_name: product,
+        quantity: quantityNum,
+        size: null,
+        design_notes: `[${ref}] ${product} × ${qty}${company ? `（公司：${company}）` : ""} 期望交付：${time || "未填"} 備註：${note || "無"} 頁面：${window.location.href}`,
+        user_agent: navigator.userAgent,
+        referrer: document.referrer || null,
       });
-      if (!res.ok) throw new Error("submit failed");
+      if (error) throw error;
+
+      import("@/lib/quote-tracking")
+        .then(({ trackQuoteRequest }) => {
+          trackQuoteRequest({
+            source: "quote-form",
+            locale: loc,
+            customerName: name,
+            customerEmail: email,
+            customerPhone: phone,
+            productSlug: "rush-printing",
+            productName: product,
+            quantity: qty,
+            message: `[${ref}] ${note || ""}`,
+          }).catch(() => {});
+        })
+        .catch(() => {});
+
+      // 自有域名 Resend 郵件通知（同源通道 /api/quote-notify/），結果非阻塞主流程但明確記錄日誌
+      try {
+        const notifyRes = await fetch("/api/quote-notify/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ref, name, phone, email, product,
+            quantity: qty, size: "", delivery: "", expected: time, artwork: "",
+            message: detailLines || "(none)",
+            locale: loc,
+            referrer: document.referrer || window.location.href,
+          }),
+        });
+        if (!notifyRes.ok) {
+          console.warn("[rush quote-notify] HTTP", notifyRes.status);
+        } else {
+          const nj = await notifyRes.json().catch(() => null);
+          if (nj && nj.skipped) console.warn("[rush quote-notify] skipped:", nj.skipped);
+        }
+      } catch (notifyErr) {
+        console.warn("[rush quote-notify] error", notifyErr);
+      }
+
       setOk(true); f.reset();
       setTimeout(() => setOk(false), 6000);
     } catch {
+      // 落庫失敗：保留表單原值（不 reset），提醒並自動打開已預填全部資料的 WA 報價單；彈窗被攔時同頁跳轉保底
       alert("提交失敗，請直接 WhatsApp 我哋（回覆以電郵發出）。");
+      const waSheetUrl = generateQuoteSheetLink(loc, sheet);
+      const w = window.open(waSheetUrl, "_blank", "noopener,noreferrer");
+      if (!w) window.location.href = waSheetUrl;
     } finally {
       setSending(false);
     }

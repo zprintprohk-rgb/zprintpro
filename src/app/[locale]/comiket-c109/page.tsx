@@ -192,14 +192,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// 2026-12-24 K3 授权路径 A（季节真值临期说明）：不改 title/meta/h1/sub/qa/blocks/faq 与价格数字
+const PRE_EVENT_NOTICE: Record<string, string> = {
+  'zh-hk':
+    '距 12 月 29 日開幕已不足 5 天：按本頁所列標準生產 5–7 個工作天加 DHL 2–4 天計，常規做法已難趕在開幕前送達展館。如仍需急件，請先經 WhatsApp 提供冊數、頁數、送達地址與必須到達時間，由專人核實排產與航班後按可行方案報價；若開幕前送達不可行，亦可一併查詢展後補印或部分先行交付。',
+  en:
+    'With under 5 days left before the December 29 opening, the standard production time stated on this page (5–7 working days) plus DHL delivery (2–4 days) generally cannot make pre-event venue arrival. For any rush request, message us on WhatsApp first with copy count, page count, delivery address and must-arrive time so our team can check production slots and flight feasibility before quoting. If pre-event arrival is not workable, you can also ask about post-event reprints or partial first delivery.',
+  ja:
+    '12月29日の開幕まで5日を切っています。本ページ記載の標準生産（5〜7営業日）とDHL配送（2〜4日）では、開幕前の会場到着は通常難しい日程です。特急をご希望の場合は、部数・ページ数・お届け先住所・必着日時をWhatsAppでお知らせください。生産枠とフライトの可否を確認したうえで個別にご提案します。開幕前の到着が難しい場合は、展後の追加印刷や一部先行納品のご相談も可能です。',
+};
+
+const WA_PREFILL_EXTRA: Record<string, string> = {
+  'zh-hk': '請先確認：是否必須在 12 月 29 日開幕前送達指定地址？若會前到達不可行，可否接受展後交付或部分先行交付？',
+  en: 'Please confirm: is delivery to a specific address required before the Dec 29 opening, and would post-event or partial first delivery be acceptable if pre-event arrival is not feasible?',
+  ja: '12月29日開幕前の指定先への到着が必須か、開幕前の到着が難しい場合は展後納品または一部先行納品が可能かをご確認ください。',
+};
+
 export default function Page({ params }: Props) {
   const locale = params.locale;
   const meta = META[locale] ?? META.ja;
   const body = BODY[locale] ?? BODY.ja;
   const p = locale === 'zh-hk' ? '/zh-hk' : `/${locale}`;
+  const preEventNotice = PRE_EVENT_NOTICE[locale] ?? PRE_EVENT_NOTICE.ja;
+  const waExtra = WA_PREFILL_EXTRA[locale] ?? WA_PREFILL_EXTRA.ja;
   const wa = generateWhatsAppLink(
     (locale === 'ja' || locale === 'en' ? locale : 'zh-hk') as 'zh-hk' | 'en' | 'ja',
-    { source: 'comiket-c109', productName: 'doujinshi-printing' }
+    { source: 'comiket-c109', productName: meta.h1, extra: waExtra }
   );
 
   const jsonLd = [
@@ -233,6 +251,10 @@ export default function Page({ params }: Props) {
 
       <h1 className="text-3xl md:text-4xl font-bold text-[#1D3465]">{meta.h1}</h1>
       <p className="mt-3 text-sm text-gray-600">{meta.sub}</p>
+
+      <div data-event-scope="c109-pre-event-notice" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-relaxed text-red-900">
+        <p>{preEventNotice}</p>
+      </div>
 
       <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed">
         <p dangerouslySetInnerHTML={{ __html: body.qa }} />

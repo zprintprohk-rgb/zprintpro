@@ -41,11 +41,9 @@ export default function WhatsAppFloat() {
   // 修法 = 改用 getWhatsAppLinkProps, 跟 header/footer/sidebar 同一系统 (写 whatsapp_inquiries 表, 5 行真实数据证实)
   const waProps = getWhatsAppLinkProps(locale, {
     source: 'whatsapp-float',
-    productName: 'WhatsApp Float Button',
   });
   const mainWaProps = getWhatsAppLinkProps(locale, {
     source: 'whatsapp-float-button',
-    productName: 'WhatsApp Float Main Button',
   });
 
   const handlePhoneClick = () => {
