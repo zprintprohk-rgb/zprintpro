@@ -1,3 +1,12 @@
+## ✅ 已释放 — 2026-12-24 21:17 Kimi Work 主会话（WA 标签清理 + rush 表单修复 + C109 路径 A 已上线验收）
+
+- **执行结果**：commit `8fef4bb23579f214e21f87805b022945a38a0ad5` 经 `safe-push.mjs origin_ssh` 一次批量推送上线（连同此前 8 个本地 commit 合并为 1 次 CF Pages 构建）；生产 `cf-cache-status=DYNAMIC` 于 2026-12-24 21:13:24 确认新代码生效。
+- **线上验收**：`docs/assets/2026-12-24/approved-fixes-live-verification.json`（`all_pass=true`）+ `docs/assets/2026-12-24/post-fix-verification/inquiry-entry-audit-summary.json`（42 页 WA 标签泄漏 42→0、PDP 维度不变、C109 slug 预填清零）；Rush 表单 SSR `<form>` HTML 与改前逐字节一致；C109 title/H1/meta/canonical 不变、可见 diff 仅为新增临期说明句。
+- **归档说明**：3 张对应卡已置 `DONE_DEPLOYED`；本节后续归档报告/契约/队列状态仅做**本地归档 commit，不再单独 push**（节省 CF 构建配额），`SESSION_LOCK.md` 工作区本地为已释放状态。
+- **未碰**：他人未提交 dirty 文件未 stage 未回滚；未发任何生产测试表单 POST；C109 新 confounder 窗口 `2026-12-25..2026-12-31 PT`（最早数据约 2027-01-02 就绪）已登记。
+
+---
+
 ## 🔒 持有中 — 2026-12-24 21:06 Kimi Work 主会话（K3 批准 WA 预填清理 + rush 表单断链修复 + C109 路径 A）
 
 | 项 | 值 |

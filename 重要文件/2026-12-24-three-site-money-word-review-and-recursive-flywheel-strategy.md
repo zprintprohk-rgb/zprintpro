@@ -717,3 +717,48 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 - 边界与诚信：全程未改 `src/`、未单独 push、未向任何表单 API 发 POST；CTA/曝光/点击不等于询盘或订单。
 
 **数据来源**：GSC Search Analytics API `dimensions=query,page` 本地导出 `docs/assets/2026-12-24/gsc-query-page-28d.csv`（manifest 请求窗 2026-11-26…2026-12-23，`actual_data_end=2026-12-22`，SHA256 `99f464ea…`）与 `gsc-page-28d.csv`（页级 28d）；`fixed-zh126-keyword-page-map.csv`、`fixed-en213-keyword-page-map.csv`、`ja-protective-keyword-page-map.csv`；`priority-action-queue.json`；`scripts/cohort-exact-experiments.json` 与 `scripts/cohort-exact-window-retest.py`；117 个线上 SSR HTML 只读 GET 及 476 个内链/hreflang 目标的只读无重定向跟随状态查询（2026-12-24 20:38–20:46 Asia/Shanghai）；Node `vm` 对 `src/app/[locale]/blog/[slug]/page.tsx` 内联 `posts` 字面量求值；`src/data/blog-data/{zh-hk,en,ja}.json`、`src/data/blog-posts.ts`、`src/data/pillar-content.ts` 源码只读核对。产物文件：`docs/assets/2026-12-24/seo-foundation-summary.json`、`seo-foundation-page-audit.json`、`gsc-money-query-routing-map.csv`、`gsc-money-query-action-queue.csv`、`legacy-blog-meta-override-audit.json`。
+
+---
+
+## 十九、上线执行记录（2026-12-24 21:17）：K3 批准两项修复与 C109 路径 A 一次批量上线、生产验收全过
+
+### 19.1 授权与执行边界（K3 2026-12-24 21:05 原话）
+
+K3 原话明确批准：「批准 WA 预填标签清理 + rush 表单断链修复」，并授权 C109「顺带选一个路径 A 或 B 即可 按最优推荐优先顺序」。host 按推荐择 **路径 A**，三项合并为单一批次执行。全程遵守 `SESSION_LOCK.md` 声明与释放协议、精确 pathspec `git add`（未夹带他人 dirty 文件）、未动任何未批准页面/价格/MOQ/middleware/301/贺卡/checkout。
+
+### 19.2 Git、推送与 Cloudflare 构建配额核算
+
+- **代码 commit**：`8fef4bb23579f214e21f87805b022945a38a0ad5`（短 SHA `8fef4bb2`）`fix(conversion): clean WA prefill tech labels, repair rush form contract, add C109 pre-event notice`，共触及 **7 个 `src/` 文件**（5 个 WA 组件文件、`RushCtaForm.tsx`、C109 `page.tsx`）+ 审计脚本与队列锁文件。
+- **一次批量推送**：使用唯一官方入口 `node scripts/safe-push.mjs origin_ssh`（推送前先经 10 分钟防撞门禁，门禁附带的线上 12 段 Blog 检查 PASS 324/324）。本次把本地此前积压的 8 个非 `src` commit 与本 commit 合为一次 push（远端从 `5d196719` 前进到 `8fef4bb2`），**只触发 1 次 Cloudflare Pages build**，避免为 8 个文档提交浪费构建配额。`push-events.jsonl` 记录推送时刻：`2026-12-24 21:10:37 +0800`。
+- **构建生效确认**：无需依赖外部状态页——生产实时 HTML（`cf-cache-status=DYNAMIC`）在 **2026-12-24 21:13:24 Asia/Shanghai** 已返回新构建特征（C109 临期说明标记在位、首页 WA 标签链接消失），确认 CF 构建与部署成功。`safe-push` 推送同时自动落盘了 `.hermes/logs/push-events.jsonl`。
+
+### 19.3 三项改动的线上生产探针验收（fail-closed 脚本 exit 0，all_pass=true）
+
+证据文件：`docs/assets/2026-12-24/approved-fixes-live-verification.json`（逐页布尔断言）与 `docs/assets/2026-12-24/post-fix-verification/inquiry-entry-audit-summary.json`（42 页线上全量重抓汇总）。
+
+| 验收对象 | 改前基线 | 上线后实测（生产） | 结论 |
+|---|---|---|---|
+| **42 页全页 WA 技术标签泄漏** | `wa_full_page_label_leak_page_count = 42`（42/42 页含 `Site Header WhatsApp CTA` 等标签） | **`0`**（0/42 页），泄漏标签字符串集合为 `[]` | PASS（42→0） |
+| **WA / 邮箱白名单与归因 `source`** | 手机号全白名单；`source` 标签为 `header-top` 等 | WA 手机号 **100% 仍为 `8619880851334`**，邮箱无非白名单；`header-top`/`footer-mobile`/`hot-products`/`category-sidebar`/`footer` 归因 `source` 全部保留 | PASS |
+| **清理后泛用 WA 预填原文（实抓解码）** | `你好，我想諮詢Site Header WhatsApp CTA的報價。` 等技术标签句 | zh：`你好，我想諮詢印刷的報價。\n來源：header-top`；en：`Hi, I'd like to inquire about printing services.\nSource: header-top`；ja：`…サイトより印刷のお見積もりをお願いいたします。…` | PASS（客户首句干净、内部 `hasContext` 不再误判） |
+| **PDP 预填维度覆盖** | 首条均值 `4.444`、最丰富均值 `4.722` | **`4.444` / `4.722`（分毫未变）** | PASS（未误伤 PDP 真产品预填） |
+| **Rush 表单逻辑与可见 DOM（3 个 rush URL）** | 旧代码 POST `/api/quote` 必 400；表单静态 SSR 标签 | 新代码走 `Supabase quotes`（10 列与 QuoteForm 参考集 100% 相等）+ `/api/quote-notify/` + WA 报价单全字段兜底；线上 3 页 `title/meta/canonical/H1/<main> 可见正文` 与改前**逐字 0 差异**，且 `<form id="quote-form">` SSR HTML **与改前逐字节相等** | PASS（零可见文案变化承诺兑现） |
+| **C109 临期说明与 WA 预填（3 个 C109 URL）** | 首屏主打 24h 特急、无临期说明；WA 预填含 slug `doujinshi-printing` | `title`/`meta`/`canonical`/`H1` 与改前完全一致；从改后可见文本剔除新增说明句后与改前**逐字相等**（证明只有这一个新增可见项）；FAQ schema/可见 mm=0；`wa_raw_slug_prefill_page_urls = []`（slug 预填全站样本清零） | PASS |
+
+C109 上线后客户实际将发送的 WA 预填（线上解码原文）：
+- zh-hk：`你好，我想諮詢Comiket C109 同人誌印刷的報價。` / `請先確認：是否必須在 12 月 29 日開幕前送達指定地址？若會前到達不可行，可否接受展後交付或部分先行交付？` / `來源：comiket-c109`
+- en：`Hi, I'd like to inquire about Comiket C109 Doujinshi Printing services.` / `Please confirm: is delivery to a specific address required before the Dec 29 opening, and would post-event or partial first delivery be acceptable if pre-event arrival is not feasible?`
+
+### 19.4 诚实边界、D7 confounder 登记与后续跟进
+
+1. **Rush 表单端到端投递未由脚本做假 POST 测试**：为遵守不污染生产 `quotes` 表与客服邮箱的红线，本轮用「静态 zod/列契约 + 运行时通道等价性 + 线上 SSR 零差异」证明代码正确性，**未**声称已在生产完成真实邮件落箱测试。仍需 K3 在 CF Pages 后台确认 `RESEND_API_KEY` 与 `RESEND_NOTIFY_TO` 已配置（若缺 key，代码会写 Supabase 成功但邮件通知 `skipped` 并在浏览器 console 打 warn）。下一笔真实客户提交 rush 表单时即为自然端到端验证；若 K3 愿给单次标记测试窗口也可单独实测。
+2. **C109 窗口重算（confounder）**：三语 C109 页在 12-24 被新增可见临期说明，清洁后测 PT 窗口按次一完整 PT 日起算为 **`2026-12-25` 至 `2026-12-31`**（7 个完整 PT 日），lag2 数据最早约 **`2027-01-02`** 到齐；C109 不在 10 个 `cohort-exact-experiments.json` 注册实验内，不影响其他实验的 2027-01-01 复测计划。`TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF`（2027-01-04 只读盘点 C110 常青过渡）照旧。
+3. **队列与车道状态**：上述 3 张卡均已转为 **`DONE_DEPLOYED`**（终态，车道不得重做或回滚）。`strategy-task-queue.json` 总卡数仍为 **97**，`READY` 仍为 **5**（`approval_gate_satisfied` 全 false）。共享契约 `lane-results-bus-contract.md` 已写入部署对账块。
+4. **尚未处理、继续守门的既有项**：rush 页 `RUSH.whatsapp` 病句 `我想詢即日印刷`、非 FAQ 组件中文与 en/ja H1 本地化仍严格等 `TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N` 及 FAQ 12-30 门；zh Blog 25 篇英文 meta 根因卡与 Blog 内链直达卡仍排 **2027-01-01** 门禁（含 content D7 隔离）；12-25（周五）19:23 weekly-meta 自然轮继续按契约预检口径执行。
+
+### 19.5 本轮上线验证汇总
+
+- 本地：`npx tsc --noEmit` 通过；`inquiry-entry-audit.py --selftest` **16/16**（新增 Rush 新通道契约正反对照测试）；`seo-foundation-audit.py --selftest` **15/15**；`verify-blog-meta-shadow.mjs --selftest` **5/5**；`node scripts/check-encoding.js` staged 全 UTF-8 LF；pre-commit 全量反审门童 **0 red**。
+- 线上：12 页基线逐字对账 + 3 页 C109 专项断言 + 3 页 rush 表单 DOM 逐字节比对 + 42 页全量 WA 重抓，全部 `all_pass=true`、脚本 exit 0。
+
+**数据来源**：`push-events.jsonl`（`safe-push.mjs` 实际推送记录）、git commit `8fef4bb2`、生产实时 SSR HTML（2026-12-24 21:13:24 起至 21:17 实抓，`cf-cache-status=DYNAMIC`，带 `?cb=` 穿透缓存参数，UA `ZP-TruthAudit/1.0`）、改前基线快照（`SESSION_LOCK` 下 2026-12-24 21:08 前后实抓 12 页并比对）、`docs/assets/2026-12-24/approved-fixes-live-verification.json`、`docs/assets/2026-12-24/post-fix-verification/inquiry-entry-audit-summary.json`。

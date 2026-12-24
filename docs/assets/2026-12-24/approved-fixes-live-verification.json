@@ -1,0 +1,271 @@
+{
+ "verified_at_local": "2026-12-24 21:13:55",
+ "commit_sha": "8fef4bb23579f214e21f87805b022945a38a0ad5",
+ "src_worktree_clean_matches_commit": true,
+ "checks": {
+  "non_c109_pages": {
+   "all_pass": true,
+   "pages": [
+    {
+     "url": "https://zprintpro.com/zh-hk/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 6,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "footer",
+      "footer-mobile",
+      "header-top",
+      "hot-products"
+     ],
+     "cleaned_header_top_prefill_sample": "你好，我想諮詢印刷的報價。\n來源：header-top",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/en/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 5,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "footer",
+      "footer-mobile",
+      "header-top",
+      "hot-products"
+     ],
+     "cleaned_header_top_prefill_sample": "Hi, I'd like to inquire about printing services.\nSource: header-top",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/ja/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 6,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "footer",
+      "footer-mobile",
+      "header-top",
+      "hot-products"
+     ],
+     "cleaned_header_top_prefill_sample": "お世話になっております。ZprintPro サイトより印刷のお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/zh-hk/category/red-packets/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 7,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "category-sidebar",
+      "footer",
+      "footer-mobile",
+      "header-top"
+     ],
+     "cleaned_header_top_prefill_sample": "你好，我想諮詢印刷的報價。\n來源：header-top",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/en/category/red-packets/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 6,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "category-sidebar",
+      "footer",
+      "footer-mobile",
+      "header-top"
+     ],
+     "cleaned_header_top_prefill_sample": "Hi, I'd like to inquire about printing services.\nSource: header-top",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/ja/category/japan-doujin/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 6,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "category-sidebar",
+      "footer",
+      "footer-mobile",
+      "header-top"
+     ],
+     "cleaned_header_top_prefill_sample": "お世話になっております。ZprintPro サイトより印刷のお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 8,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "footer",
+      "footer-mobile",
+      "header-top"
+     ],
+     "cleaned_header_top_prefill_sample": "你好，我想諮詢印刷的報價。\n來源：header-top",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/en/services/rush-printing-delivery/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 7,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "footer",
+      "footer-mobile",
+      "header-top"
+     ],
+     "cleaned_header_top_prefill_sample": "Hi, I'd like to inquire about printing services.\nSource: header-top",
+     "leak_samples": []
+    },
+    {
+     "url": "https://zprintpro.com/ja/services/rush-printing-delivery/",
+     "http": 200,
+     "pass": true,
+     "visible_zero_diff_vs_pre": true,
+     "quote_form_html_byte_identical_vs_pre": true,
+     "full_page_wa_links": 7,
+     "wa_label_leak_count": 0,
+     "wa_all_phone_whitelist": true,
+     "preserved_source_labels_present": [
+      "footer",
+      "footer-mobile",
+      "header-top"
+     ],
+     "cleaned_header_top_prefill_sample": "お世話になっております。ZprintPro サイトより印刷のお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)",
+     "leak_samples": []
+    }
+   ]
+  },
+  "c109_pages": {
+   "all_pass": true,
+   "pages": [
+    {
+     "url": "https://zprintpro.com/zh-hk/comiket-c109/",
+     "http": 200,
+     "pass": true,
+     "title_meta_canonical_h1_identical_vs_pre": true,
+     "main_visible_diff_is_exactly_added_notice_only": true,
+     "notice_marker_present": true,
+     "c109_wa_prefill_samples": [
+      "你好，我想諮詢Comiket C109 同人誌印刷的報價。\n請先確認：是否必須在 12 月 29 日開幕前送達指定地址？若會前到達不可行，可否接受展後交付或部分先行交付？\n來源：comiket-c109"
+     ],
+     "wa_product_label_is_human_h1": true,
+     "wa_raw_slug_absent": true,
+     "wa_extra_pre_event_question_present": true,
+     "faq_schema_visible_mm": 0
+    },
+    {
+     "url": "https://zprintpro.com/en/comiket-c109/",
+     "http": 200,
+     "pass": true,
+     "title_meta_canonical_h1_identical_vs_pre": true,
+     "main_visible_diff_is_exactly_added_notice_only": true,
+     "notice_marker_present": true,
+     "c109_wa_prefill_samples": [
+      "Hi, I'd like to inquire about Comiket C109 Doujinshi Printing services.\nPlease confirm: is delivery to a specific address required before the Dec 29 opening, and would post-event or partial first delivery be acceptable if pre-event arrival is not feasible?\nSource: comiket-c109"
+     ],
+     "wa_product_label_is_human_h1": true,
+     "wa_raw_slug_absent": true,
+     "wa_extra_pre_event_question_present": true,
+     "faq_schema_visible_mm": 0
+    },
+    {
+     "url": "https://zprintpro.com/ja/comiket-c109/",
+     "http": 200,
+     "pass": true,
+     "title_meta_canonical_h1_identical_vs_pre": true,
+     "main_visible_diff_is_exactly_added_notice_only": true,
+     "notice_marker_present": true,
+     "c109_wa_prefill_samples": [
+      "お世話になっております。ZprintPro サイトよりコミケ C109 同人誌印刷のお見積もりをお願いいたします。\n12月29日開幕前の指定先への到着が必須か、開幕前の到着が難しい場合は展後納品または一部先行納品が可能かをご確認ください。\n日本語でのご対応を希望します。(Source: comiket-c109)"
+     ],
+     "wa_product_label_is_human_h1": true,
+     "wa_raw_slug_absent": true,
+     "wa_extra_pre_event_question_present": true,
+     "faq_schema_visible_mm": 0
+    }
+   ]
+  },
+  "rush_form_static_contract": {
+   "static_schema_contract_status": "PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS",
+   "calls_broken_api_quote_endpoint": false,
+   "uses_supabase_quotes_insert": true,
+   "rush_supabase_insert_keys": [
+    "customer_name",
+    "customer_email",
+    "customer_phone",
+    "product_id",
+    "product_name",
+    "quantity",
+    "size",
+    "design_notes",
+    "user_agent",
+    "referrer"
+   ],
+   "quote_form_reference_insert_keys": [
+    "customer_name",
+    "customer_email",
+    "customer_phone",
+    "product_id",
+    "product_name",
+    "quantity",
+    "size",
+    "design_notes",
+    "user_agent",
+    "referrer"
+   ],
+   "unknown_supabase_columns_vs_quoteform": [],
+   "notify_payload_keys": [
+    "ref",
+    "name",
+    "phone",
+    "email",
+    "product",
+    "quantity",
+    "size",
+    "delivery",
+    "expected",
+    "artwork",
+    "message",
+    "locale",
+    "referrer"
+   ],
+   "unknown_notify_keys_vs_route_destructure": [],
+   "company_field_included_in_formdata": true,
+   "wa_quote_sheet_fallback_present": true
+  }
+ },
+ "all_pass": true,
+ "github_check_runs_note": "gh check-runs lookup unavailable (non-fatal; live HTML probes above are authoritative): FileNotFoundError"
+}

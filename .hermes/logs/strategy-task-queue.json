@@ -2434,9 +2434,9 @@
    "approval_gate": "屬 100% 功能斷鏈修復而非排名文案實驗：執行前須 K3 一句話拍板「功能斷鏈豁免 D7 立即修」（host 在非車道時段單批執行）；若 K3 不給豁免，則嚴格等雙 D7 門（rush 12-23 T2 滿 D7 且後測窗口無污染）後於 2027-01-01 再審，車道不得自行升 READY。approval_gate_satisfied 必須在 K3 拍板原文記錄後才可置 true。",
    "approval_gate_satisfied": true,
    "owner_lane": "manual-session（拍板後 host 單批執行，禁止排程車道自行改 src）",
-   "status": "EXECUTING",
+   "status": "DONE_DEPLOYED",
    "next_check": "2026-12-25",
-   "result": "",
+   "result": "已上线并通过静态契约与线上零可见差异验收（2026-12-24），commit 8fef4bb23579f214e21f87805b022945a38a0ad5 与上述同一次 push 上线（2026-12-24 21:10:37 +0800）。修改仅限 RushCtaForm.tsx 单文件提交逻辑：Supabase quotes 插入列与主 QuoteForm 参考列完全一致（10 列集合相等、unknown 列=0）→ 触发 /api/quote-notify/ Resend 邮件通知 → 度量 trackQuoteRequest → 若 Supabase 落库失败则不 reset 表单并自动打开 generateQuoteSheetLink 预填全部已填字段（含 company/time/note/页面 URL）的 WA 报价单（弹窗被拦时同页跳转保底）。静态契约自检 scripts/inquiry-entry-audit.py 升级到 16/16 PASS，部署源码检查状态 PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS。线上 3 个 rush URL 实测：title/meta/canonical/H1/<main> 可见正文与改前逐字 0 差异，<form id=\"quote-form\"> SSR HTML 与改前逐字节一致（证据 docs/assets/2026-12-24/approved-fixes-live-verification.json）。边界诚实声明：为遵守「不向生产发假询盘」纪律，未由脚本发起真实 POST 端到端落库/邮件测试；建议 K3 确认 CF Pages 后台 RESEND_API_KEY 与 RESEND_NOTIFY_TO 已配置，并用下一笔真实客户询盘自然验证（或 K3 指定单次测试窗口再测）。",
    "online_verify": "本地：npx tsc --noEmit 通過；node scripts/check-encoding.js --fix 通過；scripts/inquiry-entry-audit.py --selftest 15/15 且 audit_static_source_contracts 中 company_input_dropped 已按新邏輯處理（如走 Supabase 通道則 RushCtaForm 不再調用錯誤 schema 的 /api/quote）。線上部署後只做只讀驗證：三語 rush 頁 HTTP 200、title/meta/H1 與改前快照逐字 0 diff、表單可見 label/option 文字 0 diff。端到端 POST 真發測試必須經 K3 指定單次測試窗口與標記 ref 並由 K3 確認收到通知郵件，禁止車道自行向生產提交假詢盤。",
    "retest": {
     "purpose": "功能轉化修復不納入單變量排名實驗；仍記錄上線時間點作為 rush 頁 GSC/GA4 觀測註記（記為 confounder 註記，不把 CTA 點擊當詢盤）。"
@@ -2468,9 +2468,9 @@
    "approval_gate": "涉及全站共享組件，雖不改可見文案與 title/meta/H1，但為避免與排程車道或其他凍結批撞車：須 K3 一句話批准「WA 預填標籤清理豁免立即修」（由 host 在車道空窗單批 commit，不單獨 push，併入下一批構建），否則排期至 2027-01-01 D7 後窗口。approval_gate_satisfied 須有 K3 拍板原文才置 true。",
    "approval_gate_satisfied": true,
    "owner_lane": "manual-session（拍板後 host 單批執行）",
-   "status": "EXECUTING",
+   "status": "DONE_DEPLOYED",
    "next_check": "2026-12-25",
-   "result": "",
+   "result": "已上线并验收通过（2026-12-24）。commit 8fef4bb23579f214e21f87805b022945a38a0ad5 经 node scripts/safe-push.mjs origin_ssh 一次批量推送（push 时刻 2026-12-24 21:10:37 +0800，连同此前 8 个本地非 src commit 合为 1 次 push = 1 次 CF 构建），生产实抓确认生效（探测时间 2026-12-24 21:13:24 Asia/Shanghai，cf-cache-status=DYNAMIC）。42 页线上全量重抓（docs/assets/2026-12-24/post-fix-verification/inquiry-entry-audit-summary.json）：HTTP 200=42/42；全页 WA 技术标签泄漏页数由 42/42 降为 0/42（wa_full_page_label_leak_page_count=0），泄漏标签字符串集合为空；WA 手机号仍 100% 为 8619880851334；PDP 预填维度均值保持 4.444/4.722 不变。清理后默认预填实测如「你好，我想諮詢印刷的報價。\\n來源：header-top」，source 归因值（header-top / footer-mobile / hot-products / category-sidebar / footer）全部保留。9 个非 C109 验收页 title/meta/canonical/H1/<main> 可见正文与改前基线逐字 0 差异（证据 docs/assets/2026-12-24/approved-fixes-live-verification.json）。",
    "online_verify": "部署後重跑 python scripts/inquiry-entry-audit.py --run --refresh：42/42 HTTP 200、wa_full_page_label_leak_page_count 由 42 降為 0、wa_component_label_leak_distinct_texts_global 為空、全頁 WA 號碼仍 100% 為 8619880851334、所有抽樣頁 title/meta/H1 與改前快照 0 差異；首頁實抓確認不再含 Hot Products WhatsApp CTA。",
    "pre_execution_notes": "不要改 Header/Footer 可見文案或連結 href 非 WA 部分；保留 source 參數以維持歸因口徑連續。與 TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR 相互獨立，若 K3 同批批准可合併為同一個本地 commit 或兩個連續 commit 一次 push（遵守構建配額節律）。",
    "k3_approval": {
@@ -2501,9 +2501,9 @@
    "approval_gate": "C109 頁為多變量活躍承接頁且本卡會新增可見區塊，必須由 K3 在「路徑 A（豁免 D7 立即加臨期真值條）」與「路徑 B（嚴守 D7 只出客服 SOP，頁面留待會後卡）」之間明確二選一拍板後執行；執行層與車道不得自選路徑 A 偷跑。",
    "approval_gate_satisfied": true,
    "owner_lane": "manual-session（K3 二選一拍板後執行）",
-   "status": "EXECUTING",
+   "status": "DONE_DEPLOYED",
    "next_check": "2026-12-28",
-   "result": "",
+   "result": "按 K3 授权择优执行路径 A，已上线并验收通过（commit 8fef4bb23579f214e21f87805b022945a38a0ad5，push 2026-12-24 21:10:37 +0800，生产确认 2026-12-24 21:13:24 Asia/Shanghai）。三语 C109 页在 H1/sub 下方、原 qa 直答块上方新增首屏临期条件说明块（data-event-scope=c109-pre-event-notice），WA CTA 的 productName 由英文 slug 改为各语言人读 H1 品名并 extra 加入「是否必须会前送达/可否接受展后或部分交付」问句。线上验收：3 页 title/meta/canonical/H1 与改前完全一致；从改后 <main> 可见文本中移除新增说明句后与改前逐字相等（证明只有这一个可见新增项）；FAQ schema 与可见问答 mm=0；WA 预填不再含 doujinshi-printing slug（42 页复抓 wa_raw_slug_prefill_page_urls=[]）。证据 docs/assets/2026-12-24/approved-fixes-live-verification.json。【D7 窗口重算 confounder】本页可见正文在 2026-12-24 被本批触及：清洁后测首个完整 PT 日为 2026-12-25（PT 起算），7 个完整后测 PT 日为 2026-12-25..2026-12-31，按 lag2 推算最早数据就绪日约 2027-01-02（正式判定仍以届时 GSC API 实测 actual_data_end 为准）。C109 不在 10 个 cohort-exact-experiments 注册实验中，不影响其他实验窗口。",
    "online_verify": "若走路徑 A：三語頁 HTTP 200、title/H1/canonical 與改前 0 差異、新增臨期說明在 <main> 首屏可見且三語各自無跨語言污染、WA 預填不再含 doujinshi-printing slug、WA 號碼仍 8619880851334、條件化表述（視航班/確認）未被刪除。若走路徑 B：git diff --stat src/ 為空且 SOP 文件落盤。",
    "pre_execution_notes": "不要把 C109 會期改成其他年份或把 C110 日期寫進本臨期卡；C110 常青承接留到 2027-01-04 後的獨立卡。2026-12-31 會期結束後本卡路徑 A 自動失效，不再上線臨期開幕提示。",
    "supersedes": [
@@ -2513,6 +2513,14 @@
     "approved_at_local": "2026-12-24 21:05 Asia/Shanghai",
     "quote": "C109 顺带选一个路径 A 或 B 即可（host 按推荐择路径 A 执行）",
     "scope_boundary": "host 单批执行；C109 由 K3 委托择优选定路径 A（不改动 <title>/H1/meta/canonical/sub/qa/blocks/faq/价格数字）；其余仍在 D7 的页面不动"
+   },
+   "chosen_path": "A",
+   "cohort_confounder_window": {
+    "touch_commit": "8fef4bb23579f214e21f87805b022945a38a0ad5",
+    "live_confirmed_local": "2026-12-24 21:13:24 Asia/Shanghai",
+    "first_full_post_pt_day": "2026-12-25",
+    "post_window_pt": "2026-12-25..2026-12-31",
+    "projected_earliest_data_ready_lag2": "2027-01-02"
    }
   },
   {
