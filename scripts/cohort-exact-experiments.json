@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "purpose": "12-22/12-23 批次非重叠等长 pre/post GSC 复测注册表（精确 CF 上线完成时间 + 太平洋时区切日 + API actual_data_end fail-closed）",
+  "timezone_rule": "GSC 日维度按 America/Los_Angeles（Pacific Time）聚合；上线完成时刻换算为 PT 后，次一 PT 日历日才是首个完整后测日。",
+  "default_window_days": 7,
+  "experiments": [
+    {
+      "id": "EXP-1222-RUSH-SVC",
+      "locale": "zh-hk",
+      "title": "P1-2 即日印刷 rush 服务页承接（含 12-23 T2 rush FAQ schema 重叠）",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/zh-hk/services/rush-printing-delivery/"],
+      "watch_queries": ["即日印刷", "即日急件"],
+      "variables_changed": ["rush service 可见文案与规格/交期条件化", "品类内链指向 rush service", "12-23 T2 又改 rush FAQ schema 与 canonical"],
+      "confounders": ["同页在 12-22 12:30 与 12-23 20:09(+08) 两次上线，间隔不足 17 小时", "即日印刷 query×page 同时由 rush blog（pos~10.61）与首页（~9.00）承接，服务页 query 行稀疏", "多变量批次，只出方向不作单变量因果"],
+      "touches": [
+        {"label": "P1-2 rush service 正文与内链", "commit": "d808f3ed", "push_sha10": "d808f3ede8", "pushed_at": "2026-12-22T04:27:37.120Z", "cf_completed_at_utc": "2026-12-22T04:30:11Z", "kind": "batch"},
+        {"label": "T2 rush FAQ schema 同源与 canonical", "commit": "00e4e6ec", "push_sha10": "e87581ad00", "pushed_at": "2026-12-23T12:07:14.081Z", "cf_completed_at_utc": "2026-12-23T12:09:55Z", "kind": "later_overlap"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1222-CALENDAR-PDP",
+      "locale": "zh-hk",
+      "title": "P2-2 月曆 custom-calendars PDP 升级（title/meta + FAQ + 正文）",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/zh-hk/product/custom-calendars/"],
+      "watch_queries": ["月曆印刷", "月曆訂製"],
+      "variables_changed": ["custom-calendars sku-seo title/meta/description 调整", "product-faqs 与 products-content 正文及指南内链"],
+      "confounders": ["title/meta 与正文/FAQ 同 commit 变化（多变量）", "月曆行业大词跨页位次深（跨页 ~33.46），类目 hub 与 PDP 存在跨页分流"],
+      "touches": [
+        {"label": "P2-2 custom-calendars PDP 批", "commit": "b7382405", "push_sha10": "b7382405d8", "pushed_at": "2026-12-22T10:22:30.262Z", "cf_completed_at_utc": "2026-12-22T10:25:09Z", "kind": "batch"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1222-CALENDAR-HUB",
+      "locale": "zh-hk",
+      "title": "月曆 category hub 在 12-08 四 hub 批与 12-23 calendarsContent FAQ 改动后的表现",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/zh-hk/category/calendars/"],
+      "watch_queries": ["月曆印刷"],
+      "variables_changed": ["12-08 四 hub 首屏直答（EXP-1208-HUB-4 持续在跑）", "12-23 calendarsContent FAQ 调整"],
+      "confounders": ["与 EXP-1208-HUB-4（D28=2027-01-05）时间窗重叠", "12-23 T2 对 calendarsContent FAQ 的改动", "多变量"],
+      "touches": [
+        {"label": "12-23 calendarsContent FAQ 调整", "commit": "00e4e6ec", "push_sha10": "e87581ad00", "pushed_at": "2026-12-23T12:07:14.081Z", "cf_completed_at_utc": "2026-12-23T12:09:55Z", "kind": "batch"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1222-BOOKS-HUB-ZH",
+      "locale": "zh-hk",
+      "title": "P1-1 zh 書刊 category/books 交易化承接与双向内链",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/zh-hk/category/books/"],
+      "watch_queries": ["書刊印刷"],
+      "variables_changed": ["category/books 交易化区块与内链（P1-1）", "FAQ JSON-LD markdown strip（cc8386a6）", "12-23 全类目 FAQ schema stripInlineMd"],
+      "confounders": ["12-22 04:10–04:37(+08) 与 12-23 20:09(+08) 多轮改动共享模板/类目数据", "主词書刊印刷当前跨页主行由 Blog book-buying-guide 承接（~41.88），hub 自身更深", "多变量"],
+      "touches": [
+        {"label": "P1-1 books hub 首波", "commit": "20ce8387", "push_sha10": "20ce83876e", "pushed_at": "2026-12-21T20:07:23.876Z", "cf_completed_at_utc": "2026-12-21T20:10:14Z", "kind": "batch"},
+        {"label": "P1-1 JSON-LD markdown 清理", "commit": "cc8386a6", "push_sha10": "5e8d15f3e4", "pushed_at": "2026-12-21T20:30:00.723Z", "cf_completed_at_utc": "2026-12-21T20:37:36Z", "kind": "batch"},
+        {"label": "12-23 类目 FAQ schema stripInlineMd", "commit": "00e4e6ec", "push_sha10": "e87581ad00", "pushed_at": "2026-12-23T12:07:14.081Z", "cf_completed_at_utc": "2026-12-23T12:09:55Z", "kind": "later_overlap"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "locale": "zh-hk",
+      "title": "P2-1/P2-1b zh 海報 posters hub 单一主承接、价格阶梯与对比表（含延迟推送修正）",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/zh-hk/category/posters/"],
+      "watch_queries": ["海報印刷"],
+      "variables_changed": ["zh 海報 hub 无源耐候/统计清理（d1f45c30/e9384fae/bf941b3c）", "P2-1b 单一主承接路由、hub 价格阶梯与对比表（1f754584/031e73dc）"],
+      "confounders": ["关键 P2-1b 提交（1f754584/6d0c1695/031e73dc 等 7 个 src 提交）未在 12-22 推送，实际随 0dbdb735 于 12-23 12:26(+08) 首次 push、CF 12:28:26 上线", "12-23 T2 category schema stripInlineMd 后续叠加", "海報类目 hub 与 a2-posters PDP 分流（海報印刷 PDP 主行 ~34.72）", "多变量"],
+      "touches": [
+        {"label": "P2-1 zh hub 卫生（随 4f36ef7e 上线）", "commit": "d1f45c30", "push_sha10": "4f36ef7ec4", "pushed_at": "2026-12-22T11:52:39.841Z", "cf_completed_at_utc": "2026-12-22T11:55:40Z", "kind": "batch"},
+        {"label": "P2-1 orderFlow 95%+ 去除", "commit": "bf941b3c", "push_sha10": "bf941b3c88", "pushed_at": "2026-12-22T12:03:36.396Z", "cf_completed_at_utc": "2026-12-22T12:06:08Z", "kind": "batch"},
+        {"label": "延迟推送波 0dbdb735（含 1f754584/031e73dc）", "commit": "031e73dc", "push_sha10": "0dbdb73501", "pushed_at": "2026-12-23T04:26:06.662Z", "cf_completed_at_utc": "2026-12-23T04:28:26Z", "kind": "batch"},
+        {"label": "12-23 类目 schema 清理", "commit": "00e4e6ec", "push_sha10": "e87581ad00", "pushed_at": "2026-12-23T12:07:14.081Z", "cf_completed_at_utc": "2026-12-23T12:09:55Z", "kind": "later_overlap"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1222-EN-STICKERS-HUB",
+      "locale": "en",
+      "title": "P1-4 en stickers hub 真值保护与后续材料名/价格阶梯修正",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/en/category/stickers/"],
+      "watch_queries": ["sticker printing", "custom stickers"],
+      "variables_changed": ["P1-4 en stickers 真值对齐与 T1 guide 内链（b6dace79）", "延迟推送共享 HubPriceLadder 价格阶梯（6d0c1695 等）", "12-23 en Roll Labels 中文材质清理（00e4e6ec）"],
+      "confounders": ["6d0c1695 等共享 HubPriceLadder 改动延迟至 12-23 12:26(+08) 才首次 push", "12-23 20:09(+08) 又修 en stickers 中文材质词", "en small batch sticker printing 主行属 PDP（T1 HOLD 8.75），与 category hub 不同页", "多变量"],
+      "touches": [
+        {"label": "P1-4 en stickers hub", "commit": "b6dace79", "push_sha10": "b6dace79fa", "pushed_at": "2026-12-22T05:14:08.329Z", "cf_completed_at_utc": "2026-12-22T05:16:35Z", "kind": "batch"},
+        {"label": "延迟推送共享 HubPriceLadder/对比组件波", "commit": "6d0c1695", "push_sha10": "0dbdb73501", "pushed_at": "2026-12-23T04:26:06.662Z", "cf_completed_at_utc": "2026-12-23T04:28:26Z", "kind": "batch"},
+        {"label": "12-23 en Roll Labels 材质清理", "commit": "00e4e6ec", "push_sha10": "e87581ad00", "pushed_at": "2026-12-23T12:07:14.081Z", "cf_completed_at_utc": "2026-12-23T12:09:55Z", "kind": "later_overlap"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1222-EN-CATALOG-PDP",
+      "locale": "en",
+      "title": "P1-3 en catalog-printing PDP 采购字段强化与 MOQ 单位修复",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/en/product/catalog-printing/"],
+      "watch_queries": ["china catalog printing", "catalog printing china"],
+      "variables_changed": ["ProductPageV9 extra 采购字段与 products-content 规格强化", "products/sku-seo MOQ 行单位修正"],
+      "confounders": ["title/meta 与正文/采购字段同批变化（多变量）", "en catalog 主承接 Blog（catalog-printing-china-supplier-guide）与 PDP 分流", "已核实未包含在 3d57624d 的 27 个后续 sku-seo SKU 中，故 last touch 为 1e0db2cc"],
+      "touches": [
+        {"label": "P1-3 en catalog PDP 批", "commit": "1e0db2cc", "push_sha10": "1e0db2cc4c", "pushed_at": "2026-12-22T04:50:59.285Z", "cf_completed_at_utc": "2026-12-22T04:53:48Z", "kind": "batch"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1223-CERT-PDP-ZH",
+      "locale": "zh-hk",
+      "title": "证书批 certificates zh PDP 真值与 FAQ 修正（D7 后证书 zh meta 单变量前基线）",
+      "strategy_calendar_d7": "2026-12-30",
+      "page_urls": ["https://zprintpro.com/zh-hk/product/certificates/"],
+      "watch_queries": ["證書印刷"],
+      "variables_changed": ["certificates 正文教材残留清理与纸材/价格/MOQ 对齐（469432d1）"],
+      "confounders": ["同批 82d59a3c 修改 certificate-printing-guide Blog 价格与付款条款（Blog 行 pos~9.62 与 PDP ~23 分流）", "12-24 已知残留泛用 FAQ 50-100 MOQ 与 school orderFlow 计划在 D7 后 T2 修复（TASK-20261230-CERT-GENERIC-FAQ-TRUTH），若先修 FAQ 再改 zh meta 会改变量顺序", "多变量真值批"],
+      "touches": [
+        {"label": "证书批 469432d1（5d196719）", "commit": "469432d1", "push_sha10": "5d196719a0", "pushed_at": "2026-12-23T12:57:03.168Z", "cf_completed_at_utc": "2026-12-23T12:59:42Z", "kind": "batch"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1223-CERT-PDP-EN",
+      "locale": "en",
+      "title": "证书批 certificates en PDP 真值修正（D7 后 en 4-Day Proof title 单变量前基线）",
+      "strategy_calendar_d7": "2026-12-30",
+      "page_urls": ["https://zprintpro.com/en/product/certificates/"],
+      "watch_queries": ["certificate printing"],
+      "variables_changed": ["certificates 正文/FAQ/specs 英译与 MOQ/价格对齐（469432d1）"],
+      "confounders": ["en 当前 SEO描述 仍含 Free 4-hour proof / DHL 2-4 days 未动；若与 4-Day Proof title 同批改 en meta，则 title+meta 双变量混杂（卡中已禁止同批改 en meta）", "en title 仍含 4-Day Proof（冻结至 D7 后单变量）", "多变量"],
+      "touches": [
+        {"label": "证书批 82d59a3c/469432d1（5d196719）", "commit": "82d59a3c", "push_sha10": "5d196719a0", "pushed_at": "2026-12-23T12:57:03.168Z", "cf_completed_at_utc": "2026-12-23T12:59:42Z", "kind": "batch"}
+      ],
+      "owner": "ZP-k3-review"
+    },
+    {
+      "id": "EXP-1223-FOODBOX-TRUTH-PDP",
+      "locale": "zh-hk",
+      "title": "food-boxes PDP 在 12-16 G1 直答与 12-23 FAQ/body 真值改动后的复测窗口",
+      "strategy_calendar_d7": "2026-12-29",
+      "page_urls": ["https://zprintpro.com/zh-hk/product/food-boxes/"],
+      "watch_queries": ["食品包裝印刷", "食品包裝訂製", "食品印刷"],
+      "variables_changed": ["12-16 G1 首屏直答块（EXP-1216-FOODBOXES-G1-DIRECT-ANSWER）", "12-23 food-boxes FAQ/body 真值修正（00e4e6ec）"],
+      "confounders": ["12-16 与 12-23 两轮正文/FAQ 改动仅隔 7 天，清洁单变量窗口只能从最后改动后的完整 PT 日开始", "食品包裝印刷 由 Blog（pos~7.82）与 PDP（~13.67）双页承接", "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE 已按本复测门改至 2027-01-01 最早门禁"],
+      "touches": [
+        {"label": "12-23 food-boxes FAQ/body 真值改动", "commit": "00e4e6ec", "push_sha10": "e87581ad00", "pushed_at": "2026-12-23T12:07:14.081Z", "cf_completed_at_utc": "2026-12-23T12:09:55Z", "kind": "batch"}
+      ],
+      "owner": "ZP-k3-review"
+    }
+  ]
+}

@@ -2029,8 +2029,12 @@
    "approval_gate": "门控到期日 2026-12-23（未到不得提前执行）; 只读验收权限已有；只有线上探针 PASS 才能把 T1/T2 卡标记关闭",
    "owner_lane": "ZP-k3-review",
    "status": "SCHEDULED",
-   "next_check": "2026-12-23",
-   "result": ""
+   "next_check": "2026-12-29",
+   "result": "[2026-12-24 host 校准] ① 本卡 T1/T2 线上独立验收已由 k3-review 12-24 完成（R1–R7/R9 与 O1/O3/O4/O5 PASS；O2 虽 mm=0 但 en/ja 可见 FAQ 与 schema 均为粤语中文，已另立 SCHEDULED 卡 TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N 于 12-30 门后处理）。② 原 next_check=2026-12-23 已过期，但卡内还包含 12-29/12-30 的批次 D7 复测，故保留 SCHEDULED 并把日历检查点改至 2026-12-29（只读）。③ 日历 D7 ≠ GSC 已满 7 个完整后测 PT 日：实测 12-22 批次中 7 个 src 提交（1f754584/031e73dc 等）延迟至 12-23 12:26(+08) 才首次 push，且 00e4e6ec（12-23 20:09(+08) 上线）又二次触碰 rush/books/stickers/food-boxes。按 PT 切日+滞后 2 天推算，多数实验完整 7d 方向窗最早在 2027-01-01 前后才满窗（catalog PDP 约 12-30、custom-calendars PDP 约 12-31）。④ 12-29/12-30 当天必须运行 python scripts/cohort-exact-window-retest.py --run --all --days 7：exit 4（MEASURE_INCOMPLETE_WINDOW）只能写 DATA_NOT_YET_COMPLETE 只读说明，严禁用 --data-end 把 actual_data_end 改成日历日期，严禁拿 28d 滚动窗差值冒充 D7 结论；exit 0 且 decision=DIRECTION_* 才可写方向（仍须 K3 签核才能 SCALE）。计划表：docs/assets/2026-12-24/exact-d7-retest-plan.json。",
+   "original_next_check": "2026-12-23",
+   "approval_gate_satisfied": false,
+   "exact_retest_command": "python scripts/cohort-exact-window-retest.py --run --all --days 7 --start-mode clean",
+   "exact_retest_registry": "scripts/cohort-exact-experiments.json"
   },
   {
    "task_id": "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
@@ -2046,11 +2050,14 @@
    "write_scope": [
     "建议分两步单变量：先只在 food-boxes PDP 增「尺寸×数量×材质」报价构成说明/规格对比模块（非 title）；Blog 侧桥接卡交 blog lane 按单篇规则挂载（1 主 PDP = food-boxes）"
    ],
-   "approval_gate": "门控到期日 2026-12-29（未到不得提前执行）; ① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认",
+   "approval_gate": "[2026-12-24 host 门禁升级，优先于原 gate] ① 时间门由 12-29 修正至最早 2027-01-01：food-boxes 在 12-23 20:09(+08) 又被 00e4e6ec 修改 FAQ/body（EXP-1223-FOODBOX-TRUTH-PDP 首个完整 PT 后测日 S=2026-12-24，7 个完整 PT 后测日=12-24..12-30，lag2 最早 GSC 满窗约 2027-01-01），且必须先运行 python scripts/cohort-exact-window-retest.py --run --experiment EXP-1223-FOODBOX-TRUTH-PDP --days 7 并 exit 0 落盘。② 顺序门（12-24 主战略 §10.1）：food-boxes G2 属『D7 后第 3 批』，排在第 1 批（证书 zh TSV meta 与 en 4-Day Proof title）与第 2 批（rush i18n/精确词桥）之后，12-29 不得抢先叠加第三个页面变量。③ 仍须确认 food-boxes 不在其他冻结窗，价格/MOQ 仅用 products.ts（minQuantity=100、basePrice=2.5）与已批准口径，打样/交期以报价确认；title 冻结不改；Blog 侧与 PDP 侧分开单变量，不得同轮同时改 PDP 与 Blog 后宣称单变量。④ K3/主控放行前保持 SCHEDULED 且 approval_gate_satisfied=false。原 gate 文本：门控到期日 2026-12-29（未到不得提前执行）; ① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认",
    "owner_lane": "ZP-daily-content",
    "status": "SCHEDULED",
-   "next_check": "2026-12-29",
-   "result": ""
+   "next_check": "2027-01-01",
+   "result": "",
+   "original_next_check": "2026-12-29",
+   "approval_gate_satisfied": false,
+   "original_approval_gate": "门控到期日 2026-12-29（未到不得提前执行）; ① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认"
   },
   {
    "task_id": "TASK-20261230-RUSH-EXACT-QUERY-BRIDGE",
@@ -2066,11 +2073,14 @@
    "write_scope": [
     "src/data/blog-data/zh-hk.json 仅 rush-printing-hk-guide 对应条目内新增一段「截單時間與交付時段分類」H2/H3 模块 + 指向 /zh-hk/services/rush-printing-delivery/ 的精确锚链接"
    ],
-   "approval_gate": "门控到期日 2026-12-30（未到不得提前执行）; 错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块",
+   "approval_gate": "[2026-12-24 host 门禁升级，优先于原 gate] zh-hk rush 服务页 P1-2 清洁后测窗口 S=2026-12-24（因 12-23 20:09 上线 T2 二次触碰 rush service page.tsx），7 个完整 PT 后测日 = 12-24..12-30，lag2 最早 GSC 满窗约 2027-01-01。若在 12-30 于 Blog 加『即日印刷』精确锚，会在 P1-2『Blog→服务页承接转移』实验数据尚未满 7 天前直接改动核心路由变量。故 next_check 改至 2027-01-01：须先运行 python scripts/cohort-exact-window-retest.py --run --experiment EXP-1222-RUSH-SVC --days 7 并 exit 0 读出完整窗口（或 K3 明确书面豁免），并按 12-24 主战略 §10.1 作为 D7 后第 2 批排在 D7 读取与第 1 批之后；en/ja rush FAQ i18n（TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N）只改 en/ja 服务页，不直接改本卡 zh Blog，二者分开执行。不改 rush title/meta，不承诺无条件 1 小时打稿或全线即日。K3/主控放行前保持 SCHEDULED 且 approval_gate_satisfied=false。原 gate 文本：门控到期日 2026-12-30（未到不得提前执行）; 错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块",
    "owner_lane": "ZP-blog-deepfix",
    "status": "SCHEDULED",
-   "next_check": "2026-12-30",
-   "result": ""
+   "next_check": "2027-01-01",
+   "result": "",
+   "original_next_check": "2026-12-30",
+   "approval_gate_satisfied": false,
+   "original_approval_gate": "门控到期日 2026-12-30（未到不得提前执行）; 错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块"
   },
   {
    "task_id": "TASK-20261226-CERT-GUIDE-TRUTH-AND-MOQ-ALIGN",
@@ -2088,9 +2098,17 @@
    ],
    "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; MOQ 文案只准写 products.ts minQuantity=10（除非 K3 另拍新 MOQ）；若 K3 拍证书降 MOQ 卡，则另批先改 products.ts 再改文案；不编造烫金/UV 工艺兼容参数",
    "owner_lane": "ZP-blog-deepfix",
-   "status": "SCHEDULED",
+   "status": "DONE",
    "next_check": "2026-12-26",
-   "result": ""
+   "result": "ALREADY_VERIFIED_LIVE (host 2026-12-24 独立实抓复核 + k3-review 12:07 实抓互证)：https://zprintpro.com/zh-hk/blog/certificate-printing-guide/ HTTP 200、H1=1；7 个无源数字/承诺串（60-70%、15-20%、50-100%、年增長30%、HK$3.5、15% 批量、驗收後支付）线上全部 0 命中；内链锚『證書印刷產品頁（規格、10 張起訂與報價）』在位 1 处；products.ts certificates minQuantity=10。实际改动已于 2026-12-23 通过 469432d1 / 82d59a3c（push head 5d196719，CF success 2026-12-23T12:59:42Z = 20:59:42+08）上线，并非 12-26 才改；按 12-24 主战略 §10.1『已到期的证书卡做 ALREADY_VERIFIED_LIVE 幂等关闭』关闭，禁止 12-26 重复覆写正文。复测锚点更正：以真实上线后的首个完整 PT 日 2026-12-24 起算（原卡 retest_dates D7=2027-01-02 系按假定 12-26 部署计算，作废）。evidence: docs/assets/2026-12-24/cert-guide-already-live-host-verify.json",
+   "original_next_check": "2026-12-26",
+   "pre_close_status": "SCHEDULED",
+   "pre_close_result": "",
+   "closed_at": "2026-12-24T12:58:46+08:00",
+   "closed_by": "Kimi Work host (host queue authority)",
+   "evidence_files": [
+    "docs/assets/2026-12-24/cert-guide-already-live-host-verify.json"
+   ]
   },
   {
    "task_id": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
@@ -2104,13 +2122,18 @@
    "score": 80,
    "score_model": "k3-cards-to-queue-bridge-v1",
    "write_scope": [
-    "第一轮只改 calendar-printing-guide（或 calendar sizes 实测主承接的 guide 页，按开工时 GSC 主行决定）首屏直答 + 尺寸速查表 + 与 calendar-sizes-reference 文的双向分工锚文本；paper bag 簇下一周再单独做"
+    "src/data/blog-data/en.json 仅 'calendar-printing-guide' 一个条目内的首屏直答与尺寸速查表，以及正文内指向 https://zprintpro.com/en/blog/calendar-sizes-print-reference/ 的单向内链锚文本；本轮禁止同时编辑 calendar-sizes-print-reference 条目（保持每周最多一篇 Blog 单变量，双向互链中的反向链留待后续独立周次）"
    ],
-   "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表",
+   "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。",
    "owner_lane": "ZP-blog-deepfix",
    "status": "SCHEDULED",
    "next_check": "2026-12-26",
-   "result": ""
+   "result": "[2026-12-24 host 预检修正] ① slug 纠错：en.json 中正确键为 calendar-sizes-print-reference（无 calendar-sizes-reference）。② 12-24 GSC query×page 实测：calendar sizes 主承接 = https://zprintpro.com/en/blog/calendar-printing-guide/（46 曝光 / 0 点击 / pos 15.48），次行 = https://zprintpro.com/en/blog/calendar-sizes-print-reference/（36 曝光 / 0 点击 / pos 43.69）——主承接与 12-23 基线判断一致，且 calendar-printing-guide 不在 12-22/23 批次修改中。③ 已把 write_scope 从『双向分工锚文本（会改两篇）』收窄为只改 calendar-printing-guide 一篇（单向链接到正确 URL），满足每周一篇单变量。",
+   "original_write_scope": [
+    "第一轮只改 calendar-printing-guide（或 calendar sizes 实测主承接的 guide 页，按开工时 GSC 主行决定）首屏直答 + 尺寸速查表 + 与 calendar-sizes-reference 文的双向分工锚文本；paper bag 簇下一周再单独做"
+   ],
+   "original_approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表",
+   "approval_gate_satisfied": false
   },
   {
    "task_id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
@@ -2274,6 +2297,88 @@
    "next_check": "2027-01-06",
    "result": "",
    "online_verify": "en 正文 CJK 由 T3 后实测残留进一步收敛并逐项登记；FAQ 保持 T3 后 mm=0 与英文；zh/ja 不变；200/canonical/H1=1"
+  },
+  {
+   "task_id": "TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR",
+   "source_strategy": "重要文件/2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy.md §10.1 D7 后第 1 批",
+   "market": "zh-hk",
+   "target": "證書印刷 certificates zh meta description 单变量对齐已上线纸材/交期真值（TSV 源头修改再生成）",
+   "evidence": [
+    "线上实抓（2026-12-24 host）zh meta 仍为：證書印刷/獎狀訂製 10 張起。採用 157g 銅版紙 … 3-5 個工作天交貨…",
+    "可见正文 products-content.ts certificates longDescription 已改：常規採用 200g–250g 水印紙或棉質紙，標準尺寸 A4/A3，交期以報價確認",
+    "SOP-5 / csv-to-sku-seo.mjs：zprintpro-sku-seo-data.csv 为 TAB 分隔（TSV），SEO描述(ZH) 属 CSV 权威域，派生 src/data/sku-seo-data.ts 禁手搓"
+   ],
+   "score": 82,
+   "score_model": "post-d7-single-variable-meta-truth",
+   "write_scope": [
+    "zprintpro-sku-seo-data.csv 仅 Slug=certificates 行的「SEO描述(ZH)」列（TAB 分隔 TSV，必须用 csv 模块 delimiter='\\t' 或生成器解析，禁按逗号切分）",
+    "node scripts/csv-to-sku-seo.mjs（先默认 dry-run 断言全过，再 --apply 再生成 src/data/sku-seo-data.ts）",
+    "禁止改 SEO标题(ZH)、SEO描述(EN)、title 任何字段或正文"
+   ],
+   "approval_gate": "三重门禁，缺一不可（未满足前保持 SCHEDULED 且 approval_gate_satisfied=false）：① 时间门：next_check=2027-01-01（12-30 后且证书批 clean post S=2026-12-24 满 7 个完整 PT 后测日 12-24..12-30、经 cohort-exact-window-retest.py 读取 EXP-1223-CERT-PDP-ZH 后；若 API actual_data_end 尚未 >= 2026-12-30 则顺延到满窗当日）。② 同页变量互斥门：/zh-hk/product/certificates/ 同时有 TASK-20261230-CERT-GENERIC-FAQ-TRUTH（去 50–100 泛用 FAQ 与 school 流程块）排队。同一 URL 严禁未声明地把 FAQ 真值批与本 meta 批塞在同一 push 后宣称单变量——host/K3 必须显式二选一：(a) 分开发布并各自间隔 ≥7 个完整 PT 日重算窗口；或 (b) 明确批准为 coupled_multi_variable 批次，报告只写方向、不写单变量因果。推荐先读 D7、再按 K3 指定顺序串行。③ K3 明确批准最终字符串（可从 draft_candidate 选或改字）；执行后过 csv-to-sku-seo dry-run 全断言、tsc、check-brand-mentions --strict 与 meta 门童，并用 node scripts/safe-push.mjs 上线后由 k3-review 独立线上复探 meta 与可见正文一致。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-weekly-meta",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-01",
+   "draft_candidate": {
+    "zh-hk": "SEO描述(ZH)",
+    "current": "證書印刷/獎狀訂製 10 張起。採用 157g 銅版紙 高品質材質，支援 標準/訂製 多種規格，提供 4 色 CMYK 全彩印刷、logo 圖案自由設計。3-5 個工作天交貨，港九新界滿 HK$500 免費速遞，順豐速遞上門。專業團隊、價格透明，企業活動、店舖推廣首選。",
+    "proposed": "證書印刷／獎狀訂製 10 張起，採用 200g–250g 水印紙或棉質紙，支援 A4／A3 四色全彩印刷，燙金、壓凹與局部 UV 以印前確認為準。打樣與交期以報價確認，WhatsApp 查詢報價。智印港",
+    "proposed_non_space_chars": 92,
+    "basis": "200g–250g 水印紙／棉質紙、A4／A3、燙金／壓凹／局部 UV 以印前確認為準，均逐字取自當前可見 products-content.ts 正文；10 張起來自 products.ts minQuantity=10；交期改為報價確認，刪除 157g 銅版紙與硬 3-5 工作天。",
+    "approval_status": "PENDING_K3_APPROVAL"
+   },
+   "retest_plan": "以实际 deploy 后首个完整 PT 日为 S，用 cohort-exact-window-retest.py 拉等长非重叠 pre/post（D7 看技术与方向、D14 看趋势、D28 才做经营判断）；SCALE 只能 k3-review 签。",
+   "created_at": "2026-12-24T12:58:46+08:00",
+   "result": ""
+  },
+  {
+   "task_id": "TASK-20270101-CERT-EN-4DAY-PROOF-TITLE",
+   "source_strategy": "重要文件/2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy.md §10.1 D7 后第 1 批",
+   "market": "en",
+   "target": "certificates en <title> 去硬承诺 4-Day Proof 单变量（50–57 半角当量，58 硬拦）",
+   "evidence": [
+    "线上实抓 en <title> = Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro（半角当量 53，4-Day Proof 为硬时效承诺）",
+    "zprintpro-sku-seo-data.csv 行 Slug=certificates 的 SEO标题(EN) 与线上完全一致，经 csv-to-sku-seo.mjs 为权威源",
+    "scripts/guards/title-equiv.js：K3 2026-09-19 裁决 50–57 目标区、>=58 硬拦"
+   ],
+   "score": 84,
+   "score_model": "post-d7-single-variable-title-truth",
+   "write_scope": [
+    "zprintpro-sku-seo-data.csv 仅 Slug=certificates 行的「SEO标题(EN)」列（TSV TAB 分隔）",
+    "node scripts/csv-to-sku-seo.mjs（先 dry-run 全断言再 --apply 生成 src/data/sku-seo-data.ts）",
+    "严禁同时改 SEO描述(EN)（现值仍含 Free 4-hour proof / DHL 2-4 days，留作后续独立批）；严禁改 H1 或正文"
+   ],
+   "approval_gate": "三重门禁（未满足前保持 SCHEDULED 且 approval_gate_satisfied=false）：① 时间门：next_check=2027-01-01，且先跑 EXP-1223-CERT-PDP-EN（clean S=2026-12-24，第 7 个完整 PT 后测日=2026-12-30）python scripts/cohort-exact-window-retest.py --run --experiment EXP-1223-CERT-PDP-EN --days 7 得 exit 0；未满窗顺延。② 单变量隔离：en <title> 改动时 /en/product/certificates/ 的 meta description、H1、正文与 FAQ 必须零变化——因此与同 URL 的 TASK-20261230-CERT-GENERIC-FAQ-TRUTH（en 泛用 FAQ/school 流程修复）必须串行分开上线（≥7 个完整 PT 日间隔）或由 K3 明示批准为 coupled_multi_variable（只判方向）；且本卡执行时绝不顺手改 SEO描述(EN)。③ K3 批准最终 title 字符串且用 node 实测 title-equiv 50<=equiv<=57（>=58 硬拦），过 csv-to-sku-seo dry-run 断言、tsc、品牌与 meta 门童，safe-push 后由 k3-review 独立线上核验 <title> 与 og:title/schema name 及可见正文一致性。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-weekly-meta",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-01",
+   "draft_candidate": {
+    "en": "SEO Title (EN) column",
+    "current": "Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro",
+    "current_equiv": 53,
+    "proposed": "Certificate Printing | 10 MOQ $2.76 | Custom | ZprintPro",
+    "proposed_equiv": 56,
+    "equiv_band_check": "OK (50-57 target; >=58 hard block), verified via scripts/guards/title-equiv.js",
+    "alternatives_measured": [
+     {
+      "title": "Custom Certificates | 10 MOQ $2.76 | Quote | ZprintPro",
+      "equiv": 54,
+      "band": "OK"
+     },
+     {
+      "title": "Certificates Printing | 10 MOQ $2.76 | ZprintPro",
+      "equiv": 48,
+      "band": "FILL (<50, not recommended)"
+     }
+    ],
+    "basis_en_ascii_only": "Drops hard-turnaround claim 4-Day Proof; keeps verified live MOQ=10 and existing en price $2.76 unchanged; uses money keyword Certificate Printing plus Custom to reach 56 halfwidth equivalents. Chinese rationale is recorded in the task approval_gate and strategy report section 15.3.",
+    "approval_status": "PENDING_K3_APPROVAL"
+   },
+   "retest_plan": "独立上线后以首个完整 PT 日为 S 做等长非重叠 pre/post；只观察 en <title> 单变量对 title 相关词位次/CTR 的方向，meta 不动。SCALE 只能 k3-review 签。",
+   "created_at": "2026-12-24T12:58:46+08:00",
+   "result": ""
   }
  ],
  "last_review": {

@@ -1,0 +1,104 @@
+{
+  "evidence_purpose": "2026-12-24 live GSC API fail-closed smoke run for exact-window retest engine",
+  "command": "python scripts/cohort-exact-window-retest.py --run --all --days 7 --out-dir .hermes/reports/exact-retest-2026-12-24",
+  "observed_exit_code": 4,
+  "expected_exit_code_for_incomplete_window": 4,
+  "selftest_result": {
+    "passed": 20,
+    "total": 20,
+    "status": "PASS"
+  },
+  "allow_partial_mode_check": {
+    "experiment": "EXP-1222-EN-CATALOG-PDP",
+    "observed_exit_code": 0,
+    "decision_still": "MEASURE_INCOMPLETE_WINDOW"
+  },
+  "python312_py_compile": "PASS",
+  "api_latest_date": "2026-12-22",
+  "local_bundle_actual_data_end": "2026-12-22",
+  "effective_actual_data_end": "2026-12-22",
+  "summary": [
+    {
+      "experiment": "EXP-1222-RUSH-SVC",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-23",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-HUB",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1222-BOOKS-HUB-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1222-EN-STICKERS-HUB",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1222-EN-CATALOG-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 1,
+      "first_full_post_pt_day": "2026-12-22",
+      "page_pos_delta": 14.6548
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-EN",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    },
+    {
+      "experiment": "EXP-1223-FOODBOX-TRUTH-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 0,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": null
+    }
+  ],
+  "raw_run_dir_local_only": ".hermes/reports/exact-retest-2026-12-24/",
+  "src_files_changed": 0
+}

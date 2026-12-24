@@ -1,0 +1,30 @@
+{
+  "checked_at_local": "2026-12-24T12:58:09.658439+08:00",
+  "url": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+  "http_status": 200,
+  "h1_count": 1,
+  "h1_text": [
+    "證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解"
+  ],
+  "unsourced_phrase_counts": {
+    "60-70%": 0,
+    "15-20%": 0,
+    "50-100%": 0,
+    "年增長30%": 0,
+    "HK$3.5": 0,
+    "15% 批量": 0,
+    "驗收後支付": 0
+  },
+  "pdp_anchor_present_count": 1,
+  "products_ts_certificates_minQuantity": 10,
+  "actual_deploy_evidence": {
+    "commits": [
+      "469432d1",
+      "82d59a3c"
+    ],
+    "push_head": "5d196719",
+    "cf_completed_at_utc": "2026-12-23T12:59:42Z"
+  },
+  "all_pass": true,
+  "conclusion": "ALREADY_VERIFIED_LIVE"
+}

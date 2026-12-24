@@ -1,0 +1,279 @@
+{
+  "generated_for_plan_only": true,
+  "local_bundle_actual_data_end": "2026-12-22",
+  "days": 7,
+  "start_mode": "clean",
+  "rule": "日历 D7 到期 ≠ GSC 已满 N 个完整后测 PT 日；正式判定只认执行当日 API actual_data_end >= post_window.end",
+  "plans": [
+    {
+      "experiment": "EXP-1222-RUSH-SVC",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/services/rush-printing-delivery/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-22",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:09:55 +0800",
+      "last_touch_pt": "2026-12-23 04:09:55 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-PDP",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/product/custom-calendars/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-23",
+      "clean_first_full_post_pt_day": "2026-12-23",
+      "post_window_pt": {
+        "start": "2026-12-23",
+        "end": "2026-12-29",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-16",
+        "end": "2026-12-22",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-22 18:25:09 +0800",
+      "last_touch_pt": "2026-12-22 02:25:09 -0800",
+      "projected_earliest_data_ready_lag2": "2026-12-31",
+      "projected_earliest_data_ready_lag3": "2027-01-01",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-HUB",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/category/calendars/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-24",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:09:55 +0800",
+      "last_touch_pt": "2026-12-23 04:09:55 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1222-BOOKS-HUB-ZH",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/category/books/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-22",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:09:55 +0800",
+      "last_touch_pt": "2026-12-23 04:09:55 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/category/posters/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-23",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:09:55 +0800",
+      "last_touch_pt": "2026-12-23 04:09:55 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1222-EN-STICKERS-HUB",
+      "locale": "en",
+      "page_urls": [
+        "https://zprintpro.com/en/category/stickers/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-23",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:09:55 +0800",
+      "last_touch_pt": "2026-12-23 04:09:55 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1222-EN-CATALOG-PDP",
+      "locale": "en",
+      "page_urls": [
+        "https://zprintpro.com/en/product/catalog-printing/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-22",
+      "clean_first_full_post_pt_day": "2026-12-22",
+      "post_window_pt": {
+        "start": "2026-12-22",
+        "end": "2026-12-28",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-15",
+        "end": "2026-12-21",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-22 12:53:48 +0800",
+      "last_touch_pt": "2026-12-21 20:53:48 -0800",
+      "projected_earliest_data_ready_lag2": "2026-12-30",
+      "projected_earliest_data_ready_lag3": "2026-12-31",
+      "full_post_days_available_at_local_bundle_end": 1,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-ZH",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/product/certificates/"
+      ],
+      "strategy_calendar_d7": "2026-12-30",
+      "batch_first_full_pt_day": "2026-12-24",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:59:42 +0800",
+      "last_touch_pt": "2026-12-23 04:59:42 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-EN",
+      "locale": "en",
+      "page_urls": [
+        "https://zprintpro.com/en/product/certificates/"
+      ],
+      "strategy_calendar_d7": "2026-12-30",
+      "batch_first_full_pt_day": "2026-12-24",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:59:42 +0800",
+      "last_touch_pt": "2026-12-23 04:59:42 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    },
+    {
+      "experiment": "EXP-1223-FOODBOX-TRUTH-PDP",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/product/food-boxes/"
+      ],
+      "strategy_calendar_d7": "2026-12-29",
+      "batch_first_full_pt_day": "2026-12-24",
+      "clean_first_full_post_pt_day": "2026-12-24",
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "last_touch_shanghai": "2026-12-23 20:09:55 +0800",
+      "last_touch_pt": "2026-12-23 04:09:55 -0800",
+      "projected_earliest_data_ready_lag2": "2027-01-01",
+      "projected_earliest_data_ready_lag3": "2027-01-02",
+      "full_post_days_available_at_local_bundle_end": 0,
+      "local_bundle_actual_data_end": "2026-12-22",
+      "ready_at_local_bundle_end_for_full_Nd": false
+    }
+  ]
+}

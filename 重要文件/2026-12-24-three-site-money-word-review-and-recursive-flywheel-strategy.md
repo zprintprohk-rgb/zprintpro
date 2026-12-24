@@ -249,10 +249,10 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 | **12-24** | k3-review 自然轮五证据已 `VERIFIED_PASS`；其 T1 数据口径非 src 修复已完成；18:07／18:17 继续观察 watchdog／daily 自然轮 | 不提前改 T2／T3 的 `src/`；不把后续未到点车道写成成功 |
 | **12-25 weekly** | 抓新包，固定 126／213／12、ja 固定 12 行、官方 GEO／GSC 基线、队列 SHA／actual_data_end 核验 | 不拿动态词集 T1 或旧 xlsx 冒充现状 |
 | **12-26** | 已到期的证书卡做 ALREADY_VERIFIED_LIVE 幂等关闭；AEO 每周最多一篇单变量 | 不重复改已上线证书正文 |
-| **12-29／12-30** | 批次 A／B D7 复测，记录实际数据截止与有效覆盖天数；同词同页判断 | 不把 28 天滚动窗差值直接当归因 |
-| **D7 后第 1 批** | 证书 TSV meta 与 en `4-Day Proof` title 分别做单变量；TSV 源头修改再生成，过当量门 | 不手搓派生 TS，不顺带改正文 |
-| **D7 后第 2 批** | en rush CJK i18n 与 rush 精确词桥；按页面分别登记变量，可攒同一发布批 | 不改 rush title，不硬承诺时效 |
-| **D7 后第 3 批** | food-boxes G2 采购／比价桥：Blog 首屏采购输入与 PDP 规格吸引力 | 不再以“已有 3 条链接还要加链接”为任务 |
+| **12-29／12-30（仅日历检查点）** | 批次 A／B 只读复测检查：记录 `actual_data_end` 与完整后测 PT 日数；跑 `cohort-exact-window-retest.py` | **日历 D7 ≠ 满 7 个完整 PT 后测日**；未 exit 0 只写 `DATA_NOT_YET_COMPLETE`（详见 §十五） |
+| **D7 后第 1 批** | 证书 TSV meta 与 en `4-Day Proof` title 分别做单变量；TSV 源头修改再生成，过当量门 | 不手搓派生 TS，不顺带改正文；同 URL 不与 T2 FAQ 批未声明混批 |
+| **D7 后第 2 批** | en rush CJK i18n 与 zh rush 精确词桥（zh 词桥 `next_check` 已调 `2027-01-01` 满窗门） | 不改 rush title，不硬承诺时效；rush 服务页满窗前不在 Blog 抢改「即日印刷」桥 |
+| **D7 后第 3 批** | food-boxes G2 采购／比价桥（`next_check` 已调 `2027-01-01` 且须满窗 exit 0） | 不再以“已有 3 条链接还要加链接”为任务；不 12-29 抢先叠加第三变量 |
 | **D7 后第 4 批** | 戶外／可移貼紙锚对称；doujinshi／adhesive／China catalog 按队列逐页推进 | 不跨页同时改多个变量 |
 | **2027-01-05 起** | 书刊、月曆、海报、ja 教材等 DEPTH 30／60 天工程；只复制已验证模块 | 不承诺靠单行标题短期进首页 |
 
@@ -350,3 +350,53 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 6. **下一观察窗口**：今天 18:07 `ZP-cron-watchdog` 与 18:17 `ZP-daily-content` 是它们各自的首个 K3.2 自然轮。届时逐条运行验收器；daily 的非 src T1 应幂等 `ALREADY_DONE`，其余 src 仍受 12-30 冻结门约束。
 
 > **最终一句话**：K3.2 已证明能通过自然调度真实验收并反向抓出策略执行错误；下一阶段让它持续干这种“证据闭环＋独立挑错”的活，把页面改动严格留到过门后的最小单变量批次。
+
+---
+
+## 十五、执行后补记（2026-12-24 13:01）：D7 复测时间口径纠偏、精确非重叠窗口引擎上线与队列门禁重排
+
+> **数据来源（§0.23）**：`.hermes/logs/push-events.jsonl`、`git log/merge-base/show` 提交血缘、`git rev-parse`；GitHub REST `repos/zprintprohk-rgb/zprintpro/commits/<sha>/check-runs`（Cloudflare Pages `completed_at`）；GSC Search Analytics API 实时 `dimensions=['date']`（12-24 13:00 拉取，`api_latest_date=2026-12-22`）与按页面 `equals` 过滤拉取的 `date,page`、`date,query,page` 原始行；`zprintpro-sku-seo-data.csv`（TAB 分隔 TSV）与 `src/data/products.ts`、`src/data/products-content.ts`；生产环境 `ZP-TruthAudit/1.0` UA 实抓 HTML。校准时间：2026-12-24 13:01（Asia/Shanghai）。
+
+### 15.1 查出的结构性口径错误：「12-22 批次」并非都在 12-22 上线，且 GSC 按太平洋时间切日
+
+1. **7 个 src 提交延迟到 12-23 中午才首次推送**：`9e3aef2f`、`3d57624d`、`e9384fae`、`1f754584`、`6d0c1695`、`4dacb377`、`031e73dc`（含 P2-1b 海报单一主承接、hub 价格阶梯与对比表、P2-3 后续 27 个 en SKU 的 sku-seo 模板修正）在 12-22 20:22–21:23 本地 commit，但经 `git merge-base --is-ancestor` 对全部 push 事件逐条核对，最早包含它们的 push 是 **`0dbdb735`（2026-12-23T04:26:06Z = 12-23 12:26:06 +08）**，CF Pages success `2026-12-23T04:28:26Z`（12-23 12:28:26 +08）。
+2. **T2 批对多页发生二次触碰**：`00e4e6ec` 随 `e87581ad` 于 **2026-12-23T12:09:55Z（20:09:55 +08）** CF 上线成功，除 rush `page.tsx` 外，还改了类目页 `page.tsx` 的 `stripInlineMd`（影响 books/posters 等类目 FAQ schema）、`calendarsContent` FAQ、en stickers 中文材质、`food-boxes` FAQ/body 等。证书批 `469432d1`/`82d59a3c`（`5d196719`）于 **12-23 20:59:42 +08** CF success。
+3. **GSC `date` 维度按 Pacific Time 切日**：12 月 PST = UTC-8，比北京时间（UTC+8）**晚 16 小时**。换算 PT 后：
+   - `1e0db2cc`（catalog PDP）CF 完成 `2026-12-22T04:53:48Z` = **PT 12-21 20:53:48**（上海已是 12-22 中午），故首个完整 PT 后测日为 **12-22**（若误按上海日历日取 12-23，会把首个完整日推迟 1 天）。
+   - `b7382405`（custom-calendars PDP）CF 完成 `2026-12-22T10:25:09Z` = PT `12-22 02:25:09` → 首个完整 PT 日 **12-23**，第 7 个完整 PT 后测日 = **12-29**。
+   - 绝大多数被 12-23 晚 T2 二次触碰的页面（rush service、books hub、posters hub、en stickers hub、food-boxes）清洁起点 `S = 12-24 PT`，7 个完整 PT 后测日 = **12-24…12-30**。按 12-24 实测滞后 2 天（请求到 12-23、`actual_data_end=12-22`）推算，GSC `actual_data_end` 到 12-30 的最早上海日历日约为 **2027-01-01**（lag3 则顺延至 01-02；推算非承诺，只认执行当日 API 实测值）。因此在日历 12-29/12-30 当天直接做「D7 判定」通常只有 **4–6 个完整后测 PT 日**。
+4. **旧引擎的两处结构性局限**（非代码 bug，是测量设计局限）：`same-query-same-page-cohort.py` 默认 baseline 是 `docs/assets/<deployed_date>/gsc-query-page-28d.csv`（滚动 28d 窗，与当前档重叠约 21–26 天），且只比较 pre/post 交集词对，会漏掉页面全量点击/曝光变化；它也允许 `--data-end` 覆盖。新引擎不改动旧脚本（保持既有自检 8/8 通过），而是独立补齐精确口径。
+
+### 15.2 已落地的递归测量能力：`cohort-exact-window-retest.py`（非 `src`，冻结期合规）
+
+- **注册表**：[cohort-exact-experiments.json](../scripts/cohort-exact-experiments.json)，内置 **10 个实验**（rush 服务页、custom-calendars PDP、calendars hub、zh books hub、延迟推送 posters hub、en stickers hub、en catalog PDP、zh/en certificates PDP 分开、food-boxes PDP），每个实验带精确 `cf_completed_at_utc`、push 证据、`kind=batch/later_overlap`、目标 URL（全部实测 HTTP 200）、`watch_queries` 与 `confounders`。
+- **脚本**：[cohort-exact-window-retest.py](../scripts/cohort-exact-window-retest.py)，纯标准库 PT/PST/PDT 换算（不依赖 Windows `tzdata` 包，兼容 Python 3.12 车道解释器）。
+  - 窗口强制：pre `[S-N, S-1]` 与 post `[S, S+N-1]` **等长、首尾相接、零重叠**；完整性由 API 实测 `actual_data_end`（与本地同日 bundle 交叉取保守 min）判定，而非看目标页是否有某天的行（页面某天 0 曝光时 API 无该行是正常的，不误判 incomplete；但若 property 全局 `date` 序列缺某天则判 `INVALID`）。
+  - 双指标层并读：① `date,page` 全查询页级指标（不受查询匿名化缺行影响，逐 URL + 合并加权位次/CTR）；② `date,query,page` 交集对位次方向 + 等长窗下的 `lost_pairs` 展示质量比与显著对消失比（>20% 出 `CHECK_ROUTING_LOSS`）；另单列 `watch_queries`（单边无行标 `NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND`，不当作 0 需求）。
+  - 双方法复算（按 pair 聚合 vs 按行直算）不一致即 exit 3 `INVALID`；永不输出 `SCALE`。
+- **退出码 fail-closed 实测**：
+  - 自检 **`--selftest` 20/20 PASS**（含 DST 边界、UTC→PT 跨日、`clean` vs `batch` 起点、伪造 `--data-end` 拦截、partial 即使加 `--allow-partial` 也绝不输出方向、页面单日缺行不误判、property 日期缺口判 INVALID 等）。
+  - 真实 GSC API 跑全部 10 实验（命令 `python scripts/cohort-exact-window-retest.py --run --all --days 7`）：API 实测 `actual_data_end=2026-12-22` 与本地 bundle 一致；**9 个实验当前完整后测 PT 日为 0 天、仅 en catalog PDP 为 1/7 天**，全部 `MEASURE_INCOMPLETE_WINDOW`，**退出码 = 4**（符合预期 fail-closed）。单实验 `--allow-partial` 退出码 0 验证通过，且 `decision` 仍为 `MEASURE_INCOMPLETE_WINDOW`。
+  - 证据文件：[exact-d7-retest-plan.json](../docs/assets/2026-12-24/exact-d7-retest-plan.json)、[exact-retest-1224-failclosed-evidence.json](../docs/assets/2026-12-24/exact-retest-1224-failclosed-evidence.json)；原始 pre/post CSV 与逐实验 JSON 保留在本地 `.hermes/reports/exact-retest-2026-12-24/`。
+
+### 15.3 队列幂等与门禁重排（host 权限内非 `src` 操作；总卡 88→90，`READY` 恒为 5）
+
+| 任务卡 | 变更前 | 变更后（2026-12-24 host） | 理由与机器门禁 |
+|---|---|---|---|
+| `TASK-20261226-CERT-GUIDE-TRUTH-AND-MOQ-ALIGN` | `SCHEDULED` / next_check 12-26 | **`DONE`（`ALREADY_VERIFIED_LIVE`）** | host 12-24 独立实抓：Blog 7 个无源比例/价格串 0 命中、PDP 锚「證書印刷產品頁（規格、10 張起訂與報價）」1 处在位、H1=1、MOQ=10；实际 12-23 已上线。证据 `docs/assets/2026-12-24/cert-guide-already-live-host-verify.json`；12-26 禁止重复覆写 |
+| `TASK-20261223-VERIFY-T1T2-AND-1215-1222-D7` | `SCHEDULED` / next_check 12-23（已过期） | 仍 `SCHEDULED`，`next_check=2026-12-29` 只读检查点，`approval_gate_satisfied=false` | T1/T2 线上验收已由 k3 12-24 完成；剩余复测改用 `cohort-exact-window-retest.py`，exit 4 只写 `DATA_NOT_YET_COMPLETE` |
+| `TASK-20261229-FOOD-PACKAGING-G2-BRIDGE` | `SCHEDULED` / next_check 12-29 | 仍 `SCHEDULED`，`next_check=2027-01-01` | food-boxes 12-23 20:09 再改 FAQ/body（S=12-24 PT，第 7 天 12-30 才完）；且 §10.1 规定它属第 3 批，不得在 12-29 抢先叠加第三变量 |
+| `TASK-20261230-RUSH-EXACT-QUERY-BRIDGE` | `SCHEDULED` / next_check 12-30 | 仍 `SCHEDULED`，`next_check=2027-01-01` | 12-30 改 Blog「即日印刷」锚会污染 P1-2 服务页承接实验（`EXP-1222-RUSH-SVC` 第 7 个完整 PT 后测日 12-30 才结束）；须满窗 exit 0 或 K3 书面豁免 |
+| `TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG` | 原 scope 写「双向分工锚文本」且 slug 写 `calendar-sizes-reference` | 仍 `SCHEDULED` / 12-26，**只改 `en.json` 的 `calendar-printing-guide` 一键**正文模块 + 单向链到正确 slug **`calendar-sizes-print-reference`** | 原 slug 在 `en.json` 不存在（照写会造死链）；双向改两文违反「每周一篇单变量」。12-24 qxp 复核主行即 guide（46 曝光@15.48），次行 sizes-print-reference（36@43.69）。不动 blog title/meta 字段 |
+| 新增 `TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR` | 无（§10.1 有方向、队列无卡） | `SCHEDULED`、`approval_gate_satisfied=false`、next_check `2027-01-01`、owner `ZP-weekly-meta` | 只改 TSV（TAB 分隔）`SEO描述(ZH)` 列 → `node scripts/csv-to-sku-seo.mjs` dry-run 再 `--apply`；候选文案 92 非空字符（对齐 `200g–250g 水印紙或棉質紙`、A4/A3、交期报价确认）**待 K3 拍板** |
+| 新增 `TASK-20270101-CERT-EN-4DAY-PROOF-TITLE` | 无 | `SCHEDULED`、`approval_gate_satisfied=false`、next_check `2027-01-01`、owner `ZP-weekly-meta` | 只改 TSV `SEO标题(EN)`；候选 `Certificate Printing \| 10 MOQ $2.76 \| Custom \| ZprintPro` 经 `title-equiv.js` 实测当量 **56 = OK**（备选 `Custom Certificates…Quote…` = 54 OK）**待 K3 拍板**；**严禁同批改 en meta**（`SEO描述(EN)` 的 `4-hour proof`/`2-4 days` 另批处理） |
+
+- **其余 83 张原有卡经脚本逐张深比较完全未变**；`READY` 保持 5 张不动；所有更新/新增 `SCHEDULED` 卡显式 `approval_gate_satisfied=false`。
+- **证书同 URL 变量互斥（防隐性混杂）**：T2 卡 `TASK-20261230-CERT-GENERIC-FAQ-TRUTH` 与两张新证书 meta/title 卡都作用在同一证书 URL 上。共享契约已写明：未声明不得同一 push 合并上线后宣称单变量；host/K3 必须显式选「串行且间隔 ≥7 个完整 PT 日」或「明示 `coupled_multi_variable` 只判方向」。en title 批还要求 en meta 零改动。
+
+### 15.4 共享契约与本轮验证
+
+- `.hermes/cron-prompts/lane-results-bus-contract.md` §7 已新增完整规则段：PT 切日与延迟推送事实、精确复测命令与解释器回退、exit 0/4/3/2 处置、禁伪造 `--data-end`、队列变更明细与证书同 URL 互斥、TSV TAB 分隔与生成器纪律。
+- 已通过验证：新引擎 `--selftest` **20/20**、Python 3.12 `py_compile`、真实 GSC API 全量运行 exit 4 与 `--allow-partial` exit 0（decision 不变向）、`same-query-same-page-cohort.py --selftest` **8/8**、`build-priority-action-queue.py --selftest` PASS、`verify-k32-natural-run.mjs --selftest` **5/5**、`rule-translation-guard.js` 0 命中 SHA 一致、`check-brand-mentions.mjs --strict` A 类 0、队列深比较断言通过。
+- 本轮 **`src/` 改动仍为 0**，不单独 push、不触发 Cloudflare Pages build；本地精确 pathspec commit 归档。
+- 今日剩余观察窗不变：**18:07 `ZP-cron-watchdog`、18:17 `ZP-daily-content`** 首个 K3.2 Flash 自然轮，到点后运行 `node scripts/verify-k32-natural-run.mjs --date=2026-12-24 --lane=<车道>`；daily 的非 src T1（队列 `actual_data_end`）应幂等写 `ALREADY_DONE`。
