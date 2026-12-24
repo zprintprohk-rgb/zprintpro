@@ -170,7 +170,7 @@
       "owner": "ZP-weekly-meta",
       "title": "12-25 周复盘首次执行固定词集 KPI + W-JA-GUARD 固定 12 行 + W-GEO-GSC + P2-5 dry-run",
       "baseline": "money-keyword-page-map.py 已升级（selftest 14/14）；lane-results-bus-contract.md 〇.五节已写规则；但 DeepSeek 402 未解除前该自然轮可能仍 BLOCKED",
-      "approval_gate": "若 lane-status 仍显示 402 QUOTA request_human 未解除 → 按契约写 BLOCKED 立即收尾，不烧额度重试",
+      "approval_gate": "模型已切至 kimi-coding/k3d2-flash：历史 DeepSeek 402 request_human 不阻断本轮（详见 lane-results-bus-contract §〇.五-2）；仅本轮自身真实返回 402/QUOTA 才写 BLOCKED 立即收尾",
       "write_scope": "docs/assets/<当日>/ 生成器产物、.hermes/logs/<date>-ZP-weekly-meta.md、strategy-feedback 规定输出",
       "forbidden": "不用动态 map T1 跨窗比、不改 src（指纹只 dry-run）、不把 WebSearch 当 GEO",
       "verify": "报告含 fixed_set_summary 三语 T1/T2/T3/T4/observed/no_row、ja 固定 12 行核验、W-GEO-GSC sha256 或 NO_COMPARABLE_BASELINE、P2-5 dry-run 结果",

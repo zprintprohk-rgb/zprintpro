@@ -62,14 +62,19 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 - `scripts\lane-bus.cmd start` 已在 preflight 前内置自动回收超 3600s 的未闭合锁：先向总线追加真实 `FAILED` 行（含 `fired_at` = 原轮开始时间、锁年龄、最后 checkpoint）并生成 `.failure.md`，再做 TOCTOU 原文校验后删锁。手工查看用 `scripts\lane-bus.cmd recover --lane <车道>`（不加 `--apply` 只预览）。**禁止手工裸删他人新鲜锁，禁止补写历史成功 bus 行，禁止 Enable Windows `\ZP-*`**。
 - **checkpoint 进度纪律**：`start` 成功会自动写 `stage="started"`；GSC 三档拉取完成后跑 `scripts\lane-bus.cmd checkpoint --lane <本车道> --stage data_supplied --detail "<bundle date / actual_data_end>"`；选定本批任务后写 `--stage task_selected --detail "<card id / query>"`；push 后写 `--stage pushed --detail "<commit sha>"`；`finish` 自动写 `finished`。若上一轮中途崩溃/断连，本轮先读 `.hermes/logs/checkpoint-<本车道>.json` 继承断点，已完成步骤不重做。
 
-### 2. 402 QUOTA 熔断铁律（见到额度不足立即停止内容重试）
-- 根因取证（2026-12-23 已落 `.hermes/logs/2026-12-23-dsh-quota-incident-evidence.json`）：12-21、12-22 多条车道以及 12-23 18:17 daily（跑到第 37 步、抓完 GSC 后）并非没触发，而是 `deepseek-official / deepseek-flash` 返回 HTTP **402 `Insufficient Balance`（code `QUOTA`）**中断。
-- `lane-status.json` 现已用多帧 zstd 解压目标会话日志识别 `turn/end`：402 记为 `FAILED` 且 `recovery_plan.action = request_human`（带具体 `request_id`）；投递后非额度零执行记 `MISSING`（notes 含 `DSH_DELIVERED_ZERO_EXECUTION`）；只有「有同日真实报告但缺 bus」才是 `CONTENT_DELIVERED_BUT_BUS_PARTIAL`。
-- **车道读到 `lane-status.json` 中存在本车道或全局 402 `request_human` 时**：先做一次轻量状态核对；若额度阻塞仍未被新成功轮解除，本轮只做只读诊断、写 `VERDICT: BLOCKED`（或 `finish --verdict BLOCKED --reason "DeepSeek 402 QUOTA..."`）报告并**立即收尾结束**——**禁止**为补做昨日任务反复发起内容调用烧余额，**禁止**修改 `C:\Users\Administrator\.dsh\` 下任何凭据或 provider 配置。充值/换有效 provider key 属 K3 动作，恢复后下一自然轮自动执行。
+### 2. 402 QUOTA 熔断铁律（模型已切换：只对「本轮自身真实 402」熔断，绝不对历史 DeepSeek 402 自锁）
+- 根因取证（2026-12-23 已落 `.hermes/logs/2026-12-23-dsh-quota-incident-evidence.json`）：12-21～12-23 18:17 多条车道的 `deepseek-official / deepseek-flash` 返回 HTTP **402 `Insufficient Balance`（code `QUOTA`）**中断。
+- **模型切换新事实（K3 2026-12-23 21:07 拍板，已在线生效）**：DSH 桌面进程（desktop profile）默认模型 `agent-default-model` 已切换为 **`kimi-coding` / `k3d2-flash` / `reasoningEffort: low`（K3.2 Flash 标准思考）**，走 Kimi 订阅网关 `agent-gw.kimi.com/coding/v1`（不消耗 DeepSeek 余额）。`lane-preflight.py --runtime dsh`（本总线 `lane-bus.cmd start` 调用方式）已实测跳过 Windows wrapper 专用的 DeepSeek key/模型检查。
+- `lane-status.json` 用多帧 zstd 解压目标会话日志识别 `turn/end`：投递后非额度零执行记 `MISSING`（notes 含 `DSH_DELIVERED_ZERO_EXECUTION`）；只有「有同日真实报告但缺 bus」才是 `CONTENT_DELIVERED_BUT_BUS_PARTIAL`。
+- **历史 DeepSeek 402 不阻断本轮（2026-12-24 修订）**：切换时点（2026-12-23 21:20 +08:00）之前产生的 `deepseek-official` 402 `FAILED` / `request_human` 记录属**已被模型切换策略解除的历史事实**。`lane-status.mjs` 在检测到当前 DSH 默认 provider 非 `deepseek-official` 时，已把这类历史 402 的 `recovery_plan.action` 自动归类为 `retry`。**车道不得再因 `lane-status.json` 里存在这类历史 402 或 `problems` 含旧 `FAILED` 而自行写 `BLOCKED` 收尾**——本轮照常按优先级执行验收/复盘/允许的 bounded 工作（同时严守冻结窗与 K3 未拍项门禁）。仍禁止修改 `C:\Users\Administrator\.dsh\` 下凭据或 provider 配置。
+- **当前轮真实 402/额度错误仍熔断**：若**本轮自身**在运行中真实返回 402 / `QUOTA` / 模型额度错误，立即把已完成部分写入当日报告（`VERDICT: BLOCKED`）并 `scripts\lane-bus.cmd finish` 释放锁收尾，**禁止原地反复重试烧额度**。
 
 ### 3. 任务来源与幂等（修 T1/T2 拿不到卡的结构性原因）
 - 除 `strategy-task-queue.json`（`READY` + 本车道 `owner_lane` + `approval_gate_satisfied=true`）外，daily 每轮还要读**最新一期 `ZP-k3-review` 报告中的 T1/T2 bounded 卡**与 `docs/assets/2026-12-23/next-stage-task-cards.json`（及最新主战略报告的任务表）。
 - **任何卡动手前必须先做「线上是否已完成」幂等核验**：线上目标串/结构探针已 PASS → 在报告记 `ALREADY_VERIFIED_LIVE` 并跳过，绝不重做。2026-12-23 人手会话已提交 T1/T2（R1–R7/R9 真值与语种残片 + O1–O5 schema/H1/canonical/hreflang），上线前车道不要同时改同一批文件；上线且探针 PASS 后所有车道均按 `ALREADY_VERIFIED_LIVE` 关闭。
+- **2026-12-24 存量 5 张 11 月 `READY` 卡冻结避让与幂等护栏**：`strategy-task-queue.json` 中 `status == "READY"` 的 5 张 2026-10/11 旧卡不得被车道直接照单全收——
+  ① `ASSET-20261030-PACKAGING-PROCUREMENT-ASSETS` 已于 2026-12-24 线上精确组件标题核验 **4/4 PASS**（`paper-bags`/`books`/`educational`/`posters` 均渲染完整资产标题），属 `ALREADY_VERIFIED_LIVE`，**必须幂等跳过、禁止重建**；
+  ② 其余 4 张（`FIX-20261030-BLOG-CERT-PHRASES`、`FIX-20261125-SMALLBATCH-WORDING-RESIDUAL`、`FIX-20261125-G1-DIRECT-ANSWER-BLOCKS`、`FIX-20261126-DOUJIN-SEMANTIC-FIX`）涉及 `food-boxes`/`a2-posters`/`transparent-stickers`/`small-batch-stickers`/rush 等正在跑 12-22/12-23 批次 D7 或处于 HOLD 保护态的页面——**在 2026-12-30 批次 B D7 门控解除且 K3 复核前，车道只做只读幂等核验并在报告标 `SKIPPED_DUE_TO_D7_FREEZE_WINDOW`，绝不修改其 `src/` 文件**（各卡 `result` 前缀已写明）。`status` 保持 `READY` 不变属 host 记账，不构成允许提前改 `src/` 的授权。
 - 标记 `PROPOSED_NOT_QUEUED` 或 `WAITING_K3` 的卡不得自行执行；W1 支付正文措辞、W2 价格锚（如 `$0.05` 与 `0.32` 冲突）未拍板前禁止改；R8 的 `$0.05` 任何车道不得当普通 bug 顺手改。
 
 ### 4. 带钱词与首页词数 KPI 铁律（纠正 12-20「en T1 9→15」伪信号）

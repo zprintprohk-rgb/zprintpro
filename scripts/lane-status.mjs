@@ -97,6 +97,20 @@ const SUCCESS_VERDICTS = new Set(FINALIZABLE_VERDICTS);
  *   request_human    需 K3 动作 (管理员权限/拍板/外部平台) -> 附一条可粘贴命令
  *   abort            设计缺陷/红线冲突 -> 停手撞墙, 不带病重试第三次
  */
+// 2026-12-23 21:20 K3 拍板：DSH 默认模型切到 kimi-coding/k3d2-flash。若当前默认 provider 已非
+// deepseek-official，则历史 deepseek-official 402 属切换前旧轮，下一自然轮应用新模型 retry 而非 request_human。
+function currentDshDefaultProvider() {
+  try {
+    const p = process.env.DSH_DESKTOP_PATCH || 'C:\\Users\\Administrator\\.dsh\\profiles\\desktop\\cordis.patch.yml';
+    if (!fs.existsSync(p)) return null;
+    const txt = fs.readFileSync(p, 'utf8');
+    const m = txt.match(/- id:\s*agent-default-model[\s\S]*?(?=\n- id:|$)/);
+    if (!m) return null;
+    const pm = m[0].match(/\bprovider:\s*['"]?([^\s'"]+)['"]?/);
+    return pm ? pm[1] : null;
+  } catch { return null; }
+}
+
 function recoveryPlan(status, lane, day, notes, exitCode) {
   const n = (notes || []).join(' ');
   const seatbelt = 'node scripts/lane-status.mjs --days=7';
@@ -116,8 +130,14 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
   }
   if (status === 'FAILED') {
     if (/Insufficient Balance|\bQUOTA\b|status["']?\s*[:=]\s*402|余额不足/i.test(n)) {
+      const curProv = currentDshDefaultProvider();
+      if (curProv && curProv !== 'deepseek-official') {
+        return { action: 'retry',
+                 reason: `历史 DeepSeek 402 属默认模型切换前旧轮；当前 DSH 默认 provider=${curProv}（kimi-coding/k3d2-flash 已由 K3 2026-12-23 拍板切换），下一自然轮用新模型重试，不需 DeepSeek 充值`,
+                 evidence: (notes.join(' ; ') || `lane=${lane} day=${day}`).slice(0, 320), retry_after_days: 0 };
+      }
       return { action: 'request_human',
-               reason: 'DeepSeek 官方额度 402 Insufficient Balance：需 K3 充值或更换有效 provider key；恢复前禁止自动重试内容任务',
+               reason: 'DeepSeek 官方额度 402 Insufficient Balance（当前默认 provider 仍为 deepseek-official）：需 K3 充值或更换有效 provider key；恢复前禁止自动重试内容任务',
                evidence: (notes.join(' ; ') || `lane=${lane} day=${day}`).slice(0, 360), retry_after_days: null };
     }
     if (/credential|DEEPSEEK_API_KEY|provider|model|dsh CLI/i.test(n)) return { action: 'request_human', reason: 'dsh 凭据/模型/运行时失败; 需管理员修复后做一次受控 smoke test', evidence: 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\repair-dsh-scheduler-credential.ps1', retry_after_days: null };
@@ -676,7 +696,7 @@ function main() {
     states_doc: 'pending -> running -> completed | failed -> {pending,dead_letter} | blocked -> {pending,dead_letter} | quarantined -> {pending,dead_letter} | skipped',
     recovery_actions_doc: 'retry (瞬时/外部原因, 下轮重跑) | modify_payload (输入/前置变了, 先改入参) | request_human (需 K3 动作, 附可粘贴命令) | abort (设计缺陷/红线, 停手撞墙)',
     consumers: {
-      primary: '执行层 (deepseek 车道) — 见 .hermes/cron-prompts/lane-results-bus-contract.md; 每轮开工先读 run-context-<lane>.json + 本文件',
+      primary: '执行层 (DSH 五车道；2026-12-23 21:07 起默认模型 kimi-coding/k3d2-flash) — 见 .hermes/cron-prompts/lane-results-bus-contract.md; 每轮开工先读 run-context-<lane>.json + 本文件',
       secondary: 'K3 复盘 (k3-ceo-daily-review.md v2) — 把结果翻成次日指令',
     },
     need_human: problems.map((p) => ({ problem: p, hint: '见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理' })),

@@ -1,0 +1,91 @@
+{
+  "/zh-hk/product/certificates/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "證書印刷 | 專業印刷 品質保證 | 10張起 HK$8起 | 智印港",
+    "canonical": "https://zprintpro.com/zh-hk/product/certificates/",
+    "h1_count": 1,
+    "faq_schema_q": 10,
+    "has_procurement_asset": false,
+    "len": 221984,
+    "bad_textbook_strings": {},
+    "moq10_present": true
+  },
+  "/en/product/certificates/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro",
+    "canonical": "https://zprintpro.com/en/product/certificates/",
+    "h1_count": 1,
+    "faq_schema_q": 10,
+    "has_procurement_asset": false,
+    "len": 248699,
+    "bad_textbook_strings": {},
+    "moq10_present": true
+  },
+  "/ja/product/certificates/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "賞状印刷｜金箔 銀箔 箔押し｜10枚〜¥386〜｜ZprintPro",
+    "canonical": "https://zprintpro.com/ja/product/certificates/",
+    "h1_count": 1,
+    "faq_schema_q": 10,
+    "has_procurement_asset": false,
+    "len": 214388,
+    "bad_textbook_strings": {},
+    "moq10_present": true
+  },
+  "/zh-hk/services/rush-printing-delivery/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "即日印刷・即日急件｜18:00 截單・翌日 12:00 送到 | 智印港",
+    "canonical": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+    "h1_count": 1,
+    "faq_schema_q": 6,
+    "has_procurement_asset": false,
+    "len": 110257
+  },
+  "/en/services/rush-printing-delivery/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "Same-Day &amp; Rush Printing | Order by 6pm, Next-Day 12pm | ZprintPro",
+    "canonical": "https://zprintpro.com/en/services/rush-printing-delivery/",
+    "h1_count": 1,
+    "faq_schema_q": 6,
+    "has_procurement_asset": false,
+    "len": 109340,
+    "body_cjk_chars_approx": 1121
+  },
+  "/zh-hk/category/paper-bags/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "紙袋印刷 10個起 HK$3-8/個 | 牛皮白卡環保袋 | 智印港",
+    "canonical": "https://zprintpro.com/zh-hk/category/paper-bags/",
+    "h1_count": 1,
+    "faq_schema_q": 24,
+    "has_procurement_asset": false,
+    "len": 287688,
+    "mentions_procurement_pdf": true
+  },
+  "/zh-hk/category/books/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "書刊印刷 10本起・騎馬釘/膠裝/精裝 教材繪本急印 | 智印港",
+    "canonical": "https://zprintpro.com/zh-hk/category/books/",
+    "h1_count": 1,
+    "faq_schema_q": 23,
+    "has_procurement_asset": false,
+    "len": 301216,
+    "mentions_procurement_pdf": true
+  },
+  "/en/product/small-batch-stickers/": {
+    "http": 200,
+    "cf": "DYNAMIC",
+    "title": "Small Batch Stickers from $0.45 | 10pcs | ZprintPro",
+    "canonical": "https://zprintpro.com/en/product/small-batch-stickers/",
+    "h1_count": 1,
+    "faq_schema_q": 11,
+    "has_procurement_asset": false,
+    "len": 287080
+  }
+}

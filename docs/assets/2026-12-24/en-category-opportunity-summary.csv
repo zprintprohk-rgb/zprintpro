@@ -1,0 +1,17 @@
+﻿locale,category,data_status,visible_queries,mapped_queries_in_map,clicks,impressions,weighted_position,top_money_query,top_informational_query,observed_or_recommended_primary_page,next_action
+en,paper-bags,OBSERVED_QUERY_PAGE_ROWS,43,19,0.0,543.0,26.087,kraft paper bags wholesale,paper bag print file requirements,/en/product/kraft-paper-bags/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,flyers,OBSERVED_QUERY_PAGE_ROWS,97,9,0.0,243.0,26.1353,double sided flyer printing,a5 flyer size,/en/product/double-sided-flyers/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,stickers,OBSERVED_QUERY_PAGE_ROWS,86,14,0.0,294.0,25.2244,small batch stickers,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/small-batch-stickers/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,packaging,OBSERVED_QUERY_PAGE_ROWS,21,2,0.0,37.0,10.6486,wholesale kraft paper boxes,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/kraft-paper-packaging-box/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,posters,OBSERVED_QUERY_PAGE_ROWS,94,17,0.0,554.0,34.0784,a2 poster printing,a2 poster size,/en/product/a2-posters/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,banners,OBSERVED_QUERY_PAGE_ROWS,12,0,0.0,23.0,20.74,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/banners/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,books,OBSERVED_QUERY_PAGE_ROWS,83,23,0.0,488.0,22.7071,china catalog printing,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/catalog-printing/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,menus,OBSERVED_QUERY_PAGE_ROWS,29,3,0.0,75.0,36.0007,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/laminated-menus/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,envelopes,OBSERVED_QUERY_PAGE_ROWS,42,2,0.0,73.0,28.6026,custom color envelopes,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/colored-envelopes/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,calendars,OBSERVED_QUERY_PAGE_ROWS,99,26,0.0,565.0,27.6128,best paper for calendar printing,calendar sizes,/en/category/calendars/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,red-packets,OBSERVED_QUERY_PAGE_ROWS,1,0,0.0,1.0,9.0,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/red-packets/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,educational,OBSERVED_QUERY_PAGE_ROWS,10,4,0.0,114.0,31.8502,exercise book printing,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/exercise-books/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,greeting-cards,OBSERVED_QUERY_PAGE_ROWS,3,0,0.0,3.0,32.0,NO_VISIBLE_MONEY_QUERY_ROW_NOT_ZERO,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/greeting-cards/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,wedding-invitations,OBSERVED_QUERY_PAGE_ROWS,2,2,0.0,48.0,50.315,wedding invitations hong kong supplier,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/category/wedding-invitations/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。
+en,place-cards,NO_VISIBLE_QUERY_ROW_NOT_ZERO,0,0,,,,NO_VISIBLE_QUERY_ROW_NOT_ZERO,NO_VISIBLE_QUERY_ROW_NOT_ZERO,/en/category/place-cards/,不得把缺行当零需求；先核实现有类目覆盖与真实搜索需求，不批量造门户型页面。
+en,japan-doujin,OBSERVED_QUERY_PAGE_ROWS,12,7,6.0,198.0,9.4802,doujinshi printing,NO_VISIBLE_INFO_QUERY_ROW_NOT_ZERO,/en/product/doujinshi-printing/,见逐词 CSV；先按意图保留正确 Blog／PDP，再处理主承接分流与采购信息。

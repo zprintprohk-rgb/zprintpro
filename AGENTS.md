@@ -80,6 +80,9 @@
 ### §0.35.2 真实调用链与执行器
 `\ZP-<lane>` → `.hermes/cron-run/ZP-<lane>.ps1`（墙钟上限守卫）→ `.hermes/cron-run/ZP-<lane>.cmd`（host 侧 wrapper，`cd /d F:\zprintpro-nextjs`）→ `dsh --profile headless "<prompt>"`（DSH Home `C:\Users\Administrator\.dsh`，DeepSeek 官方 key；`hermes.exe` 因 402 余额耗尽已停用）→ `python scripts/lane-git-commit.py`（host 侧 commit/push + 写结果）。**生成器 = `scripts/register-cron-tasks.ps1`（wrapper 内已写 "do not hand-edit"），车道清单 SSoT = `.hermes/cron-lanes.json`。**
 
+> **2026-12-23 模型切换（K3 21:07 拍板）**：DSH 五车道新建会话读取的默认模型 `agent-default-model` 已由 `deepseek-official/deepseek-flash`（402 欠费断产）在线切换为 **`kimi-coding` / `k3d2-flash` / `reasoningEffort: low`（K3.2 Flash 标准思考）**；
+> provider 走 `llm-pi-ai` 自定义路由 `https://agent-gw.kimi.com/coding/v1`（`openai-completions`），密钥以凭据引用 `KIMI_CODING_API_KEY` 存于 DSH `.credentials.yaml`。触发时间与 DSH 唯一真触发层身份不变，Windows `\ZP-*` 继续保持 Disabled。 12-24 补：契约 `lane-results-bus-contract.md` §〇.五-2/3 与 `lane-status.mjs` 已同步为「历史 DeepSeek 402 不阻断新模型轮、仅当前轮真实 402 熔断」，队列 5 张 11 月旧 READY 卡加 D7 冻结避让护栏（12-30 前不改实验页 src）。
+
 ### §0.35.3 结果总线 (定时任务 → **执行层**的判断依据, K3 2026-09-19 更正消费者)
 > **K3 原话**: 「这些定时任务结果是要给 deepseek 执行任务的数据依据和支撑的，**不是给 K3 的**」。
 > 消费者 = **执行层（deepseek 车道自身）**：每轮开工先读上一轮结果，再决定今天干什么（幂等/避让/继承）。K3 复盘是次要消费者。

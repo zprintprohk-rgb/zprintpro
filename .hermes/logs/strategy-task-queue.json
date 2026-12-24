@@ -625,7 +625,8 @@
    "progress_correction_20261128": "前次 progress 声称「BATCH 1-5 DONE / 本任务实质完成」不成立：2026-11-28 独立复核仍在三语正文与 meta 命中 A 组聚合认证徽章（zh 6 行 / en 3 行深层命中，另有 title/description 内 FDA 認證）。BATCH 6 已修 44 处（29 操作），剩余见 next_batch_20261128。",
    "next_batch_20261128": "剩余: 正文深处 4 大認證/三重認證/雙認證 变体 (zh 6 行/en 3 行, 行内深处 grep 可见但 read 截断) + zh title L153/L232 与 description L321 的 FDA 認證 (需 title/meta 批, 走 title-v5 gate) + 8,000+ 訂單/12,800 單 等无源统计 (D6 STATISTICS 另批)。",
    "progress": "BATCH 1-5 DONE 2026-11-22（zh 22 + en 20 + ja 21 + B/C 边界 zh 5/ja 2 + CertNo 空壳 27；独立 commit 并推送 f834368d→6e117783→d1d4b940→Batch5×2，线上抽样 5/6 页 PASS：zh sticker-guide/foil-stamping/finance-summit、en foil-stamping/school-exercise、ja school-exercise/medical-device）。Before/after 全表 + 1554 token 全域盘点见 .hermes/logs/2026-11-22-cert-claims-inventory-and-batch1.md。剩余 token（FSC 784/REACH 273/FDA-CFR 232/GB4806/BPA-free/USP/GRS/Oeko 等）经复核 = D6-C 中性法规解释与 B 组材质属性，按拍板明确保留。ISO9001 仅余「aligned with／整合」phrasing（非认证声明）、标题中的 ISO 13485 标准名称引用保留。本任务实质完成。",
-   "next_batch": "无（Batch 1-5 已清 A 组；B/C 按 D6-C 保留）。新增 A 组声明时另开 batch 6"
+   "next_batch": "无（Batch 1-5 已清 A 组；B/C 按 D6-C 保留）。新增 A 组声明时另开 batch 6",
+   "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 批次 B D7 前车道只读核验不改 src，须 K3 复核后执行（契约 §〇.五-3）；原记录："
   },
   {
    "task_id": "FIX-20261030-A1-POSTER-PRICE-TRIPLE",
@@ -753,7 +754,7 @@
    "owner_lane": "manual-executor",
    "status": "READY",
    "next_check": "2026-11-06",
-   "result": "Dispatched from §6.3 feasibility check; BLOCKED items: 真實刀模(0 files) / C109 倒排(天數未確認) | 20261125-BUILT: 三資產已建置 (src/data/procurement-assets.ts 3資產×3語 + src/components/category/CategoryProcurementAssets.tsx + CategoryPageV9 §11.5 掛載, 5 類目 books/educational/japan-doujin/posters/paper-bags); 全真值復用零新數字, 刀模下載/C109 倒排維持 BLOCKED; tsc 0=0 + zh-hk 簡體 0 + 門童待 commit; push 待 K3 §0.25.10.5 預覽+確認 (commit 留本地)。"
+   "result": "[2026-12-24 幂等核验] ALREADY_VERIFIED_LIVE（线上精确组件标题 4/4 PASS：paper-bags/books/educational/posters）— 车道按契约跳过，禁止重建；原记录：Dispatched from §6.3 feasibility check; BLOCKED items: 真實刀模(0 files) / C109 倒排(天數未確認) | 20261125-BUILT: 三資產已建置 (src/data/procurement-assets.ts 3資產×3語 + src/components/category/CategoryProcurementAssets.tsx + CategoryPageV9 §11.5 掛載, 5 類目 books/educational/japan-doujin/posters/paper-bags); 全真值復用零新數字, 刀模下載/C109 倒排維持 BLOCKED; tsc 0=0 + zh-hk 簡體 0 + 門童待 commit; push 待 K3 §0.25.10.5 預覽+確認 (commit 留本地)。"
   },
   {
    "task_id": "FIX-20261030-SKU-SEO-US-SHIPPING-LEGACY",
@@ -1427,7 +1428,7 @@
    "owner_lane": "ZP-daily-content",
    "status": "READY",
    "next_check": "push 后 CF Pages success + k3-review 独立在线复探（exit_criteria ①④）",
-   "result": "【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
+   "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW + small-batch T1 HOLD（8.75 保护中）：12-30 前不改 src，须 K3 复核（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
    "exit_criteria": "【2026-11-27 K3 D3 拍板收窄】① SB 本地內容串（8 條字串 + zh-Hant bullet 語義類，僅 write_scope 7 文件範圍）在線復探 0 命中（含全角/半角破折號變體）；full refund 共享組件（FreeSampleBanner / category-seo-content.ts L4703 / RushDeliveryFAQ / TrustBadgeBlock / WhyChooseUs / ProductWhyChooseUs）【剔出本卡驗收】，歸 FIX-20261127-FULL-REFUND-SITEWIDE 卡（K3 三選一：保留/條件化/刪除）② 不引入新硬承諾（兩工具交叉復掃）③ 门童全量 0 red + tsc 基線不升 ④ online_verify 由獨立验收（k3-review）翻转，lane 不得自翻 PASS",
    "progress": "EXECUTED LOCALLY 2026-11-26 00:08 commit 5ea2477c（8 src 文件，59+/51-；未 push，per §0.25.8 30min 规则）。覆盖：B1 5 条已批残留清零（product-faqs proof/US-delivery/DHL-FedEx/MOQ sheets→stickers per design/products-content full refund×2 + en.json full refund×5 处）+ B2 widening 条件化（DHL worldwide 2-4 days ×7 faqs + ProductPageV9 svcDhlTitle/Desc + blog-posts.ts + category-conversion-blocks 2 条 + en.json doujin blog 2 处 + GEO atom 变体 9 处 + DHL cross-border 变体 7 处）+ B4 en 页 zh-Hant bullet 移除（7 条 feature 入 product-specs-i18n.ts 三语映射 + ProductPageV9 渲染层套 localizeSpecValue；zh-hk 输出逐字不变零 churn）。ja 兄弟同语义类同步条件化（faqs 内 11 处：2〜4日×4/世界2〜4日×7/1時間無料×2/3〜5日×1）。校验：check-encoding 0 / tsc --noEmit exit 0 / 门童全量 red 0 / pre-commit 0 red 0 orange / en.json parse OK / 31 组替换 old=0 new=expected 全成立（.hermes/tmp/smallbatch-verify-1126.py + 备份 smallbatch-backup-20261126）。残留登记（不在 8 串清单、下批处理）：① out-of-scope 文件 full refund：FreeSampleBanner.tsx L43-44 / category-seo-content.ts L4703 / RushDeliveryFAQ.tsx L55 / TrustBadgeBlock / WhyChooseUs / ProductWhyChooseUs；② ProductPageV9 trustGuarantee「100% satisfaction guarantee」（全部 PDP，同 100% 类，待 K3 口径）；③ legacy ProductTabs.tsx features 直出 = isV9Pdp 恒 true 下死代码，不修；④ en.json「100,000+」「30-day quality guarantee」「Next-day 12:00 SF」等邻句承诺未动（超清单）。验收边界：online_verify 由 k3-review 独立翻转（exit_criteria ④），板不翻 PASS；部署后按 exit_criteria ① 语义类在线复探（含全角/半角破折号变体）。"
   },
@@ -1477,7 +1478,7 @@
    "owner_lane": "ZP-daily-content",
    "status": "READY",
    "next_check": "11-27 18:17 daily 自然輪可消費（owner/approval_gate 已對齊拍板記錄）；批2 首頁 food-boxes；k3-review 獨立 online_verify",
-   "result": "K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
+   "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：food-boxes/a2/transparent 涉 12-29/12-30 复测窗与 G2 排期，12-30 前不改 src（契约 §〇.五-3）；原记录：K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
    "exit_criteria": "① 12 页直答块在线且首 150 字三问直答 ② WA 预填 7 字段全页在位 ③ 文案层 GSC/探针黑话 0 命中（门童 #16）+ 编造数字 0 命中（门童 #1）④ 无新增硬承诺（两工具交叉复扫）⑤ 门童全量 0 red + tsc 基线不升 ⑥ online_verify 由 k3-review 独立翻转 ⑦ 下轮 W4 探针复测直答块形态"
   },
   {
@@ -1503,7 +1504,7 @@
    "status": "READY",
    "created_at": "2026-11-26T00:15:00+08:00",
    "next_check": "2026-11-26 18:17 ZP-daily-content 自然轮（先消费 SMALLBATCH 部署验收，再执行本卡 ① 类；② 类等 K3）",
-   "result": "【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
+   "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 前只读核验不改 src，避免叠加旧批变量污染固定词复测（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
    "exit_criteria": "① audit A/B/C/D 表可执行类锚点在线复探 0 命中（语义类非精确串）② 不引入新硬承诺（双工具交叉复扫）③ sku-seo-data.ts 改动走 CSV 重生成且计数断言过 ④ 门童全量 0 red + tsc 基线不升 ⑤ online_verify 由 k3-review 独立翻转"
   },
   {
@@ -2125,7 +2126,7 @@
    "write_scope": [
     "docs/assets/<当日>/ 生成器产物、.hermes/logs/<date>-ZP-weekly-meta.md、strategy-feedback 规定输出"
    ],
-   "approval_gate": "门控到期日 2026-12-25（未到不得提前执行）; 若 lane-status 仍显示 402 QUOTA request_human 未解除 → 按契约写 BLOCKED 立即收尾，不烧额度重试",
+   "approval_gate": "门控到期日 2026-12-25（未到不得提前执行）; 模型已切至 kimi-coding/k3d2-flash：历史 DeepSeek 402 request_human 不阻断本轮（详见 lane-results-bus-contract §〇.五-2）；仅本轮自身真实返回 402/QUOTA 才写 BLOCKED 立即收尾",
    "owner_lane": "ZP-weekly-meta",
    "status": "SCHEDULED",
    "next_check": "2026-12-25",
