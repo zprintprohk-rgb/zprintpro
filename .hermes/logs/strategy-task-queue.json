@@ -1546,10 +1546,11 @@
    ],
    "approval_gate": "SCHEDULED — weekly 11-27 提案定稿后转 READY（季节窗充裕，保批2单变量干净窗）",
    "owner_lane": "ZP-weekly-meta → ZP-daily-content",
-   "status": "SCHEDULED",
+   "status": "CLOSED_SUPERSEDED",
    "next_check": "2026-11-27 weekly 19:23",
-   "result": null,
-   "exit_criteria": "直答块在线+门童全绿+无硬承诺+7/14/28d 复测"
+   "result": " [2026-12-24 host 治理關閉] 原 next_check=2026-11-27 weekly 19:23 已過期近一個月，臨近 C109 12-29 開幕不宜再由車道按 11 月舊模板插入直答塊；其意圖由 TASK-20261228-C109-PREEVENT-EXPECTATION-GATE 以 K3 二選一決策卡吸收。關閉時未改 src。",
+   "exit_criteria": "直答块在线+门童全绿+无硬承诺+7/14/28d 复测",
+   "superseded_by": "TASK-20261228-C109-PREEVENT-EXPECTATION-GATE"
   },
   {
    "task_id": "FIX-20261126-ROLLUP-NAMING-ALIGNMENT",
@@ -2277,7 +2278,9 @@
    "target": "第一阶段只修 en/ja rush FAQ：建立 per-locale 同一 FAQ 数组，同时驱动 RushFaq 可见组件与 FAQPage schema；整页其余 CJK 另卡后续",
    "evidence": [
     ".hermes/logs/2026-12-24-ZP-k3-review.md §2.3 O2 and §4 T3",
-    "git commit 00e4e6ec"
+    "git commit 00e4e6ec",
+    "2026-12-24 晚間靜態複核：RushFaq.tsx 接受 locale prop 但函數體 0 次引用 locale，直接 map RUSH.faqs（zh-only）；rush page.tsx FAQPage JSON-LD 亦直接用 RUSH.faqs.map，故本卡 getRushFaqs(locale) 同源改造同時修復可見 FAQ 與 schema。",
+    "補充邊界提醒：rush 頁除 FAQ 外還有 6 個非 FAQ 組件同樣忽略 locale（詳見 TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N），本卡嚴守只改 FAQ 三處範圍，不提前混入 Hero/H1/表單改動以免污染單變量歸因。"
    ],
    "score": 92,
    "write_scope": [
@@ -2306,7 +2309,11 @@
    "target": "在 T3 FAQ 同源本地化完成并线上核验后，单独收斂 en rush 其余可见正文中文残块；不把 FAQ 与全页翻译混成一个大变量批",
    "evidence": [
     "2026-12-24 ZP-k3-review O2: en main CJK 988 baseline",
-    "docs/assets/2026-12-24/cert-faq-d7-prep-audit.json"
+    "docs/assets/2026-12-24/cert-faq-d7-prep-audit.json",
+    "2026-12-24 scripts/inquiry-entry-audit.py -> static_form_and_rush_contracts.rush_components_ignoring_locale：除 FAQ 外，RushHero.tsx、RushTimeline.tsx、RushCapacity.tsx、RushPriceTable.tsx、RushCtaForm.tsx、RushFloating.tsx 共 6 個非 FAQ 組件均聲明接收 locale prop 但函數體對 locale 變量 0 引用（僅 RushScenarios.tsx 實際使用 i18n(locale)）。",
+    "RushHero.tsx 第 16 行 H1 硬編碼粵語「即日印刷・即日急件 — 今晚 6 點前落單，聽日中午 12 點前到」，en 與 ja 頁 SSR H1 亦為此中文句（線上實抓確認）。RushHero 為獨立組件，僅被 rush page.tsx import，與首頁 HeroBanner.tsx（同句 slide 文案）無共享文件，改 RushHero 不影響首頁 H1/Hero。",
+    "數據與埋點污染：rush-data.ts RUSH.whatsapp 硬編碼 https://wa.me/8619880851334?text=... 解碼為「我想詢即日印刷」（漏「諮」字病句、0 維度、三語統一發中文、繞過 getWhatsAppLinkProps 統一埋點）；RushHero/RushCtaForm/RushFloating/RushPriceTable 共 10 處硬編碼 data-locale=\"zh-hk\"，導致 en/ja 頁點擊埋點語種全部錯記為 zh-hk。",
+    "rush page.tsx L189-201 底部「最後更新：2026 年 11 月 21 日…相關服務」整段硬編碼繁中且 5 條連結全指 /zh-hk/ 路徑，en/ja 頁同樣渲染（en main CJK 988 的組成部分）。"
    ],
    "score": 78,
    "write_scope": [
@@ -2318,7 +2325,8 @@
    "status": "SCHEDULED",
    "next_check": "2027-01-06",
    "result": "",
-   "online_verify": "en 正文 CJK 由 T3 后实测残留进一步收敛并逐项登记；FAQ 保持 T3 后 mm=0 与英文；zh/ja 不变；200/canonical/H1=1"
+   "online_verify": "en 正文 CJK 由 T3 后实测残留进一步收敛并逐项登记；FAQ 保持 T3 后 mm=0 与英文；zh/ja 不变；200/canonical/H1=1",
+   "pre_execution_notes": "【2026-12-24 host 實測補充邊界，原單變量門不變】本卡範圍為 FAQ 批之後的殘餘非 FAQ 正文收斂；執行前先做只讀組件盤點：① 6 個忽略 locale 的非 FAQ 組件（RushHero/Timeline/Capacity/PriceTable/CtaForm/Floating）及 page.tsx L189-201 硬編碼 /zh-hk/ 相關服務區塊；② 埋點 data-locale 硬編碼 10 處改為傳入 locale（屬數據正確性修復，可隨本批做但須列明）；③ RUSH.whatsapp 硬編碼病句預填屬詢盤入口真值問題——若 TASK-WA 或表單卡未先行處理，須在此按 locale 生成帶正確「諮詢」字樣與基礎維度的預填並接回統一 source 追蹤；④ 特別警示：en/ja 的 H1 目前為中文粵語硬時效句，修改 en/ja H1 屬「H1 文案變更」，本卡原門禁寫明不改 H1——因此本卡執行時只改非 H1 正文/表單 label/內鏈區塊，除非 K3 另發「en/ja rush H1 本地化」獨立單批批准；zh-hk H1 任何情況下凍結不改。所有本地化文案不得改價格/MOQ/時效數值口徑，條件化與以報價確認表述不得譯丟。"
   },
   {
    "task_id": "TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR",
@@ -2401,6 +2409,120 @@
    "retest_plan": "独立上线后以首个完整 PT 日为 S 做等长非重叠 pre/post；只观察 en <title> 单变量对 title 相关词位次/CTR 的方向，meta 不动。SCALE 只能 k3-review 签。",
    "created_at": "2026-12-24T12:58:46+08:00",
    "result": ""
+  },
+  {
+   "task_id": "TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR",
+   "source_strategy": "2026-12-24 主戰略 §十七 主鏈路真值審計（inquiry-entry-audit 42 頁實抓 + 靜態 zod 契約核驗）",
+   "market": "zh-hk/en/ja rush-printing-delivery 頁內詢價表單提交契約（影響三語同一組件）",
+   "target": "修復 RushCtaForm 提交 100% HTTP 400 的功能斷鏈：讓客戶填寫的詢價資料真正落入 Supabase quotes 業務表並觸發 /api/quote-notify/ Resend 郵件通知（與主 QuoteForm.tsx 已驗證通道一致），且失敗降級時自動打開帶全部已填資料的結構化 WhatsApp 報價單（generateQuoteSheetLink），不再只彈 alert 丟棄資料。純功能修復：不改任何可見 label/按鈕文案/H1/title/meta/價格/MOQ/時效數值。",
+   "evidence": [
+    "GSC page 28d (docs/assets/2026-12-24/gsc-page-28d.csv): /zh-hk/services/rush-printing-delivery/ 33 點擊 / 427 曝光 / 平均排名 6.95，為全站非首頁點擊第一高頁。",
+    "靜態契約核驗 scripts/inquiry-entry-audit.py（--selftest 15/15 PASS，結果寫入 docs/assets/2026-12-24/inquiry-entry-audit-summary.json -> static_form_and_rush_contracts.rush_cta_form_vs_api_quote）：前端 POST body 鍵為 [name,email,phone,product,qty,time,note]，與 src/app/api/quote/route.ts QuoteRequestSchema 10 個必填鍵 [customerEmail,customerName,deadline,material,productName,productSlug,quantity,size,totalPrice,unitPrice] 交集為 0，zod safeParse 必敗返回 HTTP 400。",
+    "src/components/services/RushCtaForm.tsx onSubmit：HTTP !ok 走 catch 只 alert「提交失敗，請直接 WhatsApp 我哋」，已填 7 項資料全部丟失、Supabase 零落庫；表單另有 name=\"company\" 輸入框但未放入 POST body（company_input_dropped_from_payload=true）。",
+    "src/app/api/quote/route.ts 僅寫 Supabase quotes / quote_requests，不含 Resend 發信（backend_route_triggers_email_notification=false）；即使只補齊 zod 欄位也不會發郵件給客服郵箱。",
+    "已驗證參照實作：src/components/quote/QuoteForm.tsx L343-L440（動態 await import('@/lib/supabase') 寫 quotes → fetch('/api/quote-notify/') → 成功頁提供 generateQuoteSheetLink；catch 自動 window.open(generateQuoteSheetLink(...)) 保底）；generateQuoteRef / generateQuoteSheetLink 現成於 src/lib/whatsapp.ts L143-L251。",
+    "未向生產 /api/quote 或 /api/quote-notify 發送任何測試 POST（避免假詢盤污染數據庫與郵箱）；結論來自代碼契約與 zod 必填規則推導。"
+   ],
+   "score": 99,
+   "score_model": "conversion_truth_blocker_override: guaranteed 100% form submission failure on #1 non-homepage click page outweighs title/meta freeze priority; pure logic fix with zero visible SEO text diff",
+   "write_scope": [
+    "僅允許修改單一文件 src/components/services/RushCtaForm.tsx：onSubmit 改為先動態 import('@/lib/supabase') 寫入 quotes 表（product_id 固定 'rush-printing'、product_name 用已選 product 值、quantity 由 qty 提取正整數兜底 1、customer_name/customer_email/customer_phone、design_notes 帶 ref + 全部表單欄位含 company/time/note/原頁 URL），再 fetch('/api/quote-notify/')（帶 ref/name/phone/email/product/quantity/expected=time/message=note+company+交期要求/locale/referrer）；",
+    "失敗降級：任何落庫或通知異常時，用 generateQuoteSheetLink(locale, {...}) 打開已預填客戶全部輸入的 WhatsApp 報價單（而非只彈 alert）；保留現有可見 label、option、按鈕文字、H2 標題、提交中/成功提示文字不變（如現有 catch alert 保留需加開 WA，或照 QuoteForm 走 fallback 狀態，但 SSR 靜態文案與 H1/title/meta 必須 0 字元差異）；",
+    "不修改 src/app/api/quote/route.ts、不修改任何 CSS/樣式、不修改 rush-data.ts（本卡與 FAQ/正文 i18n 完全解耦）。"
+   ],
+   "approval_gate": "屬 100% 功能斷鏈修復而非排名文案實驗：執行前須 K3 一句話拍板「功能斷鏈豁免 D7 立即修」（host 在非車道時段單批執行）；若 K3 不給豁免，則嚴格等雙 D7 門（rush 12-23 T2 滿 D7 且後測窗口無污染）後於 2027-01-01 再審，車道不得自行升 READY。approval_gate_satisfied 必須在 K3 拍板原文記錄後才可置 true。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "manual-session（拍板後 host 單批執行，禁止排程車道自行改 src）",
+   "status": "SCHEDULED",
+   "next_check": "2026-12-25",
+   "result": "",
+   "online_verify": "本地：npx tsc --noEmit 通過；node scripts/check-encoding.js --fix 通過；scripts/inquiry-entry-audit.py --selftest 15/15 且 audit_static_source_contracts 中 company_input_dropped 已按新邏輯處理（如走 Supabase 通道則 RushCtaForm 不再調用錯誤 schema 的 /api/quote）。線上部署後只做只讀驗證：三語 rush 頁 HTTP 200、title/meta/H1 與改前快照逐字 0 diff、表單可見 label/option 文字 0 diff。端到端 POST 真發測試必須經 K3 指定單次測試窗口與標記 ref 並由 K3 確認收到通知郵件，禁止車道自行向生產提交假詢盤。",
+   "retest": {
+    "purpose": "功能轉化修復不納入單變量排名實驗；仍記錄上線時間點作為 rush 頁 GSC/GA4 觀測註記（記為 confounder 註記，不把 CTA 點擊當詢盤）。"
+   },
+   "pre_execution_notes": "注意 QuoteForm.tsx 註釋記錄 2026-11-19 起附件上傳已移除（supabase.co 主域部分網絡不可達），本卡不得新增附件上傳邏輯。若 /api/quote-notify/ 返回 skipped（RESEND_API_KEY 未配置），Supabase 已落庫且客戶可見成功態，但須在報告提醒 K3 到 CF Pages 後台確認 RESEND_API_KEY 與 RESEND_NOTIFY_TO 已配置。"
+  },
+  {
+   "task_id": "TASK-WA-GENERIC-PREFILL-LABEL-LEAK",
+   "source_strategy": "2026-12-24 主戰略 §十七 主鏈路真值審計（42 頁 SSR HTML 全頁 WA 預填解碼）",
+   "market": "全站三語共享 Header/Footer/HotProducts/CategorySidebar WhatsApp 預填文案與內部詢盤歸因",
+   "target": "消除泛用導航/區塊 WhatsApp 按鈕把技術開發標籤當產品名寫進客戶預填訊息與內部歸因表的污染：移除這些泛用入口 ctx 中的偽 productName，保留原 source 值不變，讓 whatsapp.ts 既有乾淨通用文案生效。可見按鈕文字、頁面 title/meta/H1、布局 0 變化（僅改 href 的 text 與 #hash 中 sku 參數）。",
+   "evidence": [
+    "42/42 實抓頁全頁範圍均至少含 2 條帶技術標籤預填的 WA 鏈接（wa_full_page_label_leak_page_count=42）；三語首頁 /zh-hk/ /en/ /ja/ 實測每頁 full WA label-leak 鏈接達 6 條（Header + Mobile Footer + Hot Products）。",
+    "線上解碼真實客戶將發出的訊息原句示例：「你好，我想諮詢Site Header WhatsApp CTA的報價。\\n來源：header-top」、「你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\\n來源：footer-mobile」、「Hi, I'd like to inquire about Site Header WhatsApp CTA services.\\nSource: header-top」；分類頁另出現 Category Sidebar WhatsApp CTA。",
+    "精確源碼定位（2026-12-24 grep 核實）：src/components/layout/Header.tsx:302（productName 'Site Header WhatsApp CTA'）；src/components/layout/Footer.tsx:417（'Mobile Footer WhatsApp CTA'）；src/components/layout/Footer.tsx:223（'Site Footer WhatsApp CTA'，僅當 footer 連結組含 wa.me 時觸發，抽樣頁未觸發但一併清理防回歸）；src/components/home/HotProducts.tsx:203（'Hot Products WhatsApp CTA'，首頁 src/app/[locale]/page.tsx:82 掛載）；src/components/category/CategorySidebar.tsx:225（'Category Sidebar WhatsApp CTA'）；src/components/WhatsAppFloat.tsx:44,48（'WhatsApp Float Button'/'WhatsApp Float Main Button'，當前未在 [locale]/layout.tsx 掛載，一併清理防未來重新掛載污染）。",
+    "src/lib/whatsapp.ts L20-52 已核實省略 productName 時的乾淨兜底：zh-hk '你好，我想諮詢印刷的報價。'、en 'Hi, I'd like to inquire about printing services.'、ja 'お世話になっております。サイトより印刷のお見積もりをお願いいたします。'（實際模板含品牌前綴，屬正常）。同文件 L107 hasContext=!!(productName||size||material||quantity) 與 L71 #sku= 哈希參數也會因去掉偽 productName 而自動恢復真值（泛用按鈕不再記為 hasContext=true 的具體產品詢盤）。"
+   ],
+   "score": 96,
+   "score_model": "inquiry_quality_and_attribution_truth: zero visible SEO diff, touches customer first message text and internal lead context classification on every page",
+   "write_scope": [
+    "僅上述 5 個文件（Header.tsx、Footer.tsx、HotProducts.tsx、CategorySidebar.tsx、WhatsAppFloat.tsx）中對應行的 getWhatsAppLinkProps 調用：刪除 productName: '... CTA' / 'WhatsApp Float ...' 參數，保留 source 字串原值；",
+    "不修改 src/lib/whatsapp.ts 模板（既有兜底已乾淨）、不改其他傳入真實產品名/尺寸/數量的 PDP 或計算器 CTA、不改任何可見文字。"
+   ],
+   "approval_gate": "涉及全站共享組件，雖不改可見文案與 title/meta/H1，但為避免與排程車道或其他凍結批撞車：須 K3 一句話批准「WA 預填標籤清理豁免立即修」（由 host 在車道空窗單批 commit，不單獨 push，併入下一批構建），否則排期至 2027-01-01 D7 後窗口。approval_gate_satisfied 須有 K3 拍板原文才置 true。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "manual-session（拍板後 host 單批執行）",
+   "status": "SCHEDULED",
+   "next_check": "2026-12-25",
+   "result": "",
+   "online_verify": "部署後重跑 python scripts/inquiry-entry-audit.py --run --refresh：42/42 HTTP 200、wa_full_page_label_leak_page_count 由 42 降為 0、wa_component_label_leak_distinct_texts_global 為空、全頁 WA 號碼仍 100% 為 8619880851334、所有抽樣頁 title/meta/H1 與改前快照 0 差異；首頁實抓確認不再含 Hot Products WhatsApp CTA。",
+   "pre_execution_notes": "不要改 Header/Footer 可見文案或連結 href 非 WA 部分；保留 source 參數以維持歸因口徑連續。與 TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR 相互獨立，若 K3 同批批准可合併為同一個本地 commit 或兩個連續 commit 一次 push（遵守構建配額節律）。"
+  },
+  {
+   "task_id": "TASK-20261228-C109-PREEVENT-EXPECTATION-GATE",
+   "source_strategy": "2026-12-24 主戰略 §十七 C109 臨期季節真值與預期管理審計（已合併過期卡 FIX-20261126-C109-SEASONAL-DIRECT-ANSWER）",
+   "market": "三語 comiket-c109 專題頁臨期交付預期管理（距官方開幕 5 個日曆日）",
+   "target": "防止距 2026-12-29 開幕僅剩數天時，搜索進站買家被首屏「開幕前 24 小時特急／24-hour pre-event rush」誤導為仍可會前到館，造成無效詢盤與交期糾紛；同時把 C109 頁 WA 預填中的英文 slug 'doujinshi-printing' 改為人讀品名並加入「是否必須會前到館／可否接受展後或部分交付」關鍵確認問句。",
+   "evidence": [
+    "官方會期來源：WebSearch 2026-12-24 返回主辦方官方頁 https://www.comiket.co.jp/info-a/C109/C109Info.html 與 https://www.comiket.co.jp/info-a/C109/C109Schedule.html —— C109 會期 2026-12-29（週二）至 12-31（週四），設営日 12-28；官方 C110 排期為 2027-08-14～15。",
+    "運行日 2026-12-24 距 12-29 僅 5 個日曆日（含週末與聖誕假期）。三語 C109 頁自身文案均寫明：標準生產 5-7 個工作天 + DHL 2-4 天、入稿後最短約 7 日、預留餘裕約 12-14 日（docs/assets/2026-12-24/inquiry-entry-audit-summary.json -> c109_truth_scan 已實抓記錄）。",
+    "流量權重：/en/comiket-c109/ 為 en 全站非首頁第一高點擊頁（GSC page 28d：10 點擊 / 305 曝光 / pos 6.54）；/ja/comiket-c109/ 4 點擊；三語頁均 HTTP 200 且正確寫出 2026 年 12 月 29-31 日會期。",
+    "實抓 WA 預填：三語 C109 頁預填分別為「你好，我想諮詢doujinshi-printing的報價。」「Hi, I'd like to inquire about doujinshi-printing services.」「...サイトよりdoujinshi-printingのお見積もり...」——把英文 URL slug 直接塞入日/繁中客戶句子且 7 維度覆蓋為 0。",
+    "已合併舊卡 FIX-20261126-C109-SEASONAL-DIRECT-ANSWER（原 next_check 2026-11-27 weekly 19:23，已過期近一個月；其 C109 直答/截單邊界意圖由本卡吸收並更新到 12-24 臨期語境，避免車道執行 11 月舊模板）。"
+   ],
+   "score": 95,
+   "score_model": "seasonal_truth_and_expectation_gate: 5 days to event vs 7-14 day lead time; high click landing page; two explicit K3 paths (A page truth banner now / B CS SOP only during freeze)",
+   "write_scope": [
+    "路徑 A（K3 批季節真值豁免立即修，推薦）：僅在 src/app/[locale]/comiket-c109/page.tsx（或該頁專屬首屏直答容器）新增一條臨期條件說明區塊，三語分寫（繁中/英文/日文各自純語種）：明示「距 12-29 開幕已不足 5 天，標準生產+國際運輸無法保證會前送達展館；任何急件須先經 WhatsApp 提供冊數/頁數/送達地址/必須到館時間做可行性確認，不接無確認的會前到館保證；如無法趕上開幕，可評估展後補印/後續活動交付」；同頁 C109 WA CTA 的 productName 改用當前 locale 人讀品名並在 extra 帶上會前到館必要性確認句；",
+    "路徑 A 硬紅線：不改既有 H1 主詞串（Comiket C109 同人誌印刷 / Doujinshi Printing / コミケ C109 同人誌印刷）與 <title>/meta/canonical/hreflang；記錄上線時間為 D7 confounder 並對 C109 頁重算測量窗口（不併入 12-20/12-22/12-23 批次窗口）。",
+    "路徑 B（K3 選嚴守 D7 不改頁）：write_scope 變更為 0 個 src 文件，僅產出客服 SOP 提醒文件（接到 C109 詢盤先人工核實能否 12-28 設営前/12-29 開館前送達，未確認前不報會前到館時效），頁面改動全部移交 TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF。"
+   ],
+   "approval_gate": "C109 頁為多變量活躍承接頁且本卡會新增可見區塊，必須由 K3 在「路徑 A（豁免 D7 立即加臨期真值條）」與「路徑 B（嚴守 D7 只出客服 SOP，頁面留待會後卡）」之間明確二選一拍板後執行；執行層與車道不得自選路徑 A 偷跑。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "manual-session（K3 二選一拍板後執行）",
+   "status": "SCHEDULED",
+   "next_check": "2026-12-28",
+   "result": "",
+   "online_verify": "若走路徑 A：三語頁 HTTP 200、title/H1/canonical 與改前 0 差異、新增臨期說明在 <main> 首屏可見且三語各自無跨語言污染、WA 預填不再含 doujinshi-printing slug、WA 號碼仍 8619880851334、條件化表述（視航班/確認）未被刪除。若走路徑 B：git diff --stat src/ 為空且 SOP 文件落盤。",
+   "pre_execution_notes": "不要把 C109 會期改成其他年份或把 C110 日期寫進本臨期卡；C110 常青承接留到 2027-01-04 後的獨立卡。2026-12-31 會期結束後本卡路徑 A 自動失效，不再上線臨期開幕提示。",
+   "supersedes": [
+    "FIX-20261126-C109-SEASONAL-DIRECT-ANSWER"
+   ]
+  },
+  {
+   "task_id": "TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF",
+   "source_strategy": "2026-12-24 主戰略 §十七 季節性專題頁生命週期治理（C109 2026-12-29~12-31 會後承接）",
+   "market": "三語 C109 專題頁會後過季承接與 C110（2027-08-14～15）長青過渡規劃",
+   "target": "在 C109（2026-12-29~12-31）結束後，防止 /zh-hk/comiket-c109/ /en/comiket-c109/ /ja/comiket-c109/ 在 2027 年 1 月後繼續以「臨期急件/會前特急」承接搜索流量卻無法兌現；以單頁單批、先盤點後提案方式規劃向會後復盤 + 下一屆 C110 常青準備資訊的過渡，保住既有 URL 權重與內鏈資產。",
+   "evidence": [
+    "官方一手頁 FetchURL 2026-12-24 實讀核實：https://www.comiket.co.jp/info-a/C109/C109Info.html —— C109 開催日「２０２６年１２月２９日（火）～３１日（木）」、サークル開場 10:30–16:00、會場東京 Big Sight（東 4～6 ホール因大規模改修工事停用，サークル使用東 1～3・7・西 1～2・南 1～2）。",
+    "同一官方頁「コミックマーケット１１０の御案内」明載：C110 會期「２０２７年８月１４日(土) ～ ８月１５日(日)」、會場東京 Big Sight 全館，且 C110 サークル参加申込期間為「２０２７年２月頃」——意味著 2027 年 1 月中下旬起便會有創作者開始搜尋 C110 印刷準備，C109 會後頁承接 C110 常青資訊有真實季節窗口（執行前仍須再次核對官方最新公告）。",
+    "URL 現有搜索資產（GSC page 28d 截至 2026-12-22）：/en/comiket-c109/ 10 點擊 / 305 曝光 / pos 6.54（en 非首頁點擊第一），/ja/comiket-c109/ 4 點擊；不可刪頁、不可改 URL slug、不可隨意 301 到無關頁。"
+   ],
+   "score": 82,
+   "score_model": "post_season_asset_preservation: scheduled 4 days after event close; prevents expired-event SERP promise drift while preserving URL equity",
+   "write_scope": [
+    "階段 1（2027-01-04 當輪只做只讀盤點）：讀三語 C109 頁實際 title/H1/正文急件表述、最新 GSC query×page（12-25 至 01-03 會期間及會後窗口）與主要落地查詢，輸出「保留 C109 常青史料頁 vs 標題/首屏改為 C109 資料 + C110 下一屆準備入口」二選一方案、影響查詢清單與預期影響評估；",
+    "階段 2（須 K3 對具體方案拍板後另開執行單）：方可改對應頁 title/H1/首屏文案；執行時仍須滿足 50-57 標題當量規則與品牌/門童校驗，且不得刪改既有 URL 或破壞既有內鏈。"
+   ],
+   "approval_gate": "2027-01-04 前只做只讀盤點，禁止任何車道在 2026-12-31 會期結束前把本卡當成修改 C109 頁的授權；2027-01-04 後產出方案仍須 K3 明確拍板 title/H1 改法才可寫 src。",
+   "approval_gate_satisfied": false,
+   "owner_lane": "ZP-k3-review（2027-01-04 只讀盤點）→ K3 拍板後執行",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-04",
+   "result": "",
+   "online_verify": "階段 1：產出只讀盤點報告且 git diff src/ 為空；盤點含三語當前 title/H1、最近 14 天 GSC query×page 對照、主辦方官網最新日程核實截圖/URL 引用。",
+   "pre_execution_notes": "嚴禁把 C109 URL 改名為 c110 URL 或新建重複 URL 導致自我競爭；遵循一 URL 一主題長青積累原則。"
   }
  ],
  "last_review": {

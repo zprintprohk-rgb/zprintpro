@@ -1,0 +1,3553 @@
+[
+  {
+    "url": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "即日印刷・即日急件 — 今晚 6 點前落單，聽日中午 12 點前到",
+    "title": "即日印刷・即日急件｜18:00 截單・翌日 12:00 送到 | 智印港",
+    "wa_links_in_main": 5,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "我想詢即日印刷",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "我想詢即日印刷",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 8,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 3,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": true,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 5149,
+    "html_fetched_at_local": "2026-12-24 19:48:10",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "同人誌 / 同人周邊印刷指南 · 香港創作者小批量定製",
+    "title": "同人誌 / 同人周邊印刷指南 · 香港創作者小批量定製 | 智印港",
+    "wa_links_in_main": 0,
+    "wa_distinct_prefills": 0,
+    "wa_first_prefill": "",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [],
+    "wa_phone_numbers_seen": [],
+    "wa_phone_all_whitelist": null,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 8673,
+    "html_fetched_at_local": "2026-12-24 19:48:13",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "港鐵廣告印刷規格全解析：港島線、觀塘線、荃灣線投放",
+    "title": "港鐵廣告印刷規格全解析：港島線、觀塘線、荃灣線投放 | 智印港",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢「港鐵廣告印刷規格全解析：港島線、觀塘線、荃灣線投放」的報價。\n來源：blog-mtr-advertising-specs",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢「港鐵廣告印刷規格全解析：港島線、觀塘線、荃灣線投放」的報價。\n來源：blog-mtr-advertising-specs"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢「港鐵廣告印刷規格全解析：港島線、觀塘線、荃灣線投放」的報價。\n來源：blog-mtr-advertising-specs",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 4,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 7770,
+    "html_fetched_at_local": "2026-12-24 19:48:15",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "摺頁印刷完全指南：對摺／三摺・尺寸・報價 10 張起",
+    "title": "摺頁印刷完全指南：對摺／三摺・尺寸・報價 10 張起 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢「摺頁印刷完全指南：對摺／三摺・尺寸・報價 10 張起」的報價。\n來源：blog-folded-leaflet-printing-guide",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢「摺頁印刷完全指南：對摺／三摺・尺寸・報價 10 張起」的報價。\n來源：blog-folded-leaflet-printing-guide",
+      "你好，我想諮詢「摺頁印刷完全指南：對摺／三摺・尺寸・報價 10 張起」的報價。\n來源：blog-folded-leaflet-printing-guide"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢「摺頁印刷完全指南：對摺／三摺・尺寸・報價 10 張起」的報價。\n來源：blog-folded-leaflet-printing-guide",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 9707,
+    "html_fetched_at_local": "2026-12-24 19:48:18",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解",
+    "title": "證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢「證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解」的報價。\n來源：blog-certificate-printing-guide",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢「證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解」的報價。\n來源：blog-certificate-printing-guide",
+      "你好，我想諮詢「證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解」的報價。\n來源：blog-certificate-printing-guide"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢「證書印刷完整攻略 · 材質工藝呎吋合規認證全拆解」的報價。\n來源：blog-certificate-printing-guide",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": true,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 1,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 6,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 15632,
+    "html_fetched_at_local": "2026-12-24 19:48:20",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "童書繪本印刷：精裝硬皮 32 頁 10 本起 HK$40 起",
+    "title": "童書繪本印刷：精裝硬皮 32 頁 10 本起 HK$40 起 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢「童書繪本印刷：精裝硬皮 32 頁 10 本起 HK$40 起」的報價。\n來源：blog-childrens-picture-book-printing-guide",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢「童書繪本印刷：精裝硬皮 32 頁 10 本起 HK$40 起」的報價。\n來源：blog-childrens-picture-book-printing-guide",
+      "你好，我想諮詢「童書繪本印刷：精裝硬皮 32 頁 10 本起 HK$40 起」的報價。\n來源：blog-childrens-picture-book-printing-guide"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢「童書繪本印刷：精裝硬皮 32 頁 10 本起 HK$40 起」的報價。\n來源：blog-childrens-picture-book-printing-guide",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 11982,
+    "html_fetched_at_local": "2026-12-24 19:48:23",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/category/red-packets/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "香港利是封印刷定製 11月前就位 — 燙金利是封 / 賀年紅包 / 卡通利是封 / 企業LOGO",
+    "title": "利是封印刷 100個起・燙金/浮雕/卡通訂製・免費設計｜智印港",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 2,
+    "wa_first_prefill": "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      },
+      {
+        "text": "你好！我想查詢【款式】利是封報價，預計印【數量】個，想加公司 logo 同祝福語，麻煩報埋價同貨期，唔該！",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 1,
+    "wa_component_label_leak_texts": [
+      "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar"
+    ],
+    "wa_links_full_page": 7,
+    "wa_full_page_label_leak_count": 3,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar",
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 2,
+    "internal_quote_link_samples": [
+      "/zh-hk/contact/",
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 4986,
+    "html_fetched_at_local": "2026-12-24 19:48:26",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "即日急件印刷全攻略：邊度最快？幾錢？幾點截單？",
+    "title": "即日急件印刷全攻略：邊度最快？幾錢？幾點截單？| 智印港",
+    "wa_links_in_main": 2,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢「即日急件印刷全攻略：邊度最快？幾錢？幾點截單？」的報價。\n來源：blog-rush-printing-hk-guide",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 2,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢「即日急件印刷全攻略：邊度最快？幾錢？幾點截單？」的報價。\n來源：blog-rush-printing-hk-guide",
+      "你好，我想諮詢「即日急件印刷全攻略：邊度最快？幾錢？幾點截單？」的報價。\n來源：blog-rush-printing-hk-guide"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢「即日急件印刷全攻略：邊度最快？幾錢？幾點截單？」的報價。\n來源：blog-rush-printing-hk-guide",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 11485,
+    "html_fetched_at_local": "2026-12-24 19:48:29",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "A1 A2 海報印刷價格：單價・紙材・批量折扣全解析",
+    "title": "A1 A2 海報印刷價格：單價・紙材・批量折扣全解析 | 智印港",
+    "wa_links_in_main": 0,
+    "wa_distinct_prefills": 0,
+    "wa_first_prefill": "",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [],
+    "wa_phone_numbers_seen": [],
+    "wa_phone_all_whitelist": null,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 10561,
+    "html_fetched_at_local": "2026-12-24 19:48:31",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "香港海報印刷指南：A3/A2/A1 尺寸・紙質・工藝・設計要點",
+    "title": "香港海報印刷指南：A3/A2/A1 尺寸・紙質・工藝・設計要點 | 智印港",
+    "wa_links_in_main": 2,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢「香港海報印刷指南：A3/A2/A1 尺寸・紙質・工藝・設計要點」的報價。\n來源：blog-poster-printing-guide",
+    "wa_first_dimensions_covered": 2,
+    "wa_richest_dimensions_covered": 2,
+    "wa_dimension_coverage_values_distinct": [
+      2
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 2,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢「香港海報印刷指南：A3/A2/A1 尺寸・紙質・工藝・設計要點」的報價。\n來源：blog-poster-printing-guide",
+      "你好，我想諮詢「香港海報印刷指南：A3/A2/A1 尺寸・紙質・工藝・設計要點」的報價。\n來源：blog-poster-printing-guide"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢「香港海報印刷指南：A3/A2/A1 尺寸・紙質・工藝・設計要點」的報價。\n來源：blog-poster-printing-guide",
+        "dims": 2,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": true,
+          "material": true,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 13921,
+    "html_fetched_at_local": "2026-12-24 19:48:33",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/comiket-c109/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Comiket C109 Doujinshi Printing",
+    "title": "Comiket C109 Doujinshi Printing | 10 MOQ | ZprintPro",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about doujinshi-printing services.\nSource: comiket-c109",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about doujinshi-printing services.\nSource: comiket-c109"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about doujinshi-printing services.\nSource: comiket-c109",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 1,
+    "wa_raw_slug_prefill_samples": [
+      "Hi, I'd like to inquire about doujinshi-printing services.\nSource: comiket-c109"
+    ],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 3751,
+    "html_fetched_at_local": "2026-12-24 19:48:36",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/nengajo-2027/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "2027 Nengajo &amp; New Year Cards — 10 MOQ from US$0.13",
+    "title": "Nengajo 2027 Printing | 10 MOQ from $0.13 | ZprintPro",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about Nengajo 2027 Early-Bird Printing services.\nSize: 127×178mm\nMaterial: 300g art paper to 400g stock\nQuantity: 10\nHi, I need a 2027 nengajo / New Year card early-bird quote. SKU: premium/400g/foil/UV/matte/rounded | Qty: ___ | Finish: ___\nSource: nengajo-2027-hero",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about Nengajo 2027 Early-Bird Printing services.\nSize: 127×178mm\nMaterial: 300g art paper to 400g stock\nQuantity: 10\nHi, I need a 2027 nengajo / New Year card early-bird quote. SKU: premium/400g/foil/UV/matte/rounded | Qty: ___ | Finish: ___\nSource: nengajo-2027-hero"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about Nengajo 2027 Early-Bird Printing services.\nSize: 127×178mm\nMaterial: 300g art paper to 400g stock\nQuantity: 10\nHi, I need a 2027 nengajo / New Year card early-bird quote. SKU: premium/400g/foil/UV/matte/rounded | Qty: ___ | Finish: ___\nSource: nengajo-2027-hero",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": true,
+          "material": true,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 3856,
+    "html_fetched_at_local": "2026-12-24 19:48:37",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Calendar Sizes 2027: Complete Print Reference",
+    "title": "Calendar Sizes 2027: Complete Print Reference | ZprintPro",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like calendar size specs and a quote",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like calendar size specs and a quote"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like calendar size specs and a quote",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 16966,
+    "html_fetched_at_local": "2026-12-24 19:48:39",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/blog/comiket-printing-prep-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Comiket Doujinshi Printing Guide: 10-Copy MOQ &amp; Prepress Checklist",
+    "title": "Comiket Doujinshi Printing Guide: 10-Copy MOQ & Prepress Checklist | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 23837,
+    "html_fetched_at_local": "2026-12-24 19:48:41",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/blog/poster-printing-price-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "A1 A2 Poster Printing Prices: Cost Guide, Paper &amp; Bulk",
+    "title": "A1 A2 Poster Printing Prices: Cost Guide, Paper & Bulk",
+    "wa_links_in_main": 0,
+    "wa_distinct_prefills": 0,
+    "wa_first_prefill": "",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [],
+    "wa_phone_numbers_seen": [],
+    "wa_phone_all_whitelist": null,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 2,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 19035,
+    "html_fetched_at_local": "2026-12-24 19:48:43",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/product/a2-posters/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "A2 Posters 10+ | Retail &amp; Events | ZprintPro",
+    "title": "A2 Poster Printing | 10 MOQ $2.30 | Free Ship | ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about A2 Poster Printing / a2 poster size | A1/A2 Posters & Exhibition services.\nQuantity: 10 pc\nCategory: Posters\nSKU: PO-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a2-posters",
+    "wa_first_dimensions_covered": 6,
+    "wa_richest_dimensions_covered": 6,
+    "wa_dimension_coverage_values_distinct": [
+      6
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 4,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about A2 Poster Printing / a2 poster size | A1/A2 Posters & Exhibition services.\nQuantity: 10 pc\nCategory: Posters\nSKU: PO-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a2-posters",
+      "Hi, I'd like to inquire about A2 Poster Printing / a2 poster size | A1/A2 Posters & Exhibition services.\nQuantity: 10 pc\nCategory: Posters\nSKU: PO-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a2-posters"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about A2 Poster Printing / a2 poster size | A1/A2 Posters & Exhibition services.\nQuantity: 10 pc\nCategory: Posters\nSKU: PO-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a2-posters",
+        "dims": 6,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 12304,
+    "html_fetched_at_local": "2026-12-24 19:48:46",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/product/doujinshi-printing/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Doujinshi Printing for Comiket &amp; Doujin Events",
+    "title": "Doujinshi Printing Comiket | 10 MOQ | USA | ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 2,
+    "wa_first_prefill": "Hi, I'd like to inquire about Doujinshi Printing services.\nQuantity: 10\nSKU: DJ-001\nSource: pdp-quote-only",
+    "wa_first_dimensions_covered": 2,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      2,
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 4,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about Doujinshi Printing services.\nQuantity: 10\nSKU: DJ-001\nSource: pdp-quote-only",
+      "Hi, I'd like to inquire about Doujinshi Printing services.\nQuantity: 10 pcs\nCategory: Doujinshi & Anime Goods\nSKU: DJ-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-doujinshi-printing"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about Doujinshi Printing services.\nQuantity: 10 pcs\nCategory: Doujinshi & Anime Goods\nSKU: DJ-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-doujinshi-printing",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      },
+      {
+        "text": "Hi, I'd like to inquire about Doujinshi Printing services.\nQuantity: 10\nSKU: DJ-001\nSource: pdp-quote-only",
+        "dims": 2,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 9293,
+    "html_fetched_at_local": "2026-12-24 19:48:48",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/product/a1-posters/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "A1 Posters from 1 | Trade Show | ZprintPro",
+    "title": "A1 Large Posters | 594×841mm Offset | 1 MOQ | ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about A1 Large Posters | A1/A2 Posters & Exhibition services.\nQuantity: 1 pc\nCategory: Posters\nSKU: PO-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a1-posters",
+    "wa_first_dimensions_covered": 6,
+    "wa_richest_dimensions_covered": 6,
+    "wa_dimension_coverage_values_distinct": [
+      6
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 4,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about A1 Large Posters | A1/A2 Posters & Exhibition services.\nQuantity: 1 pc\nCategory: Posters\nSKU: PO-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a1-posters",
+      "Hi, I'd like to inquire about A1 Large Posters | A1/A2 Posters & Exhibition services.\nQuantity: 1 pc\nCategory: Posters\nSKU: PO-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a1-posters"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about A1 Large Posters | A1/A2 Posters & Exhibition services.\nQuantity: 1 pc\nCategory: Posters\nSKU: PO-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-a1-posters",
+        "dims": 6,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 12021,
+    "html_fetched_at_local": "2026-12-24 19:48:50",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/services/rush-printing-delivery/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "即日印刷・即日急件 — 今晚 6 點前落單，聽日中午 12 點前到",
+    "title": "Same-Day & Rush Printing | Order by 6pm, Next-Day 12pm | ZprintPro",
+    "wa_links_in_main": 5,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "我想詢即日印刷",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "我想詢即日印刷",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 7,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 3,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": true,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 5614,
+    "html_fetched_at_local": "2026-12-24 19:48:51",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/category/red-packets/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Custom Lai See Red Packets · 100 MOQ Foil in place by November + CNY Wedding · USA Chinese Communities",
+    "title": "Lai See Red Packet Printing from $0.46 | Free Shipping $99+ | ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 1,
+    "wa_component_label_leak_texts": [
+      "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar"
+    ],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 3,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar",
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 2,
+    "internal_quote_link_samples": [
+      "/en/contact/",
+      "/en/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 7522,
+    "html_fetched_at_local": "2026-12-24 19:48:53",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "コミケ C109 同人誌印刷ガイド：10冊から・入稿チェックリスト | ZprintPro",
+    "title": "コミケ C109 同人誌印刷ガイド：10冊から・入稿チェックリスト | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "「コミケ C109 同人誌印刷ガイド：10冊から・入稿チェックリスト」の見積もりをお願いします。\n(Source: blog-comiket-printing-prep-guide)",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "「コミケ C109 同人誌印刷ガイド：10冊から・入稿チェックリスト」の見積もりをお願いします。\n(Source: blog-comiket-printing-prep-guide)",
+      "「コミケ C109 同人誌印刷ガイド：10冊から・入稿チェックリスト」の見積もりをお願いします。\n(Source: blog-comiket-printing-prep-guide)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "「コミケ C109 同人誌印刷ガイド：10冊から・入稿チェックリスト」の見積もりをお願いします。\n(Source: blog-comiket-printing-prep-guide)",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 13302,
+    "html_fetched_at_local": "2026-12-24 19:48:56",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/category/red-packets/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "ポチ袋印刷 カスタム 11月前就位 — 箔押し / 旧正月 / キャラクター / 企業ロゴ",
+    "title": "ポチ袋印刷｜¥64〜・小ロット・箔押し・無料デザイン｜ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 1,
+    "wa_component_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)"
+    ],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 3,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 2,
+    "internal_quote_link_samples": [
+      "/ja/contact/",
+      "/ja/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 4076,
+    "html_fetched_at_local": "2026-12-24 19:48:57",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/comiket-c109/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "コミケ C109 同人誌印刷",
+    "title": "コミケ C109 同人誌印刷 | 10冊から 12/29開幕 | ZprintPro",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトよりdoujinshi-printingのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: comiket-c109)",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトよりdoujinshi-printingのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: comiket-c109)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトよりdoujinshi-printingのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: comiket-c109)",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 1,
+    "wa_raw_slug_prefill_samples": [
+      "お世話になっております。ZprintPro サイトよりdoujinshi-printingのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: comiket-c109)"
+    ],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 2315,
+    "html_fetched_at_local": "2026-12-24 19:48:59",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/small-batch-stickers/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "小ロットステッカー印刷｜防水PVC 10枚〜 ¥69〜",
+    "title": "小ロットステッカー | 10枚〜 ¥69〜 | 防水PVC | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトより小ロットステッカー / ラベル印刷 | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-004\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-small-batch-stickers)",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトより小ロットステッカー / ラベル印刷 | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-004\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-small-batch-stickers)",
+      "お世話になっております。ZprintPro サイトより小ロットステッカー / ラベル印刷 | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-004\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-small-batch-stickers)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトより小ロットステッカー / ラベル印刷 | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-004\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-small-batch-stickers)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 3,
+    "internal_quote_link_samples": [
+      "/ja/quote/",
+      "https://zprintpro.com/ja/contact/",
+      "https://zprintpro.com/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 8599,
+    "html_fetched_at_local": "2026-12-24 19:49:01",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "同人誌印刷 コミケ・即売会対応",
+    "title": "同人誌印刷 コミケ対応 10冊〜 小ロット 短納期 | ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 2,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトより同人誌印刷のお見積もりをお願いいたします。\n数量：10\nSKU: DJ-001\n日本語でのご対応を希望します。(Source: pdp-quote-only)",
+    "wa_first_dimensions_covered": 2,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      2,
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 4,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトより同人誌印刷のお見積もりをお願いいたします。\n数量：10\nSKU: DJ-001\n日本語でのご対応を希望します。(Source: pdp-quote-only)",
+      "お世話になっております。ZprintPro サイトより同人誌印刷のお見積もりをお願いいたします。\n数量：10 注文〜\nカテゴリ：同人誌・アニメグッズ\nSKU: DJ-001\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-doujinshi-printing)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトより同人誌印刷のお見積もりをお願いいたします。\n数量：10 注文〜\nカテゴリ：同人誌・アニメグッズ\nSKU: DJ-001\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-doujinshi-printing)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      },
+      {
+        "text": "お世話になっております。ZprintPro サイトより同人誌印刷のお見積もりをお願いいたします。\n数量：10\nSKU: DJ-001\n日本語でのご対応を希望します。(Source: pdp-quote-only)",
+        "dims": 2,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 4941,
+    "html_fetched_at_local": "2026-12-24 19:49:04",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/foil-stickers/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "箔押しステッカー",
+    "title": "箔押しステッカー | 金銀箔 防水 | 10枚〜 ¥64〜 | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトより箔押しステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-006\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-foil-stickers)",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトより箔押しステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-006\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-foil-stickers)",
+      "お世話になっております。ZprintPro サイトより箔押しステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-006\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-foil-stickers)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトより箔押しステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-006\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-foil-stickers)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 8255,
+    "html_fetched_at_local": "2026-12-24 19:49:06",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/blog/calendar-sizes-print-reference/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "カレンダーサイズ一覧 2027：卓上・壁掛け・磁石 | ZprintPro",
+    "title": "カレンダーサイズ一覧 2027：卓上・壁掛け・磁石 | ZprintPro",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "カレンダーのサイズ仕様を相談したい",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 1,
+    "wa_dimension_coverage_values_distinct": [
+      1
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "カレンダーのサイズ仕様を相談したい"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "カレンダーのサイズ仕様を相談したい",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 3,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 7610,
+    "html_fetched_at_local": "2026-12-24 19:49:09",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/desk-calendars/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "卓上カレンダー 1部〜：三角スタンド・灰板台座",
+    "title": "卓上カレンダー｜ノベルティ 定番｜1冊〜¥50〜｜ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトより卓上カレンダー | 卓上カレンダー / 壁掛け 2027のお見積もりをお願いいたします。\n数量：1 個\nカテゴリ：カレンダー印刷\nSKU: CL-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-desk-calendars)",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトより卓上カレンダー | 卓上カレンダー / 壁掛け 2027のお見積もりをお願いいたします。\n数量：1 個\nカテゴリ：カレンダー印刷\nSKU: CL-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-desk-calendars)",
+      "お世話になっております。ZprintPro サイトより卓上カレンダー | 卓上カレンダー / 壁掛け 2027のお見積もりをお願いいたします。\n数量：1 個\nカテゴリ：カレンダー印刷\nSKU: CL-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-desk-calendars)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトより卓上カレンダー | 卓上カレンダー / 壁掛け 2027のお見積もりをお願いいたします。\n数量：1 個\nカテゴリ：カレンダー印刷\nSKU: CL-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-desk-calendars)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 4386,
+    "html_fetched_at_local": "2026-12-24 19:49:10",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/category/japan-doujin/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "同人誌印刷 10部〜 コミケ 特急（見積確認） · A5/B5 / ポストカード / エコトート",
+    "title": "同人誌印刷 コミケ 特急対応・A5/B5 10部〜 | ZprintPro",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 2,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+    "wa_first_dimensions_covered": 1,
+    "wa_richest_dimensions_covered": 3,
+    "wa_dimension_coverage_values_distinct": [
+      1,
+      3
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "同人グッズの見積もりをお願いします。商品【同人誌（A5・表紙カラー／本文モノクロ）】／サイズ【A5】／数量【10部】／仕様【無線綴じ・本文モノクロ】。ご注文金額の目安と納期を教えてください。",
+        "dims": 3,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": true,
+          "size_spec": true,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": false
+        }
+      },
+      {
+        "text": "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+        "dims": 1,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 1,
+    "wa_component_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)"
+    ],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 3,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 2,
+    "internal_quote_link_samples": [
+      "/ja/contact/",
+      "/ja/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 7044,
+    "html_fetched_at_local": "2026-12-24 19:49:15",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/magnetic-closure-gift-box/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "マグネット式ギフトボックス | 磁石蓋 高級感",
+    "title": "マグネット式ギフトボックス｜100個〜¥450〜｜ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトよりマグネット蓋ギフトボックス | パッケージボックス・化粧箱のお見積もりをお願いいたします。\n数量：100 個\nカテゴリ：パッケージ印刷\nSKU: PKG-007\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-magnetic-closure-gift-box)",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトよりマグネット蓋ギフトボックス | パッケージボックス・化粧箱のお見積もりをお願いいたします。\n数量：100 個\nカテゴリ：パッケージ印刷\nSKU: PKG-007\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-magnetic-closure-gift-box)",
+      "お世話になっております。ZprintPro サイトよりマグネット蓋ギフトボックス | パッケージボックス・化粧箱のお見積もりをお願いいたします。\n数量：100 個\nカテゴリ：パッケージ印刷\nSKU: PKG-007\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-magnetic-closure-gift-box)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトよりマグネット蓋ギフトボックス | パッケージボックス・化粧箱のお見積もりをお願いいたします。\n数量：100 個\nカテゴリ：パッケージ印刷\nSKU: PKG-007\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-magnetic-closure-gift-box)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 6059,
+    "html_fetched_at_local": "2026-12-24 19:49:17",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "紙質食品包裝印刷訂製｜食品紙盒・食品紙袋・防油紙卡｜食品級",
+    "title": "食品包裝盒印刷 訂製 100個起 HK$2.5 防油紙卡 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢食品包裝訂製 / 食品包裝盒 | 包裝盒 / 禮品盒 / 化妝品盒的報價。\n數量：100 個\n品類：包裝盒訂製\nSKU: PK-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-food-boxes",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢食品包裝訂製 / 食品包裝盒 | 包裝盒 / 禮品盒 / 化妝品盒的報價。\n數量：100 個\n品類：包裝盒訂製\nSKU: PK-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-food-boxes",
+      "你好，我想諮詢食品包裝訂製 / 食品包裝盒 | 包裝盒 / 禮品盒 / 化妝品盒的報價。\n數量：100 個\n品類：包裝盒訂製\nSKU: PK-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-food-boxes"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢食品包裝訂製 / 食品包裝盒 | 包裝盒 / 禮品盒 / 化妝品盒的報價。\n數量：100 個\n品類：包裝盒訂製\nSKU: PK-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-food-boxes",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 5756,
+    "html_fetched_at_local": "2026-12-24 19:49:19",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "特殊背膠設計，移除後不留殘膠，保護貼附表面。適合車窗、玻璃櫥窗、短期展覽。智印港提供專業可移貼紙(無殘膠)服務，香港本地印刷，品質保證，價格透明。",
+    "title": "可移貼紙 戶外貼紙 無殘膠 10個起 HK$0.45起 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢可移貼紙(無殘膠) / 可移貼紙訂製 | 防水貼紙 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-removable-stickers",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢可移貼紙(無殘膠) / 可移貼紙訂製 | 防水貼紙 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-removable-stickers",
+      "你好，我想諮詢可移貼紙(無殘膠) / 可移貼紙訂製 | 防水貼紙 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-removable-stickers"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢可移貼紙(無殘膠) / 可移貼紙訂製 | 防水貼紙 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-removable-stickers",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 5396,
+    "html_fetched_at_local": "2026-12-24 19:49:22",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/product/waterproof-stickers/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "防水貼紙 | PVC/PP合成紙 異形切割",
+    "title": "防水貼紙 可移貼紙 戶外抗UV 10張起 HK$0.22起 | 智印港",
+    "wa_links_in_main": 4,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-001\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-waterproof-stickers",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 4,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-001\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-waterproof-stickers",
+      "你好，我想諮詢防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-001\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-waterproof-stickers"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙的報價。\n數量：10 張\n品類：貼紙印刷 / 透明貼 / 防水貼\nSKU: ST-001\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-waterproof-stickers",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 7,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 4585,
+    "html_fetched_at_local": "2026-12-24 19:49:25",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "月曆印刷・月曆訂製 — 座枱曆 / 掛曆 / 月曆卡 十二版面，企業LOGO 燙金可選，1 本起印",
+    "title": "月曆印刷・月曆訂製 | 1本起 HK$3起 座枱曆 掛曆 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢定製年曆 | 桌曆 / 掛曆 / 2027年曆的報價。\n數量：1 本\n品類：月曆印刷\nSKU: CL-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-custom-calendars",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢定製年曆 | 桌曆 / 掛曆 / 2027年曆的報價。\n數量：1 本\n品類：月曆印刷\nSKU: CL-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-custom-calendars",
+      "你好，我想諮詢定製年曆 | 桌曆 / 掛曆 / 2027年曆的報價。\n數量：1 本\n品類：月曆印刷\nSKU: CL-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-custom-calendars"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢定製年曆 | 桌曆 / 掛曆 / 2027年曆的報價。\n數量：1 本\n品類：月曆印刷\nSKU: CL-003\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-custom-calendars",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 3990,
+    "html_fetched_at_local": "2026-12-24 19:49:27",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/product/certificates/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書 · 練習冊 · 校徽定制 · 品質保證 · 智印港",
+    "title": "證書印刷 | 專業印刷 品質保證 | 10張起 HK$8起 | 智印港",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書的報價。\n數量：10 張\n品類：學校印刷・證書\nSKU: ED-002\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-certificates",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書的報價。\n數量：10 張\n品類：學校印刷・證書\nSKU: ED-002\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-certificates",
+      "你好，我想諮詢香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書的報價。\n數量：10 張\n品類：學校印刷・證書\nSKU: ED-002\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-certificates"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書的報價。\n數量：10 張\n品類：學校印刷・證書\nSKU: ED-002\n交貨地：待填\n期望日期：待填\n檔案狀態：待填\n來源：pdp-certificates",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 6,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 4576,
+    "html_fetched_at_local": "2026-12-24 19:49:29",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/zh-hk/comiket-c109/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Comiket C109 同人誌印刷",
+    "title": "Comiket C109 同人誌印刷 | 10 本起 12/29 開幕 | 智印港",
+    "wa_links_in_main": 1,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "你好，我想諮詢doujinshi-printing的報價。\n來源：comiket-c109",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 1,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "你好，我想諮詢doujinshi-printing的報價。\n來源：comiket-c109"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "你好，我想諮詢doujinshi-printing的報價。\n來源：comiket-c109",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 4,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 1,
+    "wa_raw_slug_prefill_samples": [
+      "你好，我想諮詢doujinshi-printing的報價。\n來源：comiket-c109"
+    ],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/zh-hk/quote/"
+    ],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 1923,
+    "html_fetched_at_local": "2026-12-24 19:49:31",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/product/catalog-printing/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "China Catalog Printing Supplier 10+ | ZprintPro",
+    "title": "China Catalog Printing Supplier | 10 MOQ $4.6 | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about Custom Bulk Catalog Printing / Wholesale Book Supplier | Photo Books, Lookbooks, Product Catalogs services.\nQuantity: 10 pc\nCategory: Booklet Printing\nSKU: BK-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-catalog-printing",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about Custom Bulk Catalog Printing / Wholesale Book Supplier | Photo Books, Lookbooks, Product Catalogs services.\nQuantity: 10 pc\nCategory: Booklet Printing\nSKU: BK-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-catalog-printing",
+      "Hi, I'd like to inquire about Custom Bulk Catalog Printing / Wholesale Book Supplier | Photo Books, Lookbooks, Product Catalogs services.\nQuantity: 10 pc\nCategory: Booklet Printing\nSKU: BK-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-catalog-printing"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about Custom Bulk Catalog Printing / Wholesale Book Supplier | Photo Books, Lookbooks, Product Catalogs services.\nQuantity: 10 pc\nCategory: Booklet Printing\nSKU: BK-001\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: p",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 12796,
+    "html_fetched_at_local": "2026-12-24 19:49:34",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/product/certificates/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Certificate Printing for Diplomas, Awards &amp; Training Programs",
+    "title": "Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about Certificate Printing for Diplomas, Awards & Training Programs services.\nQuantity: 10 pc\nCategory: School Printing\nSKU: ED-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-certificates",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about Certificate Printing for Diplomas, Awards & Training Programs services.\nQuantity: 10 pc\nCategory: School Printing\nSKU: ED-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-certificates",
+      "Hi, I'd like to inquire about Certificate Printing for Diplomas, Awards & Training Programs services.\nQuantity: 10 pc\nCategory: School Printing\nSKU: ED-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-certificates"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about Certificate Printing for Diplomas, Awards & Training Programs services.\nQuantity: 10 pc\nCategory: School Printing\nSKU: ED-002\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-certificates",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 11290,
+    "html_fetched_at_local": "2026-12-24 19:49:36",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/en/product/custom-calendars/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "Custom Calendars from 1 | 12 Branded Layouts | ZprintPro",
+    "title": "Custom Calendars 2027 | 1 MOQ + $0.40/pc | ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "Hi, I'd like to inquire about Custom Calendars | Wall & Desk Calendars 2027 services.\nQuantity: 1 pc\nCategory: Calendars\nSKU: CL-003\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-custom-calendars",
+    "wa_first_dimensions_covered": 5,
+    "wa_richest_dimensions_covered": 5,
+    "wa_dimension_coverage_values_distinct": [
+      5
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "Hi, I'd like to inquire about Custom Calendars | Wall & Desk Calendars 2027 services.\nQuantity: 1 pc\nCategory: Calendars\nSKU: CL-003\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-custom-calendars",
+      "Hi, I'd like to inquire about Custom Calendars | Wall & Desk Calendars 2027 services.\nQuantity: 1 pc\nCategory: Calendars\nSKU: CL-003\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-custom-calendars"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "Hi, I'd like to inquire about Custom Calendars | Wall & Desk Calendars 2027 services.\nQuantity: 1 pc\nCategory: Calendars\nSKU: CL-003\nDelivery location: to be confirmed\nExpected date: to be confirmed\nArtwork status: to be confirmed\nSource: pdp-custom-calendars",
+        "dims": 5,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": true,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/en/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 9473,
+    "html_fetched_at_local": "2026-12-24 19:49:38",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/certificates/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書",
+    "title": "賞状印刷｜金箔 銀箔 箔押し｜10枚〜¥386〜｜ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトより証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書のお見積もりをお願いいたします。\n数量：10 個\nカテゴリ：教科書印刷・証明書\nSKU: ED-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-certificates)",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトより証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書のお見積もりをお願いいたします。\n数量：10 個\nカテゴリ：教科書印刷・証明書\nSKU: ED-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-certificates)",
+      "お世話になっております。ZprintPro サイトより証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書のお見積もりをお願いいたします。\n数量：10 個\nカテゴリ：教科書印刷・証明書\nSKU: ED-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-certificates)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトより証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書のお見積もりをお願いいたします。\n数量：10 個\nカテゴリ：教科書印刷・証明書\nSKU: ED-002\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-certificates)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 5671,
+    "html_fetched_at_local": "2026-12-24 19:49:40",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/product/removable-stickers/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "はがせるステッカー印刷｜再剥離 10枚〜 ¥46〜",
+    "title": "はがせるステッカー｜再剥離｜10枚〜¥46〜｜ZprintPro",
+    "wa_links_in_main": 3,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "お世話になっております。ZprintPro サイトよりはがせるステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-003\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-removable-stickers)",
+    "wa_first_dimensions_covered": 4,
+    "wa_richest_dimensions_covered": 4,
+    "wa_dimension_coverage_values_distinct": [
+      4
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 3,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [
+      "お世話になっております。ZprintPro サイトよりはがせるステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-003\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-removable-stickers)",
+      "お世話になっております。ZprintPro サイトよりはがせるステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-003\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-removable-stickers)"
+    ],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "お世話になっております。ZprintPro サイトよりはがせるステッカー | 防水ステッカー / ダイカットのお見積もりをお願いいたします。\n数量：10 枚\nカテゴリ：ステッカー / 透明 / 防水\nSKU: ST-003\n納品先：未定\n希望納期：未定\nデータ状況：未定\n日本語でのご対応を希望します。(Source: pdp-removable-stickers)",
+        "dims": 4,
+        "dim_flags": {
+          "product_or_sku": true,
+          "quantity": true,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": true,
+          "artwork_file": true
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 5,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 0,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": false,
+    "internal_quote_or_contact_links": 1,
+    "internal_quote_link_samples": [
+      "/ja/quote/"
+    ],
+    "is_pdp": true,
+    "visible_main_chars_no_space": 8724,
+    "html_fetched_at_local": "2026-12-24 19:49:43",
+    "from_local_cache": true
+  },
+  {
+    "url": "https://zprintpro.com/ja/services/rush-printing-delivery/",
+    "http_status": 200,
+    "h1_count": 1,
+    "h1": "即日印刷・即日急件 — 今晚 6 點前落單，聽日中午 12 點前到",
+    "title": "即日印刷・特急印刷 激安・DHL全国・翌日届 10枚〜 | ZprintPro",
+    "wa_links_in_main": 5,
+    "wa_distinct_prefills": 1,
+    "wa_first_prefill": "我想詢即日印刷",
+    "wa_first_dimensions_covered": 0,
+    "wa_richest_dimensions_covered": 0,
+    "wa_dimension_coverage_values_distinct": [
+      0
+    ],
+    "wa_phone_numbers_seen": [
+      "8619880851334"
+    ],
+    "wa_phone_all_whitelist": true,
+    "wa_links_with_unresolved_code_placeholders": 0,
+    "wa_placeholder_samples": [],
+    "wa_links_with_fragment": 0,
+    "wa_links_with_fragment_text_param": 0,
+    "wa_fragment_sample_hrefs": [],
+    "distinct_wa_prefill_samples": [
+      {
+        "text": "我想詢即日印刷",
+        "dims": 0,
+        "dim_flags": {
+          "product_or_sku": false,
+          "quantity": false,
+          "size_spec": false,
+          "material": false,
+          "delivery_location": false,
+          "deadline": false,
+          "artwork_file": false
+        }
+      }
+    ],
+    "wa_component_label_leak_count": 0,
+    "wa_component_label_leak_texts": [],
+    "wa_links_full_page": 7,
+    "wa_full_page_label_leak_count": 2,
+    "wa_full_page_label_leak_texts": [
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)"
+    ],
+    "wa_full_page_phone_all_whitelist": true,
+    "wa_raw_slug_prefill_count_distinct": 0,
+    "wa_raw_slug_prefill_samples": [],
+    "tel_links_in_main": 3,
+    "tel_non_whitelist_count": 0,
+    "mailto_count_in_main": 0,
+    "email_main": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 0,
+      "distinct_decoded_emails": [],
+      "email_entry_count": 0,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "email_full_page": {
+      "mailto_raw_count": 0,
+      "cf_email_protection_count": 5,
+      "distinct_decoded_emails": [
+        "zprintpro@outlook.com"
+      ],
+      "email_entry_count": 1,
+      "bad_email_count": 0,
+      "unexpected_emails": []
+    },
+    "mailto_bad_email_count": 0,
+    "visible_unexpected_emails": [],
+    "has_quote_form_mount_marker": true,
+    "internal_quote_or_contact_links": 0,
+    "internal_quote_link_samples": [],
+    "is_pdp": false,
+    "visible_main_chars_no_space": 4818,
+    "html_fetched_at_local": "2026-12-24 19:49:45",
+    "from_local_cache": true
+  }
+]

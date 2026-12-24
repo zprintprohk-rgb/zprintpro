@@ -1,0 +1,461 @@
+{
+  "summary": {
+    "generated_at_local": "2026-12-24 19:55:33 +0800",
+    "scope_note": "Read-only SSR HTML of <main> on top clicked GSC pages (page CSV) + G2 priority URLs; WhatsApp prefill in href is static SSR snapshot (JS click handlers not executed). CTA counts != qualified inquiries.",
+    "sample_total": 42,
+    "http_200_count": 42,
+    "non_200_pages": [],
+    "zero_wa_in_main_count": 3,
+    "zero_wa_urls": [
+      "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/",
+      "https://zprintpro.com/en/blog/poster-printing-price-guide/"
+    ],
+    "mailto_present_pages": 0,
+    "internal_quote_contact_link_present_pages": 35,
+    "pdp_count": 18,
+    "pdp_with_zero_wa": [],
+    "wa_wrong_phone_pages": [],
+    "tel_wrong_number_pages": [],
+    "mailto_wrong_email_pages": [],
+    "visible_unexpected_email_pages": [],
+    "unresolved_code_placeholder_pages": [],
+    "fragment_href_pages": [
+      {
+        "url": "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/category/red-packets/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+        "count": 2,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+        "count": 2,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/comiket-c109/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/nengajo-2027/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/product/a2-posters/",
+        "count": 4,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/product/doujinshi-printing/",
+        "count": 4,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/product/a1-posters/",
+        "count": 4,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/category/red-packets/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/category/red-packets/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/comiket-c109/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/small-batch-stickers/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/doujinshi-printing/",
+        "count": 4,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/foil-stickers/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/blog/calendar-sizes-print-reference/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/desk-calendars/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/category/japan-doujin/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/magnetic-closure-gift-box/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/product/waterproof-stickers/",
+        "count": 4,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/product/certificates/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/comiket-c109/",
+        "count": 1,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/product/catalog-printing/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/product/certificates/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/en/product/custom-calendars/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/certificates/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      },
+      {
+        "url": "https://zprintpro.com/ja/product/removable-stickers/",
+        "count": 3,
+        "with_text_in_fragment": 0
+      }
+    ],
+    "avg_first_wa_dims_on_pdp": 4.444,
+    "avg_richest_wa_dims_on_pdp": 4.722,
+    "low_first_prefill_pdp_urls_dims_le_2": [
+      "https://zprintpro.com/en/product/doujinshi-printing/",
+      "https://zprintpro.com/ja/product/doujinshi-printing/"
+    ],
+    "low_all_prefill_pages_richest_dims_le_2": [
+      "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+      "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+      "https://zprintpro.com/zh-hk/blog/folded-leaflet-printing-guide/",
+      "https://zprintpro.com/zh-hk/blog/certificate-printing-guide/",
+      "https://zprintpro.com/zh-hk/blog/childrens-picture-book-printing-guide/",
+      "https://zprintpro.com/zh-hk/category/red-packets/",
+      "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+      "https://zprintpro.com/en/comiket-c109/",
+      "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+      "https://zprintpro.com/en/blog/comiket-printing-prep-guide/",
+      "https://zprintpro.com/en/services/rush-printing-delivery/",
+      "https://zprintpro.com/en/category/red-packets/",
+      "https://zprintpro.com/ja/blog/comiket-printing-prep-guide/",
+      "https://zprintpro.com/ja/category/red-packets/",
+      "https://zprintpro.com/ja/comiket-c109/",
+      "https://zprintpro.com/ja/blog/calendar-sizes-print-reference/",
+      "https://zprintpro.com/zh-hk/comiket-c109/",
+      "https://zprintpro.com/ja/services/rush-printing-delivery/"
+    ],
+    "quote_links_zero_pages": [
+      "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+      "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+      "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+      "https://zprintpro.com/en/nengajo-2027/",
+      "https://zprintpro.com/en/services/rush-printing-delivery/",
+      "https://zprintpro.com/ja/services/rush-printing-delivery/"
+    ],
+    "email_entry_present_in_main_pages": 1,
+    "email_entry_present_full_page_pages": 42,
+    "email_non_whitelist_pages": [],
+    "email_extraction_note": "Raw mailto: count is ~0 on live pages because Cloudflare Email Obfuscation rewrites them to /cdn-cgi/l/email-protection#<hex> and decodes via email-decode.min.js in browser. email_main/email_full_page decode those hex strings and verify recipients.",
+    "wa_component_label_leak_page_count": 4,
+    "wa_component_label_leak_distinct_texts_global": [
+      "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar",
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+      "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar"
+    ],
+    "wa_full_page_label_leak_page_count": 42,
+    "wa_full_page_label_leak_distinct_texts_global": [
+      "Hi, I'd like to inquire about Category Sidebar WhatsApp CTA services.\nSource: category-sidebar",
+      "Hi, I'd like to inquire about Mobile Footer WhatsApp CTA services.\nSource: footer-mobile",
+      "Hi, I'd like to inquire about Site Header WhatsApp CTA services.\nSource: header-top",
+      "お世話になっております。ZprintPro サイトよりCategory Sidebar WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: category-sidebar)",
+      "お世話になっております。ZprintPro サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: footer-mobile)",
+      "お世話になっております。ZprintPro サイトよりSite Header WhatsApp CTAのお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)",
+      "你好，我想諮詢Category Sidebar WhatsApp CTA的報價。\n來源：category-sidebar",
+      "你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\n來源：footer-mobile",
+      "你好，我想諮詢Site Header WhatsApp CTA的報價。\n來源：header-top"
+    ],
+    "wa_full_page_wrong_phone_pages": [],
+    "wa_raw_slug_prefill_page_urls": [
+      "https://zprintpro.com/en/comiket-c109/",
+      "https://zprintpro.com/ja/comiket-c109/",
+      "https://zprintpro.com/zh-hk/comiket-c109/"
+    ],
+    "cache": {
+      "cache_dir": "F:\\zprintpro-nextjs\\.hermes\\tmp\\inquiry-html-cache",
+      "cache_hits": 42,
+      "live_fetches": 0,
+      "html_fetched_at_min": "2026-12-24 19:48:10",
+      "html_fetched_at_max": "2026-12-24 19:49:45"
+    }
+  },
+  "static_form_and_rush_contracts": {
+    "rush_cta_form_vs_api_quote": {
+      "backend_required_fields": [
+        "customerEmail",
+        "customerName",
+        "deadline",
+        "material",
+        "productName",
+        "productSlug",
+        "quantity",
+        "size",
+        "totalPrice",
+        "unitPrice"
+      ],
+      "frontend_payload_keys": [
+        "name",
+        "email",
+        "phone",
+        "product",
+        "qty",
+        "time",
+        "note"
+      ],
+      "missing_required_keys_in_frontend": [
+        "customerEmail",
+        "customerName",
+        "deadline",
+        "material",
+        "productName",
+        "productSlug",
+        "quantity",
+        "size",
+        "totalPrice",
+        "unitPrice"
+      ],
+      "frontend_keys_unknown_to_schema": [
+        "name",
+        "email",
+        "phone",
+        "product",
+        "qty",
+        "time",
+        "note"
+      ],
+      "company_input_dropped_from_payload": true,
+      "backend_route_triggers_email_notification": false,
+      "static_schema_contract_status": "MISMATCH_GUARANTEED_400"
+    },
+    "rush_components_locale_audit": [
+      {
+        "file": "RushCapacity.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 0,
+        "uses_global_rush_whatsapp_hardcoded": false
+      },
+      {
+        "file": "RushCtaForm.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 4,
+        "uses_global_rush_whatsapp_hardcoded": true
+      },
+      {
+        "file": "RushFaq.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 0,
+        "uses_global_rush_whatsapp_hardcoded": false
+      },
+      {
+        "file": "RushFloating.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 3,
+        "uses_global_rush_whatsapp_hardcoded": true
+      },
+      {
+        "file": "RushHero.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 2,
+        "uses_global_rush_whatsapp_hardcoded": true
+      },
+      {
+        "file": "RushPriceTable.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 1,
+        "uses_global_rush_whatsapp_hardcoded": true
+      },
+      {
+        "file": "RushScenarios.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 4,
+        "hardcoded_data_locale_zh_hk_count": 0,
+        "uses_global_rush_whatsapp_hardcoded": false
+      },
+      {
+        "file": "RushTimeline.tsx",
+        "accepts_locale_prop": true,
+        "locale_refs_after_signature": 0,
+        "hardcoded_data_locale_zh_hk_count": 0,
+        "uses_global_rush_whatsapp_hardcoded": false
+      }
+    ],
+    "rush_components_ignoring_locale": [
+      "RushCapacity.tsx",
+      "RushCtaForm.tsx",
+      "RushFaq.tsx",
+      "RushFloating.tsx",
+      "RushHero.tsx",
+      "RushPriceTable.tsx",
+      "RushTimeline.tsx"
+    ],
+    "rush_hardcoded_whatsapp_prefill_text": "我想詢即日印刷",
+    "rush_hardcoded_whatsapp_prefill_missing_zi_consult": true,
+    "rush_page_bottom_related_links_hardcoded_zh_hk": true,
+    "note": "Static source audit only; no POST requests were sent to production APIs. Fix must preserve visible labels/title/meta/H1 unless separately approved."
+  },
+  "c109_truth_scan": [
+    {
+      "url": "https://zprintpro.com/en/comiket-c109/",
+      "days_until_2026_12_29_from_run_date": 5,
+      "date_tokens_sample": [
+        "Dec 29",
+        "December 29"
+      ],
+      "mentions_official_dec_29": true,
+      "production_leadtime_phrases_sample": [
+        "nswer\":{\"@type\":\"Answer\",\"text\":\"5-7 working days of production plus 2-4 days DHL: a",
+        "kyo Big Sight | from 10 copies | 5-7 working days | 24-hour pre-event rush Direct an",
+        "B5, colour cover with mono text, 5-7 working days standard production, 24-hour pre-e",
+        "ning day. Standard production is 5-7 working days, DHL delivery 2-4 days, and rush p",
+        "early (date confirmed at quote) 5-7 working days production DHL 2-4 days 9+ days St",
+        "andard Date confirmed at quote 5-7 working days production DHL 2-4 days 2 days Rus",
+        "ow long from artwork to arrival? 5-7 working days of production plus 2-4 days DHL: a"
+      ],
+      "delivery_or_cutoff_context_samples": [
+        "Question\",\"name\":\"Can rush production make a late deadline?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"24-hour rush w",
+        "and plan table below to work backwards from your deadline, and confirm event dates on the organiser official announce",
+        "ment. Deadline countdown Work backwards from the opening day. Standard pro",
+        "osters and cards. Can rush production make a late deadline? 24-hour rush works if the file is finished. A one-day flig",
+        "— we will work backwards from your copy count and deadline into a schedule that holds. Chat on WhatsApp 30-second AI q"
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/ja/comiket-c109/",
+      "days_until_2026_12_29_from_run_date": 5,
+      "date_tokens_sample": [],
+      "mentions_official_dec_29": true,
+      "production_leadtime_phrases_sample": [
+        "type\":\"Answer\",\"text\":\"2026 年 12 月 29-31 日、東京ビッグサイトです。日程・搬入時刻は主催者の公式発表を必ずご確認く",
+        "er\":{\"@type\":\"Answer\",\"text\":\"標準生産 5-7 営業日＋DHL 2-4 日で、入稿から最短 7 日・余裕を見て 12-14",
+        "誌・同人グッズ コミケ C109 同人誌印刷 2026 年 12 月 29-31 日・東京ビッグサイト｜10 冊から｜標準 5-7 営業日｜開幕前 24",
+        "時間特急 直答：コミケ C109（2026 年 12 月 29-31 日）向けの同人誌印刷は 10 冊から対応、A5/B5、表紙フルカラー＋本",
+        "文モノクロ、標準生産 5-7 営業日、開幕前 24 時間特急（データ完成前提）、DHL 2-4 日。入稿締",
+        "締切逆算カレンダー 開幕日から逆算するのがもっとも確実です。標準生産 5-7 営業日、国際配送（DHL）2-4 日、特急 24 時間。この 3 つの数字で",
+        "荷 会場到着 余裕 ゆとり 早めの入稿（日にちは見積りで確認） 生産 5-7 営業日 DHL 2-4 日 9 日以上 標準 入稿日に見積りで確認 生産 5",
+        "-7 営業日 DHL 2-4 日 2 日 特急 データ完成が前提 24 時間特急 航空便・通関状況によ",
+        "ご質問 コミケ C109 はいつ開催ですか？ 2026 年 12 月 29-31 日、東京ビッグサイトです。日程・搬入時刻は主催者の公式発表を必ずご確認く",
+        "式発表をご確認ください。 入稿から会場到着まで何日ですか？ 標準生産 5-7 営業日＋DHL 2-4 日で、入稿から最短 7 日・余裕を見て 12-14"
+      ],
+      "delivery_or_cutoff_context_samples": [
+        "入稿締切の逆算はページ下部のチェックリストとプラン表を参考に、主催者公式発表で日程を確認してください",
+        "締切逆算カレンダー 開幕日から逆算するのがもっとも確実です",
+        "部数と締切から逆算して現実的なスケジュールを組みます"
+      ]
+    },
+    {
+      "url": "https://zprintpro.com/zh-hk/comiket-c109/",
+      "days_until_2026_12_29_from_run_date": 5,
+      "date_tokens_sample": [],
+      "mentions_official_dec_29": true,
+      "production_leadtime_phrases_sample": [
+        "type\":\"Answer\",\"text\":\"2026 年 12 月 29-31 日，東京ビッグサイト。日期同搬入時間請以主辦方官方公告為準。\"}},{\"",
+        "er\":{\"@type\":\"Answer\",\"text\":\"標準生產 5-7 個工作天加 DHL 2-4 天，最快約 7 日，預留餘裕約 12-14 日。\"",
+        "グッズ Comiket C109 同人誌印刷 2026 年 12 月 29-31 日・東京ビッグサイト｜10 本起印｜標準 5-7 個工作天｜開幕前 24",
+        "小時特急 直答：Comiket C109（2026 年 12 月 29-31 日）同人誌印刷：10 本起印、A5／B5、封面彩色＋內頁單色、標準 5-",
+        "7 個工作天、開幕前 24 小時特急（以檔案完成為前提）、DHL 2-4 天。截稿倒排請參考下方檢查清單同方案表，活動日期以主辦方官方公告為準。",
+        "截稿逆算時間表 由開幕日倒推最穩陣。標準生產 5-7 個工作天、DHL 配送 2-4 天、特急 24 小時——三個數字可組成三個方案",
+        "方案 交稿 出貨 到場 餘裕 寬鬆 提早交稿（日期以報價確認） 生產 5-7 個工作天 DHL 2-4 天 9 日以上 標準 交稿日以報價確認 生產 5-7",
+        "個工作天 DHL 2-4 天 2 日 特急 以檔案完成為前提 24 小時特急 視航班／通關情況 1",
+        "見問題 Comiket C109 幾時舉行？ 2026 年 12 月 29-31 日，東京ビッグサイト。日期同搬入時間請以主辦方官方公告為準。 最少印幾本",
+        "期同搬入時間請以主辦方官方公告為準。 由交稿到收貨要幾日？ 標準生產 5-7 個工作天加 DHL 2-4 天，最快約 7 日，預留餘裕約 12-14 日。"
+      ],
+      "delivery_or_cutoff_context_samples": []
+    }
+  ]
+}

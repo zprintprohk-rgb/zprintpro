@@ -404,7 +404,7 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 
 ---
 
-## 十六、执行后补记（2026-12-24 2026-12-24 18:24）：K3.2 三车道自然轮全过、验收器跨运行时加固与 12-25／12-26 门禁拆雷
+## 十六、执行后补记（2026-12-24 18:24）：K3.2 三车道自然轮全过、验收器跨运行时加固与 12-25／12-26 门禁拆雷
 
 > **数据来源（§0.23）**：DSH `schedule.json` 投递记录与目标会话 `request/header` 日志；`.hermes/logs/lane-runs.jsonl` 真实终态行；`.hermes/logs/2026-12-24-ZP-k3-review.md`、`2026-12-24-ZP-cron-watchdog.md`、`2026-12-24-ZP-daily-content.md`；`scripts/verify-k32-natural-run.mjs` 实跑结果；`src/data/blog-data/en.json`／`src/data/products.ts` 只读源码核对；`ZP-TruthAudit/1.0` UA 线上实抓。校准时间：2026-12-24 18:24（Asia/Shanghai）。
 
@@ -446,3 +446,111 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 
 - 已通过：`verify-k32-natural-run.mjs --selftest` **10/10** 且三车道正式验收 exit 0；`single-blog-module-guard.js --selftest` **12/12**；`money-keyword-page-map.py --selftest` **14/14** 与隔离目录实跑 exit 0；`rule-translation-guard.js` 0 命中 SHA 一致；`check-brand-mentions.mjs --strict` A 类 0；队列深比较断言（仅目标卡变化、`READY=5`）通过。
 - 本轮（晚班）同样 **`src/` 改动为 0**，不单独 push、不消耗 Cloudflare Pages build；不夹带其他车道留下的未提交 CSV/manifest/日志变动。
+
+---
+
+## 十七、执行后补记（2026-12-24 19:53）：主链路询盘入口 42 页真值审计、rush 表单 100% 断链实锤与临期／归因门禁卡
+
+> **本轮性质**：D7 冻结期内的**只读主链路承接审计 + 门禁卡编排**。本轮 `src/` 改动 **0 字节**、未单独 push、未消耗 Cloudflare Pages build、未向生产任何接口发送测试 POST。所有结论均来自线上 SSR HTML 实抓、源码逐行核对、GSC page 维度导出 CSV 与主辦方官方頁一手 FetchURL。
+
+### 17.1 为什么本轮去审「询盘入口」而不是再改词页
+
+截至本轮，`zprintpro.com` 的 GSC 点击集中在少数页面（其中 `/zh-hk/services/rush-printing-delivery/` 以 33 点击 / 427 曝光 / 均位 0.0 居全站非首页第一，`/en/comiket-c109/` 以 10 点击 / 305 曝光 / 均位 0.0 居 en 非首页第一）。同时 D7 冻结令禁止现在改可见文案与 title/meta。因此最高边际价值的问题变成：**已经到来的点击，进入落地页后能不能把完整规格交到客服的 WhatsApp／邮箱？**
+
+为此新增只读审计器 `scripts/inquiry-entry-audit.py`（自检 **15/15 PASS**，支持 `--cache-dir` 本地缓存与 `--refresh` 刷新，含静态 zod 表单契约扫描器），样本为 GSC page 28d 三语点击 Top 非首页页 + G2 重点页共 **42 个 URL**（HTML 实抓时间 2026-12-24 19:48:10–19:49:45 本地，复算命中缓存 42/42）。产物落盘 `docs/assets/2026-12-24/inquiry-entry-audit-summary.json`、`inquiry-entry-audit-pages.json` 与 `inquiry-entry-audit-pages.csv`。
+
+### 17.2 实测正面事实与一处自我纠错
+
+**正面事实（可直接采信）**：
+- **可用性**：42/42 HTTP 200；18 个 PDP 在 `<main>` 内 **100% 有 WhatsApp 入口**。
+- **号码与收件人 0 错配**：全页 WA 链接与 `tel:` 号码 **100% 为 `+86 198 8085 1334`（wa.me `8619880851334`）**，0 个错号页面；解码出的邮箱 **100% 为官方邮箱**（0 个非白名单邮箱）。
+- **客户看不到代码变量**：`<main>` 内 WA 预填中 `${...}` / `{{...}}` / `undefined` / `NaN` / `{PRODUCT}` 类未渲染代码占位符 **0 命中**；不少 WA href 尾部虽带 `#src=...` 追踪 fragment，但 `text=` 均在 `#` 之前，**0 个预填被 fragment 截断**（`with_text_in_fragment=0`），此前担心的 `#` 截断预填不成立。
+- **PDP 预填结构整体扎实**：18 个 PDP 首条 WA 预填覆盖 7 个询盘结构维度（产品/SKU、数量、尺寸、材质、交货地、交期、稿件）的均值 **4.444**，单页最丰富预填均值 **4.722**；首条分布为 5 维 8 页、4 维 6 页、6 维 2 页、2 维 2 页。标准形态已含 `Quantity`／`Category`／`SKU`／`Delivery location: to be confirmed`／`Expected date: to be confirmed`／`Artwork status: to be confirmed` 填空标签，属于良好的预期管理结构。
+- **无 WA 的 Blog 页不是死胡同**：`<main>` 内 WA=0 的 3 篇 Blog（`doujin-circle-printing-guide`、`poster-printing-price-guide` 中繁与英各一）**全部有 `/quote/` 内部报价链接**；42 页中 35 页 `<main>` 内有报价或联系内链。
+
+**自我纠错（审计器 v1 初判被推翻，已在 v2 修正）**：v1 看到线上 HTML 原始 `mailto:` 为 0，曾怀疑「邮件无点击直达」。v2 解码核实：这是 **Cloudflare Email Obfuscation** 在 CDN 层把 `mailto:zprintpro@outlook.com` 改写成了 `/cdn-cgi/l/email-protection#<hex>` 并注入 `email-decode.min.js`（实测首页/联系页 `email-protection` 存在，按首字节 XOR key 解码逐字还原为 `zprintpro@outlook.com`）。因此**邮件点击入口在真实浏览器中可正常唤起邮件客户端**，42/42 页全页均有已核验官方邮箱入口（仅 `<main>` 内为 1/42，其余由页脚卡片与桌面端右侧悬浮橙色邮件药丸承载）。同时桌面端右下悬浮 CTA 由全局 `src/app/[locale]/layout.tsx` 挂载：zh-hk 直接跳 WA，en/ja 的橙色邮件按钮也是 mailto（在后台表单里填名/邮箱点提交则走 `window.location.href = mailto:...` 唤起本地邮件客户端，注释已自承需用户手动点 Send）。
+
+### 17.3 三个真实承接硬伤（按对询盘主链路的伤害排序）
+
+#### 硬伤 1（P0 功能断链）：rush 页内询价表单提交 100% 被后端 schema 拒绝，客户已填资料全丢
+
+- **页面权重**：三语 rush 服务页共用 `RushCtaForm.tsx`，其中 zh-hk rush 是全站非首页点击第一页（33 点击 / 28d）。
+- **静态契约实锤**（审计器 `evaluate_form_contract` 输出，未发任何生产 POST）：
+  - 前端 `RushCtaForm.tsx` `fetch("/api/quote", ...)` 发送的 JSON 键为 `name, email, phone, product, qty, time, note`（其中 `qty` 还是字符串）；
+  - 后端 `src/app/api/quote/route.ts` 的 `QuoteRequestSchema`（zod）10 个必填字段为 `customerEmail, customerName, deadline, material, productName, productSlug, quantity, size, totalPrice, unitPrice`（`quantity` 要求 `int`、另要 `size` 对象与单价总价等）；
+  - **两者键名交集为 0**，`z.object().safeParse()` 每次必失败返回 HTTP 400 `{error: 'Invalid request'}`，**根本走不到 Supabase 落库那一步**。
+- **三重连带损耗**：① 前端 `catch` 只 `alert("提交失敗，請直接 WhatsApp 我哋…")`，客户刚填的姓名/邮箱/电话/产品/数量/期望时间/备注**全部丢弃**，只能靠客户自己再去 WhatsApp 重打一遍；② 表单里的 `name="company"`（公司）输入框从未被放进提交体（`company_input_dropped_from_payload=true`）；③ 即便修好 zod 字段，`/api/quote` 路由本身也**不触发 Resend 邮件通知**（只写 Supabase `quotes` 表），而 K3 明确所有订单靠 WhatsApp 或邮件确认。
+- **对照已验证主通道**：主报价表单 `src/components/quote/QuoteForm.tsx`（挂载于 `/quote/` 与 `/contact/`）走的是「浏览器端 Supabase `quotes` insert → `/api/quote-notify/` Resend 邮件通知（默认发 `zprintpro@outlook.com` 与 `zprintprohk@gmail.com` 双邮箱）→ 成功态给 `generateQuoteSheetLink` 结构化 WA 按钮／异常 catch 自动打开预填 WA 报价单」。**唯一外部不可纯静态确认项**：CF Pages 生产环境变量 `RESEND_API_KEY` 是否已配置（代码注释记录 10-14 曾因 key 未配置返回 200 `skipped` 造成邮件静默断流，修复默认收件人仍需 key 本体生效）——已列入请 K3 后台核对项。
+- **已登记卡**：`TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR`（`SCHEDULED`、`approval_gate_satisfied=false`、`next_check=2026-12-25`，`write_scope` 只锁 **`RushCtaForm.tsx` 单文件**，复用 `QuoteForm.tsx` 的落库+邮件+WA 全字段兜底通道，**不改任何可见 label/按钮/H1/title/meta 一字**）。
+
+#### 硬伤 2（P0 全站性）：共享组件把「技术按钮标签」当产品名塞进客户 WhatsApp 首句与内部询盘库
+
+- **线上实抓范围**：42/42 页全页范围（含 Header/Footer/分类侧栏/首页 HotProducts）均至少出现 2 条伪产品标签预填 WA 链接（`<main>` 内为 4/42 页，位于 /zh-hk/category/red-packets/, /en/category/red-packets/, /ja/category/red-packets/, /ja/category/japan-doujin/）。三语首页 `/zh-hk/`、`/en/`、`/ja/` 实测每页含 **6 条** 标签污染 WA 链接（Header + Mobile Footer + Hot Products）。
+- **客户实际将发送的消息原文（线上 href 解码）**：
+  - zh：`你好，我想諮詢Site Header WhatsApp CTA的報價。` / `你好，我想諮詢Mobile Footer WhatsApp CTA的報價。` / `你好，我想諮詢Category Sidebar WhatsApp CTA的報價。`
+  - en：`Hi, I'd like to inquire about Site Header WhatsApp CTA services.`（及 `Mobile Footer WhatsApp CTA`、`Category Sidebar WhatsApp CTA` 版本）
+  - ja：`お世話になっております。…サイトよりMobile Footer WhatsApp CTAのお見積もりをお願いいたします。`（另两种标签同理）
+- **源码精确定位（5 个文件、7 处行号）**：`src/components/layout/Header.tsx:302`、`src/components/layout/Footer.tsx:417` 与 `:223`（223 仅在 footer 链接组含 wa.me 时触发，抽样页未触发但一并清理防回归）、`src/components/home/HotProducts.tsx:203`（首页挂载）、`src/components/category/CategorySidebar.tsx:225`、`src/components/WhatsAppFloat.tsx:44,48`（当前未在 `[locale]/layout.tsx` 挂载，清理防未来重挂污染）。
+- **双重危害**：① 客户问客服报价的对象是开发标签 `Site Header WhatsApp CTA`，第一眼损害专业信任并增加客服追问成本；② `getWhatsAppLinkProps`（`src/lib/whatsapp.ts:107`）按 `!!ctx.productName` 判定 `hasContext=true`，并写入 Supabase `whatsapp_inquiries` 与 GA/统一事件 `sku=` hash——导致内部归因把大量泛用点击误记成「有具体产品上下文」的询盘。
+- **修复后效果已核实**：`src/lib/whatsapp.ts` 默认分支（省略 `productName` 时）本身输出干净文案（zh `你好，我想諮詢印刷的報價。`、en `Hi, I'd like to inquire about printing services.`、ja 对应干净日文），只需删掉上述泛用按钮的伪 `productName`、保留 `source` 即可，客户可见页面文字与 `title/meta/H1` **0 改动**。
+- **已登记卡**：`TASK-WA-GENERIC-PREFILL-LABEL-LEAK`（`SCHEDULED`、`next_check=2026-12-25`）。
+
+#### 硬伤 3（P1 临期真值）：C109 距官方开幕仅剩 5 天，首屏仍主打「开幕前 24 小时特急」，且 WA 预填塞英文 slug
+
+- **官方一手事实（本轮 FetchURL 直接读官方页）**：コミケット官方 `C109Info.html` 明载 C109 開催日 **「２０２６年１２月２９日（火）～３１日（木）」**，サークル開場 **10:30–16:00**，会场東京 Big Sight（**東 4～6 ホール因大规模改修工事停用**，サークル实际用東 1～3・7・西 1～2・南 1～2）；同页「C110 の御案内」明载 C110 为 **2027-08-14（土）～08-15（日）**、C110 サークル申込期 **2027 年 2 月左右**。12-24 距 12-29 仅 **5 个日历日**（跨周末与圣诞）。
+- **页面自身口径矛盾风险**：三语 C109 页均正确写了 `2026 年 12 月 29-31 日`（这点是对的），但首屏标题/hero 仍主打 `開幕前 24 小時特急` / `開幕前24時間特急` / `24-hour pre-event rush`，而页面自身 FAQ 又写明标准生产 5–7 工作天 + DHL 2–4 天（最快约 7 日、建议 12–14 日）。en 页 FAQ 还有 `24-hour rush works if the file is finished. A one-day flight...` 这类读起来偏满的条件句。虽然并非无条件承诺，但临期买家极易高估「现在下单还能赶在 12-29 前进东京展馆」的概率。
+- **WA 预填英文 slug**：三语 C109 页 WA 预填均直接把 slug `doujinshi-printing` 当品名（如日文句 `サイトよりdoujinshi-printingのお見積もり…`），且 7 维结构覆盖为 0，没有问「是否必须会前到馆／可否接受展后交付」这一临期最关键分流问题。
+- **流量权重**：`/en/comiket-c109/` 为 en 非首页第一高点击页（10 点击 / 305 曝光 / pos 0.0）；`/ja/comiket-c109/` 4 点击；`/zh-hk/comiket-c109/` 4 点击。
+- **给 K3 的清晰二选一（已登记 `TASK-20261228-C109-PREEVENT-EXPECTATION-GATE`）**：
+  - **路径 A（推荐，季节真值豁免）**：不动既有 `<title>` 与 H1 主词，只在三语 C109 页首屏加一个纯条件化临期说明块（明确不足 5 天标准生产+国际运输无法保证会前到馆、急件须先 WA 报册数/目的地/最晚到馆时间做可行性确认、赶不上可评估展后补印/后续活动交付），同时把 C109 WA 预填改为人读品名并带上会前必要性问句；上线即记 D7 confounder 重算该页窗口。
+  - **路径 B（严守 D7 不改页）**：页面零改动，只出客服 SOP（凡 C109 询盘先人工确认能否赶上设営/开馆，未确认不报会前到馆），页面调整交给会后卡。
+  - 原 11-27 过期 `SCHEDULED` 卡 `FIX-20261126-C109-SEASONAL-DIRECT-ANSWER` 已合并关闭为 `CLOSED_SUPERSEDED`，防止车道执行一个月前的旧插入模板。
+- **会后常青承接**：`TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF`（`next_check=2027-01-04`，此前只读）——因官方明确 C110 申込在 **2027 年 2 月左右**，1 月中下旬就有 C110 印刷搜索需求；2027-01-04 先做只读盘点与 GSC 词页分析，再由 K3 拍板把既有 C109 URL（不删不改 slug 不乱 301）平稳过渡为「C109 资料 + C110 2027-08-14/15 常青准备入口」，保住 `/en/comiket-c109/` 等已积累的排名资产。
+
+### 17.4 rush 页本地化真相深挖：不只是 6 条 FAQ，而是 7 个组件整页忽略 `locale`
+
+在 k3-review 报告「en rush `<main>` 988 个 CJK 字、6 条中文 FAQ」的基础上，本轮静态逐组件核查把问题定位到了具体源码层：
+
+1. **8 个 Rush 子组件里 7 个接收了 `locale` prop 却在函数体里 0 次使用**（唯一真正按 `locale` 分支的只有 `RushScenarios.tsx`）：`RushHero`、`RushTimeline`、`RushCapacity`、`RushPriceTable`、`RushFaq`、`RushCtaForm`、`RushFloating`。其中 `RushHero.tsx` 的 `<h1>`、eyebrow、lead、trust 列表、按钮文字全部硬编码繁中粤语，导致 **`/en/services/rush-printing-delivery/` 与 `/ja/services/rush-printing-delivery/` 的线上 `<h1>` 都是中文粤语句「即日印刷・即日急件 — 今晚 6 點前落單，聽日中午 12 點前到」**（en `<title>` 与 ja `<title>` 反而是英/日文）。
+2. **架构边界已查清（好消息）**：`RushHero.tsx` 是独立组件，只被 `rush-printing-delivery/page.tsx` import；首页同名句来自另一个文件 `src/components/home/HeroBanner.tsx:31` 的轮播 slide。**后续若 K3 单独批准修 en/ja 的 `RushHero`，不会波及首页 Hero 或首页 H1。**
+3. **WA 预填病句与埋点语种污染**：`rush-data.ts:3` 的 `RUSH.whatsapp` 是硬编码 `https://wa.me/8619880851334?text=...`，解码为 **`我想詢即日印刷`**（漏「諮」字病句、0 维度、en/ja 页也发中文，且用裸 `<Link href>` 绕过了 `getWhatsAppLinkProps` 统一询盘落库埋点）；`RushHero/RushCtaForm/RushFloating/RushPriceTable` 中共有 **10 处硬编码 `data-locale="zh-hk"`**，使 en/ja 页按钮和表单提交事件的语种全部被记成 `zh-hk`。
+4. **底部相关链接块硬编码 `/zh-hk/`**：`rush page.tsx` L189–201 的「最後更新：2026 年 11 月 21 日 · …相關服務」整段在三语页都渲染繁中，5 条链接全指向 `/zh-hk/` 分类（en/ja 买家点相关链接被送回中文站，也是 en `<main>` 988 CJK 的组成部分）。
+5. **门禁区隔（已同步进既有卡，未改其 status/next_check）**：
+   - `TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N`（12-30 双 D7 门后）保持**只修 FAQ 同源**（`getRushFaqs(locale)` 同时喂 `RushFaq` 与 FAQPage JSON-LD，消除 en/ja schema 中文与可见不一致），不混入其他变量。
+   - `TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N`（FAQ 上线满 7 天后）已把上述 6 个非 FAQ 组件、`data-locale`、病句 WA、底部 `/zh-hk/` 链接块写入 `pre_execution_notes`；同时明确：**en/ja H1 本地化属于 H1 文案变更，不在该正文卡默许范围内，须 K3 另发独立单批批准；zh-hk H1 始终冻结**。另注意 `RushFaq` 手风琴展开 `maxHeight` 固定 240px（`RushFaq.tsx` `maxHeight: open === i ? 240 : 0` 配 CSS `overflow:hidden`），FAQ 本地化后若答案较长需检查小屏是否截断（记为执行时视觉检查点，未实测浏览器 DOM 高度前不下「已截断」结论）。
+
+### 17.5 其他只记录、现在不改的观察
+
+- **PDP 短预填与完整预填并存**：`en/ja product/doujinshi-printing/` 页首条 WA 链接是 `pdp-quote-only` 快速入口，预填只有 `Product/Quantity/SKU`（2 维），而页内另一条主报价计算器 WA 预填有 5 维（含 Category/Delivery location/Expected date/Artwork status）。不是 bug，但快速入口少带 3 个字段意味着客服要多问一轮目的地/交期/稿件；列作 D7 后转化效率候选优化点，本轮不动。
+- **HOLD 页 `removable-stickers` H1**：zh-hk 该页 H1 为长宣传句，主词「可移貼紙」靠后；属当前 T1/HOLD 保护资产，冻结不动，仅登记。
+- **red-packets 三语 H1 含「11月前就位」**：12-24 已属过季话术；但 ja red-packets GSC 页行 CTR 达 -1.00%（{rp_ja[0]} 点击 / -1 曝光），非紧急，留待 D7 后或 K3 季节真值批准时单变量处理。
+
+### 17.6 竞品 RFQ 决策结构补充对标（只借结构，不抄承诺）
+
+本轮公开对标检索包装 RFQ 页面，得到三点可直接用于 D7 后 G2 `food-boxes`／询价预填增强的结构启发（均在 `write_scope` 之外，本轮不改页）：
+
+| 对标公开样本 | 看到的报价信息结构 | 我方可借用的结构（用我方真值） | 明确不抄的部分 |
+|---|---|---|---|
+| Hengming Packaging（hengmingpackaging.com） | 询价表单字段极贴合 WhatsApp/邮件线下报价：Box Type、Material、Paper Weight/Thickness、L×W×H+Unit、Printing Colors、Quantity、Destination Country、Finishing，外加 `Need sample` / `Need insert` / `Artwork ready` / `Need design support` 勾选项，并提示「提交后通过 WhatsApp 或 email 发设计稿」 | 我方 G2 包装/纸箱类报价资料清单可按「盒型→尺寸含单位→材质/克重→印刷色数→数量→目的地→工艺→是否需要打样/内衬/设计协助→稿件状态」组织成可勾选的 WhatsApp 预填字段 | 对方交期承诺、客户数与价格锚点一律不搬 |
+| Custom Packaging Lane（custompackaginglane.com/short-run-packaging/） | 明确区分「批量规划参考单价」与「小批量 100 件实际单价」，分开解释 MOQ 与单价关系 | 我们报价构成说明应把「大量档单价锚点」与「小批量起印实际报价（含开机/刀模分摊）」拆开写清，避免搜索用户拿 HK$0.xx 锚点质疑小单报价 | 不抄 `$0.xx` 数字与交期天数 |
+| Muge / ZHY Packing（公开 RFQ 清单页） | 要求 product size、weight、box style、quantity range、material、finish、insert、target market、artwork status，并建议报价拆分 material/tooling/printing/packing 细项 | 客服报价单模板可在 WhatsApp 报价中把「印刷/纸张、刀模或版费（如有）、后工、包装运输」拆项列出，提升 B2B 专业感与 GEO 可引用性 | 不抄「Trusted by N+」类未核实数字 |
+
+### 17.7 队列与契约同步结果、给 K3 的三项一句话拍板
+
+- **队列对账**：`.hermes/logs/strategy-task-queue.json` 现为 **94 卡**（原 90 卡 + 新增 4 张）；`READY` 状态数仍 **5**，且这 5 张的 `approval_gate_satisfied` **全部为 false**（车道的 daily 内联 C 依然消费不到任何卡，不会撞破 D7）。品牌门童 `brand-guard.js` 扫描该 JSON **0 命中**。深比较断言确认除本节点名卡（4 新卡 + 1 张过期 C109 合并关闭 + 2 张既有 rush i18n 卡仅追加 evidence/pre_execution_notes）外，其余卡逐字节不变。
+- **共享契约**：`.hermes/cron-prompts/lane-results-bus-contract.md` 已新增「主链路询盘入口真值审计后的队列同步与车道禁改护栏」，明令车道在冻结期不得顺手改全局 WA 组件 `productName`、`RushCtaForm.tsx` 或 C109 临期页面，也不得向生产表单 API 自发测试 POST。
+- **另提请 K3 留意的存量陈旧卡（本轮未改其状态）**：`P0-20261208-RUSH-TRUTH` 仍为 `WAITING_K3`（`next_check=2026-12-15` 已过期），建议 K3 下次复盘时一并确认关闭或改写，避免旧口径误导。
+
+**请 K3 一句话拍板的 3 件事（回复对应编号或名称即可）**：
+1. **「批准 WA 预填标签清理」**（推荐立即豁免）：仅改 5 个共享组件 7 处泛用 WA 调用的伪 `productName`（保留 `source`），客户可见文字与 title/meta/H1 零变化，立即消除全站「Site Header WhatsApp CTA」询盘首句污染与 `hasContext` 归因污染。host 在车道空窗单批执行，攒批 push 不单独触发构建。
+2. **「批准 rush 表单断链修复」**（推荐立即豁免）：仅改 `RushCtaForm.tsx` 单文件提交逻辑（对齐 `QuoteForm` 的 Supabase + 邮件通知 + 带全资料 WA 兜底），零可见文案变化。另请 K3 顺手在 CF Pages 后台确认 `RESEND_API_KEY` 与 `RESEND_NOTIFY_TO` 已配置（主 `/quote/`、`/contact/` 表单邮件通知依赖此 key）。
+3. **C109 临期二选一**：回 **「C109 路径 A」**（豁免 D7 加三语临期可行性说明块 + 人读品名 WA 预填，记 confounder）或 **「C109 路径 B」**（页面不动，只出客服 SOP，页面交给 2027-01-04 会后常青卡）。
+（若三项都暂不豁免，全部已排为 `SCHEDULED` 门禁卡，队列与车道会严格在 D7 后按顺序门执行，不会自行偷跑。）
+
+### 17.8 本轮验证与交付索引
+
+- 审计器自检：`python scripts/inquiry-entry-audit.py --selftest` → **15/15 PASS**；缓存复算 `--run`（42/42 命中本地 HTML 缓存、0 重抓）exit 0，结果与首轮 live `--refresh` 一致。
+- 队列一致性：Python 脚本逐卡深比较断言（非目标卡 0 变化、两张 rush i18n 卡仅 `evidence`/`pre_execution_notes` 追加）通过；`READY` 计数断言 = 5；`node` 调 `scripts/guards/brand-guard.js` 扫队列 JSON 命中 **0**。
+- `src/` 改动 **0**、staged 仅本轮目标非 src 文件、不单独 push。
+
+**数据来源**：GSC page 28d 导出 `docs/assets/2026-12-24/gsc-page-28d.csv`（上游 CSV 首列表头为「热门查询」但值是页面 URL）；42 个 URL 线上 SSR HTML 只读 GET（2026-12-24 19:48:10–19:49:45 Asia/Shanghai，`ZP-TruthAudit/1.0` UA，0 表单 POST）；源码文件 `src/lib/whatsapp.ts`、`src/components/quote/QuoteForm.tsx`、`src/components/services/Rush*.tsx`、`src/components/services/rush-data.ts`、`src/app/api/quote/route.ts`、`src/app/api/quote-notify/route.ts`、`src/app/[locale]/services/rush-printing-delivery/page.tsx`、7 处 WA 调用组件；コミケット官方页 FetchURL（`https://www.comiket.co.jp/info-a/C109/C109Info.html`，Last updated Dec. 4, 2026）；竞品公开站点检索样本（hengmingpackaging.com、custompackaginglane.com、Muge/ZHY 公开 RFQ 页，仅作结构参考）。CTA 点击数不等于询盘或订单；合格询盘、订单与线下收款仍在站外人工链路，无台账处保持 `UNKNOWN`。
