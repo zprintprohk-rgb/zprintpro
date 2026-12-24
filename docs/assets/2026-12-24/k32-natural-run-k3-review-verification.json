@@ -4,7 +4,7 @@
   "day": "2026-12-24",
   "expected_start_local": "2026-12-24 12:05",
   "grace_end_local": "2026-12-24 12:50",
-  "evaluated_at": "2026-12-24T04:18:52.415Z",
+  "evaluated_at": "2026-12-24T10:24:06.302Z",
   "all_five_evidence_pass": true,
   "evidence": {
     "model_header": {
@@ -47,6 +47,7 @@
     },
     "lock_release": {
       "ok": true,
+      "lock_note": "no_lock_present",
       "lock": null
     },
     "turn_ends": [

@@ -1,0 +1,62 @@
+{
+  "status": "VERIFIED_PASS",
+  "lane": "ZP-cron-watchdog",
+  "day": "2026-12-24",
+  "expected_start_local": "2026-12-24 18:07",
+  "grace_end_local": "2026-12-24 18:52",
+  "evaluated_at": "2026-12-24T10:24:11.781Z",
+  "all_five_evidence_pass": true,
+  "evidence": {
+    "model_header": {
+      "ok": true,
+      "expected": {
+        "provider": "kimi-coding",
+        "model": "k3d2-flash",
+        "reasoningEffort": "low"
+      },
+      "observed": {
+        "time": 1798106820477,
+        "provider": "kimi-coding",
+        "model": "k3d2-flash",
+        "reasoningEffort": "low"
+      },
+      "headers_after_delivery": 1,
+      "session_log_error": null
+    },
+    "bus_run": {
+      "ok": true,
+      "run_id": "ZP-cron-watchdog-20261224T180926-32272",
+      "verdict": "PARTIAL",
+      "ended_at": "2026-12-24 18:09:26",
+      "blocked_reason": null
+    },
+    "daily_report": {
+      "ok": true,
+      "file": ".hermes/logs/2026-12-24-ZP-cron-watchdog.md",
+      "fields_complete": true,
+      "verdict": "PARTIAL",
+      "auto_filled": false,
+      "mtime": 1798106978009.732
+    },
+    "schedule_delivery": {
+      "ok": true,
+      "scheduled_at": "2026-12-24T10:07:00.000Z",
+      "delivered_at": "2026-12-24T10:07:00.245Z",
+      "target_session": "session-0ba24d6c-0548-42e4-93d1-ad34e5132e12",
+      "last_delivery_now": "2026-12-24T10:07:00.245Z"
+    },
+    "lock_release": {
+      "ok": true,
+      "lock_note": "no_lock_present",
+      "lock": null
+    },
+    "turn_ends": [
+      {
+        "time": 1798106984408,
+        "kind": "completed",
+        "status": null,
+        "code": null
+      }
+    ]
+  }
+}

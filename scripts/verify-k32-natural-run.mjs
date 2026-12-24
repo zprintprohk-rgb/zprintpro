@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dshLaneIndex } from './dsh-delivery-index.mjs';
 
@@ -69,9 +70,88 @@ function splitZstdFrames(buf) {
   return frames;
 }
 
+// 2026-12-24 evening fix: DSH lane shells can resolve `node` to an older binary without
+// zlib.zstdDecompressSync (daily 12-24 report explicitly hit exit 2 ERROR on this).
+// Fallback decompresses all frames in ONE external zstd-capable Node child process via binary length framing.
+const ZSTD_CHILD_SCRIPT = [
+  'const fs=require("node:fs"),z=require("node:zlib");',
+  'const b=fs.readFileSync(0);let p=0;const out=[];',
+  'while(p+4<=b.length){const n=b.readUInt32LE(p);p+=4;const d=z.zstdDecompressSync(b.subarray(p,p+n));p+=n;const h=Buffer.alloc(4);h.writeUInt32LE(d.length,0);out.push(h,d);}',
+  'process.stdout.write(Buffer.concat(out));',
+].join('');
+
+function packFrames(frames) {
+  const parts = [];
+  for (const f of frames) {
+    const h = Buffer.alloc(4);
+    h.writeUInt32LE(f.length, 0);
+    parts.push(h, Buffer.from(f));
+  }
+  return Buffer.concat(parts);
+}
+
+function unpackFrames(buf) {
+  const out = [];
+  let p = 0;
+  while (p + 4 <= buf.length) {
+    const n = buf.readUInt32LE(p);
+    p += 4;
+    if (p + n > buf.length) throw new Error('truncated external zstd output frame');
+    out.push(buf.subarray(p, p + n));
+    p += n;
+  }
+  return out;
+}
+
+function nodeBinCandidates() {
+  const list = [];
+  if (process.env.ZP_K32_VERIFY_NODE) list.push(process.env.ZP_K32_VERIFY_NODE);
+  list.push(process.execPath);
+  if (process.env.KIMI_DESKTOP_RUNTIME_NODE) list.push(process.env.KIMI_DESKTOP_RUNTIME_NODE);
+  list.push('C:\\Users\\Administrator\\AppData\\Local\\Programs\\Kimi\\Kimi.exe');
+  list.push('C:\\Program Files\\nodejs\\node.exe');
+  for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
+    if (dir) list.push(path.join(dir, 'node.exe'));
+  }
+  return [...new Set(list.filter(Boolean))].filter((p) => fs.existsSync(p));
+}
+
+let cachedZstdNode = null;
+function findZstdCapableNode() {
+  if (cachedZstdNode && fs.existsSync(cachedZstdNode)) return cachedZstdNode;
+  const probe = 'process.stdout.write(typeof require("node:zlib").zstdDecompressSync==="function"?"yes":"no")';
+  for (const cand of nodeBinCandidates()) {
+    const r = spawnSync(cand, ['-e', probe], {
+      encoding: 'utf8', timeout: 8000,
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+    });
+    if (r.status === 0 && String(r.stdout).trim() === 'yes') {
+      cachedZstdNode = cand;
+      return cand;
+    }
+  }
+  return null;
+}
+
+export function decompressZstdFrames(frames, opts = {}) {
+  if (!opts.forceExternal && typeof zlib.zstdDecompressSync === 'function') {
+    return frames.map((f) => zlib.zstdDecompressSync(f));
+  }
+  const nodeBin = opts.nodeBin || findZstdCapableNode();
+  if (!nodeBin) throw new Error('NO_ZSTD_CAPABLE_NODE_FOUND (set ZP_K32_VERIFY_NODE to a Node >=22.15 binary)');
+  const r = spawnSync(nodeBin, ['-e', ZSTD_CHILD_SCRIPT], {
+    input: packFrames(frames), maxBuffer: 512 * 1024 * 1024, timeout: 60000,
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+  });
+  if (r.status !== 0) throw new Error(`EXTERNAL_ZSTD_FAILED status=${r.status} stderr=${String(r.stderr || '').slice(0, 200)}`);
+  const out = unpackFrames(r.stdout);
+  if (out.length !== frames.length) throw new Error(`EXTERNAL_ZSTD_FRAME_COUNT_MISMATCH got=${out.length} want=${frames.length}`);
+  return out;
+}
+
 function decodeSessionLines(file) {
   const buf = fs.readFileSync(file);
-  const text = Buffer.concat(splitZstdFrames(buf).map((f) => zlib.zstdDecompressSync(f))).toString('utf8');
+  const text = Buffer.concat(decompressZstdFrames(splitZstdFrames(buf))).toString('utf8');
   return text.split(/\r?\n/).filter(Boolean).map((line) => {
     try { return JSON.parse(line); } catch { return null; }
   }).filter(Boolean);
@@ -93,8 +173,13 @@ function readJsonSafe(file, fallback = null) {
 
 function expectedStartFor(lane, day, repo, dshLane) {
   const cfg = readJsonSafe(path.join(repo, '.hermes', 'cron-lanes.json'), {});
-  const found = (cfg.lanes || []).find((x) => x.task === lane);
-  if (found?.start) return found.start;
+  // 2026-12-24 fix: cron-lanes.json keeps watchdog under top-level `watchdog` object, not inside `lanes[]`.
+  const fromLanes = (cfg.lanes || []).find((x) => x && x.task === lane)?.start;
+  const fromWatchdog = cfg.watchdog && cfg.watchdog.task === lane ? cfg.watchdog.start : null;
+  const fromGeneric = Object.values(cfg).find((v) => v && typeof v === 'object' && !Array.isArray(v) && v.task === lane)?.start;
+  const start = fromLanes || fromWatchdog || fromGeneric;
+  if (start) return String(start);
+  if (dshLane?.start && /^\d{2}:\d{2}$/.test(String(dshLane.start))) return String(dshLane.start);
   const local = String(dshLane?.next_scheduled_at_local || '');
   return local.match(/\d{2}:\d{2}/)?.[0] || null;
 }
@@ -200,19 +285,33 @@ export function verifyNaturalRun(options) {
   const scheduleOk = Boolean(delivery && delivery.deliveredAt && delivery.targetSessionId);
   const lockFile = path.join(repo, '.hermes', 'locks', 'lane.lock');
   const lock = fs.existsSync(lockFile) ? readJsonSafe(lockFile, { unreadable: true }) : null;
-  const lockReleased = !lock;
+  // 2026-12-24 fix: lane.lock is a single shared mutex across lanes. A later lane (e.g. 18:17 daily)
+  // legitimately holding its own lock after the 18:07 watchdog finished is NOT an unreleased watchdog lock.
+  // Unreleased means the lock is still held by THIS lane (or holder is unknown/unreadable).
+  let lockReleased = true;
+  let lockNote = 'no_lock_present';
+  if (lock) {
+    if (lock.lane && lock.lane !== lane) {
+      lockReleased = true;
+      lockNote = `lock_now_held_by_other_lane:${lock.lane}`;
+    } else {
+      lockReleased = false;
+      lockNote = lock.lane === lane ? 'lock_still_held_by_this_lane' : 'lock_holder_unknown_or_unreadable';
+    }
+  }
   const evidence = {
     model_header: { ok: modelOk, expected: EXPECTED_MODEL, observed: latestHeader, headers_after_delivery: session.headers.length, session_log_error: session.error },
     bus_run: { ok: busOk, run_id: run?.run_id || null, verdict: run?.verdict || null, ended_at: run?.ended_at || null, blocked_reason: run?.blocked_reason || null },
     daily_report: { ok: reportOk, ...(report || { file: null }) },
     schedule_delivery: { ok: scheduleOk, scheduled_at: delivery?.scheduledAt || null, delivered_at: delivery?.deliveredAt || null, target_session: delivery?.targetSessionId || null, last_delivery_now: index.last_delivered_at_utc },
-    lock_release: { ok: lockReleased, lock: lock },
+    lock_release: { ok: lockReleased, lock_note: lockNote, lock: lock },
     turn_ends: session.turn_ends,
   };
   const checksOk = modelOk && busOk && reportOk && scheduleOk && lockReleased;
   let status = 'FAILED';
   if (checksOk) status = 'VERIFIED_PASS';
   else if (now.getTime() < expected.getTime()) status = 'PENDING_NOT_DUE';
+  else if (now.getTime() < graceEnd.getTime() && !lockReleased) status = 'RUNNING_OR_AWAITING_REPORT';
   else if (now.getTime() < graceEnd.getTime() && !((modelOk && session.headers.length) || run)) status = 'PENDING_GRACE_OR_RUNNING';
   else if (session.turn_ends.length === 0 && now.getTime() < graceEnd.getTime() && !run) status = 'RUNNING_OR_AWAITING_REPORT';
   return { status, lane, day, expected_start_local: `${day} ${expectedStart}`, grace_end_local: `${localDay(graceEnd)} ${String(graceEnd.getHours()).padStart(2, '0')}:${String(graceEnd.getMinutes()).padStart(2, '0')}`, evaluated_at: now.toISOString(), all_five_evidence_pass: checksOk, evidence };
@@ -273,6 +372,57 @@ function selftest() {
   fs.writeFileSync(path.join(repo, '.hermes', 'locks', 'lane.lock'), JSON.stringify({ lane, pid: 1 }));
   const locked = verifyNaturalRun({ ...baseOpts, now: new Date(expected.getTime() + 60 * 60000) });
   checks.push(['unreleased_lock_rejected', locked.status === 'FAILED' && !locked.evidence.lock_release.ok]);
+
+  // 2026-12-24 regression tests for real 18:07 watchdog / 18:17 daily concurrency shape:
+  // (a) self lock still held within grace window must be RUNNING (exit 3 class), never FAILED.
+  fs.rmSync(path.join(repo, '.hermes', 'logs', 'lane-runs.jsonl'));
+  fs.writeFileSync(path.join(repo, '.hermes', 'locks', 'lane.lock'), JSON.stringify({ lane, pid: 999, acquired_at: `${day} 12:05:06` }));
+  const runningSelfLock = verifyNaturalRun({ ...baseOpts, now: new Date(expected.getTime() + 10 * 60000) });
+  checks.push(['self_lock_within_grace_is_running_not_failed', runningSelfLock.status === 'RUNNING_OR_AWAITING_REPORT' && !runningSelfLock.evidence.lock_release.ok]);
+
+  // (b) watchdog stored in top-level cfg.watchdog + later lane's lock present => watchdog VERIFIED_PASS.
+  const wdLane = 'ZP-cron-watchdog';
+  const wdExpected = localScheduleDate(day, '18:07');
+  const wdSession = 'session-selftest-watchdog';
+  const wdDelivery = { scheduledAt: wdExpected.toISOString(), deliveredAt: new Date(wdExpected.getTime() + 2000).toISOString(), targetSessionId: wdSession };
+  fs.writeFileSync(path.join(repo, '.hermes', 'cron-lanes.json'), JSON.stringify({ lanes: [{ task: lane, start: '12:05' }], watchdog: { task: wdLane, start: '18:07' } }));
+  fs.writeFileSync(schedFile, JSON.stringify({ tables: { tasks: {
+    k3: { record: { id: 'k3', title: lane, prompt: `對應車道：\`${lane}\``, rrule: 'FREQ=DAILY' }, status: 'active', lastDelivery: delivery, deliveryHistory: { records: [delivery] } },
+    wd: { record: { id: 'wd', title: wdLane, prompt: `對應車道：\`${wdLane}\``, rrule: 'FREQ=DAILY' }, status: 'active', lastDelivery: wdDelivery, deliveryHistory: { records: [wdDelivery] } },
+  } } }));
+  const wdLogDir = path.join(root, 'sessions', 'ws', wdSession);
+  fs.mkdirSync(wdLogDir, { recursive: true });
+  const wdBase = wdExpected.getTime() + 60000;
+  const wdGoodText = [ev('request/header', wdBase, { header: { config: EXPECTED_MODEL } }), ev('turn/end', wdBase + 120000, { reason: { kind: 'completed' } })].join('\n') + '\n';
+  fs.writeFileSync(path.join(wdLogDir, 'session.v4.jsonl.zstd'), makeZstd([wdGoodText]));
+  const wdRun = { run_id: 'wd-r1', lane: wdLane, fired_at: `${day} 18:07:05`, ended_at: `${day} 18:09:26`, verdict: 'PARTIAL', report_auto_generated: false, test_record: false };
+  fs.writeFileSync(path.join(repo, '.hermes', 'logs', 'lane-runs.jsonl'), JSON.stringify(wdRun) + '\n');
+  fs.writeFileSync(path.join(repo, '.hermes', 'logs', `${day}-${wdLane}.md`), 'VERDICT: PARTIAL\nCONSUMED: x\nDELIVERED: x\nNEXT: x\n');
+  fs.writeFileSync(path.join(repo, '.hermes', 'locks', 'lane.lock'), JSON.stringify({ lane: 'ZP-daily-content', pid: 3192, acquired_at: `${day} 18:17:10`, acquired_ts: Math.floor(localScheduleDate(day, '18:17').getTime() / 1000) }));
+  const wdVerified = verifyNaturalRun({ ...baseOpts, lane: wdLane, now: new Date(expected.getTime() + 4 * 3600000) });
+  checks.push(['watchdog_toplevel_start_with_next_lane_lock_passes', wdVerified.expected_start_local.endsWith('18:07') && wdVerified.status === 'VERIFIED_PASS' && wdVerified.evidence.lock_release.lock_note.startsWith('lock_now_held_by_other_lane')]);
+  const wdStaleLock = verifyNaturalRun({ ...baseOpts, lane: wdLane, now: new Date(wdExpected.getTime() + 20 * 60000) });
+  fs.writeFileSync(path.join(repo, '.hermes', 'locks', 'lane.lock'), JSON.stringify({ lane: wdLane, pid: 111 }));
+  const wdStillOwnLock = verifyNaturalRun({ ...baseOpts, lane: wdLane, now: new Date(wdExpected.getTime() + 60 * 60000) });
+  checks.push(['watchdog_own_lock_after_grace_fails_lock_release', !wdStillOwnLock.evidence.lock_release.ok && wdStillOwnLock.status === 'FAILED']);
+  void wdStaleLock;
+
+  // (c) unknown-holder lock on completed lane is not treated as released.
+  fs.writeFileSync(path.join(repo, '.hermes', 'locks', 'lane.lock'), JSON.stringify({ pid: 555 }));
+  const unknownLock = verifyNaturalRun({ ...baseOpts, lane: wdLane, now: new Date(wdExpected.getTime() + 60 * 60000) });
+  checks.push(['unknown_holder_lock_not_assumed_released', !unknownLock.evidence.lock_release.ok]);
+
+  // 10th check: external zstd-capable Node fallback actually decompresses multi-frame data (lane old-Node scenario).
+  try {
+    const sampleText = 'line-one-🚀-中文\n' + 'x'.repeat(50000) + '\nline-three\n';
+    const f1 = zlib.zstdCompressSync(Buffer.from(sampleText.slice(0, 20), 'utf8'));
+    const f2 = zlib.zstdCompressSync(Buffer.from(sampleText.slice(20), 'utf8'));
+    const decoded = Buffer.concat(decompressZstdFrames([f1, f2], { forceExternal: true })).toString('utf8');
+    checks.push(['external_node_zstd_fallback_decodes_frames', decoded === sampleText.slice(0, 20) + sampleText.slice(20)]);
+  } catch (e) {
+    checks.push(['external_node_zstd_fallback_decodes_frames', false]);
+  }
+
   const failed = checks.filter(([, ok]) => !ok);
   fs.rmSync(root, { recursive: true, force: true });
   for (const [name, ok] of checks) console.log(`[selftest] ${ok ? 'PASS' : 'FAIL'} ${name}`);

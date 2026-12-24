@@ -400,3 +400,49 @@ ja 资源顺序：保护 eco-paper-bags 两个真实首页词；即日 flyer 与
 - 已通过验证：新引擎 `--selftest` **20/20**、Python 3.12 `py_compile`、真实 GSC API 全量运行 exit 4 与 `--allow-partial` exit 0（decision 不变向）、`same-query-same-page-cohort.py --selftest` **8/8**、`build-priority-action-queue.py --selftest` PASS、`verify-k32-natural-run.mjs --selftest` **5/5**、`rule-translation-guard.js` 0 命中 SHA 一致、`check-brand-mentions.mjs --strict` A 类 0、队列深比较断言通过。
 - 本轮 **`src/` 改动仍为 0**，不单独 push、不触发 Cloudflare Pages build；本地精确 pathspec commit 归档。
 - 今日剩余观察窗不变：**18:07 `ZP-cron-watchdog`、18:17 `ZP-daily-content`** 首个 K3.2 Flash 自然轮，到点后运行 `node scripts/verify-k32-natural-run.mjs --date=2026-12-24 --lane=<车道>`；daily 的非 src T1（队列 `actual_data_end`）应幂等写 `ALREADY_DONE`。
+
+
+---
+
+## 十六、执行后补记（2026-12-24 2026-12-24 18:24）：K3.2 三车道自然轮全过、验收器跨运行时加固与 12-25／12-26 门禁拆雷
+
+> **数据来源（§0.23）**：DSH `schedule.json` 投递记录与目标会话 `request/header` 日志；`.hermes/logs/lane-runs.jsonl` 真实终态行；`.hermes/logs/2026-12-24-ZP-k3-review.md`、`2026-12-24-ZP-cron-watchdog.md`、`2026-12-24-ZP-daily-content.md`；`scripts/verify-k32-natural-run.mjs` 实跑结果；`src/data/blog-data/en.json`／`src/data/products.ts` 只读源码核对；`ZP-TruthAudit/1.0` UA 线上实抓。校准时间：2026-12-24 18:24（Asia/Shanghai）。
+
+### 16.1 今日 K3.2 Flash 已触发的三条自然车道全部 `VERIFIED_PASS`（exit 0）
+
+| 车道 | 投递 / 实际窗口 | 模型头（投递后 request/header） | 总线终态（非 AUTO-FILL） | 报告与锁 | 裁决 |
+|---|---|---|---|---|---|
+| `ZP-k3-review` | 计划 12:05，投递 `04:05:01.971Z` | `kimi-coding` / `k3d2-flash` / `low` | `ZP-k3-review-20261224T121601-24796`，12:05:06→12:16:01，`PARTIAL` | 报告四字段齐、非 AUTO-FILL；锁已释放 | **VERIFIED_PASS**（产物 `k32-natural-run-k3-review-verification.json`） |
+| `ZP-cron-watchdog` | 计划 18:07，投递 `10:07:00.245Z`（+0.245s） | `kimi-coding` / `k3d2-flash` / `low` | `ZP-cron-watchdog-20261224T180926-32272`，18:07:05→18:09:26，`PARTIAL` | 报告四字段齐；**比 daily 早逾 7 分钟释锁**，未发生锁竞争 | **VERIFIED_PASS**（产物 `k32-natural-run-watchdog-verification.json`） |
+| `ZP-daily-content` | 计划 18:17，投递 `10:17:00.195Z`（+0.195s） | `kimi-coding` / `k3d2-flash` / `low` | `ZP-daily-content-20261224T181922-11404`，18:17:11→18:19:22，`NO_OP`（state=completed，`key_consumed=true`） | 报告四字段齐；`lane.lock` 正常释放 | **VERIFIED_PASS**（产物 `k32-natural-run-daily-verification.json`） |
+
+- **daily `NO_OP` 是高质量合法闭环，不是未干活**：当前队列 `READY` 共 5 张，但 `approval_gate_satisfied=true` 且 `owner_lane=ZP-daily-content` 的卡为 **0 张**（4 张涉 12-30 D7 冻结，1 张资产卡已线上 `ALREADY_VERIFIED_LIVE`）；k3 派来的非 src T1（`actual_data_end` 口径）已由 host 在 12:2x 修好，daily 只读复核 `priority-action-queue.actual_data_end=2026-12-22` 正确后按幂等语义跳过，其余 T2/T3 与 12-26 卡均守 `SCHEDULED` 门控。它只追加了本车道 ledger 记录与只读证据 JSON，未 commit、未 push、零 `src/` 改动。
+- 三份验收 JSON 均已由最新版验收器复跑刷新并确认退出码 0。下一观察窗为 **12-25 18:07 watchdog / 18:17 daily / 19:23 weekly**。
+
+### 16.2 验收器自身三处缺陷修复（含车道旧版 Node 的 zstd 解压回退）
+
+1. **watchdog 误报 `NOT_DUE_TODAY`**：`verify-k32-natural-run.mjs` 原先只查 `.hermes/cron-lanes.json` 的 `lanes[]`，而 watchdog 定义在顶层 `watchdog` 对象里（`start="18:07"`），且 `dshLaneIndex` 的 `next_scheduled_at_local` 为 null。18:18 首次调用时 watchdog 明明已完成却报 `NOT_DUE_TODAY`。已兼容 `lanes[]` 与顶层 `watchdog`（并加通用 `task` 匹配回退）。
+2. **共享锁跨车道误判**：18:17 daily 接手后 `lane.lock` 归 `ZP-daily-content` 持有，旧逻辑 `!lock` 会把已完成 watchdog 误判为未释放锁。现改为：锁被**其他车道**合法持有（`lock.lane !== 本车道`）→ `lock_release.ok=true` 并记 `lock_note=lock_now_held_by_other_lane:<lane>`；锁仍属本车道或持锁方不可读/未知 → `ok=false`；本车道自锁在宽限期内仍持有 → 状态 `RUNNING_OR_AWAITING_REPORT`（exit 3）而非 `FAILED`。
+3. **车道 shell 旧 Node 不支持 `zlib.zstdDecompressSync`**：daily 报告第 1 节明确记录它在车道内跑验收器时遇到该 API 缺失导致 **exit 2 ERROR**（宿主机 node v24.21.0 支持，故宿主机一直正常）。已在脚本内新增自动回退：当当前运行时缺 `zlib.zstdDecompressSync` 时，按候选列表探测具备该 API 的真实 Node 二进制（含 `KIMI_DESKTOP_RUNTIME_NODE` 与 `Kimi.exe`，以 `ELECTRON_RUN_AS_NODE=1` 调起），把所有 zstd 帧打包后交给**单个外部子进程**批量解压并按帧校验，避免逐帧起进程拖慢；支持 `ZP_K32_VERIFY_NODE` 环境变量指定二进制。
+- 自检从 5 项扩至 **10/10 PASS**（新增：自锁宽限内判 RUNNING、watchdog 顶层 start + 他人持锁通过、watchdog 自身锁过期仍持判 FAIL、未知持锁方不误判释放、外部 Node 多帧真实解压回环测试）。
+
+### 16.3 12-25 weekly（19:23）预检结果（已写入共享契约）
+
+- **映射脚本可用**：`money-keyword-page-map.py --current 12-24 --previous 12-23 --out <隔离临时目录>` 实测 exit 0 生成 9 个文件；`fixed_set_summary` 精确字段名为 `T1_le10` 等，试跑仍得 zh 20/126、en 11/213、ja 3/12（分母不变）。脚本 `--selftest` 14/14 PASS。
+- **`strategy-feedback.py` 副作用预警**：源码 L809–L855 证明，即使不加 `--write-queue`，它也会 merge 写入 `learning-candidates.jsonl` 并生成 `periodic-review-weekly-<date>.md`。契约已提前告知 k3/watchdog：12-25 weekly 跑完后 `learning-candidates.jsonl` 由 0 变非空属**预期脚本产物**，不得误判为篡改学习台账；候选仍非 SCALE 批准。
+- **12-25 不是月度首周五**：2026-12-25 是 12 月第 4 个周五（2027 年 1 月首周五为 2027-01-01），不跑 monthly 模式。P2-5 指纹 dry-run 实测 `ZP-OC-2612` 已是当月档（`no-op`），12-25 weekly 不得再派 `--apply`。GEO 按契约 §6 官方 Generative AI 文件优先、无则一行 `NO_COMPARABLE_BASELINE`（并纠正 weekly `.md` §5 把 Insights `query groups` 与 performance 维度混写的小瑕疵，统一以 §6 拆分口径为准）。
+
+### 16.4 12-26 日历单篇 AEO 卡：提前拆掉「12 段门童逼改三语」雷区
+
+- **实测坑**：`blog-quality-12-rules-guard.js --slug=calendar-printing-guide` 会扫 en/ja/zh-hk **三语 36 段**；现状共 **5 个存量 FAIL**（三语段 7 缺 `LinkedIn`/`FDA`、en/ja 段 6 无客户案例）。加 `--baseline` 后基线文件为 0 条，报「5 条新增 FAIL」并 **exit 1**。而 12-26 卡原本只允许改英文一篇的小模块——若周六 blog 车道照内联「必跑 blog-quality-12-rules-guard」执行裸退出码门禁，就会被卡死或被逼着改三篇文章、硬塞 FDA/LinkedIn 甚至编造客户案例（直接污染冻结与单变量纪律）。
+- **新护栏 `scripts/guards/single-blog-module-guard.js`（自检 12/12 PASS）**：以开工 `--capture` 的 per-slug SHA-256 快照对比，只放行 `en/calendar-printing-guide` 一条目变化、条目内**仅 `content` 字段**可变；12 段检查通过只读 `require(...).run({slug})` 对比目标 locale 段号，**只拦「新增 FAIL 段号」**，存量段 6/7 如实登记不阻断；另强制目标内链存在、死链 slug `calendar-sizes-reference` 不出现在 href 中。
+- **内容真值与基线事实**（已写入队列卡 `guard_commands` / `verified_specs_source` 与契约）：
+  - 可引用的尺寸/材质唯一来源 = `products.ts` 的 `specs`：`wall-calendars` A3(297×420mm)/A4(210×297mm) + 250–300g；`desk-calendars` A5(148×210mm)/A4(210×297mm) + 200–250g；`custom-calendars` A3/A4 或客製 + 250–300g。尺寸数字与克重不得改写。
+  - `/en/blog/calendar-sizes-print-reference/` 实测 HTTP 200 且 canonical 自指；当前 `calendar-printing-guide` 正文**尚未链接它**（新增这条分工链接是真缺口），而原文已有 **28 个 href**（含 custom/wall/desk PDP 链接），故不额外堆 PDP 链接。
+  - 当前 en `description` 含 `7-10 day lead time` 字样（记录为后续观察项），本卡锁死 `title`/`description` 不动，绝不夹带改 meta。host 预置基线快照：`docs/assets/2026-12-24/calendar-aeo-prebaseline.json`。
+  - 本卡仍 `SCHEDULED`（`next_check=2026-12-26`、`approval_gate_satisfied=false`），车道不得自提 READY，须 host/主控或最新 k3-review bounded T 卡按契约放行。队列其余 **89 张卡相对 HEAD 完全未变**，`READY` 仍 **5**。
+
+### 16.5 本轮验证与边界
+
+- 已通过：`verify-k32-natural-run.mjs --selftest` **10/10** 且三车道正式验收 exit 0；`single-blog-module-guard.js --selftest` **12/12**；`money-keyword-page-map.py --selftest` **14/14** 与隔离目录实跑 exit 0；`rule-translation-guard.js` 0 命中 SHA 一致；`check-brand-mentions.mjs --strict` A 类 0；队列深比较断言（仅目标卡变化、`READY=5`）通过。
+- 本轮（晚班）同样 **`src/` 改动为 0**，不单独 push、不消耗 Cloudflare Pages build；不夹带其他车道留下的未提交 CSV/manifest/日志变动。

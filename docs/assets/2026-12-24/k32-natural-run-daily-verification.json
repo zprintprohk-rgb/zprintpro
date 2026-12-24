@@ -1,0 +1,62 @@
+{
+  "status": "VERIFIED_PASS",
+  "lane": "ZP-daily-content",
+  "day": "2026-12-24",
+  "expected_start_local": "2026-12-24 18:17",
+  "grace_end_local": "2026-12-24 19:02",
+  "evaluated_at": "2026-12-24T10:24:11.955Z",
+  "all_five_evidence_pass": true,
+  "evidence": {
+    "model_header": {
+      "ok": true,
+      "expected": {
+        "provider": "kimi-coding",
+        "model": "k3d2-flash",
+        "reasoningEffort": "low"
+      },
+      "observed": {
+        "time": 1798107420288,
+        "provider": "kimi-coding",
+        "model": "k3d2-flash",
+        "reasoningEffort": "low"
+      },
+      "headers_after_delivery": 1,
+      "session_log_error": null
+    },
+    "bus_run": {
+      "ok": true,
+      "run_id": "ZP-daily-content-20261224T181922-11404",
+      "verdict": "NO_OP",
+      "ended_at": "2026-12-24 18:19:22",
+      "blocked_reason": null
+    },
+    "daily_report": {
+      "ok": true,
+      "file": ".hermes/logs/2026-12-24-ZP-daily-content.md",
+      "fields_complete": true,
+      "verdict": "NO_OP",
+      "auto_filled": false,
+      "mtime": 1798107573351.4832
+    },
+    "schedule_delivery": {
+      "ok": true,
+      "scheduled_at": "2026-12-24T10:17:00.000Z",
+      "delivered_at": "2026-12-24T10:17:00.195Z",
+      "target_session": "session-281ae15b-9529-4efb-bc75-26a4feb36ae4",
+      "last_delivery_now": "2026-12-24T10:17:00.195Z"
+    },
+    "lock_release": {
+      "ok": true,
+      "lock_note": "no_lock_present",
+      "lock": null
+    },
+    "turn_ends": [
+      {
+        "time": 1798107580003,
+        "kind": "completed",
+        "status": null,
+        "code": null
+      }
+    ]
+  }
+}

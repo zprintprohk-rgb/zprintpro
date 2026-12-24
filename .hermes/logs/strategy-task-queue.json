@@ -2124,7 +2124,7 @@
    "write_scope": [
     "src/data/blog-data/en.json 仅 'calendar-printing-guide' 一个条目内的首屏直答与尺寸速查表，以及正文内指向 https://zprintpro.com/en/blog/calendar-sizes-print-reference/ 的单向内链锚文本；本轮禁止同时编辑 calendar-sizes-print-reference 条目（保持每周最多一篇 Blog 单变量，双向互链中的反向链留待后续独立周次）"
    ],
-   "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。",
+   "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。 [2026-12-24 晚 host 门禁钉死] 本卡属 blog 内联 A 旧文局部正文模块单变量（不是 12 段整篇重写、不是 B 新写、不动 title/description 字段）。原内联「必跑 blog-quality-12-rules-guard」退出码门由 guard_commands 的 single-blog-module-guard.js 取代（口径见共享契约 §7）：必须 post_verify exit 0。本卡只准用 verified_specs_source 的 products.ts specs 尺寸/材质数值，不新增其他未核实尺寸；严禁为过段 6 编造客户案例、严禁硬塞 LinkedIn/FDA 去清存量 seg 6/7 FAIL。SCHEDULED 卡本身车道不得自改 READY，须 host/主控或最新 k3-review 明确 bounded T 卡放行且在 12-26 或之后执行。",
    "owner_lane": "ZP-blog-deepfix",
    "status": "SCHEDULED",
    "next_check": "2026-12-26",
@@ -2133,7 +2133,29 @@
     "第一轮只改 calendar-printing-guide（或 calendar sizes 实测主承接的 guide 页，按开工时 GSC 主行决定）首屏直答 + 尺寸速查表 + 与 calendar-sizes-reference 文的双向分工锚文本；paper bag 簇下一周再单独做"
    ],
    "original_approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表",
-   "approval_gate_satisfied": false
+   "approval_gate_satisfied": false,
+   "guard_commands": {
+    "pre_capture": "node scripts/guards/single-blog-module-guard.js --capture .hermes/tmp/blog-guard-before-<YYYY-MM-DD>.json --slug calendar-printing-guide --locale en",
+    "post_verify": "node scripts/guards/single-blog-module-guard.js --verify .hermes/tmp/blog-guard-before-<YYYY-MM-DD>.json --slug calendar-printing-guide --locale en --allowed-fields content --require-href /en/blog/calendar-sizes-print-reference/ --forbid-href-pattern \"calendar-sizes-reference(?:/|$)\" --json-out .hermes/reports/blog-module-verify-<YYYY-MM-DD>.json",
+    "baseline_note": "护栏自检 12/12 PASS；host 预置基线快照 docs/assets/2026-12-24/calendar-aeo-prebaseline.json（en 存量 12-rule FAIL 段 = [6,7]）。严禁用裸 blog-quality-12-rules-guard --baseline 当本卡阻断门（基线台账 0，会把 5 条存量 FAIL 误报为新增并 exit 1，且扫三语）。",
+    "still_required": "JSON.parse 严格解析、目标 slug 存在且字段白名单过、tsc --noEmit 基线不升、check-brand-mentions.mjs --strict、gsc-leak-guard（若仓库有该独立命令；否则确认反审门童 #16 GSC 泄漏 0 命中）、FAQ schema↔visible 无回归"
+   },
+   "verified_specs_source": {
+    "source_file": "src/data/products.ts 对应 SKU 的 specs 字段（2026-12-24 host 实读）",
+    "wall-calendars": {
+     "size": "A3（297×420mm）或A4（210×297mm）",
+     "material": "250g–300g 銅版紙或啞粉紙"
+    },
+    "desk-calendars": {
+     "size": "A5（148×210mm）或A4（210×297mm）",
+     "material": "200g–250g 銅版紙或卡紙"
+    },
+    "custom-calendars": {
+     "size": "A3、A4 或完全客製",
+     "material": "250g–300g 藝術紙或銅版紙"
+    },
+    "link_target_check": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/ HTTP 200、canonical 自指；当前 calendar-printing-guide 正文中指向它的链接数为 0（已有 28 个 href，含 custom/wall/desk-calendars PDP 链接）"
+   }
   },
   {
    "task_id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
