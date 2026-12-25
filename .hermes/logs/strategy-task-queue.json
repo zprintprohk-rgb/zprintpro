@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-14T20:42:06+08:00",
+ "generated_at": "2026-12-25T10:05:00+08:00",
  "source_of_truth": "docs/2026-10-28-data-driven-next-phase-strategy.md",
  "status_policy": "Only READY tasks with satisfied approval_gate may be consumed by daily-content. WAITING_K3/BLOCKED_INFRA/SCHEDULED must not be rewritten as READY by an executor.",
  "tasks": [
@@ -2044,7 +2044,8 @@
    "target": "食品包裝印刷 G2 冲首页：Blog 桥接 + food-boxes PDP 采购规格比价卡",
    "evidence": [
     "docs/assets/2026-12-23/next-stage-task-cards.json",
-    "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+    "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+    "2026-12-25 host 按 12-24 GSC query×page 复核补充同簇词页真值（不扩写 write_scope，仅作放行后选词依据）：① 食品包裝袋印刷（79 imp / 0 clk）：实际主承接为 zh Blog food-packaging-printing-guide（47 imp @ pos 11.96，全页行 pos 11.96），food-boxes PDP 仅 32 imp @ pos 43.91；priority-action-queue 的 target_url 给了规则推断的 /zh-hk/category/packaging/，并非实测主承接页，不得据此去改 packaging 类目页。② 食品印刷（204 imp / 0 clk，pqa 标 CTR）：food-boxes PDP 109 imp @ pos 16.91，zh Blog food-packaging-printing-guide 80 imp @ pos 8.68（Blog 已在首页）。含义：Blog 已站首页的词保护 Blog 现有 title/排名，桥接动作应把规格/比价桥接到 food-boxes PDP；Blog 侧仍受 food-packaging-printing-guide 既有门控约束，且必须与 PDP 步骤分开单变量。"
    ],
    "score": 80,
    "score_model": "k3-cards-to-queue-bridge-v1",
@@ -2126,16 +2127,16 @@
    "write_scope": [
     "src/data/blog-data/en.json 仅 'calendar-printing-guide' 一个条目内的首屏直答与尺寸速查表，以及正文内指向 https://zprintpro.com/en/blog/calendar-sizes-print-reference/ 的单向内链锚文本；本轮禁止同时编辑 calendar-sizes-print-reference 条目（保持每周最多一篇 Blog 单变量，双向互链中的反向链留待后续独立周次）"
    ],
-   "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。 [2026-12-24 晚 host 门禁钉死] 本卡属 blog 内联 A 旧文局部正文模块单变量（不是 12 段整篇重写、不是 B 新写、不动 title/description 字段）。原内联「必跑 blog-quality-12-rules-guard」退出码门由 guard_commands 的 single-blog-module-guard.js 取代（口径见共享契约 §7）：必须 post_verify exit 0。本卡只准用 verified_specs_source 的 products.ts specs 尺寸/材质数值，不新增其他未核实尺寸；严禁为过段 6 编造客户案例、严禁硬塞 LinkedIn/FDA 去清存量 seg 6/7 FAIL。SCHEDULED 卡本身车道不得自改 READY，须 host/主控或最新 k3-review 明确 bounded T 卡放行且在 12-26 或之后执行。",
+   "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。 [2026-12-24 晚 host 门禁钉死] 本卡属 blog 内联 A 旧文局部正文模块单变量（不是 12 段整篇重写、不是 B 新写、不动 title/description 字段）。原内联「必跑 blog-quality-12-rules-guard」退出码门由 guard_commands 的 single-blog-module-guard.js 取代（口径见共享契约 §7）：必须 post_verify exit 0。本卡只准用 verified_specs_source 的 products.ts specs 尺寸/材质数值，不新增其他未核实尺寸；严禁为过段 6 编造客户案例、严禁硬塞 LinkedIn/FDA 去清存量 seg 6/7 FAIL。SCHEDULED 卡本身车道不得自改 READY，须 host/主控或最新 k3-review 明确 bounded T 卡放行且在 12-26 或之后执行。 [2026-12-25 晨 host 预放行（覆盖上句『由 host 在 12-26 或之后翻 READY』的时点约定）] host 已于 2026-12-25 晨核验收口并置 status=READY、approval_gate_satisfied=true：① calendar-printing-guide content 自 2026-12-13 commit 5f39471e 起未变（content sha256 前 12 位 d73a48c3afdd，至 12-26 已清洁超 12 天，满足清洁 D7）；② 该 slug 未出现在 flywheel-learning-ledger.json 冻结/实验记录中；③ single-blog-module-guard.js 自检 12/12 PASS。硬执行日期下限仍为 next_check=2026-12-26：2026-12-25 当天任何车道均不得执行本卡；2026-12-26 20:17 ZP-blog-deepfix 自然轮可消费本卡（owner_lane 与状态已对齐）。lane 自身仍不得改写 status/write_scope/next_check；若执行时 lane.lock/SESSION_LOCK 冲突、规格真值缺失或 guard 未 exit 0，写证据充分的 NO_OP，不得另选其他 Blog slug。",
    "owner_lane": "ZP-blog-deepfix",
-   "status": "SCHEDULED",
+   "status": "READY",
    "next_check": "2026-12-26",
-   "result": "[2026-12-24 host 预检修正] ① slug 纠错：en.json 中正确键为 calendar-sizes-print-reference（无 calendar-sizes-reference）。② 12-24 GSC query×page 实测：calendar sizes 主承接 = https://zprintpro.com/en/blog/calendar-printing-guide/（46 曝光 / 0 点击 / pos 15.48），次行 = https://zprintpro.com/en/blog/calendar-sizes-print-reference/（36 曝光 / 0 点击 / pos 43.69）——主承接与 12-23 基线判断一致，且 calendar-printing-guide 不在 12-22/23 批次修改中。③ 已把 write_scope 从『双向分工锚文本（会改两篇）』收窄为只改 calendar-printing-guide 一篇（单向链接到正确 URL），满足每周一篇单变量。",
+   "result": "[2026-12-25 晨 host 预放行] 已置 READY + approval_gate_satisfied=true（队列唯一 READY 且 gate=true 的卡，全队列 READY 由 5 变 6，其余 5 张旧 READY 卡仍 approval_gate_satisfied=false）。本卡属 owner_lane=ZP-blog-deepfix 且 next_check=2026-12-26：daily-content 内联 C 限定 owner_lane=ZP-daily-content 且内联 D 禁止写 Blog，k3-review 内联规定不改 src/不写 Blog，故 12-25 各轮不会误执行本卡。实际执行与线上验收留待 2026-12-26 轮次，结果待回填。",
    "original_write_scope": [
     "第一轮只改 calendar-printing-guide（或 calendar sizes 实测主承接的 guide 页，按开工时 GSC 主行决定）首屏直答 + 尺寸速查表 + 与 calendar-sizes-reference 文的双向分工锚文本；paper bag 簇下一周再单独做"
    ],
    "original_approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表",
-   "approval_gate_satisfied": false,
+   "approval_gate_satisfied": true,
    "guard_commands": {
     "pre_capture": "node scripts/guards/single-blog-module-guard.js --capture .hermes/tmp/blog-guard-before-<YYYY-MM-DD>.json --slug calendar-printing-guide --locale en",
     "post_verify": "node scripts/guards/single-blog-module-guard.js --verify .hermes/tmp/blog-guard-before-<YYYY-MM-DD>.json --slug calendar-printing-guide --locale en --allowed-fields content --require-href /en/blog/calendar-sizes-print-reference/ --forbid-href-pattern \"calendar-sizes-reference(?:/|$)\" --json-out .hermes/reports/blog-module-verify-<YYYY-MM-DD>.json",
@@ -2157,7 +2158,8 @@
      "material": "250g–300g 藝術紙或銅版紙"
     },
     "link_target_check": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/ HTTP 200、canonical 自指；当前 calendar-printing-guide 正文中指向它的链接数为 0（已有 28 个 href，含 custom/wall/desk-calendars PDP 链接）"
-   }
+   },
+   "released_by_host_at": "2026-12-25T10:00:00+08:00"
   },
   {
    "task_id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
@@ -2186,14 +2188,15 @@
    "target": "en catalog China 簇 P1-3 PDP 改版 D7 后裁决，决定是否复制规格模块到 exercise-books / adhesive-posters",
    "evidence": [
     "docs/assets/2026-12-23/next-stage-task-cards.json",
-    "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+    "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+    "2026-12-25 host 用 12-24 GSC query×page 原始行核实 pqa 字段语义（main_position 是 observed_main_page 自身位次，不是 target_url 的位次）：china catalog printing（99 imp）：Blog catalog-printing-china-supplier-guide 81 imp @ pos 15.42，catalog PDP 仅 15 imp @ pos 26.93；catalog printing china（45 imp）：Blog 41 imp @ 16.32，PDP 4 imp @ 29.50；catalogue printing china（35 imp）：Blog 21 imp @ 17.14，PDP 14 imp @ 26.93；catalogs printing china（10 imp）：pqa target=PDP（EXACT_RECOMMENDATIONS 规则推荐），observed 需以 CSV 行为准。佐证 option ①（Blog 为主承接时给 Blog 补指向 PDP 的采购报价桥，保留 Blog 排名）正是主流场景。另补 option ② 候选页 adhesive-posters 真值：adhesive posters 63 imp / 0 clk 全部集中在 PDP 单 URL @ pos 11.89（无 Blog 分流），属干净单承接 CTR/AEO 候选。"
    ],
    "score": 80,
    "score_model": "k3-cards-to-queue-bridge-v1",
    "write_scope": [
     "只允许选一个胜者动作：① 若 PDP 行位次改善但未超 Blog → 仅给 Blog 页补指向 PDP 的「报价获取/数量阶梯」模块（blog lane）；② 若 PDP 行已进 ≤20 → 把同类「采购规格清单」模块单变量复用到 adhesive-posters PDP（12.50 最接近首页）"
    ],
-   "approval_gate": "门控到期日 2026-12-31（未到不得提前执行）; 必须等 12-29 数据（届时 data end 约 12-27，覆盖 P1-3 上线后 5 个有效日）由 k3-review 判 READ_ONLY 方向：PDP 行相对 Blog 行是否收窄位次差距",
+   "approval_gate": "门控到期日 2026-12-31（未到不得提前执行）; 必须等 12-29 数据（届时 data end 约 12-27，覆盖 P1-3 上线后 5 个有效日）由 k3-review 判 READ_ONLY 方向：PDP 行相对 Blog 行是否收窄位次差距 [2026-12-25 host 窗口算术修正（覆盖原 gate『届时 data end 约 12-27，覆盖 P1-3 上线后 5 个有效日』的低估口径）] EXP-1222-EN-CATALOG-PDP 最后 touch 1e0db2cc 的 CF completed_at=2026-12-22T04:53:48Z（PT 2026-12-21 20:53:48），首个完整 PT 后测日 S=2026-12-22，7 个完整清洁 PT 后测日=2026-12-22..2026-12-28。12-31 执行本卡裁决前必须实跑 python scripts/cohort-exact-window-retest.py --run --experiment EXP-1222-EN-CATALOG-PDP --days 7 --start-mode clean：exit 0（实测 actual_data_end 已覆盖 >=2026-12-28）才具备完整 D7 复测输入；若 exit 4（MEASURE_INCOMPLETE_WINDOW）则写 DATA_NOT_YET_COMPLETE 顺延至 2027-01-01 再裁，严禁用『5 个有效日』放宽窗口，且原卡本身 approval_gate_satisfied=false 须另行放行。",
    "owner_lane": "ZP-k3-review",
    "status": "SCHEDULED",
    "next_check": "2026-12-31",
@@ -2422,7 +2425,8 @@
     "src/components/services/RushCtaForm.tsx onSubmit：HTTP !ok 走 catch 只 alert「提交失敗，請直接 WhatsApp 我哋」，已填 7 項資料全部丟失、Supabase 零落庫；表單另有 name=\"company\" 輸入框但未放入 POST body（company_input_dropped_from_payload=true）。",
     "src/app/api/quote/route.ts 僅寫 Supabase quotes / quote_requests，不含 Resend 發信（backend_route_triggers_email_notification=false）；即使只補齊 zod 欄位也不會發郵件給客服郵箱。",
     "已驗證參照實作：src/components/quote/QuoteForm.tsx L343-L440（動態 await import('@/lib/supabase') 寫 quotes → fetch('/api/quote-notify/') → 成功頁提供 generateQuoteSheetLink；catch 自動 window.open(generateQuoteSheetLink(...)) 保底）；generateQuoteRef / generateQuoteSheetLink 現成於 src/lib/whatsapp.ts L143-L251。",
-    "未向生產 /api/quote 或 /api/quote-notify 發送任何測試 POST（避免假詢盤污染數據庫與郵箱）；結論來自代碼契約與 zod 必填規則推導。"
+    "未向生產 /api/quote 或 /api/quote-notify 發送任何測試 POST（避免假詢盤污染數據庫與郵箱）；結論來自代碼契約與 zod 必填規則推導。",
+    "2026-12-25 09:46 K3 原话确认：真实邮件落箱测试已收到几封测试邮件，链路是通的，不用再做——正式关闭 RESEND_API_KEY / 邮件落箱开放待办（host 脚本自始至终未向生产发假 POST）。"
    ],
    "score": 99,
    "score_model": "conversion_truth_blocker_override: guaranteed 100% form submission failure on #1 non-homepage click page outweighs title/meta freeze priority; pure logic fix with zero visible SEO text diff",
@@ -2436,7 +2440,7 @@
    "owner_lane": "manual-session（拍板後 host 單批執行，禁止排程車道自行改 src）",
    "status": "DONE_DEPLOYED",
    "next_check": "2026-12-25",
-   "result": "已上线并通过静态契约与线上零可见差异验收（2026-12-24），commit 8fef4bb23579f214e21f87805b022945a38a0ad5 与上述同一次 push 上线（2026-12-24 21:10:37 +0800）。修改仅限 RushCtaForm.tsx 单文件提交逻辑：Supabase quotes 插入列与主 QuoteForm 参考列完全一致（10 列集合相等、unknown 列=0）→ 触发 /api/quote-notify/ Resend 邮件通知 → 度量 trackQuoteRequest → 若 Supabase 落库失败则不 reset 表单并自动打开 generateQuoteSheetLink 预填全部已填字段（含 company/time/note/页面 URL）的 WA 报价单（弹窗被拦时同页跳转保底）。静态契约自检 scripts/inquiry-entry-audit.py 升级到 16/16 PASS，部署源码检查状态 PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS。线上 3 个 rush URL 实测：title/meta/canonical/H1/<main> 可见正文与改前逐字 0 差异，<form id=\"quote-form\"> SSR HTML 与改前逐字节一致（证据 docs/assets/2026-12-24/approved-fixes-live-verification.json）。边界诚实声明：为遵守「不向生产发假询盘」纪律，未由脚本发起真实 POST 端到端落库/邮件测试；建议 K3 确认 CF Pages 后台 RESEND_API_KEY 与 RESEND_NOTIFY_TO 已配置，并用下一笔真实客户询盘自然验证（或 K3 指定单次测试窗口再测）。",
+   "result": "已上线并通过静态契约与线上零可见差异验收（2026-12-24），commit 8fef4bb23579f214e21f87805b022945a38a0ad5 与上述同一次 push 上线（2026-12-24 21:10:37 +0800）。修改仅限 RushCtaForm.tsx 单文件提交逻辑：Supabase quotes 插入列与主 QuoteForm 参考列完全一致（10 列集合相等、unknown 列=0）→ 触发 /api/quote-notify/ Resend 邮件通知 → 度量 trackQuoteRequest → 若 Supabase 落库失败则不 reset 表单并自动打开 generateQuoteSheetLink 预填全部已填字段（含 company/time/note/页面 URL）的 WA 报价单（弹窗被拦时同页跳转保底）。静态契约自检 scripts/inquiry-entry-audit.py 升级到 16/16 PASS，部署源码检查状态 PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS。线上 3 个 rush URL 实测：title/meta/canonical/H1/<main> 可见正文与改前逐字 0 差异，<form id=\"quote-form\"> SSR HTML 与改前逐字节一致（证据 docs/assets/2026-12-24/approved-fixes-live-verification.json）。边界诚实声明：为遵守「不向生产发假询盘」纪律，未由脚本发起真实 POST 端到端落库/邮件测试；建议 K3 确认 CF Pages 后台 RESEND_API_KEY 与 RESEND_NOTIFY_TO 已配置，并用下一笔真实客户询盘自然验证（或 K3 指定单次测试窗口再测）。 2026-12-25 09:46 K3 一手确认：生产邮箱已收到数封测试邮件，邮件通知/落箱链路确认畅通（说明生产邮件发送 key 配置生效，不再有邮件 skipped 未配置疑虑）。本卡功能与邮件链路闭环验收全部完成，无需再向生产发测试 POST 或重复测试邮件。",
    "online_verify": "本地：npx tsc --noEmit 通過；node scripts/check-encoding.js --fix 通過；scripts/inquiry-entry-audit.py --selftest 15/15 且 audit_static_source_contracts 中 company_input_dropped 已按新邏輯處理（如走 Supabase 通道則 RushCtaForm 不再調用錯誤 schema 的 /api/quote）。線上部署後只做只讀驗證：三語 rush 頁 HTTP 200、title/meta/H1 與改前快照逐字 0 diff、表單可見 label/option 文字 0 diff。端到端 POST 真發測試必須經 K3 指定單次測試窗口與標記 ref 並由 K3 確認收到通知郵件，禁止車道自行向生產提交假詢盤。",
    "retest": {
     "purpose": "功能轉化修復不納入單變量排名實驗；仍記錄上線時間點作為 rush 頁 GSC/GA4 觀測註記（記為 confounder 註記，不把 CTA 點擊當詢盤）。"
@@ -2637,6 +2641,77 @@
    "result": "",
    "online_verify": "部署後對 5 個來源 Blog URL 實抓 <main>：不再出現 href=\"/quote/\"、href=\"/about/\"、href=\"/services/rush-printing-delivery/\" 或 mesh-banners 舊鏈；所有替換後 href 用不跟隨跳轉的請求實測直接返回 HTTP 200（無 301/308）；5 個頁面的錨文本、<title>、meta description、H1 與改前線上快照 0 差異。",
    "pre_execution_notes": "en.json 與 ja.json 的單行 JSON 修改須保持原有壓縮格式與 UTF-8 無 BOM，嚴禁手改整行格式導致全文件重排。ja/guide/flyer-guide 尾斜杠 308 另記錄觀察，不在本卡執行。"
+  },
+  {
+   "task_id": "TASK-20261231-WATERPROOF-OUTDOOR-STICKER-BRIDGE",
+   "source_strategy": "2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy §二十（host 12-25 晨对 priority-action-queue BRIDGE 未覆盖项按 URL 聚类补卡）",
+   "market": "zh-hk waterproof / outdoor sticker query routing",
+   "target": "/zh-hk/product/waterproof-stickers/ 戶外貼紙／防水貼紙 词页分工与规格差异桥（单 URL 单变量）",
+   "evidence": [
+    "12-24 GSC query×page（docs/assets/2026-12-24/gsc-query-page-28d.csv）：戶外貼紙 28d 合计 446 imp / 0 clicks，分 URL 为 waterproof-stickers PDP 151 imp @ pos 18.29、removable-stickers PDP 132 imp @ pos 31.31、category/stickers 66 imp @ pos 60.85、outdoor-posters PDP 65 imp @ pos 75.31；跨页加权 pos 39.89 与目标 PDP 自身 18.29 严重背离。",
+    "防水貼紙 18 imp / 0 clicks：waterproof-stickers PDP 8 imp @ pos 15.88（实测主承接即目标 PDP），category/stickers 5 imp @ 40.20。",
+    "priority-action-queue.json 两词 action=BRIDGE、MANUAL 口径『先修正错配分流／按目标页自身行判断』，eligible_after=2026-12-30；warerproof 两词 target_url 已于 2026-12-25 慢速复测线上 HTTP 200（首次 10 并发探针的 429 为 CF 限流误报）。",
+    "未建重复卡说明：同簇 fixed 词已在 351 priority-action-queue 内跟踪，本卡只锁 /zh-hk/product/waterproof-stickers/ 一个承接页的后续单变量桥接动作，不新建页面。"
+   ],
+   "score": 82,
+   "score_model": "host-2026-12-25-pqa-gsc-cross-audit",
+   "write_scope": [
+    "单轮只选一个变量落一个 URL（默认首选）：仅改 waterproof-stickers 一条 SKU 的正文规格/适用边界模块（源文件以开工时 git grep 核实的渲染源为准，优先 products.ts 对应 SKU specs/正文数据或既有 V9 模块数据位；说明防水耐用与可移贴纸的应用边界、适用表面与移除条件差异；价格/MOQ/材质只取自 products.ts 已核实字段，禁写『绝不残胶』类绝对承诺），不动 title/meta/H1。",
+    "若选择从其他 URL（如 removable-stickers PDP 或 Blog）加一条指向 waterproof-stickers 的区分锚内链作为替代单变量：本轮就只改那一个 URL 的一处锚文本，严禁同批混改 waterproof 与 removable 两页正文后宣称单变量；且不得抢跑 P1-20261208-ZH-REMOVABLE-STICKERS（仍 WAITING_K3）的门控。"
+   ],
+   "approval_gate": "保持 status=SCHEDULED 且 approval_gate_satisfied=false，车道不得自升 READY。放行须同时满足：① 到期日 next_check=2026-12-31 之后由 host/主控或 k3-review bounded 卡显式放行（注意 12-31 当天 GSC actual_data_end 预计仅 12-28/12-29，若 waterproof/removable 最后可见正文 touch 的清洁 PT 满 7 天窗口尚未到齐，必须先写 DATA_NOT_YET_COMPLETE 顺延至 actual_data_end 覆盖满 7 个完整 PT 日）；② 开工前核查 waterproof-stickers 与 removable-stickers 均不在活跃 cohort 复测窗或核心更新冻结窗（products.ts 在 12-22/12-23 有批次提交，须按实际可见字段 diff 确认两 SKU 的清洁起点，不得只看文件 mtime）；③ write_scope 两轮互斥选一个，title/meta/H1/canonical/301 全锁死；④ 线上复探断言可见正文变化仅限目标模块、FAQ schema 与可见问答一致、WA 预填无技术标签残留。",
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2026-12-31",
+   "result": "",
+   "approval_gate_satisfied": false
+  },
+  {
+   "task_id": "TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE",
+   "source_strategy": "2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy §二十（host 12-25 晨对 priority-action-queue BRIDGE 未覆盖项按 URL 聚类补卡）",
+   "market": "en doujinshi printing single-PDP near-page1 push",
+   "target": "/en/product/doujinshi-printing/ doujinshi printing 内链锚与规格相关性桥（不改 title/meta/H1）",
+   "evidence": [
+    "12-24 GSC query×page：doujinshi printing 合计 67 imp / 0 clicks，其中目标 PDP /en/product/doujinshi-printing/ 独占 58 imp（86.6%）@ pos 12.83，/en/category/japan-doujin/ 9 imp @ pos 33.89；属干净的单一主承接 PDP 第 2 页顶部词，不是多页恶性分流。",
+    "priority-action-queue MANUAL BRIDGE 原话：『PDP 自身 12.83；优先内链锚与规格相关性，不先改 title。』 eligible_after=2026-12-30；target_url 于 2026-12-25 线上探针 HTTP 200。",
+    "源文件检查：products.ts 与 sku-seo-data.ts 含 doujinshi-printing；不在 cohort-exact-experiments.json 10 个注册实验 URL 内（12-25 交叉核对）。"
+   ],
+   "score": 80,
+   "score_model": "host-2026-12-25-pqa-gsc-cross-audit",
+   "write_scope": [
+    "二选一单变量（开工时在卡 result 写明选 A 或 B，禁同轮 A+B）：A. 仅给 /en/category/japan-doujin/ 或一篇已核实的既有非冻结指南页正文中新增/调整 1 处指向 https://zprintpro.com/en/product/doujinshi-printing/ 的自然采购锚内链（直达 200 URL，不改被引页 title/H1）；",
+    "B. 仅在 /en/product/doujinshi-printing/ PDP 正文源补 1 个首屏后规格相关性微模块（开本/纸张/装订/打样确认项，数值只用 products.ts doujinshi-printing 已核实 specs；C109 已单独排期，不在本卡碰 C109 任何文件）。",
+    "全程禁止改任何 title/meta/H1、canonical、301、slug；不碰 checkout/cart/Airwallex。"
+   ],
+   "approval_gate": "status=SCHEDULED 且 approval_gate_satisfied=false，车道不得自升。放行条件：① next_check=2027-01-01 到期，且在 2027-01-01 第 1 批（证书 zh TSV meta / en title）与第 2 批（rush 门控项）之后错批执行（虽目标 URL 不同，避免同日多 src 批混淆 GSC 归因）；② 开工前核实所选目标 URL（若选 A 则为被加链页）不在 D7 或 cohort-exact 后测未结窗内；③ 须 host/主控或 K3 放行后置 approval_gate_satisfied=true 与 READY（若 owner_lane 为 ZP-daily-content 则同时满足 daily 内联 C 的 READY+owner_lane+gate 三条件）。",
+   "owner_lane": "ZP-daily-content",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-01",
+   "result": "",
+   "approval_gate_satisfied": false
+  },
+  {
+   "task_id": "TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE",
+   "source_strategy": "2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy §二十（修正纸袋克重簇目标 URL 为 /guide/ 真源后的下一周单篇槽位卡）",
+   "market": "en paper bag gsm / thickness AEO answer and quote bridge",
+   "target": "/en/guide/eco-paper-bag-gsm/ 克重首屏直答与规格选型桥（真源 src/data/pillar-content.ts，非 blog-data）",
+   "evidence": [
+    "12-24 GSC query×page：paper bag thickness guide 78 imp / 0 clicks 分散在旧 /en/blog/eco-paper-bag-gsm/ 32 imp @ pos 16.56（线上实测 308 → /en/guide/eco-paper-bag-gsm/）与正式 /en/guide/eco-paper-bag-gsm/ 29 imp @ pos 14.00，另有 /en/blog/paper-bag-buying-guide/ 17 imp @ pos 10.06；what gsm for paper bags 25 imp 同属克重选型簇。",
+    "URL 真值（2026-12-25 线上 curl 实测）：/en/guide/eco-paper-bag-gsm/ 返回 200 且 canonical 自指 /en/guide/eco-paper-bag-gsm/；/en/blog/eco-paper-bag-gsm/ 为 308 跳转（2026-11-28 K3 拍板 9 集群归 /guide/）。旧 priority-action-queue 12-24 快照把 target_url 写成 /blog/ 属归一化缺陷，money-keyword-page-map.py 与 build-priority-action-queue.py 已修复并加自检。",
+    "内容真源实读：guide/[slug]/page.tsx L92-93 渲染 cluster.content[locale]，来自 src/data/pillar-content.ts（不是 src/data/blog-data/en.json！改 blog-data 对线上该页 0 效果）。pillar-content.ts 最后提交 10c162be（2026-11-28），至 2027-01-02 已超 5 周无改动，清洁 D7 极充分。"
+   ],
+   "score": 79,
+   "score_model": "host-2026-12-25-pqa-gsc-cross-audit",
+   "write_scope": [
+    "仅改 src/data/pillar-content.ts 中 slug='eco-paper-bag-gsm' 这一条 cluster 对象的 content.en 字段（英文字符串）：在开头补一段克重直答与选型微模块（纸张克重/厚度适用边界，数值只准用 src/data/products.ts 纸袋 SKU specs 中已核实的 gsm 范围，执行前先实读 products.ts 核对并在 result 记录引用 SKU；若 products.ts 无对应克重真值则写 BLOCKED 不编造），并加 1 条指向 /en/category/paper-bags/ 或对应纸袋 PDP 的自然规格报价内链（确认目标 200）。",
+    "严格锁死：不改该 cluster 的 slug/title/description 字段，不改其他 8 个 cluster 或 3 个 pillar 的任何字段/locale，不改 src/data/blog-data/*.json，不改任何交易页 title/meta，不动 308 重定向规则。"
+   ],
+   "approval_gate": "status=SCHEDULED 且 approval_gate_satisfied=false，车道不得自升 READY。时间门：next_check=2027-01-02（周六），且与 12-26 calendar-printing-guide 单篇槽位间隔满 7 天，满足『每周最多一篇 Blog/guide 单变量』纪律。放行门：到期前由 host/主控或 k3-review 显式 bounded 放行并置 approval_gate_satisfied=true（翻 READY 时 owner_lane 为 ZP-blog-deepfix）；若 12-26 的 calendar 卡未上线，本卡不自动提前，仍守 2027-01-02 槽位并另经放行。验收门：编辑前后对 src/data/pillar-content.ts 做结构化或字段级 diff 断言仅 eco-paper-bag-gsm.content.en 变化（其余字符/条目 0 变化）；tsc --noEmit 基线不升；check-brand-mentions.mjs --strict 与 gsc-leak-guard 通过；线上 200 复探可见模块与 title 不变。",
+   "owner_lane": "ZP-blog-deepfix",
+   "status": "SCHEDULED",
+   "next_check": "2027-01-02",
+   "result": "",
+   "approval_gate_satisfied": false
   }
  ],
  "last_review": {

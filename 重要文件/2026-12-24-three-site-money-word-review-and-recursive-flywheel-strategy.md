@@ -751,9 +751,9 @@ C109 上线后客户实际将发送的 WA 预填（线上解码原文）：
 
 ### 19.4 诚实边界、D7 confounder 登记与后续跟进
 
-1. **Rush 表单端到端投递未由脚本做假 POST 测试**：为遵守不污染生产 `quotes` 表与客服邮箱的红线，本轮用「静态 zod/列契约 + 运行时通道等价性 + 线上 SSR 零差异」证明代码正确性，**未**声称已在生产完成真实邮件落箱测试。仍需 K3 在 CF Pages 后台确认 `RESEND_API_KEY` 与 `RESEND_NOTIFY_TO` 已配置（若缺 key，代码会写 Supabase 成功但邮件通知 `skipped` 并在浏览器 console 打 warn）。下一笔真实客户提交 rush 表单时即为自然端到端验证；若 K3 愿给单次标记测试窗口也可单独实测。
+1. **Rush 表单端到端投递与邮件落箱闭环（2026-12-25 09:46 已闭环）**：host 脚本始终未向生产发假 POST（不污染 `quotes` 表与客服邮箱）。**K3 于 2026-12-25 09:46 一手确认已在生产邮箱收到数封测试邮件，邮件落箱链路确认畅通（`RESEND_API_KEY` 配置生效）**，此前「请 K3 后台确认邮件 key」的开放待办正式关闭，无需再做邮件测试。队列卡 `TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR` 的 `result`/`evidence` 已同步该事实。
 2. **C109 窗口重算（confounder）**：三语 C109 页在 12-24 被新增可见临期说明，清洁后测 PT 窗口按次一完整 PT 日起算为 **`2026-12-25` 至 `2026-12-31`**（7 个完整 PT 日），lag2 数据最早约 **`2027-01-02`** 到齐；C109 不在 10 个 `cohort-exact-experiments.json` 注册实验内，不影响其他实验的 2027-01-01 复测计划。`TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF`（2027-01-04 只读盘点 C110 常青过渡）照旧。
-3. **队列与车道状态**：上述 3 张卡均已转为 **`DONE_DEPLOYED`**（终态，车道不得重做或回滚）。`strategy-task-queue.json` 总卡数仍为 **97**，`READY` 仍为 **5**（`approval_gate_satisfied` 全 false）。共享契约 `lane-results-bus-contract.md` 已写入部署对账块。
+3. **队列与车道状态**：上述 3 张卡均已转为 **`DONE_DEPLOYED`**（终态，车道不得重做或回滚）。`strategy-task-queue.json` 总卡数仍为 **97**，`READY` 仍为 **5**（`approval_gate_satisfied` 全 false）。共享契约 `lane-results-bus-contract.md` 已写入部署对账块。【**2026-12-25 晨更新**：队列已增至 **100** 卡、`READY` 变为 **6**——唯一 `READY` 且 `approval_gate_satisfied=true` 的是已由 host 预放行、限 `2026-12-26` 起执行的 calendar AEO 卡；其余 5 张旧 `READY` 卡仍 `approval_gate_satisfied=false`，详见 §二十。】
 4. **尚未处理、继续守门的既有项**：rush 页 `RUSH.whatsapp` 病句 `我想詢即日印刷`、非 FAQ 组件中文与 en/ja H1 本地化仍严格等 `TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N` 及 FAQ 12-30 门；zh Blog 25 篇英文 meta 根因卡与 Blog 内链直达卡仍排 **2027-01-01** 门禁（含 content D7 隔离）；12-25（周五）19:23 weekly-meta 自然轮继续按契约预检口径执行。
 
 ### 19.5 本轮上线验证汇总
@@ -762,3 +762,108 @@ C109 上线后客户实际将发送的 WA 预填（线上解码原文）：
 - 线上：12 页基线逐字对账 + 3 页 C109 专项断言 + 3 页 rush 表单 DOM 逐字节比对 + 42 页全量 WA 重抓，全部 `all_pass=true`、脚本 exit 0。
 
 **数据来源**：`push-events.jsonl`（`safe-push.mjs` 实际推送记录）、git commit `8fef4bb2`、生产实时 SSR HTML（2026-12-24 21:13:24 起至 21:17 实抓，`cf-cache-status=DYNAMIC`，带 `?cb=` 穿透缓存参数，UA `ZP-TruthAudit/1.0`）、改前基线快照（`SESSION_LOCK` 下 2026-12-24 21:08 前后实抓 12 页并比对）、`docs/assets/2026-12-24/approved-fixes-live-verification.json`、`docs/assets/2026-12-24/post-fix-verification/inquiry-entry-audit-summary.json`。
+---
+
+## 二十、晨间执行与递归飞轮护栏补记（2026-12-25）：邮件闭环、K3.2 标准思考核验、词页真值纠偏与下周门禁排程
+
+> 本节是 12-25 晨间非 `src` 巡检与战略推演的落盘记录。核心边界：**本轮 `src/` 零改动、未单独 push**（不浪费 CF 月度构建配额）；所有新增/修订卡默认 `SCHEDULED` + `approval_gate_satisfied=false`，唯 12-26 单篇 Blog AEO 卡由 host 完成合规预放行并锁死执行日期下限。
+
+### 20.1 主链路八环节最新真值与 PM 视角瓶颈判断
+
+K3 已确认：**邮件落箱链路通了（已收到数封测试邮件），后续不再做发信测试。** 至此主链路「搜索／AI 推荐 → 落地页 → 规格与预期管理 → WhatsApp／邮件／报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款」的技术入口侧已全部打通：
+
+| 链路环节 | 当前已验证事实 | 剩余瓶颈与负责人 |
+|---|---|---|
+| 1. 搜索／AI 推荐 | 12-22 `actual_data_end` 下 property 28d 547 点击 / 40,964 展示 / CTR 1.34%；rush 页与 C109 为非首页点击头部页 | 核心带钱大词仍在深位（T4 占比高）；GEO 官方 Generative AI 报告未导出，写 `NO_COMPARABLE_GEO_BASELINE` |
+| 2. 落地页 | 117 个高流量承接页技术地基审计全绿（hreflang/canonical/JSON-LD/内链 404/电话地址 0 缺陷） | 钱词多 URL 分流靠「区分意图锚文本」理顺，不合并、不 noindex |
+| 3. 规格与预期管理 | C109 临期会前说明已上线（窗口 `12-25..12-31 PT`）；rush i18n FAQ 门控 12-30 | rush 页 `RUSH.whatsapp` 病句 `我想詢即日印刷`、非 FAQ 中文残留与 en/ja 中文 H1 仍严格等 12-30 FAQ 门 → 2027-01-06 正文门（H1 另须 K3 单批批准） |
+| 4. WhatsApp／邮件／报价表单 | ① 42 页 WA 技术标签泄漏 **42/42 → 0/42**，手机号仍 100% `8619880851334`，预填归因维度不变；② rush 表单由 100% HTTP 400 修复为 Supabase `quotes` + `/api/quote-notify/` + 全资料 WA 兜底，线上 `<form>` SSR 0 差异；③ **邮件落箱经 K3 一手确认畅通** | 询盘转化链路技术侧已清障；不再发测试 POST。后续看真实自然询盘质量 |
+| 5–8. 合格询盘 → 人工报价 → 确认订单 → 线下收款 | 客户报价格式走 WA/邮件/表单带全规格数量交期；支付 checkout/cart/Airwallex 不作成交口径 | 合格询盘数、人工报价时长、订单额与线下收款台账仍无结构化机器表 → 主战略 KPI 报告继续写 `UNKNOWN/待人工台账`，不用 GSC 点击冒充询盘或成交 |
+
+**PM 结论**：昨晚三项修复属于「漏单/污染询盘止血」，它们的价值通过**下一笔真实询盘的首句干净度、字段完整度与报价效率**体现，而不是 GSC 排名或 CTR 的直接跳升。评价昨晚三项效果最早也要等 GSC `actual_data_end >= 2026-12-25`（约 `2026-12-28` 之后），且 C109 清洁后测窗口须满 7 个完整 PT 日（`12-25..12-31`，最早约 `2027-01-02` 数据到齐）。**严禁用今天或今晚抓到的 GSC 去评判昨晚 21:13 才上线的改动。**
+
+### 20.2 五车道触发与 K3.2 Flash「标准思考」配置核验（无需改调度库）
+
+- **模型与思考档位事实**：DSH `desktop/cordis.patch.yml` L34–37 对 `k3d2-flash` 定义的 `reasoningEfforts` 仅有 `low`、`high`、`max` 三档（**不存在 `medium`**）；L94–99 `agent-default-model` 为 `provider=kimi-coding`、`model=k3d2-flash`、`reasoningEffort=low`。12-24 模型切换审计文件明确记载 **`reasoningEffort=low` 即 K3 拍板的「K3.2 Flash 标准思考」**，且 12-24 三轮自然运行（12:05 k3-review、18:07 watchdog、18:17 daily）的 `request/header` 均实测为 `kimi-coding/k3d2-flash/low` 并全部 `VERIFIED_PASS`。结论：**K3 要求的「K3.2 flash 标准思考」已经在五车道生效**，host 未改动 `schedule.json` 存储，Windows `\ZP-*` 五条任务继续保持 `Disabled` 防双跑。
+- **夜间运行与调度 SSoT**：12-24 18:17 daily 合法 `NO_OP` 收尾后夜间无车道运行，`lane.lock` 不存在，`src/` 干净。`schedule.json`（`C:\Users\Administrator\.dsh\storages\schedule.json`）5 个 `status=active` 的 rrule 下次触发时刻（Asia/Shanghai）：
+  - 今日 **12:05** `ZP-k3-review`、**18:07** `ZP-cron-watchdog`、**18:17** `ZP-daily-content`、**19:23** `ZP-weekly-meta`（周五 rrule，自切 K3.2 后的首次自然周复盘轮，内联 prompt 要求跑 `strategy-feedback.py --period weekly`、不跑 monthly——今天 12-25 是 12 月第 4 个周五）；
+  - 明日 **20:17** `ZP-blog-deepfix`（周六 rrule）。
+
+### 20.3 今晚 19:23 weekly-meta 预检结果与 GSC 供给口径
+
+1. **运行环境实测**：车道 Python（`C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`）`googleapiclient` 正常；用 `.env` 与 `C:\Users\Administrator\gsc-key.json` service account 走本地代理 `127.0.0.1:7890` 实测 GSC API 成功（`query,page` 拉 12-23 单日返回 470 行）。附带发现：车道 Python 的 GA4 Data API 客户端因 `aiohttp` 版本缺 `ClientResponse` 无法 import，但今晚必跑的 `strategy-feedback.py` 纯标准库不调用 GA4，故**非阻断项**，host 未做 pip 环境变更。
+2. **GSC 最新可用日期实测（`--dimensions date --end 2026-12-24`）**：
+   - `2026-12-20`：27 点击 / 1,576 展示 / CTR 1.71% / 位次 20.61
+   - `2026-12-21`：21 / 1,742 / 1.21% / 20.07
+   - `2026-12-22`：21 / 1,835 / 1.14% / 20.42
+   - **`2026-12-23`：11 / 1,661 / 0.66% / 20.96（当前 `actual_data_end`）**；`12-24` 请求 1 天返回 0 行（尚未发布，属正常 GSC 延迟，不是断供）。
+   - 19:23 抓包 `requested_window` 预计 `2026-11-27..2026-12-24`，`actual_data_end` 届时可能为 `12-23` 或推进到 `12-24`，报告必须读 bundle manifest 真值。
+3. **固定词表与行动队列生成器预检**：
+   - `money-keyword-page-map.py --selftest` **16/16 PASS**（原 14 项 + 新增 2 项 `/guide/` 目标归一化测试），用 `--current 12-24 --previous 12-23 --out .hermes/tmp/...` 隔离完整跑通 exit 0、9 份产物齐全。
+   - 已把**严格四步链与顺序原因**写入共享契约：`gsc-three-dimension-bundle.py` → `gsc-query-page-daily.py` → `money-keyword-page-map.py` → `build-priority-action-queue.py`。原因是 `money-keyword-page-map.py` 只*读* `gsc-query-page-manifest.json` 不产它，而 `build-priority-action-queue.py` 强校验该 manifest 的 `csv_sha256` 与磁盘 CSV 一致、且要求 `query-page-analysis-summary.json` 已生成并同窗口。12-24 实际跑通顺序（bundle 12:06:37 → qp-daily 12:07:00）三者 `query×page` SHA 完全一致（`99f464ea…`）。
+   - 其余护栏：`strategy-feedback.py` 不加 `--write-queue` 仍写 `learning-candidates.jsonl` 与 `periodic-review-weekly-2026-12-25.md`（先知不判篡改）；P2-5 指纹 dry-run 已是最新 `ZP-OC-2612` no-op；GEO 无官方导出写 `NO_COMPARABLE_GEO_BASELINE`；weekly 最多出 1 个 CTR 提案且不自我批准、不改 title/meta。
+
+### 20.4 三语词→页精确关系复核：字段语义陷阱、308 归一化与 BRIDGE/CTR 取舍
+
+#### （1）字段语义澄清（直接影响「这个词到底改哪个页面」）
+
+`priority-action-queue.json` 中：
+- `target_url` = `recommended_primary_page`（规则推荐的目标承接页，部分来自 `EXACT_RECOMMENDATIONS` 硬映射）；
+- `main_page_position`（脚本内 `main_position`）与 `main_page_impressions` 属于 **`observed_main_page`（GSC 28d 内该词曝光最高的实际页面）**，**不是 `target_url` 自身的位次**！
+
+这意味着只读 `target_url` + `main_page_position` 会误判「PDP 已经在 15.42 位」。下面用 `gsc-query-page-28d.csv`（12-24 档，SHA `99f464ea…`）逐行还原真实词页对应：
+
+| 查询词（locale） | 28d 词总曝光/点击 | 实测 URL 曝光与自身排名（按曝光降序前 4） | 真实问题诊断与正确承接策略 |
+|---|---|---|---|
+| `china catalog printing`（en） | 99 imp / 0 clk（跨页加权 pos 17.22） | Blog `catalog-printing-china-supplier-guide`：**81 imp @ 15.42**；PDP `catalog-printing`：15 imp @ **26.93**；zh 服务页 3 imp @ 40.33 | `pqa.target_url` 是 PDP，但 15.42 是 **Blog** 的位次。BRIDGE 正解 = **保留 Blog 排名，在 Blog 补指向 PDP 的规格报价桥**（与 `TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION` 选项①一致），已把原始数据补进该卡 `evidence` |
+| `catalog printing china`（en） | 45 imp / 0 clk | Blog：41 imp @ 16.32；PDP：4 imp @ 29.50 | 同上，Blog 主导。另两变体 `catalogue printing china`（35 imp：Blog 21 @ 17.14 / PDP 14 @ 26.93）、`catalogs printing china`（10 imp）同属一簇，统一归入上述一张 catalog 卡，不重复建卡 |
+| `食品包裝袋印刷`（zh-hk） | 79 imp / 0 clk | Blog `food-packaging-printing-guide`：**47 imp @ 11.96**；food-boxes PDP：32 imp @ **43.91** | `pqa.target_url` 给了规则推断的 `/zh-hk/category/packaging/`（既不是实测 Blog 也不是 PDP）——已补证据说明不得据此改 packaging 类目页；正解是把 Blog 流量桥到 food-boxes PDP（守既有 G2 顺序门） |
+| `食品印刷`（zh-hk，pqa 标 CTR） | 204 imp / 0 clk | food-boxes PDP：109 imp @ **16.91**；Blog `food-packaging-printing-guide`：80 imp @ **8.68（首页）** | Blog 已在首页，**保护 Blog 现有 title/正文排名**，主变量放在 food-boxes PDP 的规格/比价与询价吸引力上；PDP 属 `EXP-1223-FOODBOX-TRUTH-PDP`（S=12-24，满 7 个完整 PT 日 `12-24..12-30`，最早满窗约 2027-01-01），`TASK-20261229-FOOD-PACKAGING-G2-BRIDGE` 门控不变 |
+| `戶外貼紙`（zh-hk，BRIDGE） | 446 imp / 0 clk（跨页加权 39.89） | `waterproof-stickers` PDP：151 imp @ **18.29**；`removable-stickers` PDP：132 imp @ **31.31**；category/stickers：66 imp @ 60.85；outdoor-posters：65 imp @ 75.31 | 跨页均值 39.89 被 removable（另一类产品）、深位类目与海报页拖低，但 waterproof PDP 自身已在 **18.29**。不能按跨页均值重写 PDP title，而是做**防水 vs 可移的材质/使用边界区分与错配锚桥** |
+| `防水貼紙`（zh-hk，BRIDGE） | 18 imp / 0 clk | `waterproof-stickers` PDP：8 imp @ **15.88**（实测主承接即目标 PDP）；category/stickers：5 imp @ 40.20 | 与上词同目标 PDP，聚成同一页单变量候选，不开第二张重复卡 |
+| `doujinshi printing`（en，BRIDGE） | 67 imp / 0 clk | `doujinshi-printing` PDP：**58 imp（86.6%）@ 12.83**；category/japan-doujin：9 imp @ 33.89 | 单一主承接 PDP 干净，无 Blog 抢词。按 MANUAL 口径「优先内链锚与规格相关性，不先改 title」，已建 1 张 `2027-01-01` 门禁卡 |
+| `adhesive posters`（en，CTR） | 63 imp / 0 clk | `adhesive-posters` PDP：**63 imp（100%）@ 11.89** | 极干净单承接词，但已被 `TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION` 选项②覆盖（catalog 实验胜后复用规格模块），不另建卡；已补 `evidence` 并修正该卡原 gate「5 个有效日」算术低估（catalog `S=12-22`，清洁 7 日为 `12-22..12-28`，12-31 须以 `cohort-exact-window-retest.py` exit 0 为准） |
+| `膠片餐牌` / `膠卡餐牌`（zh-hk，CTR） | 58 imp / 21 imp | 分散于 `pvc-menus`、`laminated-menus`、`menu-buying-guide` 与 category/menus（各 11–15 位） | 三页意图交叉但单簇曝光仅几十次，暂不建独立卡，留 351 池观察，避免低曝光多页互改 |
+| `2027 利是封`（zh-hk，BRIDGE） | 17 imp / 0 clk | `cny-2027-red-packet-printing-guide` 17 imp @ **11.82** | 季节指南单一承接但曝光仅 17，守季节窗口观察，不为其破例改 title |
+
+#### （2）纸袋克重词与 `/guide/` 308 路由的源头修复
+
+- **线上实测**：`/en/blog/eco-paper-bag-gsm/` 返回 **308 → `/en/guide/eco-paper-bag-gsm/`**，目标 URL 200 且 canonical 自指。原因是 2026-11-28 K3 拍板的 9 个集群 slug 永久归 `/guide/`（`next.config.js` L63–68 精确 slug 301/308），其渲染正文来自 **`src/data/pillar-content.ts`**（`guide/[slug]/page.tsx` L92–93），**不在 `src/data/blog-data/`**。
+- **旧队列隐患**：12-24 `priority-action-queue.json` 中 `paper bag thickness guide`（78 imp）与 `what gsm for paper bags`（25 imp）的 `target_url` 是 `/en/blog/eco-paper-bag-gsm/`（308），`環保材質貼紙` 的 `target_url` 是 `/zh-hk/blog/sticker-materials/`（308）。若车道照 `target_url` 去改 `blog-data/*.json`，**线上页面不会有任何变化**（内容源在 `pillar-content.ts`）。
+- **源头根治（非 `src/` 改动）**：
+  - `scripts/money-keyword-page-map.py` 新增 `guide_cluster_slugs()`（与 `next.config.js` 完全同口径：读 `pillar-content.ts` 全 slug 减去 3 个 pillar）与 `normalize_target_path()`，只在 `recommended_primary()` 出口归一化推荐目标，**不改 GSC 原始 `observed_main_page`**。
+  - `scripts/build-priority-action-queue.py` 的 `target_url` 同步调用归一化（含旧 CSV 兜底），两者自检分别 **16/16 PASS** 与 PASS；在 12-24 数据上模拟 `build_queue` 只有上述 3 个词的 `target_url` 被修正，`action` 分布完全不变（HOLD 23／BRIDGE 18／CTR 14／DEPTH 117／OBSERVE 179），历史快照文件未覆写。
+  - 纸袋克重下一篇 AEO 桥接单列 `TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE`：`write_scope` 直接锁 **`pillar-content.ts` 的 `eco-paper-bag-gsm.content.en`**，`next_check=2027-01-02`（与 12-26 calendar 单篇槽位间隔满 7 天），`approval_gate_satisfied=false`。`paper bag print file requirements`（85 imp，由 `paper-bag-printing-guide` 51 imp @ 15.14 与 `paper-bag-buying-guide` 34 imp @ 12.15 两篇 200 Blog 分流）继续走 351 池 BRIDGE 跟踪与后续单篇选题，不挤占 12-26 槽位。
+  - 全量 URL 健康：88 个唯一 `target_url` 除上述 2 个 308 外无死链——首轮 10 并发探针出现的 12 个 `429` 为 CF 限流，按 1.2s 间隔慢速复测 **12/12 全部 HTTP 200**。后续探针一律限速（并发 ≤2 或间隔 ≥1s）。
+
+#### （3）为什么 BRIDGE 18 项／CTR 14 项只新增 3 张卡（克制建卡原则）
+
+按「一个 URL 一个变量」聚类 32 项 BRIDGE/CTR 后，重叠关系如下：
+- **已有精确覆盖**：food-boxes（`TASK-20261229-FOOD-PACKAGING-G2-BRIDGE`）、catalog 簇与 `adhesive posters`（`TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION`）、`calendar sizes`（12-26 卡）、`rush`（`TASK-20261230-RUSH-EXACT-QUERY-BRIDGE` 2027-01-01 门）、`certificates`（zh meta 卡等 2027-01-01 门）。
+- **存量卡重叠不另建**：`removable-stickers` 已有 `P1-20261208-ZH-REMOVABLE-STICKERS`（仍 `WAITING_K3`，故我们只在 waterproof 新卡的 gate 里写跨页避让，不往 `removable-stickers` 上再压一张冲突卡）；`adhesive-posters`、`roll-up-banners` 已有存量卡。
+- **低曝光观察**：17–28 imp 小簇（利是封、`紙袋 香港` 主承接已 pos 9.37 等）不建执行卡。
+- **最终只新增 3 张高价值且干净的卡**（全部 `SCHEDULED` + `approval_gate_satisfied=false`）：
+  1. `TASK-20261231-WATERPROOF-OUTDOOR-STICKER-BRIDGE`（464 imp 词簇，`next_check=2026-12-31` 且注明满 7 个清洁 PT 日未到则顺延 `DATA_NOT_YET_COMPLETE`）；
+  2. `TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE`（67 imp 单 PDP 主导词，`next_check=2027-01-01`）；
+  3. `TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE`（纸袋克重簇真源卡，`next_check=2027-01-02`）。
+
+### 20.5 12-26 单篇 AEO 卡预放行与明日 blog-deepfix 防撞论证
+
+- **预放行依据（全部实测）**：`calendar-printing-guide` 的 `content` 自 `2026-12-13` commit `5f39471e` 起未变（当前 hash `d73a48c3afdd…` 与 worktree 完全一致，至 12-26 清洁超 12 天，满足 D7）；未出现在 `flywheel-learning-ledger.json`；目标内链 `/en/blog/calendar-sizes-print-reference/` 线上 200 且 canonical 自指；专用护栏 `single-blog-module-guard.js` 自检 **12/12 PASS**。
+- **预放行操作与 `READY=6` 口径**：卡状态由 `SCHEDULED` 置为 `READY`、`approval_gate_satisfied=true`，但 **`next_check=2026-12-26` 保留为硬执行日期下限（今天 12-25 任何车道禁止执行）**。队列总卡数 **97 → 100**，`READY` **5 → 6**；唯一 `READY` 且 `approval_gate_satisfied=true` 的就是这张 blog 卡（其余 5 张旧 READY 卡 `approval_gate_satisfied=false` 不变）。
+- **为什么今天其他车道不会误执行它**：
+  - `daily-content`（今天 18:17）内联 C 明确过滤 `status=READY`、`owner_lane=ZP-daily-content`、`approval_gate_satisfied=true` 三条件，本卡 `owner_lane=ZP-blog-deepfix` 不满足；内联 D 更明确「不得在本車道寫 Blog」。
+  - `k3-review`（今天 12:05）内联首行明确「你不改 src，不寫 Blog，不批准 WAITING_K3」。契约已提前写明 `READY=6` 与预放行事实，k3-review/watchdog 不会把它当异常篡改，也不得重做 3 张 `DONE_DEPLOYED` 卡。
+- **明日 20:17 `ZP-blog-deepfix` 消歧**：明日内联 prompt 的「A. 自由从示例列表挑一篇 + 必跑 `blog-quality-12-rules-guard` 裸退出码」与既有卡边界存在张力。契约已明确：**12-26 轮本卡是唯一授权目标，覆盖内联 A 示例列表与内联 B 新写选项**，验收门用 `single-blog-module-guard.js` 的 `pre_capture` + `post_verify`（只锁 `content` 字段、不新增 en 段 6/7 之外的 FAIL、必含 `/en/blog/calendar-sizes-print-reference/` 且禁死链 slug），严禁为过段 6 编造客户案例或硬塞 LinkedIn/FDA。若锁冲突或护栏不过则写证据充分的 `NO_OP`，不得换写别的 slug。`gsc-leak-guard.js` 独立脚本已确认存在。
+
+### 20.6 下一阶段按最优推荐优先顺序的执行路线图（飞轮节拍）
+
+| 优先级与时间窗 | 动作 | 门禁与验收口径 | 负责层 |
+|---|---|---|---|
+| **P0 · 今天 12-25** | 12:05 k3-review、18:07 watchdog、18:17 daily、19:23 weekly 四个 K3.2 自然轮按新契约运行；host 本轮非 `src` 成果本地归档 commit（不单独 push） | 看 `request/header` 模型/档位、`lane-runs.jsonl` 当日终态、当日报告首段五字段与 `lane.lock` 释放；weekly 走通四步 GSC 链并读 `fixed_set_summary`；GEO 写 `NO_COMPARABLE_GEO_BASELINE` | DSH 车道执行，k3-review 独立验收，host 只读跟踪 |
+| **P1 · 明天 12-26 20:17** | 执行唯一放行的 `calendar-printing-guide` 单篇 AEO 正文模块卡（只改 `en.json` 一个 `content` 字段 + 单向桥链接） | `single-blog-module-guard.js` post_verify exit 0 + `tsc` 基线不升 + 品牌/泄漏门童 0；上线后非执行者独立线上复探 title/meta 逐字未变、FAQ mm=0 | `ZP-blog-deepfix` 执行 → k3-review 复验 |
+| **P2 · 12-30 ～ 2027-01-01** | 10 个注册实验精确清洁 PT 窗口复测（`cohort-exact-window-retest.py --run --all --days 7 --start-mode clean`）；证书 zh TSV meta / en title、food-boxes G2、rush 精确词桥、zh Blog 25 篇英文 meta 与内链 locale 前缀等 `2027-01-01` 门卡集中评审 | exit 0 才可给 `DIRECTION_*`（永不自动 SCALE）；exit 4 一律写 `DATA_NOT_YET_COMPLETE` 顺延。证书 en title 候选文案见 `TASK-20270101-CERT-EN-4DAY-PROOF-TITLE` 卡与契约（当量 56）与 zh meta **仍待 K3 拍板文案**；zh meta 卡须隔离 12-23 改过 content 的两篇文；证书三卡与 `CERT-GENERIC-FAQ-TRUTH` 同 URL 变量互斥，串行须间隔 ≥7 个完整 PT 日或明示耦合 | host/k3-review 汇总证据 → **K3 拍板文案与豁免** → 单批上线 |
+| **P3 · 12-29 ～ 2027-01-02** | C109 会后监测与常青过渡准备；rush FAQ 12-30 D7 门；waterproof、doujinshi 新门禁卡按窗到期复核 | C109 清洁 PT 窗 `2026-12-25..12-31` 最早约 `2027-01-02` 满数据；`TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF` 1 月 4 日前只读（C110 2027-08-14～15、2 月左右申込）；rush FAQ 上线后才启动 `2027-01-06` 正文 i18n，H1 另批 | weekly／k3-review 出裁决包，K3 拍板后分批 |
+| **持续纪律** | 词页对应一律同时核对 `observed_main_page` 与 `target_url`；探针限速防 429；名片接单层已解禁但展示层/301/贺卡资产未拍板不动；错误话术与编造数字零容忍 | `check-brand-mentions.mjs --strict`、`brand-guard`、`gsc-leak-guard`、tsc、encoding 全过；攒批单次 `safe-push.mjs origin_ssh` | 所有执行层 |
+
+数据来源: `.hermes/logs/lane-runs.jsonl`（截至 2026-12-24 18:17 终态）、`C:/Users/Administrator/.dsh/profiles/desktop/cordis.patch.yml` 与 `C:/Users/Administrator/.dsh/storages/schedule.json`（2026-12-25 09:48 只读快照）、`docs/assets/2026-12-24/gsc-query-page-28d.csv`（3,065 行，SHA-256 `99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769`）、`docs/assets/2026-12-24/priority-action-queue.json`（351 项）、2026-12-25 09:50–09:55 实拉 GSC Search Analytics API（`date` 与 `query,page` 维度，service account + 代理 127.0.0.1:7890）与线上 `curl` 探针实测（88 个唯一 `target_url`）、K3 2026-12-25 09:46 邮件落箱一手确认原话；机器汇总见 `docs/assets/2026-12-25/host-morning-preflight-2026-12-25.json`。K3 已确认收到测试邮件，邮件通道闭环；文中所有 GSC 展示/点击/位次均为自然搜索可见性指标，不等于合格询盘、订单或营收。

@@ -272,6 +272,41 @@ def page_locale(url: str) -> str:
     return parts[0] if parts and parts[0] in {"zh-hk", "en", "ja"} else "other"
 
 
+_GUIDE_CLUSTER_CACHE: set[str] | None = None
+
+
+def guide_cluster_slugs(repo_root: Path | None = None) -> set[str]:
+    """9 个永久归 /guide/ 的集群 slug（与 next.config.js GUIDE_CLUSTER_SLUGS 同口径）。"""
+    global _GUIDE_CLUSTER_CACHE
+    if _GUIDE_CLUSTER_CACHE is not None:
+        return _GUIDE_CLUSTER_CACHE
+    rr = repo_root or find_repo_root(Path(__file__))
+    content = (rr / "src/data/pillar-content.ts").read_text(encoding="utf-8")
+    all_slugs = re.findall(r"slug:\s*'([^']+)'", content)
+    pillar_slugs = set()
+    for pname in ("stickerGuidePillar", "flyerGuidePillar", "packagingGuidePillar"):
+        im = content.index("export const " + pname)
+        m = re.search(r"slug:\s*'([^']+)'", content[im:im + 400])
+        if m:
+            pillar_slugs.add(m.group(1))
+    clusters = set(all_slugs) - pillar_slugs
+    _GUIDE_CLUSTER_CACHE = clusters
+    return clusters
+
+
+def normalize_target_path(path: str) -> str:
+    """把推荐行动目标中的集群旧 /blog/<slug> 归一化为 /guide/<slug>，避免指向 308 源链。
+
+    仅用于 recommended_primary（行动目标），绝不改写 GSC 原始观测 observed_main_page。
+    """
+    if not path:
+        return path
+    m = re.fullmatch(r"/(zh-hk|en|ja)/blog/([^/]+)/?", path)
+    if m and m.group(2) in guide_cluster_slugs():
+        return f"/{m.group(1)}/guide/{m.group(2)}/"
+    return path
+
+
 def path_of(url: str) -> str:
     return urlparse(url).path
 
@@ -340,19 +375,19 @@ def weighted(rows: pd.DataFrame) -> float:
 def recommended_primary(locale: str, query: str, main_page: str, query_topic: str, query_intent: str) -> str:
     key = query.lower()
     if key in EXACT_RECOMMENDATIONS:
-        return EXACT_RECOMMENDATIONS[key]
+        return normalize_target_path(EXACT_RECOMMENDATIONS[key])
     if query_intent == "SPEC_INFORMATIONAL" and page_type(main_page) in {"BLOG", "GUIDE", "PDP"}:
-        return path_of(main_page)
+        return normalize_target_path(path_of(main_page))
     if query in GENERIC_CATEGORY_QUERIES and query_topic in CATEGORY_PATHS:
-        return f"/{locale}/category/{CATEGORY_PATHS[query_topic]}/"
+        return normalize_target_path(f"/{locale}/category/{CATEGORY_PATHS[query_topic]}/")
     # 不因 query 主题相同就把具体产品/服务/活动页硬塞进泛类目。
     if page_type(main_page) in {"PDP", "SERVICE", "OTHER"}:
-        return path_of(main_page)
+        return normalize_target_path(path_of(main_page))
     if query_topic in CATEGORY_PATHS:
-        return f"/{locale}/category/{CATEGORY_PATHS[query_topic]}/"
+        return normalize_target_path(f"/{locale}/category/{CATEGORY_PATHS[query_topic]}/")
     if query_topic == "rush":
-        return f"/{locale}/services/rush-printing-delivery/"
-    return path_of(main_page)
+        return normalize_target_path(f"/{locale}/services/rush-printing-delivery/")
+    return normalize_target_path(path_of(main_page))
 
 
 def action_band(pos: float, observed: str, recommended: str, main_type: str, query_intent: str) -> str:
@@ -718,6 +753,23 @@ def selftest() -> int:
         assert page_type("https://zprintpro.com/en/") == "HOME"
         assert page_type("https://zprintpro.com/en/services/rush-printing-delivery/") == "SERVICE"
     t("page_type", _ptype)
+
+    def _guide_set() -> None:
+        cs = guide_cluster_slugs()
+        assert len(cs) == 9, f"expected 9 guide clusters, got {len(cs)}: {sorted(cs)}"
+        assert "eco-paper-bag-gsm" in cs and "sticker-materials" in cs
+        assert "sticker-guide" not in cs and "flyer-guide" not in cs and "packaging-guide" not in cs
+    t("guide_cluster_slugs_set", _guide_set)
+
+    def _guide_norm() -> None:
+        got = recommended_primary("en", "paper bag thickness guide",
+                                  "https://zprintpro.com/en/blog/eco-paper-bag-gsm/",
+                                  "paper-bags", "SPEC_INFORMATIONAL")
+        assert got == "/en/guide/eco-paper-bag-gsm/", got
+        assert normalize_target_path("/zh-hk/blog/sticker-materials") == "/zh-hk/guide/sticker-materials/"
+        assert normalize_target_path("/en/blog/calendar-printing-guide/") == "/en/blog/calendar-printing-guide/"
+        assert normalize_target_path("/en/product/catalog-printing/") == "/en/product/catalog-printing/"
+    t("recommended_target_guide_normalize", _guide_norm)
 
     def _intent() -> None:
         assert intent("paper bag thickness guide") == "SPEC_INFORMATIONAL"

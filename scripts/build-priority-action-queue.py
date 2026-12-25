@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 import tempfile
@@ -24,6 +25,16 @@ FILES = {
     "ja": "ja-protective-keyword-page-map.csv",
 }
 EXPECTED_TOTAL = {"zh-hk": 126, "en": 213, "ja": 12}
+def normalize_target_url(url: str | None) -> str | None:
+    if not url:
+        return url
+    spec = importlib.util.spec_from_file_location("mkpm_for_norm", ROOT / "scripts" / "money-keyword-page-map.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    norm = mod.normalize_target_path(urlparse(url).path if url.startswith("http") else url)
+    return norm if norm else None
+
+
 MANUAL = {
     ("zh-hk", "海報印刷即日"): ("HOLD", "跨页位次跌出 T1，但 same-day-flyers 自身仍为 9.21；不得误改目标页标题。"),
     ("zh-hk", "透明貼紙印刷"): ("HOLD", "PDP 自身位次 5.25，保护现有首页资产。"),
@@ -118,7 +129,7 @@ def build_queue(all_rows: dict[str, list[dict[str, str]]], source_date: str) -> 
             wave = "PROTECT" if action == "HOLD" else "MONITOR" if action == "OBSERVE" else "WAVE_3_DEPTH" if action == "DEPTH" else "WAVE_1_NEAR_PAGE1" if imps >= 30 and min(x for x in (pos, main_pos) if x is not None) <= 20 else "WAVE_2_CONTROLLED"
             queue.append({
                 "locale": locale, "query": r["query"], "topic": r["topic"], "intent_class": r["intent_class"],
-                "action": action, "recommended_wave": wave, "target_url": r.get("recommended_primary_page") or None,
+                "action": action, "recommended_wave": wave, "target_url": normalize_target_url(r.get("recommended_primary_page") or None),
                 "observed_main_page": r.get("observed_main_page") or None,
                 "clicks": inum(r.get("clicks")) if observed else None,
                 "impressions": imps if observed else None,
@@ -186,7 +197,11 @@ def _selftest() -> int:
             raise SystemExit("selftest: missing bundle must fail closed")
         except FileNotFoundError:
             pass
-    print("selftest PASS: actual_data_end=property date end; requested end separated; missing bundle fails closed")
+        assert normalize_target_url("/en/blog/eco-paper-bag-gsm/") == "/en/guide/eco-paper-bag-gsm/"
+        assert normalize_target_url("/zh-hk/blog/sticker-materials/") == "/zh-hk/guide/sticker-materials/"
+        assert normalize_target_url("/en/blog/calendar-printing-guide/") == "/en/blog/calendar-printing-guide/"
+        assert normalize_target_url(None) is None
+    print("selftest PASS: actual_data_end=property date end; requested end separated; missing bundle fails closed; guide target_url normalized")
     return 0
 
 

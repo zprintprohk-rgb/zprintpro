@@ -60,7 +60,7 @@ ja：
 
 ## 5. 2026-12-23 口径补丁（优先级高于上文旧口径，细则见总线契约 〇.五节）
 
-1. **带钱词首页词数 KPI 只用固定词集**：先跑 `python scripts/money-keyword-page-map.py --current <MM-DD> --previous <MM-DD>`（`--selftest` 基线 **14/14**）。T1/T2/T3/T4 与 pos≤10 词数**只准读 `query-page-analysis-summary.json` 的 `fixed_set_summary`**（126/213/12 固定成员）；动态 map 行数波动不作跨窗 SEO 效果结论（12-20「en T1 9→15」已被证明 7/15 是成员漂移）。重点词同时报告跨页加权位次与主承接页 `main_position`。`synthetic_mm_pattern` 与 alipay 支付导航词单列剔除出效果归因。
+1. **带钱词首页词数 KPI 只用固定词集**：先跑 `python scripts/money-keyword-page-map.py --current <MM-DD> --previous <MM-DD>`（`--selftest` 基线 **16/16**，2026-12-25 新增 2 项 /guide/ 目标归一化自检）。T1/T2/T3/T4 与 pos≤10 词数**只准读 `query-page-analysis-summary.json` 的 `fixed_set_summary`**（126/213/12 固定成员）；动态 map 行数波动不作跨窗 SEO 效果结论（12-20「en T1 9→15」已被证明 7/15 是成员漂移）。重点词同时报告跨页加权位次与主承接页 `main_position`。`synthetic_mm_pattern` 与 alipay 支付导航词单列剔除出效果归因。
 2. **KPI 口径（K3 §0.37）**：执行 KPI = GSC 点击、曝光、CTR、平均排名、固定带钱词首页词数与行数；property / page / query×page 三层分开，不混算。不再向 K3 请求 GA4 / 008 / 询盘或 ROI 数据；合格询盘无人工台账写 UNKNOWN（不阻塞周验收）。`NO_VISIBLE_QUERY_ROW_NOT_ZERO` 不当作 0 需求。
 3. **GEO 基线走官方第一方报告（W-GEO-GSC）**：Google 官方 AI features 文档（2026-12-02）明确 GSC **Generative AI performance / Insights report**（query groups 与 impression share）为官方度量，且网站须开启 GSC 的 Search generative AI features 纳入、`llms.txt` 被忽略。每周五先在 `GSC数据/` 查 K3 新导出的官方 Generative AI / AI performance 文件：有则记录 sha256、窗口与 query groups 基线/环比；无则写一行 `NO_COMPARABLE_BASELINE` 提醒 K3 导出，**不用普通 WebSearch 或 SERP 冒充 GEO**，不再反复撞登录墙。固定 12 问仅在环境布尔存在 `PERPLEXITY_API_KEY` 时可跑 `python scripts/geo-perplexity-probe.py --apply` 补充（无 key 不阻塞）。
 4. **P2-5 指纹轮换**：每周五先 `node scripts/rotate-copy-fingerprint.mjs`（dry-run 不加 `--apply`）检查是否非当月档；需轮换写进 NEXT 交 daily/host 执行 `--apply`，weekly 不改 src。

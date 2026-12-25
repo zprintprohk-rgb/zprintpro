@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-12-25T10:05:00+08:00",
+  "preflight_type": "host_morning_preflight_weekly_and_flywheel_gates",
+  "k3_mail_confirmation": {
+    "confirmed_at": "2026-12-25 09:46",
+    "k3_statement_summary": "K3 已在真实邮箱收到数封测试邮件，确认邮件落箱链路畅通，明确不用再做邮件测试。",
+    "closes_open_item": "RushCtaForm 与主 QuoteForm 依赖的生产邮件通知 key（RESEND_API_KEY）配置有效性已获一手实证；host 脚本仍未向生产发测试 POST。",
+    "queue_card_updated": "TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR (DONE_DEPLOYED, result/evidence appended)"
+  },
+  "night_and_lane_bus_facts": {
+    "lane_lock_present_at_check": false,
+    "src_porcelain_clean_at_check": true,
+    "last_lane_runs_in_lane_runs_jsonl": [
+      "2026-12-24 12:05 ZP-k3-review (VERIFIED_PASS, PARTIAL)",
+      "2026-12-24 18:07 ZP-cron-watchdog (VERIFIED_PASS, PARTIAL)",
+      "2026-12-24 18:17 ZP-daily-content (VERIFIED_PASS, NO_OP)"
+    ],
+    "overnight_lane_runs_after_2026_12_24_18_17": 0,
+    "gsc_data_ui_xlsx_latest": "GSC数据/ 手工三语 xlsx 最新仍为 2026-12-06",
+    "official_generative_ai_export_present": false,
+    "geo_baseline_status": "NO_COMPARABLE_GEO_BASELINE"
+  },
+  "model_and_reasoning_effort": {
+    "provider": "kimi-coding",
+    "model": "k3d2-flash",
+    "reasoningEffort": "low",
+    "is_k3_standard_thinking": true,
+    "evidence": [
+      "src/config C:/Users/Administrator/.dsh/profiles/desktop/cordis.patch.yml L34-37: k3d2-flash reasoningEfforts 仅定义 low/high/max（无 medium）",
+      "cordis.patch.yml L94-99 agent-default-model 设为 kimi-coding / k3d2-flash / reasoningEffort=low",
+      "重要文件/2026-12-24-autoclaw-dsh-execution-audit-and-model-switch-selfevolution.md L89 明确记录 reasoningEffort=low 即『K3.2 Flash 标准思考』，系 12-23 K3 拍板切换",
+      "12-24 三个自然轮 k3-review/watchdog/daily request/header 实测均为 kimi-coding/k3d2-flash/low 并 VERIFIED_PASS"
+    ],
+    "schedule_storage_changed": false,
+    "windows_ZP_tasks_kept_disabled": true,
+    "active_dsh_schedules_next_runs": [
+      {
+        "lane": "ZP-k3-review",
+        "at_shanghai": "2026-12-25 12:05"
+      },
+      {
+        "lane": "ZP-cron-watchdog",
+        "at_shanghai": "2026-12-25 18:07"
+      },
+      {
+        "lane": "ZP-daily-content",
+        "at_shanghai": "2026-12-25 18:17"
+      },
+      {
+        "lane": "ZP-weekly-meta",
+        "at_shanghai": "2026-12-25 19:23 (首次 K3.2 自然周复盘轮)"
+      },
+      {
+        "lane": "ZP-blog-deepfix",
+        "at_shanghai": "2026-12-26 20:17"
+      }
+    ]
+  },
+  "gsc_api_and_python_preflight": {
+    "lane_python": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "googleapiclient_import": "OK",
+    "service_account": "zprintpro-gsc-reader@project-11bc79ef-5c9f-4c89-be1.iam.gserviceaccount.com (sc-domain:zprintpro.com)",
+    "proxy_used": "http://127.0.0.1:7890",
+    "date_dim_5d_fetch": {
+      "window_requested": "2026-12-20..2026-12-24",
+      "rows": [
+        {
+          "date": "2026-12-20",
+          "clicks": 27,
+          "impressions": 1576,
+          "ctr_pct": 1.71,
+          "position": 20.61
+        },
+        {
+          "date": "2026-12-21",
+          "clicks": 21,
+          "impressions": 1742,
+          "ctr_pct": 1.21,
+          "position": 20.07
+        },
+        {
+          "date": "2026-12-22",
+          "clicks": 21,
+          "impressions": 1835,
+          "ctr_pct": 1.14,
+          "position": 20.42
+        },
+        {
+          "date": "2026-12-23",
+          "clicks": 11,
+          "impressions": 1661,
+          "ctr_pct": 0.66,
+          "position": 20.96
+        }
+      ],
+      "detected_actual_data_end": "2026-12-23"
+    },
+    "query_page_1d_fetch_2026_12_23": {
+      "rows": 470,
+      "clicks_sum": 2,
+      "impressions_sum": 1031
+    },
+    "ga4_lib_note": "车道 Python import google.analytics.data_v1beta 因 aiohttp 版本缺 ClientResponse 失败；strategy-feedback.py 仅用 stdlib 不依赖 GA4，今晚 weekly 不阻断（不在 host 侧 pip 改动环境）",
+    "expected_tonight_window": "requested_window 预计 2026-11-27..2026-12-24；actual_data_end 以 19:23 实拉 manifest 为准（晨间实测为 2026-12-23）。今晚 GSC 不含 12-24 21:13 上线的三项修复效果，严禁据此评判昨晚批次成败。",
+    "exact_4_step_chain_for_weekly": [
+      "python scripts/gsc-three-dimension-bundle.py --date 2026-12-25 --days 28",
+      "python scripts/gsc-query-page-daily.py --date 2026-12-25 --days 28",
+      "python scripts/money-keyword-page-map.py --current 12-25 --previous 12-24",
+      "python scripts/build-priority-action-queue.py --date 2026-12-25 --previous 12-24"
+    ],
+    "chain_order_evidence": "12-24 实证 bundle generated_at=12:06:37、query-page manifest=12:07:00，三处 query×page SHA 均为 99f464ea…；gsc-query-page-daily 产 gsc-query-page-manifest.json（步 3/4 读窗口与校验 SHA），money-keyword-page-map 产 fixed CSV 与 query-page-analysis-summary.json（步 4 强校验 fixed_set_summary 一致）"
+  },
+  "generator_guide_normalization_fix": {
+    "files_changed": [
+      "scripts/money-keyword-page-map.py",
+      "scripts/build-priority-action-queue.py"
+    ],
+    "selftest": {
+      "money_keyword_page_map": "16/16 PASS",
+      "build_priority_action_queue": "PASS"
+    },
+    "e2e_isolated_run": "money-keyword-page-map --current 12-24 --previous 12-23 --out .hermes/tmp/mkpm-smoke2 exit 0（9 文件齐全）",
+    "why": "9 个集群 slug 永久归 /guide/（next.config.js L63-68），旧 /blog/<cluster> 线上 308；此前 SPEC_INFORMATIONAL 分支回退 path_of(main_page) 把残留旧 URL 当推荐目标，导致 target_url 指向 308 源链且真源在 pillar-content.ts 而非 blog-data。",
+    "simulation_on_12_24": {
+      "target_url_changed_items": 3,
+      "changed_queries": [
+        "paper bag thickness guide",
+        "what gsm for paper bags",
+        "環保材質貼紙"
+      ],
+      "action_counts_unchanged": {
+        "HOLD": 23,
+        "BRIDGE": 18,
+        "CTR": 14,
+        "DEPTH": 117,
+        "OBSERVE": 179
+      }
+    },
+    "target_url_field_semantics": "pqa.target_url = recommended_primary_page（规则推荐目标）；pqa.main_page_position 对应 observed_main_page（GSC 实测曝光最高 URL）的自身位次，不一定是 target_url 的位次。行动前必须同时读 observed_main_page 与原始 query×page 行。"
+  },
+  "pqa_target_url_live_probe": {
+    "unique_target_urls": 88,
+    "permanent_redirect_308_targets": {
+      "/en/blog/eco-paper-bag-gsm/": "308|https://zprintpro.com/en/guide/eco-paper-bag-gsm/",
+      "/zh-hk/blog/sticker-materials/": "308|https://zprintpro.com/zh-hk/guide/sticker-materials/"
+    },
+    "initial_429_urls_rechecked_slowly": "12 个首轮并发触发的 429 URL 以 1.2s 间隔单独 curl 复测全部 HTTP 200，无 404 目标",
+    "probe_discipline_note": "CF 对高并发探针会返回 429，后续探针并发 <=2 或间隔 >=1s，勿把 429 当死链或页面异常。"
+  },
+  "calendar_card_d7_and_release": {
+    "slug": "calendar-printing-guide",
+    "last_changed_commit": "5f39471e (2026-12-13)",
+    "content_sha256_prefix": "d73a48c3afdd",
+    "worktree_matches_head": true,
+    "in_flywheel_learning_ledger": false,
+    "single_blog_module_guard_selftest": "12/12 PASS",
+    "host_prereleased": true,
+    "queue_ready_total": 6,
+    "queue_ready_gate_satisfied_true": 1,
+    "hard_execution_floor": "2026-12-26"
+  },
+  "queue_delta": {
+    "before_total": 97,
+    "after_total": 100,
+    "new_cards": [
+      "TASK-20261231-WATERPROOF-OUTDOOR-STICKER-BRIDGE",
+      "TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE",
+      "TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE"
+    ],
+    "evidence_enriched_existing_cards": [
+      "TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR (result/evidence: K3 邮件确认)",
+      "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE (evidence only)",
+      "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION (evidence + approval_gate 窗口算术修正附注)"
+    ],
+    "non_target_93_cards_deep_equal": true
+  }
+}
