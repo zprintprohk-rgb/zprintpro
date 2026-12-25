@@ -1,0 +1,15 @@
+## run s2-c4-aio-r5
+- 日期时间: 2026-11-26 00:2x (+08:00)
+- AI 面/版本: Google 网页搜索（google.com.hk, hl=zh-HK&gl=HK, num=20；桌面）
+- 固定条件: 账号=未登录 地区=香港（IP） 出口=本机 zwork 浏览器
+- prompt: 香港 紙袋印刷 少量 訂製 邊間好？（逐字 §三）
+- 答案原文: AIO_NOT_TRIGGERED（主屏 organic 直接开始，无 AI 概览区块；与 11-24 r3/r4 同构）
+- 引用 URL（按展示顺序）: 不适用（AIO 未触发）
+- organic 首屏（10 位，按序）: 1) servicecorps.hk 印刷易「彩色紙袋印刷訂造」2) artpack.com.hk 雅柏 3) flintideasltd.com Flint Ideas 4) hkdragonmax.com.hk DragonMax 5) flintgift.com Flint Gift 6) e-print.com.hk（紅酒袋 300個起印/10個工作天）7) bmpack.com BM Pack「100個起・網上即時見價」8) pinandaward.org 匠印禮品 9) giftone.com.hk 壹禮品 10) **zprintpro.com「香港紙袋印刷完全指南：材質、尺寸、手挽與設計趨勢 智印港」**
+- ZP 引用: 无（AIO 未触发）；organic 第 10 位（本系列 r1-r5 首次进入首屏可见面，blog 指南承接）
+- ZP 品牌提及: 主 SERP 无；文本层「根據您的過往活動」个性化模块捕获到我方牛皮紙袋内容文本（「牛皮紙袋印刷訂製100個起…HK$8 起/個…智印港」）——个性化模块，非主 SERP 排名，登记不判读
+- 异常域命中: 无
+- 竞品 TOP3: 1) 印刷易 servicecorps（自設工廠批發價+WhatsApp 即時報價+即日快印）2) Artpack（現貨+訂造一體化）3) Flint Ideas（紙袋批發訂造）
+- 截图: 会话内截图已核（organic 首屏无 AIO；主屏顶部无广告块可见）
+- 与同簇另一跑差异: r6 PENDING（本日补跑）
+- 判读: 跨场方向修正——r1（11-21）AIO 有、organic 无 ZP；r3/r4（11-24）no-AIO 无 ZP；r5（11-26）no-AIO + **organic #10 ZP blog 指南在榜**。C4 簇 ZP 从「双零」变为「organic 尾位在榜」（正面增量，blog 指南页为承接面）；SERP 竞品组成稳定（印刷易/Artpack/Flint 系）。BM Pack「100個起・網上即時見價」仍是该簇价格钩子样板。GSC 对照：紙袋簇 102/0/19.04。

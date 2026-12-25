@@ -1,0 +1,166 @@
+{
+  "experiment": "EXP-1222-EN-CATALOG-PDP",
+  "title": "P1-3 en catalog-printing PDP 采购字段强化与 MOQ 单位修复",
+  "locale": "en",
+  "page_urls": [
+    "https://zprintpro.com/en/product/catalog-printing/"
+  ],
+  "schedule": {
+    "start_mode": "clean",
+    "window_days": 7,
+    "last_touch_label": "P1-3 en catalog PDP 批",
+    "last_touch_cf_completed_at_utc": "2026-12-22T04:53:48Z",
+    "last_touch_live_at_pt": "2026-12-21 20:53:48 -0800",
+    "last_touch_live_at_shanghai": "2026-12-22 12:53:48 +0800",
+    "batch_first_full_pt_day": "2026-12-22",
+    "first_full_post_pt_day": "2026-12-22",
+    "pre_window_pt": {
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "days": 7
+    },
+    "post_window_pt": {
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "days": 7
+    },
+    "post_end_minus_pre_end_days": 7,
+    "projected_earliest_shanghai_data_ready_lag2": "2026-12-30",
+    "projected_earliest_shanghai_data_ready_lag3": "2026-12-31",
+    "projection_disclaimer": "lag2/lag3 日期是按 2026-12-24 实测滞后推算的最早到达日（非承诺）；正式判定只认执行当日 API 实测 actual_data_end。",
+    "strategy_calendar_d7": "2026-12-29"
+  },
+  "actual_data_end_meta": {
+    "generated_at_local": "2026-12-24T12:57:14.328138+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-22",
+    "local_bundle_actual_data_end": "2026-12-22",
+    "actual_data_end": "2026-12-22",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "scope": "DISJOINT_MATCHED_WINDOW_PAGE_AND_QUERY_PAGE_NOT_CAUSAL",
+  "multi_variable_confounders": [
+    "title/meta 与正文/采购字段同批变化（多变量）",
+    "en catalog 主承接 Blog（catalog-printing-china-supplier-guide）与 PDP 分流",
+    "已核实未包含在 3d57624d 的 27 个后续 sku-seo SKU 中，故 last touch 为 1e0db2cc"
+  ],
+  "window_status": "INCOMPLETE_POST_WINDOW",
+  "decision": "MEASURE_INCOMPLETE_WINDOW",
+  "decision_grade_direction_only": false,
+  "scale_allowed": false,
+  "requires_k3_signoff_for_any_scale": true,
+  "reason": "post full PT days available = 1/7 at verified actual_data_end 2026-12-22; need actual_data_end >= 2026-12-28 before reading any direction",
+  "actual_data_end": "2026-12-22",
+  "full_post_pt_days_available": 1,
+  "full_post_pt_days_required": 7,
+  "missing_full_post_pt_days": 6,
+  "pre_days": 7,
+  "post_window_defined_days": 7,
+  "windows_disjoint_and_equal_length": true,
+  "methods_agree": true,
+  "property_date_gap_count": 0,
+  "property_date_gaps_sample": [],
+  "page_metrics_all_queries": {
+    "pre": {
+      "rows": 7,
+      "clicks": 0.0,
+      "impressions": 62.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 21.1452
+    },
+    "post": {
+      "rows": 1,
+      "clicks": 0.0,
+      "impressions": 20.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 35.8
+    },
+    "position_delta_negative_is_better": 14.6548,
+    "ctr_delta_pp": 0.0
+  },
+  "page_metrics_by_url": {
+    "https://zprintpro.com/en/product/catalog-printing/": {
+      "pre": {
+        "rows": 7,
+        "clicks": 0.0,
+        "impressions": 62.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 21.1452
+      },
+      "post": {
+        "rows": 1,
+        "clicks": 0.0,
+        "impressions": 20.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 35.8
+      }
+    }
+  },
+  "query_page_cohort_intersection": {
+    "pairs": 4,
+    "pre": {
+      "clicks": 0.0,
+      "impressions": 21.0,
+      "weighted_position": 27.8571
+    },
+    "post": {
+      "clicks": 0.0,
+      "impressions": 5.0,
+      "weighted_position": 20.0
+    },
+    "direction_counts": {
+      "improved": 2,
+      "degraded": 2,
+      "flat": 0
+    }
+  },
+  "pair_churn_matched_window": {
+    "pre_unique_pairs": 16,
+    "post_unique_pairs": 15,
+    "lost_pairs": 12,
+    "added_pairs": 11,
+    "lost_impression_mass_ratio": 0.625,
+    "significant_lost_ratio": 0.5,
+    "routing_loss_signal": true,
+    "window_mismatch_present": false,
+    "pre_all_selected_query_page_sums": {
+      "clicks": 0.0,
+      "impressions": 56.0,
+      "weighted_position": 22.375
+    },
+    "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+  },
+  "watch_queries": {
+    "china catalog printing": {
+      "pre_present_in_query_page_rows": true,
+      "post_present_in_query_page_rows": true,
+      "pre": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "weighted_position": 13.0
+      },
+      "post": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "weighted_position": 47.0
+      },
+      "position_delta_negative_is_better": 34.0,
+      "note": null
+    },
+    "catalog printing china": {
+      "pre_present_in_query_page_rows": true,
+      "post_present_in_query_page_rows": false,
+      "pre": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "weighted_position": 11.0
+      },
+      "post": null,
+      "position_delta_negative_is_better": null,
+      "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+    }
+  }
+}

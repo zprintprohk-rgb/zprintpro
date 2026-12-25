@@ -1,0 +1,151 @@
+{
+  "experiment": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+  "title": "P2-1/P2-1b zh 海報 posters hub 单一主承接、价格阶梯与对比表（含延迟推送修正）",
+  "locale": "zh-hk",
+  "page_urls": [
+    "https://zprintpro.com/zh-hk/category/posters/"
+  ],
+  "schedule": {
+    "start_mode": "clean",
+    "window_days": 7,
+    "last_touch_label": "12-23 类目 schema 清理",
+    "last_touch_cf_completed_at_utc": "2026-12-23T12:09:55Z",
+    "last_touch_live_at_pt": "2026-12-23 04:09:55 -0800",
+    "last_touch_live_at_shanghai": "2026-12-23 20:09:55 +0800",
+    "batch_first_full_pt_day": "2026-12-23",
+    "first_full_post_pt_day": "2026-12-24",
+    "pre_window_pt": {
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "days": 7
+    },
+    "post_window_pt": {
+      "start": "2026-12-24",
+      "end": "2026-12-30",
+      "days": 7
+    },
+    "post_end_minus_pre_end_days": 7,
+    "projected_earliest_shanghai_data_ready_lag2": "2027-01-01",
+    "projected_earliest_shanghai_data_ready_lag3": "2027-01-02",
+    "projection_disclaimer": "lag2/lag3 日期是按 2026-12-24 实测滞后推算的最早到达日（非承诺）；正式判定只认执行当日 API 实测 actual_data_end。",
+    "strategy_calendar_d7": "2026-12-29"
+  },
+  "actual_data_end_meta": {
+    "generated_at_local": "2026-12-24T12:57:14.328138+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-22",
+    "local_bundle_actual_data_end": "2026-12-22",
+    "actual_data_end": "2026-12-22",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "scope": "DISJOINT_MATCHED_WINDOW_PAGE_AND_QUERY_PAGE_NOT_CAUSAL",
+  "multi_variable_confounders": [
+    "关键 P2-1b 提交（1f754584/6d0c1695/031e73dc 等 7 个 src 提交）未在 12-22 推送，实际随 0dbdb735 于 12-23 12:26(+08) 首次 push、CF 12:28:26 上线",
+    "12-23 T2 category schema stripInlineMd 后续叠加",
+    "海報类目 hub 与 a2-posters PDP 分流（海報印刷 PDP 主行 ~34.72）",
+    "多变量"
+  ],
+  "window_status": "INCOMPLETE_POST_WINDOW",
+  "decision": "MEASURE_INCOMPLETE_WINDOW",
+  "decision_grade_direction_only": false,
+  "scale_allowed": false,
+  "requires_k3_signoff_for_any_scale": true,
+  "reason": "post full PT days available = 0/7 at verified actual_data_end 2026-12-22; need actual_data_end >= 2026-12-30 before reading any direction",
+  "actual_data_end": "2026-12-22",
+  "full_post_pt_days_available": 0,
+  "full_post_pt_days_required": 7,
+  "missing_full_post_pt_days": 7,
+  "pre_days": 7,
+  "post_window_defined_days": 7,
+  "windows_disjoint_and_equal_length": true,
+  "methods_agree": true,
+  "property_date_gap_count": 0,
+  "property_date_gaps_sample": [],
+  "page_metrics_all_queries": {
+    "pre": {
+      "rows": 6,
+      "clicks": 0.0,
+      "impressions": 98.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 27.2959
+    },
+    "post": {
+      "rows": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr_pct": 0.0,
+      "weighted_position": null
+    },
+    "position_delta_negative_is_better": null,
+    "ctr_delta_pp": 0.0
+  },
+  "page_metrics_by_url": {
+    "https://zprintpro.com/zh-hk/category/posters/": {
+      "pre": {
+        "rows": 6,
+        "clicks": 0.0,
+        "impressions": 98.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 27.2959
+      },
+      "post": {
+        "rows": 0,
+        "clicks": 0,
+        "impressions": 0,
+        "ctr_pct": 0.0,
+        "weighted_position": null
+      }
+    }
+  },
+  "query_page_cohort_intersection": {
+    "pairs": 0,
+    "pre": {
+      "clicks": 0,
+      "impressions": 0,
+      "weighted_position": null
+    },
+    "post": {
+      "clicks": 0,
+      "impressions": 0,
+      "weighted_position": null
+    },
+    "direction_counts": {
+      "improved": 0,
+      "degraded": 0,
+      "flat": 0
+    }
+  },
+  "pair_churn_matched_window": {
+    "pre_unique_pairs": 20,
+    "post_unique_pairs": 0,
+    "lost_pairs": 20,
+    "added_pairs": 0,
+    "lost_impression_mass_ratio": 1.0,
+    "significant_lost_ratio": 1.0,
+    "routing_loss_signal": true,
+    "window_mismatch_present": false,
+    "pre_all_selected_query_page_sums": {
+      "clicks": 0.0,
+      "impressions": 81.0,
+      "weighted_position": 30.2469
+    },
+    "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+  },
+  "watch_queries": {
+    "海報印刷": {
+      "pre_present_in_query_page_rows": true,
+      "post_present_in_query_page_rows": false,
+      "pre": {
+        "clicks": 0.0,
+        "impressions": 20.0,
+        "weighted_position": 36.45
+      },
+      "post": null,
+      "position_delta_negative_is_better": null,
+      "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+    }
+  }
+}
