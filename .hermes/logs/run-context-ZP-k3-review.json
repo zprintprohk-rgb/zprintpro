@@ -1,11 +1,11 @@
 {
   "lane": "ZP-k3-review",
-  "generated_at": "2026-12-18 12:05:05",
+  "generated_at": "2026-12-25 12:05:05",
   "repo": "F:\\zprintpro-nextjs",
   "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
   "idempotency": {
-    "this_run_key": "95cbd212f9792e34",
-    "day": "2026-12-18",
+    "this_run_key": "3caad366bcb467d4",
+    "day": "2026-12-25",
     "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
   },
   "preflight": {
@@ -35,12 +35,12 @@
       {
         "name": "prev_run_known",
         "ok": true,
-        "detail": "总线最近记录 verdict=PARTIAL @ 2026-12-17 12:06:09"
+        "detail": "总线最近记录 verdict=PARTIAL @ 2026-12-24 12:16:01"
       },
       {
         "name": "lane_status_available",
         "ok": true,
-        "detail": "verdict=ATTENTION problems=3; refreshed_stale=True; refresh=exit=1"
+        "detail": "verdict=ATTENTION problems=1; refreshed_stale=False; refresh=not_needed"
       },
       {
         "name": "coordination_board",
@@ -56,19 +56,19 @@
   },
   "lock": {
     "lane": "ZP-k3-review",
-    "pid": 13760,
-    "acquired_at": "2026-12-18 12:05:05",
-    "acquired_ts": 1797566761.8237035,
+    "pid": 25096,
+    "acquired_at": "2026-12-25 12:05:05",
+    "acquired_ts": 1798171505.7905645,
     "host": "JEROME"
   },
   "previous_run": {
     "bus_record": {
-      "run_id": "ZP-k3-review-20261217T120609-26532",
+      "run_id": "ZP-k3-review-20261224T121601-24796",
       "lane": "ZP-k3-review",
       "trigger": "dsh",
-      "fired_at": "2026-12-17 12:05:09",
-      "ended_at": "2026-12-17 12:06:09",
-      "idempotency_key": "a6e44ed7be59410f",
+      "fired_at": "2026-12-24 12:05:06",
+      "ended_at": "2026-12-24 12:16:01",
+      "idempotency_key": "6292d5f1662e132d",
       "key_consumed": true,
       "dsh_exit": null,
       "wrapper_exit": null,
@@ -78,7 +78,7 @@
       "guard": {
         "ok": true
       },
-      "report": ".hermes/logs/2026-12-17-ZP-k3-review.md",
+      "report": ".hermes/logs/2026-12-24-ZP-k3-review.md",
       "report_auto_generated": false,
       "files": [],
       "pushed": false,
@@ -88,9 +88,10 @@
       "delivered_summary": "",
       "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
     },
-    "latest_report": ".hermes/logs/2026-12-17-ZP-k3-review.md",
+    "latest_report": ".hermes/logs/2026-12-24-ZP-k3-review.md",
     "delivered_files_from_report": [
-      "`.hermes/logs/2026-12-17-ZP-k3-review.md`（本文件）；`.hermes/logs/independent-verify-2026-12-17.json`（運行面 + 7 URL 斷言 + 12-16 交付核驗 + 12-16 GSC + blocker 包）；**收尾將跑 `scripts\\lane-bus.cmd finish --lane ZP-k3-review`**；零 `src/`、零 Blog、零賬本/隊列/看板/歷史報告改寫"
+      "`.hermes/logs/2026-12-24-ZP-k3-review.md`（本報告）；`.hermes/logs/independent-verify-2026-12-24.json`（14",
+      "076 B 獨立驗收明細）；`docs/assets/2026-12-24/`（本車 12:06 新抓 `gsc-bundle-manifest.json` + `gsc-property-28d.csv` / `gsc-page-28d.csv` / `gsc-query-page-28d.csv`，並重跑 `gsc-query-page-daily.py` 刷新 qxp manifest / slot-audit / digest / ga4 CSV）；`.hermes/reports/2026-12-24-cohort-EXP-1208-HUB-4.json`、`-EXP-1212-TRANSPARENT.json`、`-EXP-1212-DESIGN-FILE-ZH.json`、`-EXP-1216-FOODBOXES.json`；`.hermes/logs/flywheel-learning-ledger.json`（**只** append `update_log` `round-2026-12-24` note + `updated_at`；不動任何 experiment verdict、不寫 learning-candidates）；`.hermes/tmp/k3-review-2026-12-24/`（實抓 HTML、raw_probe.json、summary.json、hreflang_check.json、quote_notify_probe.json 等）；finish 後 `.hermes/logs/dsh-reconcile-2026-12-24.json`。**零 `src/`、零 Blog、零 title/meta、零 queue status 改動；未刪/改 checkout、購物車、Airwallex；未改 scheduler / Windows 任務 / C 盤 DSH 憑據；未 git commit / push。**"
     ]
   },
   "sibling_lanes": [
@@ -110,18 +111,26 @@
   "retry_queue": [
     {
       "kind": "FOLLOW_UP_PARTIAL",
-      "run_id": "ZP-k3-review-20261217T120609-26532",
+      "run_id": "ZP-k3-review-20261224T121601-24796",
       "reason": "真实交付已完成; 仅处理 NEXT, 不得重做 DELIVERED",
-      "next": "①（host，P0）push `21ebb4d6`（blog 長文標題裁定，local ahead 1；origin_ssh=`4a1727f0`）並收 12-17 k3 報告/JSON；②（daily 下輪，P1）按 12-16 daily NEXT 選下一篇 G1 零點擊頁（ja small-batch / en small-batch 優先；food-boxes en/ja 待 zh 7d 後；a2-posters 仍卡 D1）；③（K3，P1）D1 posters 三套價 / D3 ja 無源聲明 + doujin `24h 特急` title 待拍板；D2 已完全關閉",
-      "report": ".hermes/logs/2026-12-17-ZP-k3-review.md",
+      "next": "①（daily，P1，**今晚 12-24 18:17 可執行，非 src**）修 `scripts/build-priority-action-queue.py:161` 把 `actual_data_end` 誤寫成請求窗末日 → 改讀同日 bundle manifest `property.actual_data_end`（12-24 真值 `2026-12-22`）→ T1；②（daily，P1，**12-30 D7 門後才動 src**）證書 3 頁清除共享泛用 FAQ 的 `50–100` 起訂（撞本頁 10 起）與硬交期/硬運時（T2）；③（daily，P1，**12-30 D7 門後**）en/ja rush 可見 FAQ 與 FAQPage schema 從粵語中文改回本語種單源輸出（目前 mm=0 是靠中文 schema 對齊中文可見，en main 仍 988 CJK 字）→ T3；今晚 12-24 18:07 watchdog / 18:17 daily 是切換 `kimi-coding/k3d2-flash` 後首個 watchdog/daily 自然驗證窗。WAITING_K3 3 條見 §5。",
+      "report": ".hermes/logs/2026-12-24-ZP-k3-review.md",
       "candidate_files": []
     }
   ],
-  "suppressed_retry_queue": [],
+  "suppressed_retry_queue": [
+    {
+      "kind": "SUPPRESSED_RESOLVED_DAY",
+      "day": "2026-12-21",
+      "status": "FAILED",
+      "resolved_by_day": "2026-12-22",
+      "reason": "后续日期已有 OK/PARTIAL/NO_OP 真实终态报告; 历史总线不改写, 不重复恢复"
+    }
+  ],
   "coordination": {
     "board_path": ".hermes/logs/coordination-board.json",
     "available": true,
-    "run_date": "2026-12-18",
+    "run_date": "2026-12-25",
     "ready_task_ids": [
       "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL"
     ],
@@ -202,8 +211,8 @@
       },
       "weekly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-weekly-2026-12-11.json",
-        "review_date": "2026-12-11"
+        "path": ".hermes/logs/periodic-review-weekly-2026-12-18.json",
+        "review_date": "2026-12-18"
       },
       "monthly_review": {
         "available": true,

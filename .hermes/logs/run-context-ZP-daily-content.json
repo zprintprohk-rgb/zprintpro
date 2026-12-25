@@ -1,11 +1,11 @@
 {
   "lane": "ZP-daily-content",
-  "generated_at": "2026-12-17 18:17:06",
+  "generated_at": "2026-12-24 18:17:10",
   "repo": "F:\\zprintpro-nextjs",
   "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
   "idempotency": {
-    "this_run_key": "5cb1183342b108f3",
-    "day": "2026-12-17",
+    "this_run_key": "4be595b3148a8582",
+    "day": "2026-12-24",
     "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
   },
   "preflight": {
@@ -35,12 +35,12 @@
       {
         "name": "prev_run_known",
         "ok": true,
-        "detail": "总线最近记录 verdict=PARTIAL @ 2026-12-16 18:21:35"
+        "detail": "总线最近记录 verdict=FAILED @ 2026-12-23 19:42:28"
       },
       {
         "name": "lane_status_available",
         "ok": true,
-        "detail": "verdict=ATTENTION problems=5; refreshed_stale=False; refresh=not_needed"
+        "detail": "verdict=ATTENTION problems=3; refreshed_stale=False; refresh=not_needed"
       },
       {
         "name": "coordination_board",
@@ -56,77 +56,90 @@
   },
   "lock": {
     "lane": "ZP-daily-content",
-    "pid": 6644,
-    "acquired_at": "2026-12-17 18:17:06",
-    "acquired_ts": 1797502626.6044233,
+    "pid": 3192,
+    "acquired_at": "2026-12-24 18:17:10",
+    "acquired_ts": 1798107431.0684054,
     "host": "JEROME"
   },
   "previous_run": {
     "bus_record": {
-      "run_id": "ZP-daily-content-20261216T182135-20876",
+      "run_id": "ZP-daily-content-recover-20261223T194228-35152",
       "lane": "ZP-daily-content",
       "trigger": "dsh",
-      "fired_at": "2026-12-16 18:17:06",
-      "ended_at": "2026-12-16 18:21:35",
-      "idempotency_key": "4c9f73acc4e6f8de",
-      "key_consumed": true,
+      "phase": "recovery",
+      "fired_at": "2026-12-23 18:17:07",
+      "ended_at": "2026-12-23 19:42:28",
+      "idempotency_key": "20056d822f33ce08",
+      "key_consumed": false,
       "dsh_exit": null,
       "wrapper_exit": null,
-      "verdict": "PARTIAL",
-      "state": "completed",
-      "blocked_reason": "",
+      "verdict": "FAILED",
+      "state": "failed",
+      "blocked_reason": "DSH session-6b558412-d98c-4010-9b4c-fb8ca1101222 ended at step 37 with 402 Insufficient Balance (request_id 74063ef6-f650-43f3-917d-4a30e7558405, code QUOTA) after preflight and GSC bundle fetch; orphan lock recovered past 3600s TTL",
       "guard": {
         "ok": true
       },
-      "report": ".hermes/logs/2026-12-16-ZP-daily-content.md",
-      "report_auto_generated": false,
+      "report": ".hermes/logs/2026-12-23-ZP-daily-content.failure.md",
+      "report_auto_generated": true,
       "files": [],
       "pushed": false,
       "head": "",
-      "source": "dsh-lane-bus.py",
-      "note": "",
+      "source": "dsh-lane-bus.py#recover",
+      "note": "Stale lock (>3600s) closed by recover with truthful FAILED record; no historical bus rows backfilled.",
       "delivered_summary": "",
-      "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
+      "host_finalize": "NONE_RECOVERY_ONLY",
+      "recovery_context": {
+        "lock_pid": 33108,
+        "lock_host": "JEROME",
+        "ledger_run_id": "ZP-daily-content-20261223T181707-30148",
+        "ledger_started_at": "2026-12-23 18:17:08",
+        "ledger_matches_lock": true,
+        "last_checkpoint": null
+      }
     },
-    "latest_report": ".hermes/logs/2026-12-16-ZP-daily-content.md",
+    "latest_report": ".hermes/logs/2026-12-20-ZP-daily-content.md",
     "delivered_files_from_report": [
-      "`src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx`（**+27/−0**，commit **`7733cfa4`**，本地；`food-boxes × zh-hk` 直答塊，`data-direct-answer=\"food-boxes\"`）· `docs/assets/2026-12-16/{gsc-bundle-manifest.json",
-      "gsc-property-28d.csv",
-      "gsc-page-28d.csv",
-      "gsc-query-page-28d.csv}`（同日 API 三維 OK）· `.hermes/logs/2026-12-16-gsc-recount.json`（xlsx 12-06 復算 + API 12-16 三窗/三維，雙方法一致）· `.hermes/logs/2026-12-16-money-word-layers.json`（G1–G4 新檔 + food_boxes_rows）· 本報告 + `.hermes/logs/2026-12-16-ZP-daily-content-evidence.json` · `.hermes/logs/flywheel-learning-ledger.json`（append `EXP-1216-FOODBOXES-G1-DIRECT-ANSWER`）· `.hermes/regression-guard/bypass-audit.jsonl`（追加 1 行）"
+      "`.hermes/logs/2026-12-20-gsc-recount.json`（**本輪 fresh 三維 API bundle 雙方法復算**：property/page/query×page method A==B 全等；xlsx 12-06 圖表 sheet 3 窗 + 3 市場 openpyxl 重算＝12-19 stored 值全等；property 24h/7d method B）· `.hermes/logs/2026-12-20-money-word-layers.json`（用 **12-20 fresh query×page CSV** 重算；G1 55 / G2 37 / G3 78 / G4 150；kept 320；band_sum_check 320）· `docs/assets/2026-12-20/gsc-bundle-manifest.json` + `gsc-property-28d.csv` + `gsc-page-28d.csv`（本輪 23:47:24 新抓，status OK）— `gsc-query-page-28d.csv` 同次覆寫但 sha `786018fb…` 與上午 OK manifest 完全一致（未變）· `.hermes/logs/flywheel-learning-ledger.json`（`data_supply.status/latest_api/query_page_join/note_1220/updated_at`、`updated_at`、`update_log` append `round-2026-12-20`）· `.hermes/logs/2026-12-20-ZP-daily-content-evidence.json` · 本報告 · 臨時可復算腳本 `.hermes/_tmp_gsc_recount_1220.py` / `.hermes/_tmp_money_1220.py` / `.hermes/_tmp_ledger_update_1220.py` / `.hermes/_tmp_evidence_1220.py`（untracked，與前輪同）。**零 `src/` 改動、零內容批次、零 title/H1/meta、零新 Blog、零新實驗、零 learning candidate、零 push。**"
     ]
   },
   "sibling_lanes": [
     {
       "lane": "ZP-k3-review",
       "status": "PARTIAL",
-      "report": "2026-12-17-ZP-k3-review.md",
+      "report": "2026-12-24-ZP-k3-review.md",
       "start": "12:05"
     }
   ],
   "retry_queue": [
     {
-      "kind": "FOLLOW_UP_PARTIAL",
-      "run_id": "ZP-daily-content-20261216T182135-20876",
-      "reason": "真实交付已完成; 仅处理 NEXT, 不得重做 DELIVERED",
-      "next": "①（host，P0）推送本地 commits：本車道 `7733cfa4`（food-boxes 直答塊）+ 本輪 docs commit，另 `71cf3d21`（人手 18:16 四 hub D7，未推）一併在 remote 之前（上次 push 3ee6ff97 @ 18:15:30 +08，10 min 門最早 18:25:30；本輪 18:21:35 收尾未到窗）；重跑完整 pre-commit hook（sandbox 阻擋 bash/ssh spawn，Win32 error 5）→ CF Pages success → `verify-deploy.mjs`；②（ZP-k3-review，獨立）復探 `/zh-hk/product/food-boxes/` 見 `食品包裝盒 · 直接答案` 塊與 6 組真值（100 個 / HK$2.5 起 / 500 個 85 折 / 1,000 個 7 折 / 350g·400g / 15×10×5–25×20×8cm），並確認 title/H1/meta 未動；③（daily 下輪）批2 下一篇 `a2-posters` 仍卡 D1，避開；候選 = ja small-batch-stickers（G1 54@8.02）或 en small-batch 進一步直答；food-boxes en/ja 適配待 zh 7d 復測後（草案 §4.4），不三語同構鋪量；④（K3，P1）D1 posters 三套價 / D3 ja 無源聲明 / food-boxes 同頁交期（3-5 天 vs 以報價確認）與刀模（免費刀模 vs 刀模費用按報價確認）口徑統一；⑤（K3-admin，P1）補 24h/7d/28d 新鮮 Excel 匯出（12-06 檔已 243.9h，72h 門 BREACHED；API 12-16 已 OK）",
-      "report": ".hermes/logs/2026-12-16-ZP-daily-content.md",
+      "kind": "RETRY_OF",
+      "run_id": "ZP-daily-content-recover-20261223T194228-35152",
+      "reason": "DSH session-6b558412-d98c-4010-9b4c-fb8ca1101222 ended at step 37 with 402 Insufficient Balance (request_id 74063ef6-f650-43f3-917d-4a30e7558405, code QUOTA) after preflight and GSC bundle fetch; orphan lock recovered past 3600s TTL",
       "candidate_files": []
-    }
-  ],
-  "suppressed_retry_queue": [
+    },
     {
-      "kind": "SUPPRESSED_RESOLVED_DAY",
-      "day": "2026-12-13",
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-20",
       "status": "BLOCKED",
-      "resolved_by_day": "2026-12-14",
-      "reason": "后续日期已有 OK/PARTIAL/NO_OP 真实终态报告; 历史总线不改写, 不重复恢复"
+      "notes": [
+        "锁被 ZP-cron-watchdog 持有 (0.4 min)"
+      ]
+    },
+    {
+      "kind": "UNRESOLVED_DAY",
+      "day": "2026-12-23",
+      "status": "FAILED",
+      "notes": [
+        "DSH session-6b558412-d98c-4010-9b4c-fb8ca1101222 ended at step 37 with 402 Insufficient Balance (request_id 74063ef6-f650-43f3-917d-4a30e7558405, code QUOTA) after preflight and GSC bundle fetch; orphan lock recovered past 3600s TTL",
+        "ran but no report file dated 2026-12-23"
+      ]
     }
   ],
+  "suppressed_retry_queue": [],
   "coordination": {
     "board_path": ".hermes/logs/coordination-board.json",
     "available": true,
-    "run_date": "2026-12-17",
+    "run_date": "2026-12-24",
     "ready_task_ids": [
       "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
       "FIX-20261126-DOUJIN-SEMANTIC-FIX",
@@ -187,7 +200,7 @@
         "retry_at": null,
         "exit_criteria": "【2026-11-27 K3 D3 拍板收窄】① SB 本地內容串（8 條字串 + zh-Hant bullet 語義類，僅 write_scope 7 文件範圍）在線復探 0 命中（含全角/半角破折號變體）；full refund 共享組件（FreeSampleBanner / category-seo-content.ts L4703 / RushDeliveryFAQ / TrustBadgeBlock / WhyChooseUs / ProductWhyChooseUs）【剔出本卡驗收】，歸 FIX-20261127-FULL-REFUND-SITEWIDE 卡（K3 三選一：保留/條件化/刪除）② 不引入新硬承諾（兩工具交叉復掃）③ 门童全量 0 red + tsc 基線不升 ④ online_verify 由獨立验收（k3-review）翻转，lane 不得自翻 PASS",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": "【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW + small-batch T1 HOLD（8.75 保护中）：12-30 前不改 src，须 K3 复核（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
         "execution_commit": null,
         "decision_record": null
       },
@@ -231,7 +244,7 @@
         "retry_at": "2026-11-26",
         "exit_criteria": "① audit A/B/C/D 表可执行类锚点在线复探 0 命中（语义类非精确串）② 不引入新硬承诺（双工具交叉复扫）③ sku-seo-data.ts 改动走 CSV 重生成且计数断言过 ④ 门童全量 0 red + tsc 基线不升 ⑤ online_verify 由 k3-review 独立翻转",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": "【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 前只读核验不改 src，避免叠加旧批变量污染固定词复测（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
         "execution_commit": null,
         "decision_record": null
       },
@@ -277,7 +290,7 @@
         "retry_at": null,
         "exit_criteria": "① 12 页直答块在线且首 150 字三问直答 ② WA 预填 7 字段全页在位 ③ 文案层 GSC/探针黑话 0 命中（门童 #16）+ 编造数字 0 命中（门童 #1）④ 无新增硬承诺（两工具交叉复扫）⑤ 门童全量 0 red + tsc 基线不升 ⑥ online_verify 由 k3-review 独立翻转 ⑦ 下轮 W4 探针复测直答块形态",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": "K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：food-boxes/a2/transparent 涉 12-29/12-30 复测窗与 G2 排期，12-30 前不改 src（契约 §〇.五-3）；原记录：K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
         "execution_commit": null,
         "decision_record": null
       }
@@ -302,8 +315,8 @@
       },
       "weekly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-weekly-2026-12-11.json",
-        "review_date": "2026-12-11"
+        "path": ".hermes/logs/periodic-review-weekly-2026-12-18.json",
+        "review_date": "2026-12-18"
       },
       "monthly_review": {
         "available": true,

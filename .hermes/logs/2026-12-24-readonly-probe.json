@@ -1,0 +1,32 @@
+[
+ {
+  "url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+  "status": 200,
+  "bytes": 245448,
+  "challenge_page": false
+ },
+ {
+  "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+  "status": 200,
+  "bytes": 287022,
+  "challenge_page": false
+ },
+ {
+  "url": "https://zprintpro.com/zh-hk/product/a2-posters/",
+  "status": 200,
+  "bytes": 260929,
+  "challenge_page": false
+ },
+ {
+  "url": "https://zprintpro.com/en/product/transparent-stickers/",
+  "status": 200,
+  "bytes": 261010,
+  "challenge_page": false
+ },
+ {
+  "url": "https://zprintpro.com/zh-hk/category/paper-bags/",
+  "status": 200,
+  "bytes": 287630,
+  "challenge_page": false
+ }
+]

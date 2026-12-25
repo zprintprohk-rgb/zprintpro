@@ -1,11 +1,11 @@
 {
   "lane": "ZP-weekly-meta",
-  "generated_at": "2026-11-27 19:23:00",
+  "generated_at": "2026-12-18 19:29:49",
   "repo": "F:\\zprintpro-nextjs",
   "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
   "idempotency": {
-    "this_run_key": "5d9d752c5405e3f0",
-    "day": "2026-11-27",
+    "this_run_key": "c74f2c7374354e70",
+    "day": "2026-12-18",
     "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
   },
   "preflight": {
@@ -23,19 +23,9 @@
         "detail": "依赖树 OK (328 个包)"
       },
       {
-        "name": "dsh_executable",
+        "name": "trigger_runtime",
         "ok": true,
-        "detail": "dsh CLI found"
-      },
-      {
-        "name": "dsh_credential_environment",
-        "ok": true,
-        "detail": "DEEPSEEK_API_KEY present in process environment (value not inspected)"
-      },
-      {
-        "name": "dsh_effective_provider_model",
-        "ok": true,
-        "detail": "effective provider=deepseek-official model=deepseek-flash; allowed"
+        "detail": "DSH_SESSION: trigger owned by the DSH scheduler; the dsh CLI credential/provider checks are Windows-wrapper-only and are not applicable (declared mode, not a silent skip)"
       },
       {
         "name": "lock_free",
@@ -45,12 +35,12 @@
       {
         "name": "prev_run_known",
         "ok": true,
-        "detail": "总线最近记录 verdict=FAILED @ 2026-11-20 20:58:53"
+        "detail": "总线最近记录 verdict=PARTIAL @ 2026-11-27 19:32:09"
       },
       {
         "name": "lane_status_available",
         "ok": true,
-        "detail": "verdict=ATTENTION problems=5; refreshed_stale=False; refresh=not_needed"
+        "detail": "verdict=ATTENTION problems=4; refreshed_stale=False; refresh=not_needed"
       },
       {
         "name": "periodic_strategy_review",
@@ -71,45 +61,38 @@
   },
   "lock": {
     "lane": "ZP-weekly-meta",
-    "pid": 4084,
-    "acquired_at": "2026-11-27 19:23:00",
-    "acquired_ts": 1795778581.1633632,
+    "pid": 3512,
+    "acquired_at": "2026-12-18 19:29:49",
+    "acquired_ts": 1797593391.1284163,
     "host": "JEROME"
   },
   "previous_run": {
     "bus_record": {
-      "run_id": "ZP-weekly-meta-20261120T205853-29108",
+      "run_id": "ZP-weekly-meta-20261127T193209-1272",
       "lane": "ZP-weekly-meta",
       "trigger": "schtasks",
-      "fired_at": "2026-11-20 20:58:53",
-      "ended_at": "2026-11-20 20:58:53",
-      "idempotency_key": "e311eb8c55fd59fc",
-      "key_consumed": false,
+      "fired_at": "2026-11-27 19:32:09",
+      "ended_at": "2026-11-27 19:32:09",
+      "idempotency_key": "5d9d752c5405e3f0",
+      "key_consumed": true,
       "dsh_exit": 0,
-      "wrapper_exit": 4,
-      "verdict": "FAILED",
-      "state": "failed",
-      "blocked_reason": "pre-commit guard rejected 9 production files; no report commit/push",
+      "wrapper_exit": 0,
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "blocked_reason": "",
       "guard": {
-        "ok": false
+        "ok": true
       },
-      "report": ".hermes/logs/2026-11-20-ZP-weekly-meta.md",
+      "report": ".hermes/logs/2026-11-27-ZP-weekly-meta.md",
       "report_auto_generated": false,
-      "files": [
-        "docs/assets/2026-11-20/gsc-money-queries-and-pages.json",
-        "docs/assets/2026-11-20/gsc-small-order-term-comparison.json",
-        "src/data/products.ts",
-        "src/data/sku-seo-data.ts",
-        "src/lib/price-data.generated.ts",
-        "src/lib/pricing.ts"
-      ],
-      "pushed": false,
-      "head": "5d78f8ae",
+      "files": [],
+      "pushed": true,
+      "head": "a9f7c72d",
       "source": "lane-git-commit.py"
     },
-    "latest_report": ".hermes/logs/2026-11-20-ZP-weekly-meta.md",
+    "latest_report": ".hermes/logs/2026-12-11-ZP-weekly-meta.md",
     "delivered_files_from_report": [
-      "`.hermes/logs/2026-11-20-ZP-weekly-meta.md`"
+      "`.hermes/logs/2026-12-11-ZP-weekly-meta.md`（本文件）｜`.hermes/logs/periodic-review-weekly-2026-12-11.json`＋`.md`（`strategy-feedback.py --period weekly --date 2026-12-11 --write-queue`，runs=7／attention=0／new_tasks=0／learning=0）｜`.hermes/logs/geo-probe-2026-12-11.json`（12 問全 `NO_COMPARABLE_BASELINE`）｜`.hermes/logs/flywheel-learning-ledger.json`（新增 `retest_gate_2026_12_11` 15 項讀數、`data_supply` 現況、`update_log` 一條）。**零 `src/` 寫入、零標題/描述改動、零 `strategy-task-queue`／`coordination-board`／`lane-status`／`lane-runs`／`learning-candidates` 改寫、零 push、零刪頁/noindex。**"
     ]
   },
   "sibling_lanes": [
@@ -121,49 +104,34 @@
     },
     {
       "lane": "ZP-k3-review",
-      "status": "BLOCKED",
-      "report": "2026-11-27-ZP-k3-review.md",
+      "status": "PARTIAL",
+      "report": "2026-12-18-ZP-k3-review.md",
       "start": "12:05"
     }
   ],
   "retry_queue": [
     {
-      "kind": "RETRY_OF",
-      "run_id": "ZP-weekly-meta-20261120T205853-29108",
-      "reason": "pre-commit guard rejected 9 production files; no report commit/push",
-      "candidate_files": [
-        "docs/assets/2026-11-20/gsc-money-queries-and-pages.json",
-        "docs/assets/2026-11-20/gsc-small-order-term-comparison.json",
-        "src/data/products.ts",
-        "src/data/sku-seo-data.ts",
-        "src/lib/price-data.generated.ts",
-        "src/lib/pricing.ts"
-      ]
-    },
-    {
-      "kind": "UNRESOLVED_DAY",
-      "day": "2026-11-20",
-      "status": "FAILED",
-      "notes": [
-        "pre-commit guard rejected 9 production files; no report commit/push",
-        "guard blocked src commit",
-        "guard-blocked message seen in console log (suspected: log may also carry human-session output)"
-      ]
+      "kind": "FOLLOW_UP_PARTIAL",
+      "run_id": "ZP-weekly-meta-20261127T193209-1272",
+      "reason": "真实交付已完成; 仅处理 NEXT, 不得重做 DELIVERED",
+      "next": "①（host，P0）把 DSH 5 條車道接回結果總線（收尾跑 `lane-preflight.py`＋`lane-git-commit.py`；`lane-status.mjs`／`cron-watchdog.py` 的 scheduler 腿改讀 DSH），否則每輪週五都缺四方證據；②（gsc/daily，P0）補 12-12 起每日導出，並讓 query×page 聯合檔與 28d Excel **同 data day**（現時差 5 天，份額與位次不能同表判讀）；③（daily＋K3，P0）清 en small-batch 的 HK$ 報價引擎階梯表與「10-sheet minimum」口徑（本週唯一 CTR 候選被它卡住）；④（daily，P1）清 zh food-boxes「1 小時打稿」vs FAQ「2 小時打稿」同頁衝突；⑤（K3，P1）D1／D2／D3 三項真值拍板（poster 三套價／paper-bags 10 vs 100／ja 無源聲明）；⑥（host/K3-admin，P1）白名單補 `CategoryIndustries.tsx`／`CategoryPillarContent.tsx`／`QuoteCalculator.tsx`；⑦（blog，P1）清 en catalog guide 5 處客戶可見內部引用；⑧ 12-18 同詞同頁 28d 複測（data day ≥ 12-11）。",
+      "report": ".hermes/logs/2026-12-11-ZP-weekly-meta.md",
+      "candidate_files": []
     }
   ],
   "suppressed_retry_queue": [],
   "coordination": {
     "board_path": ".hermes/logs/coordination-board.json",
     "available": true,
-    "run_date": "2026-11-27",
+    "run_date": "2026-12-18",
     "ready_task_ids": [
-      "GSC-FIX-2026-11-27-87656b1b2c"
+      "GSC-FIX-2026-12-18-87656b1b2c"
     ],
     "ready_tasks": [
       {
-        "task_id": "GSC-FIX-2026-11-27-87656b1b2c",
+        "task_id": "GSC-FIX-2026-12-18-87656b1b2c",
         "source": "latest_gsc_delta",
-        "cluster": "食品包裝印刷",
+        "cluster": "food-packaging-zh-hk",
         "query": [
           "食品包裝印刷"
         ],
@@ -197,14 +165,14 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-11-27",
+          "next_check": "2026-12-18",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-11-27",
+        "retry_at": "2026-12-18",
         "exit_criteria": "Record SERP/snippet evidence and one bounded proposal, or HOLD with an explicit blocker; deployment is a separate task.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "NOT_CONSECUTIVE",
@@ -231,13 +199,13 @@
       },
       "weekly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-weekly-2026-11-27.json",
-        "review_date": "2026-11-27"
+        "path": ".hermes/logs/periodic-review-weekly-2026-12-18.json",
+        "review_date": "2026-12-18"
       },
       "monthly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-monthly-2026-10-28.json",
-        "review_date": "2026-10-28"
+        "path": ".hermes/logs/periodic-review-monthly-2026-12-04.json",
+        "review_date": "2026-12-04"
       }
     },
     "scheduler_recovery": "NOT_PROVEN"

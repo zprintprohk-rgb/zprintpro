@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T04:06:52.206Z",
-  "generated_local": "2026-12-18 12:06",
+  "generated_at": "2026-12-25T04:37:52.648Z",
+  "generated_local": "2026-12-25 12:37",
   "repo": "F:\\zprintpro-nextjs",
   "source_of_truth": "docs/2026-09-19-scheduler-source-of-truth-and-results-bus.md",
   "trigger_layer": "DSH schedule store (active) + Windows Task Scheduler (\\ZP-*, DISABLED_BY_DESIGN since 2026-12-09)",
@@ -18,7 +18,7 @@
     }
   },
   "bus_file": ".hermes/logs/lane-runs.jsonl",
-  "bus_records": 188,
+  "bus_records": 207,
   "bus_records_test_excluded": 0,
   "window_days": 7,
   "state_machine": {
@@ -51,24 +51,16 @@
   "states_doc": "pending -> running -> completed | failed -> {pending,dead_letter} | blocked -> {pending,dead_letter} | quarantined -> {pending,dead_letter} | skipped",
   "recovery_actions_doc": "retry (瞬时/外部原因, 下轮重跑) | modify_payload (输入/前置变了, 先改入参) | request_human (需 K3 动作, 附可粘贴命令) | abort (设计缺陷/红线, 停手撞墙)",
   "consumers": {
-    "primary": "执行层 (deepseek 车道) — 见 .hermes/cron-prompts/lane-results-bus-contract.md; 每轮开工先读 run-context-<lane>.json + 本文件",
+    "primary": "执行层 (DSH 五车道；当前默认模型 {\"provider\":\"deepseek-official\",\"model\":\"deepseek-flash\",\"reasoningEffort\":\"high\"}；最近一次切换状态见 .hermes/logs/dsh-provider-switch-state.json) — 见 .hermes/cron-prompts/lane-results-bus-contract.md; 每轮开工先读 run-context-<lane>.json + 本文件",
     "secondary": "K3 复盘 (k3-ceo-daily-review.md v2) — 把结果翻成次日指令"
   },
   "need_human": [
     {
-      "problem": "ZP-daily-content 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
+      "problem": "ZP-blog-deepfix 2026-12-19 -> PARTIAL",
       "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
     },
     {
-      "problem": "ZP-blog-deepfix 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
-      "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
-    },
-    {
-      "problem": "ZP-k3-review 2026-12-18 -> PARTIAL",
-      "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
-    },
-    {
-      "problem": "ZP-k3-review 2026-12-14 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 3 天窗口内缺口)",
+      "problem": "ZP-k3-review 2026-12-25 -> PARTIAL",
       "hint": "见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理"
     }
   ],
@@ -79,30 +71,186 @@
         "kind": "DAILY"
       },
       "start": "18:17",
-      "scheduler": null,
+      "scheduler": {
+        "Name": "ZP-daily-content",
+        "State": "Disabled",
+        "Last": "2026-12-09 18:17:02",
+        "Result": 0,
+        "Next": "2026-12-25 18:17:00"
+      },
       "dsh": {
         "lane": "ZP-daily-content",
         "schedule_id": "schedule-9a8c0290-8fa1-41cf-92c0-494444eebd0a",
         "title": "ZprintPro 每日 GSC 證據與帶錢詞交易頁增長",
         "rrule": "DTSTART;TZID=Asia/Shanghai:20261129T181700\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=18;BYMINUTE=17",
         "status": "active",
-        "updated_at": "2026-12-17T10:17:00.195Z",
-        "next_scheduled_at_utc": "2026-12-18T10:17:00.000Z",
+        "updated_at": "2026-12-25T03:45:35.555Z",
+        "next_scheduled_at_utc": "2026-12-25T10:17:00.000Z",
         "next_scheduled_at_local": null,
-        "last_scheduled_at_utc": "2026-12-17T10:17:00.000Z",
-        "last_delivered_at_utc": "2026-12-17T10:17:00.195Z",
+        "last_scheduled_at_utc": "2026-12-24T10:17:00.000Z",
+        "last_delivered_at_utc": "2026-12-24T10:17:00.195Z",
         "last_delay_minutes": 0,
-        "last_target_session": "session-63c1103c-c7a7-46be-8d95-29d154974345",
-        "target_kind": "new"
+        "last_target_session": "session-281ae15b-9529-4efb-bc75-26a4feb36ae4",
+        "target_kind": "new",
+        "delivery_history": [
+          {
+            "scheduled_at_utc": "2026-11-30T10:17:00.000Z",
+            "delivered_at_utc": "2026-11-30T10:17:00.129Z",
+            "target_session": "session-8dd81c2b-79ad-4fb1-bf46-1b492d6e2f8c"
+          },
+          {
+            "scheduled_at_utc": "2026-12-01T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-01T10:17:00.087Z",
+            "target_session": "session-a0620f6f-e488-412a-a5e8-f6efbcdb767c"
+          },
+          {
+            "scheduled_at_utc": "2026-12-02T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-02T10:17:01.541Z",
+            "target_session": "session-0c64385c-4078-4925-ae5e-499105c1917f"
+          },
+          {
+            "scheduled_at_utc": "2026-12-03T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-03T18:28:25.382Z",
+            "target_session": "session-9d8d3b0b-1be7-4d7c-9e6b-30499e58d61a"
+          },
+          {
+            "scheduled_at_utc": "2026-12-04T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-04T11:47:04.924Z",
+            "target_session": "session-307c386f-e1b5-4a98-8084-4f574a565cbd"
+          },
+          {
+            "scheduled_at_utc": "2026-12-05T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-05T10:40:47.362Z",
+            "target_session": "session-a2603277-016a-48b7-a1b5-35e7a1cd03e8"
+          },
+          {
+            "scheduled_at_utc": "2026-12-06T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-06T12:48:11.282Z",
+            "target_session": "session-a72ca73e-520e-45da-bd41-ca8dee8bb132"
+          },
+          {
+            "scheduled_at_utc": "2026-12-07T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-07T11:48:18.662Z",
+            "target_session": "session-090b0019-b941-415e-ac62-020561b352b9"
+          },
+          {
+            "scheduled_at_utc": "2026-12-08T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-08T10:17:00.088Z",
+            "target_session": "session-104e7b8b-52fc-48df-acbb-e0de74fe3fd3"
+          },
+          {
+            "scheduled_at_utc": "2026-12-09T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-09T10:17:00.227Z",
+            "target_session": "session-8a253f4a-c23e-4ce5-94d6-6707778d55f3"
+          },
+          {
+            "scheduled_at_utc": "2026-12-10T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-10T10:17:00.102Z",
+            "target_session": "session-5a40c4c3-2457-49fa-a6ed-7ac7bb8b1b7c"
+          },
+          {
+            "scheduled_at_utc": "2026-12-11T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-11T10:17:00.116Z",
+            "target_session": "session-c2859af5-434e-40d9-9800-ac399ba1410c"
+          },
+          {
+            "scheduled_at_utc": "2026-12-12T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-12T10:17:00.225Z",
+            "target_session": "session-6e684564-05e5-42df-81df-9aa0d67557c3"
+          },
+          {
+            "scheduled_at_utc": "2026-12-13T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-14T00:53:48.747Z",
+            "target_session": "session-296ced5e-e4cc-4c7b-9038-55af26b13aad"
+          },
+          {
+            "scheduled_at_utc": "2026-12-14T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-14T10:17:00.101Z",
+            "target_session": "session-c5f8f266-cd9e-4783-bdcd-2f28d2186d47"
+          },
+          {
+            "scheduled_at_utc": "2026-12-15T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-15T10:17:00.092Z",
+            "target_session": "session-d4e07e76-01cf-46e3-bcee-94e19d7e2f9e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-16T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-16T10:17:00.164Z",
+            "target_session": "session-614275b7-7d12-43c5-9379-b98e213561b7"
+          },
+          {
+            "scheduled_at_utc": "2026-12-17T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-17T10:17:00.195Z",
+            "target_session": "session-63c1103c-c7a7-46be-8d95-29d154974345"
+          },
+          {
+            "scheduled_at_utc": "2026-12-18T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-18T10:17:02.735Z",
+            "target_session": "session-cc1afa35-8d90-465f-ba09-0ce57ab482d1"
+          },
+          {
+            "scheduled_at_utc": "2026-12-19T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-19T11:10:24.896Z",
+            "target_session": "session-7e6880c8-7394-45bf-9b9f-d1e6761da93c"
+          },
+          {
+            "scheduled_at_utc": "2026-12-20T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-20T15:43:10.360Z",
+            "target_session": "session-eddaf58d-7172-4c3b-b3f9-d7a55189c6fa"
+          },
+          {
+            "scheduled_at_utc": "2026-12-21T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-21T10:17:00.089Z",
+            "target_session": "session-9958f22c-cbce-437b-a184-0051c305bac3"
+          },
+          {
+            "scheduled_at_utc": "2026-12-22T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-22T10:17:00.113Z",
+            "target_session": "session-d5219142-b425-40c1-b316-5791ce3c9771"
+          },
+          {
+            "scheduled_at_utc": "2026-12-23T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-23T10:17:00.159Z",
+            "target_session": "session-6b558412-d98c-4010-9b4c-fb8ca1101222"
+          },
+          {
+            "scheduled_at_utc": "2026-12-24T10:17:00.000Z",
+            "delivered_at_utc": "2026-12-24T10:17:00.195Z",
+            "target_session": "session-281ae15b-9529-4efb-bc75-26a4feb36ae4"
+          }
+        ],
+        "delivery_dates_local": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ]
       },
       "trigger_owner": "DSH",
-      "bus_gaps": [
-        "2026-12-12"
-      ],
+      "bus_gaps": [],
       "lastReportFile": {
-        "file": "2026-12-17-ZP-daily-content.md",
-        "dateToken": "2026-12-17",
-        "mtime": "2026-12-17T10:50:35.744Z"
+        "file": "2026-12-24-ZP-daily-content.md",
+        "dateToken": "2026-12-24",
+        "mtime": "2026-12-24T10:19:33.351Z"
       },
       "lastWrapperRun": {
         "start": "2026-12-09 18:17:02",
@@ -115,22 +263,22 @@
         "wrapperExit": 0
       },
       "lastRunRecord": {
-        "run_id": "ZP-daily-content-20261217T184956-27288",
+        "run_id": "ZP-daily-content-20261224T181922-11404",
         "lane": "ZP-daily-content",
         "trigger": "dsh",
-        "fired_at": "2026-12-17 18:17:06",
-        "ended_at": "2026-12-17 18:49:56",
-        "idempotency_key": "5cb1183342b108f3",
+        "fired_at": "2026-12-24 18:17:11",
+        "ended_at": "2026-12-24 18:19:22",
+        "idempotency_key": "4be595b3148a8582",
         "key_consumed": true,
         "dsh_exit": null,
         "wrapper_exit": null,
-        "verdict": "PARTIAL",
+        "verdict": "NO_OP",
         "state": "completed",
         "blocked_reason": "",
         "guard": {
           "ok": true
         },
-        "report": ".hermes/logs/2026-12-17-ZP-daily-content.md",
+        "report": ".hermes/logs/2026-12-24-ZP-daily-content.md",
         "report_auto_generated": false,
         "files": [],
         "pushed": false,
@@ -142,124 +290,172 @@
       },
       "days": [
         {
-          "day": "2026-12-12",
+          "day": "2026-12-19",
           "expected": "18:17",
-          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "status": "NO_OP",
           "state": "completed",
           "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
-            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-daily-content",
+            "action": "none",
+            "reason": "有完整证据的合法 NO_OP, 无需重试",
+            "evidence": null,
             "retry_after_days": null
           },
-          "notes": [
-            "report 2026-12-12-ZP-daily-content.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
-          ],
+          "notes": [],
           "exit": null,
-          "report": "2026-12-12-ZP-daily-content.md",
+          "report": "2026-12-19-ZP-daily-content.md",
           "reportStrict": true,
-          "idempotency_keys": []
+          "idempotency_keys": [
+            "ca21d9e8ead2c79d",
+            "ca21d9e8ead2c79d",
+            "ca21d9e8ead2c79d"
+          ],
+          "dsh_delivered_at": "2026-12-19T11:10:24.896Z",
+          "dsh_session_outcome": null
         },
         {
-          "day": "2026-12-13",
+          "day": "2026-12-20",
           "expected": "18:17",
           "status": "BLOCKED",
           "state": "blocked",
           "recovery_plan": {
-            "action": "request_human",
-            "reason": "dsh 凭据/模型/运行时未通过预检; 不得盲目重试",
-            "evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\repair-dsh-scheduler-credential.ps1",
-            "retry_after_days": null
+            "action": "retry",
+            "reason": "锁竞争 (另一条 lane 或人手会话持锁)",
+            "evidence": ".hermes/locks/lane.lock",
+            "retry_after_days": 0
           },
           "notes": [
-            "DEEPSEEK_API_KEY absent from scheduled process environment; restore it with scripts/repair-dsh-scheduler-credential.ps1",
-            "report is AUTO-FILLED or lacks a complete OK/PARTIAL/NO_OP contract (2026-12-13-ZP-daily-content.md)"
+            "锁被 ZP-cron-watchdog 持有 (0.4 min)"
           ],
           "exit": null,
-          "report": "2026-12-13-ZP-daily-content.md",
+          "report": "2026-12-20-ZP-daily-content.md",
           "reportStrict": true,
           "idempotency_keys": [
-            "6f7d564035641c2a"
-          ]
+            "b8750452e02d1893"
+          ],
+          "dsh_delivered_at": "2026-12-20T15:43:10.360Z",
+          "dsh_session_outcome": null
         },
         {
-          "day": "2026-12-14",
+          "day": "2026-12-21",
           "expected": "18:17",
-          "status": "PARTIAL",
+          "status": "FAILED",
+          "state": "failed",
+          "recovery_plan": {
+            "action": "retry",
+            "reason": "历史 DeepSeek 402 发生在 2026-12-25 充值恢复切回 DeepSeek 之前（零余额旧轮）；K3 12-25 已拍板切回 deepseek-official/deepseek-flash 且实测余额 ¥9.97 可用，历史 402 闭合，下一自然轮重试",
+            "evidence": "QUOTA 402 Insufficient Balance: DSH delivered 2026-12-21T10:17:00.089Z but session turn ended with 402 (Insufficient Balance (request_id: f07b803e-b18c-4961-9ea7-e7732c0568ff); sessions=session-9958f22c-cbce-437b-a184-0051c305bac3)",
+            "retry_after_days": 0
+          },
+          "notes": [
+            "QUOTA 402 Insufficient Balance: DSH delivered 2026-12-21T10:17:00.089Z but session turn ended with 402 (Insufficient Balance (request_id: f07b803e-b18c-4961-9ea7-e7732c0568ff); sessions=session-9958f22c-cbce-437b-a184-0051c305bac3)"
+          ],
+          "exit": null,
+          "report": null,
+          "reportStrict": null,
+          "idempotency_keys": [],
+          "dsh_delivered_at": "2026-12-21T10:17:00.089Z",
+          "dsh_session_outcome": {
+            "logs_found": 1,
+            "sessions_checked": [
+              "session-9958f22c-cbce-437b-a184-0051c305bac3"
+            ],
+            "quota": true,
+            "tool_calls_in_day": 0,
+            "turn_end_kinds": [
+              "error"
+            ],
+            "quota_messages": [
+              "Insufficient Balance (request_id: f07b803e-b18c-4961-9ea7-e7732c0568ff)"
+            ],
+            "request_ids": [
+              "f07b803e-b18c-4961-9ea7-e7732c0568ff"
+            ]
+          }
+        },
+        {
+          "day": "2026-12-22",
+          "expected": "18:17",
+          "status": "FAILED",
+          "state": "failed",
+          "recovery_plan": {
+            "action": "retry",
+            "reason": "历史 DeepSeek 402 发生在 2026-12-25 充值恢复切回 DeepSeek 之前（零余额旧轮）；K3 12-25 已拍板切回 deepseek-official/deepseek-flash 且实测余额 ¥9.97 可用，历史 402 闭合，下一自然轮重试",
+            "evidence": "QUOTA 402 Insufficient Balance: DSH delivered 2026-12-22T10:17:00.113Z but session turn ended with 402 (Insufficient Balance (request_id: e91565e0-1b92-4fc7-91b5-713eb9923d4d); sessions=session-d5219142-b425-40c1-b316-5791ce3c9771)",
+            "retry_after_days": 0
+          },
+          "notes": [
+            "QUOTA 402 Insufficient Balance: DSH delivered 2026-12-22T10:17:00.113Z but session turn ended with 402 (Insufficient Balance (request_id: e91565e0-1b92-4fc7-91b5-713eb9923d4d); sessions=session-d5219142-b425-40c1-b316-5791ce3c9771)"
+          ],
+          "exit": null,
+          "report": null,
+          "reportStrict": null,
+          "idempotency_keys": [],
+          "dsh_delivered_at": "2026-12-22T10:17:00.113Z",
+          "dsh_session_outcome": {
+            "logs_found": 1,
+            "sessions_checked": [
+              "session-d5219142-b425-40c1-b316-5791ce3c9771"
+            ],
+            "quota": true,
+            "tool_calls_in_day": 0,
+            "turn_end_kinds": [
+              "error"
+            ],
+            "quota_messages": [
+              "Insufficient Balance (request_id: e91565e0-1b92-4fc7-91b5-713eb9923d4d)"
+            ],
+            "request_ids": [
+              "e91565e0-1b92-4fc7-91b5-713eb9923d4d"
+            ]
+          }
+        },
+        {
+          "day": "2026-12-23",
+          "expected": "18:17",
+          "status": "FAILED",
+          "state": "failed",
+          "recovery_plan": {
+            "action": "retry",
+            "reason": "历史 DeepSeek 402 发生在 2026-12-25 充值恢复切回 DeepSeek 之前（零余额旧轮）；K3 12-25 已拍板切回 deepseek-official/deepseek-flash 且实测余额 ¥9.97 可用，历史 402 闭合，下一自然轮重试",
+            "evidence": "DSH session-6b558412-d98c-4010-9b4c-fb8ca1101222 ended at step 37 with 402 Insufficient Balance (request_id 74063ef6-f650-43f3-917d-4a30e7558405, code QUOTA) after preflight and GSC bundle fetch; orphan lock recovered past 3600s TTL ; ran but no report file dated 2026-12-23",
+            "retry_after_days": 0
+          },
+          "notes": [
+            "DSH session-6b558412-d98c-4010-9b4c-fb8ca1101222 ended at step 37 with 402 Insufficient Balance (request_id 74063ef6-f650-43f3-917d-4a30e7558405, code QUOTA) after preflight and GSC bundle fetch; orphan lock recovered past 3600s TTL",
+            "ran but no report file dated 2026-12-23"
+          ],
+          "exit": null,
+          "report": null,
+          "reportStrict": null,
+          "idempotency_keys": [
+            "20056d822f33ce08"
+          ],
+          "dsh_delivered_at": "2026-12-23T10:17:00.159Z",
+          "dsh_session_outcome": null
+        },
+        {
+          "day": "2026-12-24",
+          "expected": "18:17",
+          "status": "NO_OP",
           "state": "completed",
           "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
+            "action": "none",
+            "reason": "有完整证据的合法 NO_OP, 无需重试",
+            "evidence": null,
             "retry_after_days": null
           },
           "notes": [],
           "exit": null,
-          "report": "2026-12-14-ZP-daily-content.md",
+          "report": "2026-12-24-ZP-daily-content.md",
           "reportStrict": true,
           "idempotency_keys": [
-            "08ef69b7bba3b982"
-          ]
+            "4be595b3148a8582"
+          ],
+          "dsh_delivered_at": "2026-12-24T10:17:00.195Z",
+          "dsh_session_outcome": null
         },
         {
-          "day": "2026-12-15",
-          "expected": "18:17",
-          "status": "PARTIAL",
-          "state": "completed",
-          "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
-            "retry_after_days": null
-          },
-          "notes": [],
-          "exit": null,
-          "report": "2026-12-15-ZP-daily-content.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "02a99f6635d1139c"
-          ]
-        },
-        {
-          "day": "2026-12-16",
-          "expected": "18:17",
-          "status": "PARTIAL",
-          "state": "completed",
-          "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
-            "retry_after_days": null
-          },
-          "notes": [],
-          "exit": null,
-          "report": "2026-12-16-ZP-daily-content.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "4c9f73acc4e6f8de"
-          ]
-        },
-        {
-          "day": "2026-12-17",
-          "expected": "18:17",
-          "status": "PARTIAL",
-          "state": "completed",
-          "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-daily-content.json",
-            "retry_after_days": null
-          },
-          "notes": [],
-          "exit": null,
-          "report": "2026-12-17-ZP-daily-content.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "5cb1183342b108f3"
-          ]
-        },
-        {
-          "day": "2026-12-18",
+          "day": "2026-12-25",
           "expected": "18:17",
           "status": "PENDING",
           "state": "pending",
@@ -273,7 +469,9 @@
           "exit": null,
           "report": null,
           "reportStrict": null,
-          "idempotency_keys": []
+          "idempotency_keys": [],
+          "dsh_delivered_at": null,
+          "dsh_session_outcome": null
         }
       ],
       "verdict": "PENDING",
@@ -292,28 +490,56 @@
         "day": "FRI"
       },
       "start": "19:23",
-      "scheduler": null,
+      "scheduler": {
+        "Name": "ZP-weekly-meta",
+        "State": "Disabled",
+        "Last": "2026-12-04 19:53:03",
+        "Result": 2147946720,
+        "Next": "2026-12-25 19:23:00"
+      },
       "dsh": {
         "lane": "ZP-weekly-meta",
         "schedule_id": "schedule-8596c619-64b0-4cdc-a78b-d933c4a92c62",
         "title": "智印港｜週五 SEO/AEO/GEO 復盤與資源分配",
         "rrule": "DTSTART;TZID=Asia/Shanghai:20261204T192300\nRRULE:FREQ=WEEKLY;INTERVAL=1;BYDAY=FR",
         "status": "active",
-        "updated_at": "2026-12-11T11:23:00.606Z",
-        "next_scheduled_at_utc": "2026-12-18T11:23:00.000Z",
+        "updated_at": "2026-12-25T03:45:35.592Z",
+        "next_scheduled_at_utc": "2026-12-25T11:23:00.000Z",
         "next_scheduled_at_local": null,
-        "last_scheduled_at_utc": "2026-12-11T11:23:00.000Z",
-        "last_delivered_at_utc": "2026-12-11T11:23:00.606Z",
-        "last_delay_minutes": 0,
-        "last_target_session": "session-d23ce801-5339-45c2-8c78-d440be36f7c5",
-        "target_kind": "new"
+        "last_scheduled_at_utc": "2026-12-18T11:23:00.000Z",
+        "last_delivered_at_utc": "2026-12-18T11:29:16.634Z",
+        "last_delay_minutes": 6,
+        "last_target_session": "session-838139a6-4230-465e-9e31-3431eea66ad1",
+        "target_kind": "new",
+        "delivery_history": [
+          {
+            "scheduled_at_utc": "2026-12-04T11:23:00.000Z",
+            "delivered_at_utc": "2026-12-04T11:47:05.419Z",
+            "target_session": "session-1b41a4b3-dcd9-4235-8785-432532a43468"
+          },
+          {
+            "scheduled_at_utc": "2026-12-11T11:23:00.000Z",
+            "delivered_at_utc": "2026-12-11T11:23:00.606Z",
+            "target_session": "session-d23ce801-5339-45c2-8c78-d440be36f7c5"
+          },
+          {
+            "scheduled_at_utc": "2026-12-18T11:23:00.000Z",
+            "delivered_at_utc": "2026-12-18T11:29:16.634Z",
+            "target_session": "session-838139a6-4230-465e-9e31-3431eea66ad1"
+          }
+        ],
+        "delivery_dates_local": [
+          "2026-12-04",
+          "2026-12-11",
+          "2026-12-18"
+        ]
       },
       "trigger_owner": "DSH",
       "bus_gaps": [],
       "lastReportFile": {
-        "file": "2026-12-11-ZP-weekly-meta.md",
-        "dateToken": "2026-12-11",
-        "mtime": "2026-12-11T11:31:43.971Z"
+        "file": "2026-12-18-ZP-weekly-meta.md",
+        "dateToken": "2026-12-18",
+        "mtime": "2026-12-18T11:41:26.479Z"
       },
       "lastWrapperRun": {
         "start": "2026-11-27 19:23:00",
@@ -326,31 +552,34 @@
         "wrapperExit": 0
       },
       "lastRunRecord": {
-        "run_id": "ZP-weekly-meta-20261127T193209-1272",
+        "run_id": "ZP-weekly-meta-20261218T194015-18232",
         "lane": "ZP-weekly-meta",
-        "trigger": "schtasks",
-        "fired_at": "2026-11-27 19:32:09",
-        "ended_at": "2026-11-27 19:32:09",
-        "idempotency_key": "5d9d752c5405e3f0",
+        "trigger": "dsh",
+        "fired_at": "2026-12-18 19:29:51",
+        "ended_at": "2026-12-18 19:40:15",
+        "idempotency_key": "c74f2c7374354e70",
         "key_consumed": true,
-        "dsh_exit": 0,
-        "wrapper_exit": 0,
+        "dsh_exit": null,
+        "wrapper_exit": null,
         "verdict": "PARTIAL",
         "state": "completed",
         "blocked_reason": "",
         "guard": {
           "ok": true
         },
-        "report": ".hermes/logs/2026-11-27-ZP-weekly-meta.md",
+        "report": ".hermes/logs/2026-12-18-ZP-weekly-meta.md",
         "report_auto_generated": false,
         "files": [],
-        "pushed": true,
-        "head": "a9f7c72d",
-        "source": "lane-git-commit.py"
+        "pushed": false,
+        "head": "",
+        "source": "dsh-lane-bus.py",
+        "note": "",
+        "delivered_summary": "",
+        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
       },
       "days": [
         {
-          "day": "2026-12-18",
+          "day": "2026-12-25",
           "expected": "19:23",
           "status": "PENDING",
           "state": "pending",
@@ -364,7 +593,9 @@
           "exit": null,
           "report": null,
           "reportStrict": null,
-          "idempotency_keys": []
+          "idempotency_keys": [],
+          "dsh_delivered_at": null,
+          "dsh_session_outcome": null
         }
       ],
       "verdict": "PENDING",
@@ -383,30 +614,56 @@
         "day": "SAT"
       },
       "start": "20:17",
-      "scheduler": null,
+      "scheduler": {
+        "Name": "ZP-blog-deepfix",
+        "State": "Disabled",
+        "Last": "2026-12-06 09:20:56",
+        "Result": 2147946720,
+        "Next": "2026-12-26 20:17:00"
+      },
       "dsh": {
         "lane": "ZP-blog-deepfix",
         "schedule_id": "schedule-ac2b45a5-94ec-47c4-ac84-3b225b691f33",
         "title": "智印港 Blog 長文復活與深度增強",
         "rrule": "DTSTART;TZID=Asia/Shanghai:20261205T201700\nRRULE:FREQ=WEEKLY;BYDAY=SA;BYHOUR=20;BYMINUTE=17",
         "status": "active",
-        "updated_at": "2026-12-12T12:17:00.291Z",
-        "next_scheduled_at_utc": "2026-12-19T12:17:00.000Z",
+        "updated_at": "2026-12-25T03:45:35.615Z",
+        "next_scheduled_at_utc": "2026-12-26T12:17:00.000Z",
         "next_scheduled_at_local": null,
-        "last_scheduled_at_utc": "2026-12-12T12:17:00.000Z",
-        "last_delivered_at_utc": "2026-12-12T12:17:00.291Z",
+        "last_scheduled_at_utc": "2026-12-19T12:17:00.000Z",
+        "last_delivered_at_utc": "2026-12-19T12:17:00.150Z",
         "last_delay_minutes": 0,
-        "last_target_session": "session-55ab6c99-e3d7-474e-beb7-c4a2436f5691",
-        "target_kind": "new"
+        "last_target_session": "session-a237af6a-2032-464d-a173-be4146538497",
+        "target_kind": "new",
+        "delivery_history": [
+          {
+            "scheduled_at_utc": "2026-12-05T12:17:00.000Z",
+            "delivered_at_utc": "2026-12-06T01:14:56.748Z",
+            "target_session": "session-eb3c97b7-52a5-40d5-af75-e5a29b8e8cb1"
+          },
+          {
+            "scheduled_at_utc": "2026-12-12T12:17:00.000Z",
+            "delivered_at_utc": "2026-12-12T12:17:00.291Z",
+            "target_session": "session-55ab6c99-e3d7-474e-beb7-c4a2436f5691"
+          },
+          {
+            "scheduled_at_utc": "2026-12-19T12:17:00.000Z",
+            "delivered_at_utc": "2026-12-19T12:17:00.150Z",
+            "target_session": "session-a237af6a-2032-464d-a173-be4146538497"
+          }
+        ],
+        "delivery_dates_local": [
+          "2026-12-06",
+          "2026-12-12",
+          "2026-12-19"
+        ]
       },
       "trigger_owner": "DSH",
-      "bus_gaps": [
-        "2026-12-12"
-      ],
+      "bus_gaps": [],
       "lastReportFile": {
-        "file": "2026-12-12-ZP-blog-deepfix.md",
-        "dateToken": "2026-12-12",
-        "mtime": "2026-12-12T16:23:18.790Z"
+        "file": "2026-12-19-ZP-blog-deepfix.md",
+        "dateToken": "2026-12-19",
+        "mtime": "2026-12-19T12:48:04.430Z"
       },
       "lastWrapperRun": {
         "start": "2026-11-28 20:17:00",
@@ -419,59 +676,60 @@
         "wrapperExit": 0
       },
       "lastRunRecord": {
-        "run_id": "ZP-blog-deepfix-20261128T202258-24640",
+        "run_id": "ZP-blog-deepfix-20261219T204812-10580",
         "lane": "ZP-blog-deepfix",
-        "trigger": "schtasks",
-        "fired_at": "2026-11-28 20:22:58",
-        "ended_at": "2026-11-28 20:22:58",
-        "idempotency_key": "0dc9395a11ff8ab7",
+        "trigger": "dsh",
+        "fired_at": "2026-12-19 20:17:16",
+        "ended_at": "2026-12-19 20:48:12",
+        "idempotency_key": "fbb71c3499f3cb46",
         "key_consumed": true,
-        "dsh_exit": 0,
-        "wrapper_exit": 0,
+        "dsh_exit": null,
+        "wrapper_exit": null,
         "verdict": "PARTIAL",
         "state": "completed",
         "blocked_reason": "",
         "guard": {
           "ok": true
         },
-        "report": ".hermes/logs/2026-11-28-ZP-blog-deepfix.md",
+        "report": ".hermes/logs/2026-12-19-ZP-blog-deepfix.md",
         "report_auto_generated": false,
-        "files": [
-          "src/data/blog-data/en.json",
-          "src/data/blog-data/ja.json",
-          "src/data/blog-data/zh-hk.json"
-        ],
-        "pushed": true,
-        "head": "ef51b830",
-        "source": "lane-git-commit.py"
+        "files": [],
+        "pushed": false,
+        "head": "",
+        "source": "dsh-lane-bus.py",
+        "note": "",
+        "delivered_summary": "",
+        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
       },
       "days": [
         {
-          "day": "2026-12-12",
+          "day": "2026-12-19",
           "expected": "20:17",
-          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "status": "PARTIAL",
           "state": "completed",
           "recovery_plan": {
             "action": "modify_payload",
-            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
-            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-blog-deepfix",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-blog-deepfix.json",
             "retry_after_days": null
           },
-          "notes": [
-            "report 2026-12-12-ZP-blog-deepfix.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
-          ],
+          "notes": [],
           "exit": null,
-          "report": "2026-12-12-ZP-blog-deepfix.md",
+          "report": "2026-12-19-ZP-blog-deepfix.md",
           "reportStrict": true,
-          "idempotency_keys": []
+          "idempotency_keys": [
+            "fbb71c3499f3cb46"
+          ],
+          "dsh_delivered_at": "2026-12-19T12:17:00.150Z",
+          "dsh_session_outcome": null
         }
       ],
-      "verdict": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+      "verdict": "PARTIAL",
       "state": "completed",
       "recovery_plan": {
         "action": "modify_payload",
-        "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
-        "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-blog-deepfix",
+        "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+        "evidence": ".hermes/logs/run-context-ZP-blog-deepfix.json",
         "retry_after_days": null
       }
     },
@@ -481,32 +739,187 @@
         "kind": "DAILY"
       },
       "start": "12:05",
-      "scheduler": null,
+      "scheduler": {
+        "Name": "ZP-k3-review",
+        "State": "Disabled",
+        "Last": "2026-12-09 12:05:01",
+        "Result": 0,
+        "Next": "2026-12-26 12:05:00"
+      },
       "dsh": {
         "lane": "ZP-k3-review",
         "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
         "title": "ZprintPro 每日獨立驗收與次日派單",
         "rrule": "DTSTART;TZID=Asia/Shanghai:20261130T120500\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=12;BYMINUTE=5",
         "status": "active",
-        "updated_at": "2026-12-18T04:05:00.236Z",
-        "next_scheduled_at_utc": "2026-12-19T04:05:00.000Z",
+        "updated_at": "2026-12-25T04:05:00.260Z",
+        "next_scheduled_at_utc": "2026-12-26T04:05:00.000Z",
         "next_scheduled_at_local": null,
-        "last_scheduled_at_utc": "2026-12-18T04:05:00.000Z",
-        "last_delivered_at_utc": "2026-12-18T04:05:00.236Z",
+        "last_scheduled_at_utc": "2026-12-25T04:05:00.000Z",
+        "last_delivered_at_utc": "2026-12-25T04:05:00.260Z",
         "last_delay_minutes": 0,
-        "last_target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e",
-        "target_kind": "session"
+        "last_target_session": "session-d332f090-411b-43cd-b39c-0fc28f376b00",
+        "target_kind": "new",
+        "delivery_history": [
+          {
+            "scheduled_at_utc": "2026-12-01T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-01T04:05:00.147Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-02T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-02T04:05:01.633Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-03T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-03T18:28:24.986Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-04T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-04T11:47:04.069Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-05T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-05T07:51:03.681Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-06T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-06T04:26:32.666Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-07T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-07T04:05:00.270Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-08T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-08T04:05:00.069Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-09T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-09T07:07:44.555Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-10T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-10T04:22:20.774Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-11T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-11T04:05:00.086Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-12T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-12T06:21:12.224Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-13T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-13T07:33:15.937Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-14T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-14T04:18:23.540Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-15T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-15T04:05:00.390Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-16T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-16T04:16:22.096Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-17T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-17T04:05:00.091Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-18T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-18T04:05:00.236Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-19T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-19T04:05:00.426Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-20T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-20T04:05:00.061Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-21T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-21T04:05:04.437Z",
+            "target_session": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+          },
+          {
+            "scheduled_at_utc": "2026-12-22T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-22T04:05:00.199Z",
+            "target_session": "session-fc54e2bf-ce07-431c-8b37-192a24d1261d"
+          },
+          {
+            "scheduled_at_utc": "2026-12-23T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-23T04:05:00.374Z",
+            "target_session": "session-7d4f4af1-009b-405f-bba4-175327acb514"
+          },
+          {
+            "scheduled_at_utc": "2026-12-24T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-24T04:05:01.971Z",
+            "target_session": "session-24295761-90a6-4455-a3f6-9bd37bb0a513"
+          },
+          {
+            "scheduled_at_utc": "2026-12-25T04:05:00.000Z",
+            "delivered_at_utc": "2026-12-25T04:05:00.260Z",
+            "target_session": "session-d332f090-411b-43cd-b39c-0fc28f376b00"
+          }
+        ],
+        "delivery_dates_local": [
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25"
+        ]
       },
       "trigger_owner": "DSH",
-      "bus_gaps": [
-        "2026-12-12",
-        "2026-12-13",
-        "2026-12-14"
-      ],
+      "bus_gaps": [],
       "lastReportFile": {
-        "file": "2026-12-18-ZP-k3-review.md",
-        "dateToken": "2026-12-18",
-        "mtime": "2026-12-18T04:06:51.543Z"
+        "file": "2026-12-25-ZP-k3-review.md",
+        "dateToken": "2026-12-25",
+        "mtime": "2026-12-25T04:14:57.362Z"
       },
       "lastWrapperRun": {
         "start": "2026-12-09 12:05:02",
@@ -519,12 +932,12 @@
         "wrapperExit": 0
       },
       "lastRunRecord": {
-        "run_id": "ZP-k3-review-20261218T120648-28256",
+        "run_id": "ZP-k3-review-20261225T121422-33060",
         "lane": "ZP-k3-review",
         "trigger": "dsh",
-        "fired_at": "2026-12-18 12:06:01",
-        "ended_at": "2026-12-18 12:06:48",
-        "idempotency_key": "95cbd212f9792e34",
+        "fired_at": "2026-12-25 12:05:05",
+        "ended_at": "2026-12-25 12:14:22",
+        "idempotency_key": "3caad366bcb467d4",
         "key_consumed": true,
         "dsh_exit": null,
         "wrapper_exit": null,
@@ -534,7 +947,7 @@
         "guard": {
           "ok": true
         },
-        "report": ".hermes/logs/2026-12-18-ZP-k3-review.md",
+        "report": ".hermes/logs/2026-12-25-ZP-k3-review.md",
         "report_auto_generated": false,
         "files": [],
         "pushed": false,
@@ -546,64 +959,128 @@
       },
       "days": [
         {
-          "day": "2026-12-12",
+          "day": "2026-12-19",
           "expected": "12:05",
-          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "status": "PARTIAL",
           "state": "completed",
           "recovery_plan": {
             "action": "modify_payload",
-            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
-            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-k3-review",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
             "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-19-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "1b88a44cdec98b3d"
+          ],
+          "dsh_delivered_at": "2026-12-19T04:05:00.426Z",
+          "dsh_session_outcome": null
+        },
+        {
+          "day": "2026-12-20",
+          "expected": "12:05",
+          "status": "PARTIAL",
+          "state": "completed",
+          "recovery_plan": {
+            "action": "modify_payload",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
+            "retry_after_days": null
+          },
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-20-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "17ed15cddf6e500e"
+          ],
+          "dsh_delivered_at": "2026-12-20T04:05:00.061Z",
+          "dsh_session_outcome": null
+        },
+        {
+          "day": "2026-12-21",
+          "expected": "12:05",
+          "status": "FAILED",
+          "state": "failed",
+          "recovery_plan": {
+            "action": "retry",
+            "reason": "历史 DeepSeek 402 发生在 2026-12-25 充值恢复切回 DeepSeek 之前（零余额旧轮）；K3 12-25 已拍板切回 deepseek-official/deepseek-flash 且实测余额 ¥9.97 可用，历史 402 闭合，下一自然轮重试",
+            "evidence": "QUOTA 402 Insufficient Balance: DSH delivered 2026-12-21T04:05:04.437Z but session turn ended with 402 (Insufficient Balance (request_id: 4b5475a2-f985-4e28-b2e4-53ebf549c5eb); sessions=session-74b32d9e-495e-4222-b862-2e3643bf528e)",
+            "retry_after_days": 0
           },
           "notes": [
-            "report 2026-12-12-ZP-k3-review.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
+            "QUOTA 402 Insufficient Balance: DSH delivered 2026-12-21T04:05:04.437Z but session turn ended with 402 (Insufficient Balance (request_id: 4b5475a2-f985-4e28-b2e4-53ebf549c5eb); sessions=session-74b32d9e-495e-4222-b862-2e3643bf528e)"
           ],
           "exit": null,
-          "report": "2026-12-12-ZP-k3-review.md",
-          "reportStrict": true,
-          "idempotency_keys": []
+          "report": null,
+          "reportStrict": null,
+          "idempotency_keys": [],
+          "dsh_delivered_at": "2026-12-21T04:05:04.437Z",
+          "dsh_session_outcome": {
+            "logs_found": 1,
+            "sessions_checked": [
+              "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+            ],
+            "quota": true,
+            "tool_calls_in_day": 0,
+            "turn_end_kinds": [
+              "error"
+            ],
+            "quota_messages": [
+              "Insufficient Balance (request_id: 4b5475a2-f985-4e28-b2e4-53ebf549c5eb)"
+            ],
+            "request_ids": [
+              "4b5475a2-f985-4e28-b2e4-53ebf549c5eb"
+            ]
+          }
         },
         {
-          "day": "2026-12-13",
+          "day": "2026-12-22",
           "expected": "12:05",
-          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "status": "PARTIAL",
           "state": "completed",
           "recovery_plan": {
             "action": "modify_payload",
-            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
-            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-k3-review",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
             "retry_after_days": null
           },
-          "notes": [
-            "report 2026-12-13-ZP-k3-review.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-22-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "424e39f3760f075d"
           ],
-          "exit": null,
-          "report": "2026-12-13-ZP-k3-review.md",
-          "reportStrict": true,
-          "idempotency_keys": []
+          "dsh_delivered_at": "2026-12-22T04:05:00.199Z",
+          "dsh_session_outcome": null
         },
         {
-          "day": "2026-12-14",
+          "day": "2026-12-23",
           "expected": "12:05",
-          "status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+          "status": "PARTIAL",
           "state": "completed",
           "recovery_plan": {
             "action": "modify_payload",
-            "reason": "DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产",
-            "evidence": "python scripts/dsh-lane-bus.py status --lane=ZP-k3-review",
+            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
+            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
             "retry_after_days": null
           },
-          "notes": [
-            "report 2026-12-14-ZP-k3-review.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)"
+          "notes": [],
+          "exit": null,
+          "report": "2026-12-23-ZP-k3-review.md",
+          "reportStrict": true,
+          "idempotency_keys": [
+            "ac68b0217c1b02ab"
           ],
-          "exit": null,
-          "report": "2026-12-14-ZP-k3-review.md",
-          "reportStrict": true,
-          "idempotency_keys": []
+          "dsh_delivered_at": "2026-12-23T04:05:00.374Z",
+          "dsh_session_outcome": null
         },
         {
-          "day": "2026-12-15",
+          "day": "2026-12-24",
           "expected": "12:05",
           "status": "PARTIAL",
           "state": "completed",
@@ -615,14 +1092,16 @@
           },
           "notes": [],
           "exit": null,
-          "report": "2026-12-15-ZP-k3-review.md",
+          "report": "2026-12-24-ZP-k3-review.md",
           "reportStrict": true,
           "idempotency_keys": [
-            "a1b5507a8a61053f"
-          ]
+            "6292d5f1662e132d"
+          ],
+          "dsh_delivered_at": "2026-12-24T04:05:01.971Z",
+          "dsh_session_outcome": null
         },
         {
-          "day": "2026-12-16",
+          "day": "2026-12-25",
           "expected": "12:05",
           "status": "PARTIAL",
           "state": "completed",
@@ -634,49 +1113,13 @@
           },
           "notes": [],
           "exit": null,
-          "report": "2026-12-16-ZP-k3-review.md",
+          "report": "2026-12-25-ZP-k3-review.md",
           "reportStrict": true,
           "idempotency_keys": [
-            "3b9d44012f614f63"
-          ]
-        },
-        {
-          "day": "2026-12-17",
-          "expected": "12:05",
-          "status": "PARTIAL",
-          "state": "completed",
-          "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
-            "retry_after_days": null
-          },
-          "notes": [],
-          "exit": null,
-          "report": "2026-12-17-ZP-k3-review.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "a6e44ed7be59410f"
-          ]
-        },
-        {
-          "day": "2026-12-18",
-          "expected": "12:05",
-          "status": "PARTIAL",
-          "state": "completed",
-          "recovery_plan": {
-            "action": "modify_payload",
-            "reason": "PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED",
-            "evidence": ".hermes/logs/run-context-ZP-k3-review.json",
-            "retry_after_days": null
-          },
-          "notes": [],
-          "exit": null,
-          "report": "2026-12-18-ZP-k3-review.md",
-          "reportStrict": true,
-          "idempotency_keys": [
-            "95cbd212f9792e34"
-          ]
+            "3caad366bcb467d4"
+          ],
+          "dsh_delivered_at": "2026-12-25T04:05:00.260Z",
+          "dsh_session_outcome": null
         }
       ],
       "verdict": "PARTIAL",
@@ -691,7 +1134,13 @@
   ],
   "watchdog": {
     "task": "ZP-cron-watchdog",
-    "scheduler": null
+    "scheduler": {
+      "Name": "ZP-cron-watchdog",
+      "State": "Disabled",
+      "Last": "2026-12-09 18:07:02",
+      "Result": 1,
+      "Next": "2026-12-25 18:07:00"
+    }
   },
   "legacy_tasks_pending_removal": [
     {
@@ -711,10 +1160,8 @@
     }
   ],
   "problems": [
-    "ZP-daily-content 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
-    "ZP-blog-deepfix 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
-    "ZP-k3-review 2026-12-18 -> PARTIAL",
-    "ZP-k3-review 2026-12-14 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 3 天窗口内缺口)"
+    "ZP-blog-deepfix 2026-12-19 -> PARTIAL",
+    "ZP-k3-review 2026-12-25 -> PARTIAL"
   ],
   "warnings": [
     "DUPLICATE_IDEMPOTENCY_KEY e5038594dc97fb9f: ZP-blog-deepfix-20261010T001710 与 ZP-blog-deepfix-20261010T004733 同日同目标重复处理",

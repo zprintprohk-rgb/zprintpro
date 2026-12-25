@@ -1,0 +1,532 @@
+{
+  "schema_version": 2,
+  "lane": "ZP-cron-watchdog",
+  "run_date": "2026-12-18",
+  "generated_at": "2026-12-18T18:11:29.606+08:00",
+  "mode": "Prompt-driven DSH natural round. schedule-2d434142-0b91-4692-88ba-662879f7153e: scheduledAt 2026-12-18T10:07:00.000Z -> deliveredAt 2026-12-18T10:07:00.377Z (+0.377s, on time). Not manual, not backfill.",
+  "sampling_window": "2026-12-18 18:07-18:10 (+08). Get-ScheduledTask and C:\\Windows\\System32\\Tasks access denied; DSH schedule store read directly (5 active entities).",
+  "bus_self": {
+    "run_id": "ZP-cron-watchdog-20261218T180949-8240",
+    "start_run_id": "ZP-cron-watchdog-20261218T180704-28828",
+    "trigger": "dsh",
+    "fired_at": "2026-12-18 18:07:04",
+    "ended_at": "2026-12-18 18:09:49",
+    "idempotency_key": "7ac316327488ede5",
+    "key_consumed": true,
+    "verdict": "PARTIAL",
+    "state": "completed",
+    "report": ".hermes/logs/2026-12-18-ZP-cron-watchdog.md",
+    "report_auto_generated": false,
+    "source": "dsh-lane-bus.py",
+    "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH",
+    "bus_row": 189,
+    "lock_release_exit": 0,
+    "reconcile": ".hermes/logs/dsh-reconcile-2026-12-18.json",
+    "reconcile_generated_at": "2026-12-18T18:09:55+08:00"
+  },
+  "verdict": "PARTIAL",
+  "fleet_verdict": "ATTENTION",
+  "truth_rules": [
+    "DSH is the only true trigger layer; five DSH entities active; Windows ZP-* disabled by design since 2026-12-09 20:20:47 +08, not to be enabled in parallel.",
+    "DSH natural rounds do not invoke .cmd wrappers: wrapper dsh exit/run end exit are N/A for today, not PASS.",
+    "Today successful delivery requires DSH lastDelivery + run-context/start/finish bus row + same-day lane report containing VERDICT/CONSUMED/DELIVERED/NEXT (+ source); mtime, self-report, wrapper exit 0 and delivery alone are insufficient.",
+    "PENDING means not yet due at 18:07 sample; it is not MISSING or FAILED. Latest-due verdict for a lane is kept separately from today PENDING.",
+    "Only allowed lane verdicts: OK / PARTIAL / NO_OP / MISSING / FAILED / BLOCKED / STALE / PENDING. PARTIAL is legal and only points at its NEXT; no redo of DELIVERED."
+  ],
+  "trigger_layer": {
+    "windows": {
+      "readable": false,
+      "probe": "Get-ScheduledTask -TaskName ZP-* -> access denied; C:\\Windows\\System32\\Tasks -> access denied",
+      "status": "DISABLED_BY_DESIGN since 2026-12-09T20:20:47+08:00",
+      "source": ".hermes/logs/lane-status.json trigger_layers.windows",
+      "last_run_last_result": "NOT READ this round (access denied); not fabricated"
+    },
+    "dsh": {
+      "store": "C:\\Users\\Administrator\\.dsh\\storages\\schedule.json",
+      "status": "active all five",
+      "active_lanes": 5,
+      "checked_at_utc": "2026-12-18T10:08:45.589Z",
+      "lanes": {
+        "ZP-daily-content": {
+          "schedule_id": "schedule-9a8c0290-8fa1-41cf-92c0-494444eebd0a",
+          "status": "active",
+          "updated_at": "2026-12-17T10:17:00.195Z",
+          "title": "ZprintPro 每日 GSC 證據與帶錢詞交易頁增長",
+          "rrule": "DTSTART;TZID=Asia/Shanghai:20261129T181700\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=18;BYMINUTE=17",
+          "next_record_scheduled_at": "2026-12-18T10:17:00.000Z",
+          "last_scheduled_at_utc": "2026-12-17T10:17:00.000Z",
+          "last_delivered_at_utc": "2026-12-17T10:17:00.195Z",
+          "last_delivery_delay_seconds": 0.195,
+          "target_kind": "new",
+          "target_session_id": "session-63c1103c-c7a7-46be-8d95-29d154974345"
+        },
+        "ZP-weekly-meta": {
+          "schedule_id": "schedule-8596c619-64b0-4cdc-a78b-d933c4a92c62",
+          "status": "active",
+          "updated_at": "2026-12-11T11:23:00.606Z",
+          "title": "智印港｜週五 SEO/AEO/GEO 復盤與資源分配",
+          "rrule": "DTSTART;TZID=Asia/Shanghai:20261204T192300\nRRULE:FREQ=WEEKLY;INTERVAL=1;BYDAY=FR",
+          "next_record_scheduled_at": "2026-12-18T11:23:00.000Z",
+          "last_scheduled_at_utc": "2026-12-11T11:23:00.000Z",
+          "last_delivered_at_utc": "2026-12-11T11:23:00.606Z",
+          "last_delivery_delay_seconds": 0.606,
+          "target_kind": "new",
+          "target_session_id": "session-d23ce801-5339-45c2-8c78-d440be36f7c5"
+        },
+        "ZP-blog-deepfix": {
+          "schedule_id": "schedule-ac2b45a5-94ec-47c4-ac84-3b225b691f33",
+          "status": "active",
+          "updated_at": "2026-12-12T12:17:00.291Z",
+          "title": "智印港 Blog 長文復活與深度增強",
+          "rrule": "DTSTART;TZID=Asia/Shanghai:20261205T201700\nRRULE:FREQ=WEEKLY;BYDAY=SA;BYHOUR=20;BYMINUTE=17",
+          "next_record_scheduled_at": "2026-12-19T12:17:00.000Z",
+          "last_scheduled_at_utc": "2026-12-12T12:17:00.000Z",
+          "last_delivered_at_utc": "2026-12-12T12:17:00.291Z",
+          "last_delivery_delay_seconds": 0.291,
+          "target_kind": "new",
+          "target_session_id": "session-55ab6c99-e3d7-474e-beb7-c4a2436f5691"
+        },
+        "ZP-k3-review": {
+          "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+          "status": "active",
+          "updated_at": "2026-12-18T04:05:00.236Z",
+          "title": "ZprintPro 每日獨立驗收與次日派單",
+          "rrule": "DTSTART;TZID=Asia/Shanghai:20261130T120500\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=12;BYMINUTE=5",
+          "next_record_scheduled_at": "2026-12-19T04:05:00.000Z",
+          "last_scheduled_at_utc": "2026-12-18T04:05:00.000Z",
+          "last_delivered_at_utc": "2026-12-18T04:05:00.236Z",
+          "last_delivery_delay_seconds": 0.236,
+          "target_kind": "session",
+          "target_session_id": "session-74b32d9e-495e-4222-b862-2e3643bf528e"
+        },
+        "ZP-cron-watchdog": {
+          "schedule_id": "schedule-2d434142-0b91-4692-88ba-662879f7153e",
+          "status": "active",
+          "updated_at": "2026-12-18T10:07:00.377Z",
+          "title": "五車道結果總線看門狗：四方對賬與告警",
+          "rrule": "DTSTART;TZID=Asia/Shanghai:20261129T180700\nRRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=18;BYMINUTE=7",
+          "next_record_scheduled_at": "2026-12-19T10:07:00.000Z",
+          "last_scheduled_at_utc": "2026-12-18T10:07:00.000Z",
+          "last_delivered_at_utc": "2026-12-18T10:07:00.377Z",
+          "last_delivery_delay_seconds": 0.377,
+          "target_kind": "new",
+          "target_session_id": "session-11b1221f-38a4-4d94-948f-8653202a6ee1"
+        }
+      }
+    }
+  },
+  "wrapper": {
+    "note": "DSH rounds do not run the Windows wrapper; lines come from anchored ===== markers, not embedded reasoning text. Zero 2026/12/18 anchored markers in all five cron-ZP-*.log files. For DSH rounds absent wrapper exit evidence is N/A, not PASS.",
+    "last_run_end": {
+      "ZP-daily-content": "2026/12/09 18:21:41 exit=0",
+      "ZP-k3-review": "2026/12/09 12:09:41 exit=0",
+      "ZP-weekly-meta": "2026/11/27 19:32:09 exit=0",
+      "ZP-blog-deepfix": "2026/11/28 20:22:58 exit=0",
+      "ZP-cron-watchdog": "2026/12/09 18:07:40 exit=1"
+    },
+    "today_anchored_markers": {
+      "ZP-daily-content": 0,
+      "ZP-weekly-meta": 0,
+      "ZP-blog-deepfix": 0,
+      "ZP-k3-review": 0,
+      "ZP-cron-watchdog": 0
+    }
+  },
+  "bus": {
+    "file": ".hermes/logs/lane-runs.jsonl",
+    "rows": 189,
+    "rows_at_1807_sample_before_finish": 188,
+    "by_day_tail": {
+      "2026-12-08": 2,
+      "2026-12-09": 2,
+      "2026-12-13": 1,
+      "2026-12-14": 1,
+      "2026-12-15": 3,
+      "2026-12-16": 3,
+      "2026-12-17": 3,
+      "2026-12-18": 2
+    },
+    "today_rows": [
+      {
+        "row": 188,
+        "run_id": "ZP-k3-review-20261218T120648-28256",
+        "lane": "ZP-k3-review",
+        "trigger": "dsh",
+        "fired_at": "2026-12-18 12:06:01",
+        "ended_at": "2026-12-18 12:06:48",
+        "idempotency_key": "95cbd212f9792e34",
+        "key_consumed": true,
+        "dsh_exit": null,
+        "wrapper_exit": null,
+        "verdict": "PARTIAL",
+        "state": "completed",
+        "report": ".hermes/logs/2026-12-18-ZP-k3-review.md",
+        "source": "dsh-lane-bus.py",
+        "pushed": false,
+        "head": "",
+        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
+      },
+      {
+        "row": 189,
+        "run_id": "ZP-cron-watchdog-20261218T180949-8240",
+        "lane": "ZP-cron-watchdog",
+        "trigger": "dsh",
+        "fired_at": "2026-12-18 18:07:04",
+        "ended_at": "2026-12-18 18:09:49",
+        "idempotency_key": "7ac316327488ede5",
+        "key_consumed": true,
+        "dsh_exit": null,
+        "wrapper_exit": null,
+        "verdict": "PARTIAL",
+        "state": "completed",
+        "report": ".hermes/logs/2026-12-18-ZP-cron-watchdog.md",
+        "source": "dsh-lane-bus.py",
+        "pushed": false,
+        "head": "",
+        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
+      }
+    ],
+    "last_row": {
+      "row": 189,
+      "run_id": "ZP-cron-watchdog-20261218T180949-8240",
+      "lane": "ZP-cron-watchdog",
+      "trigger": "dsh",
+      "fired_at": "2026-12-18 18:07:04",
+      "ended_at": "2026-12-18 18:09:49",
+      "idempotency_key": "7ac316327488ede5",
+      "key_consumed": true,
+      "dsh_exit": null,
+      "wrapper_exit": null,
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "report": ".hermes/logs/2026-12-18-ZP-cron-watchdog.md",
+      "source": "dsh-lane-bus.py",
+      "pushed": false,
+      "head": "",
+      "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
+    },
+    "last_row_before_finish": {
+      "row": 188,
+      "run_id": "ZP-k3-review-20261218T120648-28256",
+      "lane": "ZP-k3-review",
+      "trigger": "dsh",
+      "fired_at": "2026-12-18 12:06:01",
+      "ended_at": "2026-12-18 12:06:48",
+      "idempotency_key": "95cbd212f9792e34",
+      "key_consumed": true,
+      "dsh_exit": null,
+      "wrapper_exit": null,
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "report": ".hermes/logs/2026-12-18-ZP-k3-review.md",
+      "source": "dsh-lane-bus.py",
+      "pushed": false,
+      "head": "",
+      "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH"
+    }
+  },
+  "lane_status_snapshot": {
+    "generated_at": "2026-12-18T04:06:52.206Z",
+    "generated_local": "2026-12-18 12:06",
+    "bus_records": 188,
+    "verdict": "ATTENTION",
+    "problems_count": 4,
+    "need_human_count": 4,
+    "warnings_count": 4,
+    "problems": [
+      "ZP-daily-content 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
+      "ZP-blog-deepfix 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口)",
+      "ZP-k3-review 2026-12-18 -> PARTIAL",
+      "ZP-k3-review 2026-12-14 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 3 天窗口内缺口)"
+    ],
+    "note": "snapshot predates this watchdog finish (bus 188) and is not rewritten by watchdog"
+  },
+  "reports": {
+    "2026-12-18-ZP-k3-review.md": {
+      "file": ".hermes/logs/2026-12-18-ZP-k3-review.md",
+      "bytes": 14163,
+      "mtime": "2026-12-18T04:06:51.543Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": "BUS: started=2026-12-18 12:05:05 finished=2026-12-18 12:06:48 verdict=PARTIAL",
+      "own_bus_matches_bus": true
+    },
+    "independent-verify-2026-12-18.json": {
+      "file": ".hermes/logs/independent-verify-2026-12-18.json",
+      "bytes": 2343,
+      "mtime": "2026-12-18T04:06:47.388Z"
+    },
+    "2026-12-17-ZP-daily-content.md": {
+      "file": ".hermes/logs/2026-12-17-ZP-daily-content.md",
+      "bytes": 26281,
+      "mtime": "2026-12-17T10:50:35.744Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": "BUS: started=18:17 finished=18:49 verdict=PARTIAL",
+      "own_bus_matches_bus": true
+    },
+    "2026-12-17-ZP-k3-review.md": {
+      "file": ".hermes/logs/2026-12-17-ZP-k3-review.md",
+      "bytes": 14074,
+      "mtime": "2026-12-17T04:06:12.780Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": "BUS: started=2026-12-17 12:05:03 finished=2026-12-17 12:06:09 verdict=PARTIAL",
+      "own_bus_matches_bus": true
+    },
+    "2026-12-17-ZP-cron-watchdog.md": {
+      "file": ".hermes/logs/2026-12-17-ZP-cron-watchdog.md",
+      "bytes": 23890,
+      "mtime": "2026-12-17T10:11:07.029Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": "BUS: started=18:07 finished=18:09 verdict=PARTIAL",
+      "own_bus_matches_bus": true
+    },
+    "2026-12-17-ZP-cron-watchdog-facts.json": {
+      "file": ".hermes/logs/2026-12-17-ZP-cron-watchdog-facts.json",
+      "bytes": 22692,
+      "mtime": "2026-12-17T10:10:56.448Z"
+    },
+    "2026-12-11-ZP-weekly-meta.md": {
+      "file": ".hermes/logs/2026-12-11-ZP-weekly-meta.md",
+      "bytes": 45594,
+      "mtime": "2026-12-11T11:31:43.971Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": null,
+      "own_bus_matches_bus": null
+    },
+    "2026-12-12-ZP-blog-deepfix.md": {
+      "file": ".hermes/logs/2026-12-12-ZP-blog-deepfix.md",
+      "bytes": 14915,
+      "mtime": "2026-12-12T16:23:18.790Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": null,
+      "own_bus_matches_bus": null
+    },
+    "2026-12-18-ZP-cron-watchdog.md": {
+      "file": ".hermes/logs/2026-12-18-ZP-cron-watchdog.md",
+      "bytes": 23336,
+      "mtime": "2026-12-18T10:10:53.893Z",
+      "fields": [
+        "VERDICT",
+        "CONSUMED",
+        "DELIVERED",
+        "NEXT"
+      ],
+      "verdict": "PARTIAL",
+      "has_source": true,
+      "own_bus_line": "BUS: started=18:07 finished=18:09 verdict=PARTIAL",
+      "own_bus_matches_bus": true
+    }
+  },
+  "lanes": [
+    {
+      "lane": "daily",
+      "wrapper_today_anchored_markers": 0,
+      "bus_today": []
+    },
+    {
+      "lane": "weekly",
+      "wrapper_today_anchored_markers": 0,
+      "bus_today": []
+    },
+    {
+      "lane": "blog",
+      "wrapper_today_anchored_markers": 0,
+      "bus_today": []
+    },
+    {
+      "lane": "k3",
+      "wrapper_today_anchored_markers": 0,
+      "bus_today": []
+    },
+    {
+      "lane": "watchdog",
+      "wrapper_today_anchored_markers": 0,
+      "bus_today": []
+    }
+  ],
+  "locking": {
+    "lane_lock_start": "absent; preflight lock_free ok at 2026-12-18 18:07:04",
+    "lane_lock_self": "ZP-cron-watchdog pid 31552 acquired 2026-12-18 18:07:04",
+    "lane_lock_end": "absent; finish released at 18:09:49 with release_exit 0 (post-finish fs.existsSync=false)",
+    "other_locks": "none observed; watchdog did not delete another lock",
+    "session_lock": {
+      "top_line": "## ✅ 已释放 — 2026-12-08 07:15 Kimi Work 人手会话（四 hub 首屏直答组件独立批 + P0/P1 任务卡）",
+      "active_manual_hold": false,
+      "note": "older 持有中 sections below are same session history; top has release; no new manual hold"
+    }
+  },
+  "git": {
+    "sample_time_local": "2026-12-18 18:07-18:09 before watchdog outputs",
+    "head": "ce061cdd",
+    "head_subject": "fix(scripts): money-keyword-page-map canonical(根自动发现+参数化+形状门+selftest 11) + 12-13 快照 ROOT 修补 4 份 + 12-18 周更词表(zh132/en217/ja9, 窗11-19..12-16, 总量与manifest独立吻合) + 12-13 重放逐字节一致",
+    "head_date": "2026-12-18 12:47:54 +0800",
+    "origin_ssh_main": "ce061cdd (local tracking ref)",
+    "origin_main": "cccf745b (stale tracking ref)",
+    "rev_list_left_right_count": "0 0",
+    "ls_remote": {
+      "exit": 128,
+      "error": "ssh.exe signal pipe Win32 error 5",
+      "live_remote_confirmed": false
+    },
+    "porcelain_default": {
+      "total": 123,
+      "modified": 21,
+      "untracked": 102
+    },
+    "porcelain_untracked_all": {
+      "total": 1503,
+      "modified": 21,
+      "untracked": 1482
+    },
+    "src": "0",
+    "staged": "0",
+    "host_commits": [
+      {
+        "sha": "b613f304",
+        "time": "2026-12-18 12:47:47 +0800",
+        "subject": "host(k3-review NEXT1): 收进 12-17/12-18 k3 与 watchdog 报告 + independent-verify JSON + dsh 对账 + 脚本闭环记录",
+        "note": "tracked key k3/watchdog reports and independent verify; resolves prior host P0 for collecting reports"
+      },
+      {
+        "sha": "ce061cdd",
+        "time": "2026-12-18 12:47:54 +0800",
+        "subject": "fix(scripts): money-keyword-page-map canonical ... + 12-18 weekly keyword tables",
+        "note": "host/other-lane output, not watchdog change"
+      }
+    ],
+    "tracked_key_artifacts": {
+      "2026-12-17-ZP-k3-review.md": true,
+      "independent-verify-2026-12-17.json": true,
+      "2026-12-18-ZP-k3-review.md": true,
+      "independent-verify-2026-12-18.json": true,
+      "2026-12-17-ZP-cron-watchdog.md": true,
+      "2026-12-17-ZP-cron-watchdog-facts.json": true,
+      "2026-12-17-ZP-daily-content.md": true
+    },
+    "note": "host tracking ref equal to HEAD does not prove live remote because ls-remote failed; status counts are pre-output sample, watchdog outputs not added/committed."
+  },
+  "state_updates": {
+    "state_version": 17,
+    "updated_at": "2026-12-18T18:09:49+08:00",
+    "new_signatures": [],
+    "recurrence_updates": {
+      "ZP-cron-watchdog|REPO_DIRTY_NONSRC": "10->11; last_seen 2026-12-18 18:07; next_check 2026-12-19 18:07; still dirty but unpushed-commit backlog per tracking ref is 0",
+      "ZP-cron-watchdog|DSH_ONLY_TRIGGER_OFF_BUS": "5 unchanged; no new off-bus sample",
+      "ZP-cron-watchdog|LANE_STATUS_FALSE_POSITIVE_DSH_DELIVERY": "2 unchanged; no new false positive",
+      "ZP-cron-watchdog|OVERDUE_BATCH_DELIVERY": "4 unchanged; k3 +0.236s/watchdog +0.377s on time, no new late batch",
+      "ZP-cron-watchdog|MANUAL_PREFLIGHT_AS_SCHTASKS": "1 unchanged; all new rows trigger=dsh",
+      "ZP-weekly-meta|DSH_LATE_OFF_BUS": "3 unchanged; due today 19:23 not reached, PENDING not missing",
+      "ZP-blog-deepfix|DSH_LATE_OFF_BUS": "2 unchanged; not due today",
+      "ZP-k3-review|BUS_REPORT_MARKER_MISSING": "closed; recurrence stays 2; own BUS present 12-17 and 12-18"
+    },
+    "closed": [],
+    "watch_items_unchanged": [
+      "WRAPPER_EXIT_MASKS_FINALIZE",
+      "SCHEDULER_MANUAL_START_FAILED_0x800710E0"
+    ],
+    "note": "Same signature updated, no duplicate ticket; closed items remain closed."
+  },
+  "observations": [
+    "lane-status.json still places legal k3 12-18 PARTIAL in need_human; semantic noise, observation only, no generator change this round.",
+    "Host commits b613f304/ce061cdd resolved prior host report collection and local-ahead-1 docs backlog; live remote not confirmed.",
+    "daily 12-18 and weekly 12-18 were due later on the sample day; only PENDING, not MISSING. Their due rounds must use start/finish."
+  ],
+  "reconcile": {
+    "file": ".hermes/logs/dsh-reconcile-2026-12-18.json",
+    "generated_at": "2026-12-18T18:09:55+08:00",
+    "summary": {
+      "lanes": 5,
+      "with_bus_row": 2,
+      "bus_partial": 0,
+      "delivered_no_report": 0
+    },
+    "states": {
+      "ZP-daily-content": "NOT_DELIVERED_TODAY",
+      "ZP-weekly-meta": "NOT_DELIVERED_TODAY",
+      "ZP-blog-deepfix": "NOT_DELIVERED_TODAY",
+      "ZP-k3-review": "PARTIAL",
+      "ZP-cron-watchdog": "PARTIAL"
+    },
+    "bus_rows_today": {
+      "ZP-daily-content": 0,
+      "ZP-weekly-meta": 0,
+      "ZP-blog-deepfix": 0,
+      "ZP-k3-review": 1,
+      "ZP-cron-watchdog": 1
+    },
+    "note": "Self-check generated after finish; NOT_DELIVERED_TODAY for daily/weekly/blog is expected (daily 18:17 and weekly 19:23 not reached at sample; blog not due until 12-19). Does not replace lane-status refresh and is not a successful lane verdict for not-due lanes."
+  },
+  "next_checks": [
+    {
+      "when": "2026-12-18T10:17:00Z",
+      "local": "2026-12-18 18:17",
+      "lane": "ZP-daily-content",
+      "what": "natural due round; must start/finish; watch PENDING -> delivered verdict"
+    },
+    {
+      "when": "2026-12-18T11:23:00Z",
+      "local": "2026-12-18 19:23",
+      "lane": "ZP-weekly-meta",
+      "what": "natural due round; must start/finish; prior off-bus is historic only"
+    },
+    {
+      "when": "2026-12-19T04:05:00Z",
+      "local": "2026-12-19 12:05",
+      "lane": "ZP-k3-review",
+      "what": "only process 12-18 k3 NEXT"
+    },
+    {
+      "when": "2026-12-19T10:07:00Z",
+      "local": "2026-12-19 18:07",
+      "lane": "ZP-cron-watchdog",
+      "what": "next watchdog natural round; check daily/weekly bus and repo hygiene"
+    },
+    {
+      "when": "2026-12-19T12:17:00Z",
+      "local": "2026-12-19 20:17",
+      "lane": "ZP-blog-deepfix",
+      "what": "due round must start/finish"
+    }
+  ]
+}

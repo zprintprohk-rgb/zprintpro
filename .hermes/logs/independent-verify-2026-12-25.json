@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-25T04:15:02.583Z",
+  "date": "2026-12-25",
+  "lane": "ZP-k3-review",
+  "run_id": "ZP-k3-review-20261225T120505-36356",
+  "idempotency_key": "3caad366bcb467d4",
+  "trigger": {
+    "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+    "scheduled_at_utc": "2026-12-25T04:05:00.000Z",
+    "delivered_at_utc": "2026-12-25T04:05:00.260Z",
+    "target_session": "session-d332f090-411b-43cd-b39c-0fc28f376b00",
+    "current_session_env": "session-d332f090-411b-43cd-b39c-0fc28f376b00",
+    "session_id_matches": true,
+    "expected_model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "observed_request_header": {
+      "time_ms": 1798171500358,
+      "at_local": "2026-12-25 12:05:00.358",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high"
+    },
+    "pre_finish_verifier_status": "RUNNING_OR_AWAITING_REPORT",
+    "pre_finish_verifier_exit": 3,
+    "note": "DSH delivery is not execution proof; the real target-session request/header and this executing turn are the execution evidence. Bus terminal row and report are checked after finish."
+  },
+  "gsc": {
+    "bundle": {
+      "status": "OK",
+      "generated_at": "2026-12-25T12:06:57+08:00",
+      "requested_window": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-24",
+        "days": 28
+      },
+      "actual_data_end": "2026-12-23",
+      "effective_data_window": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-23",
+        "days_with_data": 27
+      },
+      "coverage_status": "COVERAGE_NOT_COMPARABLE",
+      "dimensions": {
+        "property": {
+          "status": "OK",
+          "rows": 27,
+          "bytes": 862,
+          "sha256": "3444cda81b277fd5293678c4922bef3a96229d730abb076afb6549fc767558a8",
+          "methods_agree": true,
+          "method_a": {
+            "rows": 27,
+            "clicks": 537,
+            "impressions": 41431,
+            "ctr_pct": 1.2961,
+            "weighted_position": 20.149
+          },
+          "method_b": {
+            "distinct_keys": 1,
+            "clicks": 537,
+            "impressions": 41431,
+            "weighted_position": 20.149
+          },
+          "actual_data_end": "2026-12-23"
+        },
+        "page": {
+          "status": "OK",
+          "rows": 602,
+          "bytes": 42359,
+          "sha256": "22f10388a1a0c203e0306643cd5b780e446b1d996309d37b83d651a8eeb65b48",
+          "methods_agree": true,
+          "method_a": {
+            "rows": 602,
+            "clicks": 543,
+            "impressions": 46494,
+            "ctr_pct": 1.1679,
+            "weighted_position": 21.1799
+          },
+          "method_b": {
+            "distinct_keys": 1,
+            "clicks": 543,
+            "impressions": 46494,
+            "weighted_position": 21.1799
+          },
+          "actual_data_end": null
+        },
+        "query_page": {
+          "status": "OK",
+          "rows": 3113,
+          "bytes": 268917,
+          "sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+          "methods_agree": true,
+          "method_a": {
+            "rows": 3113,
+            "clicks": 81,
+            "impressions": 23759,
+            "ctr_pct": 0.3409,
+            "weighted_position": 31.9764
+          },
+          "method_b": {
+            "distinct_keys": 2335,
+            "clicks": 81,
+            "impressions": 23759,
+            "weighted_position": 31.9764
+          },
+          "actual_data_end": null
+        }
+      }
+    },
+    "qxp_manifest": {
+      "schema_version": 1,
+      "run_date": "2026-12-25",
+      "generated_at": "2026-12-25T12:06:41+08:00",
+      "status": "OK",
+      "source_type": "GSC Search Analytics API dimensions=query,page",
+      "requested_window": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-24",
+        "days": 28
+      },
+      "files": {
+        "csv": "docs\\assets\\2026-12-25\\gsc-query-page-28d.csv",
+        "audit_json": "docs\\assets\\2026-12-25\\slot-audit-28d.json",
+        "digest": "docs\\assets\\2026-12-25\\slot-audit-digest.md"
+      },
+      "coverage_status": "COVERAGE_NOT_COMPARABLE",
+      "coverage_note": "query×page is a joined-dimension subset; no same-window property total was supplied, so no coverage percentage is claimed.",
+      "csv_sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+      "stats": {
+        "rows": 3113,
+        "distinct_queries": 2335,
+        "distinct_pages": 364,
+        "clicks": 81,
+        "impressions": 23759
+      },
+      "verdicts": {
+        "BLOG_SWALLOWS": 13,
+        "INTENDED_HOLDS": 18,
+        "SPLIT": 5,
+        "INTENDED_ABSENT": 6,
+        "NO_DATA": 10
+      }
+    },
+    "independently_recomputed_property": {
+      "d28": {
+        "rows": 27,
+        "clicks": 537,
+        "impressions": 41431,
+        "ctr_pct": 1.2961,
+        "weighted_position": 20.149,
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-23"
+      },
+      "d7": {
+        "rows": 7,
+        "clicks": 120,
+        "impressions": 11628,
+        "ctr_pct": 1.032,
+        "weighted_position": 21.1016,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-23"
+      },
+      "d1": {
+        "rows": 1,
+        "clicks": 11,
+        "impressions": 1661,
+        "ctr_pct": 0.6623,
+        "weighted_position": 20.96,
+        "start_date": "2026-12-23",
+        "end_date": "2026-12-23"
+      },
+      "last_date": "2026-12-23"
+    },
+    "independently_recomputed_page": {
+      "rows": 602,
+      "clicks": 543,
+      "impressions": 46494,
+      "ctr_pct": 1.1679,
+      "weighted_position": 21.1799
+    },
+    "independently_recomputed_query_page": {
+      "rows": 3113,
+      "clicks": 81,
+      "impressions": 23759,
+      "ctr_pct": 0.3409,
+      "weighted_position": 31.9764
+    },
+    "property_manifest_match": {
+      "property": true,
+      "page": true,
+      "qxp": true
+    },
+    "fixed_set_summary": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 124,
+        "no_row": 2,
+        "T1_le10": 19,
+        "T2_11_20": 21,
+        "T3_21_50": 65,
+        "T4_gt50": 19,
+        "clicks": 15,
+        "impressions": 12320,
+        "ctr_pct": 0.1218,
+        "impression_weighted_position": 35.8024
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 107,
+        "no_row": 106,
+        "T1_le10": 11,
+        "T2_11_20": 32,
+        "T3_21_50": 55,
+        "T4_gt50": 9,
+        "clicks": 3,
+        "impressions": 2049,
+        "ctr_pct": 0.1464,
+        "impression_weighted_position": 25.8959
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 2,
+        "T2_11_20": 2,
+        "T3_21_50": 4,
+        "T4_gt50": 4,
+        "clicks": 0,
+        "impressions": 408,
+        "ctr_pct": 0,
+        "impression_weighted_position": 44.2475
+      }
+    },
+    "fixed_previous_2026_12_24": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 125,
+        "no_row": 1,
+        "T1_le10": 20,
+        "T2_11_20": 20,
+        "T3_21_50": 66,
+        "T4_gt50": 19,
+        "clicks": 15,
+        "impressions": 12208,
+        "ctr_pct": 0.1229,
+        "impression_weighted_position": 35.5462
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 106,
+        "no_row": 107,
+        "T1_le10": 11,
+        "T2_11_20": 33,
+        "T3_21_50": 53,
+        "T4_gt50": 9,
+        "clicks": 3,
+        "impressions": 2057,
+        "ctr_pct": 0.1458,
+        "impression_weighted_position": 26.0266
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 3,
+        "T2_11_20": 1,
+        "T3_21_50": 4,
+        "T4_gt50": 4,
+        "clicks": 0,
+        "impressions": 401,
+        "ctr_pct": 0,
+        "impression_weighted_position": 44.3679
+      }
+    },
+    "fixed_delta": {
+      "zh-hk": {
+        "T1_le10": -1,
+        "observed": -1,
+        "no_row": 1,
+        "clicks": 0,
+        "impressions": 112,
+        "ctr_pct": -0.0011,
+        "impression_weighted_position": 0.2562
+      },
+      "en": {
+        "T1_le10": 0,
+        "observed": 1,
+        "no_row": -1,
+        "clicks": 0,
+        "impressions": -8,
+        "ctr_pct": 0.0006,
+        "impression_weighted_position": -0.1307
+      },
+      "ja": {
+        "T1_le10": -1,
+        "observed": 0,
+        "no_row": 0,
+        "clicks": 0,
+        "impressions": 7,
+        "ctr_pct": 0,
+        "impression_weighted_position": -0.1204
+      }
+    },
+    "priority_queue": {
+      "generated_at": "2026-12-25T12:07:11+08:00",
+      "source_date": "2026-12-25",
+      "source_window": "2026-11-27..2026-12-24",
+      "requested_end_date": "2026-12-24",
+      "actual_data_end": "2026-12-23",
+      "effective_data_window": "2026-11-27..2026-12-23",
+      "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end",
+      "source_csv_sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+      "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
+      "counts": {
+        "HOLD": 20,
+        "BRIDGE": 20,
+        "CTR": 14,
+        "DEPTH": 115,
+        "OBSERVE": 182
+      },
+      "fixed_query_count": 351,
+      "items": 351
+    },
+    "queue_assertions": {
+      "actual_data_end_matches_bundle": true,
+      "actual_data_end_matches_property_last_date": true,
+      "source_sha_matches_qxp": true,
+      "qxp_and_bundle_sha_match": true,
+      "fixed_count_351": true,
+      "authority_analysis_only": true
+    },
+    "selected_words": [
+      {
+        "query": "small batch stickers",
+        "locale": "en",
+        "action": "HOLD",
+        "target_url": "/en/product/small-batch-stickers/",
+        "observed_main_page": "/en/product/small-batch-stickers/",
+        "cross_page_position": 8.8265,
+        "main_page_position": 8.02,
+        "impressions": 52,
+        "clicks": 0,
+        "main_page_impressions": 49,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": null,
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "海報印刷即日",
+        "locale": "zh-hk",
+        "action": "HOLD",
+        "target_url": "/zh-hk/product/same-day-flyers/",
+        "observed_main_page": "/zh-hk/product/same-day-flyers/",
+        "cross_page_position": 11.511,
+        "main_page_position": 9.21,
+        "impressions": 39,
+        "clicks": 1,
+        "main_page_impressions": 14,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": null,
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "small batch sticker printing",
+        "locale": "en",
+        "action": "HOLD",
+        "target_url": "/en/product/small-batch-stickers/",
+        "observed_main_page": "/en/product/small-batch-stickers/",
+        "cross_page_position": 7.0004,
+        "main_page_position": 6.63,
+        "impressions": 28,
+        "clicks": 0,
+        "main_page_impressions": 27,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": null,
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "食品包裝印刷",
+        "locale": "zh-hk",
+        "action": "BRIDGE",
+        "target_url": "/zh-hk/product/food-boxes/",
+        "observed_main_page": "/zh-hk/product/food-boxes/",
+        "cross_page_position": 18.6654,
+        "main_page_position": 13.8,
+        "impressions": 417,
+        "clicks": 0,
+        "main_page_impressions": 213,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "china catalog printing",
+        "locale": "en",
+        "action": "BRIDGE",
+        "target_url": "/en/product/catalog-printing/",
+        "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+        "cross_page_position": 15.3136,
+        "main_page_position": 14.17,
+        "impressions": 101,
+        "clicks": 0,
+        "main_page_impressions": 86,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "calendar sizes",
+        "locale": "en",
+        "action": "BRIDGE",
+        "target_url": "/en/blog/calendar-printing-guide/",
+        "observed_main_page": "/en/blog/calendar-printing-guide/",
+        "cross_page_position": 28.3434,
+        "main_page_position": 17.28,
+        "impressions": 82,
+        "clicks": 0,
+        "main_page_impressions": 47,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "doujinshi printing",
+        "locale": "en",
+        "action": "BRIDGE",
+        "target_url": "/en/product/doujinshi-printing/",
+        "observed_main_page": "/en/product/doujinshi-printing/",
+        "cross_page_position": 15.3314,
+        "main_page_position": 12.77,
+        "impressions": 70,
+        "clicks": 0,
+        "main_page_impressions": 60,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "catalog printing china",
+        "locale": "en",
+        "action": "BRIDGE",
+        "target_url": "/en/product/catalog-printing/",
+        "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+        "cross_page_position": 17.6122,
+        "main_page_position": 16.48,
+        "impressions": 46,
+        "clicks": 0,
+        "main_page_impressions": 42,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "即日印刷",
+        "locale": "zh-hk",
+        "action": "BRIDGE",
+        "target_url": "/zh-hk/services/rush-printing-delivery/",
+        "observed_main_page": "/zh-hk/blog/rush-printing-hk-guide/",
+        "cross_page_position": 11.3709,
+        "main_page_position": 10.81,
+        "impressions": 32,
+        "clicks": 0,
+        "main_page_impressions": 27,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "食品印刷",
+        "locale": "zh-hk",
+        "action": "CTR",
+        "target_url": "/zh-hk/product/food-boxes/",
+        "observed_main_page": "/zh-hk/product/food-boxes/",
+        "cross_page_position": 16.2843,
+        "main_page_position": 17.03,
+        "impressions": 206,
+        "clicks": 0,
+        "main_page_impressions": 109,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "包裝食品 裡印",
+        "locale": "zh-hk",
+        "action": "CTR",
+        "target_url": "/zh-hk/product/food-boxes/",
+        "observed_main_page": "/zh-hk/product/food-boxes/",
+        "cross_page_position": 10.1769,
+        "main_page_position": 3.48,
+        "impressions": 103,
+        "clicks": 0,
+        "main_page_impressions": 48,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "環境配慮素材 紙袋",
+        "locale": "ja",
+        "action": "CTR",
+        "target_url": "/ja/product/eco-paper-bags/",
+        "observed_main_page": "/ja/product/eco-paper-bags/",
+        "cross_page_position": 10.43,
+        "main_page_position": 10.43,
+        "impressions": 23,
+        "clicks": 0,
+        "main_page_impressions": 23,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-27"
+      },
+      {
+        "query": "證書印刷",
+        "locale": "zh-hk",
+        "action": "CTR",
+        "target_url": "/zh-hk/product/certificates/",
+        "observed_main_page": "/zh-hk/blog/certificate-printing-guide/",
+        "cross_page_position": 11.6429,
+        "main_page_position": 9.75,
+        "impressions": 14,
+        "clicks": 0,
+        "main_page_impressions": 12,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30"
+      },
+      {
+        "query": "紙袋 強度",
+        "locale": "ja",
+        "action": "OBSERVE",
+        "target_url": "/ja/category/paper-bags/",
+        "observed_main_page": "/ja/guide/eco-paper-bag-gsm/",
+        "cross_page_position": 37.33,
+        "main_page_position": 37.33,
+        "impressions": 3,
+        "clicks": 0,
+        "main_page_impressions": 3,
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "eligible_after": null,
+        "next_retest": "2026-12-27"
+      }
+    ]
+  },
+  "production": {
+    "observed_at": "2026-12-25T04:15:02.582Z",
+    "commits_http": 200,
+    "checks_http": 200,
+    "remote_main_sha": "8fef4bb23579f214e21f87805b022945a38a0ad5",
+    "remote_main_date": "2026-12-24T13:09:40Z",
+    "remote_main_message": "fix(conversion): clean WA prefill tech labels, repair rush form contract, add C109 pre-event notice",
+    "cloudflare_pages": [
+      {
+        "id": 159460411301,
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-24T13:13:13Z",
+        "completed_at": "2026-12-24T13:13:13Z",
+        "head_sha": "8fef4bb23579f214e21f87805b022945a38a0ad5"
+      }
+    ]
+  },
+  "live_probe": {
+    "fetched_first": "2026-12-25T12:09:40+08:00",
+    "fetched_last": "2026-12-25T12:10:53+08:00",
+    "summary": {
+      "n_pages": 41,
+      "http_200": 41,
+      "canon_self": 41,
+      "h1_eq1": 41,
+      "x_default": 41,
+      "total_faq_qas": 365,
+      "total_faq_mismatch": 3,
+      "pages_with_faq_mismatch": [
+        [
+          "zh-hk/category/books/",
+          23,
+          3
+        ]
+      ],
+      "pages_with_faq_md": [],
+      "pages_not_canon_self": [],
+      "pages_not_h1_1": [],
+      "pages_missing_xdefault": [],
+      "wa_nonstandard": [],
+      "pages_no_wa": [],
+      "wa_label_leak_pages": [],
+      "wa_raw_slug_prefill_pages": [],
+      "wrong_brand_typo_total": 0,
+      "md_stray_pages": [],
+      "cjk_on_en_pages_main": [
+        [
+          "en/product/outdoor-posters/",
+          63
+        ],
+        [
+          "en/product/display-posters/",
+          100
+        ],
+        [
+          "en/product/adhesive-posters/",
+          113
+        ],
+        [
+          "en/product/removable-stickers/",
+          0
+        ],
+        [
+          "en/product/small-batch-stickers/",
+          0
+        ],
+        [
+          "en/category/stickers/",
+          0
+        ],
+        [
+          "en/services/rush-printing-delivery/",
+          988
+        ],
+        [
+          "en/payment-methods/",
+          3
+        ],
+        [
+          "en/comiket-c109/",
+          5
+        ],
+        [
+          "en/product/certificates/",
+          0
+        ],
+        [
+          "en/",
+          4
+        ],
+        [
+          "en/category/books/",
+          0
+        ],
+        [
+          "en/product/catalog-printing/",
+          99
+        ],
+        [
+          "en/product/textbooks/",
+          76
+        ],
+        [
+          "en/product/school-flyers/",
+          78
+        ]
+      ],
+      "cert_bad_hits": [
+        [
+          "zh-hk/product/certificates/",
+          {
+            "\\$5\\.00": 1,
+            "2-4 天": 2,
+            "2-4 日": 1,
+            "全額退款": 3,
+            "海德堡": 2,
+            "50[–〜\\-]100": 1
+          }
+        ],
+        [
+          "en/product/certificates/",
+          {
+            "exercise fields": 1,
+            "50[–〜\\-]100": 1
+          }
+        ],
+        [
+          "ja/product/certificates/",
+          {
+            "2-4 日": 1,
+            "3〜5 営業日": 1,
+            "24〜48 時間": 1,
+            "50[–〜\\-]100": 1
+          }
+        ]
+      ],
+      "c109_notice_pages": [
+        [
+          "zh-hk/comiket-c109/",
+          true
+        ],
+        [
+          "en/comiket-c109/",
+          true
+        ],
+        [
+          "ja/comiket-c109/",
+          true
+        ]
+      ],
+      "http_not_200": [],
+      "fetch_errors": []
+    },
+    "faq_recount_after_removing_all_whitespace": {
+      "total": 365,
+      "mismatch": 0,
+      "note": "Strict single-space comparison reported 3 on zh-hk/category/books/; removing all whitespace yields 0/23 (inline-tag spacing only, not content mismatch)."
+    },
+    "zero_wa_main_pages": [],
+    "en_cjk_main": [
+      {
+        "path": "en/product/outdoor-posters/",
+        "cjk_main": 63
+      },
+      {
+        "path": "en/product/display-posters/",
+        "cjk_main": 100
+      },
+      {
+        "path": "en/product/adhesive-posters/",
+        "cjk_main": 113
+      },
+      {
+        "path": "en/product/removable-stickers/",
+        "cjk_main": 0
+      },
+      {
+        "path": "en/product/small-batch-stickers/",
+        "cjk_main": 0
+      },
+      {
+        "path": "en/category/stickers/",
+        "cjk_main": 0
+      },
+      {
+        "path": "en/services/rush-printing-delivery/",
+        "cjk_main": 988
+      },
+      {
+        "path": "en/payment-methods/",
+        "cjk_main": 3
+      },
+      {
+        "path": "en/comiket-c109/",
+        "cjk_main": 5
+      },
+      {
+        "path": "en/product/certificates/",
+        "cjk_main": 0
+      },
+      {
+        "path": "en/",
+        "cjk_main": 4
+      },
+      {
+        "path": "en/category/books/",
+        "cjk_main": 0
+      },
+      {
+        "path": "en/product/catalog-printing/",
+        "cjk_main": 99
+      },
+      {
+        "path": "en/product/textbooks/",
+        "cjk_main": 76
+      },
+      {
+        "path": "en/product/school-flyers/",
+        "cjk_main": 78
+      }
+    ],
+    "certificates": [
+      {
+        "path": "zh-hk/product/certificates/",
+        "status": 200,
+        "title": "證書印刷 | 專業印刷 品質保證 | 10張起 HK$8起 | 智印港",
+        "h1": "香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書 · 練習冊 · 校徽定制 · 品質保證 · 智印港",
+        "moq_price_present": {
+          "HK$8": true,
+          "$2.76": false,
+          "¥386": false
+        },
+        "faq_qas": 10,
+        "schema_mismatch_strict_space": 0,
+        "cert_bad_hits_today": {
+          "\\$5\\.00": 1,
+          "2-4 天": 2,
+          "2-4 日": 1,
+          "全額退款": 3,
+          "海德堡": 2,
+          "50[–〜\\-]100": 1
+        }
+      },
+      {
+        "path": "en/product/certificates/",
+        "status": 200,
+        "title": "Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro",
+        "h1": "Certificate Printing for Diplomas, Awards & Training Programs",
+        "moq_price_present": {
+          "HK$8": false,
+          "$2.76": true,
+          "¥386": false
+        },
+        "faq_qas": 10,
+        "schema_mismatch_strict_space": 0,
+        "cert_bad_hits_today": {
+          "exercise fields": 1,
+          "50[–〜\\-]100": 1
+        }
+      },
+      {
+        "path": "ja/product/certificates/",
+        "status": 200,
+        "title": "賞状印刷｜金箔 銀箔 箔押し｜10枚〜¥386〜｜ZprintPro",
+        "h1": "証明書印刷 — 卒業証書・賞状・同窓会証書・研修証明書",
+        "moq_price_present": {
+          "HK$8": true,
+          "$2.76": false,
+          "¥386": true
+        },
+        "faq_qas": 10,
+        "schema_mismatch_strict_space": 0,
+        "cert_bad_hits_today": {
+          "2-4 日": 1,
+          "3〜5 営業日": 1,
+          "24〜48 時間": 1,
+          "50[–〜\\-]100": 1
+        }
+      }
+    ],
+    "certificate_residual_snippets": {
+      "zh-hk__product__certificates.html": [
+        "金同加序號嗎？ + 可以。金/銀/玫瑰金燙金、壓紋、局部UV 都做得到，序號/姓名可變數據印刷，畢業證書/獎狀/會員證都接。 產品印刷 最低訂量是多少？ + 智印港大部分產品最低 50–100 個 / 本 / 張起訂，具體以產品頁報價為準。傳單、貼紙等標準件 10 張起印，交期 3–5 個工作天；即日急件需 100 張或以上並於 HKT 11:00 前確認稿件（A4／A5 上限 1,000 張）；標準件每日 18:00 截單、順"
+      ],
+      "en__product__certificates.html": [
+        "ds. What is the minimum order quantity for printing? + Most ZprintPro products start from 50–100 units/copies. Specific minimums are shown on each product page. Flyers and stickers start at 10 copies with 2 working d",
+        "uote. How long does printing and delivery take? + Standard turnaround is 3–5 business days",
+        "ness days. Rush orders are completed in 24–48 hours",
+        "y out page numbers, chapter headers and exercise fields; yearbooks include a free design mockup 4 Proof Sign-Off Approve a digital proo"
+      ],
+      "ja__product__certificates.html": [
+        "ズゴールド箔押し、エンボス、部分UV、バリアブル通し番号・名前入れ対応。卒業証書・表彰状・会員証に。 印刷の最小注文数はいくつですか？ + ZprintPro のほとんどの商品は 50〜100 個/部/枚からの最小注文です。詳細は各商品ページをご覧ください。チラシ・ステッカーは10枚から（標準納期2営業日）。当日特急は100枚以上かつ11時（HKT）までにデータ確定が必要です（A4・A5 上限 1,000 枚）。標準便は毎日18"
+      ]
+    },
+    "c109": [
+      {
+        "path": "zh-hk/comiket-c109/",
+        "status": 200,
+        "title": "Comiket C109 同人誌印刷 | 10 本起 12/29 開幕 | 智印港",
+        "h1": "Comiket C109 同人誌印刷",
+        "notice_marker": true,
+        "wa_raw_slug_prefill": [],
+        "wa_prefill": [
+          "你好，我想諮詢印刷的報價。\n來源：header-top",
+          "你好，我想諮詢Comiket C109 同人誌印刷的報價。\n請先確認：是否必須在 12 月 29 日開幕前送達指定地址？若會前到達不可行，可否接受展後交付或部分先行交付？\n來源：comiket-c109"
+        ],
+        "faq_qas": 4,
+        "schema_mismatch": 0
+      },
+      {
+        "path": "en/comiket-c109/",
+        "status": 200,
+        "title": "Comiket C109 Doujinshi Printing | 10 MOQ | ZprintPro",
+        "h1": "Comiket C109 Doujinshi Printing",
+        "notice_marker": true,
+        "wa_raw_slug_prefill": [],
+        "wa_prefill": [
+          "Hi, I'd like to inquire about printing services.\nSource: header-top",
+          "Hi, I'd like to inquire about Comiket C109 Doujinshi Printing services.\nPlease confirm: is delivery to a specific address required before the Dec 29 opening, and would post-event or partial first delivery be acceptable if pre-event arrival is not feasible?\nSource: comiket-c109"
+        ],
+        "faq_qas": 4,
+        "schema_mismatch": 0
+      },
+      {
+        "path": "ja/comiket-c109/",
+        "status": 200,
+        "title": "コミケ C109 同人誌印刷 | 10冊から 12/29開幕 | ZprintPro",
+        "h1": "コミケ C109 同人誌印刷",
+        "notice_marker": true,
+        "wa_raw_slug_prefill": [],
+        "wa_prefill": [
+          "お世話になっております。ZprintPro サイトより印刷のお見積もりをお願いいたします。\n日本語でのご対応を希望します。(Source: header-top)",
+          "お世話になっております。ZprintPro サイトよりコミケ C109 同人誌印刷のお見積もりをお願いいたします。\n12月29日開幕前の指定先への到着が必須か、開幕前の到着が難しい場合は展後納品または一部先行納品が可能かをご確認ください。\n日本語でのご対応を希望します。(Source: comiket-c109)"
+        ],
+        "faq_qas": 4,
+        "schema_mismatch": 0
+      }
+    ]
+  },
+  "inquiry_entry_audit_12_25": {
+    "generated_at_local": "2026-12-25 12:09:21 +0800",
+    "sample_total": 42,
+    "http_200_count": 42,
+    "non_200_pages": [],
+    "zero_wa_in_main_count": 3,
+    "zero_wa_urls": [
+      "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/",
+      "https://zprintpro.com/en/blog/poster-printing-price-guide/"
+    ],
+    "wa_wrong_phone_pages": [],
+    "tel_wrong_number_pages": [],
+    "mailto_wrong_email_pages": [],
+    "visible_unexpected_email_pages": [],
+    "unresolved_code_placeholder_pages": [],
+    "pdp_count": 18,
+    "pdp_with_zero_wa": [],
+    "wa_full_page_label_leak_page_count": 0,
+    "wa_full_page_label_leak_distinct_texts_global": [],
+    "wa_raw_slug_prefill_page_urls": [],
+    "email_entry_present_full_page_pages": 42,
+    "email_entry_present_in_main_pages": 1,
+    "internal_quote_contact_link_present_pages": 35,
+    "quote_links_zero_pages": [
+      "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+      "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+      "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+      "https://zprintpro.com/en/nengajo-2027/",
+      "https://zprintpro.com/en/services/rush-printing-delivery/",
+      "https://zprintpro.com/ja/services/rush-printing-delivery/"
+    ],
+    "static_form_and_rush_contracts": {
+      "rush_form_submission_check": {
+        "static_schema_contract_status": "PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS",
+        "calls_broken_api_quote_endpoint": false,
+        "uses_supabase_quotes_insert": true,
+        "rush_supabase_insert_keys": [
+          "customer_name",
+          "customer_email",
+          "customer_phone",
+          "product_id",
+          "product_name",
+          "quantity",
+          "size",
+          "design_notes",
+          "user_agent",
+          "referrer"
+        ],
+        "quote_form_reference_insert_keys": [
+          "customer_name",
+          "customer_email",
+          "customer_phone",
+          "product_id",
+          "product_name",
+          "quantity",
+          "size",
+          "design_notes",
+          "user_agent",
+          "referrer"
+        ],
+        "unknown_supabase_columns_vs_quoteform": [],
+        "notify_payload_keys": [
+          "ref",
+          "name",
+          "phone",
+          "email",
+          "product",
+          "quantity",
+          "size",
+          "delivery",
+          "expected",
+          "artwork",
+          "message",
+          "locale",
+          "referrer"
+        ],
+        "unknown_notify_keys_vs_route_destructure": [],
+        "company_field_included_in_formdata": true,
+        "wa_quote_sheet_fallback_present": true
+      },
+      "rush_components_locale_audit": [
+        {
+          "file": "RushCapacity.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 0,
+          "hardcoded_data_locale_zh_hk_count": 0,
+          "uses_global_rush_whatsapp_hardcoded": false
+        },
+        {
+          "file": "RushCtaForm.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 5,
+          "hardcoded_data_locale_zh_hk_count": 4,
+          "uses_global_rush_whatsapp_hardcoded": true
+        },
+        {
+          "file": "RushFaq.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 0,
+          "hardcoded_data_locale_zh_hk_count": 0,
+          "uses_global_rush_whatsapp_hardcoded": false
+        },
+        {
+          "file": "RushFloating.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 0,
+          "hardcoded_data_locale_zh_hk_count": 3,
+          "uses_global_rush_whatsapp_hardcoded": true
+        },
+        {
+          "file": "RushHero.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 0,
+          "hardcoded_data_locale_zh_hk_count": 2,
+          "uses_global_rush_whatsapp_hardcoded": true
+        },
+        {
+          "file": "RushPriceTable.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 0,
+          "hardcoded_data_locale_zh_hk_count": 1,
+          "uses_global_rush_whatsapp_hardcoded": true
+        },
+        {
+          "file": "RushScenarios.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 4,
+          "hardcoded_data_locale_zh_hk_count": 0,
+          "uses_global_rush_whatsapp_hardcoded": false
+        },
+        {
+          "file": "RushTimeline.tsx",
+          "accepts_locale_prop": true,
+          "locale_refs_after_signature": 0,
+          "hardcoded_data_locale_zh_hk_count": 0,
+          "uses_global_rush_whatsapp_hardcoded": false
+        }
+      ],
+      "rush_components_ignoring_locale": [
+        "RushCapacity.tsx",
+        "RushFaq.tsx",
+        "RushFloating.tsx",
+        "RushHero.tsx",
+        "RushPriceTable.tsx",
+        "RushTimeline.tsx"
+      ],
+      "rush_hardcoded_whatsapp_prefill_text": "我想詢即日印刷",
+      "rush_hardcoded_whatsapp_prefill_missing_zi_consult": true,
+      "rush_page_bottom_related_links_hardcoded_zh_hk": true,
+      "note": "Static source audit only; no POST requests were sent to production APIs. Form check now verifies RushCtaForm uses Supabase quotes columns subset of QuoteForm + /api/quote-notify/ contract."
+    }
+  },
+  "known_residuals_not_new_failures": [
+    "TASK-20261230-CERT-GENERIC-FAQ-TRUTH: certificate PDPs still render shared FAQ 50–100 MOQ and hard time claims; D7 gate 2026-12-30.",
+    "TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N: en/ja rush visible+FAQPage remain Chinese; en rush main still 988 CJK; D7 gate 2026-12-30.",
+    "TASK-20270105-REMAINING-CJK-FEATURES-I18N: other en feature CJK debt remains; not today’s new failure."
+  ],
+  "ui_export_and_geo": {
+    "latest_ui_xlsx": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "latest_ui_mtime_local": "2026-12-06 14:22:59",
+    "stale_hours_at_2026_12_25_12_12": 453.8,
+    "ui_xlsx_stale": true,
+    "official_geo_export_matches": 0,
+    "geo_status": "NO_COMPARABLE_GEO_BASELINE"
+  },
+  "tooling_findings": [
+    {
+      "id": "K3-20261225-01-STATUS-MD-DSH-TRIGGER-TRUTH",
+      "severity": "P1_REPORTING_TRUTH",
+      "file": "scripts/lane-status.mjs",
+      "baseline": "2026-12-25 12:05 regenerated lane-status.md still says Windows Task Scheduler is the trigger in its header and column; JSON trigger_layers.dsh active_lanes=5 and windows DISABLED_BY_DESIGN; rows show n/a.",
+      "line_clues": [
+        "L743 unconditional old header",
+        "L748 unconditional old column title"
+      ],
+      "fix_kind": "non_src_reporting_text_only"
+    },
+    {
+      "id": "K3-20261225-02-VERIFIER-ZSTD-RUNTIME-DISCOVERY",
+      "severity": "P1_TOOLING",
+      "file": "scripts/verify-k32-natural-run.mjs",
+      "baseline": "default node v20.18.0 -> exit 2 NO_ZSTD_CAPABLE_NODE_FOUND; bundled DeepSeek Harness node v24.22.3 -> verifier executes and returns current evidence",
+      "bundled_node": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "line_clue": "L120-131 nodeBinCandidates omits the DSH bundled runtime"
+    }
+  ],
+  "post_finish": {
+    "finished_at_local": "2026-12-25 12:14:22",
+    "bus_rows_total": 207,
+    "bus_run": {
+      "run_id": "ZP-k3-review-20261225T121422-33060",
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "trigger": "dsh",
+      "fired_at": "2026-12-25 12:05:05",
+      "ended_at": "2026-12-25 12:14:22",
+      "key_consumed": true,
+      "report": ".hermes/logs/2026-12-25-ZP-k3-review.md",
+      "report_auto_generated": false
+    },
+    "lock_present_after_finish": false,
+    "verifier": {
+      "status": "VERIFIED_PASS",
+      "all_five_evidence_pass": true,
+      "evaluated_at": "2026-12-25T04:15:02.105Z",
+      "evidence": {
+        "model_header": {
+          "ok": true,
+          "expected": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "observed": {
+            "time": 1798171500358,
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "headers_after_delivery": 1,
+          "session_log_error": null
+        },
+        "bus_run": {
+          "ok": true,
+          "run_id": "ZP-k3-review-20261225T121422-33060",
+          "verdict": "PARTIAL",
+          "ended_at": "2026-12-25 12:14:22",
+          "blocked_reason": null
+        },
+        "daily_report": {
+          "ok": true,
+          "file": ".hermes/logs/2026-12-25-ZP-k3-review.md",
+          "fields_complete": true,
+          "verdict": "PARTIAL",
+          "auto_filled": false,
+          "mtime": 1798172097362.1455
+        },
+        "schedule_delivery": {
+          "ok": true,
+          "scheduled_at": "2026-12-25T04:05:00.000Z",
+          "delivered_at": "2026-12-25T04:05:00.260Z",
+          "target_session": "session-d332f090-411b-43cd-b39c-0fc28f376b00",
+          "last_delivery_now": "2026-12-25T04:05:00.260Z"
+        },
+        "lock_release": {
+          "ok": true,
+          "lock_note": "no_lock_present",
+          "lock": null
+        },
+        "turn_ends": []
+      },
+      "note": "VERIFIED_PASS is the verifier five-evidence result (model header, bus run, report, schedule delivery, lock release). turn_ends was empty at this pre-final-response sample; DSH writes turn/end after the final assistant response."
+    },
+    "reconcile": {
+      "summary": {
+        "lanes": 5,
+        "with_bus_row": 1,
+        "bus_partial": 0,
+        "delivered_no_report": 0
+      },
+      "k3_state": "PARTIAL"
+    },
+    "final_lane_status": {
+      "generated_at": "2026-12-25T04:14:45.832Z",
+      "bus_records": 207,
+      "verdict": "ATTENTION",
+      "problems": [
+        "ZP-blog-deepfix 2026-12-19 -> PARTIAL",
+        "ZP-k3-review 2026-12-25 -> PARTIAL"
+      ]
+    }
+  }
+}

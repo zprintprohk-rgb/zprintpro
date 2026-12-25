@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-24",
+  "sampled_at": "2026-12-24T18:08:45+08:00",
+  "lane_status_refreshed": {
+    "generated_at": "2026-12-24T10:07:35.764Z",
+    "bus_records": 204,
+    "verdict": "ATTENTION",
+    "problems": 3,
+    "warnings": 4
+  },
+  "windows_scheduler": {
+    "status": "DISABLED_BY_DESIGN",
+    "last_run_read": null,
+    "last_result_read": null,
+    "reason": "Get-ScheduledTask empty/exit 1; schtasks 'system cannot find the path specified'; non-admin sandbox access limits"
+  },
+  "wrapper_logs_12_24": {
+    "daily": 0,
+    "weekly": 0,
+    "blog": 0,
+    "k3": 0,
+    "watchdog": 0,
+    "last_wrapper_exits": {
+      "daily": "2026-12-09 exit=0",
+      "weekly": "2026-11-27 exit=0",
+      "blog": "2026-11-28 exit=0",
+      "k3": "2026-12-09 exit=0",
+      "watchdog": "2026-12-09 exit=1"
+    }
+  },
+  "lanes": {
+    "ZP-k3-review": {
+      "verdict": "PARTIAL",
+      "dsh_delivery": "2026-12-24T04:05:01.971Z",
+      "delay_s": 1.971,
+      "bus_row": 204,
+      "run_id": "ZP-k3-review-20261224T121601-24796",
+      "report": "2026-12-24-ZP-k3-review.md",
+      "report_bytes": 59787,
+      "four_fields": true,
+      "next": "只處理 NEXT：T1 actual_data_end 腳本修復（今晚 daily，非 src）；T2/T3 12-30 D7 門後"
+    },
+    "ZP-daily-content": {
+      "verdict": "PENDING",
+      "scheduled_local": "2026-12-24 18:17",
+      "dsh_delivered_today_at_sample": false,
+      "bus_rows_today": 0,
+      "report_exists": false,
+      "yesterday_2026_12_23": "FAILED (DeepSeek 402 step 37; recover row 203; .failure.md AUTO-FILL)",
+      "recovery_plan": {
+        "action": "retry",
+        "reason": "历史 DeepSeek 402 已被切换 kimi-coding/k3d2-flash 解除；今日 18:17 自然窗重試",
+        "evidence_cmd": "scripts\\lane-bus.cmd status --lane ZP-daily-content; Test-Path .hermes\\logs\\2026-12-24-ZP-daily-content.md"
+      }
+    },
+    "ZP-weekly-meta": {
+      "verdict": "PENDING",
+      "due_today": false,
+      "next_local": "2026-12-25 19:23",
+      "last_closed": "PARTIAL 2026-12-18",
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "下輪只處理 12-18 PARTIAL 報告 NEXT，不重做 DELIVERED",
+        "evidence_cmd": "scripts\\lane-bus.cmd status --lane ZP-weekly-meta"
+      }
+    },
+    "ZP-blog-deepfix": {
+      "verdict": "PENDING",
+      "due_today": false,
+      "next_local": "2026-12-26 20:17",
+      "last_closed": "PARTIAL 2026-12-19",
+      "recovery_plan": {
+        "action": "modify_payload",
+        "reason": "下輪只處理 12-19 PARTIAL 報告 NEXT",
+        "evidence_cmd": "scripts\\lane-bus.cmd status --lane ZP-blog-deepfix"
+      }
+    },
+    "ZP-cron-watchdog": {
+      "verdict": "PARTIAL",
+      "dsh_delivery": "2026-12-24T10:07:00.245Z",
+      "delay_s": 0.245,
+      "start_run_id": "ZP-cron-watchdog-20261224T180705-35972",
+      "idempotency_key": "5c4dbc420be3af99",
+      "lock_pid": 30860
+    }
+  },
+  "locks": {
+    "lane_lock_holder": "ZP-cron-watchdog (self, pid 30860, 18:07:05)",
+    "stale_lock_at_start": "NO_LOCK",
+    "session_lock_top": "✅ 已释放 — 2026-12-23 20:25 Kimi Work 主会话（释放方）"
+  },
+  "git": {
+    "head": "22852336",
+    "src_modified": 0,
+    "non_untracked_porcelain": 45,
+    "origin_ssh_ahead": 5
+  }
+}

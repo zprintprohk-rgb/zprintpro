@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-19",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-19T12:05+08:00",
+ "run_mode": "DSH lane-bus start OK; finish pending",
+ "lane_bus": {
+  "start": {
+   "exit": 0,
+   "preflight_exit": 0,
+   "lock_pid": 19428,
+   "run_context": "2026-12-19 12:05:11",
+   "key": "1b88a44cdec98b3d",
+   "trigger_layer": "DSH"
+  },
+  "finish": "PENDING (to run after report)"
+ },
+ "weekly_12_18": {
+  "verdict": "0 SCALE / 15 HOLD / 1 conditional FIX / 0 STOP",
+  "seven_d_same_source": "impressions +9.6%, position -0.20, CTR -0.09pp",
+  "conditional_fix": "EXP-1108-POSTER-PRIMARY-URL (SPLIT; category share 15.5% @54.08); not cleared by D1 price alignment",
+  "geo": "12/12 NO_COMPARABLE_BASELINE",
+  "bus_row": "ZP-weekly-meta-20261218T194015-18232 (19:29->19:40 PARTIAL)"
+ },
+ "d1_d2_d3": {
+  "D1": "CLOSED 12-18 b8349ede: posters first answer now A2 10 sheets HK$16, 100 ~HK$5.6; A1 1 sheet HK$45, 10+ HK$29; old HK$6-9/HK$10-16 = 0",
+  "D2": "CLOSED 12-14: zh/ja 0; en 100 pcs is FAQ example not MOQ",
+  "D3": "CLOSED/EXECUTED 12-18 b8349ede: ja sourceless 0; ja doujin title no 24h; zh title conditional Comiket 24h",
+  "waiting_k3_open": 0
+ },
+ "gsc_12_18": {
+  "status": "OK",
+  "window": "2026-11-20..2026-12-17",
+  "property": {
+   "rows": 27,
+   "clicks": 552,
+   "impressions": 40164,
+   "ctr_pct": 1.3744,
+   "position": 21.2657
+  },
+  "page": {
+   "rows": 595,
+   "clicks": 559,
+   "impressions": 44838,
+   "ctr_pct": 1.2467,
+   "position": 21.9666
+  },
+  "query_page": {
+   "rows": 3096,
+   "clicks": 83,
+   "impressions": 22995,
+   "ctr_pct": 0.3609,
+   "position": 32.477
+  },
+  "coverage": "COVERAGE_NOT_COMPARABLE (three dimensions)"
+ },
+ "daily_12_18": {
+  "report": "ABSENT",
+  "lane_status": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+  "note": "content delivered via K3 12-18 authorized b8349ede batch, not a daily lane report"
+ },
+ "tracking": {
+  "tracked": [
+   "2026-12-17 k3",
+   "2026-12-18 k3",
+   "2026-12-18 weekly"
+  ],
+  "untracked": [
+   "2026-12-18 watchdog",
+   "2026-12-19 k3 report/JSON (this run)"
+  ],
+  "origin_ssh": "821d51b0"
+ },
+ "closures": {
+  "d1": true,
+  "d2": true,
+  "d3": true,
+  "whitelist_3_paths": true,
+  "blog_internal_refs": 0,
+  "old_phone_visible": 0
+ },
+ "residuals": {
+  "sb": "From $0.05 x1 on /en/category/stickers/ still",
+  "weekly_candidates": [
+   "en small-batch HK$ ladder / 10 sheets vs 10 pcs",
+   "zh food-boxes FAQ conflicts",
+   "transparent/removable meta/title"
+  ]
+ },
+ "blockers": [
+  "B1 12-18 daily has no report; lane-status daily 12-18 CONTENT_DELIVERED_BUT_BUS_PARTIAL; content via b8349ede.",
+  "B2 12-18 watchdog untracked; 12-19 k3 report/JSON pending host commit.",
+  "B3 12-19 k3 finish pending (this run).",
+  "B4 no 2026-12-19 GSC bundle; latest is 12-18.",
+  "B5 weekly conditional FIX EXP-1108-POSTER-PRIMARY-URL remains; not cleared by D1 price alignment."
+ ],
+ "next_tasks": [
+  "daily-20261220-en-smallbatch-truth",
+  "host-20261220-commit-k3-report-and-watchdog",
+  "daily-20261220-foodboxes-faq-truth"
+ ],
+ "ledger_write": false
+}

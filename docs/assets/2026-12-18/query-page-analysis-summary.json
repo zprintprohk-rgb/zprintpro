@@ -1,59 +1,59 @@
 {
   "generated_for": "2026-12-13 strategy · weekly keyword page-map refresh (10.2#6)",
-  "generated_at": "2026-12-18T12:45:25+08:00",
+  "generated_at": "2026-12-18T19:35:46+08:00",
   "source": {
-    "current_bundle": "2026-12-17",
-    "current": "docs\\assets\\2026-12-17\\gsc-query-page-28d.csv",
-    "current_sha256": "73b01e744bda4a065f76782d6cd81a37f8ad16ed4c2f4ea44312ca915808caff",
-    "previous_bundle": "2026-12-16",
-    "previous": "docs\\assets\\2026-12-16\\gsc-query-page-28d.csv",
-    "previous_sha256": "6bb5cf597e811951879074ff75b4a04df4fda822c4f05fe48d5f7023145014e5",
-    "current_window": "2026-11-19..2026-12-16",
+    "current_bundle": "2026-12-18",
+    "current": "docs\\assets\\2026-12-18\\gsc-query-page-28d.csv",
+    "current_sha256": "a8cffba6d44231364dacaa00cbe6ff1afcbded6a35501ab1cc61147fbe8d7e61",
+    "previous_bundle": "2026-12-17",
+    "previous": "docs\\assets\\2026-12-17\\gsc-query-page-28d.csv",
+    "previous_sha256": "73b01e744bda4a065f76782d6cd81a37f8ad16ed4c2f4ea44312ca915808caff",
+    "current_window": "2026-11-20..2026-12-17",
     "method": "sum(position*impressions)/sum(impressions); observed main = highest impressions within locale, ties by better position"
   },
   "joined_dimension_totals": {
-    "rows": 3073,
-    "queries": 2350,
-    "pages": 354,
-    "clicks": 78,
-    "impressions": 22576,
+    "rows": 3096,
+    "queries": 2368,
+    "pages": 359,
+    "clicks": 83,
+    "impressions": 22995,
     "coverage_status": "COVERAGE_NOT_COMPARABLE"
   },
   "locales": {
     "zh-hk": {
-      "query_page_rows": 1369,
-      "distinct_queries": 844,
-      "distinct_pages": 169,
-      "clicks": 62,
-      "impressions": 14182,
-      "ctr_pct": 0.4372,
-      "impression_weighted_position": 31.4159,
+      "query_page_rows": 1380,
+      "distinct_queries": 855,
+      "distinct_pages": 170,
+      "clicks": 67,
+      "impressions": 14476,
+      "ctr_pct": 0.4628,
+      "impression_weighted_position": 31.5262,
       "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
     },
     "en": {
-      "query_page_rows": 1195,
-      "distinct_queries": 1072,
-      "distinct_pages": 109,
+      "query_page_rows": 1204,
+      "distinct_queries": 1079,
+      "distinct_pages": 108,
       "clicks": 11,
-      "impressions": 5516,
-      "ctr_pct": 0.1994,
-      "impression_weighted_position": 34.8882,
+      "impressions": 5600,
+      "ctr_pct": 0.1964,
+      "impression_weighted_position": 34.7556,
       "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
     },
     "ja": {
-      "query_page_rows": 509,
+      "query_page_rows": 511,
       "distinct_queries": 486,
-      "distinct_pages": 76,
+      "distinct_pages": 80,
       "clicks": 5,
-      "impressions": 2878,
-      "ctr_pct": 0.1737,
-      "impression_weighted_position": 32.3043,
+      "impressions": 2918,
+      "ctr_pct": 0.1714,
+      "impression_weighted_position": 32.8309,
       "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
     }
   },
   "map_rows": {
-    "zh-hk": 132,
-    "en": 217,
+    "zh-hk": 136,
+    "en": 221,
     "ja": 9
   },
   "focus_anchor": "not applicable (current bundle != 2026-12-12)",
@@ -62,7 +62,7 @@
   ],
   "same_query_page_comparison": {
     "rows": 80,
-    "cohort": "intersection of 2026-12-17 x 2026-12-16 hub pages; new rows excluded; descriptive only, not causal"
+    "cohort": "intersection of 2026-12-18 x 2026-12-17 hub pages; new rows excluded; descriptive only, not causal"
   },
   "boundaries": [
     "NO_VISIBLE_QUERY_ROW_NOT_ZERO",

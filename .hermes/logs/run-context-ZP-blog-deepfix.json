@@ -1,11 +1,11 @@
 {
   "lane": "ZP-blog-deepfix",
-  "generated_at": "2026-11-28 20:17:00",
+  "generated_at": "2026-12-19 20:17:15",
   "repo": "F:\\zprintpro-nextjs",
   "contract": ".hermes/cron-prompts/lane-results-bus-contract.md",
   "idempotency": {
-    "this_run_key": "0dc9395a11ff8ab7",
-    "day": "2026-11-28",
+    "this_run_key": "fbb71c3499f3cb46",
+    "day": "2026-12-19",
     "rule": "key = sha256(lane|intent|target|day)[:16]; 消费者命中相同 key 即视为同一件事已处理 -> 跳过 (幂等)"
   },
   "preflight": {
@@ -23,19 +23,9 @@
         "detail": "依赖树 OK (328 个包)"
       },
       {
-        "name": "dsh_executable",
+        "name": "trigger_runtime",
         "ok": true,
-        "detail": "dsh CLI found"
-      },
-      {
-        "name": "dsh_credential_environment",
-        "ok": true,
-        "detail": "DEEPSEEK_API_KEY present in process environment (value not inspected)"
-      },
-      {
-        "name": "dsh_effective_provider_model",
-        "ok": true,
-        "detail": "effective provider=deepseek-official model=deepseek-flash; allowed"
+        "detail": "DSH_SESSION: trigger owned by the DSH scheduler; the dsh CLI credential/provider checks are Windows-wrapper-only and are not applicable (declared mode, not a silent skip)"
       },
       {
         "name": "lock_free",
@@ -45,7 +35,7 @@
       {
         "name": "prev_run_known",
         "ok": true,
-        "detail": "总线最近记录 verdict=OK @ 2026-11-07 23:53:21"
+        "detail": "总线最近记录 verdict=PARTIAL @ 2026-11-28 20:22:58"
       },
       {
         "name": "lane_status_available",
@@ -66,41 +56,44 @@
   },
   "lock": {
     "lane": "ZP-blog-deepfix",
-    "pid": 31008,
-    "acquired_at": "2026-11-28 20:17:00",
-    "acquired_ts": 1795868220.8812954,
+    "pid": 29688,
+    "acquired_at": "2026-12-19 20:17:15",
+    "acquired_ts": 1797682636.2560828,
     "host": "JEROME"
   },
   "previous_run": {
     "bus_record": {
-      "run_id": "ZP-blog-deepfix-20261107T235321-30504",
+      "run_id": "ZP-blog-deepfix-20261128T202258-24640",
       "lane": "ZP-blog-deepfix",
       "trigger": "schtasks",
-      "fired_at": "2026-11-07 23:53:21",
-      "ended_at": "2026-11-07 23:53:21",
-      "idempotency_key": "e2c2a2a60f4db26d",
+      "fired_at": "2026-11-28 20:22:58",
+      "ended_at": "2026-11-28 20:22:58",
+      "idempotency_key": "0dc9395a11ff8ab7",
       "key_consumed": true,
       "dsh_exit": 0,
       "wrapper_exit": 0,
-      "verdict": "OK",
+      "verdict": "PARTIAL",
       "state": "completed",
       "blocked_reason": "",
       "guard": {
         "ok": true
       },
-      "report": ".hermes/logs/2026-11-07-ZP-blog-deepfix.md",
+      "report": ".hermes/logs/2026-11-28-ZP-blog-deepfix.md",
       "report_auto_generated": false,
       "files": [
-        "docs/assets/2026-11-07/gsc-focus-query-position-delta.png",
-        "docs/assets/2026-11-07/gsc-four-window-kpi-delta.png"
+        "src/data/blog-data/en.json",
+        "src/data/blog-data/ja.json",
+        "src/data/blog-data/zh-hk.json"
       ],
       "pushed": true,
-      "head": "911def1e",
+      "head": "ef51b830",
       "source": "lane-git-commit.py"
     },
-    "latest_report": ".hermes/logs/2026-11-07-ZP-blog-deepfix.md",
+    "latest_report": ".hermes/logs/2026-12-12-ZP-blog-deepfix.md",
     "delivered_files_from_report": [
-      "`.hermes/logs/blog-remeasure-triage-2026-11-07.json`（三项 baseline→11-03→11-07 观测、7d 交叉核对、query×page 承接、线上复核、owner/retry_at/exit_criteria、F-01 精确补丁）＋ 本报告。**零 `src/` 写入、零 `blog-data` 写入、零队列写入**（理由见 §6）"
+      "實質復寫一篇（zh-hk，單語單篇）— `src/data/blog-data/zh-hk.json` 的 `design-file-specs`：7",
+      "068 → 14",
+      "063 字元；同步 `src/app/[locale]/blog/[slug]/page.tsx` 的 legacy meta description（98→99 字，對齊新資產）與 `src/data/blog-posts.ts` zh-hk excerpt。commit `8cf32eaa`，2026-12-12 21:35 已上生產（同批被 sibling transparent 批 push 帶上），線上已核驗。**未動** title/H1/canonical、en/ja 版本、價格欄位、其他頁面。"
     ]
   },
   "sibling_lanes": [
@@ -113,16 +106,25 @@
     {
       "lane": "ZP-k3-review",
       "status": "PARTIAL",
-      "report": "2026-11-28-ZP-k3-review.md",
+      "report": "2026-12-19-ZP-k3-review.md",
       "start": "12:05"
     }
   ],
-  "retry_queue": [],
+  "retry_queue": [
+    {
+      "kind": "FOLLOW_UP_PARTIAL",
+      "run_id": "ZP-blog-deepfix-20261128T202258-24640",
+      "reason": "真实交付已完成; 仅处理 NEXT, 不得重做 DELIVERED",
+      "next": "① 2026-12-19 首次復測本頁（同頁同 28d 口徑，只判方向）；② en / ja 同 slug 仍為舊稿（各 5–7 段 FAIL），分語言獨立 bounded 任務，禁三語同構機翻；③ 本輪無 wrapper/bus 記錄（手動排程訊息觸發），需與 host 對賬；④ 本報告 + ledger + queue 只作本地 commit（push 窗口留待下一輪，避免同日第二次 build）。",
+      "report": ".hermes/logs/2026-12-12-ZP-blog-deepfix.md",
+      "candidate_files": []
+    }
+  ],
   "suppressed_retry_queue": [],
   "coordination": {
     "board_path": ".hermes/logs/coordination-board.json",
     "available": true,
-    "run_date": "2026-11-28",
+    "run_date": "2026-12-19",
     "ready_task_ids": [
       "FIX-20261030-BLOG-CERT-PHRASES"
     ],
@@ -190,13 +192,13 @@
       },
       "weekly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-weekly-2026-11-27.json",
-        "review_date": "2026-11-27"
+        "path": ".hermes/logs/periodic-review-weekly-2026-12-18.json",
+        "review_date": "2026-12-18"
       },
       "monthly_review": {
         "available": true,
-        "path": ".hermes/logs/periodic-review-monthly-2026-10-28.json",
-        "review_date": "2026-10-28"
+        "path": ".hermes/logs/periodic-review-monthly-2026-12-04.json",
+        "review_date": "2026-12-04"
       }
     },
     "scheduler_recovery": "NOT_PROVEN"

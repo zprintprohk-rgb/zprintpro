@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-20",
+ "lane": "ZP-k3-review",
+ "verdict": "PARTIAL",
+ "generated_at": "2026-12-20T12:05+08:00",
+ "run_mode": "DSH lane-bus start OK; finish pending",
+ "lane_bus": {
+  "start": {
+   "exit": 0,
+   "preflight_exit": 0,
+   "lock_pid": 30404,
+   "run_context": "2026-12-20 12:05:03",
+   "key": "17ed15cddf6e500e",
+   "trigger_layer": "DSH"
+  },
+  "finish": "PENDING (to run after report)"
+ },
+ "daily_12_19": {
+  "verdict": "NO_OP",
+  "attempts": [
+   "19:10:51 preflight BLOCKED (lock held by ZP-cron-watchdog 0.3 min; wrapper 10)",
+   "19:15:12 BLOCKED (lock held since 19:10:34)",
+   "19:15:20 start OK -> 19:20:27 finish NO_OP"
+  ],
+  "reason": "GSC API BLOCKED_DATA_SUPPLY (proxy 7892 down / SSL EOF; 2 retries); queue approval_gate_satisfied 0/5; no qualified content task",
+  "content_change": "none; 0 src; EXP-1217 APPROVED->DEPLOYED from k3 12-18 online verify",
+  "weekly_p0_en_smallbatch_done": false
+ },
+ "blog_12_19": {
+  "verdict": "PARTIAL",
+  "commit": "a385a092",
+  "slug": "sticker-material-pvc-vinyl-removable (zh-hk)",
+  "live_title": "防水貼紙材質指南: PVC / 透明 / 可移 / 燙金 | 智印港",
+  "cf": "0d6ff55a success",
+  "ledger": "EXP-1219-STICKER-MATERIAL-ZH MEASURE"
+ },
+ "gsc": {
+  "bundle_12_19": "BLOCKED_DATA_SUPPLY (NO_KEY_OR_AUTH_CONFIG for property/page/query_page; no CSV)",
+  "query_page_12_20": {
+   "status": "OK",
+   "window": "2026-11-22..2026-12-19",
+   "rows": 3112,
+   "clicks": 89,
+   "impressions": 23275
+  },
+  "bundle_12_20_3d": "ABSENT",
+  "last_ok_3d_12_18": {
+   "property": [
+    552,
+    40164
+   ],
+   "page": [
+    559,
+    44838
+   ],
+   "query_page": [
+    3096,
+    83,
+    22995
+   ]
+  }
+ },
+ "morning_12_20": [
+  "f95b11eb posters D1/D3 batch2 A1 price alignment",
+  "328ef32b posters spec card A1 reference 20->45",
+  "9f6d9aa8 comiket zh desc 24h->rush on request",
+  "e5fcccad money-word 7d review/strategy",
+  "e779526e docs fix"
+ ],
+ "en_smallbatch": {
+  "live_12_20": {
+   "ten_sheets": 1,
+   "ten_pcs": 10,
+   "hk38": 3,
+   "hk89": 1
+  },
+  "verdict": "OPEN (weekly 12-18 P0 not executed)"
+ },
+ "closures": {
+  "d1": true,
+  "d2": true,
+  "d3": true,
+  "blog_internal_refs": 0,
+  "old_phone_visible": 0,
+  "whitelist_3_paths": true
+ },
+ "residuals": {
+  "sb": "From $0.05 x1 on /en/category/stickers/ still",
+  "weekly_conditional_fix": "EXP-1108-POSTER-PRIMARY-URL (SPLIT) remains"
+ },
+ "untracked": [
+  "2026-12-18 watchdog",
+  "2026-12-19 k3 report/JSON",
+  "2026-12-20 k3 report/JSON (this run)"
+ ],
+ "blockers": [
+  "B1 en small-batch three-way truth (10 sheets / 10 pcs / HK$38 / HK$89) still OPEN; 12-19 daily NO_OP.",
+  "B2 12-18 watchdog + 12-19 k3 report/JSON untracked; host commit pending.",
+  "B3 12-19 GSC 3D bundle BLOCKED (NO_KEY_OR_AUTH_CONFIG).",
+  "B4 no 12-20 3D bundle; only query-page manifest OK.",
+  "B5 12-20 k3 finish pending (this run)."
+ ],
+ "waiting_k3_open": 0,
+ "next_tasks": [
+  "daily-20261221-en-smallbatch-truth",
+  "host-20261221-commit-k3-and-watchdog",
+  "daily-20261221-foodboxes-faq-truth"
+ ],
+ "ledger_write": false
+}

@@ -1,0 +1,313 @@
+{
+ "run_at": "2026-12-23 18:18:48",
+ "caliber": "CTR=sum(clk)/sum(imp); weighted position=sum(pos*imp)/sum(imp); never row-mean",
+ "xlsx_supply": {
+  "24h": {
+   "rows": 24,
+   "clicks": 16.0,
+   "impressions": 1211.0,
+   "ctr_pct": 1.3212,
+   "weighted_position": 22.6448,
+   "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-12-05...2026-12-06",
+   "sha256": "31a8626638536d8ab4dca3e02bc67673d39277b66aacc85b329544a823ae9638",
+   "method_a_prev_stored": {
+    "rows": 24,
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6448
+   },
+   "methods_agree_with_1220_recount": true
+  },
+  "7d": {
+   "rows": 7,
+   "clicks": 135.0,
+   "impressions": 9740.0,
+   "ctr_pct": 1.386,
+   "weighted_position": 19.8065,
+   "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-28...2026-12-04",
+   "sha256": "cb1a1119d79d24e095b392e02aff8f5e157795ea82b4a99aa3c1ae621925dbb6",
+   "method_a_prev_stored": {
+    "rows": 7,
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8065
+   },
+   "methods_agree_with_1220_recount": true
+  },
+  "28d": {
+   "rows": 28,
+   "clicks": 542.0,
+   "impressions": 36379.0,
+   "ctr_pct": 1.4899,
+   "weighted_position": 19.5437,
+   "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "5e93f85295cb5c010918938db6665077d628242de81609282f7882c53fa25172",
+   "method_a_prev_stored": {
+    "rows": 28,
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.5437
+   },
+   "methods_agree_with_1220_recount": true
+  },
+  "28d_hk": {
+   "rows": 28,
+   "clicks": 406.0,
+   "impressions": 18889.0,
+   "ctr_pct": 2.1494,
+   "weighted_position": 17.143,
+   "file": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "06d35997378876f04c6dbaffa0d1a6eb56a60225092f4510b3a9b3377e0e064f",
+   "method_a_prev_stored": {
+    "rows": 28,
+    "clicks": 406.0,
+    "impressions": 18889.0,
+    "ctr_pct": 2.1494,
+    "weighted_position": 17.143
+   },
+   "methods_agree_with_1220_recount": true
+  },
+  "28d_us": {
+   "rows": 28,
+   "clicks": 24.0,
+   "impressions": 6144.0,
+   "ctr_pct": 0.3906,
+   "weighted_position": 29.7746,
+   "file": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "25bdd2ffcab5cd601980ef9a87707809264fa01d0e93ee87ebad03bcf647acf6",
+   "method_a_prev_stored": {
+    "rows": 28,
+    "clicks": 24.0,
+    "impressions": 6144.0,
+    "ctr_pct": 0.3906,
+    "weighted_position": 29.7746
+   },
+   "methods_agree_with_1220_recount": true
+  },
+  "28d_jp": {
+   "rows": 28,
+   "clicks": 41.0,
+   "impressions": 4807.0,
+   "ctr_pct": 0.8529,
+   "weighted_position": 22.5738,
+   "file": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "9947a1782db2c9b0304cba96a77c6ccfe764a986ca1b10623efa55b860d46f32",
+   "method_a_prev_stored": {
+    "rows": 28,
+    "clicks": 41.0,
+    "impressions": 4807.0,
+    "ctr_pct": 0.8529,
+    "weighted_position": 22.5738
+   },
+   "methods_agree_with_1220_recount": true
+  },
+  "export_date": "2026-12-06T14:22:59+08:00",
+  "age_hours_at_run": 411.9,
+  "freshness_gate_72h": "BREACHED",
+  "used_as": "RECOUNT_OF_EXISTING_BATCH; not a 2026-12-23 reading"
+ },
+ "api_supply": {
+  "manifest": {
+   "file": "docs/assets/2026-12-23/gsc-bundle-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-23T18:18:04+08:00",
+   "requested_window": {
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-22",
+    "days": 28
+   },
+   "effective_data_window": {
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-21",
+    "days_with_data": 27
+   },
+   "actual_data_end": "2026-12-21",
+   "window_note": "ACTUAL_DATA_ENDS_BEFORE_REQUESTED_END (GSC publication lag)",
+   "sha256": "cc01e038a73b253d04ffd6330c651eb90a29995c6d9455e2cc23a90256e612fb",
+   "previous_bundle": "docs/assets/2026-12-22/gsc-bundle-manifest.json (requested 11-24..12-21, actual end 12-20)",
+   "window_shift_note": "requested end moved 12-21 -> 12-22, actual end moved 12-20 -> 12-21 (rolling window; not a same-window trend)"
+  },
+  "property_28d_request": {
+   "file": "docs/assets/2026-12-23/gsc-property-28d.csv",
+   "date_range": "2026-11-25..2026-12-21",
+   "days_with_data": 27,
+   "method_a": {
+    "rows": 27,
+    "clicks": 544.0,
+    "impressions": 40476.0,
+    "ctr_pct": 1.344,
+    "weighted_position": 19.9671
+   },
+   "method_b": {
+    "rows": 27,
+    "clicks": 544.0,
+    "impressions": 40476.0,
+    "ctr_pct": 1.344,
+    "weighted_position": 19.9671
+   },
+   "methods_agree": true,
+   "sha256": "9fd4ca8980d6b36a4edaccde073cd90150335f4e2d0d7f78c2bf67c4bfb3f3be"
+  },
+  "property_24h": {
+   "date_range": "2026-12-21..2026-12-21",
+   "method_b": {
+    "rows": 1,
+    "clicks": 21.0,
+    "impressions": 1742.0,
+    "ctr_pct": 1.2055,
+    "weighted_position": 20.07
+   }
+  },
+  "property_7d": {
+   "date_range": "2026-12-15..2026-12-21",
+   "method_b": {
+    "rows": 7,
+    "clicks": 149.0,
+    "impressions": 11418.0,
+    "ctr_pct": 1.305,
+    "weighted_position": 20.3272
+   }
+  },
+  "page": {
+   "file": "docs/assets/2026-12-23/gsc-page-28d.csv",
+   "rows": 604,
+   "method_a": {
+    "rows": 604,
+    "clicks": 550.0,
+    "impressions": 45424.0,
+    "ctr_pct": 1.2108,
+    "weighted_position": 20.967
+   },
+   "method_b": {
+    "rows": 604,
+    "clicks": 550.0,
+    "impressions": 45424.0,
+    "ctr_pct": 1.2108,
+    "weighted_position": 20.967
+   },
+   "methods_agree": true,
+   "sha256": "691aeda47d77f0f0caf19de8e768cbe5cc35dc35183472fe12a6eb73d3d517a4"
+  },
+  "query_page": {
+   "file": "docs/assets/2026-12-23/gsc-query-page-28d.csv",
+   "rows": 2968,
+   "method_a": {
+    "rows": 2968,
+    "clicks": 87.0,
+    "impressions": 23081.0,
+    "ctr_pct": 0.3769,
+    "weighted_position": 31.6146
+   },
+   "method_b": {
+    "rows": 2968,
+    "clicks": 87.0,
+    "impressions": 23081.0,
+    "ctr_pct": 0.3769,
+    "weighted_position": 31.6146
+   },
+   "methods_agree": true,
+   "sha256": "92acce17b7bf70c913629dd5670ee86597c5dadc182a8167991b3cbc2d2aa28d"
+  },
+  "previous_bundle_comparison": {
+   "file": "docs/assets/2026-12-22/gsc-bundle-manifest.json",
+   "generated_at": "2026-12-22T12:06:23+08:00",
+   "actual_data_end": "2026-12-20",
+   "property": {
+    "rows": 27,
+    "clicks": 547.0,
+    "impressions": 40057.0,
+    "ctr_pct": 1.3656,
+    "weighted_position": 19.8411
+   },
+   "page": {
+    "rows": 603,
+    "clicks": 552.0,
+    "impressions": 44910.0,
+    "ctr_pct": 1.2291,
+    "weighted_position": 20.8436
+   },
+   "query_page": {
+    "rows": 2968,
+    "clicks": 85.0,
+    "impressions": 22778.0,
+    "ctr_pct": 0.3732,
+    "weighted_position": 31.3952
+   },
+   "note": "rolling window shifted actual end 12-20 -> 12-21 (overlap 27/28 days) — descriptive only, not same-window trend"
+  },
+  "delta_vs_1222": {
+   "property": {
+    "clicks": -3.0,
+    "impressions": 419.0,
+    "ctr_pct": -0.0216,
+    "weighted_position": 0.126
+   },
+   "page": {
+    "clicks": -2.0,
+    "impressions": 514.0,
+    "ctr_pct": -0.0183,
+    "weighted_position": 0.1234
+   },
+   "query_page": {
+    "clicks": 2.0,
+    "impressions": 303.0,
+    "ctr_pct": 0.0037,
+    "weighted_position": 0.2194
+   }
+  },
+  "note": "property/page/query×page are three different sets; never compute coverage between them",
+  "freshness": "2026-12-23 same-day API bundle fetched 18:18:04 +08 (STATUS OK); actual data end 2026-12-21 (GSC lag)"
+ },
+ "query_page_manifest_today": {
+  "file": "docs/assets/2026-12-23/gsc-query-page-manifest.json",
+  "status": "OK",
+  "generated_at": "2026-12-23T18:17:55+08:00",
+  "requested_window": {
+   "start_date": "2026-11-25",
+   "end_date": "2026-12-22",
+   "days": 28
+  },
+  "stats": {
+   "rows": 2968,
+   "distinct_queries": 2224,
+   "distinct_pages": 364,
+   "clicks": 87.0,
+   "impressions": 23081.0
+  },
+  "verdicts": {
+   "BLOG_SWALLOWS": 13,
+   "INTENDED_HOLDS": 18,
+   "SPLIT": 5,
+   "INTENDED_ABSENT": 6,
+   "NO_DATA": 10
+  },
+  "csv_sha256": "92acce17b7bf70c913629dd5670ee86597c5dadc182a8167991b3cbc2d2aa28d",
+  "sha_still_matches_csv_after_bundle": true
+ },
+ "today_fetch": {
+  "date": "2026-12-23",
+  "status": "OK",
+  "query_page_daily_run_at": "2026-12-23 18:17:46 +08 (EXIT 0)",
+  "bundle_run_at": "2026-12-23 18:18:04 +08 (EXIT 0)",
+  "bundle_manifest": "docs/assets/2026-12-23/gsc-bundle-manifest.json",
+  "bundle_generated_at": "2026-12-23T18:18:04+08:00",
+  "query_page_manifest": "docs/assets/2026-12-23/gsc-query-page-manifest.json",
+  "query_page_generated_at": "2026-12-23T18:17:55+08:00",
+  "note": "same-day re-fetch at 18:17/18:18 returned OK; values identical to the 12:08 k3-review morning fetch (same sha256 92acce17.., property 544/40,476, page 550/45,424, qxp 87/23,081); manifest generated_at + sampling.sampled_at updated by this round"
+ }
+}

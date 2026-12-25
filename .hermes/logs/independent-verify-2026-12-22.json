@@ -1,0 +1,723 @@
+{
+  "lane": "ZP-k3-review",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T12:15:28+08:00",
+  "run_id": "ZP-k3-review-20261222T121700-8272",
+  "preflight_exit": 0,
+  "idempotency_key": "424e39f3760f75d",
+  "trigger": {
+    "type": "DSH schedule",
+    "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+    "scheduled_at_utc": "2026-12-22T04:05:00Z",
+    "delivered_at_utc": "2026-12-22T04:05:00.199Z",
+    "delay_minutes": 0,
+    "target_session": "session-fc54e2bf-ce07-431c-8b37-192a24d1261d",
+    "windows_query": "UNAVAILABLE in this session: Get-ScheduledTask returned 0 and schtasks /query returned 'system cannot find the path specified'; not treated as evidence of success/failure. lane-status records Windows \\ZP-* disabled-by-design since 2026-12-09T20:20:47+08:00."
+  },
+  "reconcile": {
+    "lane_runs_records_before_finish": 199,
+    "dsh_last_delivery": {
+      "ZP-k3-review": {
+        "scheduled": "2026-12-22T04:05:00Z",
+        "delivered": "2026-12-22T04:05:00.199Z"
+      },
+      "ZP-daily-content": {
+        "scheduled": "2026-12-21T10:17:00Z",
+        "delivered": "2026-12-21T10:17:00.089Z"
+      },
+      "ZP-cron-watchdog": {
+        "scheduled": "2026-12-21T10:07:00Z",
+        "delivered": "2026-12-21T10:07:00.105Z"
+      },
+      "ZP-weekly-meta": {
+        "scheduled": "2026-12-18T11:23:00Z",
+        "delivered": "2026-12-18T11:29:16.634Z"
+      },
+      "ZP-blog-deepfix": {
+        "scheduled": "2026-12-19T12:17:00Z",
+        "delivered": "2026-12-19T12:17:00.150Z"
+      }
+    },
+    "missing_2026_12_21": [
+      {
+        "lane": "ZP-daily-content",
+        "delivered": true,
+        "lane_runs_row": false,
+        "report": false,
+        "run_context_from_that_day": false,
+        "official_snapshot_label": "CONTENT_DELIVERED_BUT_BUS_PARTIAL",
+        "independent_label": "MISSING_EXECUTION"
+      },
+      {
+        "lane": "ZP-cron-watchdog",
+        "delivered": true,
+        "lane_runs_row": false,
+        "report": false,
+        "run_context_from_that_day": false,
+        "independent_label": "MISSING_EXECUTION"
+      },
+      {
+        "lane": "ZP-k3-review",
+        "delivered": true,
+        "lane_runs_row": false,
+        "report": false,
+        "run_context_from_that_day": false,
+        "official_snapshot_label": "MISSING",
+        "independent_label": "MISSING_EXECUTION"
+      }
+    ],
+    "wrapper_log": "DSH lanes do not go through Windows .cmd wrappers; last wrapper lines remain 2026-12-09 (k3,daily,watchdog) and 2026-11-27/28 (weekly/blog); dsh_exit/wrapper_exit N/A for this DSH round.",
+    "git": {
+      "head": "5e8d15f3e41cfc940015550984fc9461d9afc8ee",
+      "origin_ssh_main": "5e8d15f3e41cfc940015550984fc9461d9afc8ee",
+      "src_porcelain_count": 0
+    }
+  },
+  "deploy_checks": {
+    "c585f1bf": {
+      "pushed": true,
+      "cloudflare_pages": {
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-21T19:32:26Z"
+      }
+    },
+    "b8ebe707": {
+      "pushed": true,
+      "cloudflare_pages": {
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-21T19:42:39Z"
+      }
+    },
+    "20ce8387": {
+      "pushed": true,
+      "cloudflare_pages": {
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-21T20:10:14Z"
+      }
+    },
+    "cc8386a6": {
+      "pushed": true,
+      "cloudflare_pages": {
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-21T20:21:19Z"
+      }
+    },
+    "5e8d15f3": {
+      "pushed": true,
+      "cloudflare_pages": {
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-21T20:37:36Z"
+      }
+    },
+    "ff97d235": {
+      "is_ancestor_of_head": true,
+      "github_check_runs": 0,
+      "note": "old commit; current live page still contains its per-design wording; no separate check run found"
+    }
+  },
+  "verification_summary": {
+    "urls_tested": 15,
+    "http_200": 15,
+    "canonical_self": 15,
+    "single_h1": 15,
+    "faq_qas_checked": 181,
+    "faq_schema_vs_visible_mismatch": 0,
+    "faq_markdown_answer_count": 0,
+    "pages_with_visible_markdown_artifacts": 0,
+    "all_wa_numbers_8619880851334": true,
+    "hreflang_targets_tested": 27,
+    "hreflang_targets_200": 27,
+    "product_pages_with_6field_pdp_wa_prefill": 13
+  },
+  "pages": [
+    {
+      "path": "en/product/small-batch-stickers/",
+      "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+      "status": 200,
+      "bytes": 297592,
+      "sha256": "21f77241efacc78380ef5c5636daa83d5e53adf8ee0fa7f6a89a4b7a50485096",
+      "title": "Small Batch Stickers from $0.45 | 10pcs | ZprintPro",
+      "h1": [
+        "Small Batch Stickers 10+ | No Setup | ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/small-batch-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 11,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "zh-hk/product/food-boxes/",
+      "url": "https://zprintpro.com/zh-hk/product/food-boxes/",
+      "status": 200,
+      "bytes": 286088,
+      "sha256": "353629e187e88436805a6a3ce9741f90c1b11e0685e00667e0884046d3a1dbb6",
+      "title": "食品包裝盒印刷 訂製 100個起 HK$2.5 防油紙卡 | 智印港",
+      "h1": [
+        "紙質食品包裝印刷訂製｜食品紙盒・食品紙袋・防油紙卡｜食品級"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/zh-hk/product/food-boxes/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 12,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 6,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "en/product/food-boxes/",
+      "url": "https://zprintpro.com/en/product/food-boxes/",
+      "status": 200,
+      "bytes": 290590,
+      "sha256": "0549d24953948f173061e8e62bb5ee45604c35293363aead0918f58da9e53c8d",
+      "title": "Food Packaging Supplier | 100 MOQ from $0.74 | ZprintPro",
+      "h1": [
+        "Paper Food Packaging 100+ | Food-Grade Paper Boxes, Bags & Greaseproof Cards"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/food-boxes/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 12,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "ja/product/food-boxes/",
+      "url": "https://zprintpro.com/ja/product/food-boxes/",
+      "status": 200,
+      "bytes": 329570,
+      "sha256": "ced6b82af0b9eb20dcefc6a25611a176d64f8df2fbeb7903be6e6def31220efa",
+      "title": "食品包装箱印刷 小ロット 防油 100個〜 ¥101〜 | ZprintPro",
+      "h1": [
+        "食品パッケージ箱 100個〜：食品グレード・防油内層・PET窓対応"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/ja/product/food-boxes/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 12,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "zh-hk/product/transparent-stickers/",
+      "url": "https://zprintpro.com/zh-hk/product/transparent-stickers/",
+      "status": 200,
+      "bytes": 260606,
+      "sha256": "b6689168531cdfb157bfdd01c34a444d579abacb59e04b44178cba59c21295ae",
+      "title": "透明貼紙 PVC貼紙 防水 異形切割 10張起 HK$0.38起 | 智印港",
+      "h1": [
+        "透明貼紙 | 透明PET 白墨可選 無標籤質感"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/zh-hk/product/transparent-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 13,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 6,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "en/product/transparent-stickers/",
+      "url": "https://zprintpro.com/en/product/transparent-stickers/",
+      "status": 200,
+      "bytes": 266801,
+      "sha256": "ce030b49c1025ea3deae43ae1b8d7607cc4c79e9196a5e4204051702589f0454",
+      "title": "Transparent Stickers | Die-Cut PVC | 10 MOQ | ZprintPro",
+      "h1": [
+        "Transparent Stickers 10+ | ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/transparent-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 13,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "ja/product/transparent-stickers/",
+      "url": "https://zprintpro.com/ja/product/transparent-stickers/",
+      "status": 200,
+      "bytes": 260593,
+      "sha256": "f43435e2bfa9c009a13b21de493257ee6c9d4e81767b17e9fe436e83eac361aa",
+      "title": "透明ステッカー | 防水 PVC | 10枚〜 ¥51〜 | ZprintPro",
+      "h1": [
+        "透明ステッカー｜透明PET・白インク可｜ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/ja/product/transparent-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 13,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "zh-hk/product/removable-stickers/",
+      "url": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+      "status": 200,
+      "bytes": 280865,
+      "sha256": "cc16df56d866ec188460f13ab742eeb3af6740f7a5399ca89b4873b429f912d4",
+      "title": "可移貼紙 戶外貼紙 無殘膠 10個起 HK$0.45起 | 智印港",
+      "h1": [
+        "特殊背膠設計，移除後不留殘膠，保護貼附表面。適合車窗、玻璃櫥窗、短期展覽。智印港提供專業可移貼紙(無殘膠)服務，香港本地印刷，品質保證，價格透明。"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/zh-hk/product/removable-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 13,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 6,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "en/product/removable-stickers/",
+      "url": "https://zprintpro.com/en/product/removable-stickers/",
+      "status": 200,
+      "bytes": 280112,
+      "sha256": "8efc5deb23295956097c3829d1aa6009ae3b5c3c45ba6632d3add16c4421e518",
+      "title": "Removable Stickers | No Residue | 10pcs $0.37 | ZprintPro",
+      "h1": [
+        "Removable Stickers 10+ | No Residue | ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/removable-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 13,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "ja/product/removable-stickers/",
+      "url": "https://zprintpro.com/ja/product/removable-stickers/",
+      "status": 200,
+      "bytes": 329891,
+      "sha256": "d71a143c52d26bb4c0d2a43372b28439d25eb198f2c5cbf563477c790be60429",
+      "title": "はがせるステッカー｜再剥離｜10枚〜¥46〜｜ZprintPro",
+      "h1": [
+        "はがせるステッカー印刷｜再剥離 10枚〜 ¥46〜"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/ja/product/removable-stickers/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 13,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "en/product/outdoor-posters/",
+      "url": "https://zprintpro.com/en/product/outdoor-posters/",
+      "status": 200,
+      "bytes": 247004,
+      "sha256": "a223f53fe47b24226fe4cb0f9838e61b7bcb9ee5a24c10cef7b45d40e4b81891",
+      "title": "Outdoor Posters | Vinyl PVC | 1 MOQ $3.68 | ZprintPro",
+      "h1": [
+        "Outdoor Posters from 1 | UV-Resistant Vinyl | ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/outdoor-posters/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 9,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "en/product/display-posters/",
+      "url": "https://zprintpro.com/en/product/display-posters/",
+      "status": 200,
+      "bytes": 240725,
+      "sha256": "147bb78d55f0a8b4c7d951d409a0c8bf1843e036b6211e82dd9c8ceff8c568dd",
+      "title": "Display Posters | Foam & Gator | 1 MOQ $7.36 | ZprintPro",
+      "h1": [
+        "Display Posters from 1 | X-Banner & Roll-Up | ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/display-posters/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 9,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "en/product/adhesive-posters/",
+      "url": "https://zprintpro.com/en/product/adhesive-posters/",
+      "status": 200,
+      "bytes": 241158,
+      "sha256": "e5afebdfbb86a7519accab9577c1e1be8a8c8486df6375b3cb2210caea63871e",
+      "title": "Adhesive Posters | Peel & Stick | 1 MOQ $2.99 | ZprintPro",
+      "h1": [
+        "Adhesive Posters from 1 | Air-Egress Vinyl | ZprintPro"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/en/product/adhesive-posters/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 9,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "zh-hk/category/books/",
+      "url": "https://zprintpro.com/zh-hk/category/books/",
+      "status": 200,
+      "bytes": 340393,
+      "sha256": "cad126ce8c1a62cf9563a80fb5bfad1280788cfaff8ccf509f4c755a25b23b21",
+      "title": "書刊印刷 10本起・騎馬釘/膠裝/精裝 教材繪本急印 | 智印港",
+      "h1": [
+        "香港書刊印刷 — 騎馬釘小冊子 / 膠裝書 / 精裝書 / 螺旋裝 / 兒童繪本"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/zh-hk/category/books/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 9,
+      "faq_qas": 23,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 7,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    },
+    {
+      "path": "zh-hk/blog/book-buying-guide/",
+      "url": "https://zprintpro.com/zh-hk/blog/book-buying-guide/",
+      "status": 200,
+      "bytes": 192954,
+      "sha256": "19c5f4373873e3400c50a39ebaf73175d9e6ce623b8878f8679d2d0f4c6dbe8c",
+      "title": "書籍印刷選購完全指南：裝訂方式、紙張、封面工藝全攻 | 智印港",
+      "h1": [
+        "書籍印刷選購完全指南：裝訂方式、紙張、封面工藝全攻"
+      ],
+      "h1_count": 1,
+      "canonical": [
+        "https://zprintpro.com/zh-hk/blog/book-buying-guide/"
+      ],
+      "canonical_self": true,
+      "hreflang_count": 7,
+      "faq_qas": 6,
+      "faq_schema_visible_mismatch_after_whitespace_normalization": 0,
+      "faq_answer_markdown_count": 0,
+      "visible_markdown_artifact_counts": {},
+      "wa_links": 5,
+      "wa_numbers": [
+        "8619880851334"
+      ]
+    }
+  ],
+  "gsc": {
+    "bundle_manifest": "docs/assets/2026-12-22/gsc-bundle-manifest.json",
+    "status": "OK",
+    "generated_at": "2026-12-22T12:06:23+08:00",
+    "requested_window": "2026-11-24..2026-12-21",
+    "actual_data_end": "2026-12-20",
+    "days_with_data": 27,
+    "property": {
+      "clicks": 547,
+      "impressions": 40057,
+      "ctr_pct": 1.3656,
+      "weighted_position": 19.8411,
+      "methods_agree": true
+    },
+    "page": {
+      "clicks": 552,
+      "impressions": 44910,
+      "ctr_pct": 1.2291,
+      "weighted_position": 20.8436,
+      "methods_agree": true
+    },
+    "query_page": {
+      "rows": 2968,
+      "distinct_queries": 2224,
+      "distinct_pages": 366,
+      "clicks": 85,
+      "impressions": 22778,
+      "ctr_pct": 0.3732,
+      "weighted_position": 31.3952,
+      "methods_agree": true
+    },
+    "derived_daily_rows_recount": {
+      "24h_2026_12_20": {
+        "clicks": 27,
+        "impressions": 1576,
+        "ctr_pct": 1.7132,
+        "weighted_position": 20.61
+      },
+      "7d_2026_12_14_to_20": {
+        "clicks": 164,
+        "impressions": 11404,
+        "ctr_pct": 1.4381,
+        "weighted_position": 20.1321
+      },
+      "recount_method": "csv stdlib and pandas agree"
+    },
+    "query_page_manifest": "docs/assets/2026-12-22/gsc-query-page-manifest.json",
+    "verdicts": {
+      "BLOG_SWALLOWS": 13,
+      "INTENDED_HOLDS": 19,
+      "SPLIT": 4,
+      "INTENDED_ABSENT": 6,
+      "NO_DATA": 10
+    },
+    "xlsx_latest": "2026-12-06 14:22:59 +08",
+    "xlsx_gate": "72h BREACHED",
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "xlsx_age_hours_at_generated": 382.0
+  },
+  "residual_findings": [
+    {
+      "id": "R1",
+      "severity": "P0",
+      "scope": "en/product/outdoor-posters/, en/product/display-posters/, en/product/adhesive-posters/",
+      "finding": "Each poster page still renders shared A2-poster FAQ: 'ZprintPro offers A2 poster printing with a minimum order of 10 copies' (1 occurrence each) while top-of-page and batch3 set 1-poster MOQ. Source: src/data/product-faqs.ts:367.",
+      "verdict": "bucket3 MOQ PASS only for first-screen; FAQ not clean"
+    },
+    {
+      "id": "R2",
+      "severity": "P0",
+      "scope": "en/product/outdoor-posters/, en/product/display-posters/",
+      "finding": "Unconditional production durations remain: outdoor 'Standard production is 3-5 working days, with a free digital proof inside one hour' plus FAQ 'Standard production is 4 business days'; display FAQ 'Standard 3-5 days for foam board, 5-7 days for gator/sintra. Rush 2-3 day...'. Batch3 added quote-confirmed first-screen wording but did not remove these.",
+      "sources": [
+        "src/data/sku-seo-data.ts:873",
+        "src/data/products-content.ts:5726"
+      ]
+    },
+    {
+      "id": "R3",
+      "severity": "P0",
+      "scope": "ja/product/transparent-stickers/",
+      "finding": "Old Japanese block remains: '【納期】20枚から対応…最短3営業日で出荷。500枚以上の大量発注は5-7営業日…さらに1-2日'. Contradicts page H1/top MOQ 10枚 and quote-confirmed timing. Source: src/data/products-content.ts:1659.",
+      "verdict": "targeted 100→10/3-5/5-7 top FAQ pass, deep legacy block FAIL"
+    },
+    {
+      "id": "R4",
+      "severity": "P0",
+      "scope": "zh-hk/product/removable-stickers/, en/product/removable-stickers/, ja/product/removable-stickers/",
+      "finding": "Shared Chinese feature bullets still render on en/ja/zh removable pages: '【數碼快印】10 張起印，當日打樣，適合急件與試產' plus other 【…】 Chinese lines. en/ja pages therefore have visible Chinese copy; zh page still has unconditional 當日打樣. Evidence: visible text ~127 CJK chars on en; source src/data/products.ts:885-890.",
+      "verdict": "batch3 English/Japanese wrapper fixes do not clear this block"
+    },
+    {
+      "id": "R5",
+      "severity": "P1",
+      "scope": "ja/product/removable-stickers/",
+      "finding": "Japanese prose still says '色校正 PDF を 24 時間以内にお届け' in the 3-step order block and the shared Chinese bullets carry 當日打樣. Sources: src/data/products-content.ts:1847 and src/data/products.ts:890.",
+      "verdict": "unconditional proof timing remains"
+    },
+    {
+      "id": "R6",
+      "severity": "P1",
+      "scope": "ja/product/food-boxes/",
+      "finding": "Title displays ¥101〜 but body/FAQ still display HK$2.5-18/個 and HK$500 shipping threshold (stale HK$ copy). Currency mixing remains on a page batch3 edited.",
+      "verdict": "price truth/currency cleanup incomplete"
+    },
+    {
+      "id": "R7",
+      "severity": "P1",
+      "scope": "en/product/small-batch-stickers/",
+      "finding": "After removing A4 HK$ price table (10 sheets/HK$38/HK$89=0), a residual suffix bullet still says '【From one A4 sheet】No bulk inventory pressure — ideal for test runs and limited events' via src/data/product-specs-i18n.ts:285. This is inconsistent with en per-design 10 pcs basis.",
+      "verdict": "main table PASS; residual A4 wording pending"
+    },
+    {
+      "id": "R8",
+      "severity": "P1",
+      "scope": "en/category/stickers/",
+      "finding": "Still renders 'From $0.05 /pc' on Waterproof Stickers card and Chinese material '銅版紙（熱熔膠）＋格仔底紙' on Roll Labels card. Old phone 85290616204 and HK$200–350 are now 0. Previous k3 reviews left VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL PENDING on these residuals; still not closed."
+    },
+    {
+      "id": "R9",
+      "severity": "P1",
+      "scope": "zh-hk/product/transparent-stickers/ (related product card)",
+      "finding": "Related-product card for Waterproof/Outdoor stickers still has '5-7天交期' while this page's own top/FAQ use quote-confirmed timing. Shared card scope, not transparent's own body."
+    }
+  ],
+  "coordination_ready_task": {
+    "task_id": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
+    "owner_lane": "ZP-k3-review",
+    "status_in_board": "READY",
+    "independent_disposition": "STILL_PENDING",
+    "pass": "PDP /en/product/small-batch-stickers/ body: 10 stickers per design wording, from $0.45 paper / $0.60 vinyl at 10 pcs conditional; prior A4-sheet HK$ ladder gone (this batch c585f1bf); HTTP 200; canonical+FAQ checks PASS; HEAD includes ff97d235.",
+    "fail": "target category/ingress surfaces still have From $0.05/pc on waterproof card and Chinese material string on Roll Labels card; previous k3 reviews used these as blocker. No board/queue mutation performed by this lane.",
+    "ranking_claim": "NONE"
+  },
+  "payment_wording_review": {
+    "live_evidence": [
+      {
+        "url": "https://zprintpro.com/zh-hk/",
+        "snippet": "確認並安全付款 Stripe / PayPal / 匯款 / 微信…；安全支付 多種支付方式 支持信用卡、PayPal、銀行轉帳等多種支付方式"
+      },
+      {
+        "url": "https://zprintpro.com/en/",
+        "snippet": "Approve & Pay Securely Stripe / PayPal / wire / WeChat…；Secure Payment Multiple Options Support credit card, PayPal, bank transfer and more"
+      },
+      {
+        "url": "https://zprintpro.com/ja/",
+        "snippet": "確認して安全決済 カード / PayPal / 振込…；安全な支払い 複数の支払方法 クレジットカード、PayPal、銀行振込などに対応"
+      },
+      {
+        "url": "https://zprintpro.com/zh-hk/payment-methods/",
+        "snippet": "付款流程 從下單到收貨 3 步搞定 … 30 秒 AI 報價 提交尺寸、材質、數量、需求，AI 即時生成含稅報價單 … 選擇付款通道 於結帳頁選擇適合你的通道，掃碼/匯款/PayPal 任一完成付款 … 5 大通道 · 全球適用；100% 合規收款"
+      }
+    ],
+    "recommendation": "Only wording changes, no deletion of checkout/cart/Airwallex. Keep intro that orders are manually quoted/confirmed via WhatsApp/email and paid via agreed offline channel; change homepage Step 4 'Approved & Pay Securely Stripe/PayPal...' to human-confirmed order + agreed channel; change WhyChooseUs '安全支付/信用卡' to manual confirmation; change payment-methods '於結帳頁...完成付款' to '報價/訂單經人工確認後，按指定通道付款；本站未開通線上支付'. PDP already shows '線上結算尚未開通' — keep. Mark Stripe/credit card mentions as inconsistent with current channel list and K3-2026-11-30 truth.",
+    "k3_truth": "K3 2026-11-30: custom printing has no enabled online payment; actual chain WhatsApp/email inquiry → human quote → manual confirmation → offline collection. Code existence ≠ enabled."
+  },
+  "quote_form_probe": {
+    "contact_url": "https://zprintpro.com/zh-hk/contact/",
+    "http_status": 200,
+    "live_ssr": "client-rendered form shows 'Loading form…'; fields verified from source, not from JS-rendered DOM (headless browser unavailable in this session).",
+    "source": "src/components/quote/QuoteForm.tsx:100-137,304-452,495-664; ContactFormWrapper.tsx:16-17,42",
+    "fields": [
+      "name(optional)",
+      "phone(required)",
+      "email(required)",
+      "category",
+      "quantity",
+      "size",
+      "deliveryCity",
+      "expectedDate",
+      "fileStatus",
+      "message(required)",
+      "attachment upload disabled: email/WhatsApp guide instead"
+    ],
+    "notification_probe": {
+      "method": "POST",
+      "url": "https://zprintpro.com/api/quote-notify/",
+      "origin": "https://zprintpro.com",
+      "ref": "K3-REVIEW-TEST-20261222-NONLEAD",
+      "label": "K3 internal verification (not a customer inquiry)",
+      "http_status": 200,
+      "response": {
+        "ok": true
+      },
+      "bad_origin_status": 403,
+      "interpretation": "Resend accepted the clearly labelled test (not skipped). Inbox delivery not independently confirmed; this is not a real lead. No DB quote row insertion test performed."
+    }
+  },
+  "learning_ledger_writeback": {
+    "entry": "EXP-1208-HUB-4-D7-MEASURE-1216",
+    "online_verify": "independent PASS 16/16",
+    "retest": "D14 calendar checkpoint, data_end 2026-12-20, 12d post, 59 pairs, 23 improved/15 degraded/21 flat, weighted pos 44.1001→42.6906, methods agree; HOLD",
+    "verdict_after": "HOLD",
+    "why": "multi-variable 4 hubs+4 backlinks, rolling 28d overlap, Dec spam update confound; no SCALE; learning-candidates unchanged empty",
+    "batch3_p11_1": "not entered as clean learning experiments; truth-fix deployments documented only",
+    "d28_due": "2027-01-05"
+  },
+  "start_run_id": "ZP-k3-review-20261222T120504-15224",
+  "bus_finalized": {
+    "verdict": "PARTIAL",
+    "state": "completed",
+    "key_consumed": true,
+    "fired_at": "2026-12-22 12:05:17",
+    "ended_at": "2026-12-22 12:17:00",
+    "source": "dsh-lane-bus.py",
+    "release_exit": 0,
+    "lane_runs_after_finish": 200,
+    "lock_released": true
+  }
+}

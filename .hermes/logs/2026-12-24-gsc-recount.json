@@ -1,0 +1,308 @@
+{
+ "run_at": "2026-12-24 18:18:23",
+ "caliber": "CTR=sum(clk)/sum(imp); weighted position=sum(pos*imp)/sum(imp); never row-mean",
+ "xlsx_supply": {
+  "24h": {
+   "rows": 24,
+   "clicks": 16.0,
+   "impressions": 1211.0,
+   "ctr_pct": 1.3212,
+   "weighted_position": 22.6448,
+   "file": "24小时三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-12-05...2026-12-06",
+   "sha256": "31a8626638536d8ab4dca3e02bc67673d39277b66aacc85b329544a823ae9638",
+   "method_a_prev_stored_1223": {
+    "rows": 24,
+    "clicks": 16.0,
+    "impressions": 1211.0,
+    "ctr_pct": 1.3212,
+    "weighted_position": 22.6448
+   },
+   "methods_agree": true
+  },
+  "7d": {
+   "rows": 7,
+   "clicks": 135.0,
+   "impressions": 9740.0,
+   "ctr_pct": 1.386,
+   "weighted_position": 19.8065,
+   "file": "7天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-28...2026-12-04",
+   "sha256": "cb1a1119d79d24e095b392e02aff8f5e157795ea82b4a99aa3c1ae621925dbb6",
+   "method_a_prev_stored_1223": {
+    "rows": 7,
+    "clicks": 135.0,
+    "impressions": 9740.0,
+    "ctr_pct": 1.386,
+    "weighted_position": 19.8065
+   },
+   "methods_agree": true
+  },
+  "28d": {
+   "rows": 28,
+   "clicks": 542.0,
+   "impressions": 36379.0,
+   "ctr_pct": 1.4899,
+   "weighted_position": 19.5437,
+   "file": "28天三站点汇总数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "5e93f85295cb5c010918938db6665077d628242de81609282f7882c53fa25172",
+   "method_a_prev_stored_1223": {
+    "rows": 28,
+    "clicks": 542.0,
+    "impressions": 36379.0,
+    "ctr_pct": 1.4899,
+    "weighted_position": 19.5437
+   },
+   "methods_agree": true
+  },
+  "28d_hk": {
+   "rows": 28,
+   "clicks": 406.0,
+   "impressions": 18889.0,
+   "ctr_pct": 2.1494,
+   "weighted_position": 17.143,
+   "file": "香港28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "06d35997378876f04c6dbaffa0d1a6eb56a60225092f4510b3a9b3377e0e064f",
+   "method_a_prev_stored_1223": {
+    "rows": 28,
+    "clicks": 406.0,
+    "impressions": 18889.0,
+    "ctr_pct": 2.1494,
+    "weighted_position": 17.143
+   },
+   "methods_agree": true
+  },
+  "28d_us": {
+   "rows": 28,
+   "clicks": 24.0,
+   "impressions": 6144.0,
+   "ctr_pct": 0.3906,
+   "weighted_position": 29.7746,
+   "file": "美国28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "25bdd2ffcab5cd601980ef9a87707809264fa01d0e93ee87ebad03bcf647acf6",
+   "method_a_prev_stored_1223": {
+    "rows": 28,
+    "clicks": 24.0,
+    "impressions": 6144.0,
+    "ctr_pct": 0.3906,
+    "weighted_position": 29.7746
+   },
+   "methods_agree": true
+  },
+  "28d_jp": {
+   "rows": 28,
+   "clicks": 41.0,
+   "impressions": 4807.0,
+   "ctr_pct": 0.8529,
+   "weighted_position": 22.5738,
+   "file": "日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+   "sheet": "图表",
+   "date_range": "2026-11-07...2026-12-04",
+   "sha256": "9947a1782db2c9b0304cba96a77c6ccfe764a986ca1b10623efa55b860d46f32",
+   "method_a_prev_stored_1223": {
+    "rows": 28,
+    "clicks": 41.0,
+    "impressions": 4807.0,
+    "ctr_pct": 0.8529,
+    "weighted_position": 22.5738
+   },
+   "methods_agree": true
+  },
+  "export_date": "2026-12-06T14:22:59+08:00",
+  "age_hours_at_run": 435.9,
+  "freshness_gate_72h": "BREACHED",
+  "used_as": "RECOUNT_OF_EXISTING_BATCH; UI_XLSX_STALE (per contract §〇.五-7 not a BLOCKED/NO_OP trigger)"
+ },
+ "api_supply": {
+  "manifest": {
+   "file": "docs/assets/2026-12-24/gsc-bundle-manifest.json",
+   "status": "OK",
+   "generated_at": "2026-12-24T12:06:37+08:00",
+   "requested_window": {
+    "start_date": "2026-11-26",
+    "end_date": "2026-12-23",
+    "days": 28
+   },
+   "effective_data_window": {
+    "start_date": "2026-11-26",
+    "end_date": "2026-12-22",
+    "days_with_data": 27
+   },
+   "actual_data_end": "2026-12-22",
+   "window_note": "ACTUAL_DATA_ENDS_BEFORE_REQUESTED_END (GSC publication lag)",
+   "coverage_status": "COVERAGE_NOT_COMPARABLE",
+   "sha256": "ce7a2e5b801af3c48cede49247ba45a32e6c58ef11399ed62f00578270775183",
+   "fetch_note": "same-day bundle generated 12:06:37 +08 (host/k3 morning fetch); this 18:17 round reuses same-day OK bundle and cross-checks SHA + independent recount"
+  },
+  "property_28d_request": {
+   "date_range": "2026-11-26..2026-12-22",
+   "method_b": {
+    "rows": 27,
+    "clicks": 547.0,
+    "impressions": 40964.0,
+    "ctr_pct": 1.3353,
+    "weighted_position": 20.052
+   },
+   "method_a": {
+    "rows": 27,
+    "clicks": 547.0,
+    "impressions": 40964.0,
+    "ctr_pct": 1.3353,
+    "weighted_position": 20.052
+   },
+   "methods_agree": true,
+   "sha256": "a0098d9f682d024856b9b1f4b568027d9717a3c404d7457a2c800f1e3b0a7755",
+   "manifest_sha_matches_file": true
+  },
+  "property_24h": {
+   "date_range": "2026-12-22..2026-12-22",
+   "method_b": {
+    "rows": 1,
+    "clicks": 21.0,
+    "impressions": 1835.0,
+    "ctr_pct": 1.1444,
+    "weighted_position": 20.42
+   },
+   "method_a": {
+    "rows": 1,
+    "clicks": 21.0,
+    "impressions": 1835.0,
+    "ctr_pct": 1.1444,
+    "weighted_position": 20.42
+   },
+   "methods_agree": true
+  },
+  "property_7d": {
+   "date_range": "2026-12-16..2026-12-22",
+   "method_b": {
+    "rows": 7,
+    "clicks": 136.0,
+    "impressions": 11665.0,
+    "ctr_pct": 1.1659,
+    "weighted_position": 20.7635
+   },
+   "method_a": {
+    "rows": 7,
+    "clicks": 136.0,
+    "impressions": 11665.0,
+    "ctr_pct": 1.1659,
+    "weighted_position": 20.7635
+   },
+   "methods_agree": true
+  },
+  "page": {
+   "file": "docs/assets/2026-12-24/gsc-page-28d.csv",
+   "method_a": {
+    "rows": 603,
+    "clicks": 553.0,
+    "impressions": 45971.0,
+    "ctr_pct": 1.2029,
+    "weighted_position": 21.0709
+   },
+   "method_b": {
+    "rows": 603,
+    "clicks": 553.0,
+    "impressions": 45971.0,
+    "ctr_pct": 1.2029,
+    "weighted_position": 21.0709
+   },
+   "methods_agree": true,
+   "sha256": "415255f9f6ed0237428add21df3fb454431c776df98bfff3c7e2ea2e33719205",
+   "manifest_sha_matches_file": true
+  },
+  "query_page": {
+   "file": "docs/assets/2026-12-24/gsc-query-page-28d.csv",
+   "method_a": {
+    "rows": 3065,
+    "clicks": 84.0,
+    "impressions": 23377.0,
+    "ctr_pct": 0.3593,
+    "weighted_position": 31.8195
+   },
+   "method_b": {
+    "rows": 3065,
+    "clicks": 84.0,
+    "impressions": 23377.0,
+    "ctr_pct": 0.3593,
+    "weighted_position": 31.8195
+   },
+   "methods_agree": true,
+   "sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
+   "manifest_sha_matches_file": true
+  },
+  "note": "property/page/query×page are three different sets; COVERAGE_NOT_COMPARABLE; NO_VISIBLE_QUERY_ROW_NOT_ZERO for absent queries"
+ },
+ "query_page_manifest_today": {
+  "status": "OK",
+  "generated_at": "2026-12-24T12:07:00+08:00",
+  "requested_window": {
+   "start_date": "2026-11-26",
+   "end_date": "2026-12-23",
+   "days": 28
+  },
+  "stats": {
+   "rows": 3065,
+   "distinct_queries": 2298,
+   "distinct_pages": 364,
+   "clicks": 84.0,
+   "impressions": 23377.0
+  },
+  "verdicts": {
+   "BLOG_SWALLOWS": 13,
+   "INTENDED_HOLDS": 18,
+   "SPLIT": 5,
+   "INTENDED_ABSENT": 6,
+   "NO_DATA": 10
+  },
+  "csv_sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
+  "sha_matches_csv": true
+ },
+ "previous_bundle_comparison": {
+  "file": "docs/assets/2026-12-23/gsc-bundle-manifest.json",
+  "actual_data_end": "2026-12-21",
+  "note": "rolling window actual end 12-21 -> 12-22 (overlap 26/27 days) — window-shift descriptive only, not D7/same-window trend",
+  "delta_property_28d": {
+   "clicks": 3.0,
+   "impressions": 488.0,
+   "ctr_pct": -0.0087,
+   "weighted_position": 0.0849
+  },
+  "delta_page": {
+   "clicks": 3.0,
+   "impressions": 547.0,
+   "ctr_pct": -0.0079,
+   "weighted_position": 0.1039
+  },
+  "delta_query_page": {
+   "clicks": -3.0,
+   "impressions": 296.0,
+   "ctr_pct": -0.0176,
+   "weighted_position": 0.2049
+  }
+ },
+ "priority_action_queue_check": {
+  "source_window": "2026-11-26..2026-12-23",
+  "requested_end_date": "2026-12-23",
+  "actual_data_end": "2026-12-22",
+  "bundle_actual_data_end": "2026-12-22",
+  "actual_data_end_matches_bundle": true,
+  "source_csv_sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
+  "sha_matches_qxp_csv": true,
+  "counts": {
+   "HOLD": 23,
+   "BRIDGE": 18,
+   "CTR": 14,
+   "DEPTH": 117,
+   "OBSERVE": 179
+  },
+  "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+ }
+}

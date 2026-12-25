@@ -1,0 +1,19 @@
+{
+  "action": "start",
+  "lane": "ZP-weekly-meta",
+  "day": "2026-12-18",
+  "run_id": "ZP-weekly-meta-20261218T192949-6484",
+  "idempotency_key": "c74f2c7374354e70",
+  "same_day_bus_rows": [],
+  "duplicate_idempotency_key": false,
+  "trigger_layer": "DSH",
+  "dry_run": false,
+  "preflight_exit": 0,
+  "preflight_tail": [
+    "  [OK  ] periodic_strategy_review: periodic weekly review generated",
+    "  [OK  ] coordination_board: coordination board rebuilt",
+    "  [OK  ] lock_acquired: F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
+  ],
+  "status": "OK",
+  "started_at": "2026-12-18 19:29:51"
+}

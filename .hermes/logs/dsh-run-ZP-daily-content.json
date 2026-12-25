@@ -1,19 +1,28 @@
 {
   "action": "start",
   "lane": "ZP-daily-content",
-  "day": "2026-12-17",
-  "run_id": "ZP-daily-content-20261217T181706-22636",
-  "idempotency_key": "5cb1183342b108f3",
+  "day": "2026-12-24",
+  "run_id": "ZP-daily-content-20261224T181710-29452",
+  "idempotency_key": "4be595b3148a8582",
   "same_day_bus_rows": [],
   "duplicate_idempotency_key": false,
   "trigger_layer": "DSH",
   "dry_run": false,
+  "stale_lock_recovery": {
+    "status": "NO_LOCK",
+    "lock_lane": null,
+    "lock_acquired_at": null,
+    "age_seconds": null,
+    "bus_written": null,
+    "recovered_lock": false,
+    "checkpoint_stage": null
+  },
   "preflight_exit": 0,
   "preflight_tail": [
-    "  [OK  ] lane_status_available: verdict=ATTENTION problems=5; refreshed_stale=False; refresh=not_needed",
+    "  [OK  ] lane_status_available: verdict=ATTENTION problems=3; refreshed_stale=False; refresh=not_needed",
     "  [OK  ] coordination_board: coordination board rebuilt",
     "  [OK  ] lock_acquired: F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
   ],
   "status": "OK",
-  "started_at": "2026-12-17 18:17:06"
+  "started_at": "2026-12-24 18:17:11"
 }

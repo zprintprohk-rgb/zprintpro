@@ -1,0 +1,443 @@
+{
+  "generated_at": "2026-12-24T12:13:23+08:00",
+  "lane": "ZP-k3-review",
+  "run_id": "ZP-k3-review-20261224T120506-37188",
+  "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+  "deployment": {
+    "remote_main": "5d196719a0208999931484bab689e2d81b221273",
+    "local_head": "bc5850f5",
+    "local_ahead_non_src": 3,
+    "src_diff_local_vs_remote_main": 0,
+    "cf_pages_check_run": {
+      "sha": "5d196719",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-23T12:59:42Z",
+      "id": 158602571615
+    }
+  },
+  "face_level_38_pages": {
+    "n_pages": 38,
+    "http_200": 38,
+    "canon_self": 38,
+    "h1_eq1": 38,
+    "x_default": 38,
+    "total_faq_qas": 353,
+    "total_faq_mismatch": 3,
+    "pages_with_faq_mismatch": [
+      [
+        "zh-hk/category/books/",
+        23,
+        3
+      ]
+    ],
+    "pages_with_faq_md": [],
+    "pages_not_canon_self": [],
+    "pages_not_h1_1": [],
+    "pages_missing_xdefault": [],
+    "wa_nonstandard": [],
+    "pages_no_wa": [],
+    "wrong_brand_typo_total": 0,
+    "md_stray_pages": [],
+    "cjk_on_en_pages_main": [
+      [
+        "en/product/outdoor-posters/",
+        63
+      ],
+      [
+        "en/product/display-posters/",
+        100
+      ],
+      [
+        "en/product/adhesive-posters/",
+        113
+      ],
+      [
+        "en/product/removable-stickers/",
+        0
+      ],
+      [
+        "en/product/small-batch-stickers/",
+        0
+      ],
+      [
+        "en/category/stickers/",
+        0
+      ],
+      [
+        "en/services/rush-printing-delivery/",
+        988
+      ],
+      [
+        "en/payment-methods/",
+        3
+      ],
+      [
+        "en/product/certificates/",
+        0
+      ],
+      [
+        "en/",
+        4
+      ],
+      [
+        "en/category/books/",
+        0
+      ],
+      [
+        "en/product/catalog-printing/",
+        99
+      ],
+      [
+        "en/product/textbooks/",
+        76
+      ],
+      [
+        "en/product/school-flyers/",
+        78
+      ]
+    ]
+  },
+  "faq_recheck_dual_method": {
+    "method": "strip all whitespace + html.unescape on schema answers vs visible text; method A get_text('', strip=False) vs method B get_text(' ', strip=True)",
+    "total_faq_qas": 353,
+    "mismatch_method_a": 0,
+    "mismatch_method_b": 0,
+    "note": "raw single-space join initially flagged 3 on zh-hk/category/books due to inline element boundary space before '，' (HK$16-80/本 ，); after whitespace-strip 353/353 match -> confirmed measurement artifact per §0.23.2"
+  },
+  "hreflang_targets": {
+    "checked": 72,
+    "bad": []
+  },
+  "r1_r9_matrix": {
+    "R1_A2_min10_copies_FAQ": {
+      "before_1223": "3 poster pages present",
+      "after_1224_hits": 0,
+      "status": "PASS"
+    },
+    "R2_poster_hard_days": {
+      "after_1224_hits": 0,
+      "status": "PASS"
+    },
+    "R3_ja_transparent_old_block": {
+      "after_1224_hits": 0,
+      "status": "PASS"
+    },
+    "R4_removable_cjk_and_sameday": {
+      "en_cjk_main_before_after": [
+        127,
+        0
+      ],
+      "zh_same_day_proof": 0,
+      "en_ja_kemojiao_dangri": 0,
+      "zh_kemojiao_remaining_legit_traditional": 1,
+      "status": "PASS"
+    },
+    "R5_ja_removable_24h_proof_pdf": {
+      "color_proof_24h_hits": 0,
+      "note": "regex 24時間以内 1 hit is repositioning window 貼付後24時間以内, NOT proof SLA 色校正PDFを24時間以内",
+      "status": "PASS"
+    },
+    "R6_ja_foodboxes_HKD": {
+      "HK25": 0,
+      "HK500": 0,
+      "any_HK": 0,
+      "status": "PASS"
+    },
+    "R7_en_smallbatch_A4_sheet": {
+      "hits": 0,
+      "status": "PASS"
+    },
+    "R8_stickers_hub": {
+      "roll_label_cjk_material": 0,
+      "from_005_price_anchor": 1,
+      "note": "$0.05 anchor intentionally retained (W2 price truth unapproved, frozen)",
+      "status": "CJK_MATERIAL_PASS_PRICE_ANCHOR_HELD_BY_W2"
+    },
+    "R9_related_card_5_7_day": {
+      "hits": 0,
+      "status": "PASS"
+    }
+  },
+  "o1_o6_matrix": {
+    "O1_zh_rush_faq_schema_mismatch": {
+      "before": 1,
+      "after": 0,
+      "status": "PASS"
+    },
+    "O2_en_ja_rush_faq_schema_consistency": {
+      "before": [
+        6,
+        6
+      ],
+      "after_mm": [
+        0,
+        0
+      ],
+      "consistency_status": "PASS",
+      "locale_quality_status": "FAIL_DEBT_REMAINS",
+      "evidence": "FAQPage schema AND visible FAQ on both en and ja URLs are zh-hk Cantonese (即日印刷最快幾耐到？ etc.); en rush <main> CJK chars = 988"
+    },
+    "O3_zh_calendars_faq_md_and_mm": {
+      "before_mm_md": [
+        1,
+        1
+      ],
+      "after": [
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    "O4_poster_guide_h1_count": {
+      "before": 2,
+      "after": 1,
+      "status": "PASS"
+    },
+    "O5_payment_canonical_and_xdefault": {
+      "zh_canon_self": true,
+      "three_x_default": [
+        true,
+        true,
+        true
+      ],
+      "status": "PASS"
+    },
+    "O6_en_long_meta_3skus": {
+      "note": "not re-targeted by T1/T2 exit gate; title/meta freeze applies",
+      "status": "OBSERVE_FROZEN"
+    }
+  },
+  "certificate_batch": {
+    "producer_claims_verified_pass": [
+      "textbook features/material rows gone (200g-250g watermark/cotton paper present)",
+      "MOQ 10 and price anchors HK$8/$2.76/¥386 present on respective pages",
+      "SKU FAQ schema==visible mm=0 (n=10 each)",
+      "zh certificate-printing-guide blog bad ratios/payment terms 0; exact new PDP anchor 證書印刷產品頁（規格、10 張起訂與報價） -> /zh-hk/product/certificates/ present",
+      "zh meta 157g and en title 4-Day Proof intentionally unchanged (frozen, respected)"
+    ],
+    "additional_residuals_found": [
+      "N1 generic FAQ MOQ 50-100 & hard turnaround on 3 cert pages",
+      "N2 school-block exercise fields / 6步學校印刷流程 on cert"
+    ]
+  },
+  "payment_w1": {
+    "changed_since_1223": false,
+    "zh_home_step4": "4 確認並安全付款 Stripe / PayPal / 匯款 / 微信，零隱藏費用",
+    "en_home_step4": "4 Approve & Pay Securely Stripe / PayPal / wire / WeChat. No hidden fees.",
+    "ja_home_step4": "4 確認して安全決済 カード / PayPal / 振込。追加料金なし。",
+    "payment_methods_step2_zh": "於結帳頁選擇適合你的通道，掃碼/匯款/PayPal 任一完成付款",
+    "retain_text_present": "所有訂單經 WhatsApp／電郵人工報價與確認，確認後按指定通道付款"
+  },
+  "quote_form_and_delivery": {
+    "remote_local_sha_equal": true,
+    "remote_bytes": 38173,
+    "register_fields": [
+      "category",
+      "deliveryCity",
+      "email",
+      "expectedDate",
+      "fileStatus",
+      "message",
+      "name",
+      "phone",
+      "quantity",
+      "size"
+    ],
+    "contact_ssr_loading_form": true,
+    "quote_notify_valid_origin": {
+      "status": 200,
+      "body": "{\"ok\":true}"
+    },
+    "quote_notify_bad_origin": {
+      "status": 403,
+      "body": "{\"ok\":false,\"error\":\"forbidden: invalid origin\"}"
+    },
+    "caveat": "Resend accepted ok:true != inbox delivery confirmed; SSR form client-mounted; no JS DOM executed"
+  },
+  "smallbatch_board_task_VERIFY-FIX-20261113": {
+    "task_id": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
+    "parent_head_1113": "ff97d235",
+    "current_live_head": "5d196719",
+    "current_live_url_status": 200,
+    "canon_self": true,
+    "h1_count": 1,
+    "faq_mm_ws_stripped": 0,
+    "a4_sheet_residual": 0,
+    "price_ladder_observed": "10 pcs $0.60 vinyl / $0.45 paper / $0.90 holo; 50 pcs $0.55 / $0.40; text from US$0.45/pc paper or US$0.60/pc vinyl at 10 pcs, final price confirmed at quote",
+    "full_refund_shared_block_hits": 2,
+    "verdict": "LIVE_ASSERTIONS_VERIFIED_NOW (supersedes stale PUSHED_NOT_INDEPENDENTLY_ONLINE_VERIFIED for page-level deployment check; price truth evolved since 11-13; small-batch T1 HOLD & R8 $0.05 W2 freeze unchanged; no ranking/CTR claim)",
+    "queue_file_modified_by_lane": false
+  },
+  "gsc_today": {
+    "bundle_manifest": "docs/assets/2026-12-24/gsc-bundle-manifest.json",
+    "status": "OK",
+    "requested_window": {
+      "start_date": "2026-11-26",
+      "end_date": "2026-12-23",
+      "days": 28
+    },
+    "actual_data_end": "2026-12-22",
+    "property": {
+      "rows": 27,
+      "clicks": 547.0,
+      "impressions": 40964.0,
+      "ctr_pct": 1.3353,
+      "weighted_position": 20.052
+    },
+    "page": {
+      "rows": 603,
+      "clicks": 553.0,
+      "impressions": 45971.0,
+      "ctr_pct": 1.2029,
+      "weighted_position": 21.0709
+    },
+    "query_page": {
+      "rows": 3065,
+      "clicks": 84.0,
+      "impressions": 23377.0,
+      "ctr_pct": 0.3593,
+      "weighted_position": 31.8195
+    },
+    "property_24h": {
+      "date": "2026-12-22",
+      "clicks": 21,
+      "imps": 1835,
+      "ctr_pct": 1.1444,
+      "wpos": 20.42
+    },
+    "property_7d": {
+      "window": "2026-12-16..2026-12-22",
+      "clicks": 136,
+      "imps": 11665,
+      "ctr_pct": 1.1659,
+      "wpos": 20.7635
+    },
+    "property_28d": {
+      "window": "2026-11-26..2026-12-22 (27 days with data)",
+      "clicks": 547,
+      "imps": 40964,
+      "ctr_pct": 1.3353,
+      "wpos": 20.052
+    },
+    "qxp_csv_sha256": "99f464ea24859430ac1c7195d2db93aadcfe3550c88e89b90aa815b4a2e6f769",
+    "fixed_set_t1_le10": {
+      "zh-hk": 20,
+      "en": 11,
+      "ja": 3
+    },
+    "ui_xlsx_age_hours": 429.8
+  },
+  "cohorts": {
+    "EXP-1208-HUB-4": {
+      "decision_script": "HOLD",
+      "ledger_verdict_kept": "HOLD",
+      "data_end": "2026-12-22",
+      "d28": "2027-01-05",
+      "pairs": 89,
+      "improved_degraded_flat": [
+        16,
+        4,
+        69
+      ],
+      "wpos_base_cur": [
+        42.6093,
+        42.5508
+      ],
+      "methods_agree": true,
+      "note": "compared 12-22 vs 12-24 bundles for short-term direction; D28 not due, multi-variable batch"
+    },
+    "EXP-1212-TRANSPARENT": {
+      "decision_script": "MEASURE",
+      "data_end": "2026-12-22",
+      "post_days": 11,
+      "d14_due": "2026-12-26",
+      "pairs": 15,
+      "wpos_base_cur": [
+        23.3654,
+        23.4623
+      ],
+      "methods_agree": true
+    },
+    "EXP-1212-DESIGN-FILE-ZH": {
+      "decision_script": "MEASURE",
+      "data_end": "2026-12-22",
+      "post_days": 11,
+      "d14_due": "2026-12-26",
+      "pairs": 3,
+      "wpos_base_cur": [
+        16.65,
+        19.3322
+      ],
+      "methods_agree": true
+    },
+    "EXP-1216-FOODBOXES-G1-DIRECT-ANSWER": {
+      "owner": "ZP-daily-content (verdict left DEPLOYED)",
+      "queries": [
+        "包裝食品 裡印",
+        "食品包裝印刷",
+        "食品包裝訂製",
+        "食品印刷"
+      ],
+      "base_1216": {
+        "imps": 503,
+        "clicks": 0,
+        "wpos": 13.9482
+      },
+      "cur_1223_dataend1221": {
+        "imps": 485,
+        "clicks": 0,
+        "wpos": 14.4451
+      },
+      "cur_1224_dataend1222": {
+        "imps": 489,
+        "clicks": 0,
+        "wpos": 14.6333
+      },
+      "decision_grade": false,
+      "reason": "rolling 28d bundles overlap ~26d; only 6 full post-deploy days at data_end 12-22; clicks 0->0"
+    }
+  },
+  "learning_writeback": {
+    "new_learning_candidates": 0,
+    "learning_candidates_bytes": 0,
+    "ledger_action": "append update_log note round-2026-12-24 only; no experiment verdict modified"
+  },
+  "new_findings": [
+    {
+      "id": "N1-CERT-GENERIC-FAQ-MOQ50-100-AND-HARD-TIME",
+      "priority": "P1",
+      "pages": [
+        "zh-hk/product/certificates/",
+        "en/product/certificates/",
+        "ja/product/certificates/"
+      ],
+      "source": "src/data/product-faqs.ts:719-754 (shared generic FAQ block rendered alongside SKU FAQs)",
+      "live_evidence": "zh: 智印港大部分產品最低 50–100 個/本/張起訂 (page MOQ=10) + 交期3–5個工作天 + 3-5個工作天到美國/2-4天到日本; en: start from 50–100 units/copies + Standard turnaround 3–5 business days / Rush 24–48 hours; ja: 最小注文50〜100 (line 728) + 標準納期3〜5営業日/急ぎ24〜48時間/2〜4日 (line 740, 728)",
+      "note": "FAQ schema==visible (mm=0) because schema includes same block -> truth contradiction, not schema bug; producer 10/10 probe narrow bad-list missed it"
+    },
+    {
+      "id": "N2-CERT-SCHOOL-CONVERSION-BLOCK-ON-CERT",
+      "priority": "P2",
+      "pages": [
+        "zh-hk/product/certificates/",
+        "en/product/certificates/"
+      ],
+      "source": "src/data/category-conversion-blocks.ts (school bundle block ~L2706-2880)",
+      "live_evidence": "6 步學校印刷流程 title (L2718) + 教科書／年級教材 row + en Free Typesetting desc 'We lay out page numbers, chapter headers and exercise fields' (L2869); block also covers certificates (L2795)"
+    },
+    {
+      "id": "N3-PRIORITY-QUEUE-ACTUAL-DATA-END-MISLABEL",
+      "priority": "P1",
+      "target": "docs/assets/2026-12-24/priority-action-queue.json & independent-gsc-recount.json",
+      "source": "scripts/build-priority-action-queue.py:161 actual_data_end = manifest['requested_window']['end_date']",
+      "evidence": "queue/recount label actual_data_end='2026-12-23' while fresh 3D bundle gsc-bundle-manifest.json property actual_data_end='2026-12-22' and last non-zero property date row = 2026-12-22 (21 clicks / 1835 imps); CSV sha256 99f464ea... matches"
+    },
+    {
+      "id": "N4-UNPUSHED-LOCAL-COMMITS-3",
+      "priority": "P2",
+      "owner": "host",
+      "evidence": "remote main (GitHub API) = 5d196719; local HEAD = bc5850f5 (b9b0ca91 docs, 1e192944 lane/scripts, bc5850f5 strategy docs/scripts) -> 3 non-src commits unpushed; git diff 5d196719..HEAD -- src/ = empty"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T18:11:46+08:00",
+  "lane": "ZP-cron-watchdog",
+  "verdict": "PARTIAL",
+  "start_run_id": "ZP-cron-watchdog-20261223T180709-18908",
+  "finish_run_id": "ZP-cron-watchdog-20261223T181141-35272",
+  "idempotency_key": "e948711830fd541a",
+  "bus_self": {
+    "row": 202,
+    "fired_at": "2026-12-23 18:07:11",
+    "ended_at": "2026-12-23 18:11:41",
+    "verdict": "PARTIAL",
+    "state": "completed",
+    "key_consumed": true,
+    "trigger": "dsh",
+    "source": "dsh-lane-bus.py",
+    "release_exit": 0
+  },
+  "schedule": {
+    "read_at": "2026-12-23 18:07-18:09 +08",
+    "file": "C:/Users/Administrator/.dsh/storages/schedule.json",
+    "active": 5,
+    "lanes": {
+      "ZP-daily-content": {
+        "status": "active",
+        "last_scheduled_at_utc": "2026-12-22T10:17:00.000Z",
+        "last_delivered_at_utc": "2026-12-22T10:17:00.113Z",
+        "delay_s": 0.113,
+        "next_scheduled_at_utc": "2026-12-23T10:17:00.000Z",
+        "history": [
+          [
+            "2026-12-21T10:17:00.000Z",
+            "2026-12-21T10:17:00.089Z"
+          ],
+          [
+            "2026-12-22T10:17:00.000Z",
+            "2026-12-22T10:17:00.113Z"
+          ]
+        ]
+      },
+      "ZP-weekly-meta": {
+        "status": "active",
+        "last_scheduled_at_utc": "2026-12-18T11:23:00.000Z",
+        "last_delivered_at_utc": "2026-12-18T11:29:16.634Z",
+        "delay_s": 376.634,
+        "next_scheduled_at_utc": "2026-12-25T11:23:00.000Z"
+      },
+      "ZP-blog-deepfix": {
+        "status": "active",
+        "last_scheduled_at_utc": "2026-12-19T12:17:00.000Z",
+        "last_delivered_at_utc": "2026-12-19T12:17:00.150Z",
+        "delay_s": 0.15,
+        "next_scheduled_at_utc": "2026-12-26T12:17:00.000Z"
+      },
+      "ZP-k3-review": {
+        "status": "active",
+        "last_scheduled_at_utc": "2026-12-23T04:05:00.000Z",
+        "last_delivered_at_utc": "2026-12-23T04:05:00.374Z",
+        "delay_s": 0.374,
+        "next_scheduled_at_utc": "2026-12-24T04:05:00.000Z",
+        "history": [
+          [
+            "2026-12-21T04:05:00.000Z",
+            "2026-12-21T04:05:04.437Z"
+          ],
+          [
+            "2026-12-22T04:05:00.000Z",
+            "2026-12-22T04:05:00.199Z"
+          ],
+          [
+            "2026-12-23T04:05:00.000Z",
+            "2026-12-23T04:05:00.374Z"
+          ]
+        ]
+      },
+      "ZP-cron-watchdog": {
+        "status": "active",
+        "last_scheduled_at_utc": "2026-12-23T10:07:00.000Z",
+        "last_delivered_at_utc": "2026-12-23T10:07:00.256Z",
+        "delay_s": 0.256,
+        "next_scheduled_at_utc": "2026-12-24T10:07:00.000Z",
+        "history": [
+          [
+            "2026-12-21T10:07:00.000Z",
+            "2026-12-21T10:07:00.105Z"
+          ],
+          [
+            "2026-12-22T10:07:00.000Z",
+            "2026-12-22T10:07:02.539Z"
+          ],
+          [
+            "2026-12-23T10:07:00.000Z",
+            "2026-12-23T10:07:00.256Z"
+          ]
+        ]
+      }
+    }
+  },
+  "wrapper_logs": {
+    "anchored_12_21_to_23": 0,
+    "last": {
+      "ZP-daily-content": "12/09 18:21:41 exit=0",
+      "ZP-weekly-meta": "11/27 19:32:09 exit=0",
+      "ZP-blog-deepfix": "11/28 20:22:58 exit=0",
+      "ZP-k3-review": "12/09 12:09:41 exit=0",
+      "ZP-cron-watchdog": "12/09 18:07:40 exit=1"
+    }
+  },
+  "bus": {
+    "lines_total": 202,
+    "rows_12_21": 0,
+    "rows_12_22": 1,
+    "rows_12_23": 2,
+    "row_200": {
+      "run_id": "ZP-k3-review-20261222T121700-8272",
+      "fired_at": "2026-12-22 12:05:17",
+      "ended_at": "2026-12-22 12:17:00",
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "key_consumed": true
+    },
+    "row_201": {
+      "run_id": "ZP-k3-review-20261223T121957-18856",
+      "fired_at": "2026-12-23 12:05:38",
+      "ended_at": "2026-12-23 12:19:57",
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "key_consumed": true
+    },
+    "row_202": "ZP-cron-watchdog-20261223T181141-35272 PARTIAL completed",
+    "last_daily_row": "198 (2026-12-20 23:43:41 BLOCKED preflight, key not consumed)"
+  },
+  "reports": {
+    "2026-12-22-ZP-k3-review.md": {
+      "bytes": 37423,
+      "mtime": "2026-12-22 12:17:17",
+      "verdict": "PARTIAL",
+      "bus": "started=2026-12-22 12:05:04 finished=2026-12-22 12:17:00 verdict=PARTIAL"
+    },
+    "2026-12-23-ZP-k3-review.md": {
+      "bytes": 48396,
+      "mtime": "2026-12-23 12:20:36",
+      "verdict": "PARTIAL",
+      "bus": "started=2026-12-23 12:05:05 finished=2026-12-23 12:19:57 verdict=PARTIAL"
+    },
+    "2026-12-20-ZP-daily-content.md": {
+      "bytes": 26498,
+      "mtime": "2026-12-21 09:42:48",
+      "verdict": "NO_OP",
+      "bus": "started=23:46 finished=PENDING verdict=NO_OP",
+      "note": "claims day-anchored finish; no matching lane-runs row"
+    },
+    "2026-12-21 reports": "NONE (all lanes)",
+    "2026-12-22 daily/watchdog reports": "NONE",
+    "2026-12-23 daily report": "NONE at sample 18:07 (due 18:17)"
+  },
+  "verdict_matrix": {
+    "ZP-daily-content": {
+      "2026-12-21": "MISSING",
+      "2026-12-22": "MISSING",
+      "2026-12-23": "PENDING"
+    },
+    "ZP-weekly-meta": {
+      "2026-12-21": "N/A",
+      "2026-12-22": "N/A",
+      "2026-12-23": "N/A"
+    },
+    "ZP-blog-deepfix": {
+      "2026-12-21": "N/A",
+      "2026-12-22": "N/A",
+      "2026-12-23": "N/A"
+    },
+    "ZP-k3-review": {
+      "2026-12-21": "MISSING",
+      "2026-12-22": "PARTIAL",
+      "2026-12-23": "PARTIAL"
+    },
+    "ZP-cron-watchdog": {
+      "2026-12-21": "MISSING",
+      "2026-12-22": "MISSING",
+      "2026-12-23": "PARTIAL"
+    }
+  },
+  "lane_status_snapshot": {
+    "generated_at": "2026-12-23T04:05:37.550Z",
+    "generated_local": "2026-12-23 12:05:37",
+    "bus_records": 200,
+    "verdict": "ATTENTION",
+    "problems": 4,
+    "need_human": 4,
+    "warnings": 4,
+    "dsh_active_lanes": 5,
+    "windows": "DISABLED_BY_DESIGN"
+  },
+  "state_updates": {
+    "file": ".hermes/logs/ZP-cron-watchdog-state.json",
+    "version": 20,
+    "updated_at": "2026-12-23T18:11:02+08:00",
+    "recurrence": {
+      "DSH_ONLY_TRIGGER_OFF_BUS": "6->11",
+      "LANE_STATUS_FALSE_POSITIVE_DSH_DELIVERY": "3->4",
+      "ZP-daily-content|DELIVERED_NO_REPORT_NO_BUS": "1->3",
+      "REPO_DIRTY_NONSRC": "13->14"
+    },
+    "new_anomalies": [
+      "ZP-cron-watchdog|SELF_ROUND_NO_OUTPUT rec=2",
+      "ZP-daily-content|FINISH_CLAIMED_NO_BUS_ROW rec=1"
+    ],
+    "new_watch_items": [
+      "ZP-cron-watchdog|UNATTRIBUTED_SRC_DIRTY rec=1"
+    ],
+    "not_recurred": [
+      "OVERDUE_BATCH_DELIVERY stays 6",
+      "BLOCKED_BY_SIBLING_LOCK stays 2",
+      "MANUAL_PREFLIGHT_AS_SCHTASKS stays 1",
+      "WRAPPER_EXIT_MASKS_FINALIZE stays 1",
+      "SCHEDULER_MANUAL_START_FAILED_0x800710E0 stays 5"
+    ]
+  },
+  "locks": {
+    "before_start": "free (preflight lock_free ok)",
+    "self": {
+      "lane": "ZP-cron-watchdog",
+      "pid": 29516,
+      "acquired_at": "2026-12-23 18:07:09"
+    },
+    "released": "release_exit=0, lane.lock absent after 18:11:41",
+    "session_lock_top": "released 2026-12-08 07:15 (no active manual hold)"
+  },
+  "git": {
+    "head": "097f3193",
+    "head_time": "2026-12-23 12:29:11 +0800",
+    "ahead_origin_ssh_main": 1,
+    "porcelain_default": 200,
+    "porcelain_non_untracked": 43,
+    "porcelain_untracked": 157,
+    "untracked_all": 1594,
+    "untracked_all_untracked": 1551,
+    "staged": 0,
+    "src_modified": [
+      "src/data/product-faqs.ts",
+      "src/data/products-content.ts",
+      "src/data/products.ts",
+      "src/data/sku-seo-data.ts"
+    ],
+    "src_mtime": [
+      "12:35:42",
+      "12:35:59",
+      "12:35:59",
+      "12:35:59"
+    ],
+    "src_diff": "20 insertions(+), 20 deletions(-)",
+    "warning": "could not open directory tmp0zmksbfc/: Permission denied"
+  },
+  "windows_scheduler": {
+    "get_scheduled_task": "access denied",
+    "tasks_dir": "access denied",
+    "schtasks": "path not found",
+    "last_run_last_result": "NOT READ"
+  },
+  "reconcile": {
+    "file": ".hermes/logs/dsh-reconcile-2026-12-23.json",
+    "written": "18:11:46",
+    "summary": {
+      "lanes": 5,
+      "with_bus_row": 2,
+      "bus_partial": 0,
+      "delivered_no_report": 0
+    }
+  }
+}

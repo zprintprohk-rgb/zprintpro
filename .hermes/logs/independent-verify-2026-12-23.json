@@ -1,0 +1,607 @@
+{
+  "lane": "ZP-k3-review",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T12:18:12+08:00",
+  "run_id": "ZP-k3-review-20261223T121957-18856",
+  "start_run_id": "ZP-k3-review-20261223T120505-32428",
+  "preflight_exit": 0,
+  "idempotency_key": "ac68b0217c1b02ab",
+  "trigger": "DSH schedule 2026-12-23T04:05:00Z -> delivered 04:05:00.374Z (delay 0)",
+  "four_way_reconcile": {
+    "dsh": {
+      "read_at_utc": "2026-12-23T12:18:12+08:00",
+      "k3_today": {
+        "scheduledAt": "2026-12-23T04:05:00.000Z",
+        "deliveredAt": "2026-12-23T04:05:00.374Z",
+        "messageId": "369b7ac4-857c-4d11-aa9f-f75e256fb3c5",
+        "targetSessionId": "session-7d4f4af1-009b-405f-bba4-175327acb514"
+      },
+      "daily_12_22": {
+        "scheduledAt": "2026-12-22T10:17:00.000Z",
+        "deliveredAt": "2026-12-22T10:17:00.113Z",
+        "messageId": "7e6fe752-2ff8-4518-80c4-10305bb50654",
+        "targetSessionId": "session-d5219142-b425-40c1-b316-5791ce3c9771"
+      },
+      "watchdog_12_22": {
+        "scheduledAt": "2026-12-22T10:07:00.000Z",
+        "deliveredAt": "2026-12-22T10:07:02.539Z",
+        "messageId": "28447e1d-52a8-4e71-bb09-6ff10e804315",
+        "targetSessionId": "session-cb875cce-f945-434a-9598-0e2019532e42"
+      },
+      "weekly_last": "2026-12-18T11:29:16.634Z",
+      "blog_last": "2026-12-19T12:17:00.150Z",
+      "next_after_today_k3": {
+        "daily": "2026-12-23T18:17+08",
+        "watchdog": "2026-12-23T18:07+08"
+      }
+    },
+    "lane_runs": {
+      "total_before_finish": 200,
+      "last_row": "ZP-k3-review-20261222T121700-8272",
+      "rows_12_22": 1,
+      "rows_12_23_before_finish": 0,
+      "missing_12_22": [
+        "ZP-daily-content",
+        "ZP-cron-watchdog"
+      ],
+      "missing_12_21": [
+        "ZP-k3-review",
+        "ZP-daily-content",
+        "ZP-cron-watchdog"
+      ]
+    },
+    "wrapper": {
+      "status": "N/A for DSH-fired lanes; Windows .cmd not executed; last Windows wrapper run per lane-status = 2026-12-09; wrapper_exit=0 is NOT used as success"
+    },
+    "reports": {
+      "k3_12_22": true,
+      "daily_12_22": false,
+      "watchdog_12_22": false,
+      "k3_12_23": "this report",
+      "daily_12_23": "not yet due 18:17"
+    },
+    "finding": "12-22 daily+watchdog: DSH delivered but no run-context/lock/lane-runs row/report -> MISSING_EXECUTION (same as 12-21). lane-status label CONTENT_DELIVERED_BUT_BUS_PARTIAL for daily 12-22 is NOT accepted as content delivered."
+  },
+  "host_state": {
+    "local_head": "3d57624d1f6db19e402fb4dec6e1e431b6364c1b",
+    "github_main": "690946f0 (GitHub API commits?sha=main, 2026-12-23 12:0x)",
+    "github_compare_3d_to_690": {
+      "status": "ahead",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "total_commits": 9
+    },
+    "local_tracking_ref_origin_ssh_main": "960f30b8 (STALE)",
+    "ahead_behind_vs_tracking": "0 behind / 2 ahead (misleading: tracking ref stale)",
+    "fetch": "git fetch origin_ssh main fails: ssh.exe fatal couldn't create signal pipe, Win32 error 5; https fetch fails SEC_E_NO_CREDENTIALS; GitHub API used read-only",
+    "local_missing_commits": [
+      "e9384fae",
+      "546f8ef9",
+      "1f754584",
+      "a8d253c7",
+      "6d0c1695",
+      "4dacb377",
+      "864b3e3b",
+      "229abea9",
+      "690946f0"
+    ],
+    "src_dirty_count": 0,
+    "note": "P2-3 execution doc (remote) says F: files were zero-filled by a disk I/O fault and C: workspace was used; 9 newer commits + docs not present in F: checkout. F: restore/fetch pending; report probes remote-live not local source."
+  },
+  "gsc": {
+    "bundle_manifest": "docs/assets/2026-12-23/gsc-bundle-manifest.json status OK generated 2026-12-23T12:08:27+08:00",
+    "requested": {
+      "start_date": "2026-11-25",
+      "end_date": "2026-12-22",
+      "days": 28
+    },
+    "actual_data_end": "2026-12-21",
+    "property": {
+      "rows": 27,
+      "clicks": 544.0,
+      "impressions": 40476.0,
+      "ctr_pct": 1.344,
+      "weighted_position": 19.9671
+    },
+    "page": {
+      "rows": 604,
+      "clicks": 550.0,
+      "impressions": 45424.0,
+      "ctr_pct": 1.2108,
+      "weighted_position": 20.967
+    },
+    "query_page": {
+      "rows": 2968,
+      "clicks": 87.0,
+      "impressions": 23081.0,
+      "ctr_pct": 0.3769,
+      "weighted_position": 31.6146
+    },
+    "query_page_distinct": {
+      "queries": 2224,
+      "pages": 364,
+      "rows": 2968
+    },
+    "query_page_manifest_sha": "92acce17b7bf70c913629dd5670ee86597c5dadc182a8167991b3cbc2d2aa28d",
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "window_24h_7d_28d": {
+      "24h": {
+        "start": "2026-12-21",
+        "end": "2026-12-21",
+        "days": 1,
+        "clicks": 21.0,
+        "impressions": 1742.0,
+        "ctr_pct": 1.2055,
+        "weighted_position": 20.07
+      },
+      "7d": {
+        "start": "2026-12-15",
+        "end": "2026-12-21",
+        "days": 7,
+        "clicks": 149.0,
+        "impressions": 11418.0,
+        "ctr_pct": 1.305,
+        "weighted_position": 20.3272
+      },
+      "28d": {
+        "start": "2026-11-25",
+        "end": "2026-12-21",
+        "days": 27,
+        "clicks": 544.0,
+        "impressions": 40476.0,
+        "ctr_pct": 1.344,
+        "weighted_position": 19.9671
+      }
+    },
+    "previous_day_window_24h_7d_28d": {
+      "24h": {
+        "start": "2026-12-20",
+        "end": "2026-12-20",
+        "days": 1,
+        "clicks": 27.0,
+        "impressions": 1576.0,
+        "ctr_pct": 1.7132,
+        "weighted_position": 20.61
+      },
+      "7d": {
+        "start": "2026-12-14",
+        "end": "2026-12-20",
+        "days": 7,
+        "clicks": 164.0,
+        "impressions": 11404.0,
+        "ctr_pct": 1.4381,
+        "weighted_position": 20.1321
+      },
+      "28d": {
+        "start": "2026-11-24",
+        "end": "2026-12-20",
+        "days": 27,
+        "clicks": 547.0,
+        "impressions": 40057.0,
+        "ctr_pct": 1.3656,
+        "weighted_position": 19.8411
+      }
+    },
+    "xlsx_latest": "GSC数据/*2026-12-06*.xlsx (mtime 2026-12-06 14:22 +08; age 405.9h at 12:09 → 72h gate BREACHED)",
+    "caliber": "24h/7d/28d derived from property daily CSV; rolling windows; not causal; query×page is joined subset, COVERAGE_NOT_COMPARABLE"
+  },
+  "deploy_checks": [
+    {
+      "sha": "d808f3ed",
+      "role": "P1-2 rush attribution",
+      "cf": "success",
+      "run": "157361180126"
+    },
+    {
+      "sha": "1e0db2cc",
+      "role": "P1-3 en catalog PDP",
+      "cf": "success",
+      "run": "157372593812"
+    },
+    {
+      "sha": "b6dace79",
+      "role": "P1-4 en T1 stickers",
+      "cf": "success",
+      "run": "157383741481"
+    },
+    {
+      "sha": "b7382405",
+      "role": "P2-2 custom-calendars",
+      "cf": "success",
+      "run": "157563412343"
+    },
+    {
+      "sha": "d1f45c30",
+      "role": "P2-1 hub evidence hygiene",
+      "cf": "in_progress",
+      "run": "157591581095",
+      "note": "check-run stuck in_progress; later bf941b3c success and live probe confirms content"
+    },
+    {
+      "sha": "bf941b3c",
+      "role": "P2-1 follow-up orderFlow",
+      "cf": "success",
+      "run": "157629938002"
+    },
+    {
+      "sha": "960f30b8",
+      "role": "P2-3 en books CTR",
+      "cf": "success",
+      "run": "157642420432"
+    },
+    {
+      "sha": "9e3aef2f",
+      "role": "P2-3 books category metadata",
+      "cf": "no individual check-run",
+      "note": "included in next push; live probe confirms"
+    },
+    {
+      "sha": "3d57624d",
+      "role": "P2-3 follow-up 23 en SKUs",
+      "cf": "success",
+      "run": "157649478568"
+    },
+    {
+      "sha": "e9384fae",
+      "role": "P2-1 follow-up2",
+      "cf": "no individual check-run",
+      "note": "push head 546f8ef9 success 2026-12-22T13:02:34Z"
+    },
+    {
+      "sha": "546f8ef9",
+      "role": "docs P2-1 follow-up2",
+      "cf": "success",
+      "completed_at": "2026-12-22T13:02:34Z"
+    },
+    {
+      "sha": "1f754584",
+      "role": "P2-1b poster-family main receiver + price ladder",
+      "cf": "no individual check-run",
+      "note": "push head a8d253c7 success 2026-12-22T13:14:21Z"
+    },
+    {
+      "sha": "a8d253c7",
+      "role": "docs P2-1b live verification",
+      "cf": "success",
+      "run": "157676294254",
+      "completed_at": "2026-12-22T13:14:21Z"
+    },
+    {
+      "sha": "6d0c1695",
+      "role": "P2-1b stickers hub price ladder",
+      "cf": "no individual check-run",
+      "note": "push head 690946f0 success 2026-12-22T13:25:26Z"
+    },
+    {
+      "sha": "4dacb377",
+      "role": "P2-5 copy fingerprint rotation",
+      "cf": "no individual check-run",
+      "note": "push head 690946f0 success 2026-12-22T13:25:26Z"
+    },
+    {
+      "sha": "690946f0",
+      "role": "docs P2-4 GEO availability test (remote main HEAD)",
+      "cf": "success",
+      "run": "157684168640",
+      "completed_at": "2026-12-22T13:25:26Z"
+    }
+  ],
+  "verification_summary": {
+    "core_urls": 55,
+    "core_http_200": 55,
+    "bytes_min": 76064,
+    "bytes_max": 347224,
+    "canonical_self": 54,
+    "canonical_exception": [
+      {
+        "path": "zh-hk/payment-methods/",
+        "canonical": [
+          "https://zprintpro.com/payment-methods/"
+        ]
+      }
+    ],
+    "h1_exactly_one": 54,
+    "h1_exception": [
+      {
+        "path": "zh-hk/blog/poster-printing-guide/",
+        "h1_count": 2
+      }
+    ],
+    "faq_total_qas": 512,
+    "faq_pages_with_mismatch": [
+      {
+        "path": "zh-hk/services/rush-printing-delivery/",
+        "count": 1
+      },
+      {
+        "path": "en/services/rush-printing-delivery/",
+        "count": 6
+      },
+      {
+        "path": "ja/services/rush-printing-delivery/",
+        "count": 6
+      },
+      {
+        "path": "zh-hk/category/calendars/",
+        "count": 1
+      }
+    ],
+    "faq_markdown_in_schema": [
+      "zh-hk/category/calendars/"
+    ],
+    "visible_markdown_residue_pages": 0,
+    "wa_numbers": [
+      "8619880851334"
+    ],
+    "hreflang_targets_distinct": 117,
+    "hreflang_targets_non200": 0,
+    "hreflang_locale_counts": {
+      "ja": 107,
+      "en": 68,
+      "zh-HK": 57,
+      "x-default": 52,
+      "zh-Hant-HK": 50,
+      "en-US": 39,
+      "en-GB": 39,
+      "en-AU": 39
+    },
+    "hreflang_pages_missing_xdefault": [
+      "zh-hk/payment-methods/",
+      "en/payment-methods/",
+      "ja/payment-methods/"
+    ],
+    "cjk_main_count_en_pages": {
+      "en/services/rush-printing-delivery/": 995,
+      "en/product/removable-stickers/": 127,
+      "en/product/food-boxes/": 122,
+      "en/product/adhesive-posters/": 113,
+      "en/product/small-batch-stickers/": 0
+    },
+    "p2_5_fingerprint": {
+      "pages_checked": 5,
+      "ZP-OC-2612": 5,
+      "ZP-OC-2610": 0
+    },
+    "followup27": {
+      "count": 27,
+      "all_200": true,
+      "broken_template": 0,
+      "h1_100plus_remaining": [
+        "business-envelopes",
+        "colored-envelopes",
+        "large-envelopes",
+        "mailer-boxes",
+        "pearl-envelopes"
+      ]
+    },
+    "assertions": {
+      "total": 132,
+      "pass": 132,
+      "fail": 0
+    }
+  },
+  "residual_findings": [
+    {
+      "id": "R1",
+      "sev": "P0",
+      "pages": [
+        "en/product/outdoor-posters/",
+        "en/product/display-posters/",
+        "en/product/adhesive-posters/"
+      ],
+      "evidence": "visible FAQ: ZprintPro offers A2 poster printing with a minimum order of 10 copies ...; 3 pages x1; same FAQ also A2 10-100 copies same-day production"
+    },
+    {
+      "id": "R2",
+      "sev": "P0",
+      "pages": [
+        "en/product/outdoor-posters/",
+        "en/product/display-posters/"
+      ],
+      "evidence": "outdoor: Standard production is 3-5 working days + FAQ 4 business days; display FAQ Standard 3-5 days for foam board, 5-7 days for gator/sintra, Rush 2-3 day available"
+    },
+    {
+      "id": "R3",
+      "sev": "P0",
+      "pages": [
+        "ja/product/transparent-stickers/"
+      ],
+      "evidence": "visible 【納期】20枚から対応 ... 最短3営業日 ... 5-7営業日 (old block)"
+    },
+    {
+      "id": "R4",
+      "sev": "P0",
+      "pages": [
+        "zh-hk/product/removable-stickers/",
+        "en/product/removable-stickers/",
+        "ja/product/removable-stickers/"
+      ],
+      "evidence": "visible 【可移膠】...【數碼快印】10 張起印，當日打樣... Chinese bullet persists on en/ja + zh; 當日打樣 unconditional"
+    },
+    {
+      "id": "R5",
+      "sev": "P1",
+      "pages": [
+        "ja/product/removable-stickers/"
+      ],
+      "evidence": "色校正 PDF を 24 時間以内にお届け"
+    },
+    {
+      "id": "R6",
+      "sev": "P1",
+      "pages": [
+        "ja/product/food-boxes/"
+      ],
+      "evidence": "HK$2.5-18/個 x2 + HK$500 free shipping vs title ¥101〜"
+    },
+    {
+      "id": "R7",
+      "sev": "P1",
+      "pages": [
+        "en/product/small-batch-stickers/"
+      ],
+      "evidence": "【From one A4 sheet】No bulk inventory pressure..."
+    },
+    {
+      "id": "R8",
+      "sev": "P1",
+      "pages": [
+        "en/category/stickers/"
+      ],
+      "evidence": "Waterproof card From $0.05 /pc still live; Roll Labels material 銅版紙（熱熔膠）＋格仔底紙 still Chinese"
+    },
+    {
+      "id": "R9",
+      "sev": "P1",
+      "pages": [
+        "zh-hk/product/transparent-stickers/",
+        "zh-hk/product/removable-stickers/"
+      ],
+      "evidence": "related-product card: 防水貼紙 / 戶外貼紙 訂製 10個起印 · 5-7天交期 ..."
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "O1",
+      "sev": "P1",
+      "page": "zh-hk/services/rush-printing-delivery/",
+      "evidence": "FAQPage answer for 即日印刷最快幾耐到？ missing visible tail '…等，附加費另計。' -> schema-visible mismatch 1 (1 of 6)"
+    },
+    {
+      "id": "O2",
+      "sev": "P1",
+      "pages": [
+        "en/services/rush-printing-delivery/",
+        "ja/services/rush-printing-delivery/"
+      ],
+      "evidence": "en/ja visible page still renders zh-hk Rush components (995 CJK chars on en, etc.); visible FAQ is zh-hk while FAQPage schema is EN/JA -> 6/6 mismatch on each"
+    },
+    {
+      "id": "O3",
+      "sev": "P1",
+      "page": "zh-hk/category/calendars/",
+      "evidence": "FAQPage answer has raw markdown link [...] (/zh-hk/blog/2027-monthly-calendar-printing-timetable/) and schema answer is shorter than visible (missing '本地 + DHL 全球. 詳見...') -> 1/27 mismatch + 1 markdown"
+    },
+    {
+      "id": "O4",
+      "sev": "P1",
+      "page": "zh-hk/blog/poster-printing-guide/",
+      "evidence": "H1 count 2: page H1 + content embedded <h1>香港海報印刷完全指南:... (12 鐵律深度版)</h1> (src/data/blog-data/zh-hk.json:132)"
+    },
+    {
+      "id": "O5",
+      "sev": "P1",
+      "page": "zh-hk/payment-methods/",
+      "evidence": "canonical = https://zprintpro.com/payment-methods/ (not self; target returns 403 Cloudflare challenge to our request); 3 payment-methods pages lack x-default hreflang; src/app/[locale]/payment-methods/page.tsx:24 hardcoded canonical"
+    },
+    {
+      "id": "O6",
+      "sev": "P2",
+      "pages": [
+        "en/product/mailer-boxes/",
+        "en/product/rigid-boxes/",
+        "en/product/embossed-red-packets/"
+      ],
+      "evidence": "P2-3 follow-up only replaced $100->$99; old long/pipe-style meta remains (mailer 148, rigid 142, embossed 286 chars); e.g. rigid: ...DHL Express | Free Design | 100 MOQ"
+    }
+  ],
+  "payment_wording_review": {
+    "status": "UNCHANGED from 12-22; WAITING_K3",
+    "zh_home_evidence": [
+      "確認並安全付款 Stripe / PayPal / 匯款 / 微信，零隱藏費用",
+      "安全支付 多種支付方式 支持信用卡、PayPal、銀行轉帳等多種支付方式"
+    ],
+    "en_home_evidence": [
+      "Approve & Pay Securely Stripe / PayPal / wire / WeChat. No hidden fees.",
+      "Secure Payment ... Support credit card, PayPal, bank transfer and more"
+    ],
+    "ja_home_evidence": [
+      "確認して安全決済 カード / PayPal / 振込。追加料金なし。",
+      "安全な支払い ... クレジットカード、PayPal、銀行振込などに対応"
+    ],
+    "zh_payment_methods_evidence": [
+      "從下單到收貨 3 步搞定",
+      "於結帳頁選擇適合你的通道，掃碼/匯款/PayPal 任一完成付款。",
+      "AI 即時生成含稅報價單",
+      "5 大通道 · 全球適用"
+    ],
+    "en_payment_methods_evidence": [
+      "AI generates tax-inclusive quote instantly",
+      "Choose Payment Channel ..."
+    ],
+    "ja_payment_methods_evidence": [
+      "注文から納品まで 3 ステップ",
+      "30 秒 AI 見積もり ... 税込見積もり作成"
+    ],
+    "recommendation": "保留 footer/人工確認句 + 渠道清單 + PDP 現有「線上結算尚未開通」提示；改詞三語首頁 step4/WhyChooseUs + payment-methods 流程句/含稅/結帳頁字眼；建議弱化『立即購買』作成交宣傳。不得刪 checkout/cart/Airwallex。"
+  },
+  "quote_form_probe": {
+    "contact_url": "https://zprintpro.com/zh-hk/contact/",
+    "http_status": 200,
+    "live_ssr": "shows Loading form (client-rendered); fields verified from source, not JS-rendered DOM (no playwright/puppeteer installed)",
+    "source": "src/components/quote/QuoteForm.tsx (sha matches GitHub main 690946f0: 6860c36eeea4eeb2 / 38173 bytes); src/app/[locale]/contact/ContactFormWrapper.tsx (mount gate)",
+    "fields": [
+      "name(optional)",
+      "phone(required)",
+      "email(required)",
+      "category",
+      "quantity",
+      "size",
+      "deliveryCity",
+      "expectedDate",
+      "fileStatus",
+      "message(required)"
+    ],
+    "attachment": "upload disabled; WhatsApp/email guide only",
+    "notification_probe": {
+      "method": "POST",
+      "url": "https://zprintpro.com/api/quote-notify/",
+      "origin": "https://zprintpro.com",
+      "ref": "K3-REVIEW-TEST-20261223-NONLEAD",
+      "label": "K3 internal verification (not a customer inquiry)",
+      "http_status": 200,
+      "response": "{\"ok\":true}",
+      "bad_origin_status": 403,
+      "interpretation": "Resend accepted labelled test (not skipped); inbox delivery not independently confirmed; no DB quote-row insert; not a real lead"
+    }
+  },
+  "learning_ledger_writeback": {
+    "new_experiments": 0,
+    "reason": "12-22 P1/P2 batch are multi-variable truth/structure fixes; no clean single-variable baseline/change; not promoted to experiments or learning candidates",
+    "exp_1208": {
+      "verdict": "HOLD unchanged",
+      "next": "D28 2027-01-05"
+    },
+    "exp_1216_d7_note": "Owner ZP-daily-content; nominal D7 2026-12-23. Independent same-query same-page read of 4 target queries to /zh-hk/product/food-boxes/: clicks 0->0, imps 503->485, weighted position 13.9482->14.4451. Current data_end 2026-12-21, only ~5 days post 12-16 change; rolling 28d window overlap -> NOT decision-grade. No verdict change written to daily-owned entry.",
+    "update_log_note_appended": true,
+    "learning_candidates": "still 0 bytes"
+  },
+  "limitations": [
+    "No browser-rendered DOM for QuoteForm (client mount gate); field evidence = live SSR + source hash matching GitHub main.",
+    "Did not click payment / submit a real quote / test Supabase DB insert; notification API only accepts labelled test.",
+    "52? not full-site crawl; 55 core pages + 27 follow-up SKUs (overlap) + 117 hreflang targets.",
+    "Cannot independently confirm Resend inbox receipt.",
+    "Local F: worktree behind remote main 9 commits; live probe is authoritative for online; local source verification for QuoteForm matched remote raw.",
+    "Windows Task Scheduler not read in this session; DSH schedule store read directly; Windows tasks disabled by design since 2026-12-09."
+  ],
+  "bus_finalized": {
+    "exit": 0,
+    "run_id": "ZP-k3-review-20261223T121957-18856",
+    "fired_at": "2026-12-23 12:05:38",
+    "ended_at": "2026-12-23 12:19:57",
+    "verdict": "PARTIAL",
+    "state": "completed",
+    "key_consumed": true,
+    "release_exit": 0,
+    "lane_runs_after": 201
+  },
+  "reconcile": {
+    "exit": 0,
+    "file": ".hermes/logs/dsh-reconcile-2026-12-23.json",
+    "k3": {
+      "reconciled_state": "PARTIAL",
+      "bus_rows_today": 1,
+      "report_error": null
+    }
+  }
+}

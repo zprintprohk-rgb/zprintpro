@@ -1,0 +1,55 @@
+{
+  "status": "VERIFIED_PASS",
+  "lane": "ZP-k3-review",
+  "day": "2026-12-25",
+  "expected_start_local": "2026-12-25 12:05",
+  "grace_end_local": "2026-12-25 12:50",
+  "evaluated_at": "2026-12-25T04:15:02.105Z",
+  "all_five_evidence_pass": true,
+  "evidence": {
+    "model_header": {
+      "ok": true,
+      "expected": {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "observed": {
+        "time": 1798171500358,
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "headers_after_delivery": 1,
+      "session_log_error": null
+    },
+    "bus_run": {
+      "ok": true,
+      "run_id": "ZP-k3-review-20261225T121422-33060",
+      "verdict": "PARTIAL",
+      "ended_at": "2026-12-25 12:14:22",
+      "blocked_reason": null
+    },
+    "daily_report": {
+      "ok": true,
+      "file": ".hermes/logs/2026-12-25-ZP-k3-review.md",
+      "fields_complete": true,
+      "verdict": "PARTIAL",
+      "auto_filled": false,
+      "mtime": 1798172097362.1455
+    },
+    "schedule_delivery": {
+      "ok": true,
+      "scheduled_at": "2026-12-25T04:05:00.000Z",
+      "delivered_at": "2026-12-25T04:05:00.260Z",
+      "target_session": "session-d332f090-411b-43cd-b39c-0fc28f376b00",
+      "last_delivery_now": "2026-12-25T04:05:00.260Z"
+    },
+    "lock_release": {
+      "ok": true,
+      "lock_note": "no_lock_present",
+      "lock": null
+    },
+    "turn_ends": []
+  }
+}

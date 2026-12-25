@@ -1,22 +1,23 @@
 # 定时任务状态 (lane-status)
 
-> 生成: 2026-12-18 12:06 · 触发层: Windows Task Scheduler `\ZP-*` → `.hermes/cron-run/*.cmd` → `dsh --profile headless`
-> 结构记录来源: `.hermes/logs/lane-runs.jsonl` (188 条真实记录, 逐步接入中) · 兜底证据: wrapper 原始日志 `.hermes/logs/cron-ZP-*.log`
+> 生成: 2026-12-25 12:37 · 触发层: DSH schedule（唯一真触发层, active_lanes=5）
+> Windows `\ZP-*`: **DISABLED_BY_DESIGN**（2026-12-09T20:20:47+08:00 起, 防双跑; 不得并行启用; 下表「Windows 快照」列仅为历史参考, 非现行触发）
+> 结构记录来源: `.hermes/logs/lane-runs.jsonl` (207 条真实记录, 逐步接入中) · 兜底证据: wrapper 原始日志 `.hermes/logs/cron-ZP-*.log`
 > SSoT: `docs/2026-09-19-scheduler-source-of-truth-and-results-bus.md`
-> **verdict: ATTENTION** — ZP-daily-content 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口) ; ZP-blog-deepfix 2026-12-12 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 1 天窗口内缺口) ; ZP-k3-review 2026-12-18 -> PARTIAL ; ZP-k3-review 2026-12-14 -> CONTENT_DELIVERED_BUT_BUS_PARTIAL (交付真实但缺 run-context/锁/lane-runs; 3 天窗口内缺口)
+> **verdict: ATTENTION** — ZP-blog-deepfix 2026-12-19 -> PARTIAL ; ZP-k3-review 2026-12-25 -> PARTIAL
 
-| lane | 触发 | 近 7 天逐日 verdict | state | 最近报告 | 调度器 LastRun / Result / Next | 证据日志 |
+| lane | 触发 | 近 7 天逐日 verdict | state | 最近报告 | Windows 快照 LastRun / Result / Next（已停用, 仅参考） | 证据日志 |
 |------|------|----------------------|-------|----------|-------------------------------|----------|
-| ZP-daily-content | DAILY 18:17 | 12-12:CONTENT_DELIVERED_BUT_BUS_PARTIAL 12-13:BLOCKED 12-14:PARTIAL 12-15:PARTIAL 12-16:PARTIAL 12-17:PARTIAL 12-18:PENDING | pending | `2026-12-17-ZP-daily-content.md` (2026-12-17) | n/a | `.hermes/logs/cron-ZP-daily-content.log` |
-| ZP-weekly-meta | WEEKLY FRI 19:23 | 12-18:PENDING | pending | `2026-12-11-ZP-weekly-meta.md` (2026-12-11) | n/a | `.hermes/logs/cron-ZP-weekly-meta.log` |
-| ZP-blog-deepfix | WEEKLY SAT 20:17 | 12-12:CONTENT_DELIVERED_BUT_BUS_PARTIAL | completed | `2026-12-12-ZP-blog-deepfix.md` (2026-12-12) | n/a | `.hermes/logs/cron-ZP-blog-deepfix.log` |
-| ZP-k3-review | DAILY 12:05 | 12-12:CONTENT_DELIVERED_BUT_BUS_PARTIAL 12-13:CONTENT_DELIVERED_BUT_BUS_PARTIAL 12-14:CONTENT_DELIVERED_BUT_BUS_PARTIAL 12-15:PARTIAL 12-16:PARTIAL 12-17:PARTIAL 12-18:PARTIAL | completed | `2026-12-18-ZP-k3-review.md` (2026-12-18) | n/a | `.hermes/logs/cron-ZP-k3-review.log` |
+| ZP-daily-content | DAILY 18:17 | 12-19:NO_OP 12-20:BLOCKED 12-21:FAILED 12-22:FAILED 12-23:FAILED 12-24:NO_OP 12-25:PENDING | pending | `2026-12-24-ZP-daily-content.md` (2026-12-24) | 2026-12-09 18:17:02 / 0 / 2026-12-25 18:17:00 | `.hermes/logs/cron-ZP-daily-content.log` |
+| ZP-weekly-meta | WEEKLY FRI 19:23 | 12-25:PENDING | pending | `2026-12-18-ZP-weekly-meta.md` (2026-12-18) | 2026-12-04 19:53:03 / 2147946720 / 2026-12-25 19:23:00 | `.hermes/logs/cron-ZP-weekly-meta.log` |
+| ZP-blog-deepfix | WEEKLY SAT 20:17 | 12-19:PARTIAL | completed | `2026-12-19-ZP-blog-deepfix.md` (2026-12-19) | 2026-12-06 09:20:56 / 2147946720 / 2026-12-26 20:17:00 | `.hermes/logs/cron-ZP-blog-deepfix.log` |
+| ZP-k3-review | DAILY 12:05 | 12-19:PARTIAL 12-20:PARTIAL 12-21:FAILED 12-22:PARTIAL 12-23:PARTIAL 12-24:PARTIAL 12-25:PARTIAL | completed | `2026-12-25-ZP-k3-review.md` (2026-12-25) | 2026-12-09 12:05:01 / 0 / 2026-12-26 12:05:00 | `.hermes/logs/cron-ZP-k3-review.log` |
 
 ## 恢复分类 (recovery_plan — 下一步该干什么)
 
 | lane | state | 动作 | 原因 | 证据/命令 | 建议重试 |
 |------|-------|------|------|-----------|----------|
-| ZP-blog-deepfix | completed | `modify_payload` | DSH 已交付 (或当日报告存在) 但缺 run-context/锁/lane-runs 行; 下一轮先接回 dsh-lane-bus.py start/finish, 再谈内容扩产 | `python scripts/dsh-lane-bus.py status --lane=ZP-blog-deepfix` | 需人处理 |
+| ZP-blog-deepfix | completed | `modify_payload` | PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED | `.hermes/logs/run-context-ZP-blog-deepfix.json` | 需人处理 |
 | ZP-k3-review | completed | `modify_payload` | PARTIAL 已有真实交付, 不是空转; 下轮只处理报告 NEXT 与缺失外部输入, 禁止重做 DELIVERED | `.hermes/logs/run-context-ZP-k3-review.json` | 需人处理 |
 
 > 动作含义: `retry`=瞬时/外部原因下轮重跑 ; `modify_payload`=先改入参/prompt 再跑 ; `request_human`=需 K3 动作(附一条可粘贴命令) ; `abort`=设计缺陷/红线, 停手撞墙。
@@ -30,38 +31,37 @@
 
 ## 逐 lane 明细 (最近一次应触发日)
 
-### ZP-daily-content — 2026-12-18 `PENDING`
+### ZP-daily-content — 2026-12-25 `PENDING`
 
 - 期望触发: 18:17
-- run 记录: {"run_id":"ZP-daily-content-20261217T184956-27288","lane":"ZP-daily-content","trigger":"dsh","fired_at":"2026-12-17 18:17:06","ended_at":"2026-12-17 18:49:56","idempotency_key":"5cb1183342b108f3","key_consumed":true,"dsh_exit":null,"wrapper_exit":null,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-17-ZP-daily-content.md","report_auto_generated":false,"files":[],"pushed":false,"head":"","source":"dsh-lane-bus.py","note":"","delivered_summary":"","host_finalize":"DEFERRED_TO_SESSION_SAFE_PUSH"}
+- run 记录: {"run_id":"ZP-daily-content-20261224T181922-11404","lane":"ZP-daily-content","trigger":"dsh","fired_at":"2026-12-24 18:17:11","ended_at":"2026-12-24 18:19:22","idempotency_key":"4be595b3148a8582","key_consumed":true,"dsh_exit":null,"wrapper_exit":null,"verdict":"NO_OP","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-24-ZP-daily-content.md","report_auto_generated":false,"files":[],"pushed":false,"head":"","source":"dsh-lane-bus.py","note":"","delivered_summary":"","host_finalize":"DEFERRED_TO_SESSION_SAFE_PUSH"}
 - wrapper 最近一次: start=2026-12-09 18:17:02 end=0 dsh_exit=0 guardBlocked=false runsTotal=57
 - 当天报告: **缺失**（空转/零产出的判据）
-- 调度器: LastRun=n/a Result=n/a State=n/a
+- 调度器: LastRun=2026-12-09 18:17:02 Result=0 State=Disabled
 
-### ZP-weekly-meta — 2026-12-18 `PENDING`
+### ZP-weekly-meta — 2026-12-25 `PENDING`
 
 - 期望触发: 19:23
-- run 记录: {"run_id":"ZP-weekly-meta-20261127T193209-1272","lane":"ZP-weekly-meta","trigger":"schtasks","fired_at":"2026-11-27 19:32:09","ended_at":"2026-11-27 19:32:09","idempotency_key":"5d9d752c5405e3f0","key_consumed":true,"dsh_exit":0,"wrapper_exit":0,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-11-27-ZP-weekly-meta.md","report_auto_generated":false,"files":[],"pushed":true,"head":"a9f7c72d","source":"lane-git-commit.py"}
+- run 记录: {"run_id":"ZP-weekly-meta-20261218T194015-18232","lane":"ZP-weekly-meta","trigger":"dsh","fired_at":"2026-12-18 19:29:51","ended_at":"2026-12-18 19:40:15","idempotency_key":"c74f2c7374354e70","key_consumed":true,"dsh_exit":null,"wrapper_exit":null,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-18-ZP-weekly-meta.md","report_auto_generated":false,"files":[],"pushed":false,"head":"","source":"dsh-lane-bus.py","note":"","delivered_summary":"","host_finalize":"DEFERRED_TO_SESSION_SAFE_PUSH"}
 - wrapper 最近一次: start=2026-11-27 19:23:00 end=0 dsh_exit=0 guardBlocked=false runsTotal=6
 - 当天报告: **缺失**（空转/零产出的判据）
-- 调度器: LastRun=n/a Result=n/a State=n/a
+- 调度器: LastRun=2026-12-04 19:53:03 Result=2147946720 State=Disabled
 
-### ZP-blog-deepfix — 2026-12-12 `CONTENT_DELIVERED_BUT_BUS_PARTIAL`
+### ZP-blog-deepfix — 2026-12-19 `PARTIAL`
 
 - 期望触发: 20:17
-- run 记录: {"run_id":"ZP-blog-deepfix-20261128T202258-24640","lane":"ZP-blog-deepfix","trigger":"schtasks","fired_at":"2026-11-28 20:22:58","ended_at":"2026-11-28 20:22:58","idempotency_key":"0dc9395a11ff8ab7","key_consumed":true,"dsh_exit":0,"wrapper_exit":0,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-11-28-ZP-blog-deepfix.md","report_auto_generated":false,"files":["src/data/blog-data/en.json","src/data/blog-data/ja.json","src/data/blog-data/zh-hk.json"],"pushed":true,"head":"ef51b830","source":"lane-git-commit.py"}
+- run 记录: {"run_id":"ZP-blog-deepfix-20261219T204812-10580","lane":"ZP-blog-deepfix","trigger":"dsh","fired_at":"2026-12-19 20:17:16","ended_at":"2026-12-19 20:48:12","idempotency_key":"fbb71c3499f3cb46","key_consumed":true,"dsh_exit":null,"wrapper_exit":null,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-19-ZP-blog-deepfix.md","report_auto_generated":false,"files":[],"pushed":false,"head":"","source":"dsh-lane-bus.py","note":"","delivered_summary":"","host_finalize":"DEFERRED_TO_SESSION_SAFE_PUSH"}
 - wrapper 最近一次: start=2026-11-28 20:17:00 end=0 dsh_exit=0 guardBlocked=false runsTotal=6
-- 当天报告: `2026-12-12-ZP-blog-deepfix.md`
-- 调度器: LastRun=n/a Result=n/a State=n/a
-- notes: report 2026-12-12-ZP-blog-deepfix.md exists but no run-context/lock/lane-runs row for this trigger (DSH leg unbounded)
+- 当天报告: `2026-12-19-ZP-blog-deepfix.md`
+- 调度器: LastRun=2026-12-06 09:20:56 Result=2147946720 State=Disabled
 
-### ZP-k3-review — 2026-12-18 `PARTIAL`
+### ZP-k3-review — 2026-12-25 `PARTIAL`
 
 - 期望触发: 12:05
-- run 记录: {"run_id":"ZP-k3-review-20261218T120648-28256","lane":"ZP-k3-review","trigger":"dsh","fired_at":"2026-12-18 12:06:01","ended_at":"2026-12-18 12:06:48","idempotency_key":"95cbd212f9792e34","key_consumed":true,"dsh_exit":null,"wrapper_exit":null,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-18-ZP-k3-review.md","report_auto_generated":false,"files":[],"pushed":false,"head":"","source":"dsh-lane-bus.py","note":"","delivered_summary":"","host_finalize":"DEFERRED_TO_SESSION_SAFE_PUSH"}
+- run 记录: {"run_id":"ZP-k3-review-20261225T121422-33060","lane":"ZP-k3-review","trigger":"dsh","fired_at":"2026-12-25 12:05:05","ended_at":"2026-12-25 12:14:22","idempotency_key":"3caad366bcb467d4","key_consumed":true,"dsh_exit":null,"wrapper_exit":null,"verdict":"PARTIAL","state":"completed","blocked_reason":"","guard":{"ok":true},"report":".hermes/logs/2026-12-25-ZP-k3-review.md","report_auto_generated":false,"files":[],"pushed":false,"head":"","source":"dsh-lane-bus.py","note":"","delivered_summary":"","host_finalize":"DEFERRED_TO_SESSION_SAFE_PUSH"}
 - wrapper 最近一次: start=2026-12-09 12:05:02 end=0 dsh_exit=0 guardBlocked=false runsTotal=28
-- 当天报告: `2026-12-18-ZP-k3-review.md`
-- 调度器: LastRun=n/a Result=n/a State=n/a
+- 当天报告: `2026-12-25-ZP-k3-review.md`
+- 调度器: LastRun=2026-12-09 12:05:01 Result=0 State=Disabled
 
 ## 待 K3 管理员清理的遗留任务
 

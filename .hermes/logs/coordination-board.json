@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T12:06:01+0800",
-  "run_date": "2026-12-18",
+  "generated_at": "2026-12-25T12:05:05+0800",
+  "run_date": "2026-12-25",
   "board_path": ".hermes/logs/coordination-board.json",
   "policy": {
     "executable_status": "READY",
@@ -40,8 +40,8 @@
     },
     "weekly_review": {
       "available": true,
-      "path": ".hermes/logs/periodic-review-weekly-2026-12-11.json",
-      "review_date": "2026-12-11"
+      "path": ".hermes/logs/periodic-review-weekly-2026-12-18.json",
+      "review_date": "2026-12-18"
     },
     "monthly_review": {
       "available": true,
@@ -354,6 +354,88 @@
       "decision_record": null
     },
     {
+      "task_id": "TASK-20261223-VERIFY-T1T2-AND-1215-1222-D7",
+      "source": "strategy_task_queue",
+      "cluster": "seo_truth_and_flywheel",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-k3-review",
+      "status": "SCHEDULED",
+      "priority": 100.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+      ],
+      "approval_gate": "门控到期日 2026-12-23（未到不得提前执行）; 只读验收权限已有；只有线上探针 PASS 才能把 T1/T2 卡标记关闭",
+      "write_scope": [
+        "仅 .hermes/logs/<date>-ZP-k3-review.md、independent-verify JSON、flywheel-learning-ledger 规定范围（按契约）"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-29",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-29",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "[2026-12-24 host 校准] ① 本卡 T1/T2 线上独立验收已由 k3-review 12-24 完成（R1–R7/R9 与 O1/O3/O4/O5 PASS；O2 虽 mm=0 但 en/ja 可见 FAQ 与 schema 均为粤语中文，已另立 SCHEDULED 卡 TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N 于 12-30 门后处理）。② 原 next_check=2026-12-23 已过期，但卡内还包含 12-29/12-30 的批次 D7 复测，故保留 SCHEDULED 并把日历检查点改至 2026-12-29（只读）。③ 日历 D7 ≠ GSC 已满 7 个完整后测 PT 日：实测 12-22 批次中 7 个 src 提交（1f754584/031e73dc 等）延迟至 12-23 12:26(+08) 才首次 push，且 00e4e6ec（12-23 20:09(+08) 上线）又二次触碰 rush/books/stickers/food-boxes。按 PT 切日+滞后 2 天推算，多数实验完整 7d 方向窗最早在 2027-01-01 前后才满窗（catalog PDP 约 12-30、custom-calendars PDP 约 12-31）。④ 12-29/12-30 当天必须运行 python scripts/cohort-exact-window-retest.py --run --all --days 7：exit 4（MEASURE_INCOMPLETE_WINDOW）只能写 DATA_NOT_YET_COMPLETE 只读说明，严禁用 --data-end 把 actual_data_end 改成日历日期，严禁拿 28d 滚动窗差值冒充 D7 结论；exit 0 且 decision=DIRECTION_* 才可写方向（仍须 K3 签核才能 SCALE）。计划表：docs/assets/2026-12-24/exact-d7-retest-plan.json。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk/en/ja rush-printing-delivery 頁內詢價表單提交契約（影響三語同一組件）",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "manual-session（拍板後 host 單批執行，禁止排程車道自行改 src）",
+      "status": "DONE_DEPLOYED",
+      "priority": 99.0,
+      "upstream_inputs": [
+        "GSC page 28d (docs/assets/2026-12-24/gsc-page-28d.csv): /zh-hk/services/rush-printing-delivery/ 33 點擊 / 427 曝光 / 平均排名 6.95，為全站非首頁點擊第一高頁。",
+        "靜態契約核驗 scripts/inquiry-entry-audit.py（--selftest 15/15 PASS，結果寫入 docs/assets/2026-12-24/inquiry-entry-audit-summary.json -> static_form_and_rush_contracts.rush_cta_form_vs_api_quote）：前端 POST body 鍵為 [name,email,phone,product,qty,time,note]，與 src/app/api/quote/route.ts QuoteRequestSchema 10 個必填鍵 [customerEmail,customerName,deadline,material,productName,productSlug,quantity,size,totalPrice,unitPrice] 交集為 0，zod safeParse 必敗返回 HTTP 400。",
+        "src/components/services/RushCtaForm.tsx onSubmit：HTTP !ok 走 catch 只 alert「提交失敗，請直接 WhatsApp 我哋」，已填 7 項資料全部丟失、Supabase 零落庫；表單另有 name=\"company\" 輸入框但未放入 POST body（company_input_dropped_from_payload=true）。",
+        "src/app/api/quote/route.ts 僅寫 Supabase quotes / quote_requests，不含 Resend 發信（backend_route_triggers_email_notification=false）；即使只補齊 zod 欄位也不會發郵件給客服郵箱。",
+        "已驗證參照實作：src/components/quote/QuoteForm.tsx L343-L440（動態 await import('@/lib/supabase') 寫 quotes → fetch('/api/quote-notify/') → 成功頁提供 generateQuoteSheetLink；catch 自動 window.open(generateQuoteSheetLink(...)) 保底）；generateQuoteRef / generateQuoteSheetLink 現成於 src/lib/whatsapp.ts L143-L251。",
+        "未向生產 /api/quote 或 /api/quote-notify 發送任何測試 POST（避免假詢盤污染數據庫與郵箱）；結論來自代碼契約與 zod 必填規則推導。",
+        "2026-12-25 09:46 K3 原话确认：真实邮件落箱测试已收到几封测试邮件，链路是通的，不用再做——正式关闭 RESEND_API_KEY / 邮件落箱开放待办（host 脚本自始至终未向生产发假 POST）。"
+      ],
+      "approval_gate": "屬 100% 功能斷鏈修復而非排名文案實驗：執行前須 K3 一句話拍板「功能斷鏈豁免 D7 立即修」（host 在非車道時段單批執行）；若 K3 不給豁免，則嚴格等雙 D7 門（rush 12-23 T2 滿 D7 且後測窗口無污染）後於 2027-01-01 再審，車道不得自行升 READY。approval_gate_satisfied 必須在 K3 拍板原文記錄後才可置 true。",
+      "write_scope": [
+        "僅允許修改單一文件 src/components/services/RushCtaForm.tsx：onSubmit 改為先動態 import('@/lib/supabase') 寫入 quotes 表（product_id 固定 'rush-printing'、product_name 用已選 product 值、quantity 由 qty 提取正整數兜底 1、customer_name/customer_email/customer_phone、design_notes 帶 ref + 全部表單欄位含 company/time/note/原頁 URL），再 fetch('/api/quote-notify/')（帶 ref/name/phone/email/product/quantity/expected=time/message=note+company+交期要求/locale/referrer）；",
+        "失敗降級：任何落庫或通知異常時，用 generateQuoteSheetLink(locale, {...}) 打開已預填客戶全部輸入的 WhatsApp 報價單（而非只彈 alert）；保留現有可見 label、option、按鈕文字、H2 標題、提交中/成功提示文字不變（如現有 catch alert 保留需加開 WA，或照 QuoteForm 走 fallback 狀態，但 SSR 靜態文案與 H1/title/meta 必須 0 字元差異）；",
+        "不修改 src/app/api/quote/route.ts、不修改任何 CSS/樣式、不修改 rush-data.ts（本卡與 FAQ/正文 i18n 完全解耦）。"
+      ],
+      "production_deploy": null,
+      "online_verify": "本地：npx tsc --noEmit 通過；node scripts/check-encoding.js --fix 通過；scripts/inquiry-entry-audit.py --selftest 15/15 且 audit_static_source_contracts 中 company_input_dropped 已按新邏輯處理（如走 Supabase 通道則 RushCtaForm 不再調用錯誤 schema 的 /api/quote）。線上部署後只做只讀驗證：三語 rush 頁 HTTP 200、title/meta/H1 與改前快照逐字 0 diff、表單可見 label/option 文字 0 diff。端到端 POST 真發測試必須經 K3 指定單次測試窗口與標記 ref 並由 K3 確認收到通知郵件，禁止車道自行向生產提交假詢盤。",
+      "retest": {
+        "purpose": "功能轉化修復不納入單變量排名實驗；仍記錄上線時間點作為 rush 頁 GSC/GA4 觀測註記（記為 confounder 註記，不把 CTA 點擊當詢盤）。"
+      },
+      "retry_at": "2026-12-25",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "NOT_EVALUATED",
+      "result": "已上线并通过静态契约与线上零可见差异验收（2026-12-24），commit 8fef4bb23579f214e21f87805b022945a38a0ad5 与上述同一次 push 上线（2026-12-24 21:10:37 +0800）。修改仅限 RushCtaForm.tsx 单文件提交逻辑：Supabase quotes 插入列与主 QuoteForm 参考列完全一致（10 列集合相等、unknown 列=0）→ 触发 /api/quote-notify/ Resend 邮件通知 → 度量 trackQuoteRequest → 若 Supabase 落库失败则不 reset 表单并自动打开 generateQuoteSheetLink 预填全部已填字段（含 company/time/note/页面 URL）的 WA 报价单（弹窗被拦时同页跳转保底）。静态契约自检 scripts/inquiry-entry-audit.py 升级到 16/16 PASS，部署源码检查状态 PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS。线上 3 个 rush URL 实测：title/meta/canonical/H1/<main> 可见正文与改前逐字 0 差异，<form id=\"quote-form\"> SSR HTML 与改前逐字节一致（证据 docs/assets/2026-12-24/approved-fixes-live-verification.json）。边界诚实声明：为遵守「不向生产发假询盘」纪律，未由脚本发起真实 POST 端到端落库/邮件测试；建议 K3 确认 CF Pages 后台 RESEND_API_KEY 与 RESEND_NOTIFY_TO 已配置，并用下一笔真实客户询盘自然验证（或 K3 指定单次测试窗口再测）。 2026-12-25 09:46 K3 一手确认：生产邮箱已收到数封测试邮件，邮件通知/落箱链路确认畅通（说明生产邮件发送 key 配置生效，不再有邮件 skipped 未配置疑虑）。本卡功能与邮件链路闭环验收全部完成，无需再向生产发测试 POST 或重复测试邮件。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
       "task_id": "VERIFY-FIX-20261113-SMALLBATCH-TRUTH-RESIDUAL",
       "source": "deployment_verification_gap",
       "cluster": "stickers-en",
@@ -480,7 +562,98 @@
       "decision_record": null
     },
     {
-      "task_id": "GSC-FIX-2026-12-18-87656b1b2c",
+      "task_id": "TASK-20270101-ZH-BLOG-META-LEGACY-SHADOW-TRUTH",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk 25 篇 Blog meta description 被 page.tsx 內聯舊字典英文條目劫持（另帶 2 篇現行 JSON 清洗殘跡）",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 97.0,
+      "upstream_inputs": [
+        "根因文件 src/app/[locale]/blog/[slug]/page.tsx：getPostData 的 title 優先序為 meta?.title?.[locale] || legacyPost?.title，但 description 優先序（約 L844）寫成 legacyPost?.description || jsonEntry?.description || meta?.excerpt?.[locale] || '' —— 只要內聯 posts[locale][slug].description 非空，就同時蓋過 blog-data JSON 的 description 與 blog-posts.ts 的 excerpt。",
+        "門童盲區：反審門童 #20 只掃 src/data/blog-data/*.json 的 description 欄位，對被 legacyPost.description 覆蓋的頁面，門童審查的字符串與線上實際發射的 meta description 不是同一條（門童 0 命中 ≠ 線上乾淨的又一實證）。此外 page.tsx L1 有 @ts-nocheck，posts 字面量內重複鍵不報 TS1117（zh-hk 原始字面量鍵條目 112 個、運行時去重後僅 40 個鍵）。",
+        "Node vm 運行時精確求值 posts 字面量 + 線上實抓雙重證實：zh-hk 40 個 legacy 鍵中有 25 個 slug 的 legacyPost.description 為英文為主（CJK<10 且拉丁字母>25）且與 JSON description 不同；抽 13 篇做線上 SSR GET（5 篇在前期 117 頁審計、8 篇額外補抓 sticker-guide/sticker-design/packaging-trends/cmyk-guide/paper-materials/eco-printing/brand-materials-checklist/flyer-printing-guide），13/13 線上 meta content 與 legacy 英文串逐字相等（legacy-blog-meta-override-audit.json -> live_sample_verification_8_additional_pages 與 seo-foundation-page-audit.json）。",
+        "流量影響（GSC page 28d，頁級全查詢口徑，非單詞）：25 個 URL 合計 3,283 曝光 / 34 點擊，混合 CTR 僅 1.04%。其中 poster-printing-guide 974 曝光 / 7 點擊 / 均位 13.63 / CTR 0.72%，certificate-printing-guide 420 曝光 / 10 點擊 / 均位 6.30 / 現行英文 meta 長達約 480 字元（遠超 SERP 展示長度且含英文長串），hong-kong-printing-guide 344 曝光 / 2 點擊 / CTR 0.58%；另有 4 篇 83–260 曝光頁 0 點擊（retail-shop-poster 260、sticker-guide 257、paper-bag 182、sticker-design 120 曝光均 0 點擊）。",
+        "不能直接盲目全局翻轉優先序的排雷證據：blog-data/zh-hk.json 的 description 中也有歷史數字清洗殘跡（如 \\d+-多 變成 100-多個 / 1,000-多個、超過多年），25 個目標中有 5 個 JSON description 非乾淨（wedding-red-packet-printing-guide, wedding-favor-bag-printing-guide, cross-border-ecommerce-shipping-box-guide, ecommerce-shipping-bag-printing-guide, media-merchandise-box-printing-guide）；另有 7 個同類殘跡 JSON description 目前僅因被 legacy 英文蓋住才未上線（如 company-intro 的 超過多年）。若無清潔謂詞直接翻轉優先序會把這些病句放到 SERP。",
+        "線上實抓當前正在暴露清洗殘跡的 2 個 zh-hk meta（非 legacy 覆蓋頁，由 JSON 直接輸出）：/zh-hk/blog/wedding-invitation-envelope-printing-guide/ 的 meta 含「100-多個小批量」；/zh-hk/blog/cosmetic-card-boxes-gang-run-japan/ 的 meta 含「型代不要 … 500-多個」（日文詞混入中文 meta）。來源均為 blog-data/zh-hk.json 的 description 欄位。",
+        "與既有卡去重：既有 TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR 改的是 TSV 驅動的證書 PDP meta，本卡改的是 Blog 頁，URL 與源文件完全不同；本卡與 TASK-20270101-BLOG-INTERNAL-LINK-LOCALE-PREFIX-DIRECT 的 slug 集合交集為 0（已斷言）。",
+        "產物文件：docs/assets/2026-12-24/legacy-blog-meta-override-audit.json、docs/assets/2026-12-24/seo-foundation-summary.json。數據校準日期：2026-12-24。"
+      ],
+      "approval_gate": "① 須在 2027-01-01 或之後由 host/K3 核準並將 status 升 READY 且 approval_gate_satisfied=true，車道不得自升；② 逐 URL 內容 D7 隔離硬門：poster-printing-guide（12-23 T2 commit 00e4e6ec 改過 content，CF 上線約 12-23 20:09 +08，清潔 PT 起點 12-24）與 certificate-printing-guide（commit 469432d1 與 82d59a3c 改過 content，12-23 晚）在 2027-01-01 正處於其 content D7 數據就緒點——若其 12-23 content 改動尚未完成同窗 D7 讀數（actual_data_end>=2026-12-30 PT 且有書面讀數），本批必須先把這 2 個 slug 排除在首發之外（其餘乾淨 slug 先行），或明確與其串行間隔滿 7 個完整 PT 日後再補發，嚴禁在 D7 就緒當天疊加 meta 變量冒充單變量；③ 執行前重查 lane.lock 無鎖且其餘目標 slug 自 12-23 以來無新 content 觸碰（有觸碰者同樣延後滿 7 個完整 PT 日）。",
+      "write_scope": [
+        "僅允許修改以下 2 個文件的指定位置（禁止改 title、content 正文、H1、slug、結構與 en/ja 分支）：",
+        "① src/data/blog-data/zh-hk.json —— 只允許修改下列 slug 的 description 欄位（不得改這些條目的 content 或其他條目）：a) 5 個非乾淨目標 slug（wedding-red-packet-printing-guide、ecommerce-shipping-bag-printing-guide、media-merchandise-box-printing-guide、wedding-favor-bag-printing-guide、cross-border-ecommerce-shipping-box-guide）把清洗殘跡（如 100-多個）修正為與該文正文及產品真值一致的數字區間（若數值未核實則改為不含具體起印量的描述句，禁憑空編 MOQ/價格），空字串的 2 個依據本文已核實正文補寫 70–155 字元繁中 meta；b) 2 個當前線上已暴露殘跡的 slug（wedding-invitation-envelope-printing-guide、cosmetic-card-boxes-gang-run-japan）修正 description 中的 100-多個／型代不要 等錯字並對齊真值 MOQ。",
+        "② src/app/[locale]/blog/[slug]/page.tsx —— 只在 getPostData 的 description 表達式引入一個純本地判斷（不改 title 表達式、不改 openGraph 結構）：僅當 locale === 'zh-hk' 且 jsonEntry?.description 通過清潔檢查（長度>=30、CJK 字數>=15、不含 /\\d+\\s*-\\s*多|超過多年/ 殘跡）且 legacyPost?.description 屬英文為主（CJK<10 且拉丁字母>25）時，採用 jsonEntry.description；其餘所有情況（含 en、ja 全部條目與 zh-hk 非英文 legacy 條目）保持原表達式 legacyPost?.description || jsonEntry?.description || meta?.excerpt?.[locale] || '' 逐字不變。"
+      ],
+      "production_deploy": null,
+      "online_verify": "部署後一鍵線上驗收：執行 node scripts/verify-blog-meta-shadow.mjs --online --expect-fixed，必須 exit 0 且 JSON 輸出 pass_count=27、fail_count=0（該腳本已隨本批入庫、不依賴臨時文件；2026-12-24 修復前基線實跑 --online 為 urls_checked=27 / pass_count=0 / fail_count=27，25 篇英文 meta + 2 篇殘跡 meta 已全量 27/27 線上實錘，不再只是抽樣）。同時核對：上述 27 頁 <title>、H1、content 正文與改前線上快照逐字 0 差異；en 與 ja Blog 各抽 10 頁線上 meta description 與改前 0 差異（驗證未誤傷 en/ja 優先序）。",
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-WA-GENERIC-PREFILL-LABEL-LEAK",
+      "source": "strategy_task_queue",
+      "cluster": "全站三語共享 Header/Footer/HotProducts/CategorySidebar WhatsApp 預填文案與內部詢盤歸因",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "manual-session（拍板後 host 單批執行）",
+      "status": "DONE_DEPLOYED",
+      "priority": 96.0,
+      "upstream_inputs": [
+        "42/42 實抓頁全頁範圍均至少含 2 條帶技術標籤預填的 WA 鏈接（wa_full_page_label_leak_page_count=42）；三語首頁 /zh-hk/ /en/ /ja/ 實測每頁 full WA label-leak 鏈接達 6 條（Header + Mobile Footer + Hot Products）。",
+        "線上解碼真實客戶將發出的訊息原句示例：「你好，我想諮詢Site Header WhatsApp CTA的報價。\\n來源：header-top」、「你好，我想諮詢Mobile Footer WhatsApp CTA的報價。\\n來源：footer-mobile」、「Hi, I'd like to inquire about Site Header WhatsApp CTA services.\\nSource: header-top」；分類頁另出現 Category Sidebar WhatsApp CTA。",
+        "精確源碼定位（2026-12-24 grep 核實）：src/components/layout/Header.tsx:302（productName 'Site Header WhatsApp CTA'）；src/components/layout/Footer.tsx:417（'Mobile Footer WhatsApp CTA'）；src/components/layout/Footer.tsx:223（'Site Footer WhatsApp CTA'，僅當 footer 連結組含 wa.me 時觸發，抽樣頁未觸發但一併清理防回歸）；src/components/home/HotProducts.tsx:203（'Hot Products WhatsApp CTA'，首頁 src/app/[locale]/page.tsx:82 掛載）；src/components/category/CategorySidebar.tsx:225（'Category Sidebar WhatsApp CTA'）；src/components/WhatsAppFloat.tsx:44,48（'WhatsApp Float Button'/'WhatsApp Float Main Button'，當前未在 [locale]/layout.tsx 掛載，一併清理防未來重新掛載污染）。",
+        "src/lib/whatsapp.ts L20-52 已核實省略 productName 時的乾淨兜底：zh-hk '你好，我想諮詢印刷的報價。'、en 'Hi, I'd like to inquire about printing services.'、ja 'お世話になっております。サイトより印刷のお見積もりをお願いいたします。'（實際模板含品牌前綴，屬正常）。同文件 L107 hasContext=!!(productName||size||material||quantity) 與 L71 #sku= 哈希參數也會因去掉偽 productName 而自動恢復真值（泛用按鈕不再記為 hasContext=true 的具體產品詢盤）。"
+      ],
+      "approval_gate": "涉及全站共享組件，雖不改可見文案與 title/meta/H1，但為避免與排程車道或其他凍結批撞車：須 K3 一句話批准「WA 預填標籤清理豁免立即修」（由 host 在車道空窗單批 commit，不單獨 push，併入下一批構建），否則排期至 2027-01-01 D7 後窗口。approval_gate_satisfied 須有 K3 拍板原文才置 true。",
+      "write_scope": [
+        "僅上述 5 個文件（Header.tsx、Footer.tsx、HotProducts.tsx、CategorySidebar.tsx、WhatsAppFloat.tsx）中對應行的 getWhatsAppLinkProps 調用：刪除 productName: '... CTA' / 'WhatsApp Float ...' 參數，保留 source 字串原值；",
+        "不修改 src/lib/whatsapp.ts 模板（既有兜底已乾淨）、不改其他傳入真實產品名/尺寸/數量的 PDP 或計算器 CTA、不改任何可見文字。"
+      ],
+      "production_deploy": null,
+      "online_verify": "部署後重跑 python scripts/inquiry-entry-audit.py --run --refresh：42/42 HTTP 200、wa_full_page_label_leak_page_count 由 42 降為 0、wa_component_label_leak_distinct_texts_global 為空、全頁 WA 號碼仍 100% 為 8619880851334、所有抽樣頁 title/meta/H1 與改前快照 0 差異；首頁實抓確認不再含 Hot Products WhatsApp CTA。",
+      "retest": {
+        "next_check": "2026-12-25",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-25",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "NOT_EVALUATED",
+      "result": "已上线并验收通过（2026-12-24）。commit 8fef4bb23579f214e21f87805b022945a38a0ad5 经 node scripts/safe-push.mjs origin_ssh 一次批量推送（push 时刻 2026-12-24 21:10:37 +0800，连同此前 8 个本地非 src commit 合为 1 次 push = 1 次 CF 构建），生产实抓确认生效（探测时间 2026-12-24 21:13:24 Asia/Shanghai，cf-cache-status=DYNAMIC）。42 页线上全量重抓（docs/assets/2026-12-24/post-fix-verification/inquiry-entry-audit-summary.json）：HTTP 200=42/42；全页 WA 技术标签泄漏页数由 42/42 降为 0/42（wa_full_page_label_leak_page_count=0），泄漏标签字符串集合为空；WA 手机号仍 100% 为 8619880851334；PDP 预填维度均值保持 4.444/4.722 不变。清理后默认预填实测如「你好，我想諮詢印刷的報價。\\n來源：header-top」，source 归因值（header-top / footer-mobile / hot-products / category-sidebar / footer）全部保留。9 个非 C109 验收页 title/meta/canonical/H1/<main> 可见正文与改前基线逐字 0 差异（证据 docs/assets/2026-12-24/approved-fixes-live-verification.json）。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "GSC-FIX-2026-12-25-87656b1b2c",
       "source": "latest_gsc_delta",
       "cluster": "food-packaging-zh-hk",
       "query": [
@@ -516,14 +689,14 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record SERP/snippet evidence and one bounded proposal, or HOLD with an explicit blocker; deployment is a separate task.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "NOT_CONSECUTIVE",
@@ -801,6 +974,105 @@
       "decision_record": null
     },
     {
+      "task_id": "TASK-20261228-C109-PREEVENT-EXPECTATION-GATE",
+      "source": "strategy_task_queue",
+      "cluster": "ja-education-c109",
+      "query": [
+        "コミケ 印刷"
+      ],
+      "baseline": {
+        "status": "AVAILABLE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {
+          "コミケ 印刷": {
+            "impressions": 110,
+            "clicks": 0,
+            "ctr_pct": 0.0,
+            "position": 30.49,
+            "export_date": "2026-11-19"
+          }
+        }
+      },
+      "owner_lane": "manual-session（K3 二選一拍板後執行）",
+      "status": "DONE_DEPLOYED",
+      "priority": 95.0,
+      "upstream_inputs": [
+        "官方會期來源：WebSearch 2026-12-24 返回主辦方官方頁 https://www.comiket.co.jp/info-a/C109/C109Info.html 與 https://www.comiket.co.jp/info-a/C109/C109Schedule.html —— C109 會期 2026-12-29（週二）至 12-31（週四），設営日 12-28；官方 C110 排期為 2027-08-14～15。",
+        "運行日 2026-12-24 距 12-29 僅 5 個日曆日（含週末與聖誕假期）。三語 C109 頁自身文案均寫明：標準生產 5-7 個工作天 + DHL 2-4 天、入稿後最短約 7 日、預留餘裕約 12-14 日（docs/assets/2026-12-24/inquiry-entry-audit-summary.json -> c109_truth_scan 已實抓記錄）。",
+        "流量權重：/en/comiket-c109/ 為 en 全站非首頁第一高點擊頁（GSC page 28d：10 點擊 / 305 曝光 / pos 6.54）；/ja/comiket-c109/ 4 點擊；三語頁均 HTTP 200 且正確寫出 2026 年 12 月 29-31 日會期。",
+        "實抓 WA 預填：三語 C109 頁預填分別為「你好，我想諮詢doujinshi-printing的報價。」「Hi, I'd like to inquire about doujinshi-printing services.」「...サイトよりdoujinshi-printingのお見積もり...」——把英文 URL slug 直接塞入日/繁中客戶句子且 7 維度覆蓋為 0。",
+        "已合併舊卡 FIX-20261126-C109-SEASONAL-DIRECT-ANSWER（原 next_check 2026-11-27 weekly 19:23，已過期近一個月；其 C109 直答/截單邊界意圖由本卡吸收並更新到 12-24 臨期語境，避免車道執行 11 月舊模板）。",
+        ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json"
+      ],
+      "approval_gate": "C109 頁為多變量活躍承接頁且本卡會新增可見區塊，必須由 K3 在「路徑 A（豁免 D7 立即加臨期真值條）」與「路徑 B（嚴守 D7 只出客服 SOP，頁面留待會後卡）」之間明確二選一拍板後執行；執行層與車道不得自選路徑 A 偷跑。",
+      "write_scope": [
+        "路徑 A（K3 批季節真值豁免立即修，推薦）：僅在 src/app/[locale]/comiket-c109/page.tsx（或該頁專屬首屏直答容器）新增一條臨期條件說明區塊，三語分寫（繁中/英文/日文各自純語種）：明示「距 12-29 開幕已不足 5 天，標準生產+國際運輸無法保證會前送達展館；任何急件須先經 WhatsApp 提供冊數/頁數/送達地址/必須到館時間做可行性確認，不接無確認的會前到館保證；如無法趕上開幕，可評估展後補印/後續活動交付」；同頁 C109 WA CTA 的 productName 改用當前 locale 人讀品名並在 extra 帶上會前到館必要性確認句；",
+        "路徑 A 硬紅線：不改既有 H1 主詞串（Comiket C109 同人誌印刷 / Doujinshi Printing / コミケ C109 同人誌印刷）與 <title>/meta/canonical/hreflang；記錄上線時間為 D7 confounder 並對 C109 頁重算測量窗口（不併入 12-20/12-22/12-23 批次窗口）。",
+        "路徑 B（K3 選嚴守 D7 不改頁）：write_scope 變更為 0 個 src 文件，僅產出客服 SOP 提醒文件（接到 C109 詢盤先人工核實能否 12-28 設営前/12-29 開館前送達，未確認前不報會前到館時效），頁面改動全部移交 TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF。"
+      ],
+      "production_deploy": null,
+      "online_verify": "若走路徑 A：三語頁 HTTP 200、title/H1/canonical 與改前 0 差異、新增臨期說明在 <main> 首屏可見且三語各自無跨語言污染、WA 預填不再含 doujinshi-printing slug、WA 號碼仍 8619880851334、條件化表述（視航班/確認）未被刪除。若走路徑 B：git diff --stat src/ 為空且 SOP 文件落盤。",
+      "retest": {
+        "next_check": "2026-12-28",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-28",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "NOT_EVALUATED",
+      "result": "按 K3 授权择优执行路径 A，已上线并验收通过（commit 8fef4bb23579f214e21f87805b022945a38a0ad5，push 2026-12-24 21:10:37 +0800，生产确认 2026-12-24 21:13:24 Asia/Shanghai）。三语 C109 页在 H1/sub 下方、原 qa 直答块上方新增首屏临期条件说明块（data-event-scope=c109-pre-event-notice），WA CTA 的 productName 由英文 slug 改为各语言人读 H1 品名并 extra 加入「是否必须会前送达/可否接受展后或部分交付」问句。线上验收：3 页 title/meta/canonical/H1 与改前完全一致；从改后 <main> 可见文本中移除新增说明句后与改前逐字相等（证明只有这一个可见新增项）；FAQ schema 与可见问答 mm=0；WA 预填不再含 doujinshi-printing slug（42 页复抓 wa_raw_slug_prefill_page_urls=[]）。证据 docs/assets/2026-12-24/approved-fixes-live-verification.json。【D7 窗口重算 confounder】本页可见正文在 2026-12-24 被本批触及：清洁后测首个完整 PT 日为 2026-12-25（PT 起算），7 个完整后测 PT 日为 2026-12-25..2026-12-31，按 lag2 推算最早数据就绪日约 2027-01-02（正式判定仍以届时 GSC API 实测 actual_data_end 为准）。C109 不在 10 个 cohort-exact-experiments 注册实验中，不影响其他实验窗口。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261230-CERT-GENERIC-FAQ-TRUTH",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk/en/ja certificates PDP shared FAQ truth",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 95.0,
+      "upstream_inputs": [
+        ".hermes/logs/2026-12-24-ZP-k3-review.md §2.4 N1/N2 and §4 T2",
+        ".hermes/logs/independent-verify-2026-12-24.json",
+        ".hermes/tmp/k3-review-2026-12-24/html/{zh-hk,en,ja}__product__certificates.html（线上 2 SKU FAQ + 8 通用 FAQ）",
+        "src/app/[locale]/product/[slug]/page.tsx L246–252",
+        "src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx L350 与 L921–938（conv 仅用于 conv?.orderFlow）",
+        "docs/assets/2026-12-24/cert-faq-d7-prep-audit.json"
+      ],
+      "approval_gate": "D7 硬門：2026-12-30 D7 數據已讀且 K3/主控核準；若 product-faqs 泛用塊為共享源，禁止全局改文字；title/meta/H1/價格/MOQ 數值不變；不碰 exercise-books/textbooks 原文",
+      "write_scope": [
+        "仅两文件两行级 certificates 专属条件：src/app/[locale]/product/[slug]/page.tsx 的 coreFaqs 选择（certificates 时不合并 coreFaqs）；src/app/[locale]/product/[slug]/v9/ProductPageV9.tsx 的 conv 赋值（certificates 时为 null）。不改 product-faqs.ts 或 category-conversion-blocks.ts 共享文本。"
+      ],
+      "production_deploy": null,
+      "online_verify": "三证书页 FAQ 主数组仅保留 2 条证书专属 Q/A、mm=0；50–100/NET30/全纸 FSC/急件不加价等泛用 FAQ 串及 school 6 步/exercise fields/習題欄均 0；反向核对至少 3 个其它 educational/general SKU 的通用 FAQ 与 conversion 块仍存在；100 pcs 当前线上本为 0 不要求误删其它语境；title/meta/H1/价格 0 diff",
+      "retest": {
+        "if_deployed_2026_12_30": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-27"
+        ]
+      },
+      "retry_at": "2026-12-30",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
       "task_id": "TRUTH-A2-SAMEDAY-20261120-01",
       "source": "strategy_task_queue",
       "cluster": "zh-hk + en + ja",
@@ -991,7 +1263,7 @@
       "retry_at": null,
       "exit_criteria": "【2026-11-27 K3 D3 拍板收窄】① SB 本地內容串（8 條字串 + zh-Hant bullet 語義類，僅 write_scope 7 文件範圍）在線復探 0 命中（含全角/半角破折號變體）；full refund 共享組件（FreeSampleBanner / category-seo-content.ts L4703 / RushDeliveryFAQ / TrustBadgeBlock / WhyChooseUs / ProductWhyChooseUs）【剔出本卡驗收】，歸 FIX-20261127-FULL-REFUND-SITEWIDE 卡（K3 三選一：保留/條件化/刪除）② 不引入新硬承諾（兩工具交叉復掃）③ 门童全量 0 red + tsc 基線不升 ④ online_verify 由獨立验收（k3-review）翻转，lane 不得自翻 PASS",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-      "result": "【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
+      "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW + small-batch T1 HOLD（8.75 保护中）：12-30 前不改 src，须 K3 复核（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
       "execution_commit": null,
       "decision_record": null
     },
@@ -1038,6 +1310,47 @@
       "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
       "learning_status": "NOT_EVALUATED",
       "result": "2026-11-21 09:2x Harness 已派（deepseek headless）。方向=真值下調+補低檔+聲稱統一。任務單已更新為正式版。報告 .hermes/logs/2026-11-21-PRICE-DEBT-BIGBATCH.md。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N",
+      "source": "strategy_task_queue",
+      "cluster": "en/ja rush-printing-delivery locale i18n",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 92.0,
+      "upstream_inputs": [
+        ".hermes/logs/2026-12-24-ZP-k3-review.md §2.3 O2 and §4 T3",
+        "git commit 00e4e6ec",
+        "2026-12-24 晚間靜態複核：RushFaq.tsx 接受 locale prop 但函數體 0 次引用 locale，直接 map RUSH.faqs（zh-only）；rush page.tsx FAQPage JSON-LD 亦直接用 RUSH.faqs.map，故本卡 getRushFaqs(locale) 同源改造同時修復可見 FAQ 與 schema。",
+        "補充邊界提醒：rush 頁除 FAQ 外還有 6 個非 FAQ 組件同樣忽略 locale（詳見 TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N），本卡嚴守只改 FAQ 三處範圍，不提前混入 Hero/H1/表單改動以免污染單變量歸因。"
+      ],
+      "approval_gate": "雙 D7 硬門：12-22 P1-2 rush D7=2026-12-29、12-23 T2 rush D7=2026-12-30；須 2026-12-30 D7 讀數後核準；不改 title/meta/H1/canonical/hreflang、價格/MOQ/時效數值；條件化/以報價確認不得譯丟",
+      "write_scope": [
+        "仅 rush-data.ts（导出 getRushFaqs(locale) 与 en/ja 条件化 FAQ 数组，zh 保持现值）、RushFaq.tsx（使用 locale 与同一数组、locale 标签）、rush page.tsx（schema 用同一 getRushFaqs(locale) 且给 RushFaq 传 locale）；不在本卡混入整页其它组件翻译"
+      ],
+      "production_deploy": null,
+      "online_verify": "en 可见 FAQ 为英文、ja 为日文，三页 FAQ schema 与对应可见 FAQ mm=0；en FAQ 区粵語 Q 全 0；zh RUSH.faqs 与 zh FAQ 0 变化；title/meta/H1/数值 0 变化；记录整页 main CJK 剩余值供下一独立卡，不承诺本卡后整页 <20",
+      "retest": {
+        "if_deployed_2026_12_30": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-27"
+        ]
+      },
+      "retry_at": "2026-12-30",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
       "execution_commit": null,
       "decision_record": null
     },
@@ -1277,7 +1590,7 @@
       "retry_at": "2026-11-26",
       "exit_criteria": "① audit A/B/C/D 表可执行类锚点在线复探 0 命中（语义类非精确串）② 不引入新硬承诺（双工具交叉复扫）③ sku-seo-data.ts 改动走 CSV 重生成且计数断言过 ④ 门童全量 0 red + tsc 基线不升 ⑤ online_verify 由 k3-review 独立翻转",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-      "result": "【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
+      "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 前只读核验不改 src，避免叠加旧批变量污染固定词复测（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
       "execution_commit": null,
       "decision_record": null
     },
@@ -1565,7 +1878,7 @@
       "retry_at": null,
       "exit_criteria": "① 12 页直答块在线且首 150 字三问直答 ② WA 预填 7 字段全页在位 ③ 文案层 GSC/探针黑话 0 命中（门童 #16）+ 编造数字 0 命中（门童 #1）④ 无新增硬承诺（两工具交叉复扫）⑤ 门童全量 0 red + tsc 基线不升 ⑥ online_verify 由 k3-review 独立翻转 ⑦ 下轮 W4 探针复测直答块形态",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-      "result": "K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
+      "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：food-boxes/a2/transparent 涉 12-29/12-30 复测窗与 G2 排期，12-30 前不改 src（契约 §〇.五-3）；原记录：K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
       "execution_commit": null,
       "decision_record": null
     },
@@ -2228,6 +2541,49 @@
       "decision_record": null
     },
     {
+      "task_id": "TASK-20270101-CERT-EN-4DAY-PROOF-TITLE",
+      "source": "strategy_task_queue",
+      "cluster": "en",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-weekly-meta",
+      "status": "SCHEDULED",
+      "priority": 84.0,
+      "upstream_inputs": [
+        "线上实抓 en <title> = Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro（半角当量 53，4-Day Proof 为硬时效承诺）",
+        "zprintpro-sku-seo-data.csv 行 Slug=certificates 的 SEO标题(EN) 与线上完全一致，经 csv-to-sku-seo.mjs 为权威源",
+        "scripts/guards/title-equiv.js：K3 2026-09-19 裁决 50–57 目标区、>=58 硬拦"
+      ],
+      "approval_gate": "三重门禁（未满足前保持 SCHEDULED 且 approval_gate_satisfied=false）：① 时间门：next_check=2027-01-01，且先跑 EXP-1223-CERT-PDP-EN（clean S=2026-12-24，第 7 个完整 PT 后测日=2026-12-30）python scripts/cohort-exact-window-retest.py --run --experiment EXP-1223-CERT-PDP-EN --days 7 得 exit 0；未满窗顺延。② 单变量隔离：en <title> 改动时 /en/product/certificates/ 的 meta description、H1、正文与 FAQ 必须零变化——因此与同 URL 的 TASK-20261230-CERT-GENERIC-FAQ-TRUTH（en 泛用 FAQ/school 流程修复）必须串行分开上线（≥7 个完整 PT 日间隔）或由 K3 明示批准为 coupled_multi_variable（只判方向）；且本卡执行时绝不顺手改 SEO描述(EN)。③ K3 批准最终 title 字符串且用 node 实测 title-equiv 50<=equiv<=57（>=58 硬拦），过 csv-to-sku-seo dry-run 断言、tsc、品牌与 meta 门童，safe-push 后由 k3-review 独立线上核验 <title> 与 og:title/schema name 及可见正文一致性。",
+      "write_scope": [
+        "zprintpro-sku-seo-data.csv 仅 Slug=certificates 行的「SEO标题(EN)」列（TSV TAB 分隔）",
+        "node scripts/csv-to-sku-seo.mjs（先 dry-run 全断言再 --apply 生成 src/data/sku-seo-data.ts）",
+        "严禁同时改 SEO描述(EN)（现值仍含 Free 4-hour proof / DHL 2-4 days，留作后续独立批）；严禁改 H1 或正文"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
       "task_id": "CONTENT-20261126-DEEP-BLOG-QUEUE-QPAGE",
       "source": "strategy_task_queue",
       "cluster": "zh-hk+en+ja",
@@ -2407,7 +2763,146 @@
       "decision_record": null
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-f2bc40ee31",
+      "task_id": "TASK-20261231-WATERPROOF-OUTDOOR-STICKER-BRIDGE",
+      "source": "strategy_task_queue",
+      "cluster": "stickers",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 82.0,
+      "upstream_inputs": [
+        "12-24 GSC query×page（docs/assets/2026-12-24/gsc-query-page-28d.csv）：戶外貼紙 28d 合计 446 imp / 0 clicks，分 URL 为 waterproof-stickers PDP 151 imp @ pos 18.29、removable-stickers PDP 132 imp @ pos 31.31、category/stickers 66 imp @ pos 60.85、outdoor-posters PDP 65 imp @ pos 75.31；跨页加权 pos 39.89 与目标 PDP 自身 18.29 严重背离。",
+        "防水貼紙 18 imp / 0 clicks：waterproof-stickers PDP 8 imp @ pos 15.88（实测主承接即目标 PDP），category/stickers 5 imp @ 40.20。",
+        "priority-action-queue.json 两词 action=BRIDGE、MANUAL 口径『先修正错配分流／按目标页自身行判断』，eligible_after=2026-12-30；warerproof 两词 target_url 已于 2026-12-25 慢速复测线上 HTTP 200（首次 10 并发探针的 429 为 CF 限流误报）。",
+        "未建重复卡说明：同簇 fixed 词已在 351 priority-action-queue 内跟踪，本卡只锁 /zh-hk/product/waterproof-stickers/ 一个承接页的后续单变量桥接动作，不新建页面。"
+      ],
+      "approval_gate": "保持 status=SCHEDULED 且 approval_gate_satisfied=false，车道不得自升 READY。放行须同时满足：① 到期日 next_check=2026-12-31 之后由 host/主控或 k3-review bounded 卡显式放行（注意 12-31 当天 GSC actual_data_end 预计仅 12-28/12-29，若 waterproof/removable 最后可见正文 touch 的清洁 PT 满 7 天窗口尚未到齐，必须先写 DATA_NOT_YET_COMPLETE 顺延至 actual_data_end 覆盖满 7 个完整 PT 日）；② 开工前核查 waterproof-stickers 与 removable-stickers 均不在活跃 cohort 复测窗或核心更新冻结窗（products.ts 在 12-22/12-23 有批次提交，须按实际可见字段 diff 确认两 SKU 的清洁起点，不得只看文件 mtime）；③ write_scope 两轮互斥选一个，title/meta/H1/canonical/301 全锁死；④ 线上复探断言可见正文变化仅限目标模块、FAQ schema 与可见问答一致、WA 预填无技术标签残留。",
+      "write_scope": [
+        "单轮只选一个变量落一个 URL（默认首选）：仅改 waterproof-stickers 一条 SKU 的正文规格/适用边界模块（源文件以开工时 git grep 核实的渲染源为准，优先 products.ts 对应 SKU specs/正文数据或既有 V9 模块数据位；说明防水耐用与可移贴纸的应用边界、适用表面与移除条件差异；价格/MOQ/材质只取自 products.ts 已核实字段，禁写『绝不残胶』类绝对承诺），不动 title/meta/H1。",
+        "若选择从其他 URL（如 removable-stickers PDP 或 Blog）加一条指向 waterproof-stickers 的区分锚内链作为替代单变量：本轮就只改那一个 URL 的一处锚文本，严禁同批混改 waterproof 与 removable 两页正文后宣称单变量；且不得抢跑 P1-20261208-ZH-REMOVABLE-STICKERS（仍 WAITING_K3）的门控。"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-31",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-31",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR",
+      "source": "strategy_task_queue",
+      "cluster": "zh-hk",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-weekly-meta",
+      "status": "SCHEDULED",
+      "priority": 82.0,
+      "upstream_inputs": [
+        "线上实抓（2026-12-24 host）zh meta 仍为：證書印刷/獎狀訂製 10 張起。採用 157g 銅版紙 … 3-5 個工作天交貨…",
+        "可见正文 products-content.ts certificates longDescription 已改：常規採用 200g–250g 水印紙或棉質紙，標準尺寸 A4/A3，交期以報價確認",
+        "SOP-5 / csv-to-sku-seo.mjs：zprintpro-sku-seo-data.csv 为 TAB 分隔（TSV），SEO描述(ZH) 属 CSV 权威域，派生 src/data/sku-seo-data.ts 禁手搓"
+      ],
+      "approval_gate": "三重门禁，缺一不可（未满足前保持 SCHEDULED 且 approval_gate_satisfied=false）：① 时间门：next_check=2027-01-01（12-30 后且证书批 clean post S=2026-12-24 满 7 个完整 PT 后测日 12-24..12-30、经 cohort-exact-window-retest.py 读取 EXP-1223-CERT-PDP-ZH 后；若 API actual_data_end 尚未 >= 2026-12-30 则顺延到满窗当日）。② 同页变量互斥门：/zh-hk/product/certificates/ 同时有 TASK-20261230-CERT-GENERIC-FAQ-TRUTH（去 50–100 泛用 FAQ 与 school 流程块）排队。同一 URL 严禁未声明地把 FAQ 真值批与本 meta 批塞在同一 push 后宣称单变量——host/K3 必须显式二选一：(a) 分开发布并各自间隔 ≥7 个完整 PT 日重算窗口；或 (b) 明确批准为 coupled_multi_variable 批次，报告只写方向、不写单变量因果。推荐先读 D7、再按 K3 指定顺序串行。③ K3 明确批准最终字符串（可从 draft_candidate 选或改字）；执行后过 csv-to-sku-seo dry-run 全断言、tsc、check-brand-mentions --strict 与 meta 门童，并用 node scripts/safe-push.mjs 上线后由 k3-review 独立线上复探 meta 与可见正文一致。",
+      "write_scope": [
+        "zprintpro-sku-seo-data.csv 仅 Slug=certificates 行的「SEO描述(ZH)」列（TAB 分隔 TSV，必须用 csv 模块 delimiter='\\t' 或生成器解析，禁按逗号切分）",
+        "node scripts/csv-to-sku-seo.mjs（先默认 dry-run 断言全过，再 --apply 再生成 src/data/sku-seo-data.ts）",
+        "禁止改 SEO标题(ZH)、SEO描述(EN)、title 任何字段或正文"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270104-C109-POSTEVENT-EVERGREEN-HANDOFF",
+      "source": "strategy_task_queue",
+      "cluster": "ja-education-c109",
+      "query": [
+        "コミケ 印刷"
+      ],
+      "baseline": {
+        "status": "AVAILABLE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {
+          "コミケ 印刷": {
+            "impressions": 110,
+            "clicks": 0,
+            "ctr_pct": 0.0,
+            "position": 30.49,
+            "export_date": "2026-11-19"
+          }
+        }
+      },
+      "owner_lane": "ZP-k3-review（2027-01-04 只讀盤點）→ K3 拍板後執行",
+      "status": "SCHEDULED",
+      "priority": 82.0,
+      "upstream_inputs": [
+        "官方一手頁 FetchURL 2026-12-24 實讀核實：https://www.comiket.co.jp/info-a/C109/C109Info.html —— C109 開催日「２０２６年１２月２９日（火）～３１日（木）」、サークル開場 10:30–16:00、會場東京 Big Sight（東 4～6 ホール因大規模改修工事停用，サークル使用東 1～3・7・西 1～2・南 1～2）。",
+        "同一官方頁「コミックマーケット１１０の御案内」明載：C110 會期「２０２７年８月１４日(土) ～ ８月１５日(日)」、會場東京 Big Sight 全館，且 C110 サークル参加申込期間為「２０２７年２月頃」——意味著 2027 年 1 月中下旬起便會有創作者開始搜尋 C110 印刷準備，C109 會後頁承接 C110 常青資訊有真實季節窗口（執行前仍須再次核對官方最新公告）。",
+        "URL 現有搜索資產（GSC page 28d 截至 2026-12-22）：/en/comiket-c109/ 10 點擊 / 305 曝光 / pos 6.54（en 非首頁點擊第一），/ja/comiket-c109/ 4 點擊；不可刪頁、不可改 URL slug、不可隨意 301 到無關頁。",
+        ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json"
+      ],
+      "approval_gate": "2027-01-04 前只做只讀盤點，禁止任何車道在 2026-12-31 會期結束前把本卡當成修改 C109 頁的授權；2027-01-04 後產出方案仍須 K3 明確拍板 title/H1 改法才可寫 src。",
+      "write_scope": [
+        "階段 1（2027-01-04 當輪只做只讀盤點）：讀三語 C109 頁實際 title/H1/正文急件表述、最新 GSC query×page（12-25 至 01-03 會期間及會後窗口）與主要落地查詢，輸出「保留 C109 常青史料頁 vs 標題/首屏改為 C109 資料 + C110 下一屆準備入口」二選一方案、影響查詢清單與預期影響評估；",
+        "階段 2（須 K3 對具體方案拍板後另開執行單）：方可改對應頁 title/H1/首屏文案；執行時仍須滿足 50-57 標題當量規則與品牌/門童校驗，且不得刪改既有 URL 或破壞既有內鏈。"
+      ],
+      "production_deploy": null,
+      "online_verify": "階段 1：產出只讀盤點報告且 git diff src/ 為空；盤點含三語當前 title/H1、最近 14 天 GSC query×page 對照、主辦方官網最新日程核實截圖/URL 引用。",
+      "retest": {
+        "next_check": "2027-01-04",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-04",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "GSC-MEASURE-2026-12-25-f2bc40ee31",
       "source": "latest_gsc_delta",
       "cluster": "posters-zh-hk",
       "query": [
@@ -2443,21 +2938,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|海報印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-7dfc8ccac4",
+      "task_id": "GSC-MEASURE-2026-12-25-7dfc8ccac4",
       "source": "latest_gsc_delta",
       "cluster": "flyers-zh-hk",
       "query": [
@@ -2493,21 +2988,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|宣傳單張|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-8ba60bd637",
+      "task_id": "GSC-MEASURE-2026-12-25-8ba60bd637",
       "source": "latest_gsc_delta",
       "cluster": "印刷",
       "query": [
@@ -2543,21 +3038,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-4c5ebffbea",
+      "task_id": "GSC-MEASURE-2026-12-25-4c5ebffbea",
       "source": "latest_gsc_delta",
       "cluster": "comiket-ja",
       "query": [
@@ -2593,21 +3088,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|コミケ 印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-ffa9859a1b",
+      "task_id": "GSC-MEASURE-2026-12-25-ffa9859a1b",
       "source": "latest_gsc_delta",
       "cluster": "教材 印刷製本",
       "query": [
@@ -2643,21 +3138,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|教材 印刷製本|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-2d5ea01d64",
+      "task_id": "GSC-MEASURE-2026-12-25-2d5ea01d64",
       "source": "latest_gsc_delta",
       "cluster": "易拉架印刷",
       "query": [
@@ -2693,21 +3188,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|易拉架印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-549df6a371",
+      "task_id": "GSC-MEASURE-2026-12-25-549df6a371",
       "source": "latest_gsc_delta",
       "cluster": "喜帖印刷",
       "query": [
@@ -2743,21 +3238,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|喜帖印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-c3807750ae",
+      "task_id": "GSC-MEASURE-2026-12-25-c3807750ae",
       "source": "latest_gsc_delta",
       "cluster": "小冊子印刷",
       "query": [
@@ -2793,21 +3288,21 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
       "idempotency": "2026-11-19|小冊子印刷|MEASURE"
     },
     {
-      "task_id": "GSC-MEASURE-2026-12-18-cdc0931dc4",
+      "task_id": "GSC-MEASURE-2026-12-25-cdc0931dc4",
       "source": "latest_gsc_delta",
       "cluster": "證書印刷",
       "query": [
@@ -2843,14 +3338,14 @@
       "production_deploy": null,
       "online_verify": null,
       "retest": {
-        "next_check": "2026-12-18",
+        "next_check": "2026-12-25",
         "required_windows": [
           "7d",
           "14d",
           "28d"
         ]
       },
-      "retry_at": "2026-12-18",
+      "retry_at": "2026-12-25",
       "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
       "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
@@ -3067,6 +3562,407 @@
       "decision_record": null
     },
     {
+      "task_id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
+      "source": "strategy_task_queue",
+      "cluster": "seo_truth_and_flywheel",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-weekly-meta",
+      "status": "SCHEDULED",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+      ],
+      "approval_gate": "门控到期日 2026-12-25（未到不得提前执行）; 模型已按 K3 2026-12-25 11:19 指令于 11:22 切回 deepseek-official/deepseek-flash/high（原 12-23 kimi 切换为阶段史实）：历史 DeepSeek 402 request_human 不阻断本轮（详见 lane-results-bus-contract §〇.五-2）；仅本轮自身真实返回 402/QUOTA 才写 BLOCKED 立即收尾",
+      "write_scope": [
+        "docs/assets/<当日>/ 生成器产物、.hermes/logs/<date>-ZP-weekly-meta.md、strategy-feedback 规定输出"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-25",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-25",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+      "source": "strategy_task_queue",
+      "cluster": "seo_truth_and_flywheel",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-blog-deepfix",
+      "status": "READY",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+      ],
+      "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。 [2026-12-24 晚 host 门禁钉死] 本卡属 blog 内联 A 旧文局部正文模块单变量（不是 12 段整篇重写、不是 B 新写、不动 title/description 字段）。原内联「必跑 blog-quality-12-rules-guard」退出码门由 guard_commands 的 single-blog-module-guard.js 取代（口径见共享契约 §7）：必须 post_verify exit 0。本卡只准用 verified_specs_source 的 products.ts specs 尺寸/材质数值，不新增其他未核实尺寸；严禁为过段 6 编造客户案例、严禁硬塞 LinkedIn/FDA 去清存量 seg 6/7 FAIL。SCHEDULED 卡本身车道不得自改 READY，须 host/主控或最新 k3-review 明确 bounded T 卡放行且在 12-26 或之后执行。 [2026-12-25 晨 host 预放行（覆盖上句『由 host 在 12-26 或之后翻 READY』的时点约定）] host 已于 2026-12-25 晨核验收口并置 status=READY、approval_gate_satisfied=true：① calendar-printing-guide content 自 2026-12-13 commit 5f39471e 起未变（content sha256 前 12 位 d73a48c3afdd，至 12-26 已清洁超 12 天，满足清洁 D7）；② 该 slug 未出现在 flywheel-learning-ledger.json 冻结/实验记录中；③ single-blog-module-guard.js 自检 12/12 PASS。硬执行日期下限仍为 next_check=2026-12-26：2026-12-25 当天任何车道均不得执行本卡；2026-12-26 20:17 ZP-blog-deepfix 自然轮可消费本卡（owner_lane 与状态已对齐）。lane 自身仍不得改写 status/write_scope/next_check；若执行时 lane.lock/SESSION_LOCK 冲突、规格真值缺失或 guard 未 exit 0，写证据充分的 NO_OP，不得另选其他 Blog slug。",
+      "write_scope": [
+        "src/data/blog-data/en.json 仅 'calendar-printing-guide' 一个条目内的首屏直答与尺寸速查表，以及正文内指向 https://zprintpro.com/en/blog/calendar-sizes-print-reference/ 的单向内链锚文本；本轮禁止同时编辑 calendar-sizes-print-reference 条目（保持每周最多一篇 Blog 单变量，双向互链中的反向链留待后续独立周次）"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-26",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-26",
+      "exit_criteria": "Consume only the bounded scope, record deployment and independent online verification, then retest; DONE history is immutable.",
+      "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
+      "result": "[2026-12-25 晨 host 预放行] 已置 READY + approval_gate_satisfied=true（队列唯一 READY 且 gate=true 的卡，全队列 READY 由 5 变 6，其余 5 张旧 READY 卡仍 approval_gate_satisfied=false）。本卡属 owner_lane=ZP-blog-deepfix 且 next_check=2026-12-26：daily-content 内联 C 限定 owner_lane=ZP-daily-content 且内联 D 禁止写 Blog，k3-review 内联规定不改 src/不写 Blog，故 12-25 各轮不会误执行本卡。实际执行与线上验收留待 2026-12-26 轮次，结果待回填。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261226-CERT-GUIDE-TRUTH-AND-MOQ-ALIGN",
+      "source": "strategy_task_queue",
+      "cluster": "seo_truth_and_flywheel",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-blog-deepfix",
+      "status": "DONE",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+      ],
+      "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; MOQ 文案只准写 products.ts minQuantity=10（除非 K3 另拍新 MOQ）；若 K3 拍证书降 MOQ 卡，则另批先改 products.ts 再改文案；不编造烫金/UV 工艺兼容参数",
+      "write_scope": [
+        "src/data/blog-data/zh-hk.json 仅 certificate-printing-guide 一篇；内链目标 https://zprintpro.com/zh-hk/product/certificates/"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-26",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-26",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "DONE_HISTORY_NO_NEW_LEARNING_CLAIM",
+      "result": "ALREADY_VERIFIED_LIVE (host 2026-12-24 独立实抓复核 + k3-review 12:07 实抓互证)：https://zprintpro.com/zh-hk/blog/certificate-printing-guide/ HTTP 200、H1=1；7 个无源数字/承诺串（60-70%、15-20%、50-100%、年增長30%、HK$3.5、15% 批量、驗收後支付）线上全部 0 命中；内链锚『證書印刷產品頁（規格、10 張起訂與報價）』在位 1 处；products.ts certificates minQuantity=10。实际改动已于 2026-12-23 通过 469432d1 / 82d59a3c（push head 5d196719，CF success 2026-12-23T12:59:42Z = 20:59:42+08）上线，并非 12-26 才改；按 12-24 主战略 §10.1『已到期的证书卡做 ALREADY_VERIFIED_LIVE 幂等关闭』关闭，禁止 12-26 重复覆写正文。复测锚点更正：以真实上线后的首个完整 PT 日 2026-12-24 起算（原卡 retest_dates D7=2027-01-02 系按假定 12-26 部署计算，作废）。evidence: docs/assets/2026-12-24/cert-guide-already-live-host-verify.json",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
+      "source": "strategy_task_queue",
+      "cluster": "食品包裝印刷",
+      "query": [
+        "食品包裝印刷"
+      ],
+      "baseline": {
+        "status": "AVAILABLE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {
+          "食品包裝印刷": {
+            "impressions": 125,
+            "clicks": 0,
+            "ctr_pct": 0.0,
+            "position": 7.93,
+            "export_date": "2026-11-19"
+          }
+        }
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+        "2026-12-25 host 按 12-24 GSC query×page 复核补充同簇词页真值（不扩写 write_scope，仅作放行后选词依据）：① 食品包裝袋印刷（79 imp / 0 clk）：实际主承接为 zh Blog food-packaging-printing-guide（47 imp @ pos 11.96，全页行 pos 11.96），food-boxes PDP 仅 32 imp @ pos 43.91；priority-action-queue 的 target_url 给了规则推断的 /zh-hk/category/packaging/，并非实测主承接页，不得据此去改 packaging 类目页。② 食品印刷（204 imp / 0 clk，pqa 标 CTR）：food-boxes PDP 109 imp @ pos 16.91，zh Blog food-packaging-printing-guide 80 imp @ pos 8.68（Blog 已在首页）。含义：Blog 已站首页的词保护 Blog 现有 title/排名，桥接动作应把规格/比价桥接到 food-boxes PDP；Blog 侧仍受 food-packaging-printing-guide 既有门控约束，且必须与 PDP 步骤分开单变量。",
+        ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json"
+      ],
+      "approval_gate": "[2026-12-24 host 门禁升级，优先于原 gate] ① 时间门由 12-29 修正至最早 2027-01-01：food-boxes 在 12-23 20:09(+08) 又被 00e4e6ec 修改 FAQ/body（EXP-1223-FOODBOX-TRUTH-PDP 首个完整 PT 后测日 S=2026-12-24，7 个完整 PT 后测日=12-24..12-30，lag2 最早 GSC 满窗约 2027-01-01），且必须先运行 python scripts/cohort-exact-window-retest.py --run --experiment EXP-1223-FOODBOX-TRUTH-PDP --days 7 并 exit 0 落盘。② 顺序门（12-24 主战略 §10.1）：food-boxes G2 属『D7 后第 3 批』，排在第 1 批（证书 zh TSV meta 与 en 4-Day Proof title）与第 2 批（rush i18n/精确词桥）之后，12-29 不得抢先叠加第三个页面变量。③ 仍须确认 food-boxes 不在其他冻结窗，价格/MOQ 仅用 products.ts（minQuantity=100、basePrice=2.5）与已批准口径，打样/交期以报价确认；title 冻结不改；Blog 侧与 PDP 侧分开单变量，不得同轮同时改 PDP 与 Blog 后宣称单变量。④ K3/主控放行前保持 SCHEDULED 且 approval_gate_satisfied=false。原 gate 文本：门控到期日 2026-12-29（未到不得提前执行）; ① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认",
+      "write_scope": [
+        "建议分两步单变量：先只在 food-boxes PDP 增「尺寸×数量×材质」报价构成说明/规格对比模块（非 title）；Blog 侧桥接卡交 blog lane 按单篇规则挂载（1 主 PDP = food-boxes）"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261230-RUSH-EXACT-QUERY-BRIDGE",
+      "source": "strategy_task_queue",
+      "cluster": "seo_truth_and_flywheel",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-blog-deepfix",
+      "status": "SCHEDULED",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+        "2026-12-24 host 全量錢詞 query×page 路由審計（gsc-money-query-routing-map.csv，口徑與固定詞表 100% 交叉核對一致）補充：在 351 固定詞池之外發現同屬急件簇的小流量詞『急件』14 曝光，top 頁為 /zh-hk/blog/rush-printing-hk-guide/（pos 9.11）而 rush 服務頁同詞僅 pos 32.0；『特急印刷』12 曝光同樣 Blog 居首（pos 9.2）。二者屬既有 rush 橋接同一變量簇，僅作本卡到期評估時的觀察查詢清單補充，不擴大本卡 write_scope，也不在滿窗前提前改橋。"
+      ],
+      "approval_gate": "[2026-12-24 host 门禁升级，优先于原 gate] zh-hk rush 服务页 P1-2 清洁后测窗口 S=2026-12-24（因 12-23 20:09 上线 T2 二次触碰 rush service page.tsx），7 个完整 PT 后测日 = 12-24..12-30，lag2 最早 GSC 满窗约 2027-01-01。若在 12-30 于 Blog 加『即日印刷』精确锚，会在 P1-2『Blog→服务页承接转移』实验数据尚未满 7 天前直接改动核心路由变量。故 next_check 改至 2027-01-01：须先运行 python scripts/cohort-exact-window-retest.py --run --experiment EXP-1222-RUSH-SVC --days 7 并 exit 0 读出完整窗口（或 K3 明确书面豁免），并按 12-24 主战略 §10.1 作为 D7 后第 2 批排在 D7 读取与第 1 批之后；en/ja rush FAQ i18n（TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N）只改 en/ja 服务页，不直接改本卡 zh Blog，二者分开执行。不改 rush title/meta，不承诺无条件 1 小时打稿或全线即日。K3/主控放行前保持 SCHEDULED 且 approval_gate_satisfied=false。原 gate 文本：门控到期日 2026-12-30（未到不得提前执行）; 错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块",
+      "write_scope": [
+        "src/data/blog-data/zh-hk.json 仅 rush-printing-hk-guide 对应条目内新增一段「截單時間與交付時段分類」H2/H3 模块 + 指向 /zh-hk/services/rush-printing-delivery/ 的精确锚链接"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION",
+      "source": "strategy_task_queue",
+      "cluster": "catalog",
+      "query": [
+        "china catalog printing"
+      ],
+      "baseline": {
+        "status": "AVAILABLE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {
+          "china catalog printing": {
+            "impressions": 101,
+            "clicks": 0,
+            "ctr_pct": 0.0,
+            "position": 14.99,
+            "export_date": "2026-11-19"
+          }
+        }
+      },
+      "owner_lane": "ZP-k3-review",
+      "status": "SCHEDULED",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+        "2026-12-25 host 用 12-24 GSC query×page 原始行核实 pqa 字段语义（main_position 是 observed_main_page 自身位次，不是 target_url 的位次）：china catalog printing（99 imp）：Blog catalog-printing-china-supplier-guide 81 imp @ pos 15.42，catalog PDP 仅 15 imp @ pos 26.93；catalog printing china（45 imp）：Blog 41 imp @ 16.32，PDP 4 imp @ 29.50；catalogue printing china（35 imp）：Blog 21 imp @ 17.14，PDP 14 imp @ 26.93；catalogs printing china（10 imp）：pqa target=PDP（EXACT_RECOMMENDATIONS 规则推荐），observed 需以 CSV 行为准。佐证 option ①（Blog 为主承接时给 Blog 补指向 PDP 的采购报价桥，保留 Blog 排名）正是主流场景。另补 option ② 候选页 adhesive-posters 真值：adhesive posters 63 imp / 0 clk 全部集中在 PDP 单 URL @ pos 11.89（无 Blog 分流），属干净单承接 CTR/AEO 候选。",
+        ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json"
+      ],
+      "approval_gate": "门控到期日 2026-12-31（未到不得提前执行）; 必须等 12-29 数据（届时 data end 约 12-27，覆盖 P1-3 上线后 5 个有效日）由 k3-review 判 READ_ONLY 方向：PDP 行相对 Blog 行是否收窄位次差距 [2026-12-25 host 窗口算术修正（覆盖原 gate『届时 data end 约 12-27，覆盖 P1-3 上线后 5 个有效日』的低估口径）] EXP-1222-EN-CATALOG-PDP 最后 touch 1e0db2cc 的 CF completed_at=2026-12-22T04:53:48Z（PT 2026-12-21 20:53:48），首个完整 PT 后测日 S=2026-12-22，7 个完整清洁 PT 后测日=2026-12-22..2026-12-28。12-31 执行本卡裁决前必须实跑 python scripts/cohort-exact-window-retest.py --run --experiment EXP-1222-EN-CATALOG-PDP --days 7 --start-mode clean：exit 0（实测 actual_data_end 已覆盖 >=2026-12-28）才具备完整 D7 复测输入；若 exit 4（MEASURE_INCOMPLETE_WINDOW）则写 DATA_NOT_YET_COMPLETE 顺延至 2027-01-01 再裁，严禁用『5 个有效日』放宽窗口，且原卡本身 approval_gate_satisfied=false 须另行放行。",
+      "write_scope": [
+        "只允许选一个胜者动作：① 若 PDP 行位次改善但未超 Blog → 仅给 Blog 页补指向 PDP 的「报价获取/数量阶梯」模块（blog lane）；② 若 PDP 行已进 ≤20 → 把同类「采购规格清单」模块单变量复用到 adhesive-posters PDP（12.50 最接近首页）"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2026-12-31",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2026-12-31",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270101-BLOG-INTERNAL-LINK-LOCALE-PREFIX-DIRECT",
+      "source": "strategy_task_queue",
+      "cluster": "5 篇 Blog content 內硬編碼無 locale 前綴或舊 slug 內鏈導致 301/308 且 en/ja 讀者被導到中文頁",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "117 個高流量承接頁實測：hreflang 目標非 200、重定向目標、非 canonical 目標、缺回鏈全部為 0；排除 Cloudflare /cdn-cgi/ 郵箱混淆偽路徑後，<main> 內真實 404/410 頁面內鏈為 0；僅發現 5 個返回 301/308 的唯一內鏈目標（來自本輪 seo-foundation-page-audit.json）。",
+        "架構根因：src/app/[locale]/blog/[slug]/page.tsx getPostData L809–812 會把 content 中 href=\"/product/ 與 href=\"/category/ 自動補成當前 locale 前綴，但不處理 href=\"/quote/、/about/、/services/。因此 JSON 中無前綴的 /quote/ 原樣進入 SSR HTML，再被站級跳轉 301 到 https://zprintpro.com/zh-hk/quote/（實測無跳轉狀態查詢返回 301，Location 指向 zh-hk）。",
+        "線上實測跳轉清單（全部經直接目標 URL 無跳轉/HEAD 驗證直達返回 HTTP 200）：① https://zprintpro.com/quote/ → 301 至 /zh-hk/quote/，在 <main> 中被 5 篇頁面引用：/en/blog/comiket-printing-prep-guide/（en 讀者被導到中文報價頁）、/ja/blog/comiket-printing-prep-guide/（ja 讀者同樣被導到中文報價頁）、以及 3 篇 zh-hk 文章；② /about/ → 301 至 /zh-hk/about/（被 2 篇 zh 文章引用）；③ /services/rush-printing-delivery/ → 301 至 /zh-hk/services/rush-printing-delivery/（被 1 篇 zh 文章引用）；④ /zh-hk/product/mesh-banners/ → 308 至 /zh-hk/product/outdoor-vinyl-banners/（JSON 原字面量為 href=\"/product/mesh-banners/\"，在 roll-up-banner-printing-guide 中）。",
+        "另有一條非 Blog 類輕微觀察（不納入本卡 Blog 範圍）：/ja/guide/flyer-sizes-compared/ 引用 /ja/guide/flyer-guide 無尾斜杠鏈接導致 308 到 /ja/guide/flyer-guide/，其源與 pillar 連結構建使用 canonical 字串相關（pillar-content.ts L104 canonical 本身無尾斜杠），僅記錄於主戰略 §十八，不混入本卡 5 篇 Blog 範圍。數據校準日期：2026-12-24。"
+      ],
+      "approval_gate": "須在 2027-01-01 或之後由 host/K3 核準並升 READY + approval_gate_satisfied=true；執行前逐個核對這 5 個 slug 在最近 7 個完整 PT 日內未因其他批次改過 content（若某 slug 有其他未滿 D7 的正文改動，將其從本批暫緩或串行排期），車道不得自升 READY。",
+      "write_scope": [
+        "src/data/blog-data/en.json → 条目 comiket-printing-prep-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/en/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/ja.json → 条目 comiket-printing-prep-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/ja/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 childrens-picture-book-printing-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/zh-hk/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 childrens-picture-book-printing-guide 的 content 中把 href=\"/services/rush-printing-delivery/\" 替换为 href=\"https://zprintpro.com/zh-hk/services/rush-printing-delivery/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 childrens-picture-book-printing-guide 的 content 中把 href=\"/about/\" 替换为 href=\"https://zprintpro.com/zh-hk/about/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 folded-leaflet-printing-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/zh-hk/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 folded-leaflet-printing-guide 的 content 中把 href=\"/about/\" 替换为 href=\"https://zprintpro.com/zh-hk/about/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 roll-up-banner-printing-guide 的 content 中把 href=\"/quote/\" 替换为 href=\"https://zprintpro.com/zh-hk/quote/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "src/data/blog-data/zh-hk.json → 条目 roll-up-banner-printing-guide 的 content 中把 href=\"/product/mesh-banners/\" 替换为 href=\"/product/outdoor-vinyl-banners/\"（仅替换该精确 href 字符串，不动锚文本与相邻标签）",
+        "嚴格限制在上述 5 個 (文件, slug) 條目的 content 欄位中替換上列精確 href 字符串；不新增/刪除連結數量、不改錨文本、不改 title/description 字段（與 meta 卡 slug 零重疊已斷言），不改 page.tsx 或 pillar-content.ts。"
+      ],
+      "production_deploy": null,
+      "online_verify": "部署後對 5 個來源 Blog URL 實抓 <main>：不再出現 href=\"/quote/\"、href=\"/about/\"、href=\"/services/rush-printing-delivery/\" 或 mesh-banners 舊鏈；所有替換後 href 用不跟隨跳轉的請求實測直接返回 HTTP 200（無 301/308）；5 個頁面的錨文本、<title>、meta description、H1 與改前線上快照 0 差異。",
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE",
+      "source": "strategy_task_queue",
+      "cluster": "en doujinshi printing single-PDP near-page1 push",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 80.0,
+      "upstream_inputs": [
+        "12-24 GSC query×page：doujinshi printing 合计 67 imp / 0 clicks，其中目标 PDP /en/product/doujinshi-printing/ 独占 58 imp（86.6%）@ pos 12.83，/en/category/japan-doujin/ 9 imp @ pos 33.89；属干净的单一主承接 PDP 第 2 页顶部词，不是多页恶性分流。",
+        "priority-action-queue MANUAL BRIDGE 原话：『PDP 自身 12.83；优先内链锚与规格相关性，不先改 title。』 eligible_after=2026-12-30；target_url 于 2026-12-25 线上探针 HTTP 200。",
+        "源文件检查：products.ts 与 sku-seo-data.ts 含 doujinshi-printing；不在 cohort-exact-experiments.json 10 个注册实验 URL 内（12-25 交叉核对）。"
+      ],
+      "approval_gate": "status=SCHEDULED 且 approval_gate_satisfied=false，车道不得自升。放行条件：① next_check=2027-01-01 到期，且在 2027-01-01 第 1 批（证书 zh TSV meta / en title）与第 2 批（rush 门控项）之后错批执行（虽目标 URL 不同，避免同日多 src 批混淆 GSC 归因）；② 开工前核实所选目标 URL（若选 A 则为被加链页）不在 D7 或 cohort-exact 后测未结窗内；③ 须 host/主控或 K3 放行后置 approval_gate_satisfied=true 与 READY（若 owner_lane 为 ZP-daily-content 则同时满足 daily 内联 C 的 READY+owner_lane+gate 三条件）。",
+      "write_scope": [
+        "二选一单变量（开工时在卡 result 写明选 A 或 B，禁同轮 A+B）：A. 仅给 /en/category/japan-doujin/ 或一篇已核实的既有非冻结指南页正文中新增/调整 1 处指向 https://zprintpro.com/en/product/doujinshi-printing/ 的自然采购锚内链（直达 200 URL，不改被引页 title/H1）；",
+        "B. 仅在 /en/product/doujinshi-printing/ PDP 正文源补 1 个首屏后规格相关性微模块（开本/纸张/装订/打样确认项，数值只用 products.ts doujinshi-printing 已核实 specs；C109 已单独排期，不在本卡碰 C109 任何文件）。",
+        "全程禁止改任何 title/meta/H1、canonical、301、slug；不碰 checkout/cart/Airwallex。"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE",
+      "source": "strategy_task_queue",
+      "cluster": "en paper bag gsm / thickness AEO answer and quote bridge",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-blog-deepfix",
+      "status": "SCHEDULED",
+      "priority": 79.0,
+      "upstream_inputs": [
+        "12-24 GSC query×page：paper bag thickness guide 78 imp / 0 clicks 分散在旧 /en/blog/eco-paper-bag-gsm/ 32 imp @ pos 16.56（线上实测 308 → /en/guide/eco-paper-bag-gsm/）与正式 /en/guide/eco-paper-bag-gsm/ 29 imp @ pos 14.00，另有 /en/blog/paper-bag-buying-guide/ 17 imp @ pos 10.06；what gsm for paper bags 25 imp 同属克重选型簇。",
+        "URL 真值（2026-12-25 线上 curl 实测）：/en/guide/eco-paper-bag-gsm/ 返回 200 且 canonical 自指 /en/guide/eco-paper-bag-gsm/；/en/blog/eco-paper-bag-gsm/ 为 308 跳转（2026-11-28 K3 拍板 9 集群归 /guide/）。旧 priority-action-queue 12-24 快照把 target_url 写成 /blog/ 属归一化缺陷，money-keyword-page-map.py 与 build-priority-action-queue.py 已修复并加自检。",
+        "内容真源实读：guide/[slug]/page.tsx L92-93 渲染 cluster.content[locale]，来自 src/data/pillar-content.ts（不是 src/data/blog-data/en.json！改 blog-data 对线上该页 0 效果）。pillar-content.ts 最后提交 10c162be（2026-11-28），至 2027-01-02 已超 5 周无改动，清洁 D7 极充分。"
+      ],
+      "approval_gate": "status=SCHEDULED 且 approval_gate_satisfied=false，车道不得自升 READY。时间门：next_check=2027-01-02（周六），且与 12-26 calendar-printing-guide 单篇槽位间隔满 7 天，满足『每周最多一篇 Blog/guide 单变量』纪律。放行门：到期前由 host/主控或 k3-review 显式 bounded 放行并置 approval_gate_satisfied=true（翻 READY 时 owner_lane 为 ZP-blog-deepfix）；若 12-26 的 calendar 卡未上线，本卡不自动提前，仍守 2027-01-02 槽位并另经放行。验收门：编辑前后对 src/data/pillar-content.ts 做结构化或字段级 diff 断言仅 eco-paper-bag-gsm.content.en 变化（其余字符/条目 0 变化）；tsc --noEmit 基线不升；check-brand-mentions.mjs --strict 与 gsc-leak-guard 通过；线上 200 复探可见模块与 title 不变。",
+      "write_scope": [
+        "仅改 src/data/pillar-content.ts 中 slug='eco-paper-bag-gsm' 这一条 cluster 对象的 content.en 字段（英文字符串）：在开头补一段克重直答与选型微模块（纸张克重/厚度适用边界，数值只准用 src/data/products.ts 纸袋 SKU specs 中已核实的 gsm 范围，执行前先实读 products.ts 核对并在 result 记录引用 SKU；若 products.ts 无对应克重真值则写 BLOCKED 不编造），并加 1 条指向 /en/category/paper-bags/ 或对应纸袋 PDP 的自然规格报价内链（确认目标 200）。",
+        "严格锁死：不改该 cluster 的 slug/title/description 字段，不改其他 8 个 cluster 或 3 个 pillar 的任何字段/locale，不改 src/data/blog-data/*.json，不改任何交易页 title/meta，不动 308 重定向规则。"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-02",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-02",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
       "task_id": "FIX-20261121-DOUJIN-RUSH-RESIDUAL",
       "source": "strategy_task_queue",
       "cluster": "zh-hk + en",
@@ -3197,7 +4093,7 @@
         }
       },
       "owner_lane": "ZP-weekly-meta → ZP-daily-content",
-      "status": "SCHEDULED",
+      "status": "CLOSED_SUPERSEDED",
       "priority": 78.0,
       "upstream_inputs": [
         "c109 284imp/1clk/pos10.29 + c109 日期 147imp/0clk/pos9.63（API 实测）",
@@ -3220,8 +4116,52 @@
       },
       "retry_at": "2026-11-27",
       "exit_criteria": "直答块在线+门童全绿+无硬承诺+7/14/28d 复测",
+      "learning_status": "NOT_EVALUATED",
+      "result": " [2026-12-24 host 治理關閉] 原 next_check=2026-11-27 weekly 19:23 已過期近一個月，臨近 C109 12-29 開幕不宜再由車道按 11 月舊模板插入直答塊；其意圖由 TASK-20261228-C109-PREEVENT-EXPECTATION-GATE 以 K3 二選一決策卡吸收。關閉時未改 src。",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N",
+      "source": "strategy_task_queue",
+      "cluster": "en rush-printing-delivery residual body i18n",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 78.0,
+      "upstream_inputs": [
+        "2026-12-24 ZP-k3-review O2: en main CJK 988 baseline",
+        "docs/assets/2026-12-24/cert-faq-d7-prep-audit.json",
+        "2026-12-24 scripts/inquiry-entry-audit.py -> static_form_and_rush_contracts.rush_components_ignoring_locale：除 FAQ 外，RushHero.tsx、RushTimeline.tsx、RushCapacity.tsx、RushPriceTable.tsx、RushCtaForm.tsx、RushFloating.tsx 共 6 個非 FAQ 組件均聲明接收 locale prop 但函數體對 locale 變量 0 引用（僅 RushScenarios.tsx 實際使用 i18n(locale)）。",
+        "RushHero.tsx 第 16 行 H1 硬編碼粵語「即日印刷・即日急件 — 今晚 6 點前落單，聽日中午 12 點前到」，en 與 ja 頁 SSR H1 亦為此中文句（線上實抓確認）。RushHero 為獨立組件，僅被 rush page.tsx import，與首頁 HeroBanner.tsx（同句 slide 文案）無共享文件，改 RushHero 不影響首頁 H1/Hero。",
+        "數據與埋點污染：rush-data.ts RUSH.whatsapp 硬編碼 https://wa.me/8619880851334?text=... 解碼為「我想詢即日印刷」（漏「諮」字病句、0 維度、三語統一發中文、繞過 getWhatsAppLinkProps 統一埋點）；RushHero/RushCtaForm/RushFloating/RushPriceTable 共 10 處硬編碼 data-locale=\"zh-hk\"，導致 en/ja 頁點擊埋點語種全部錯記為 zh-hk。",
+        "rush page.tsx L189-201 底部「最後更新：2026 年 11 月 21 日…相關服務」整段硬編碼繁中且 5 條連結全指 /zh-hk/ 路徑，en/ja 頁同樣渲染（en main CJK 988 的組成部分）。"
+      ],
+      "approval_gate": "前置依赖全部满足：① 2026-12-30 的 T3 FAQ 卡已上线且 k3 独立探针 PASS；② FAQ 批上线满 7 天且无回滚/HOLD 信号；③ 本卡升 READY 须经 K3/主控核準，执行层不得自升；条件化承诺保留",
+      "write_scope": [
+        "先只读盘点 en main 剩余 CJK 所属组件；仅对确认组件的 en 文案字典做最小本地化，不碰 FAQ 刚完成源、title/meta/H1、价格/MOQ/时效数值"
+      ],
+      "production_deploy": null,
+      "online_verify": "en 正文 CJK 由 T3 后实测残留进一步收敛并逐项登记；FAQ 保持 T3 后 mm=0 与英文；zh/ja 不变；200/canonical/H1=1",
+      "retest": {
+        "next_check": "2027-01-06",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-06",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
       "learning_status": "HOLD_NO_LEARNING_CLAIM",
-      "result": null,
+      "result": "",
       "execution_commit": null,
       "decision_record": null
     },
@@ -3303,6 +4243,48 @@
       "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
       "learning_status": "HOLD_NO_LEARNING_CLAIM",
       "result": "Kit ready; no baseline claim before actual probes",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270101-JA-BLOG-META-500DUO-ARTIFACT-FIX",
+      "source": "strategy_task_queue",
+      "cluster": "ja 單篇 Blog cosme 彩盒合版指南頁 meta 含中文語感數字殘跡 500-多個",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 72.0,
+      "upstream_inputs": [
+        "線上 SSR GET 實抓確認 meta description 原句片段：「…パッケージの高級感を演出し棚前転換率アップ。型代不要・版代不要、500-多個小〜大ロット、8-15 日生産、ヤマト運輸…」——其中「500-多個」是中文「多個」直接混入日文句（由歷史區間上限數字清洗把第二個數字洗成「多」所致），同句另有「型代不要・版代不要」屬日文合法詞不誤刪（型代・版代＝製版費，日文正常用語）。",
+        "源頭定位：src/data/blog-data/ja.json 條目 cosmetic-card-boxes-gang-run-japan 的 description 欄位（該 slug 未被 posts['ja'] legacy description 覆蓋，JSON 直接上線，已實抓驗證線上與 JSON 一致）。",
+        "同類但未上線殘跡（預防性記錄，不列入本卡單變量範圍）：ja.json 另有 wedding-red-packet-printing-guide、media-merchandise-box-printing-guide、industrial-nameplate-printing-guide 的 JSON description 也含 100-多個，但當前被 posts['ja'] legacy 日文 description 蓋住未上線；日後若改 legacy 優先序須先清理這 3 處。數據校準日期：2026-12-24。"
+      ],
+      "approval_gate": "須滿足 2027-01-01 日期門且由 host/K3 核準後升 READY + approval_gate_satisfied=true；執行前核查該 slug 自上次正文/描述觸碰以來已滿 7 個完整 PT 日或不在其他 D7 實驗 watch 集合中，車道不得自升。",
+      "write_scope": [
+        "僅允許修改 src/data/blog-data/ja.json 中 cosmetic-card-boxes-gang-run-japan 一個條目的 description 欄位（禁止改 content、title 或其他任何 slug/欄位；不改 page.tsx 優先序）。",
+        "將 500-多個 改為該產品在 products.ts 核實後的真值區間日文表達（如真值為 500～1,000 部則寫 500～1,000個 或對應單位；若真值未核實則寫 小ロットから対応 等不帶虛假數字的表達）；保留 型代不要・版代不要 等正確日文用語與既有條件限制，不新增未拍板承諾。"
+      ],
+      "production_deploy": null,
+      "online_verify": "部署後線上 GET /ja/blog/cosmetic-card-boxes-gang-run-japan/ HTTP 200，meta description 不再含 500-多個 或任何 \\d+-多 中文殘跡、保留日文假名且長度 60–155 字元；title/H1/正文與改前 0 差異。",
+      "retest": {
+        "next_check": "2027-01-01",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-01",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
       "execution_commit": null,
       "decision_record": null
     },
@@ -3426,6 +4408,97 @@
         "verified": "线上三页全绿 14:57 (en a2-posters/zh posters/ja nengajo)",
         "note": "13 处 DHL 运输/急件承诺 → 报价确认; ja small-batch 2-4日残留转 SKU-SEO 任务"
       },
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270105-REMAINING-CJK-FEATURES-I18N",
+      "source": "strategy_task_queue",
+      "cluster": "seo_truth_and_flywheel",
+      "query": [],
+      "baseline": {
+        "status": "NO_CURRENT_BASELINE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {}
+      },
+      "owner_lane": "ZP-daily-content",
+      "status": "SCHEDULED",
+      "priority": 60.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+      ],
+      "approval_gate": "门控到期日 2027-01-05（未到不得提前执行）; 逐条翻译 en/ja 时同步检查承诺真值（如 adhesive「當日可取」与耐候数字必须改条件化报价确认口径而非直译硬承诺）；zh-hk 原文不动",
+      "write_scope": [
+        "src/data/product-specs-i18n.ts（仅 SPEC_I18N 映射键）+ 若改源承诺需同步 products.ts 对应 feature 键名"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-05",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-05",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
+      "execution_commit": null,
+      "decision_record": null
+    },
+    {
+      "task_id": "TASK-20270105-ZH-BOOKS-DEEP-EVIDENCE-30D",
+      "source": "strategy_task_queue",
+      "cluster": "書刊印刷",
+      "query": [
+        "書刊印刷"
+      ],
+      "baseline": {
+        "status": "AVAILABLE",
+        "scope": "all-country GSC query rows; no query/page/country join inferred",
+        "window": "2026-10-14..2026-11-10",
+        "source": ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json",
+        "rows": {
+          "書刊印刷": {
+            "impressions": 140,
+            "clicks": 0,
+            "ctr_pct": 0.0,
+            "position": 35.45,
+            "export_date": "2026-11-19"
+          }
+        }
+      },
+      "owner_lane": "ZP-blog-deepfix",
+      "status": "SCHEDULED",
+      "priority": 60.0,
+      "upstream_inputs": [
+        "docs/assets/2026-12-23/next-stage-task-cards.json",
+        "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+        ".hermes/logs/gsc-2026-11-19-money-keyword-delta.json"
+      ],
+      "approval_gate": "门控到期日 2027-01-05（未到不得提前执行）; 30 天窗口（不承诺 30 天进首页）；装订页数倍数/骑马钉装订上限等数字先用 products.ts 与已核实规格资料，缺真值标「以印前确认」",
+      "write_scope": [
+        "选一篇既有書刊采购指南（优先 book-buying-guide，按现有内链位置）补装订选型矩阵（骑马钉/胶装/铁圈 × 页数范围 × 使用场景）+ 骑马钉飞边与内缩工艺原理及页眉安全边距检查清单；内链分别指向 /zh-hk/category/books/ 与 /zh-hk/product/saddle-stitch-booklets/"
+      ],
+      "production_deploy": null,
+      "online_verify": null,
+      "retest": {
+        "next_check": "2027-01-05",
+        "required_windows": [
+          "7d",
+          "14d",
+          "28d"
+        ]
+      },
+      "retry_at": "2027-01-05",
+      "exit_criteria": "Preserve the current gate; an executor must not promote this task to READY.",
+      "learning_status": "HOLD_NO_LEARNING_CLAIM",
+      "result": "",
       "execution_commit": null,
       "decision_record": null
     },
@@ -3886,7 +4959,7 @@
       "retry_at": null,
       "exit_criteria": "Consume only the bounded scope, record deployment and independent online verification, then retest; DONE history is immutable.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-      "result": null,
+      "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 批次 B D7 前车道只读核验不改 src，须 K3 复核后执行（契约 §〇.五-3）；原记录：",
       "execution_commit": null,
       "decision_record": ".hermes/logs/commercial-truth-decisions-2026-11-13.json"
     },
@@ -4077,7 +5150,7 @@
       "retry_at": "2026-11-06",
       "exit_criteria": "Consume only the bounded scope, record deployment and independent online verification, then retest; DONE history is immutable.",
       "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-      "result": "Dispatched from §6.3 feasibility check; BLOCKED items: 真實刀模(0 files) / C109 倒排(天數未確認) | 20261125-BUILT: 三資產已建置 (src/data/procurement-assets.ts 3資產×3語 + src/components/category/CategoryProcurementAssets.tsx + CategoryPageV9 §11.5 掛載, 5 類目 books/educational/japan-doujin/posters/paper-bags); 全真值復用零新數字, 刀模下載/C109 倒排維持 BLOCKED; tsc 0=0 + zh-hk 簡體 0 + 門童待 commit; push 待 K3 §0.25.10.5 預覽+確認 (commit 留本地)。",
+      "result": "[2026-12-24 幂等核验] ALREADY_VERIFIED_LIVE（线上精确组件标题 4/4 PASS：paper-bags/books/educational/posters）— 车道按契约跳过，禁止重建；原记录：Dispatched from §6.3 feasibility check; BLOCKED items: 真實刀模(0 files) / C109 倒排(天數未確認) | 20261125-BUILT: 三資產已建置 (src/data/procurement-assets.ts 3資產×3語 + src/components/category/CategoryProcurementAssets.tsx + CategoryPageV9 §11.5 掛載, 5 類目 books/educational/japan-doujin/posters/paper-bags); 全真值復用零新數字, 刀模下載/C109 倒排維持 BLOCKED; tsc 0=0 + zh-hk 簡體 0 + 門童待 commit; push 待 K3 §0.25.10.5 預覽+確認 (commit 留本地)。",
       "execution_commit": null,
       "decision_record": null
     },
@@ -4240,18 +5313,18 @@
   ],
   "lane_assignments": {
     "ZP-gsc-feedback": [
-      "GSC-MEASURE-2026-12-18-f2bc40ee31",
-      "GSC-MEASURE-2026-12-18-7dfc8ccac4",
-      "GSC-MEASURE-2026-12-18-8ba60bd637",
-      "GSC-MEASURE-2026-12-18-4c5ebffbea",
-      "GSC-MEASURE-2026-12-18-ffa9859a1b",
-      "GSC-MEASURE-2026-12-18-2d5ea01d64",
-      "GSC-MEASURE-2026-12-18-549df6a371",
-      "GSC-MEASURE-2026-12-18-c3807750ae",
-      "GSC-MEASURE-2026-12-18-cdc0931dc4"
+      "GSC-MEASURE-2026-12-25-f2bc40ee31",
+      "GSC-MEASURE-2026-12-25-7dfc8ccac4",
+      "GSC-MEASURE-2026-12-25-8ba60bd637",
+      "GSC-MEASURE-2026-12-25-4c5ebffbea",
+      "GSC-MEASURE-2026-12-25-ffa9859a1b",
+      "GSC-MEASURE-2026-12-25-2d5ea01d64",
+      "GSC-MEASURE-2026-12-25-549df6a371",
+      "GSC-MEASURE-2026-12-25-c3807750ae",
+      "GSC-MEASURE-2026-12-25-cdc0931dc4"
     ],
     "ZP-weekly-meta": [
-      "GSC-FIX-2026-12-18-87656b1b2c"
+      "GSC-FIX-2026-12-25-87656b1b2c"
     ],
     "ZP-daily-content": [
       "FIX-20261125-SMALLBATCH-WORDING-RESIDUAL",
@@ -4270,7 +5343,7 @@
   "lane_assignment_details": {
     "ZP-gsc-feedback": [
       {
-        "task_id": "GSC-MEASURE-2026-12-18-f2bc40ee31",
+        "task_id": "GSC-MEASURE-2026-12-25-f2bc40ee31",
         "source": "latest_gsc_delta",
         "cluster": "posters-zh-hk",
         "query": [
@@ -4306,21 +5379,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|海報印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-7dfc8ccac4",
+        "task_id": "GSC-MEASURE-2026-12-25-7dfc8ccac4",
         "source": "latest_gsc_delta",
         "cluster": "flyers-zh-hk",
         "query": [
@@ -4356,21 +5429,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|宣傳單張|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-8ba60bd637",
+        "task_id": "GSC-MEASURE-2026-12-25-8ba60bd637",
         "source": "latest_gsc_delta",
         "cluster": "印刷",
         "query": [
@@ -4406,21 +5479,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-4c5ebffbea",
+        "task_id": "GSC-MEASURE-2026-12-25-4c5ebffbea",
         "source": "latest_gsc_delta",
         "cluster": "comiket-ja",
         "query": [
@@ -4456,21 +5529,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|コミケ 印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-ffa9859a1b",
+        "task_id": "GSC-MEASURE-2026-12-25-ffa9859a1b",
         "source": "latest_gsc_delta",
         "cluster": "教材 印刷製本",
         "query": [
@@ -4506,21 +5579,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|教材 印刷製本|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-2d5ea01d64",
+        "task_id": "GSC-MEASURE-2026-12-25-2d5ea01d64",
         "source": "latest_gsc_delta",
         "cluster": "易拉架印刷",
         "query": [
@@ -4556,21 +5629,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|易拉架印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-549df6a371",
+        "task_id": "GSC-MEASURE-2026-12-25-549df6a371",
         "source": "latest_gsc_delta",
         "cluster": "喜帖印刷",
         "query": [
@@ -4606,21 +5679,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|喜帖印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-c3807750ae",
+        "task_id": "GSC-MEASURE-2026-12-25-c3807750ae",
         "source": "latest_gsc_delta",
         "cluster": "小冊子印刷",
         "query": [
@@ -4656,21 +5729,21 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
         "idempotency": "2026-11-19|小冊子印刷|MEASURE"
       },
       {
-        "task_id": "GSC-MEASURE-2026-12-18-cdc0931dc4",
+        "task_id": "GSC-MEASURE-2026-12-25-cdc0931dc4",
         "source": "latest_gsc_delta",
         "cluster": "證書印刷",
         "query": [
@@ -4706,14 +5779,14 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record root-cause evidence and a comparable baseline; assign any subsequent FIX without treating a moving window as an experiment result.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "CONFIRMED_TWO_WINDOW_WORSENING",
@@ -4722,7 +5795,7 @@
     ],
     "ZP-weekly-meta": [
       {
-        "task_id": "GSC-FIX-2026-12-18-87656b1b2c",
+        "task_id": "GSC-FIX-2026-12-25-87656b1b2c",
         "source": "latest_gsc_delta",
         "cluster": "food-packaging-zh-hk",
         "query": [
@@ -4758,14 +5831,14 @@
         "production_deploy": null,
         "online_verify": null,
         "retest": {
-          "next_check": "2026-12-18",
+          "next_check": "2026-12-25",
           "required_windows": [
             "7d",
             "14d",
             "28d"
           ]
         },
-        "retry_at": "2026-12-18",
+        "retry_at": "2026-12-25",
         "exit_criteria": "Record SERP/snippet evidence and one bounded proposal, or HOLD with an explicit blocker; deployment is a separate task.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
         "two_window_direction": "NOT_CONSECUTIVE",
@@ -4827,7 +5900,7 @@
         "retry_at": null,
         "exit_criteria": "【2026-11-27 K3 D3 拍板收窄】① SB 本地內容串（8 條字串 + zh-Hant bullet 語義類，僅 write_scope 7 文件範圍）在線復探 0 命中（含全角/半角破折號變體）；full refund 共享組件（FreeSampleBanner / category-seo-content.ts L4703 / RushDeliveryFAQ / TrustBadgeBlock / WhyChooseUs / ProductWhyChooseUs）【剔出本卡驗收】，歸 FIX-20261127-FULL-REFUND-SITEWIDE 卡（K3 三選一：保留/條件化/刪除）② 不引入新硬承諾（兩工具交叉復掃）③ 门童全量 0 red + tsc 基線不升 ④ online_verify 由獨立验收（k3-review）翻转，lane 不得自翻 PASS",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": "【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW + small-batch T1 HOLD（8.75 保护中）：12-30 前不改 src，须 K3 复核（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】k3-review 11-26 §5.3 = 當前唯一可執行面：en/ja SB 語言殘留（适配行业/結算/{PRODUCT_NAME}/ja 半角交期變體）+ products.ts 17 行適配行業模板 + seo.ts:861 zh-hk meta 後綴；不碰價格（D1 待 K3）、title、full refund（D3 共享組件待 K3）。11-26 18:17 輪 DEFER 之「同域在途」理由已消失。exit_criteria 收窄待 K3-D3。 【2026-11-27 D3 執行】exit_criteria 已按 K3 拍板收窄（SB 本地串 only；full refund 共享組件剔出，歸新卡）。",
         "execution_commit": null,
         "decision_record": null
       },
@@ -4871,7 +5944,7 @@
         "retry_at": "2026-11-26",
         "exit_criteria": "① audit A/B/C/D 表可执行类锚点在线复探 0 命中（语义类非精确串）② 不引入新硬承诺（双工具交叉复扫）③ sku-seo-data.ts 改动走 CSV 重生成且计数断言过 ④ 门童全量 0 red + tsc 基线不升 ⑤ online_verify 由 k3-review 独立翻转",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": "【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 前只读核验不改 src，避免叠加旧批变量污染固定词复测（契约 §〇.五-3）；原记录：【2026-11-27 執行指引】執行 SSoT = .hermes/logs/2026-11-26-ZP-k3-review.md §5.1（逐條 live 基線 + 半全角變體掃描 + 驗收/STOP_IF）；11-26 輪 DEFER 之「同域在途」理由已消失；① 類可執行，② 類仍等 K3-D2（車價×10）。",
         "execution_commit": null,
         "decision_record": null
       },
@@ -4917,7 +5990,7 @@
         "retry_at": null,
         "exit_criteria": "① 12 页直答块在线且首 150 字三问直答 ② WA 预填 7 字段全页在位 ③ 文案层 GSC/探针黑话 0 命中（门童 #16）+ 编造数字 0 命中（门童 #1）④ 无新增硬承诺（两工具交叉复扫）⑤ 门童全量 0 red + tsc 基线不升 ⑥ online_verify 由 k3-review 独立翻转 ⑦ 下轮 W4 探针复测直答块形态",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": "K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：food-boxes/a2/transparent 涉 12-29/12-30 复测窗与 G2 排期，12-30 前不改 src（契约 §〇.五-3）；原记录：K3 2026-11-26 02:29 拍板：批准直答块方案与排程（门禁①满足），批2 定位正确性/承接层「先行」不等五条件门；A1 直答块选 Variant A（产线标注稿）。批2 内容基准=重要文件/2026-11-26-g1-direct-answer-blocks-3pages-draft-v1.md（页1 food-boxes/页2 a2-posters/页4 transparent-stickers 成稿，含竞品对照与逐页实验卡；v1.1 已修正 transparent 5-7 工作天、A2 生产以报价确认，与母提案真值矩阵对齐）+ 母提案 proposal-20261125-g1-direct-answer-blocks.md（页5/6/7/11/12 沿用三行式模板同批）。18:00 截单句：K3 批准含 18:00 之草案且来源已标=线上 rush 服务页现行口径，视为门禁④ SSoT 确认；全部保留条件化后缀，k3-review 上线独立复核。仍保留的门槛：批1（页3/8/9/10）价格位回填继续等 PRICE-TRUTH-GAPS 四项真值（门禁②）；title/meta 冻结面不动（门禁⑤，A1 title 去价属裁决④执行面，11-28 D2 解冻后另批）；批2 每页单变量分批落地（food-boxes→transparent→a2→其余5页），不走一次全上。执行顺序建议：批2 今晚 18:17 daily 起按页分批；批3 口径问（transparent 5-7 vs removable 3-5）入 K3 问清单。【預檢 2026-11-26 12:2x】owner_lane 由「ZP-daily-content（批准后）」正規化（批准已於 02:29 記錄，後綴屬殘留標註導致協同板精確匹配落空）；草案升 v1.2（四處真值修正：30-50% 無源刪除、A1 急件 HK$15→16、transparent en 2-3d→5-7d、A2 300 張 2.2→2.24），預檢報告 .hermes/logs/2026-11-26-g1-batch2-precheck.md。",
         "execution_commit": null,
         "decision_record": null
       }
@@ -4961,7 +6034,7 @@
         "retry_at": null,
         "exit_criteria": "Consume only the bounded scope, record deployment and independent online verification, then retest; DONE history is immutable.",
         "learning_status": "BASELINE_CAPTURED_NO_OUTCOME",
-        "result": null,
+        "result": "[2026-12-24 冻结避让] SKIPPED_DUE_TO_D7_FREEZE_WINDOW：12-30 批次 B D7 前车道只读核验不改 src，须 K3 复核后执行（契约 §〇.五-3）；原记录：",
         "execution_commit": null,
         "decision_record": ".hermes/logs/commercial-truth-decisions-2026-11-13.json"
       }
@@ -5029,40 +6102,40 @@
   "scheduler_health": [
     {
       "lane": "ZP-daily-content",
-      "state": null,
-      "last": null,
-      "next": null,
-      "last_task_result": null,
+      "state": "Disabled",
+      "last": "2026-12-09 18:17:02",
+      "next": "2026-12-25 18:17:00",
+      "last_task_result": 0,
       "status": "OBSERVED",
       "natural_recovery": "NOT_PROVEN",
       "evidence": ".hermes/tmp/scheduler-inspection-20261114.json"
     },
     {
       "lane": "ZP-weekly-meta",
-      "state": null,
-      "last": null,
-      "next": null,
-      "last_task_result": null,
-      "status": "OBSERVED",
+      "state": "Disabled",
+      "last": "2026-12-04 19:53:03",
+      "next": "2026-12-25 19:23:00",
+      "last_task_result": 2147946720,
+      "status": "BLOCKED_INFRA",
       "natural_recovery": "NOT_PROVEN",
       "evidence": ".hermes/tmp/scheduler-inspection-20261114.json"
     },
     {
       "lane": "ZP-blog-deepfix",
-      "state": null,
-      "last": null,
-      "next": null,
-      "last_task_result": null,
-      "status": "OBSERVED",
+      "state": "Disabled",
+      "last": "2026-12-06 09:20:56",
+      "next": "2026-12-26 20:17:00",
+      "last_task_result": 2147946720,
+      "status": "BLOCKED_INFRA",
       "natural_recovery": "NOT_PROVEN",
       "evidence": ".hermes/tmp/scheduler-inspection-20261114.json"
     },
     {
       "lane": "ZP-k3-review",
-      "state": null,
-      "last": null,
-      "next": null,
-      "last_task_result": null,
+      "state": "Disabled",
+      "last": "2026-12-09 12:05:01",
+      "next": "2026-12-25 12:05:00",
+      "last_task_result": 0,
       "status": "OBSERVED",
       "natural_recovery": "NOT_PROVEN",
       "evidence": ".hermes/tmp/scheduler-inspection-20261114.json"
@@ -5071,8 +6144,8 @@
   "reviews": {
     "weekly": {
       "available": true,
-      "path": ".hermes/logs/periodic-review-weekly-2026-12-11.json",
-      "review_date": "2026-12-11"
+      "path": ".hermes/logs/periodic-review-weekly-2026-12-18.json",
+      "review_date": "2026-12-18"
     },
     "monthly": {
       "available": true,

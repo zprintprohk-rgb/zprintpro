@@ -1,0 +1,19 @@
+{
+  "action": "start",
+  "lane": "ZP-blog-deepfix",
+  "day": "2026-12-19",
+  "run_id": "ZP-blog-deepfix-20261219T201715-3500",
+  "idempotency_key": "fbb71c3499f3cb46",
+  "same_day_bus_rows": [],
+  "duplicate_idempotency_key": false,
+  "trigger_layer": "DSH",
+  "dry_run": false,
+  "preflight_exit": 0,
+  "preflight_tail": [
+    "  [OK  ] lane_status_available: verdict=ATTENTION problems=4; refreshed_stale=False; refresh=not_needed",
+    "  [OK  ] coordination_board: coordination board rebuilt",
+    "  [OK  ] lock_acquired: F:\\zprintpro-nextjs\\.hermes\\locks\\lane.lock"
+  ],
+  "status": "OK",
+  "started_at": "2026-12-19 20:17:16"
+}
