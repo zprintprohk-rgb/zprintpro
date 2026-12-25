@@ -1,0 +1,34 @@
+{
+  "switched_at": "2026-12-25T11:22:18+08:00",
+  "previous_model": {
+    "provider": "kimi-coding",
+    "model": "k3d2-flash",
+    "reasoning_effort": "low"
+  },
+  "provider": "deepseek-official",
+  "model": "deepseek-flash",
+  "model_display_name": "DeepSeek-V4.1-Flash",
+  "reasoning_effort": "high",
+  "ordered_by": "K3 2026-12-25 11:19 指令：5 条定时任务车道用 DeepSeek Harness 来执行就它做执行层，现在里面有钱",
+  "balance_verified_cny": "9.97",
+  "balance_currency": "CNY",
+  "balance_available": true,
+  "balance_verified_at": "2026-12-25T11:21:00+08:00",
+  "official_balance_endpoint": "https://api.deepseek.com/user/balance",
+  "smoke_test": {
+    "session_id": "session-b9695725-08b5-4216-9fa3-f84c813562a2",
+    "request_header": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "maxTokens": 256000
+    },
+    "turn_end_kind": "completed",
+    "no_402": true,
+    "balance_before_cny": "9.97",
+    "balance_after_cny": "9.97",
+    "note": "极短提示词单次成本低于 0.01 元四舍五入精度，余额两次查询均 9.97；turn/end=completed 证明真实推理已通"
+  },
+  "windows_ZP_tasks_disabled_kept": true,
+  "trigger_layer": "DSH 桌面原生 schedule（DeepSeek Harness.exe PID 25308 在线进程内生效 + cordis.patch.yml 持久化一致）"
+}

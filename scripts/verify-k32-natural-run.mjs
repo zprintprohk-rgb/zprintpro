@@ -16,6 +16,20 @@ const SCRIPT_REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const LANES = ['ZP-daily-content', 'ZP-weekly-meta', 'ZP-blog-deepfix', 'ZP-k3-review', 'ZP-cron-watchdog'];
 const GOOD_VERDICTS = new Set(['OK', 'PARTIAL', 'NO_OP']);
 const EXPECTED_MODEL = { provider: 'kimi-coding', model: 'k3d2-flash', reasoningEffort: 'low' };
+
+// 2026-12-25: K3 拍板切回 DeepSeek Harness 官方模型执行层。按投递时间切窗期望模型，
+// 切换前（含 12-24 K3.2 自然轮历史复核）仍期望 K3.2，切换后投递期望 dsh-provider-switch-state.json 记录的 DeepSeek 配置。
+function expectedModelFor(delivery, repo) {
+  try {
+    const p = path.join(repo, '.hermes', 'logs', 'dsh-provider-switch-state.json');
+    if (!fs.existsSync(p)) return EXPECTED_MODEL;
+    const st = JSON.parse(fs.readFileSync(p, 'utf8'));
+    if (delivery?.deliveredAt && st.switched_at && Date.parse(delivery.deliveredAt) >= Date.parse(st.switched_at) && st.provider && st.model) {
+      return { provider: st.provider, model: st.model, reasoningEffort: st.reasoning_effort };
+    }
+  } catch { /* fallback to EXPECTED_MODEL */ }
+  return EXPECTED_MODEL;
+}
 const GRACE_MIN = 45;
 
 function localDay(value) {
@@ -276,8 +290,9 @@ export function verifyNaturalRun(options) {
   const delivery = chooseDelivery(index, lane, day, expectedStart);
   const session = inspectSession(options.sessionsDir || path.join(os.homedir(), '.dsh', 'sessions'), delivery);
   const latestHeader = session.headers.slice().sort((a, b) => a.time - b.time).at(-1) || null;
-  const modelOk = Boolean(latestHeader && latestHeader.provider === EXPECTED_MODEL.provider
-    && latestHeader.model === EXPECTED_MODEL.model && latestHeader.reasoningEffort === EXPECTED_MODEL.reasoningEffort);
+  const expectedModel = expectedModelFor(delivery, repo);
+  const modelOk = Boolean(latestHeader && latestHeader.provider === expectedModel.provider
+    && latestHeader.model === expectedModel.model && latestHeader.reasoningEffort === expectedModel.reasoningEffort);
   const run = selectBusRun(repo, lane, day, delivery);
   const busOk = Boolean(run && GOOD_VERDICTS.has(run.verdict) && run.report_auto_generated !== true);
   const report = selectReport(repo, lane, day);
@@ -300,7 +315,7 @@ export function verifyNaturalRun(options) {
     }
   }
   const evidence = {
-    model_header: { ok: modelOk, expected: EXPECTED_MODEL, observed: latestHeader, headers_after_delivery: session.headers.length, session_log_error: session.error },
+    model_header: { ok: modelOk, expected: expectedModel, observed: latestHeader, headers_after_delivery: session.headers.length, session_log_error: session.error },
     bus_run: { ok: busOk, run_id: run?.run_id || null, verdict: run?.verdict || null, ended_at: run?.ended_at || null, blocked_reason: run?.blocked_reason || null },
     daily_report: { ok: reportOk, ...(report || { file: null }) },
     schedule_delivery: { ok: scheduleOk, scheduled_at: delivery?.scheduledAt || null, delivered_at: delivery?.deliveredAt || null, target_session: delivery?.targetSessionId || null, last_delivery_now: index.last_delivered_at_utc },
@@ -421,6 +436,29 @@ function selftest() {
     checks.push(['external_node_zstd_fallback_decodes_frames', decoded === sampleText.slice(0, 20) + sampleText.slice(20)]);
   } catch (e) {
     checks.push(['external_node_zstd_fallback_decodes_frames', false]);
+  }
+
+  // 11th check: post-switch delivery (2026-12-25 12:05) expects funded DeepSeek config from switch-state file.
+  try {
+    const dayDs = '2026-12-25';
+    const expDs = localScheduleDate(dayDs, '12:05');
+    const delivDs = { scheduledAt: expDs.toISOString(), deliveredAt: new Date(expDs.getTime() + 5000).toISOString(), targetSessionId: sessionId };
+    fs.writeFileSync(path.join(repo, '.hermes', 'logs', 'dsh-provider-switch-state.json'), JSON.stringify({
+      switched_at: '2026-12-25T11:22:18+08:00', provider: 'deepseek-official', model: 'deepseek-flash', reasoning_effort: 'high', balance_available: true,
+    }));
+    fs.rmSync(path.join(repo, '.hermes', 'locks', 'lane.lock'), { force: true });
+    fs.writeFileSync(path.join(repo, '.hermes', 'cron-lanes.json'), JSON.stringify({ lanes: [{ task: lane, start: '12:05' }] }));
+    fs.writeFileSync(schedFile, JSON.stringify({ tables: { tasks: { testds: { record: { id: 'testds', title: lane, prompt: `對應車道：\`${lane}\``, rrule: 'FREQ=DAILY' }, status: 'active', lastDelivery: delivDs, deliveryHistory: { records: [delivDs] } } } } }));
+    const dsBase = expDs.getTime() + 12000;
+    const dsLog = [ev('request/header', dsBase, { header: { config: { provider: 'deepseek-official', model: 'deepseek-flash', reasoningEffort: 'high' } } }), ev('turn/end', dsBase + 5000, { reason: { kind: 'completed' } })].join('\n') + '\n';
+    fs.writeFileSync(logFile, makeZstd([dsLog]));
+    const dsRepoRun = { run_id: 'rds', lane, fired_at: `${dayDs} 12:05:06`, ended_at: `${dayDs} 12:10:00`, verdict: 'PARTIAL', report_auto_generated: false };
+    fs.writeFileSync(path.join(repo, '.hermes', 'logs', 'lane-runs.jsonl'), JSON.stringify(dsRepoRun) + '\n');
+    fs.writeFileSync(path.join(repo, '.hermes', 'logs', `${dayDs}-${lane}.md`), 'VERDICT: PARTIAL\nCONSUMED: x\nDELIVERED: x\nNEXT: y\n');
+    const dsRes = verifyNaturalRun({ ...baseOpts, date: dayDs, now: new Date(expDs.getTime() + 30 * 60000) });
+    checks.push(['post_switch_delivery_expects_deepseek_model', dsRes.status === 'VERIFIED_PASS' && dsRes.evidence.model_header.expected.model === 'deepseek-flash']);
+  } catch (e) {
+    checks.push(['post_switch_delivery_expects_deepseek_model', false]);
   }
 
   const failed = checks.filter(([, ok]) => !ok);

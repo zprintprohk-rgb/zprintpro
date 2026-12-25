@@ -2175,7 +2175,7 @@
    "write_scope": [
     "docs/assets/<当日>/ 生成器产物、.hermes/logs/<date>-ZP-weekly-meta.md、strategy-feedback 规定输出"
    ],
-   "approval_gate": "门控到期日 2026-12-25（未到不得提前执行）; 模型已切至 kimi-coding/k3d2-flash：历史 DeepSeek 402 request_human 不阻断本轮（详见 lane-results-bus-contract §〇.五-2）；仅本轮自身真实返回 402/QUOTA 才写 BLOCKED 立即收尾",
+   "approval_gate": "门控到期日 2026-12-25（未到不得提前执行）; 模型已按 K3 2026-12-25 11:19 指令于 11:22 切回 deepseek-official/deepseek-flash/high（原 12-23 kimi 切换为阶段史实）：历史 DeepSeek 402 request_human 不阻断本轮（详见 lane-results-bus-contract §〇.五-2）；仅本轮自身真实返回 402/QUOTA 才写 BLOCKED 立即收尾",
    "owner_lane": "ZP-weekly-meta",
    "status": "SCHEDULED",
    "next_check": "2026-12-25",

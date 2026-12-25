@@ -99,15 +99,26 @@ const SUCCESS_VERDICTS = new Set(FINALIZABLE_VERDICTS);
  */
 // 2026-12-23 21:20 K3 拍板：DSH 默认模型切到 kimi-coding/k3d2-flash。若当前默认 provider 已非
 // deepseek-official，则历史 deepseek-official 402 属切换前旧轮，下一自然轮应用新模型 retry 而非 request_human。
-function currentDshDefaultProvider() {
+function currentDshDefaultModel() {
   try {
     const p = process.env.DSH_DESKTOP_PATCH || 'C:\\Users\\Administrator\\.dsh\\profiles\\desktop\\cordis.patch.yml';
     if (!fs.existsSync(p)) return null;
     const txt = fs.readFileSync(p, 'utf8');
     const m = txt.match(/- id:\s*agent-default-model[\s\S]*?(?=\n- id:|$)/);
     if (!m) return null;
-    const pm = m[0].match(/\bprovider:\s*['"]?([^\s'"]+)['"]?/);
-    return pm ? pm[1] : null;
+    const pick = (k) => { const x = m[0].match(new RegExp('\\b' + k + ':\\s*[\'"]?([^\\s\'"]+)[\'"]?')); return x ? x[1] : null; };
+    const provider = pick('provider');
+    return provider ? { provider, model: pick('model'), reasoningEffort: pick('reasoningEffort') } : null;
+  } catch { return null; }
+}
+function currentDshDefaultProvider() {
+  return currentDshDefaultModel()?.provider || null;
+}
+function readFundedSwitchState() {
+  try {
+    const p = path.join(REPO, '.hermes', 'logs', 'dsh-provider-switch-state.json');
+    if (!fs.existsSync(p)) return null;
+    return JSON.parse(fs.readFileSync(p, 'utf8'));
   } catch { return null; }
 }
 
@@ -131,9 +142,23 @@ function recoveryPlan(status, lane, day, notes, exitCode) {
   if (status === 'FAILED') {
     if (/Insufficient Balance|\bQUOTA\b|status["']?\s*[:=]\s*402|余额不足/i.test(n)) {
       const curProv = currentDshDefaultProvider();
+      const sw = readFundedSwitchState();
+      if (sw && sw.balance_available === true && sw.switched_at) {
+        const swMs = Date.parse(sw.switched_at);
+        const isoTimes = (n.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?/g) || []).map(Date.parse).filter(Number.isFinite);
+        const preSwitch = isoTimes.length ? Math.max(...isoTimes) < swMs : String(day) < String(sw.switched_at).slice(0, 10);
+        if (preSwitch) {
+          return { action: 'retry',
+                   reason: `历史 DeepSeek 402 发生在 2026-12-25 充值恢复切回 DeepSeek 之前（零余额旧轮）；K3 12-25 已拍板切回 deepseek-official/deepseek-flash 且实测余额 ¥${sw.balance_verified_cny} 可用，历史 402 闭合，下一自然轮重试`,
+                   evidence: (notes.join(' ; ') || `lane=${lane} day=${day}`).slice(0, 320), retry_after_days: 0 };
+        }
+        return { action: 'request_human',
+                 reason: `充值恢复切回 DeepSeek 后新轮仍返回 402 Insufficient Balance（当前默认 provider=${curProv}）：余额 ¥${sw.balance_verified_cny} 可能已耗尽或 key 异常；立即熔断禁止自动重试烧额度，需 K3 加充或拍板`,
+                 evidence: (notes.join(' ; ') || `lane=${lane} day=${day}`).slice(0, 360), retry_after_days: null };
+      }
       if (curProv && curProv !== 'deepseek-official') {
         return { action: 'retry',
-                 reason: `历史 DeepSeek 402 属默认模型切换前旧轮；当前 DSH 默认 provider=${curProv}（kimi-coding/k3d2-flash 已由 K3 2026-12-23 拍板切换），下一自然轮用新模型重试，不需 DeepSeek 充值`,
+                 reason: `历史 DeepSeek 402 属默认模型切换前旧轮；当前 DSH 默认 provider=${curProv}，下一自然轮重试`,
                  evidence: (notes.join(' ; ') || `lane=${lane} day=${day}`).slice(0, 320), retry_after_days: 0 };
       }
       return { action: 'request_human',
@@ -696,7 +721,7 @@ function main() {
     states_doc: 'pending -> running -> completed | failed -> {pending,dead_letter} | blocked -> {pending,dead_letter} | quarantined -> {pending,dead_letter} | skipped',
     recovery_actions_doc: 'retry (瞬时/外部原因, 下轮重跑) | modify_payload (输入/前置变了, 先改入参) | request_human (需 K3 动作, 附可粘贴命令) | abort (设计缺陷/红线, 停手撞墙)',
     consumers: {
-      primary: '执行层 (DSH 五车道；2026-12-23 21:07 起默认模型 kimi-coding/k3d2-flash) — 见 .hermes/cron-prompts/lane-results-bus-contract.md; 每轮开工先读 run-context-<lane>.json + 本文件',
+      primary: `执行层 (DSH 五车道；当前默认模型 ${JSON.stringify(currentDshDefaultModel())}；最近一次切换状态见 .hermes/logs/dsh-provider-switch-state.json) — 见 .hermes/cron-prompts/lane-results-bus-contract.md; 每轮开工先读 run-context-<lane>.json + 本文件`,
       secondary: 'K3 复盘 (k3-ceo-daily-review.md v2) — 把结果翻成次日指令',
     },
     need_human: problems.map((p) => ({ problem: p, hint: '见对应 lane 的 recovery_plan; K3 动作类问题请一次性处理' })),
