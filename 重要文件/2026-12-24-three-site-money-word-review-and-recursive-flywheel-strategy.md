@@ -886,3 +886,15 @@ K3 已确认：**邮件落箱链路通了（已收到数封测试邮件），后
   - 共享契约 `§〇.五-2` 顶部、晨间模型快照附注及 weekly 任务卡 `approval_gate` 的旧模型短语均已同步更新。回滚方式：官方 RPC `settings/update` 指回 `kimi-coding / k3d2-flash / low` 或从上述备份目录恢复。
 
 数据来源: DeepSeek 官方 `/user/balance` API（2026-12-25 11:21 实测）、DSH 本地网关 RPC `settings/describe` / `settings/update` / `models/catalog` 返回、隔离 smoke 会话 `session-b9695725-08b5-4216-9fa3-f84c813562a2` 解码日志（`request/header` 与 `turn/end`）、`C:\Users\Administrator\.dsh\sessions\--F-zprintpro-nextjs--\` 下 12-20～12-23 会话多帧 zstd 请求头统计、PowerShell `Get-ScheduledTask -TaskName 'ZP-*'` 实测状态与 LastRunTime、`.hermes/logs/lane-runs.jsonl`（206 行）与重算后的 `lane-status.json`。切换生效时间为 2026-12-25 11:22:18+08:00，今日 12:05 `ZP-k3-review` 将是切回 DeepSeek 后的首个自然定时轮。
+
+
+### 20.8 五车道实际投递指令统一更新（2026-12-25 11:45 在线生效）
+
+- **K3 11:29 指令**：按 12-20 与本文件最新战略更新五车道定时任务指令。本次同时更新仓库指令源与 DSH 现役任务的内联 prompt，避免“只改文档、实际仍跑旧指令”。五段内联指令统一包含：真实主链路、GSC 固定 zh126／en213／ja12 词集、observed_main_page／target_url 双语义、审批门、冻结期只读、合法 NO_OP、start／finish 总线与 402 熔断。
+- **仓库 SSoT**：更新 `harness-independent-review-20261120.md`、`harness-daily-growth-20261120.md`、`harness-weekly-monthly-review-20261120.md`、`harness-blog-single-fix-20261120.md`，新增 `harness-cron-watchdog-20261225.md`，并在 `.hermes/cron-lanes.json` 登记 watchdog prompt。每份以 `DSH_INLINE_START/END` 标记唯一投递段，详细规则保留在标记段之后。
+- **实际生效方式**：通过运行中 DSH 的官方 `schedule/view → schedule/edit(patch.prompt) → schedule/view` RPC 更新五个既有 schedule ID；没有直接覆写 `schedule.json`。服务于 11:45:35 回读验证 **5/5 PASS**，prompt SHA-256 与仓库标记段逐一一致。`updatedAt` 仅由服务按正常编辑机制自动推进，未手工指定。
+- **排程不变**：k3-review 每日 12:05、watchdog 每日 18:07、daily 每日 18:17、weekly 周五 19:23、blog 周六 20:17；五个 target.create.cwd 均保持 `F:\zprintpro-nextjs`，status 均 active，rrule／scheduledAt／lastDelivery 均未变化。Windows `\ZP-*` 继续 Disabled，未手工 run、未新建任务、未触发构建或 push。
+- **旧口径清除**：k3-review／watchdog 改为 DSH delivery＋目标 session 真实 turn 与模型头＋bus＋当日报告对账；daily 以当日 GSC API query×page 为主证据，不再以旧 UI xlsx 为主；weekly 以 GSC KPI 与官方 Generative AI performance／Insights 为 GEO 基线，无官方档写 `NO_COMPARABLE_GEO_BASELINE`；blog 修正旧 23:47，并锁定 12-26 唯一预放行 calendar 卡的单文件、单字段、单变量边界。
+- **可重复工具**：`scripts/update-dsh-lane-prompts.py` 默认仅校验与生成计划，`--apply` 才通过官方 RPC 更新；包含五 ID 精确匹配、跨车道 token／反引号／旧口径断言、目标 cwd 检查、optimistic revision、更新前后非 prompt 字段与 lastDelivery 不变性检查。`py_compile`、五段 PREPARE、JSON 解析、diff check 均通过；`cron-prompts-exemption-guard` exit 0，只有既存幽灵台账与 review 过期警告，非本批新增阻断。
+
+数据来源：DSH 官方 RPC 实时返回（2026-12-25 11:45:35）、`docs/assets/2026-12-25/dsh-lane-prompt-update-plan.json`、`dsh-lane-prompt-before.json`、`dsh-lane-prompt-update-verification.json`、五份仓库 prompt 与 `.hermes/cron-lanes.json`。本节只证明指令已经在线更新，不把后续自然轮尚未产生的 delivery、报告或 SEO 成效提前记为完成。
