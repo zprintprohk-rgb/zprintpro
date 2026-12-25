@@ -107,7 +107,12 @@ function scanLocaleMismatch(content, file, rule) {
 async function scan(files) {
   const allHits = [];
   for (const file of files) {
-    if (common.isExemptPath(file)) continue;  // 品牌分层不豁免任何路径
+    // 2026-12-25 修复 (与 common.js FULL_EXEMPT_PATHS 口径对齐):
+    //   「规则书 / 证据日志」类路径 (.hermes/logs|reports|memory|geo、AGENTS.md 等不上线内容) 为全规则豁免;
+    //   本守卫此前仅 common.isExemptPath 放行 EXEMPT_PATHS, 而自定义 scanLocaleMismatch 不走 common.scanRule
+    //   → .hermes/logs 审计 JSON 内逐字记录的页面文本必被 BRAND_LOCALE_MISMATCH 误拦 (2026-12-25 归档实证 407 命中)。
+    //   上线面 (src/ public/) 强制扫描不变。
+    if (common.isExemptPath(file) || (common.isFullExemptPath && common.isFullExemptPath(file))) continue;
 
     let content;
     try {
