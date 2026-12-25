@@ -740,12 +740,18 @@ function main() {
     const L = [];
     L.push('# 定时任务状态 (lane-status)');
     L.push('');
-    L.push(`> 生成: ${out.generated_local} · 触发层: Windows Task Scheduler \`\\ZP-*\` → \`.hermes/cron-run/*.cmd\` → \`dsh --profile headless\``);
+    // K3-20261225-01: md 头部触发层真值 — 与 JSON trigger_layers 同源, 不得再把 Windows 写成现行触发层
+    L.push(`> 生成: ${out.generated_local} · 触发层: ${out.trigger_layers.dsh.status === 'OK'
+      ? `DSH schedule（唯一真触发层, active_lanes=${out.trigger_layers.dsh.active_lanes}）`
+      : out.trigger_layer}`);
+    if (out.trigger_layers.dsh.status === 'OK') {
+      L.push(`> Windows \`\\ZP-*\`: **DISABLED_BY_DESIGN**（${out.trigger_layers.windows.since} 起, 防双跑; 不得并行启用; 下表「Windows 快照」列仅为历史参考, 非现行触发）`);
+    }
     L.push(`> 结构记录来源: \`${out.bus_file}\` (${out.bus_records} 条真实记录${out.bus_records_test_excluded ? `, 已排除 ${out.bus_records_test_excluded} 条自测记录` : ''}, 逐步接入中) · 兜底证据: wrapper 原始日志 \`.hermes/logs/cron-ZP-*.log\``);
     L.push(`> SSoT: \`${out.source_of_truth}\``);
     L.push(`> **verdict: ${out.verdict}**${problems.length ? ' — ' + problems.join(' ; ') : ''}`);
     L.push('');
-    L.push(`| lane | 触发 | 近 ${DAYS} 天逐日 verdict | state | 最近报告 | 调度器 LastRun / Result / Next | 证据日志 |`);
+    L.push(`| lane | 触发 | 近 ${DAYS} 天逐日 verdict | state | 最近报告 | Windows 快照 LastRun / Result / Next（已停用, 仅参考） | 证据日志 |`);
     L.push('|------|------|----------------------|-------|----------|-------------------------------|----------|');
     for (const l of lanesOut) {
       const flags = l.days.map((d) => `${d.day.slice(5)}:${d.status}`).join(' ') || '—';

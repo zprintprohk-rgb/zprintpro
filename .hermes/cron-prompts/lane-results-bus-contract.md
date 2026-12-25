@@ -410,3 +410,10 @@ SKU SEO 只改 `zprintpro-sku-seo-data.csv` 后运行 `scripts/csv-to-sku-seo.mj
 4. **按 verdict 分工**：`INTENDED_HOLDS` 不重写；`SPLIT` 只做已拍板 PDP→hub 的自然回链与分工提示；`BLOG_SWALLOWS` 先强主转化页并补 Blog 首屏／文末精准锚，主转化页上线满 7 天且已有拍板后才削 Blog 标题钩子；`INTENDED_ABSENT` 先核页面可索引与真实内容；`NO_DATA` 只记缺行，不等于零需求。禁止因多 URL 直接删页、canonical、301、noindex 或新建近义 Blog。
 5. **车道耦合而非重复生产**：daily 每轮最多一个已批准转化页小批；Blog 只补决策证据和指向主转化页的锚；weekly 用同词、同 URL、同聚合范围复测并最多提一个 CTR 变量；k3 独立线上复验，不改 src。任何车道不得把其他车道的交付重写一遍。
 6. **完成判据**：报告必须分别列真实 src／脚本 diff、commit、Cloudflare 部署与线上 URL 探针；只有报告或本地文件不算上线。`BLOG_SWALLOWS 12→≤3、INTENDED_HOLDS 18→≥26` 是以 2026-12-07 为基线的管理目标，不是当前结果，也不构成排名首页承诺。
+## 十、2026-12-25 host 预执行：两张 bounded 非 src 工具真值卡已完成（daily 18:17 幂等确认即可，勿重做）
+
+> 来源：`.hermes/logs/2026-12-25-ZP-k3-review.md` §4（卡 `K3-20261225-01-STATUS-MD-DSH-TRUTH` / `K3-20261225-02-VERIFIER-ZSTD-RUNTIME-DISCOVERY`）。host 已于 2026-12-25 12:33–12:38 在 18:07 watchdog 自然窗前完成两卡全部写域与验收；daily 下一自然窗只需读证据 + 幂等记 `ALREADY_DONE`，不得重跑修复或扩大范围。
+
+1. **K3-20261225-01（DONE by host）**：`scripts/lane-status.mjs` md 头部与表头已改为与 JSON `trigger_layers` 同源——头部明示「DSH schedule（唯一真触发层, active_lanes=5）」，Windows 只写 `DISABLED_BY_DESIGN`（历史参考列已改名「Windows 快照…（已停用, 仅参考）」）；`node scripts/lane-status.mjs --days=7` 已重生成 `.hermes/logs/lane-status.md`（exit 1 = 既有合法 ATTENTION 语义，不硬判 exit 0）；JSON `trigger_layers` 未变（dsh.active_lanes=5、windows DISABLED_BY_DESIGN）。未改任何 lane verdict / schedule 时间 / trigger 判定。
+2. **K3-20261225-02（DONE by host）**：`scripts/verify-k32-natural-run.mjs` 的 `nodeBinCandidates()` 已加 DSH bundled Node 候选（`%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\node\bin\node.exe`，实测 v24.22.3 zstd=true）；默认 node 跑 `--selftest` = **11/11 PASS exit 0**；`--date=2026-12-25 --lane=ZP-k3-review` 实跑 = **exit 0 `VERIFIED_PASS`、all_five_evidence_pass=true**（`NO_ZSTD_CAPABLE_NODE_FOUND` 不再出现）；expectedModel / verdict 门禁 / `.dsh` 配置均未改。
+3. **边界**：两卡均零 `src/`、零页面、零 queue 状态、零 schedule 变更、零 push；今晚 18:07 watchdog / 18:17 daily / 19:23 weekly 照常自然轮，daily 收尾把两卡记 `ALREADY_DONE`（evidence = 本节 + git log 对应 commit）。

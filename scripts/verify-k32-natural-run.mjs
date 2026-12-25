@@ -123,6 +123,13 @@ function nodeBinCandidates() {
   list.push(process.execPath);
   if (process.env.KIMI_DESKTOP_RUNTIME_NODE) list.push(process.env.KIMI_DESKTOP_RUNTIME_NODE);
   list.push('C:\\Users\\Administrator\\AppData\\Local\\Programs\\Kimi\\Kimi.exe');
+  // K3-20261225-02: DSH bundled Node (现役执行层 runtime) — 切回 DeepSeek Harness 后默认 node v20 无 zstd,
+  // 须把 DSH bundled runtime 加入探测, 否则车道内跑本验收器回 exit 2 NO_ZSTD_CAPABLE_NODE_FOUND。
+  const dshBundledNode = path.join(
+    process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'),
+    'Programs', 'DeepSeek Harness', 'resources', 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin', 'node.exe',
+  );
+  list.push(dshBundledNode);
   list.push('C:\\Program Files\\nodejs\\node.exe');
   for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
     if (dir) list.push(path.join(dir, 'node.exe'));
