@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import hashlib
 import json
@@ -867,9 +868,57 @@ def selftest() -> int:
         raise AssertionError("shape gate must reject empty zh/en maps")
     t("shape_gate_blocks_empty_zh_en", _shape_gate)
 
-    def _resolve_bundle() -> None:
+    def _selftest_tempdir() -> Path:
+        """K3-20261226-01: lane-safe selftest temp selection.
+
+        优先系统 temp；系统 temp 不可写（DSH lane 沙箱曾出现）才回退 workspace
+        .hermes/tmp。创建失败 fail-safe 抛 RuntimeError，由调用方决定是否跳过。
+        """
         import tempfile
-        tmp_root = Path(tempfile.mkdtemp(prefix="wm-selftest-", dir=str(find_repo_root(Path(__file__)) / ".hermes" / "tmp")))
+        try:
+            return Path(tempfile.mkdtemp(prefix="wm-selftest-"))
+        except OSError:
+            fallback_root = find_repo_root(Path(__file__)) / ".hermes" / "tmp"
+            fallback_root.mkdir(parents=True, exist_ok=True)
+            return Path(tempfile.mkdtemp(prefix="wm-selftest-", dir=str(fallback_root)))
+
+    def _selftest_rmtree(p: Path) -> bool:
+        """清理 selftest 临时目录；失败时尽力恢复 ACL 后重试一次，仍失败只告警不阻塞。"""
+        import stat as _stat
+        import sys as _sys
+
+        def _onerror(func, path, _exc):
+            try:
+                os.chmod(path, _stat.S_IWRITE | _stat.S_IREAD | _stat.S_IEXEC)
+                func(path)
+            except OSError:
+                raise
+
+        try:
+            shutil.rmtree(p, onerror=_onerror)
+            return True
+        except OSError as exc:
+            print(f"[selftest] RESIDUE_WARNING: {p} ({exc.__class__.__name__}); lane 无需提权, 后续 selftest 启动时自动重清",
+                  file=_sys.stderr)
+            return False
+
+    def _selftest_clean_residue() -> None:
+        """启动时尽力清掉本脚本历史 selftest 残留（仅 wm-selftest-* 前缀, 忽略失败）。"""
+        import tempfile
+        roots = [Path(tempfile.gettempdir()), find_repo_root(Path(__file__)),
+                 find_repo_root(Path(__file__)) / ".hermes" / "tmp"]
+        for root in roots:
+            try:
+                for d in root.glob("wm-selftest-*"):
+                    if d.is_dir():
+                        _selftest_rmtree(d)
+            except OSError:
+                pass
+
+    _selftest_clean_residue()
+
+    def _resolve_bundle() -> None:
+        tmp_root = _selftest_tempdir()
         try:
             d = tmp_root / "docs" / "assets" / "2026-12-23"
             d.mkdir(parents=True)
@@ -886,7 +935,7 @@ def selftest() -> int:
                 raised = True
             assert raised
         finally:
-            shutil.rmtree(tmp_root, ignore_errors=True)
+            _selftest_rmtree(tmp_root)
     t("resolve_bundle_arg_short_and_dir", _resolve_bundle)
 
     def _fixed_map_shape() -> None:

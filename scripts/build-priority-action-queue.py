@@ -12,6 +12,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import shutil
 import tempfile
 from collections import Counter
 from datetime import datetime, timezone, timedelta
@@ -175,9 +176,66 @@ def resolve_actual_data_end(asset: Path, manifest: dict, run_date: str, raw_path
     return actual_data_end, requested["end_date"]
 
 
+def _selftest_dir_cleanup(p: Path) -> bool:
+    """K3-20261226-01: hardened rmtree (ACL retry once, fail-safe warn, never raise)."""
+    import os
+    import stat as _stat
+    import sys as _sys
+
+    def _onerror(func, path, _exc):
+        try:
+            os.chmod(path, _stat.S_IWRITE | _stat.S_IREAD | _stat.S_IEXEC)
+            func(path)
+        except OSError:
+            raise
+
+    try:
+        shutil.rmtree(p, onerror=_onerror)
+        return True
+    except OSError as exc:
+        print(f"[selftest] RESIDUE_WARNING: {p} ({exc.__class__.__name__}); lane 无需提权, 后续 selftest 启动时自动重清",
+              file=_sys.stderr)
+        return False
+
+
+def _selftest_clean_residue() -> None:
+    """启动时尽力清掉本脚本历史 selftest 残留（仅 priority-queue-* 前缀目录, 忽略失败）。"""
+    import os
+    repo_root = Path(__file__).resolve().parent.parent
+    roots = {Path(tempfile.gettempdir()), repo_root, repo_root / ".hermes" / "tmp"}
+    for root in roots:
+        try:
+            for d in root.glob("priority-queue-*"):
+                if d.is_dir():
+                    _selftest_dir_cleanup(d)
+        except OSError:
+            pass
+
+
+def _selftest_writable_root() -> Path:
+    """K3-20261226-01: 可写可删的临时根；系统 temp 探测通过才用，否则回退 .hermes/tmp。"""
+    import os
+    probe_parent = Path(tempfile.gettempdir())
+    try:
+        probe = probe_parent / "priority-queue-probe-fs7s9a"
+        probe.mkdir(parents=True, exist_ok=True)
+        marker = probe / ".w"
+        marker.write_text("x", encoding="utf-8")
+        marker.unlink()
+        probe.rmdir()
+        return probe_parent
+    except OSError:
+        root = Path(__file__).resolve().parent.parent / ".hermes" / "tmp"
+        root.mkdir(parents=True, exist_ok=True)
+        return root
+
+
 def _selftest() -> int:
-    with tempfile.TemporaryDirectory(prefix="priority-queue-") as td:
-        asset = Path(td)
+    _selftest_clean_residue()
+    td_path = Path(tempfile.mkdtemp(prefix="priority-queue-", dir=str(_selftest_writable_root())))
+    try:
+        td = td_path
+        asset = td
         raw = asset / "gsc-query-page-28d.csv"
         raw.write_text("query\n", encoding="utf-8")
         prop = asset / "gsc-property-28d.csv"
@@ -201,6 +259,8 @@ def _selftest() -> int:
         assert normalize_target_url("/zh-hk/blog/sticker-materials/") == "/zh-hk/guide/sticker-materials/"
         assert normalize_target_url("/en/blog/calendar-printing-guide/") == "/en/blog/calendar-printing-guide/"
         assert normalize_target_url(None) is None
+    finally:
+        _selftest_dir_cleanup(td_path)
     print("selftest PASS: actual_data_end=property date end; requested end separated; missing bundle fails closed; guide target_url normalized")
     return 0
 

@@ -138,9 +138,21 @@ function nodeBinCandidates() {
 }
 
 let cachedZstdNode = null;
+let lastProbeFailures = [];
+// K3-20261226-02: DSH lane 沙箱可能禁止默认 node spawn 其他二进制 (spawnSync EPERM),
+// 此时把候选失败原因记录下来, 全部失败时报错信息里给出可重跑的 bundled-node 等效命令。
+function documentedEquivalentCommand() {
+  const dshBundledNode = path.join(
+    process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'),
+    'Programs', 'DeepSeek Harness', 'resources', 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin', 'node.exe',
+  );
+  return `"${dshBundledNode}" ${process.argv[1] || 'scripts/verify-k32-natural-run.mjs'} ${process.argv.slice(2).join(' ')}`.trim();
+}
+
 function findZstdCapableNode() {
   if (cachedZstdNode && fs.existsSync(cachedZstdNode)) return cachedZstdNode;
   const probe = 'process.stdout.write(typeof require("node:zlib").zstdDecompressSync==="function"?"yes":"no")';
+  lastProbeFailures = [];
   for (const cand of nodeBinCandidates()) {
     const r = spawnSync(cand, ['-e', probe], {
       encoding: 'utf8', timeout: 8000,
@@ -150,6 +162,10 @@ function findZstdCapableNode() {
       cachedZstdNode = cand;
       return cand;
     }
+    const reason = r.error
+      ? `${r.error.code || r.error.name || 'ERROR'}: ${String(r.error.message || '').slice(0, 80)}`
+      : `status=${r.status} stdout=${String(r.stdout || '').trim()}`;
+    lastProbeFailures.push(`${cand} -> ${reason}`);
   }
   return null;
 }
@@ -159,7 +175,14 @@ export function decompressZstdFrames(frames, opts = {}) {
     return frames.map((f) => zlib.zstdDecompressSync(f));
   }
   const nodeBin = opts.nodeBin || findZstdCapableNode();
-  if (!nodeBin) throw new Error('NO_ZSTD_CAPABLE_NODE_FOUND (set ZP_K32_VERIFY_NODE to a Node >=22.15 binary)');
+  if (!nodeBin) {
+    const failures = lastProbeFailures.length ? `\n  probe failures:\n    ${lastProbeFailures.join('\n    ')}` : '';
+    throw new Error(
+      'NO_ZSTD_CAPABLE_NODE_FOUND'
+      + failures
+      + `\n  equivalent command (run verifier directly with a zstd-capable Node, e.g. DSH bundled v24):\n    ${documentedEquivalentCommand()}`,
+    );
+  }
   const r = spawnSync(nodeBin, ['-e', ZSTD_CHILD_SCRIPT], {
     input: packFrames(frames), maxBuffer: 512 * 1024 * 1024, timeout: 60000,
     env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
