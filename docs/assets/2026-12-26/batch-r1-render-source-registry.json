@@ -1,0 +1,603 @@
+{
+ "schema_version": "batch-r1-render-source-registry-v1",
+ "captured_at": "2026-12-26",
+ "source_csv_sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+ "render_sources": {
+  "products.ts_products": 83,
+  "products.ts_categories": 16,
+  "blog-data": {
+   "zh-hk": 101,
+   "en": 102,
+   "ja": 101
+  },
+  "buying-guides.ts": 10,
+  "pillar-content.ts_clusters": 12
+ },
+ "dynamic48": [
+  {
+   "id": 1,
+   "page": "/zh-hk/comiket-c109/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 2,
+   "page": "/zh-hk/comiket-c109/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 3,
+   "page": "/zh-hk/",
+   "render_source": "home",
+   "exists": true
+  },
+  {
+   "id": 4,
+   "page": "/en/payment-methods/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 5,
+   "page": "/en/",
+   "render_source": "home",
+   "exists": true
+  },
+  {
+   "id": 6,
+   "page": "/ja/product/small-batch-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 7,
+   "page": "/en/payment-methods/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 8,
+   "page": "/zh-hk/product/gift-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 9,
+   "page": "/en/nengajo-2027/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 10,
+   "page": "/en/comiket-c109/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 11,
+   "page": "/en/nengajo-2027/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 12,
+   "page": "/en/blog/calendar-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 13,
+   "page": "/ja/product/die-cut-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 14,
+   "page": "/ja/product/small-batch-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 15,
+   "page": "/ja/product/transparent-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 16,
+   "page": "/en/comiket-c109/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 17,
+   "page": "/ja/product/food-boxes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 18,
+   "page": "/zh-hk/product/graduation-yearbook/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 19,
+   "page": "/en/product/perfect-bound-books/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 20,
+   "page": "/ja/product/food-boxes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 21,
+   "page": "/ja/category/stickers/",
+   "render_source": "products.ts categories",
+   "exists": true
+  },
+  {
+   "id": 22,
+   "page": "/zh-hk/product/large-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 23,
+   "page": "/en/product/food-boxes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 24,
+   "page": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 25,
+   "page": "/zh-hk/product/graduation-yearbook/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 26,
+   "page": "/en/blog/calendar-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 27,
+   "page": "/ja/product/roll-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 28,
+   "page": "/ja/product/saddle-stitch-booklets/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 29,
+   "page": "/ja/product/desk-calendars/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 30,
+   "page": "/zh-hk/comiket-c109/",
+   "render_source": "static route",
+   "exists": true
+  },
+  {
+   "id": 31,
+   "page": "/zh-hk/product/foil-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 32,
+   "page": "/ja/product/saddle-stitch-booklets/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 33,
+   "page": "/ja/product/large-envelopes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 34,
+   "page": "/en/",
+   "render_source": "home",
+   "exists": true
+  },
+  {
+   "id": 35,
+   "page": "/ja/product/waterproof-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 36,
+   "page": "/en/guide/flyer-sizes-compared/",
+   "render_source": "pillar-content.ts cluster",
+   "exists": true
+  },
+  {
+   "id": 37,
+   "page": "/en/",
+   "render_source": "home",
+   "exists": true
+  },
+  {
+   "id": 38,
+   "page": "/zh-hk/category/wedding-invitations/",
+   "render_source": "products.ts categories",
+   "exists": true
+  },
+  {
+   "id": 39,
+   "page": "/zh-hk/product/outdoor-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 40,
+   "page": "/zh-hk/product/eco-flyers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 41,
+   "page": "/zh-hk/",
+   "render_source": "home",
+   "exists": true
+  },
+  {
+   "id": 42,
+   "page": "/zh-hk/product/removable-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 43,
+   "page": "/zh-hk/blog/roll-up-banner-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 44,
+   "page": "/ja/product/large-envelopes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 45,
+   "page": "/zh-hk/blog/foil-stamping-3-applications-2026/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 46,
+   "page": "/ja/product/cosmetic-boxes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 47,
+   "page": "/ja/product/laminated-menus/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 48,
+   "page": "/zh-hk/blog/calendar-sizes-print-reference/",
+   "render_source": "blog-data",
+   "exists": true
+  }
+ ],
+ "protection21_urls": [
+  {
+   "id": 1,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/food-boxes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 1,
+   "field": "target_url",
+   "url": "/zh-hk/product/food-boxes/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 2,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/removable-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 2,
+   "field": "target_url",
+   "url": "/zh-hk/product/removable-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 3,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/pvc-menus/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 3,
+   "field": "target_url",
+   "url": "/zh-hk/product/pvc-menus/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 4,
+   "field": "observed_main_page",
+   "url": "/ja/product/eco-paper-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 4,
+   "field": "target_url",
+   "url": "/ja/product/eco-paper-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 5,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/kraft-paper-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 5,
+   "field": "target_url",
+   "url": "/zh-hk/product/kraft-paper-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 6,
+   "field": "observed_main_page",
+   "url": "/zh-hk/blog/certificate-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 6,
+   "field": "target_url",
+   "url": "/zh-hk/product/certificates/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 7,
+   "field": "observed_main_page",
+   "url": "/ja/product/eco-paper-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 7,
+   "field": "target_url",
+   "url": "/ja/product/eco-paper-bags/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 8,
+   "field": "observed_main_page",
+   "url": "/en/blog/book-buying-guide/",
+   "render_source": "buying-guides.ts",
+   "exists": true
+  },
+  {
+   "id": 8,
+   "field": "target_url",
+   "url": "/en/category/books/",
+   "render_source": "products.ts categories",
+   "exists": true
+  },
+  {
+   "id": 9,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/art-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 9,
+   "field": "target_url",
+   "url": "/zh-hk/product/art-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 10,
+   "field": "observed_main_page",
+   "url": "/zh-hk/blog/roll-up-banner-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 10,
+   "field": "target_url",
+   "url": "/zh-hk/blog/roll-up-banner-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 11,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/outdoor-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 11,
+   "field": "target_url",
+   "url": "/zh-hk/product/outdoor-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 12,
+   "field": "observed_main_page",
+   "url": "/en/blog/flyer-sizes-compared/",
+   "render_source": "pillar-content.ts cluster",
+   "exists": true
+  },
+  {
+   "id": 12,
+   "field": "target_url",
+   "url": "/en/category/flyers/",
+   "render_source": "products.ts categories",
+   "exists": true
+  },
+  {
+   "id": 13,
+   "field": "observed_main_page",
+   "url": "/en/product/doujinshi-printing/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 13,
+   "field": "target_url",
+   "url": "/en/product/doujinshi-printing/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 14,
+   "field": "observed_main_page",
+   "url": "/en/product/perfect-bound-books/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 14,
+   "field": "target_url",
+   "url": "/en/product/perfect-bound-books/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 15,
+   "field": "observed_main_page",
+   "url": "/en/blog/calendar-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 15,
+   "field": "target_url",
+   "url": "/en/blog/calendar-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 16,
+   "field": "observed_main_page",
+   "url": "/ja/product/saddle-stitch-booklets/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 16,
+   "field": "target_url",
+   "url": "/ja/product/saddle-stitch-booklets/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 17,
+   "field": "observed_main_page",
+   "url": "/zh-hk/product/a1-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 17,
+   "field": "target_url",
+   "url": "/zh-hk/product/a1-posters/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 18,
+   "field": "observed_main_page",
+   "url": "/en/product/a4-flyers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 18,
+   "field": "target_url",
+   "url": "/en/product/a4-flyers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 19,
+   "field": "observed_main_page",
+   "url": "/zh-hk/",
+   "render_source": "home",
+   "exists": true
+  },
+  {
+   "id": 19,
+   "field": "target_url",
+   "url": "/zh-hk/category/banners/",
+   "render_source": "products.ts categories",
+   "exists": true
+  },
+  {
+   "id": 20,
+   "field": "observed_main_page",
+   "url": "/en/blog/calendar-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 20,
+   "field": "target_url",
+   "url": "/en/blog/calendar-printing-guide/",
+   "render_source": "blog-data",
+   "exists": true
+  },
+  {
+   "id": 21,
+   "field": "observed_main_page",
+   "url": "/en/product/die-cut-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  },
+  {
+   "id": 21,
+   "field": "target_url",
+   "url": "/en/product/die-cut-stickers/",
+   "render_source": "products.ts",
+   "exists": true
+  }
+ ],
+ "all_exist": true
+}

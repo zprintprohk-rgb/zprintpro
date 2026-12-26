@@ -1,0 +1,49 @@
+﻿id,locale,query,band,observed_main_page,observed_main_position,observed_main_impressions,observed_main_clicks,reviewed_bucket,bucket_tag,cluster,priority,first_step,render_source,source_csv_line
+1,zh-hk,c109,G1,/zh-hk/comiket-c109/,9.39,464,3,活动,C109 活动,c109-event,P0-protect,保护活动页与信息新鲜度，不并入产品钱词,static route,5
+2,zh-hk,c109 日期,G1,/zh-hk/comiket-c109/,10.49,173,1,活动,C109 活动,c109-event,P0-protect,与 C109 同页保护,static route,19
+3,zh-hk,智印港,G1,/zh-hk/,1.13,23,18,品牌,品牌主词,brand-home,P0-protect,保护品牌路由，不与非品牌获客混算,home,2
+4,en,flash collect alipay,G1,/en/payment-methods/,7.03,90,0,支付,Alipay 支付,payment-methods,EXCLUDE,排除出产品钱词优先级,static route,765
+5,en,zprintpro,G1,/en/,5.37,19,5,品牌,品牌主词,brand-home,P0-protect,保护品牌路由,home,3
+6,ja,ラベル 印刷 小ロット,G1,/ja/product/small-batch-stickers/,8.05,64,0,产品商业,ja 第一波,small-batch-stickers-ja,P0-ja,第一波只读 SERP＋首页保护,products.ts,1713
+7,en,alipay flash collect,G1,/en/payment-methods/,7.5,48,0,支付,Alipay 支付,payment-methods,EXCLUDE,排除出产品钱词优先级,static route,427
+8,zh-hk,禮物紙袋邊度買,G1,/zh-hk/product/gift-bags/,6.2,15,0,产品商业,本地购买,paper-bags-gift-bags,P1-protect,保护并做实际摘要诊断,products.ts,2694
+9,en,nengajo cards 2027,G1,/en/nengajo-2027/,8.38,24,1,活动,季节产品 2027,nengajo-seasonal,P0-protect,保护季节页，单独计季节指标,static route,21
+10,en,c109 doujinshi convention official website,G1,/en/comiket-c109/,4.87,23,0,活动,官方信息,c109-event,P0-protect,保护信息准确性，不硬转产品词,static route,495
+11,en,nengajo 2027,G1,/en/nengajo-2027/,9.61,23,0,活动,季节产品 2027,nengajo-seasonal,P0-protect,同 #9 季节页保护,static route,928
+12,en,best paper for calendar printing,G1,/en/blog/calendar-printing-guide/,2.09,22,0,信息,答案资产,calendar-blog,P1-answer,保答案资产，评估自然规格报价桥,blog-data,457
+13,ja,型抜きステッカー,G1,/ja/product/die-cut-stickers/,7.55,20,0,产品商业,ja 第一波,die-cut-stickers-ja,P0-ja,第一波只读 SERP＋首页保护,products.ts,2161
+14,ja,ステッカー印刷 小ロット ロゴ,G1,/ja/product/small-batch-stickers/,10.16,19,0,产品商业,ja 第一波,small-batch-stickers-ja,P0-ja,与小ロット词同页归簇，不另开冲突卡,products.ts,1629
+15,ja,透明ステッカー,G1,/ja/product/transparent-stickers/,2.17,18,0,产品商业,ja 第一波,transparent-stickers-ja,P0-ja,高位零点击先查 SERP，不重写 title,products.ts,2939
+16,en,c109 doujinshi,G1,/en/comiket-c109/,6.71,17,3,活动,C109 活动,c109-event,P0-protect,保护活动资产，与 doujin PDP 分开测量,static route,7
+17,ja,食品パッケージ 製作,G1,/ja/product/food-boxes/,6.65,17,0,产品商业,ja 第一波,food-boxes-ja,P0-ja,与 #20 组成 ja 食品包装保护／诊断簇,products.ts,3023
+18,zh-hk,畢業紀念冊香港,G1,/zh-hk/product/graduation-yearbook/,4.64,14,0,产品商业,本地采购,graduation-yearbook-zh,P1-protect,保护首页行，先查摘要与采购适配,products.ts,2680
+19,en,buy custom book reports,G1,/en/product/perfect-bound-books/,1.0,16,0,错位,疑似错位,perfect-bound-books-en,DIAGNOSE-ONLY,不强化销售文案；先查为何获得曝光,products.ts,488
+20,ja,パッケージ 印刷 食品,G1,/ja/product/food-boxes/,5.06,16,0,产品商业,ja 第一波,food-boxes-ja,P0-ja,与食品パッケージ词同簇保护,products.ts,1659
+21,ja,シール印刷 小ロット 安い,G1,/ja/category/stickers/,1.0,11,0,产品商业,价格词,stickers-category-ja,P0-ja,保护 category 行，不写“最安”承诺,products.ts categories,1593
+22,zh-hk,香港紙袋,G1,/zh-hk/product/large-bags/,7.1,10,0,产品商业,纸袋大词,paper-bags-zh,P1-protect,查是否应由 large-bags 承接，先不改路由,products.ts,3087
+23,en,food grade boxes supplier,G1,/en/product/food-boxes/,6.5,14,0,产品商业,en 商业池,food-boxes-en,P0-en,补入 en 商业池；保护＋SERP 诊断,products.ts,791
+24,zh-hk,旺角 印 poster,G1,/zh-hk/blog/retail-shop-poster-printing-guide/,4.18,11,0,产品商业,本地商业,posters-zh-blog,P1-protect,保 Blog，核本地意图与真实服务范围,blog-data,2362
+25,zh-hk,畢業特刊,G1,/zh-hk/product/graduation-yearbook/,1.08,13,0,产品商业,同 PDP 归簇,graduation-yearbook-zh,P1-protect,与毕业纪念册同 PDP 归簇保护,products.ts,2675
+26,en,what are the latest custom calendar makers in 2027 and how do they compare?,G1,/en/blog/calendar-printing-guide/,3.55,11,0,信息,答案资产,calendar-blog,P1-answer,不编造比较名单；保答案与真实选择标准,blog-data,1340
+27,ja,ロールラベル,G1,/ja/product/roll-stickers/,3.09,11,0,产品商业,标签/卷标,roll-stickers-ja,P0-ja,首页保护＋摘要诊断,products.ts,1755
+28,ja,中綴じ 印刷 激安,G1,/ja/product/saddle-stitch-booklets/,6.27,11,0,产品商业,价格词,saddle-stitch-ja,P1-protect,保护，不添加无来源低价比较,products.ts,1789
+29,ja,卓上カレンダーとは,G1,/ja/product/desk-calendars/,1.0,11,0,信息,信息研究,desk-calendars-ja,P1-answer,核信息意图，不把 PDP 硬改销售标题,products.ts,1913
+30,zh-hk,c109日期,G1,/zh-hk/comiket-c109/,9.73,11,0,活动,C109 活动,c109-event,P0-protect,与 C109 词同页保护,static route,504
+31,zh-hk,燙金貼紙,G1,/zh-hk/product/foil-stickers/,8.91,11,0,产品商业,工艺/贴纸,foil-stickers-zh,P1-protect,首页保护＋摘要诊断,products.ts,2617
+32,ja,中 綴じ 印刷 激安,G1,/ja/product/saddle-stitch-booklets/,6.6,10,0,产品商业,价格词,saddle-stitch-ja,P1-protect,与 #28 同页，不建空格变体页,products.ts,1779
+33,ja,大型封筒,G1,/ja/product/large-envelopes/,2.4,10,0,产品商业,封筒,large-envelopes-ja,P1-protect,首页保护＋摘要诊断,products.ts,2183
+34,en,zprint,G2,/en/,10.98,43,0,品牌,品牌变体,brand-home,P0-protect,只保护品牌路由，不做非品牌成果,home,1452
+35,ja,防水ステッカー,G2,/ja/product/waterproof-stickers/,14.0,31,0,产品商业,ja G2 近首页,waterproof-stickers-ja,P1-ja-g2,真值门后进入近首页候选,products.ts,2992
+36,en,a5 flyer size,G2,/en/guide/flyer-sizes-compared/,10.7,20,0,信息,尺寸指南,flyer-sizes-guide,P1-answer,保答案页，评估自然商业桥,pillar-content.ts cluster,374
+37,en,z print,G2,/en/,12.55,22,0,品牌,品牌变体,brand-home,P0-protect,同 #34 品牌路由保护,home,1436
+38,zh-hk,印喜帖推薦,G2,/zh-hk/category/wedding-invitations/,14.44,16,0,产品商业,喜帖,wedding-invitations-zh,P1-protect,只读归簇，不新增推荐门页,products.ts categories,2006
+39,zh-hk,戶外海報,G2,/zh-hk/product/outdoor-posters/,12.06,16,0,产品商业,户外海报,outdoor-posters-zh,P1-protect,与防水／可移词分开核意图,products.ts,2295
+40,zh-hk,環保電子訂製,G2,/zh-hk/product/eco-flyers/,14.85,13,0,待核,query 语义待核,eco-flyers-zh,DIAGNOSE-ONLY,先核 query 含义与页面匹配，不直接优化,products.ts,2668
+41,zh-hk,香港印刷,G2,/zh-hk/,10.9,20,0,产品商业,行业大词,home-industry-broad,P0-protect,首页保护；不另造香港印刷门页,home,3068
+42,zh-hk,可移貼,G2,/zh-hk/product/removable-stickers/,13.46,13,0,产品商业,可移贴,removable-stickers-zh,P1-protect,第二波与 removable 同簇处理,products.ts,2105
+43,zh-hk,易 拉架,G2,/zh-hk/blog/roll-up-banner-printing-guide/,10.92,12,0,产品商业,空格变体,roll-up-banner-zh-blog,P1-protect,保 Blog，核空格变体与真实落地分工,blog-data,2363
+44,ja,大判封筒,G2,/ja/product/large-envelopes/,15.0,13,0,产品商业,封筒,large-envelopes-ja,P1-protect,与大型封筒同 PDP 归簇,products.ts,2182
+45,zh-hk,燙金印刷,G2,/zh-hk/blog/foil-stamping-3-applications-2026/,11.91,11,0,产品商业,工艺承接,foil-stamping-zh-blog,P1-protect,保 Blog，先核工艺承接页,blog-data,2612
+46,ja,化粧品パッケージ,G2,/ja/product/cosmetic-boxes/,15.42,12,0,产品商业,化妆品盒,cosmetic-boxes-ja,P1-protect,只读 SERP 与真值审查,products.ts,1895
+47,ja,ラミネート メニュー表 プリント,G2,/ja/product/laminated-menus/,12.0,10,0,产品商业,菜单/层压,laminated-menus-ja,P1-protect,只读 SERP 与菜单词簇归并,products.ts,1720
+48,zh-hk,月曆 尺寸,G2,/zh-hk/blog/calendar-sizes-print-reference/,12.5,10,0,信息,尺寸研究,calendar-sizes-blog,P1-answer,保护尺寸 Blog，纳入 D4 页型矩阵,blog-data,2431

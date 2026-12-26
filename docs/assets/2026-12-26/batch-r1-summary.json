@@ -1,0 +1,45 @@
+{
+ "generated_at": "2026-12-26",
+ "dynamic_total": 48,
+ "bucket_counts": {
+  "产品商业": 28,
+  "品牌": 4,
+  "活动": 7,
+  "支付": 2,
+  "信息": 5,
+  "错位": 1,
+  "待核": 1
+ },
+ "protection_total": 21,
+ "cards_count": 14,
+ "cards": [
+  "CARD-FOOD-ZH",
+  "CARD-REMOVABLE-ZH",
+  "CARD-MENUS-ZH",
+  "CARD-PAPERBAG-JA",
+  "CARD-PAPERBAG-ZH",
+  "CARD-CERTIFICATES-ZH",
+  "CARD-BOOKS-EN",
+  "CARD-POSTERS-ZH",
+  "CARD-BANNERS-ZH",
+  "CARD-FLYERS-EN",
+  "CARD-DOUJIN-EN",
+  "CARD-CALENDAR-EN",
+  "CARD-BOOKS-JA",
+  "CARD-STICKERS-EN"
+ ],
+ "ja_seven": 7,
+ "special_diagnosis": 2,
+ "assets_verified": true,
+ "render_sources": {
+  "products.ts_products": 83,
+  "products.ts_categories": 16,
+  "blog-data": {
+   "zh-hk": 101,
+   "en": 102,
+   "ja": 101
+  },
+  "buying-guides.ts": 10,
+  "pillar-content.ts_clusters": 12
+ }
+}

@@ -1,0 +1,650 @@
+{
+ "schema_version": "batch-r1-protection-mapping-v1",
+ "captured_at": "2026-12-26",
+ "source_strategy": "重要文件/2026-12-25-three-site-money-keyword-homepage-flywheel-v2-execution-strategy.md §6.2/§9/§19",
+ "source_csv": "docs/assets/2026-12-25/independent-evaluation-experiment-protection-registry.csv",
+ "rule": "21 experiment-level protections are NOT global freezes; any card touching the same URL/cluster MUST list them in queries_protected with baseline/slices/rollback",
+ "items": [
+  {
+   "id": 1,
+   "locale": "zh-hk",
+   "query": "包裝食品 裡印",
+   "current_action": "CTR",
+   "observed_main_page": "/zh-hk/product/food-boxes/",
+   "observed_main_position": 3.48,
+   "observed_main_impressions": 48,
+   "target_url": "/zh-hk/product/food-boxes/",
+   "target_page_position": "3.48",
+   "query_impressions": 103,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-FOOD-ZH",
+   "card_scope": "zh-hk food-boxes 规格/FAQ 包（WP1）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 2,
+   "locale": "zh-hk",
+   "query": "戶外可移貼紙",
+   "current_action": "CTR",
+   "observed_main_page": "/zh-hk/product/removable-stickers/",
+   "observed_main_position": 8.81,
+   "observed_main_impressions": 26,
+   "target_url": "/zh-hk/product/removable-stickers/",
+   "target_page_position": "8.81",
+   "query_impressions": 35,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-REMOVABLE-ZH",
+   "card_scope": "zh-hk removable stickers（第二波 A，未开卡）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 3,
+   "locale": "zh-hk",
+   "query": "膠片餐牌",
+   "current_action": "CTR",
+   "observed_main_page": "/zh-hk/product/pvc-menus/",
+   "observed_main_position": 9.77,
+   "observed_main_impressions": 26,
+   "target_url": "/zh-hk/product/pvc-menus/",
+   "target_page_position": "9.77",
+   "query_impressions": 67,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-MENUS-ZH",
+   "card_scope": "zh-hk pvc-menus",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 4,
+   "locale": "ja",
+   "query": "環境配慮素材 紙袋",
+   "current_action": "CTR",
+   "observed_main_page": "/ja/product/eco-paper-bags/",
+   "observed_main_position": 10.43,
+   "observed_main_impressions": 23,
+   "target_url": "/ja/product/eco-paper-bags/",
+   "target_page_position": "10.43",
+   "query_impressions": 23,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-PAPERBAG-JA",
+   "card_scope": "ja eco-paper-bags",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 5,
+   "locale": "zh-hk",
+   "query": "紙袋 香港",
+   "current_action": "CTR",
+   "observed_main_page": "/zh-hk/product/kraft-paper-bags/",
+   "observed_main_position": 9.56,
+   "observed_main_impressions": 18,
+   "target_url": "/zh-hk/product/kraft-paper-bags/",
+   "target_page_position": "9.56",
+   "query_impressions": 27,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-PAPERBAG-ZH",
+   "card_scope": "zh-hk kraft-paper-bags",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 6,
+   "locale": "zh-hk",
+   "query": "證書印刷",
+   "current_action": "CTR",
+   "observed_main_page": "/zh-hk/blog/certificate-printing-guide/",
+   "observed_main_position": 9.75,
+   "observed_main_impressions": 12,
+   "target_url": "/zh-hk/product/certificates/",
+   "target_page_position": "23.0",
+   "query_impressions": 14,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-CERTIFICATES-ZH",
+   "card_scope": "zh-hk certificates（Blog 主行 + PDP 目标）",
+   "mapping_kind": "cross_url_cluster",
+   "render_source_main": "blog-data",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 7,
+   "locale": "ja",
+   "query": "環境配慮 紙袋",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/ja/product/eco-paper-bags/",
+   "observed_main_position": 5.33,
+   "observed_main_impressions": 9,
+   "target_url": "/ja/product/eco-paper-bags/",
+   "target_page_position": "5.33",
+   "query_impressions": 9,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-PAPERBAG-JA",
+   "card_scope": "ja eco-paper-bags",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 8,
+   "locale": "en",
+   "query": "is it worth paying for expedited book printing or should i just plan ahead?",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/blog/book-buying-guide/",
+   "observed_main_position": 6.88,
+   "observed_main_impressions": 8,
+   "target_url": "/en/category/books/",
+   "target_page_position": null,
+   "query_impressions": 8,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-BOOKS-EN",
+   "card_scope": "en books（Blog 主行 + category 目标）",
+   "mapping_kind": "cross_url_cluster",
+   "render_source_main": "buying-guides.ts",
+   "render_source_target": "products.ts categories"
+  },
+  {
+   "id": 9,
+   "locale": "zh-hk",
+   "query": "海報印刷一張",
+   "current_action": "DEPTH",
+   "observed_main_page": "/zh-hk/product/art-posters/",
+   "observed_main_position": 1.62,
+   "observed_main_impressions": 8,
+   "target_url": "/zh-hk/product/art-posters/",
+   "target_page_position": "1.62",
+   "query_impressions": 18,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-POSTERS-ZH",
+   "card_scope": "zh-hk posters 簇（art-posters）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 10,
+   "locale": "zh-hk",
+   "query": "澳門易拉架size",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/zh-hk/blog/roll-up-banner-printing-guide/",
+   "observed_main_position": 10.5,
+   "observed_main_impressions": 8,
+   "target_url": "/zh-hk/blog/roll-up-banner-printing-guide/",
+   "target_page_position": "10.5",
+   "query_impressions": 9,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-BANNERS-ZH",
+   "card_scope": "zh-hk banners 簇（roll-up Blog）",
+   "mapping_kind": "same_url",
+   "render_source_main": "blog-data",
+   "render_source_target": "blog-data"
+  },
+  {
+   "id": 11,
+   "locale": "zh-hk",
+   "query": "outdoor poster",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/zh-hk/product/outdoor-posters/",
+   "observed_main_position": 6.29,
+   "observed_main_impressions": 7,
+   "target_url": "/zh-hk/product/outdoor-posters/",
+   "target_page_position": "6.29",
+   "query_impressions": 7,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-POSTERS-ZH",
+   "card_scope": "zh-hk posters 簇（outdoor-posters）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 12,
+   "locale": "en",
+   "query": "flyers – a4, a5, a6",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/blog/flyer-sizes-compared/",
+   "observed_main_position": 5.83,
+   "observed_main_impressions": 6,
+   "target_url": "/en/category/flyers/",
+   "target_page_position": null,
+   "query_impressions": 9,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-FLYERS-EN",
+   "card_scope": "en flyers 簇（flyer-sizes-compared cluster + category）",
+   "mapping_kind": "cross_url_cluster",
+   "render_source_main": "pillar-content.ts cluster",
+   "render_source_target": "products.ts categories"
+  },
+  {
+   "id": 13,
+   "locale": "en",
+   "query": "doujin printing",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/product/doujinshi-printing/",
+   "observed_main_position": 7.6,
+   "observed_main_impressions": 5,
+   "target_url": "/en/product/doujinshi-printing/",
+   "target_page_position": "7.6",
+   "query_impressions": 5,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-DOUJIN-EN",
+   "card_scope": "en doujinshi-printing",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 14,
+   "locale": "en",
+   "query": "perfect bound book printing wholesaler",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/product/perfect-bound-books/",
+   "observed_main_position": 10.4,
+   "observed_main_impressions": 5,
+   "target_url": "/en/product/perfect-bound-books/",
+   "target_page_position": "10.4",
+   "query_impressions": 5,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-BOOKS-EN",
+   "card_scope": "en perfect-bound-books",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 15,
+   "locale": "en",
+   "query": "what is the standard size of a calendar?",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/blog/calendar-printing-guide/",
+   "observed_main_position": 2.2,
+   "observed_main_impressions": 5,
+   "target_url": "/en/blog/calendar-printing-guide/",
+   "target_page_position": "2.2",
+   "query_impressions": 5,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-CALENDAR-EN",
+   "card_scope": "en calendar 簇（Blog 主行）",
+   "mapping_kind": "same_url",
+   "render_source_main": "blog-data",
+   "render_source_target": "blog-data"
+  },
+  {
+   "id": 16,
+   "locale": "ja",
+   "query": "中 綴じ 冊子 印刷 激安",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/ja/product/saddle-stitch-booklets/",
+   "observed_main_position": 7.6,
+   "observed_main_impressions": 5,
+   "target_url": "/ja/product/saddle-stitch-booklets/",
+   "target_page_position": "7.6",
+   "query_impressions": 5,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-BOOKS-JA",
+   "card_scope": "ja saddle-stitch-booklets",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 17,
+   "locale": "zh-hk",
+   "query": "a1海報",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/zh-hk/product/a1-posters/",
+   "observed_main_position": 1.0,
+   "observed_main_impressions": 4,
+   "target_url": "/zh-hk/product/a1-posters/",
+   "target_page_position": "1.0",
+   "query_impressions": 7,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-POSTERS-ZH",
+   "card_scope": "zh-hk posters 簇（a1-posters）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 18,
+   "locale": "en",
+   "query": "a4 flyer",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/product/a4-flyers/",
+   "observed_main_position": 9.0,
+   "observed_main_impressions": 3,
+   "target_url": "/en/product/a4-flyers/",
+   "target_page_position": "9.0",
+   "query_impressions": 3,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-FLYERS-EN",
+   "card_scope": "en flyers 簇（a4-flyers）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  },
+  {
+   "id": 19,
+   "locale": "zh-hk",
+   "query": "banner 即日",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/zh-hk/",
+   "observed_main_position": 9.0,
+   "observed_main_impressions": 3,
+   "target_url": "/zh-hk/category/banners/",
+   "target_page_position": null,
+   "query_impressions": 7,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-BANNERS-ZH",
+   "card_scope": "zh-hk banners 簇（首页主行 + category 目标）",
+   "mapping_kind": "cross_url_cluster",
+   "render_source_main": "home",
+   "render_source_target": "products.ts categories"
+  },
+  {
+   "id": 20,
+   "locale": "en",
+   "query": "how do i choose the right size wall calendar for my space?",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/blog/calendar-printing-guide/",
+   "observed_main_position": 8.0,
+   "observed_main_impressions": 2,
+   "target_url": "/en/blog/calendar-printing-guide/",
+   "target_page_position": "8.0",
+   "query_impressions": 2,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-CALENDAR-EN",
+   "card_scope": "en calendar 簇（Blog 主行）",
+   "mapping_kind": "same_url",
+   "render_source_main": "blog-data",
+   "render_source_target": "blog-data"
+  },
+  {
+   "id": 21,
+   "locale": "en",
+   "query": "cheap die cut stickers with unique custom shapes.",
+   "current_action": "OBSERVE",
+   "observed_main_page": "/en/product/die-cut-stickers/",
+   "observed_main_position": 5.0,
+   "observed_main_impressions": 1,
+   "target_url": "/en/product/die-cut-stickers/",
+   "target_page_position": "5.0",
+   "query_impressions": 1,
+   "query_clicks": 0,
+   "required_registry": "EXPERIMENT_PROTECTED_IF_SAME_URL_OR_CLUSTER",
+   "card_id": "CARD-STICKERS-EN",
+   "card_scope": "en stickers 簇（die-cut-stickers）",
+   "mapping_kind": "same_url",
+   "render_source_main": "products.ts",
+   "render_source_target": "products.ts"
+  }
+ ],
+ "cards": [
+  {
+   "card_id": "CARD-FOOD-ZH",
+   "scope": "zh-hk food-boxes 规格/FAQ 包（WP1）",
+   "queries_protected": [
+    "包裝食品 裡印"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-REMOVABLE-ZH",
+   "scope": "zh-hk removable stickers（第二波 A，未开卡）",
+   "queries_protected": [
+    "戶外可移貼紙"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-MENUS-ZH",
+   "scope": "zh-hk pvc-menus",
+   "queries_protected": [
+    "膠片餐牌"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-PAPERBAG-JA",
+   "scope": "ja eco-paper-bags",
+   "queries_protected": [
+    "環境配慮素材 紙袋",
+    "環境配慮 紙袋"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-PAPERBAG-ZH",
+   "scope": "zh-hk kraft-paper-bags",
+   "queries_protected": [
+    "紙袋 香港"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-CERTIFICATES-ZH",
+   "scope": "zh-hk certificates（Blog 主行 + PDP 目标）",
+   "queries_protected": [
+    "證書印刷"
+   ],
+   "mapping_kinds": [
+    "cross_url_cluster"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-BOOKS-EN",
+   "scope": "en books（Blog 主行 + category 目标）",
+   "queries_protected": [
+    "is it worth paying for expedited book printing or should i just plan ahead?",
+    "perfect bound book printing wholesaler"
+   ],
+   "mapping_kinds": [
+    "cross_url_cluster",
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-POSTERS-ZH",
+   "scope": "zh-hk posters 簇（art-posters）",
+   "queries_protected": [
+    "海報印刷一張",
+    "outdoor poster",
+    "a1海報"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-BANNERS-ZH",
+   "scope": "zh-hk banners 簇（roll-up Blog）",
+   "queries_protected": [
+    "澳門易拉架size",
+    "banner 即日"
+   ],
+   "mapping_kinds": [
+    "cross_url_cluster",
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-FLYERS-EN",
+   "scope": "en flyers 簇（flyer-sizes-compared cluster + category）",
+   "queries_protected": [
+    "flyers – a4, a5, a6",
+    "a4 flyer"
+   ],
+   "mapping_kinds": [
+    "cross_url_cluster",
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-DOUJIN-EN",
+   "scope": "en doujinshi-printing",
+   "queries_protected": [
+    "doujin printing"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-CALENDAR-EN",
+   "scope": "en calendar 簇（Blog 主行）",
+   "queries_protected": [
+    "what is the standard size of a calendar?",
+    "how do i choose the right size wall calendar for my space?"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-BOOKS-JA",
+   "scope": "ja saddle-stitch-booklets",
+   "queries_protected": [
+    "中 綴じ 冊子 印刷 激安"
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  },
+  {
+   "card_id": "CARD-STICKERS-EN",
+   "scope": "en stickers 簇（die-cut-stickers）",
+   "queries_protected": [
+    "cheap die cut stickers with unique custom shapes."
+   ],
+   "mapping_kinds": [
+    "same_url"
+   ],
+   "placeholder_free": true
+  }
+ ],
+ "ja_seven_key_words": [
+  {
+   "query": "ラベル 印刷 小ロット",
+   "target_url": "/ja/product/small-batch-stickers/",
+   "cluster": "small-batch",
+   "action": "protect+diagnose",
+   "baseline": "64 @8.05 / 68",
+   "note": "同国家/设备记录 title link、snippet、搜索功能、前十页型；核小批量、logo、材料与报价输入匹配"
+  },
+  {
+   "query": "ステッカー印刷 小ロット ロゴ",
+   "target_url": "/ja/product/small-batch-stickers/",
+   "cluster": "small-batch",
+   "action": "protect+diagnose",
+   "baseline": "19 @10.16 / 19",
+   "note": "与小ロット词同页归簇，不拆两张冲突卡"
+  },
+  {
+   "query": "型抜きステッカー",
+   "target_url": "/ja/product/die-cut-stickers/",
+   "cluster": "die-cut",
+   "action": "protect+diagnose",
+   "baseline": "20 @7.55 / 20",
+   "note": "保护首页行，查刀模/形状/文件说明与实际摘要"
+  },
+  {
+   "query": "透明ステッカー",
+   "target_url": "/ja/product/transparent-stickers/",
+   "cluster": "transparent",
+   "action": "protect+diagnose",
+   "baseline": "18 @2.17 / 18",
+   "note": "高位零点击先查搜索功能、意图与实际摘要；不因 0 点击直接重写标题"
+  },
+  {
+   "query": "食品パッケージ 製作",
+   "target_url": "/ja/product/food-boxes/",
+   "cluster": "food-boxes",
+   "action": "protect+diagnose",
+   "baseline": "17 @6.65 / 17",
+   "note": "与 #20 组成 ja 食品包装保护/诊断簇，核真实规格与摘要"
+  },
+  {
+   "query": "パッケージ 印刷 食品",
+   "target_url": "/ja/product/food-boxes/",
+   "cluster": "food-boxes",
+   "action": "protect+diagnose",
+   "baseline": "16 @5.06 / 16",
+   "note": "同 ja 食品包装保护簇；不把中文食品包装文案直译为日语；不造认证"
+  },
+  {
+   "query": "防水ステッカー",
+   "target_url": "/ja/product/waterproof-stickers/",
+   "cluster": "waterproof",
+   "action": "protect+diagnose(G2)",
+   "baseline": "31 @14.00 / 31",
+   "note": "与中文 waterproof 共用真值来源，独立记录日语 SERP；中文质量修复未完成前不另开日语排名实验"
+  }
+ ],
+ "special_diagnosis": [
+  {
+   "query": "food grade boxes supplier",
+   "locale": "en",
+   "target_url": "/en/product/food-boxes/",
+   "bucket": "产品商业",
+   "diagnosis": "en 商业池补入",
+   "note": "保护＋SERP 诊断"
+  },
+  {
+   "query": "buy custom book reports",
+   "locale": "en",
+   "target_url": "/en/product/perfect-bound-books/",
+   "bucket": "错位(疑似)",
+   "diagnosis": "错位诊断",
+   "note": "不强化销售文案；先查为何获得曝光"
+  }
+ ]
+}
