@@ -713,8 +713,15 @@ def main():
         per_lane.setdefault(lane, {})
         per_lane[lane][verdict] = per_lane[lane].get(verdict, 0) + 1
     attention = []
+    # 2026-12-26 host truth fix: Windows \ZP-* tasks are DISABLED_BY_DESIGN since
+    # 2026-12-09 (DSH schedule is the sole active trigger_layer). Their stale
+    # LastTaskResult must not produce a current SCHEDULER_FAILED verdict.
+    windows_layer = (status.get("trigger_layers") or {}).get("windows") or {}
+    windows_disabled = str(windows_layer.get("status") or "").upper() == "DISABLED_BY_DESIGN"
     for lane in (status.get("lanes", []) if not status_stale else []):
-        scheduler_failed = bool(lane.get("scheduler") and int(lane["scheduler"].get("Result") or 0) != 0)
+        sched = lane.get("scheduler") or {}
+        sched_disabled = windows_disabled or str(sched.get("State") or "").lower() == "disabled"
+        scheduler_failed = bool(sched and not sched_disabled and int(sched.get("Result") or 0) != 0)
         lane_failed = lane.get("verdict") in ("FAILED", "BLOCKED", "STALE", "MISSING")
         if lane_failed or scheduler_failed:
             recovery = dict(lane.get("recovery_plan") or {})
