@@ -1,0 +1,1343 @@
+{
+  "source_csv": "F:\\zprintpro-nextjs\\docs\\assets\\2026-12-27\\gsc-query-page-28d.csv",
+  "money_keywords": 52,
+  "verdicts": {
+    "BLOG_SWALLOWS": 12,
+    "INTENDED_HOLDS": 18,
+    "SPLIT": 5,
+    "INTENDED_ABSENT": 6,
+    "NO_DATA": 11
+  },
+  "results": [
+    {
+      "keyword": "即日印刷",
+      "intended": "/zh-hk/services/rush-printing-delivery/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 35.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/rush-printing-hk-guide/",
+          "clicks": 0.0,
+          "impressions": 30.0,
+          "share": 0.857,
+          "avg_position": 10.7,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.086,
+          "avg_position": 9.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/services/rush-printing-delivery/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.057,
+          "avg_position": 22.5,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "香港印刷",
+      "intended": "/zh-hk/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 19.0,
+      "pages": [
+        {
+          "page": "/zh-hk/",
+          "clicks": 0.0,
+          "impressions": 19.0,
+          "share": 1.0,
+          "avg_position": 11.16,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "海報印刷",
+      "intended": "/zh-hk/category/posters/",
+      "verdict": "SPLIT",
+      "total_impressions": 427.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/a2-posters/",
+          "clicks": 0.0,
+          "impressions": 90.0,
+          "share": 0.211,
+          "avg_position": 35.82,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/posters/",
+          "clicks": 0.0,
+          "impressions": 89.0,
+          "share": 0.208,
+          "avg_position": 46.13,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/poster-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 84.0,
+          "share": 0.197,
+          "avg_position": 35.73,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/retail-shop-poster-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 61.0,
+          "share": 0.143,
+          "avg_position": 47.97,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/poster-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 50.0,
+          "share": 0.117,
+          "avg_position": 58.56,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "利是封印刷",
+      "intended": "/zh-hk/category/red-packets/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 145.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/red-packets/",
+          "clicks": 1.0,
+          "impressions": 71.0,
+          "share": 0.49,
+          "avg_position": 34.39,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/custom-red-packets/",
+          "clicks": 0.0,
+          "impressions": 48.0,
+          "share": 0.331,
+          "avg_position": 44.44,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/cny-2027-red-packet-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 20.0,
+          "share": 0.138,
+          "avg_position": 62.8,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/large-red-packets/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.034,
+          "avg_position": 52.6,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/embossed-red-packets/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.007,
+          "avg_position": 18.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "月曆印刷",
+      "intended": "/zh-hk/category/calendars/",
+      "verdict": "SPLIT",
+      "total_impressions": 774.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/custom-calendars/",
+          "clicks": 0.0,
+          "impressions": 339.0,
+          "share": 0.438,
+          "avg_position": 23.4,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/calendars/",
+          "clicks": 0.0,
+          "impressions": 245.0,
+          "share": 0.317,
+          "avg_position": 39.83,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/calendar-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 147.0,
+          "share": 0.19,
+          "avg_position": 44.58,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/corporate-calendar-customization-2027/",
+          "clicks": 0.0,
+          "impressions": 35.0,
+          "share": 0.045,
+          "avg_position": 71.86,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/blog/2027-monthly-calendar-printing-timetable/",
+          "clicks": 0.0,
+          "impressions": 8.0,
+          "share": 0.01,
+          "avg_position": 9.88,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "貼紙印刷",
+      "intended": "/zh-hk/category/stickers/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 252.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/stickers/",
+          "clicks": 0.0,
+          "impressions": 117.0,
+          "share": 0.464,
+          "avg_position": 44.42,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/sticker-guide/",
+          "clicks": 0.0,
+          "impressions": 68.0,
+          "share": 0.27,
+          "avg_position": 59.1,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/small-batch-stickers/",
+          "clicks": 0.0,
+          "impressions": 48.0,
+          "share": 0.19,
+          "avg_position": 28.67,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/sticker-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 15.0,
+          "share": 0.06,
+          "avg_position": 87.07,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/roll-stickers/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.012,
+          "avg_position": 49.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "宣傳單張",
+      "intended": "/zh-hk/category/flyers/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 212.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/flyers/",
+          "clicks": 0.0,
+          "impressions": 128.0,
+          "share": 0.604,
+          "avg_position": 45.55,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/a4-flyers/",
+          "clicks": 0.0,
+          "impressions": 71.0,
+          "share": 0.335,
+          "avg_position": 61.66,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/a5-flyers/",
+          "clicks": 0.0,
+          "impressions": 10.0,
+          "share": 0.047,
+          "avg_position": 47.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/eco-flyers/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.014,
+          "avg_position": 7.33,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "宣傳單張印刷",
+      "intended": "/zh-hk/category/flyers/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 320.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/flyers/",
+          "clicks": 0.0,
+          "impressions": 148.0,
+          "share": 0.463,
+          "avg_position": 38.79,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/a4-flyers/",
+          "clicks": 0.0,
+          "impressions": 98.0,
+          "share": 0.306,
+          "avg_position": 50.11,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/a5-flyers/",
+          "clicks": 0.0,
+          "impressions": 54.0,
+          "share": 0.169,
+          "avg_position": 54.24,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/same-day-flyers/",
+          "clicks": 0.0,
+          "impressions": 10.0,
+          "share": 0.031,
+          "avg_position": 50.1,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/eco-flyers/",
+          "clicks": 0.0,
+          "impressions": 8.0,
+          "share": 0.025,
+          "avg_position": 61.75,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "摺頁印刷",
+      "intended": "/zh-hk/product/folded-leaflets/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 135.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/folded-leaflets/",
+          "clicks": 0.0,
+          "impressions": 69.0,
+          "share": 0.511,
+          "avg_position": 28.58,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/folded-leaflet-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 66.0,
+          "share": 0.489,
+          "avg_position": 27.09,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "印書",
+      "intended": "/zh-hk/category/books/",
+      "verdict": "SPLIT",
+      "total_impressions": 196.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 72.0,
+          "share": 0.367,
+          "avg_position": 43.71,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/book-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 51.0,
+          "share": 0.26,
+          "avg_position": 51.84,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/category/books/",
+          "clicks": 0.0,
+          "impressions": 45.0,
+          "share": 0.23,
+          "avg_position": 61.91,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/perfect-bound-books/",
+          "clicks": 0.0,
+          "impressions": 27.0,
+          "share": 0.138,
+          "avg_position": 64.22,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/saddle-stitch-booklets/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.005,
+          "avg_position": 6.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "包裝盒訂製",
+      "intended": "/zh-hk/category/packaging/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 398.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 221.0,
+          "share": 0.555,
+          "avg_position": 30.39,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/rigid-boxes/",
+          "clicks": 0.0,
+          "impressions": 80.0,
+          "share": 0.201,
+          "avg_position": 37.41,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 78.0,
+          "share": 0.196,
+          "avg_position": 34.08,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/kraft-paper-packaging-box/",
+          "clicks": 0.0,
+          "impressions": 19.0,
+          "share": 0.048,
+          "avg_position": 43.58,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "包裝盒印刷",
+      "intended": "/zh-hk/category/packaging/",
+      "verdict": "SPLIT",
+      "total_impressions": 201.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 96.0,
+          "share": 0.478,
+          "avg_position": 24.28,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 72.0,
+          "share": 0.358,
+          "avg_position": 50.79,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/folding-boxes/",
+          "clicks": 0.0,
+          "impressions": 17.0,
+          "share": 0.085,
+          "avg_position": 83.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/kraft-paper-packaging-box/",
+          "clicks": 0.0,
+          "impressions": 12.0,
+          "share": 0.06,
+          "avg_position": 41.83,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/corrugated-boxes/",
+          "clicks": 0.0,
+          "impressions": 4.0,
+          "share": 0.02,
+          "avg_position": 79.5,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "紙盒印刷",
+      "intended": "/zh-hk/category/packaging/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 197.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 74.0,
+          "share": 0.376,
+          "avg_position": 45.3,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/corrugated-boxes/",
+          "clicks": 0.0,
+          "impressions": 37.0,
+          "share": 0.188,
+          "avg_position": 59.27,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/kraft-paper-packaging-box/",
+          "clicks": 0.0,
+          "impressions": 36.0,
+          "share": 0.183,
+          "avg_position": 23.47,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/folding-boxes/",
+          "clicks": 0.0,
+          "impressions": 25.0,
+          "share": 0.127,
+          "avg_position": 66.44,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 19.0,
+          "share": 0.096,
+          "avg_position": 30.84,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "紙盒訂製",
+      "intended": "/zh-hk/category/packaging/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 106.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 72.0,
+          "share": 0.679,
+          "avg_position": 36.85,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/rigid-boxes/",
+          "clicks": 0.0,
+          "impressions": 14.0,
+          "share": 0.132,
+          "avg_position": 79.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/kraft-paper-packaging-box/",
+          "clicks": 0.0,
+          "impressions": 12.0,
+          "share": 0.113,
+          "avg_position": 37.92,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/corrugated-boxes/",
+          "clicks": 0.0,
+          "impressions": 4.0,
+          "share": 0.038,
+          "avg_position": 70.5,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.028,
+          "avg_position": 41.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "禮盒訂製",
+      "intended": "/zh-hk/category/packaging/",
+      "verdict": "SPLIT",
+      "total_impressions": 142.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/rigid-boxes/",
+          "clicks": 0.0,
+          "impressions": 96.0,
+          "share": 0.676,
+          "avg_position": 29.56,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 43.0,
+          "share": 0.303,
+          "avg_position": 47.77,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/food-boxes/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.021,
+          "avg_position": 28.67,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "學校印刷",
+      "intended": "/zh-hk/category/educational/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 125.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/campus-education-printing-pillar-guide/",
+          "clicks": 0.0,
+          "impressions": 83.0,
+          "share": 0.664,
+          "avg_position": 14.01,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/category/educational/",
+          "clicks": 0.0,
+          "impressions": 28.0,
+          "share": 0.224,
+          "avg_position": 37.75,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/school-flyers/",
+          "clicks": 0.0,
+          "impressions": 12.0,
+          "share": 0.096,
+          "avg_position": 30.25,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/exercise-books/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.016,
+          "avg_position": 40.5,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "易拉架印刷",
+      "intended": "/zh-hk/product/roll-up-banners/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 229.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/roll-up-banner-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 97.0,
+          "share": 0.424,
+          "avg_position": 52.63,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/roll-up-banners/",
+          "clicks": 0.0,
+          "impressions": 63.0,
+          "share": 0.275,
+          "avg_position": 67.75,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/banners/",
+          "clicks": 0.0,
+          "impressions": 53.0,
+          "share": 0.231,
+          "avg_position": 86.13,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/banner-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 16.0,
+          "share": 0.07,
+          "avg_position": 7.75,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "喜帖印刷",
+      "intended": "/zh-hk/category/wedding-invitations/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 96.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/wedding-invitations/",
+          "clicks": 0.0,
+          "impressions": 53.0,
+          "share": 0.552,
+          "avg_position": 48.49,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/foil-wedding-invitations/",
+          "clicks": 0.0,
+          "impressions": 43.0,
+          "share": 0.448,
+          "avg_position": 26.37,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "小冊子印刷",
+      "intended": "/zh-hk/product/saddle-stitch-booklets/",
+      "verdict": "INTENDED_ABSENT",
+      "total_impressions": 14.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/books/",
+          "clicks": 0.0,
+          "impressions": 8.0,
+          "share": 0.571,
+          "avg_position": 18.25,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.214,
+          "avg_position": 28.67,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 0.214,
+          "avg_position": 15.33,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "a2印刷",
+      "intended": "/zh-hk/product/a2-posters/",
+      "verdict": "INTENDED_ABSENT",
+      "total_impressions": 1.0,
+      "pages": [
+        {
+          "page": "/zh-hk/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 1.0,
+          "avg_position": 1.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "a2 印刷",
+      "intended": "/zh-hk/product/a2-posters/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 13.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/a2-posters/",
+          "clicks": 0.0,
+          "impressions": 7.0,
+          "share": 0.538,
+          "avg_position": 11.14,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.385,
+          "avg_position": 13.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/poster-printing-price-guide/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.077,
+          "avg_position": 31.0,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "證書印刷",
+      "intended": "/zh-hk/product/certificates/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 14.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/certificate-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 12.0,
+          "share": 0.857,
+          "avg_position": 9.75,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/certificates/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.143,
+          "avg_position": 23.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "書籍印刷",
+      "intended": "/zh-hk/category/books/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 1.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/book-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 1.0,
+          "avg_position": 15.0,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "可移貼紙",
+      "intended": "/zh-hk/product/removable-stickers/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 90.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/removable-stickers/",
+          "clicks": 0.0,
+          "impressions": 63.0,
+          "share": 0.7,
+          "avg_position": 13.1,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/waterproof-stickers/",
+          "clicks": 0.0,
+          "impressions": 18.0,
+          "share": 0.2,
+          "avg_position": 33.44,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/sticker-material-pvc-vinyl-removable/",
+          "clicks": 0.0,
+          "impressions": 7.0,
+          "share": 0.078,
+          "avg_position": 7.57,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/category/stickers/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.022,
+          "avg_position": 35.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "書刊印刷",
+      "intended": "/zh-hk/category/books/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 344.0,
+      "pages": [
+        {
+          "page": "/zh-hk/category/books/",
+          "clicks": 1.0,
+          "impressions": 132.0,
+          "share": 0.384,
+          "avg_position": 54.46,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/book-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 130.0,
+          "share": 0.378,
+          "avg_position": 45.36,
+          "is_blog": true
+        },
+        {
+          "page": "/zh-hk/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 60.0,
+          "share": 0.174,
+          "avg_position": 70.73,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/product/saddle-stitch-booklets/",
+          "clicks": 0.0,
+          "impressions": 11.0,
+          "share": 0.032,
+          "avg_position": 47.27,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/blog/zine-small-batch-booklet-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 10.0,
+          "share": 0.029,
+          "avg_position": 7.3,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "poster printing",
+      "intended": "/en/category/posters/",
+      "verdict": "INTENDED_ABSENT",
+      "total_impressions": 21.0,
+      "pages": [
+        {
+          "page": "/zh-hk/product/a2-posters/",
+          "clicks": 0.0,
+          "impressions": 19.0,
+          "share": 0.905,
+          "avg_position": 50.47,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.048,
+          "avg_position": 42.0,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/category/posters/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.048,
+          "avg_position": 10.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "sticker printing",
+      "intended": "/en/category/stickers/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 15.0,
+      "pages": [
+        {
+          "page": "/en/blog/sticker-guide/",
+          "clicks": 0.0,
+          "impressions": 10.0,
+          "share": 0.667,
+          "avg_position": 43.1,
+          "is_blog": true
+        },
+        {
+          "page": "/en/category/stickers/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.333,
+          "avg_position": 67.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "flyer printing",
+      "intended": "/en/category/flyers/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "catalog printing china",
+      "intended": "/en/product/catalog-printing/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 46.0,
+      "pages": [
+        {
+          "page": "/en/blog/catalog-printing-china-supplier-guide/",
+          "clicks": 0.0,
+          "impressions": 41.0,
+          "share": 0.891,
+          "avg_position": 15.83,
+          "is_blog": true
+        },
+        {
+          "page": "/en/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.109,
+          "avg_position": 25.6,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "catalogs printing china",
+      "intended": "/en/product/catalog-printing/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 9.0,
+      "pages": [
+        {
+          "page": "/en/blog/catalog-printing-china-supplier-guide/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 0.556,
+          "avg_position": 17.8,
+          "is_blog": true
+        },
+        {
+          "page": "/en/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 4.0,
+          "share": 0.444,
+          "avg_position": 41.75,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "china catalog printing",
+      "intended": "/en/product/catalog-printing/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 97.0,
+      "pages": [
+        {
+          "page": "/en/blog/catalog-printing-china-supplier-guide/",
+          "clicks": 0.0,
+          "impressions": 83.0,
+          "share": 0.856,
+          "avg_position": 13.46,
+          "is_blog": true
+        },
+        {
+          "page": "/en/product/catalog-printing/",
+          "clicks": 0.0,
+          "impressions": 12.0,
+          "share": 0.124,
+          "avg_position": 21.17,
+          "is_blog": false
+        },
+        {
+          "page": "/zh-hk/services/catalog-printing-china/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 0.021,
+          "avg_position": 39.5,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "small batch sticker printing",
+      "intended": "/en/product/small-batch-stickers/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 27.0,
+      "pages": [
+        {
+          "page": "/en/product/small-batch-stickers/",
+          "clicks": 0.0,
+          "impressions": 26.0,
+          "share": 0.963,
+          "avg_position": 6.58,
+          "is_blog": false
+        },
+        {
+          "page": "/en/category/stickers/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 0.037,
+          "avg_position": 17.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "doujinshi printing",
+      "intended": "/en/product/doujinshi-printing/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 85.0,
+      "pages": [
+        {
+          "page": "/en/product/doujinshi-printing/",
+          "clicks": 0.0,
+          "impressions": 71.0,
+          "share": 0.835,
+          "avg_position": 12.85,
+          "is_blog": false
+        },
+        {
+          "page": "/en/category/japan-doujin/",
+          "clicks": 0.0,
+          "impressions": 14.0,
+          "share": 0.165,
+          "avg_position": 33.93,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "book printing",
+      "intended": "/en/category/books/",
+      "verdict": "INTENDED_ABSENT",
+      "total_impressions": 1.0,
+      "pages": [
+        {
+          "page": "/en/product/perfect-bound-books/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 1.0,
+          "avg_position": 15.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "custom packaging boxes",
+      "intended": "/en/category/packaging/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "paper box printing",
+      "intended": "/en/category/packaging/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "rigid box",
+      "intended": "/en/product/rigid-boxes/",
+      "verdict": "INTENDED_ABSENT",
+      "total_impressions": 3.0,
+      "pages": [
+        {
+          "page": "/ja/product/rigid-boxes/",
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "share": 1.0,
+          "avg_position": 10.67,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "school printing",
+      "intended": "/en/category/educational/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "roll up banner",
+      "intended": "/en/product/roll-up-banners/",
+      "verdict": "INTENDED_ABSENT",
+      "total_impressions": 4.0,
+      "pages": [
+        {
+          "page": "/ja/product/roll-up-banners/",
+          "clicks": 0.0,
+          "impressions": 4.0,
+          "share": 1.0,
+          "avg_position": 31.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "certificate printing",
+      "intended": "/en/product/certificates/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 1.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/certificate-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "share": 1.0,
+          "avg_position": 10.0,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "removable stickers",
+      "intended": "/en/product/removable-stickers/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 5.0,
+      "pages": [
+        {
+          "page": "/en/product/removable-stickers/",
+          "clicks": 0.0,
+          "impressions": 5.0,
+          "share": 1.0,
+          "avg_position": 30.0,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "wedding invitations",
+      "intended": "/en/category/wedding-invitations/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "ポスター印刷",
+      "intended": "/ja/category/posters/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 2.0,
+      "pages": [
+        {
+          "page": "/ja/blog/poster-buying-guide/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 1.0,
+          "avg_position": 14.0,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "ステッカー印刷",
+      "intended": "/ja/category/stickers/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "チラシ印刷",
+      "intended": "/ja/category/flyers/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "カタログ印刷",
+      "intended": "/ja/product/catalog-printing/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "同人誌印刷",
+      "intended": "/ja/product/doujinshi-printing/",
+      "verdict": "BLOG_SWALLOWS",
+      "total_impressions": 2.0,
+      "pages": [
+        {
+          "page": "/zh-hk/blog/doujin-circle-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "share": 1.0,
+          "avg_position": 2.5,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "教材印刷製本",
+      "intended": "/ja/product/textbooks/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "教材 印刷 製本",
+      "intended": "/ja/product/textbooks/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 37.0,
+      "pages": [
+        {
+          "page": "/ja/product/textbooks/",
+          "clicks": 0.0,
+          "impressions": 28.0,
+          "share": 0.757,
+          "avg_position": 48.93,
+          "is_blog": false
+        },
+        {
+          "page": "/ja/blog/textbook-printing-guide/",
+          "clicks": 0.0,
+          "impressions": 9.0,
+          "share": 0.243,
+          "avg_position": 14.0,
+          "is_blog": true
+        }
+      ]
+    },
+    {
+      "keyword": "パッケージ印刷",
+      "intended": "/ja/category/packaging/",
+      "verdict": "INTENDED_HOLDS",
+      "total_impressions": 12.0,
+      "pages": [
+        {
+          "page": "/ja/category/packaging/",
+          "clicks": 0.0,
+          "impressions": 12.0,
+          "share": 1.0,
+          "avg_position": 25.67,
+          "is_blog": false
+        }
+      ]
+    },
+    {
+      "keyword": "オリジナルステッカー",
+      "intended": "/ja/category/stickers/",
+      "verdict": "NO_DATA",
+      "pages": []
+    },
+    {
+      "keyword": "年賀状印刷",
+      "intended": "/ja/category/greeting-cards/",
+      "verdict": "NO_DATA",
+      "pages": []
+    }
+  ]
+}

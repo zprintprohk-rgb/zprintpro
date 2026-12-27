@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "slug": "calendar-printing-guide",
+  "locale": "en",
+  "ok": true,
+  "failures": [],
+  "evidence": {
+    "target": "en/calendar-printing-guide",
+    "per_locale_slug_diff": {
+      "zh-hk": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "en": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "calendar-printing-guide"
+        ]
+      },
+      "ja": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "entry_field_diff": {
+      "changed_fields": [
+        "content"
+      ],
+      "disallowed_fields": []
+    },
+    "content_chars_before": 18225,
+    "content_chars_after": 20254,
+    "12rule_target_locale_pre_fail_segs": [
+      6,
+      7
+    ],
+    "12rule_target_locale_post_fail_segs": [
+      6,
+      7
+    ],
+    "12rule_new_fail_segs": [],
+    "12rule_pre_existing_fail_segs_not_in_scope": [
+      6,
+      7
+    ],
+    "required_hrefs_checked": [
+      "/en/blog/calendar-sizes-print-reference/"
+    ],
+    "forbidden_href_hits": []
+  }
+}
