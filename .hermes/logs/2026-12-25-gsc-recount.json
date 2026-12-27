@@ -1,0 +1,208 @@
+{
+  "run_at": "2026-12-25 18:19:01 +0800",
+  "caliber": "CTR=sum(clk)/sum(imp); weighted position=sum(pos*imp)/sum(imp); never row-mean",
+  "api_supply": {
+    "status": "OK",
+    "generated_at": "2026-12-25T18:17:48+08:00",
+    "requested_window": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "days": 28
+    },
+    "actual_data_end": "2026-12-23",
+    "effective_data_window": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "days_with_data": 27
+    },
+    "source": "GSC Search Analytics API, same-day three-dimension bundle"
+  },
+  "independent_recount": {
+    "property": {
+      "rows": 27,
+      "clicks": 537.0,
+      "impressions": 41431.0,
+      "ctr_pct": 1.2961,
+      "weighted_position": 20.149,
+      "distinct_keys": 27,
+      "manifest_method_a": {
+        "rows": 27,
+        "clicks": 537.0,
+        "impressions": 41431.0,
+        "ctr_pct": 1.2961,
+        "weighted_position": 20.149
+      },
+      "manifest_method_b": {
+        "distinct_keys": 1,
+        "clicks": 537.0,
+        "impressions": 41431.0,
+        "weighted_position": 20.149
+      },
+      "all_methods_agree": true
+    },
+    "page": {
+      "rows": 602,
+      "clicks": 543.0,
+      "impressions": 46494.0,
+      "ctr_pct": 1.1679,
+      "weighted_position": 21.1799,
+      "distinct_keys": 602,
+      "manifest_method_a": {
+        "rows": 602,
+        "clicks": 543.0,
+        "impressions": 46494.0,
+        "ctr_pct": 1.1679,
+        "weighted_position": 21.1799
+      },
+      "manifest_method_b": {
+        "distinct_keys": 1,
+        "clicks": 543.0,
+        "impressions": 46494.0,
+        "weighted_position": 21.1799
+      },
+      "all_methods_agree": true
+    },
+    "query_page": {
+      "rows": 3113,
+      "clicks": 81.0,
+      "impressions": 23759.0,
+      "ctr_pct": 0.3409,
+      "weighted_position": 31.9764,
+      "distinct_keys": 2335,
+      "distinct_queries": 2335,
+      "distinct_pages": 364,
+      "manifest_method_a": {
+        "rows": 3113,
+        "clicks": 81.0,
+        "impressions": 23759.0,
+        "ctr_pct": 0.3409,
+        "weighted_position": 31.9764
+      },
+      "manifest_method_b": {
+        "distinct_keys": 2335,
+        "clicks": 81.0,
+        "impressions": 23759.0,
+        "weighted_position": 31.9764
+      },
+      "all_methods_agree": true,
+      "csv_sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+      "sha_matches_bundle": true,
+      "sha_matches_qxp_manifest": true,
+      "sha_matches_priority_queue": true
+    },
+    "property_last7_rows": {
+      "rows": 7,
+      "clicks": 120.0,
+      "impressions": 11628.0,
+      "ctr_pct": 1.032,
+      "weighted_position": 21.1016
+    },
+    "property_last_row": {
+      "rows": 1,
+      "clicks": 11.0,
+      "impressions": 1661.0,
+      "ctr_pct": 0.6623,
+      "weighted_position": 20.96,
+      "date": "2026-12-23"
+    }
+  },
+  "query_page_manifest_today": {
+    "status": "OK",
+    "generated_at": "2026-12-25T18:17:56+08:00",
+    "requested_window": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "days": 28
+    },
+    "stats": {
+      "rows": 3113,
+      "distinct_queries": 2335,
+      "distinct_pages": 364,
+      "clicks": 81.0,
+      "impressions": 23759.0
+    },
+    "verdicts": {
+      "BLOG_SWALLOWS": 13,
+      "INTENDED_HOLDS": 18,
+      "SPLIT": 5,
+      "INTENDED_ABSENT": 6,
+      "NO_DATA": 10
+    },
+    "csv_sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+    "sha_matches_csv": true
+  },
+  "priority_action_queue_check": {
+    "generated_at": "2026-12-25T18:18:04+08:00",
+    "source_date": "2026-12-25",
+    "source_window": "2026-11-27..2026-12-24",
+    "requested_end_date": "2026-12-24",
+    "actual_data_end": "2026-12-23",
+    "bundle_actual_data_end": "2026-12-23",
+    "actual_data_end_matches_bundle": true,
+    "source_csv_sha256": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+    "sha_matches_qxp_csv": true,
+    "counts": {
+      "HOLD": 20,
+      "BRIDGE": 20,
+      "CTR": 14,
+      "DEPTH": 115,
+      "OBSERVE": 182
+    },
+    "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+  },
+  "previous_bundle_comparison": {
+    "previous_actual_data_end": "2026-12-22",
+    "current_actual_data_end": "2026-12-23",
+    "window_note": "adjacent 28d rolling windows overlap heavily; descriptive only, not causal or decision-grade",
+    "previous": {
+      "property": {
+        "rows": 27,
+        "clicks": 547.0,
+        "impressions": 40964.0,
+        "ctr_pct": 1.3353,
+        "weighted_position": 20.052
+      },
+      "page": {
+        "rows": 603,
+        "clicks": 553.0,
+        "impressions": 45971.0,
+        "ctr_pct": 1.2029,
+        "weighted_position": 21.0709
+      },
+      "query_page": {
+        "rows": 3065,
+        "clicks": 84.0,
+        "impressions": 23377.0,
+        "ctr_pct": 0.3593,
+        "weighted_position": 31.8195
+      }
+    },
+    "current": {
+      "property": {
+        "rows": 27,
+        "clicks": 537.0,
+        "impressions": 41431.0,
+        "ctr_pct": 1.2961,
+        "weighted_position": 20.149
+      },
+      "page": {
+        "rows": 602,
+        "clicks": 543.0,
+        "impressions": 46494.0,
+        "ctr_pct": 1.1679,
+        "weighted_position": 21.1799
+      },
+      "query_page": {
+        "rows": 3113,
+        "clicks": 81.0,
+        "impressions": 23759.0,
+        "ctr_pct": 0.3409,
+        "weighted_position": 31.9764
+      }
+    }
+  },
+  "xlsx_ui": {
+    "used_for_this_round_conclusion": false,
+    "note": "old UI xlsx intentionally not used; API bundle is primary evidence"
+  }
+}

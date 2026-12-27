@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-27",
+  "sampled_at": "2026-12-27T18:12:00+08:00",
+  "finished_at": "2026-12-27T18:10:57+08:00",
+  "timezone": "Asia/Shanghai",
+  "trigger_layer": "DSH schedule only: 5 active schedules; Windows \\ZP-* DISABLED_BY_DESIGN; no Windows Task Scheduler / wrapper claim.",
+  "source_commands": {
+    "lane_bus_start": "scripts/lane-bus.cmd start --lane ZP-cron-watchdog @ 2026-12-27 18:07:04 +08: exit 0; preflight_exit=0; stale_lock_recovery=RECOVERED_FAILED for ZP-blog-deepfix; bus row 216 FAILED written.",
+    "dsh_delivery_index": "node scripts/dsh-delivery-index.mjs @ 2026-12-27T10:07:35.044Z: exit 0, status OK, 111 records, active_lanes=5.",
+    "lane_status_pre_finish": "node scripts/lane-status.mjs --days=2 @ 2026-12-27T10:07:40.438Z: exit 1=ATTENTION, bus_records=216, problems=2, warnings=6.",
+    "lane_status_post_finish": "node scripts/lane-status.mjs --days=2 @ 2026-12-27T10:11:00.999Z: exit 1=ATTENTION, bus_records=217, problems=2, warnings=6.",
+    "lane_bus_finish": "scripts/lane-bus.cmd finish --lane ZP-cron-watchdog @ 2026-12-27 18:10:57 +08: exit 0; PARTIAL; key_consumed=true; release_exit=0; bus row 217; lock absent.",
+    "verifier": "DSH bundled Node v24.22.3 scripts/verify-k32-natural-run.mjs; post-finish watchdog 2026-12-27 exit 0 VERIFIED_PASS evaluated_at 2026-12-27T10:11:00.273Z; turn_ends=[] while current turn still generating.",
+    "deployment": "node scripts/verify-deploy.mjs 5235bdabe50f3e508b333b392957fc2050970aef: exit 0, CF Pages check-run success, https://github.com/zprintprohk-rgb/zprintpro/runs/161057929552."
+  },
+  "dsh_schedule": {
+    "ZP-daily-content": {
+      "schedule_id": "schedule-9a8c0290-8fa1-41cf-92c0-494444eebd0a",
+      "status": "active",
+      "next_scheduled_at_utc": "2026-12-27T10:17:00.000Z",
+      "last_scheduled_at_utc": "2026-12-26T10:17:00.000Z",
+      "last_delivered_at_utc": "2026-12-26T10:17:00.206Z",
+      "last_target_session": "session-ceee7572-3a2d-493c-b9dc-6a73e3317bc8"
+    },
+    "ZP-weekly-meta": {
+      "schedule_id": "schedule-8596c619-64b0-4cdc-a78b-d933c4a92c62",
+      "status": "active",
+      "next_scheduled_at_utc": "2027-01-01T11:23:00.000Z",
+      "last_scheduled_at_utc": "2026-12-25T11:23:00.000Z",
+      "last_delivered_at_utc": "2026-12-25T11:23:00.301Z",
+      "last_target_session": "session-45eea33d-e589-4025-a5b8-24451bad90b1"
+    },
+    "ZP-blog-deepfix": {
+      "schedule_id": "schedule-ac2b45a5-94ec-47c4-ac84-3b225b691f33",
+      "status": "active",
+      "next_scheduled_at_utc": "2027-01-02T12:17:00.000Z",
+      "last_scheduled_at_utc": "2026-12-26T12:17:00.000Z",
+      "last_delivered_at_utc": "2026-12-27T07:46:48.332Z",
+      "last_delay_minutes": 1170,
+      "last_target_session": "session-4d2e6c0c-2fac-416c-95c9-e4e8a5e4120b"
+    },
+    "ZP-k3-review": {
+      "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+      "status": "active",
+      "next_scheduled_at_utc": "2026-12-28T04:05:00.000Z",
+      "last_scheduled_at_utc": "2026-12-27T04:05:00.000Z",
+      "last_delivered_at_utc": "2026-12-27T07:46:47.929Z",
+      "last_delay_minutes": 222,
+      "last_target_session": "session-538019e2-1e13-4e79-9825-17e4ce25b334"
+    },
+    "ZP-cron-watchdog": {
+      "schedule_id": "schedule-2d434142-0b91-4692-88ba-662879f7153e",
+      "status": "active",
+      "next_scheduled_at_utc": "2026-12-28T10:07:00.000Z",
+      "last_scheduled_at_utc": "2026-12-27T10:07:00.000Z",
+      "last_delivered_at_utc": "2026-12-27T10:07:00.271Z",
+      "last_delay_minutes": 0,
+      "last_target_session": "session-6f458b40-8923-4c71-8abd-bff62a65fe15"
+    }
+  },
+  "lanes": {
+    "ZP-daily-content": {
+      "verdict": "PENDING",
+      "state": "pending",
+      "current_round": "not_due_until_2026-12-27T18:17:00+08:00",
+      "prior_round": {
+        "day": "2026-12-26",
+        "verify": {
+          "model_header": {
+            "ok": true,
+            "expected": {
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "observed": {
+              "time": 1798280220309,
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "headers_after_delivery": 1,
+            "session_log_error": null
+          },
+          "bus_run": {
+            "ok": true,
+            "run_id": "ZP-daily-content-20261226T182133-25324",
+            "verdict": "NO_OP",
+            "ended_at": "2026-12-26 18:21:33",
+            "blocked_reason": null
+          },
+          "daily_report": {
+            "ok": true,
+            "file": ".hermes/logs/2026-12-26-ZP-daily-content.md",
+            "fields_complete": true,
+            "verdict": "NO_OP",
+            "auto_filled": false,
+            "mtime": 1798280499998.8987
+          },
+          "schedule_delivery": {
+            "ok": true,
+            "scheduled_at": "2026-12-26T10:17:00.000Z",
+            "delivered_at": "2026-12-26T10:17:00.206Z",
+            "target_session": "session-ceee7572-3a2d-493c-b9dc-6a73e3317bc8",
+            "last_delivery_now": "2026-12-26T10:17:00.206Z"
+          },
+          "lock_release": {
+            "ok": true,
+            "lock_note": "lock_now_held_by_other_lane:ZP-cron-watchdog",
+            "lock": {
+              "lane": "ZP-cron-watchdog",
+              "pid": 5828,
+              "acquired_at": "2026-12-27 18:07:04",
+              "acquired_ts": 1798366024.9634907,
+              "host": "JEROME"
+            }
+          },
+          "turn_ends": [
+            {
+              "time": 1798280507956,
+              "kind": "completed",
+              "status": null,
+              "code": null
+            }
+          ]
+        },
+        "verdict": "NO_OP",
+        "state": "completed",
+        "note": "VERIFIED_PASS exit 0; no current missing"
+      },
+      "recovery_plan": {
+        "action": "none",
+        "retry_at": "2026-12-27T18:17:00+08:00"
+      }
+    },
+    "ZP-weekly-meta": {
+      "verdict": "UNKNOWN_IN_2DAY_WINDOW",
+      "carryover_verdict": "FAILED",
+      "carryover_day": "2026-12-25",
+      "evidence": {
+        "request_header": {
+          "time": 1798197780380,
+          "provider": "deepseek-official",
+          "model": "deepseek-flash",
+          "reasoningEffort": "high"
+        },
+        "turn_start_local": "2026-12-25T19:23:00.256+08:00",
+        "counts": {
+          "step_start": 50,
+          "tool_call": 69,
+          "tool_result": 68,
+          "step_end": 49,
+          "approvals_asked": 1,
+          "turn_end": 0
+        },
+        "approval": {
+          "time": 1798197969343,
+          "local": "2026-12-25T19:26:09.343+08:00",
+          "id": "aeb09996-d0d2-4d5a-bce8-bb25213b5086",
+          "tool": "pwsh",
+          "reason": "danger-full-access cleanup of four optional selftest residue dirs"
+        },
+        "last_event": "approval/asked (no answer); session unchanged",
+        "start_ledger": "ZP-weekly-meta-20261225T192304-29212",
+        "recovery_bus_row": 210,
+        "recovery_run_id": "ZP-weekly-meta-recover-20261226T151949-23500",
+        "valid_report": null,
+        "verify": {
+          "model_header": {
+            "ok": true,
+            "expected": {
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "observed": {
+              "time": 1798197780380,
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "headers_after_delivery": 1,
+            "session_log_error": null
+          },
+          "bus_run": {
+            "ok": false,
+            "run_id": "ZP-weekly-meta-recover-20261226T151949-23500",
+            "verdict": "FAILED",
+            "ended_at": "2026-12-26 15:19:49",
+            "blocked_reason": "Auto-recovered stale unfinished lane lock (>3600s wall-clock TTL) before preflight; prior round did not write finish"
+          },
+          "daily_report": {
+            "ok": false,
+            "file": null
+          },
+          "schedule_delivery": {
+            "ok": true,
+            "scheduled_at": "2026-12-25T11:23:00.000Z",
+            "delivered_at": "2026-12-25T11:23:00.301Z",
+            "target_session": "session-45eea33d-e589-4025-a5b8-24451bad90b1",
+            "last_delivery_now": "2026-12-25T11:23:00.301Z"
+          },
+          "lock_release": {
+            "ok": true,
+            "lock_note": "lock_now_held_by_other_lane:ZP-cron-watchdog",
+            "lock": {
+              "lane": "ZP-cron-watchdog",
+              "pid": 5828,
+              "acquired_at": "2026-12-27 18:07:04",
+              "acquired_ts": 1798366024.9634907,
+              "host": "JEROME"
+            }
+          },
+          "turn_ends": []
+        }
+      },
+      "recovery_plan": {
+        "action": "retry",
+        "retry_at": "2027-01-01T19:23:00+08:00",
+        "manual_retry": false,
+        "note": "history FAILED retained; not rerun this round"
+      }
+    },
+    "ZP-blog-deepfix": {
+      "verdict": "FAILED_STALE_LOCK_APPROVAL_DEADLOCK",
+      "occurrence": "2026-12-26T20:17:00+08:00",
+      "delivery_delay_seconds": 70188.332,
+      "delivery_delay_minutes": 1170,
+      "evidence": {
+        "request_header": {
+          "time": 1798357608522,
+          "local": "2026-12-27T15:46:48.522+08:00",
+          "provider": "deepseek-official",
+          "model": "deepseek-flash",
+          "reasoningEffort": "high"
+        },
+        "turn_start_local": "2026-12-27T15:46:48.303+08:00",
+        "counts": {
+          "step_start": 33,
+          "tool_call": 49,
+          "tool_result": 48,
+          "step_end": 32,
+          "approvals_asked": 1,
+          "turn_end": 0
+        },
+        "approval": {
+          "time": 1798357822895,
+          "local": "2026-12-27T15:50:22.895+08:00",
+          "id": "b652cc0d-d5df-46b2-a1d8-2cdff0adbe89",
+          "tool": "pwsh",
+          "reason": "danger-full-access needed because Git pre-commit hook cannot create MSYS signal pipe under workspace-write"
+        },
+        "last_event": "approval/asked (no answer); frozen >60 min at sample",
+        "start_ledger": "ZP-blog-deepfix-20261227T154652-22828",
+        "started_at_local": "2026-12-27T15:47:07+08:00",
+        "checkpoint": "task_selected at 2026-12-27T15:48:33+08:00",
+        "recovery_bus_row": 216,
+        "recovery_run_id": "ZP-blog-deepfix-recover-20261227T180704-30156",
+        "recovery_age_seconds": 8396.4,
+        "valid_report": null,
+        "auto_failure_report": ".hermes/logs/2026-12-27-ZP-blog-deepfix.failure.md",
+        "verify_occurrence_2026_12_26": {
+          "model_header": {
+            "ok": true,
+            "expected": {
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "observed": {
+              "time": 1798357608522,
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "headers_after_delivery": 1,
+            "session_log_error": null
+          },
+          "bus_run": {
+            "ok": false,
+            "run_id": null,
+            "verdict": null,
+            "ended_at": null,
+            "blocked_reason": null
+          },
+          "daily_report": {
+            "ok": false,
+            "file": null
+          },
+          "schedule_delivery": {
+            "ok": true,
+            "scheduled_at": "2026-12-26T12:17:00.000Z",
+            "delivered_at": "2026-12-27T07:46:48.332Z",
+            "target_session": "session-4d2e6c0c-2fac-416c-95c9-e4e8a5e4120b",
+            "last_delivery_now": "2026-12-27T07:46:48.332Z"
+          },
+          "lock_release": {
+            "ok": true,
+            "lock_note": "lock_now_held_by_other_lane:ZP-cron-watchdog",
+            "lock": {
+              "lane": "ZP-cron-watchdog",
+              "pid": 5828,
+              "acquired_at": "2026-12-27 18:07:04",
+              "acquired_ts": 1798366024.9634907,
+              "host": "JEROME"
+            }
+          },
+          "turn_ends": []
+        }
+      },
+      "host_takeover": {
+        "evidence": "docs/assets/2026-12-27/blog-lane-hang-forensics-2026-12-27.md",
+        "commit": "5235bdabe50f3e508b333b392957fc2050970aef",
+        "committed_local": "2026-12-27T17:17:46+08:00",
+        "pushed_local": "2026-12-27T17:18:43+08:00",
+        "remote_ref": "origin_ssh/main = 5235bdab",
+        "cf_pages_check_run": "success",
+        "deploy_details_url": "https://github.com/zprintprohk-rgb/zprintpro/runs/161057929552",
+        "note": "host committed lane-staged verified content after approval deadlock; lane itself did not finish and no valid lane report exists; queue card still READY+gate=true needs host accounting; no duplicate content work."
+      },
+      "recovery_plan": {
+        "action": "request_human",
+        "retry_at": "2027-01-02T20:17:00+08:00",
+        "manual_retry": false,
+        "note": "K3/host dismiss or ignore pending approval; host reconciles queue card to host-takeover/DONE_DEPLOYED; next blog window only idempotency check."
+      }
+    },
+    "ZP-k3-review": {
+      "verdict": "BLOCKED",
+      "state": "blocked",
+      "delivery_delay_minutes": 222,
+      "evidence": {
+        "request_header": {
+          "time": 1798357608118,
+          "local": "2026-12-27T15:46:48.118+08:00",
+          "provider": "deepseek-official",
+          "model": "deepseek-flash",
+          "reasoningEffort": "high"
+        },
+        "turn_end": {
+          "time": 1798357749549,
+          "local": "2026-12-27T15:49:09.549+08:00",
+          "kind": "completed"
+        },
+        "tool_calls": 48,
+        "preflight_exit": 10,
+        "preflight_failure": "build-coordination-board exited 1; output suppressed; transient root cause not proven",
+        "builder_direct_rerun": "15:47:23 exit 0, 111 tasks, ready_assignments. captured 2026-12-27-k3-review-board-diag.txt",
+        "bus_rows": [
+          214,
+          215
+        ],
+        "finish_run_id": "ZP-k3-review-20261227T154825-3004",
+        "key_consumed": false,
+        "native_report": ".hermes/logs/2026-12-27-ZP-k3-review.md",
+        "bus_report": ".hermes/logs/2026-12-27-ZP-k3-review.failure.md",
+        "verify": {
+          "model_header": {
+            "ok": true,
+            "expected": {
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "observed": {
+              "time": 1798357608118,
+              "provider": "deepseek-official",
+              "model": "deepseek-flash",
+              "reasoningEffort": "high"
+            },
+            "headers_after_delivery": 1,
+            "session_log_error": null
+          },
+          "bus_run": {
+            "ok": false,
+            "run_id": "ZP-k3-review-20261227T154825-3004",
+            "verdict": "BLOCKED",
+            "ended_at": "2026-12-27 15:48:25",
+            "blocked_reason": "preflight exit 10: build-coordination-board exited 1; no content work started; lock held by ZP-blog-deepfix"
+          },
+          "daily_report": {
+            "ok": false,
+            "file": ".hermes/logs/2026-12-27-ZP-k3-review.md",
+            "fields_complete": true,
+            "verdict": "BLOCKED",
+            "auto_filled": false,
+            "mtime": 1798357743567.498
+          },
+          "schedule_delivery": {
+            "ok": true,
+            "scheduled_at": "2026-12-27T04:05:00.000Z",
+            "delivered_at": "2026-12-27T07:46:47.929Z",
+            "target_session": "session-538019e2-1e13-4e79-9825-17e4ce25b334",
+            "last_delivery_now": "2026-12-27T07:46:47.929Z"
+          },
+          "lock_release": {
+            "ok": true,
+            "lock_note": "lock_now_held_by_other_lane:ZP-cron-watchdog",
+            "lock": {
+              "lane": "ZP-cron-watchdog",
+              "pid": 5828,
+              "acquired_at": "2026-12-27 18:07:04",
+              "acquired_ts": 1798366024.9634907,
+              "host": "JEROME"
+            }
+          },
+          "turn_ends": [
+            {
+              "time": 1798357749549,
+              "kind": "completed",
+              "status": null,
+              "code": null
+            }
+          ]
+        }
+      },
+      "recovery_plan": {
+        "action": "retry",
+        "retry_after_days": 0,
+        "retry_at": "2026-12-28T12:05:00+08:00",
+        "manual_retry": false,
+        "note": "next natural window only; host inspect lost stderr and possible concurrent builder/lock race; escalate if same cause twice."
+      }
+    },
+    "ZP-cron-watchdog": {
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "run_id": "ZP-cron-watchdog-20261227T181057-30244",
+      "fired_at": "2026-12-27 18:07:04",
+      "ended_at": "2026-12-27 18:10:57",
+      "bus_row": 217,
+      "key_consumed": true,
+      "prefinish": {
+        "model_header": {
+          "time": 1798366020353,
+          "local": "2026-12-27T18:07:00.353+08:00",
+          "provider": "deepseek-official",
+          "model": "deepseek-flash",
+          "reasoningEffort": "high"
+        }
+      },
+      "verify": {
+        "model_header": {
+          "ok": true,
+          "expected": {
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "observed": {
+            "time": 1798366020353,
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "reasoningEffort": "high"
+          },
+          "headers_after_delivery": 1,
+          "session_log_error": null
+        },
+        "bus_run": {
+          "ok": true,
+          "run_id": "ZP-cron-watchdog-20261227T181057-30244",
+          "verdict": "PARTIAL",
+          "ended_at": "2026-12-27 18:10:57",
+          "blocked_reason": null
+        },
+        "daily_report": {
+          "ok": true,
+          "file": ".hermes/logs/2026-12-27-ZP-cron-watchdog.md",
+          "fields_complete": true,
+          "verdict": "PARTIAL",
+          "auto_filled": false,
+          "mtime": 1798366254635.667
+        },
+        "schedule_delivery": {
+          "ok": true,
+          "scheduled_at": "2026-12-27T10:07:00.000Z",
+          "delivered_at": "2026-12-27T10:07:00.271Z",
+          "target_session": "session-6f458b40-8923-4c71-8abd-bff62a65fe15",
+          "last_delivery_now": "2026-12-27T10:07:00.271Z"
+        },
+        "lock_release": {
+          "ok": true,
+          "lock_note": "no_lock_present",
+          "lock": null
+        },
+        "turn_ends": []
+      },
+      "recovery_plan": {
+        "action": "none",
+        "retry_at": "2026-12-28T18:07:00+08:00"
+      }
+    }
+  },
+  "anomalies": {
+    "ZP-blog-deepfix": "approval/asked at 15:50:22.895; no answer/turn end; no valid report/finish; stale lock auto-recovered FAILED row 216; host takeover commit 5235bdab pushed and CF Pages check-run success; queue card still READY; request_human for closure.",
+    "ZP-k3-review": "DSH delivered 222 min late; model header correct and turn completed; lane-bus preflight exit 10 build-coordination-board exited 1; BLOCKED rows 214/215; key not consumed; retry next 2026-12-28 12:05.",
+    "ZP-weekly-meta": "carryover 12-25 approval deadlock still FAILED row 210; no valid report/turn end; next natural window 2027-01-01 19:23."
+  },
+  "deployment": {
+    "head_local": "dbaa0ea1b2664b872d50545c155c1f84516f3e21",
+    "origin_ssh_main": "5235bdabe50f3e508b333b392957fc2050970aef",
+    "local_ahead": 1,
+    "ahead_commit": "dbaa0ea1 (local contract/docs only)",
+    "push_event": "5235bdab origin_ssh 2026-12-27T09:18:43.233Z",
+    "cf_pages_check_run": "success",
+    "source": "verify-deploy.mjs + push-events.jsonl + git refs"
+  },
+  "quota": {
+    "current_402_or_quota_observed": false,
+    "historical_deepseek_402_not_treated_as_current": true,
+    "manual_retry_performed": false
+  },
+  "queues_readonly": {
+    "strategy_task_queue": {
+      "generated_at": "2026-12-25T10:05:00+08:00",
+      "tasks": 100,
+      "ready": 6,
+      "ready_with_gate_true": 1,
+      "target_card": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+      "target_owner": "ZP-blog-deepfix",
+      "target_status_still_ready": true
+    },
+    "priority_action_queue_2026_12_24": {
+      "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
+      "generated_at": "2026-12-24T12:23:07+08:00",
+      "items": 351,
+      "counts": {
+        "HOLD": 23,
+        "BRIDGE": 18,
+        "CTR": 14,
+        "DEPTH": 117,
+        "OBSERVE": 179
+      },
+      "actual_data_end": "2026-12-22"
+    }
+  },
+  "boundaries": {
+    "git_head_before_finish": "dbaa0ea1",
+    "src_modified_by_this_round": false,
+    "commit_by_this_round": false,
+    "push_by_this_round": false,
+    "schedule_changes": false,
+    "windows_tasks_enabled": false,
+    "other_lane_reports_modified": false,
+    "queue_ledger_board_modified_manually": false,
+    "note": "preflight auto-rebuilt coordination-board; lane-status script regenerated status; shared lane-runs gained automatic recovery row 216 and watchdog finish row 217.",
+    "seo_conclusion_generated": false,
+    "delivered_files": [
+      ".hermes/logs/2026-12-27-ZP-cron-watchdog.md",
+      ".hermes/logs/2026-12-27-ZP-cron-watchdog-facts.json",
+      ".hermes/logs/ZP-cron-watchdog-state.json",
+      ".hermes/logs/lane-status.json",
+      ".hermes/logs/lane-status.md"
+    ]
+  }
+}

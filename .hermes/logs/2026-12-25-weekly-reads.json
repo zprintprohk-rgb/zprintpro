@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "lane": "ZP-weekly-meta",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T19:25:34+08:00",
+  "run_id": "ZP-weekly-meta-20261225T192304-29212",
+  "window": {
+    "requested": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "days": 28
+    },
+    "requested_end": "2026-12-24",
+    "actual_data_end": "2026-12-23",
+    "effective": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "days_with_data": 27
+    },
+    "window_note": "ACTUAL_DATA_ENDS_BEFORE_REQUESTED_END (GSC publication lag)",
+    "property_last_csv_date": "2026-12-23"
+  },
+  "sha256": {
+    "bundle_property": "3444cda81b277fd5293678c4922bef3a96229d730abb076afb6549fc767558a8",
+    "bundle_page": "22f10388a1a0c203e0306643cd5b780e446b1d996309d37b83d651a8eeb65b48",
+    "bundle_query_page": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+    "disk_property": "3444cda81b277fd5293678c4922bef3a96229d730abb076afb6549fc767558a8",
+    "disk_page": "22f10388a1a0c203e0306643cd5b780e446b1d996309d37b83d651a8eeb65b48",
+    "disk_query_page": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+    "qp_manifest": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+    "priority_queue_source": "9048148d128546c866f6b3828ba36ee19449f6fda14196e24918cef0e73b53ff",
+    "all_query_page_equal": true
+  },
+  "method_compare": {
+    "property": {
+      "raw": {
+        "rows": 27,
+        "clicks": 537,
+        "impressions": 41431,
+        "ctr_pct": 1.2961,
+        "weighted_position": 20.149
+      },
+      "manifest": {
+        "rows": 27,
+        "clicks": 537.0,
+        "impressions": 41431.0,
+        "ctr_pct": 1.2961,
+        "weighted_position": 20.149
+      },
+      "agree": true,
+      "manifest_methods_agree": true,
+      "distinct_keys": 1
+    },
+    "page": {
+      "raw": {
+        "rows": 602,
+        "clicks": 543,
+        "impressions": 46494,
+        "ctr_pct": 1.1679,
+        "weighted_position": 21.1799
+      },
+      "manifest": {
+        "rows": 602,
+        "clicks": 543.0,
+        "impressions": 46494.0,
+        "ctr_pct": 1.1679,
+        "weighted_position": 21.1799
+      },
+      "agree": true,
+      "manifest_methods_agree": true,
+      "distinct_keys": 1
+    },
+    "query_page": {
+      "raw": {
+        "rows": 3113,
+        "clicks": 81,
+        "impressions": 23759,
+        "ctr_pct": 0.3409,
+        "weighted_position": 31.9764,
+        "queries": 2335,
+        "pages": 364,
+        "duplicate_pairs": 0
+      },
+      "manifest": {
+        "rows": 3113,
+        "clicks": 81.0,
+        "impressions": 23759.0,
+        "ctr_pct": 0.3409,
+        "weighted_position": 31.9764
+      },
+      "agree": true,
+      "manifest_methods_agree": true,
+      "distinct_keys": 2335
+    }
+  },
+  "current": {
+    "property": {
+      "rows": 27,
+      "clicks": 537.0,
+      "impressions": 41431.0,
+      "ctr_pct": 1.2961,
+      "weighted_position": 20.149
+    },
+    "page": {
+      "rows": 602,
+      "clicks": 543.0,
+      "impressions": 46494.0,
+      "ctr_pct": 1.1679,
+      "weighted_position": 21.1799
+    },
+    "query_page": {
+      "rows": 3113,
+      "clicks": 81.0,
+      "impressions": 23759.0,
+      "ctr_pct": 0.3409,
+      "weighted_position": 31.9764
+    }
+  },
+  "previous_day": {
+    "property": {
+      "rows": 27,
+      "clicks": 547.0,
+      "impressions": 40964.0,
+      "ctr_pct": 1.3353,
+      "weighted_position": 20.052
+    },
+    "page": {
+      "rows": 603,
+      "clicks": 553.0,
+      "impressions": 45971.0,
+      "ctr_pct": 1.2029,
+      "weighted_position": 21.0709
+    },
+    "query_page": {
+      "rows": 3065,
+      "clicks": 84.0,
+      "impressions": 23377.0,
+      "ctr_pct": 0.3593,
+      "weighted_position": 31.8195
+    }
+  },
+  "previous_week": {
+    "property": {
+      "rows": 27,
+      "clicks": 552.0,
+      "impressions": 40164.0,
+      "ctr_pct": 1.3744,
+      "weighted_position": 21.2657
+    },
+    "page": {
+      "rows": 596,
+      "clicks": 559.0,
+      "impressions": 44838.0,
+      "ctr_pct": 1.2467,
+      "weighted_position": 21.9666
+    },
+    "query_page": {
+      "rows": 3096,
+      "clicks": 83.0,
+      "impressions": 22995.0,
+      "ctr_pct": 0.3609,
+      "weighted_position": 32.477
+    }
+  },
+  "delta_vs_previous_day": {
+    "property": {
+      "clicks": -10.0,
+      "impressions": 467.0,
+      "impressions_pct": 1.14,
+      "ctr_pp": -0.0392,
+      "weighted_position": 0.097
+    },
+    "page": {
+      "clicks": -10.0,
+      "impressions": 523.0,
+      "impressions_pct": 1.1377,
+      "ctr_pp": -0.035,
+      "weighted_position": 0.109
+    },
+    "query_page": {
+      "clicks": -3.0,
+      "impressions": 382.0,
+      "impressions_pct": 1.6341,
+      "ctr_pp": -0.0184,
+      "weighted_position": 0.1569
+    }
+  },
+  "delta_vs_previous_week": {
+    "property": {
+      "clicks": -15.0,
+      "impressions": 1267.0,
+      "impressions_pct": 3.1546,
+      "ctr_pp": -0.0783,
+      "weighted_position": -1.1167
+    },
+    "page": {
+      "clicks": -16.0,
+      "impressions": 1656.0,
+      "impressions_pct": 3.6933,
+      "ctr_pp": -0.0788,
+      "weighted_position": -0.7867
+    },
+    "query_page": {
+      "clicks": -2.0,
+      "impressions": 764.0,
+      "impressions_pct": 3.3225,
+      "ctr_pp": -0.02,
+      "weighted_position": -0.5006
+    }
+  },
+  "property_daily": {
+    "latest_day": {
+      "date": "2026-12-23",
+      "clicks": 11,
+      "impressions": 1661,
+      "ctr_pct": 0.6623,
+      "position": 20.96
+    },
+    "trailing_7d": {
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "days": 7,
+      "clicks": 120,
+      "impressions": 11628,
+      "ctr_pct": 1.032,
+      "weighted_position": 21.1016,
+      "delta_vs_prior_7d": {
+        "clicks": -35,
+        "impressions": 326,
+        "impressions_pct": 2.8844,
+        "ctr_pp": -0.3394,
+        "weighted_position": 1.4806
+      }
+    },
+    "prior_7d": {
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "days": 7,
+      "clicks": 155,
+      "impressions": 11302,
+      "ctr_pct": 1.3714,
+      "weighted_position": 19.621
+    }
+  },
+  "fixed_set_summary": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 124,
+      "no_row": 2,
+      "T1_le10": 19,
+      "T2_11_20": 21,
+      "T3_21_50": 65,
+      "T4_gt50": 19,
+      "clicks": 15,
+      "impressions": 12320,
+      "ctr_pct": 0.1218,
+      "impression_weighted_position": 35.8024,
+      "non_brand_observed": 124,
+      "non_brand_T1_le10": 19,
+      "non_brand_clicks": 15,
+      "non_brand_impressions": 12320,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 107,
+      "no_row": 106,
+      "T1_le10": 11,
+      "T2_11_20": 32,
+      "T3_21_50": 55,
+      "T4_gt50": 9,
+      "clicks": 3,
+      "impressions": 2049,
+      "ctr_pct": 0.1464,
+      "impression_weighted_position": 25.8959,
+      "non_brand_observed": 107,
+      "non_brand_T1_le10": 11,
+      "non_brand_clicks": 3,
+      "non_brand_impressions": 2049,
+      "mm_pattern_fixed_queries": 43,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 2,
+      "T2_11_20": 2,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 408,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 44.2475,
+      "non_brand_observed": 12,
+      "non_brand_T1_le10": 2,
+      "non_brand_clicks": 0,
+      "non_brand_impressions": 408,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    }
+  },
+  "fixed_set_previous_day": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 125,
+      "no_row": 1,
+      "T1_le10": 20,
+      "T2_11_20": 20,
+      "T3_21_50": 66,
+      "T4_gt50": 19,
+      "clicks": 15,
+      "impressions": 12208,
+      "ctr_pct": 0.1229,
+      "impression_weighted_position": 35.5462,
+      "non_brand_observed": 125,
+      "non_brand_T1_le10": 20,
+      "non_brand_clicks": 15,
+      "non_brand_impressions": 12208,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 106,
+      "no_row": 107,
+      "T1_le10": 11,
+      "T2_11_20": 33,
+      "T3_21_50": 53,
+      "T4_gt50": 9,
+      "clicks": 3,
+      "impressions": 2057,
+      "ctr_pct": 0.1458,
+      "impression_weighted_position": 26.0266,
+      "non_brand_observed": 106,
+      "non_brand_T1_le10": 11,
+      "non_brand_clicks": 3,
+      "non_brand_impressions": 2057,
+      "mm_pattern_fixed_queries": 43,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 3,
+      "T2_11_20": 1,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 401,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 44.3679,
+      "non_brand_observed": 12,
+      "non_brand_T1_le10": 3,
+      "non_brand_clicks": 0,
+      "non_brand_impressions": 401,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    }
+  },
+  "fixed_set_delta_vs_previous_day": {
+    "zh-hk": {
+      "observed": -1,
+      "no_row": 1,
+      "T1_le10": -1,
+      "T2_11_20": 1,
+      "T3_21_50": -1,
+      "T4_gt50": 0,
+      "clicks": 0,
+      "impressions": 112,
+      "ctr_pp": -0.0011,
+      "weighted_position": 0.2562
+    },
+    "en": {
+      "observed": 1,
+      "no_row": -1,
+      "T1_le10": 0,
+      "T2_11_20": -1,
+      "T3_21_50": 2,
+      "T4_gt50": 0,
+      "clicks": 0,
+      "impressions": -8,
+      "ctr_pp": 0.0006,
+      "weighted_position": -0.1307
+    },
+    "ja": {
+      "observed": 0,
+      "no_row": 0,
+      "T1_le10": -1,
+      "T2_11_20": 1,
+      "T3_21_50": 0,
+      "T4_gt50": 0,
+      "clicks": 0,
+      "impressions": 7,
+      "ctr_pp": 0.0,
+      "weighted_position": -0.1204
+    }
+  },
+  "fixed_set_t1_trajectory": {
+    "2026-12-23": {
+      "zh-hk": 21,
+      "en": 11,
+      "ja": 3
+    },
+    "2026-12-24": {
+      "zh-hk": 20,
+      "en": 11,
+      "ja": 3
+    },
+    "2026-12-25": {
+      "zh-hk": 19,
+      "en": 11,
+      "ja": 2
+    }
+  },
+  "t1_boundary_movers": [
+    {
+      "locale": "zh-hk",
+      "query": "包裝食品 裡印",
+      "prev_present": true,
+      "cur_present": true,
+      "prev_cross_page_position": 9.7876,
+      "cur_cross_page_position": 10.1769,
+      "prev_main_page_position": 3.62,
+      "cur_main_page_position": 3.48,
+      "prev_main_page_impressions": 47,
+      "cur_main_page_impressions": 48,
+      "prev_impressions": 102,
+      "cur_impressions": 103,
+      "prev_clicks": 0,
+      "cur_clicks": 0,
+      "observed_main_page": "/zh-hk/product/food-boxes/",
+      "target_url": "/zh-hk/product/food-boxes/",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+    },
+    {
+      "locale": "ja",
+      "query": "環境配慮素材 紙袋",
+      "prev_present": true,
+      "cur_present": true,
+      "prev_cross_page_position": 9.57,
+      "cur_cross_page_position": 10.43,
+      "prev_main_page_position": 9.57,
+      "cur_main_page_position": 10.43,
+      "prev_main_page_impressions": 21,
+      "cur_main_page_impressions": 23,
+      "prev_impressions": 21,
+      "cur_impressions": 23,
+      "prev_clicks": 0,
+      "cur_clicks": 0,
+      "observed_main_page": "/ja/product/eco-paper-bags/",
+      "target_url": "/ja/product/eco-paper-bags/",
+      "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+    }
+  ],
+  "queue": {
+    "generated_at": "2026-12-25T19:23:42+08:00",
+    "source_window": "2026-11-27..2026-12-24",
+    "requested_end_date": "2026-12-24",
+    "actual_data_end": "2026-12-23",
+    "effective_data_window": "2026-11-27..2026-12-23",
+    "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end",
+    "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
+    "fixed_query_count": 351,
+    "counts": {
+      "HOLD": 20,
+      "BRIDGE": 20,
+      "CTR": 14,
+      "DEPTH": 115,
+      "OBSERVE": 182
+    },
+    "eligible_after_counts": {
+      "None": 202,
+      "2026-12-30": 34,
+      "2027-01-05": 115
+    },
+    "selected_rows": [
+      {
+        "locale": "zh-hk",
+        "query": "包裝食品 裡印",
+        "action": "CTR",
+        "target_url": "/zh-hk/product/food-boxes/",
+        "observed_main_page": "/zh-hk/product/food-boxes/",
+        "cross_page_position": 10.1769,
+        "main_page_position": 3.48,
+        "main_page_impressions": 48,
+        "impressions": 103,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "ja",
+        "query": "環境配慮素材 紙袋",
+        "action": "CTR",
+        "target_url": "/ja/product/eco-paper-bags/",
+        "observed_main_page": "/ja/product/eco-paper-bags/",
+        "cross_page_position": 10.43,
+        "main_page_position": 10.43,
+        "main_page_impressions": 23,
+        "impressions": 23,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-27",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "zh-hk",
+        "query": "食品印刷",
+        "action": "CTR",
+        "target_url": "/zh-hk/product/food-boxes/",
+        "observed_main_page": "/zh-hk/product/food-boxes/",
+        "cross_page_position": 16.2843,
+        "main_page_position": 17.03,
+        "main_page_impressions": 109,
+        "impressions": 206,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "zh-hk",
+        "query": "食品包裝印刷",
+        "action": "BRIDGE",
+        "target_url": "/zh-hk/product/food-boxes/",
+        "observed_main_page": "/zh-hk/product/food-boxes/",
+        "cross_page_position": 18.6654,
+        "main_page_position": 13.8,
+        "main_page_impressions": 213,
+        "impressions": 417,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "zh-hk",
+        "query": "海報印刷即日",
+        "action": "HOLD",
+        "target_url": "/zh-hk/product/same-day-flyers/",
+        "observed_main_page": "/zh-hk/product/same-day-flyers/",
+        "cross_page_position": 11.511,
+        "main_page_position": 9.21,
+        "main_page_impressions": 14,
+        "impressions": 39,
+        "clicks": 1,
+        "query_ctr_pct": 2.5641,
+        "eligible_after": null,
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "zh-hk",
+        "query": "證書印刷",
+        "action": "CTR",
+        "target_url": "/zh-hk/product/certificates/",
+        "observed_main_page": "/zh-hk/blog/certificate-printing-guide/",
+        "cross_page_position": 11.6429,
+        "main_page_position": 9.75,
+        "main_page_impressions": 12,
+        "impressions": 14,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+BLOG_SWALLOWS_OR_ASSISTS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "zh-hk",
+        "query": "即日印刷",
+        "action": "BRIDGE",
+        "target_url": "/zh-hk/services/rush-printing-delivery/",
+        "observed_main_page": "/zh-hk/blog/rush-printing-hk-guide/",
+        "cross_page_position": 11.3709,
+        "main_page_position": 10.81,
+        "main_page_impressions": 27,
+        "impressions": 32,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+BLOG_SWALLOWS_OR_ASSISTS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "en",
+        "query": "china catalog printing",
+        "action": "BRIDGE",
+        "target_url": "/en/product/catalog-printing/",
+        "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+        "cross_page_position": 15.3136,
+        "main_page_position": 14.17,
+        "main_page_impressions": 86,
+        "impressions": 101,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+BLOG_SWALLOWS_OR_ASSISTS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "en",
+        "query": "paper bag thickness guide",
+        "action": "CTR",
+        "target_url": "/en/guide/eco-paper-bag-gsm/",
+        "observed_main_page": "/en/blog/eco-paper-bag-gsm/",
+        "cross_page_position": 14.1821,
+        "main_page_position": 16.48,
+        "main_page_impressions": 31,
+        "impressions": 76,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+ROUTE_SPLIT_OR_MISMATCH",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "en",
+        "query": "adhesive posters",
+        "action": "CTR",
+        "target_url": "/en/product/adhesive-posters/",
+        "observed_main_page": "/en/product/adhesive-posters/",
+        "cross_page_position": 11.8,
+        "main_page_position": 11.8,
+        "main_page_impressions": 64,
+        "impressions": 64,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "en",
+        "query": "doujinshi printing",
+        "action": "BRIDGE",
+        "target_url": "/en/product/doujinshi-printing/",
+        "observed_main_page": "/en/product/doujinshi-printing/",
+        "cross_page_position": 15.3314,
+        "main_page_position": 12.77,
+        "main_page_impressions": 60,
+        "impressions": 70,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": "2026-12-30",
+        "next_retest": "2026-12-30",
+        "action_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      },
+      {
+        "locale": "en",
+        "query": "small batch stickers",
+        "action": "HOLD",
+        "target_url": "/en/product/small-batch-stickers/",
+        "observed_main_page": "/en/product/small-batch-stickers/",
+        "cross_page_position": 8.8265,
+        "main_page_position": 8.02,
+        "main_page_impressions": 49,
+        "impressions": 52,
+        "clicks": 0,
+        "query_ctr_pct": 0.0,
+        "eligible_after": null,
+        "next_retest": "2026-12-30",
+        "action_band": "G1_NEAR_OR_ON_PAGE1+INTENDED_HOLDS",
+        "data_status": "OBSERVED_QUERY_PAGE_ROWS",
+        "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+      }
+    ]
+  },
+  "strategy_queue": {
+    "generated_at": "2026-12-25T10:05:00+08:00",
+    "total": 100,
+    "status_counts": {
+      "BLOCKED_INFRA": 6,
+      "DONE": 46,
+      "CLOSED_BY_K3_S0.37": 1,
+      "SCHEDULED": 22,
+      "CLOSED_RESOLVED": 1,
+      "READY": 6,
+      "WAITING_K3": 10,
+      "MERGED_INTO_BIGBATCH": 1,
+      "DONE_DEPLOYED": 5,
+      "CLOSED_BY_K3": 1,
+      "CLOSED_SUPERSEDED": 1
+    },
+    "ready_count": 6,
+    "ready_gate_true": [
+      {
+        "task_id": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+        "owner_lane": "ZP-blog-deepfix",
+        "next_check": "2026-12-26",
+        "status": "READY",
+        "approval_gate_satisfied": true
+      }
+    ],
+    "weekly_owned": [
+      {
+        "task_id": "REVIEW-20261030-WEEKLY",
+        "status": "DONE",
+        "approval_gate_satisfied": null,
+        "next_check": "2026-10-30",
+        "owner_lane": "ZP-weekly-meta"
+      },
+      {
+        "task_id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
+        "status": "SCHEDULED",
+        "approval_gate_satisfied": null,
+        "next_check": "2026-12-25",
+        "owner_lane": "ZP-weekly-meta"
+      },
+      {
+        "task_id": "TASK-20270101-CERT-ZH-TSV-META-SINGLE-VAR",
+        "status": "SCHEDULED",
+        "approval_gate_satisfied": false,
+        "next_check": "2027-01-01",
+        "owner_lane": "ZP-weekly-meta"
+      },
+      {
+        "task_id": "TASK-20270101-CERT-EN-4DAY-PROOF-TITLE",
+        "status": "SCHEDULED",
+        "approval_gate_satisfied": false,
+        "next_check": "2027-01-01",
+        "owner_lane": "ZP-weekly-meta"
+      }
+    ]
+  },
+  "periodic_review": {
+    "review_date": "2026-12-25",
+    "window_start": "2026-12-19",
+    "runs": 19,
+    "verdicts": {
+      "PARTIAL": 12,
+      "NO_OP": 4,
+      "BLOCKED": 1,
+      "FAILED": 1,
+      "PENDING": 1
+    },
+    "per_lane": {
+      "ZP-k3-review": {
+        "PARTIAL": 6
+      },
+      "ZP-daily-content": {
+        "NO_OP": 4,
+        "BLOCKED": 1,
+        "FAILED": 1,
+        "PENDING": 1
+      },
+      "ZP-cron-watchdog": {
+        "PARTIAL": 5
+      },
+      "ZP-blog-deepfix": {
+        "PARTIAL": 1
+      }
+    },
+    "attention_lanes": [
+      {
+        "task": "ZP-weekly-meta",
+        "verdict": "SCHEDULER_FAILED",
+        "recovery_action": "request_human",
+        "evidence": "Get-ScheduledTaskInfo -TaskName ZP-weekly-meta"
+      },
+      {
+        "task": "ZP-blog-deepfix",
+        "verdict": "SCHEDULER_FAILED",
+        "recovery_action": "request_human",
+        "evidence": "Get-ScheduledTaskInfo -TaskName ZP-blog-deepfix"
+      }
+    ],
+    "dispatched_task_ids": [],
+    "proposed_task_ids": [
+      "FIX-WEEKLY-2026-12-25-ZP-weekly-meta-ead8e092",
+      "FIX-WEEKLY-2026-12-25-ZP-blog-deepfix-464db627"
+    ],
+    "recurred_task_ids": [
+      "FIX-WEEKLY-2026-10-28-ZP-weekly-meta-f3e926f7",
+      "FIX-WEEKLY-2026-10-28-ZP-blog-deepfix-4231b4bd"
+    ],
+    "suppressed_duplicates": [
+      {
+        "proposed_task_id": "FIX-WEEKLY-2026-12-25-ZP-weekly-meta-ead8e092",
+        "existing_task_id": "FIX-WEEKLY-2026-10-28-ZP-weekly-meta-f3e926f7",
+        "reason": "active_lane_recurred"
+      },
+      {
+        "proposed_task_id": "FIX-WEEKLY-2026-12-25-ZP-blog-deepfix-464db627",
+        "existing_task_id": "FIX-WEEKLY-2026-10-28-ZP-blog-deepfix-4231b4bd",
+        "reason": "active_lane_recurred"
+      }
+    ],
+    "learning_candidates": [],
+    "queue_write_enabled": false
+  },
+  "ledger": {
+    "updated_at": "2026-12-25T18:19:12+08:00",
+    "experiment_count": 33,
+    "data_supply_status": "API_OK_2026_12_25",
+    "data_supply_query_page_join": "PRESENT_2026_12_25 (window 2026-11-27..2026-12-23; sha256 9048148d...3ff; 3,113 rows; COVERAGE_NOT_COMPARABLE)",
+    "owner_weekly": [
+      {
+        "experiment_id": null,
+        "id": "EXP-1108-SMALLBATCH-SNIPPET",
+        "owner_lane": "ZP-weekly-meta",
+        "verdict": "MEASURE",
+        "retest": {
+          "first": "2026-11-14",
+          "decision_grade_by": "2026-11-28",
+          "note": "若 SERP 仍不可得，继续 SERP_UNAVAILABLE，不编造"
+        },
+        "production_deploy": {
+          "commit": null
+        },
+        "online_verify": null,
+        "title": {
+          "commit": null,
+          "date": null,
+          "what": "NONE — 11-08 诊断判 HOLD/MEASURE（PDP 100% 承接、非内耗；SERP 不可得）"
+        }
+      },
+      {
+        "experiment_id": null,
+        "id": "EXP-FOODBOX-OPP01",
+        "owner_lane": "ZP-weekly-meta",
+        "verdict": "PROPOSED",
+        "retest": {
+          "first": "2026-11-13",
+          "decision_grade_by": "2026-11-21"
+        },
+        "production_deploy": {
+          "commit": null
+        },
+        "online_verify": null,
+        "title": {
+          "commit": null,
+          "date": null,
+          "what": "NONE — 页一零点击池（OPP-01），先取 SERP 快照再定 snippet 单变量"
+        }
+      },
+      {
+        "experiment_id": null,
+        "id": "EXP-GEO-S1",
+        "owner_lane": "ZP-weekly-meta",
+        "verdict": "MEASURE",
+        "retest": {
+          "first": "2026-11-10",
+          "decision_grade_by": "2026-11-24",
+          "note": "复测节奏 11-10 / 11-17 / 11-24，同工具同 11 问题；无命中增长证据前禁称「AI 引用增长」"
+        },
+        "production_deploy": {
+          "commit": null
+        },
+        "online_verify": null,
+        "title": {
+          "commit": null,
+          "date": null,
+          "what": "NONE — 只测量"
+        }
+      },
+      {
+        "experiment_id": null,
+        "id": "EXP-1130-G1-DESIGN-FILE-SPECS",
+        "owner_lane": "ZP-weekly-meta",
+        "verdict": "DEPLOYED",
+        "retest": {
+          "first": "2026-12-07",
+          "decision_grade_by": "2026-12-28",
+          "note": "7d 只验技术/早方向；14d 看方向；28d 才判 CTR/点击；不与 P0-5 同窗归因"
+        },
+        "production_deploy": {
+          "commit": "bf54ae48",
+          "cf_check_run": "141478337048",
+          "cf_status": "success",
+          "deployed_at": "2026-11-29T20:11:01Z"
+        },
+        "online_verify": {
+          "status": "PASS",
+          "date": "2026-11-30",
+          "verified_by": "ZP-k3-review",
+          "evidence": ".hermes/logs/independent-verify-2026-11-30.json",
+          "assertions": "title 新标题命中；meta/og:description 新中文摘要；旧标题 0；Master bleed settings 0；canonical=/zh-hk/blog/design-file-specs/；H1=新标题"
+        },
+        "title": {
+          "commit": "bf54ae48",
+          "date": "2026-11-30",
+          "what": "zh-hk blog design-file-specs 单变量 SERP title + meta description（当量 54）；附带修 zh legacyPosts 重复 key 导致 meta description 长期英文"
+        }
+      }
+    ],
+    "weekly_write_performed": false
+  },
+  "geo": {
+    "scan_root": "GSC数据",
+    "files_scanned": 310,
+    "official_pattern_matches": [],
+    "latest_file": "GSC数据\\日本28天网页数据zprintpro.com-Performance-on-Search-2026-12-06.xlsx",
+    "latest_file_mtime": "2026-12-06T14:22:59+08:00",
+    "perp_exposed": false,
+    "perplexity_api_key_present": false,
+    "verdict": "NO_COMPARABLE_GEO_BASELINE",
+    "supported_probe": "NOT_CONFIGURED_NO_PPLX_KEY"
+  },
+  "fingerprint": {
+    "mode": "dry_run_only",
+    "exit": 0,
+    "result": "ZP-OC-2612 no-op"
+  },
+  "boundaries": [
+    "GSC visibility is not inquiries, orders, revenue or ROI",
+    "property/page/query-page are separate sets; no coverage ratio",
+    "rolling 28d windows overlap; current-vs-prior-day or prior-week movement is descriptive, not causal",
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "observed_main_page owns main_page_position; target_url is recommendation only",
+    "priority queue is ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+  ]
+}

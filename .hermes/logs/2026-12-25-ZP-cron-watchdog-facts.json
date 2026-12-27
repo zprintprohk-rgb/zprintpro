@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-25",
+  "sampled_at": "2026-12-25T18:07:00+08:00",
+  "finished_at": "2026-12-25T18:10:22+08:00",
+  "timezone": "Asia/Shanghai",
+  "trigger_layer": "DSH only; Windows ZP-* DISABLED_BY_DESIGN; wrapper execution evidence N/A for DSH rounds",
+  "source_commands": {
+    "dsh_delivery_index": {
+      "command": "node scripts/dsh-delivery-index.mjs",
+      "exit": 0,
+      "generated_at": "2026-12-25T10:07:43.178Z",
+      "status": "OK",
+      "schedule_file": "C:\\Users\\Administrator\\.dsh\\storages\\schedule.json",
+      "note": "111 records",
+      "active_lanes": 5
+    },
+    "lane_status": {
+      "command": "node scripts/lane-status.mjs --days=2",
+      "exit": 1,
+      "exit_meaning": "existing legitimate ATTENTION semantics; not a script failure",
+      "generated_at": "2026-12-25T10:07:53.923Z",
+      "verdict": "ATTENTION",
+      "problems": ["ZP-k3-review 2026-12-25 -> PARTIAL"],
+      "warnings_count": 4,
+      "warnings_scope": "historical DUPLICATE_IDEMPOTENCY_KEY warnings; no new warning today",
+      "bus_records_before_finish": 207,
+      "post_finish_refresh": {
+        "generated_at": "2026-12-25T10:10:29.554Z",
+        "bus_records": 208,
+        "verdict": "ATTENTION",
+        "problems": [
+          "ZP-blog-deepfix 2026-12-19 -> PARTIAL",
+          "ZP-k3-review 2026-12-25 -> PARTIAL"
+        ],
+        "problems_meaning": "both are real completed PARTIAL with NEXT; blog is historical and today is not its scheduled day; neither is a new missing/empty-turn/unreleased-lock fault",
+        "warnings_count": 4
+      }
+    }
+  },
+  "dsh_schedule": {
+    "ZP-daily-content": {
+      "status": "active",
+      "last_scheduled_at_utc": "2026-12-24T10:17:00.000Z",
+      "last_delivered_at_utc": "2026-12-24T10:17:00.195Z",
+      "last_target_session": "session-281ae15b-9529-4efb-bc75-26a4feb36ae4",
+      "next_scheduled_at_utc": "2026-12-25T10:17:00.000Z"
+    },
+    "ZP-weekly-meta": {
+      "status": "active",
+      "last_scheduled_at_utc": "2026-12-18T11:23:00.000Z",
+      "last_delivered_at_utc": "2026-12-18T11:29:16.634Z",
+      "last_target_session": "session-838139a6-4230-465e-9e31-3431eea66ad1",
+      "next_scheduled_at_utc": "2026-12-25T11:23:00.000Z"
+    },
+    "ZP-blog-deepfix": {
+      "status": "active",
+      "last_scheduled_at_utc": "2026-12-19T12:17:00.000Z",
+      "last_delivered_at_utc": "2026-12-19T12:17:00.150Z",
+      "last_target_session": "session-a237af6a-2032-464d-a173-be4146538497",
+      "next_scheduled_at_utc": "2026-12-26T12:17:00.000Z"
+    },
+    "ZP-k3-review": {
+      "status": "active",
+      "last_scheduled_at_utc": "2026-12-25T04:05:00.000Z",
+      "last_delivered_at_utc": "2026-12-25T04:05:00.260Z",
+      "last_target_session": "session-d332f090-411b-43cd-b39c-0fc28f376b00",
+      "next_scheduled_at_utc": "2026-12-26T04:05:00.000Z"
+    },
+    "ZP-cron-watchdog": {
+      "status": "active",
+      "last_scheduled_at_utc": "2026-12-25T10:07:00.000Z",
+      "last_delivered_at_utc": "2026-12-25T10:07:00.193Z",
+      "last_target_session": "session-7ba908b2-adba-483a-9630-9b0a94d8f898",
+      "next_scheduled_at_utc": "2026-12-26T10:07:00.000Z"
+    }
+  },
+  "lanes": {
+    "ZP-k3-review": {
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "closure": "real closed loop, not OK and not failed",
+      "delivery_delay_seconds": 0.26,
+      "model_header": {
+        "time": 1798171500358,
+        "local_time": "2026-12-25T12:05:00.358+08:00",
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "turn_end": {
+        "time": 1798172108530,
+        "local_time": "2026-12-25T12:15:08.530+08:00",
+        "kind": "completed"
+      },
+      "start_run_id": "ZP-k3-review-20261225T120505-36356",
+      "started_at_local": "2026-12-25T12:05:05+08:00",
+      "finish_run_id": "ZP-k3-review-20261225T121422-33060",
+      "fired_at": "2026-12-25 12:05:05",
+      "ended_at": "2026-12-25 12:14:22",
+      "trigger": "dsh",
+      "idempotency_key": "3caad366bcb467d4",
+      "key_consumed": true,
+      "report": ".hermes/logs/2026-12-25-ZP-k3-review.md",
+      "report_bytes": 40064,
+      "report_auto_generated": false,
+      "lock_release": "verified true; lock_now_held_by_other_lane:ZP-cron-watchdog",
+      "verification": {
+        "script": "scripts/verify-k32-natural-run.mjs",
+        "runtime": "DSH bundled Node v24.22.3 direct; default node v20.18.0 failed with NO_ZSTD_CAPABLE_NODE_FOUND because its child-process probe returned EPERM",
+        "evaluated_at": "2026-12-25T10:08:27.940Z",
+        "exit": 0,
+        "status": "VERIFIED_PASS",
+        "all_five_evidence_pass": true
+      },
+      "recovery_plan": {
+        "action": "modify_payload",
+        "missing_evidence": "none",
+        "retry_at": null,
+        "next_natural_window": "2026-12-26T12:05:00+08:00",
+        "note": "PARTIAL is completed with NEXT; do not redo DELIVERED; no new request_human"
+      }
+    },
+    "ZP-daily-content": {
+      "verdict": "PENDING",
+      "state": "pending",
+      "due_today_at_local": "2026-12-25T18:17:00+08:00",
+      "due_at_sample": false,
+      "delivery_today_at_sample": false,
+      "report_today_at_sample": false,
+      "bus_rows_today_at_sample": 0,
+      "last_closed_run_id": "ZP-daily-content-20261224T181922-11404",
+      "last_closed_verdict": "NO_OP",
+      "last_closed_state": "completed",
+      "last_closed_fired_at": "2026-12-24 18:17:11",
+      "last_closed_ended_at": "2026-12-24 18:19:22",
+      "last_report": ".hermes/logs/2026-12-24-ZP-daily-content.md",
+      "recovery_plan": {
+        "action": "none",
+        "missing_evidence": "not applicable: trigger not reached",
+        "retry_at": null,
+        "next_natural_window": "2026-12-25T18:17:00+08:00"
+      }
+    },
+    "ZP-weekly-meta": {
+      "verdict": "PENDING",
+      "state": "pending",
+      "due_today_at_local": "2026-12-25T19:23:00+08:00",
+      "due_at_sample": false,
+      "delivery_today_at_sample": false,
+      "report_today_at_sample": false,
+      "bus_rows_today_at_sample": 0,
+      "last_closed_run_id": "ZP-weekly-meta-20261218T194015-18232",
+      "last_closed_verdict": "PARTIAL",
+      "last_closed_state": "completed",
+      "last_report": ".hermes/logs/2026-12-18-ZP-weekly-meta.md",
+      "recovery_plan": {
+        "action": "none",
+        "missing_evidence": "not applicable: trigger not reached",
+        "retry_at": null,
+        "next_natural_window": "2026-12-25T19:23:00+08:00"
+      }
+    },
+    "ZP-blog-deepfix": {
+      "verdict": "UNKNOWN",
+      "verdict_meaning": "no due date in the 2-day window; not a failure",
+      "state": "pending",
+      "due_today": false,
+      "delivery_today_at_sample": false,
+      "report_today_at_sample": false,
+      "bus_rows_today_at_sample": 0,
+      "last_closed_run_id": "ZP-blog-deepfix-20261219T204812-10580",
+      "last_closed_verdict": "PARTIAL",
+      "last_closed_state": "completed",
+      "last_report": ".hermes/logs/2026-12-19-ZP-blog-deepfix.md",
+      "recovery_plan": {
+        "action": "none",
+        "missing_evidence": "not applicable: not a scheduled day",
+        "retry_at": null,
+        "next_natural_window": "2026-12-26T20:17:00+08:00"
+      }
+    },
+    "ZP-cron-watchdog": {
+      "delivery_delay_seconds": 0.193,
+      "model_header": {
+        "time": 1798193220278,
+        "local_time": "2026-12-25T18:07:00.278+08:00",
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "start_run_id": "ZP-cron-watchdog-20261225T180705-43408",
+      "started_at_local": "2026-12-25T18:07:06+08:00",
+      "start_idempotency_key": "e98a7dc83498442f",
+      "preflight_exit": 0,
+      "preflight_status": "OK",
+      "stale_lock_recovery_at_start": "NO_LOCK",
+      "pre_finish_verifier": {
+        "evaluated_at": "2026-12-25T10:08:30.629Z",
+        "exit": 3,
+        "status": "RUNNING_OR_AWAITING_REPORT",
+        "meaning": "in-progress at sample; report/bus/lock-release not yet present; not a failure and no turn/end yet"
+      },
+      "finish": {
+        "command": "scripts/lane-bus.cmd finish --lane ZP-cron-watchdog",
+        "exit": 0,
+        "release_exit": 0,
+        "lock_exists_after": false,
+        "bus_row": 208,
+        "bus_records_after": 208,
+        "run_id": "ZP-cron-watchdog-20261225T181022-25924",
+        "fired_at": "2026-12-25 18:07:06",
+        "ended_at": "2026-12-25 18:10:22",
+        "verdict": "PARTIAL",
+        "state": "completed",
+        "trigger": "dsh",
+        "idempotency_key": "e98a7dc83498442f",
+        "key_consumed": true,
+        "report_auto_generated": false,
+        "source": "dsh-lane-bus.py"
+      },
+      "post_finish_verifier": {
+        "evaluated_at": "2026-12-25T10:10:25.299Z",
+        "exit": 0,
+        "status": "VERIFIED_PASS",
+        "all_five_evidence_pass": true,
+        "report_fields_complete": true,
+        "report_auto_filled": false,
+        "lock_release_ok": true,
+        "lock_note": "no_lock_present",
+        "turn_ends": [],
+        "turn_end_note": "the current model turn was still producing its final response at sampling; not fabricated as completed"
+      },
+      "recovery_plan": {
+        "action": "none",
+        "missing_evidence": "none after finish",
+        "retry_at": null,
+        "next_natural_window": "2026-12-26T18:07:00+08:00"
+      }
+    }
+  },
+  "quota": {
+    "current_402_or_quota_observed": false,
+    "request_human": false,
+    "manual_retry_performed": false
+  },
+  "queues_readonly": {
+    "strategy_task_queue": {
+      "generated_at": "2026-12-25T10:05:00+08:00",
+      "total": 100,
+      "READY": 6,
+      "READY_approval_gate_true": 1,
+      "only_gated_ready_task": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+      "only_gated_ready_owner": "ZP-blog-deepfix",
+      "only_gated_ready_next_check": "2026-12-26",
+      "WAITING_K3": 10,
+      "modified": false
+    },
+    "priority_action_queue_2026_12_24": {
+      "generated_at": "2026-12-24T12:23:07+08:00",
+      "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
+      "source_window": "2026-11-26..2026-12-23",
+      "requested_end_date": "2026-12-23",
+      "actual_data_end": "2026-12-22",
+      "items": 351,
+      "actions": {
+        "HOLD": 23,
+        "BRIDGE": 18,
+        "CTR": 14,
+        "DEPTH": 117,
+        "OBSERVE": 179
+      },
+      "modified": false,
+      "used_for_execution": false
+    }
+  },
+  "boundaries": {
+    "src_modified_by_this_round": 0,
+    "commit": false,
+    "push": false,
+    "schedule_changes": false,
+    "windows_tasks_enabled": false,
+    "other_lane_reports_modified": false,
+    "queue_ledger_board_modified": false,
+    "seo_conclusion_generated": false,
+    "delivered_files": [
+      ".hermes/logs/2026-12-25-ZP-cron-watchdog.md",
+      ".hermes/logs/2026-12-25-ZP-cron-watchdog-facts.json",
+      ".hermes/logs/ZP-cron-watchdog-state.json",
+      ".hermes/logs/lane-status.json",
+      ".hermes/logs/lane-status.md"
+    ]
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T15:27:22+08:00",
+  "trigger": {
+    "trigger_layer": "DSH schedule (lane-status trigger_layers.dsh active_lanes=5; windows=DISABLED_BY_DESIGN)",
+    "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+    "status": "active",
+    "scheduled_at_utc": "2026-12-26T04:05:00.000Z",
+    "delivered_at_utc": "2026-12-26T07:19:40.169Z",
+    "delay_minutes": 195,
+    "target_session": "session-346a223b-039f-4f35-92b0-3ad03bba0937",
+    "this_session": "session-346a223b-039f-4f35-92b0-3ad03bba0937",
+    "target_matches_this_session": true,
+    "next_scheduled_at_utc": "2026-12-27T04:05:00.000Z",
+    "model_header": {
+      "time_ms": 1798269580287,
+      "time_local": "2026-12-26T15:19:40.287+08:00",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "headers_after_delivery": 1,
+      "expected_from": "dsh-provider-switch-state.json switched_at 2026-12-25T11:22:18+08:00",
+      "matches_expected": true
+    },
+    "turn_ends_sampled_before_final": []
+  },
+  "bus": {
+    "start_run_id": "ZP-k3-review-20261226T151949-23500",
+    "idempotency_key": "c9af0e25d129e029",
+    "preflight_exit": 0,
+    "lock_acquired_at": "2026-12-26 15:19:50",
+    "rows_before_finish": 210,
+    "stale_lock_recovery": {
+      "lane": "ZP-weekly-meta",
+      "status": "RECOVERED_FAILED",
+      "bus_written": true,
+      "recovered_lock": true
+    }
+  },
+  "gsc": {
+    "requested_window": {
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "days": 28
+    },
+    "actual_data_end": "2026-12-24",
+    "effective_data_window": {
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-24",
+      "days_with_data": 27
+    },
+    "bundle_status": "OK",
+    "methods_agree": {
+      "property": true,
+      "page": true,
+      "query_page": true
+    },
+    "qxp_manifest_status": "OK",
+    "csv_sha256": "faad2cddb542b96c5053b971b1cae2c337b97cc4b7a18dc7d1c8e6ed2dafaf86",
+    "coverage_status": "COVERAGE_NOT_COMPARABLE",
+    "qxp_stats": {
+      "rows": 3118,
+      "distinct_queries": 2345,
+      "distinct_pages": 362,
+      "clicks": 79.0,
+      "impressions": 23878.0
+    },
+    "verdicts": {
+      "BLOG_SWALLOWS": 12,
+      "INTENDED_HOLDS": 19,
+      "SPLIT": 5,
+      "INTENDED_ABSENT": 6,
+      "NO_DATA": 10
+    },
+    "property_28d": {
+      "current": {
+        "rows": 27,
+        "clicks": 534.0,
+        "impressions": 41619.0,
+        "ctr_pct": 1.2831,
+        "weighted_position": 20.1835
+      },
+      "previous": {
+        "rows": 27,
+        "clicks": 537.0,
+        "impressions": 41431.0,
+        "ctr_pct": 1.2961,
+        "weighted_position": 20.149
+      },
+      "delta": {
+        "clicks": -3.0,
+        "impressions": 188.0,
+        "ctr_pct": -0.013,
+        "weighted_position": 0.0345
+      }
+    },
+    "page_28d": {
+      "current": {
+        "rows": 603,
+        "clicks": 540.0,
+        "impressions": 46728.0,
+        "ctr_pct": 1.1556,
+        "weighted_position": 21.2276
+      },
+      "previous": {
+        "rows": 603,
+        "clicks": 543.0,
+        "impressions": 46494.0,
+        "ctr_pct": 1.1679,
+        "weighted_position": 21.1799
+      },
+      "delta": {
+        "clicks": -3.0,
+        "impressions": 234.0,
+        "ctr_pct": -0.0123,
+        "weighted_position": 0.0477
+      }
+    },
+    "query_page_28d": {
+      "current": {
+        "rows": 3118,
+        "queries": 2345,
+        "pages": 362,
+        "clicks": 79.0,
+        "impressions": 23878.0,
+        "ctr_pct": 0.3308,
+        "weighted_position": 32.0442
+      },
+      "previous": {
+        "rows": 3113,
+        "queries": 2335,
+        "pages": 364,
+        "clicks": 81.0,
+        "impressions": 23759.0,
+        "ctr_pct": 0.3409,
+        "weighted_position": 31.9764
+      },
+      "delta": {
+        "clicks": -2.0,
+        "impressions": 119.0,
+        "ctr_pct": -0.0101,
+        "weighted_position": 0.0678,
+        "rows": 5,
+        "queries": 10,
+        "pages": -2
+      }
+    },
+    "fixed_set_summary_current": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 124,
+        "no_row": 2,
+        "T1_le10": 18,
+        "T2_11_20": 22,
+        "T3_21_50": 64,
+        "T4_gt50": 20,
+        "clicks": 15,
+        "impressions": 12343,
+        "ctr_pct": 0.1215,
+        "impression_weighted_position": 35.9025,
+        "non_brand_observed": 124,
+        "non_brand_T1_le10": 18,
+        "non_brand_clicks": 15,
+        "non_brand_impressions": 12343,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 106,
+        "no_row": 107,
+        "T1_le10": 11,
+        "T2_11_20": 31,
+        "T3_21_50": 55,
+        "T4_gt50": 9,
+        "clicks": 3,
+        "impressions": 2025,
+        "ctr_pct": 0.1481,
+        "impression_weighted_position": 25.7425,
+        "non_brand_observed": 106,
+        "non_brand_T1_le10": 11,
+        "non_brand_clicks": 3,
+        "non_brand_impressions": 2025,
+        "mm_pattern_fixed_queries": 43,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 2,
+        "T2_11_20": 2,
+        "T3_21_50": 4,
+        "T4_gt50": 4,
+        "clicks": 0,
+        "impressions": 417,
+        "ctr_pct": 0.0,
+        "impression_weighted_position": 44.5601,
+        "non_brand_observed": 12,
+        "non_brand_T1_le10": 2,
+        "non_brand_clicks": 0,
+        "non_brand_impressions": 417,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      }
+    },
+    "fixed_set_summary_previous": {
+      "zh-hk": {
+        "fixed_total": 126,
+        "observed": 124,
+        "no_row": 2,
+        "T1_le10": 19,
+        "T2_11_20": 21,
+        "T3_21_50": 65,
+        "T4_gt50": 19,
+        "clicks": 15,
+        "impressions": 12320,
+        "ctr_pct": 0.1218,
+        "impression_weighted_position": 35.8024,
+        "non_brand_observed": 124,
+        "non_brand_T1_le10": 19,
+        "non_brand_clicks": 15,
+        "non_brand_impressions": 12320,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "en": {
+        "fixed_total": 213,
+        "observed": 107,
+        "no_row": 106,
+        "T1_le10": 11,
+        "T2_11_20": 32,
+        "T3_21_50": 55,
+        "T4_gt50": 9,
+        "clicks": 3,
+        "impressions": 2049,
+        "ctr_pct": 0.1464,
+        "impression_weighted_position": 25.8959,
+        "non_brand_observed": 107,
+        "non_brand_T1_le10": 11,
+        "non_brand_clicks": 3,
+        "non_brand_impressions": 2049,
+        "mm_pattern_fixed_queries": 43,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      },
+      "ja": {
+        "fixed_total": 12,
+        "observed": 12,
+        "no_row": 0,
+        "T1_le10": 2,
+        "T2_11_20": 2,
+        "T3_21_50": 4,
+        "T4_gt50": 4,
+        "clicks": 0,
+        "impressions": 408,
+        "ctr_pct": 0.0,
+        "impression_weighted_position": 44.2475,
+        "non_brand_observed": 12,
+        "non_brand_T1_le10": 2,
+        "non_brand_clicks": 0,
+        "non_brand_impressions": 408,
+        "mm_pattern_fixed_queries": 0,
+        "mm_pattern_observed_rows": 0,
+        "mm_pattern_observed_impressions": 0,
+        "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+      }
+    },
+    "fixed_set_delta": {
+      "zh-hk": {
+        "T1_le10": -1,
+        "T2_11_20": 1,
+        "T3_21_50": -1,
+        "T4_gt50": 1,
+        "observed": 0,
+        "no_row": 0,
+        "clicks": 0,
+        "impressions": 23,
+        "ctr_pct": -0.0003,
+        "impression_weighted_position": 0.1001
+      },
+      "en": {
+        "T1_le10": 0,
+        "T2_11_20": -1,
+        "T3_21_50": 0,
+        "T4_gt50": 0,
+        "observed": -1,
+        "no_row": 1,
+        "clicks": 0,
+        "impressions": -24,
+        "ctr_pct": 0.0017,
+        "impression_weighted_position": -0.1534
+      },
+      "ja": {
+        "T1_le10": 0,
+        "T2_11_20": 0,
+        "T3_21_50": 0,
+        "T4_gt50": 0,
+        "observed": 0,
+        "no_row": 0,
+        "clicks": 0,
+        "impressions": 9,
+        "ctr_pct": 0.0,
+        "impression_weighted_position": 0.3126
+      }
+    },
+    "short_windows": {
+      "last_day_current": {
+        "date": "2026-12-24",
+        "clicks": 12,
+        "impressions": 1392,
+        "ctr_pct": 0.8621,
+        "position": 23.37
+      },
+      "last_day_previous": {
+        "date": "2026-12-23",
+        "clicks": 11,
+        "impressions": 1661,
+        "ctr_pct": 0.6623,
+        "position": 20.96
+      },
+      "last_7d_current": {
+        "window": "2026-12-18..2026-12-24",
+        "clicks": 114,
+        "impressions": 11463,
+        "ctr_pct": 0.9945,
+        "position": 22.0347
+      },
+      "last_7d_previous": {
+        "window": "2026-12-17..2026-12-23",
+        "clicks": 120,
+        "impressions": 11628,
+        "ctr_pct": 1.032,
+        "position": 21.1016
+      }
+    },
+    "independent_recount_validation": "PASS: all raw-locale and fixed-set fields match query-page-analysis-summary.json; 126/213/12 unique queries preserved.",
+    "t1_move": {
+      "zh-hk": "outdoor poster 6.29->15.00 => T1->T2 (observed_main_page == target_url /zh-hk/product/outdoor-posters/, main_position 15.00, imps 6, clicks 0; action OBSERVE, eligible_after null, next_retest 2026-12-30)",
+      "en": "types of paper bags T2 18.00 -> NO_VISIBLE_QUERY_ROW_NOT_ZERO (observed 107->106, no_row 106->107); not zero demand",
+      "ja": "no band change; T1 stays 2"
+    }
+  },
+  "priority_queue": {
+    "generated_at": "2026-12-26T15:21:18+08:00",
+    "source_window": "2026-11-28..2026-12-25",
+    "requested_end_date": "2026-12-25",
+    "actual_data_end": "2026-12-24",
+    "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
+    "counts": {
+      "HOLD": 20,
+      "BRIDGE": 20,
+      "CTR": 14,
+      "DEPTH": 116,
+      "OBSERVE": 181
+    },
+    "fixed_query_count": 351,
+    "source_csv_sha256": "faad2cddb542b96c5053b971b1cae2c337b97cc4b7a18dc7d1c8e6ed2dafaf86",
+    "prev_counts": {
+      "HOLD": 20,
+      "BRIDGE": 20,
+      "CTR": 14,
+      "DEPTH": 115,
+      "OBSERVE": 182
+    },
+    "prev_actual_data_end": "2026-12-23"
+  },
+  "deployment": {
+    "github_main": "8fef4bb23579f214e21f87805b022945a38a0ad5",
+    "github_main_date": "2026-12-24T13:09:40Z",
+    "cloudflare_check_run": {
+      "id": 159460411301,
+      "name": "Cloudflare Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-24T13:13:13Z"
+    },
+    "local_head": "a2f7afa8acef2497674be8fe8b77bf52d0cc5b5c",
+    "local_ahead": 8,
+    "src_diff_vs_production": "empty",
+    "statement": "DEPLOY_VERIFIED(8fef4bb2) for production; local 8 commits are docs/scripts-only local-only → DEPLOY_NOT_VERIFIED for them"
+  },
+  "live_probe": {
+    "n": 41,
+    "http_200": 41,
+    "canon_self": 41,
+    "h1_eq1": 41,
+    "x_default": 41,
+    "total_faq_qas": 365,
+    "strict_mismatch": 3,
+    "faq_norm_recheck": {
+      "method": "schema answer vs visible full text; strict single-space initially 3 mismatch on zh-hk/category/books; recheck after removing all whitespace -> all found",
+      "strict_missing": 3,
+      "whitespace_removed_missing": 0,
+      "page": "zh-hk/category/books/"
+    },
+    "wa_label_leak_pages": [],
+    "wa_raw_slug_prefill_pages": [],
+    "wrong_brand_typo_total": 0,
+    "pages_no_wa": [],
+    "c109_notice_pages": [
+      [
+        "zh-hk/comiket-c109/",
+        true
+      ],
+      [
+        "en/comiket-c109/",
+        true
+      ],
+      [
+        "ja/comiket-c109/",
+        true
+      ]
+    ],
+    "fetch_window": {
+      "min": "2026-12-26T15:22:37+08:00",
+      "max": "2026-12-26T15:24:05+08:00"
+    },
+    "diff_vs_2026_12_25_fields": 0,
+    "cert_bad_hits": [
+      [
+        "zh-hk/product/certificates/",
+        {
+          "\\$5\\.00": 1,
+          "2-4 天": 2,
+          "2-4 日": 1,
+          "全額退款": 3,
+          "海德堡": 2,
+          "50[–〜\\-]100": 1
+        }
+      ],
+      [
+        "en/product/certificates/",
+        {
+          "exercise fields": 1,
+          "50[–〜\\-]100": 1
+        }
+      ],
+      [
+        "ja/product/certificates/",
+        {
+          "2-4 日": 1,
+          "3〜5 営業日": 1,
+          "24〜48 時間": 1,
+          "50[–〜\\-]100": 1
+        }
+      ]
+    ],
+    "cjk_on_en_pages_main": [
+      [
+        "en/product/outdoor-posters/",
+        63
+      ],
+      [
+        "en/product/display-posters/",
+        100
+      ],
+      [
+        "en/product/adhesive-posters/",
+        113
+      ],
+      [
+        "en/product/removable-stickers/",
+        0
+      ],
+      [
+        "en/product/small-batch-stickers/",
+        0
+      ],
+      [
+        "en/category/stickers/",
+        0
+      ],
+      [
+        "en/services/rush-printing-delivery/",
+        988
+      ],
+      [
+        "en/payment-methods/",
+        3
+      ],
+      [
+        "en/comiket-c109/",
+        5
+      ],
+      [
+        "en/product/certificates/",
+        0
+      ],
+      [
+        "en/",
+        4
+      ],
+      [
+        "en/category/books/",
+        0
+      ],
+      [
+        "en/product/catalog-printing/",
+        99
+      ],
+      [
+        "en/product/textbooks/",
+        76
+      ],
+      [
+        "en/product/school-flyers/",
+        78
+      ]
+    ]
+  },
+  "inquiry_audit": {
+    "generated_at": "2026-12-26 15:25:21 +0800",
+    "sample_total": 42,
+    "http_200": 42,
+    "zero_wa_in_main": 3,
+    "zero_wa_urls": [
+      "https://zprintpro.com/zh-hk/blog/doujin-circle-printing-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-price-guide/",
+      "https://zprintpro.com/en/blog/poster-printing-price-guide/"
+    ],
+    "pdp_count": 18,
+    "pdp_zero_wa": [],
+    "wa_wrong_phone_pages": [],
+    "wa_label_leak_page_count": 0,
+    "wa_full_page_label_leak_page_count": 0,
+    "wa_raw_slug_prefill": [],
+    "email_entry_full_page": 42,
+    "quote_links_pages": 35,
+    "quote_links_zero_pages": [
+      "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+      "https://zprintpro.com/zh-hk/blog/mtr-advertising-specs/",
+      "https://zprintpro.com/zh-hk/blog/rush-printing-hk-guide/",
+      "https://zprintpro.com/zh-hk/blog/poster-printing-guide/",
+      "https://zprintpro.com/en/nengajo-2027/",
+      "https://zprintpro.com/en/services/rush-printing-delivery/",
+      "https://zprintpro.com/ja/services/rush-printing-delivery/"
+    ],
+    "cache": {
+      "cache_dir": "F:\\zprintpro-nextjs\\.hermes\\tmp\\inquiry-html-cache",
+      "cache_hits": 0,
+      "live_fetches": 42,
+      "html_fetched_at_min": "2026-12-26 15:24:11",
+      "html_fetched_at_max": "2026-12-26 15:25:20"
+    },
+    "rush_form_contract": "PASS_PROVEN_SUPABASE_AND_NOTIFY_CHANNELS",
+    "changed_vs_prev": "summary scalar fields identical to 2026-12-25 (checked)"
+  },
+  "prev_tool_cards": {
+    "K3-20261225-01": "ALREADY_DONE / verified lane-status.md header uses DSH schedule + Windows DISABLED_BY_DESIGN",
+    "K3-20261225-02": "PARTIAL: nodeBinCandidates now includes DSH bundled Node; in this DSH lane shell default node v20.18.0 spawnSync(bundled node) returns EPERM -> still exit 2 NO_ZSTD_CAPABLE_NODE_FOUND; bundled node direct run works (model_header.ok=true)"
+  },
+  "weekly_meta_failure": {
+    "bus_row": 210,
+    "run_id": "ZP-weekly-meta-recover-20261226T151949-23500",
+    "verdict": "FAILED",
+    "reason": "Auto-recovered stale unfinished lane lock (>3600s) before preflight; prior round did not write finish",
+    "last_checkpoint": "2026-12-25 19:25:50 TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC; no READY execution",
+    "session_last_event": "approval/asked 2026-12-25T11:26:09.343Z for danger-full-access cleanup of 4 selftest temp dirs",
+    "session_turn_end": null,
+    "outputs_written": [
+      "periodic-review-weekly-2026-12-25.json (71955B)",
+      "periodic-review-weekly-2026-12-25.md (16697B)",
+      "2026-12-25-weekly-reads.json (30085B)"
+    ],
+    "report_written": false
+  },
+  "ui_export": {
+    "latest": "2026-12-06 14:22",
+    "geo_generative_files": 0,
+    "status": "UI_XLSX_STALE / NO_COMPARABLE_GEO_BASELINE"
+  },
+  "global_boundaries": [
+    "GSC visibility is not inquiry/order/revenue",
+    "query×page is a subset; no coverage ratio between property/page/query×page",
+    "no production POST sent",
+    "no src changes; freeze period read-only"
+  ],
+  "new_bounded_cards": [
+    "K3-20261226-01-WEEKLY-SELFTEST-APPROVAL-DEADEND",
+    "K3-20261226-02-VERIFIER-ZSTD-LANE-EPERM"
+  ],
+  "post_finish": {
+    "finish_exit": 0,
+    "finish_record": {
+      "run_id": "ZP-k3-review-20261226T152903-23704",
+      "fired_at": "2026-12-26 15:20:16",
+      "ended_at": "2026-12-26 15:29:03",
+      "verdict": "PARTIAL",
+      "state": "completed",
+      "key_consumed": true,
+      "report_auto_generated": false
+    },
+    "bus_rows_after": 211,
+    "lock_present_after": false,
+    "verifier": {
+      "status": "VERIFIED_PASS",
+      "all_five_evidence_pass": true,
+      "model_header_ok": true,
+      "bus_run_ok": true,
+      "daily_report_ok": true,
+      "schedule_delivery_ok": true,
+      "lock_release_ok": true,
+      "turn_ends_sample": [],
+      "invoked_with": "DSH bundled Node v24.22.3 directly (default node still exit 2: see §4 T2)"
+    },
+    "reconcile": {
+      "with_bus_row": 1,
+      "bus_partial": 0,
+      "delivered_no_report": 0,
+      "k3_state": "PARTIAL"
+    },
+    "lane_status_after": {
+      "generated_at": "2026-12-26T07:29:09.409Z",
+      "bus_records": 211,
+      "verdict": "ATTENTION",
+      "problems": [
+        "ZP-weekly-meta 2026-12-25 -> FAILED",
+        "ZP-k3-review 2026-12-26 -> PARTIAL"
+      ]
+    }
+  }
+}
