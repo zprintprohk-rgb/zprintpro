@@ -1,0 +1,758 @@
+{
+ "schema_version": "batch-r2-baseline-pack-v2-2026-12-27refresh",
+ "captured_at": "2026-12-27",
+ "source_csv": "docs/assets/2026-12-26/gsc-query-page-28d.csv",
+ "source_csv_sha256": "6741a6514ebac406f4d8a8aeb499aa66bbf693c3061e4d034f09983911f7c38b",
+ "window": {
+  "requested": "2026-11-29..2026-12-26",
+  "actual_data_end": "2026-12-25",
+  "effective": {
+   "start_date": "2026-11-29",
+   "end_date": "2026-12-25",
+   "days_with_data": 27
+  }
+ },
+ "cards": [
+  {
+   "work_package_id": "WP1-ZH-FOOD-SPEC-RFQ",
+   "existing_card": {
+    "id": "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
+    "status": "SCHEDULED",
+    "approval_gate_satisfied": false,
+    "next_check": "2027-01-01",
+    "owner_lane": "ZP-daily-content",
+    "target": "食品包裝印刷 G2 冲首页：Blog 桥接 + food-boxes PDP 采购规格比价卡"
+   },
+   "existing_card_relation": "v2 §8.1 指定：队列 priority_rank 22 的 food G2 桥卡 = 同一唯一授权卡；不得另开第二张同 URL 卡",
+   "target_url": "/zh-hk/product/food-boxes/",
+   "observed_main_page": "/zh-hk/product/food-boxes/",
+   "queries_primary": [
+    {
+     "query": "食品包裝印刷",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 432,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 19.688,
+     "rows": [
+      {
+       "page": "/zh-hk/product/food-boxes/",
+       "impressions": 218,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 13.86
+      },
+      {
+       "page": "/zh-hk/blog/food-packaging-printing-guide/",
+       "impressions": 158,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 7.82
+      },
+      {
+       "page": "/zh-hk/category/packaging/",
+       "impressions": 56,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 75.86
+      }
+     ]
+    }
+   ],
+   "queries_secondary": [
+    {
+     "query": "食品印刷",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 212,
+     "query_total_clicks": 1,
+     "query_ctr_pct": 0.4717,
+     "query_cross_page_weighted_position": 16.5418,
+     "rows": [
+      {
+       "page": "/zh-hk/product/food-boxes/",
+       "impressions": 110,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 16.74
+      },
+      {
+       "page": "/zh-hk/blog/food-packaging-printing-guide/",
+       "impressions": 84,
+       "clicks": 1,
+       "ctr_pct": 1.19,
+       "position": 8.85
+      },
+      {
+       "page": "/zh-hk/category/menus/",
+       "impressions": 8,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 81.88
+      },
+      {
+       "page": "/zh-hk/product/fruit-food-label-stickers/",
+       "impressions": 7,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 10.29
+      },
+      {
+       "page": "/zh-hk/category/packaging/",
+       "impressions": 3,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 65.0
+      }
+     ]
+    },
+    {
+     "query": "食品包裝訂製",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 230,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 25.4097,
+     "rows": [
+      {
+       "page": "/zh-hk/product/food-boxes/",
+       "impressions": 120,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 20.12
+      },
+      {
+       "page": "/zh-hk/category/packaging/",
+       "impressions": 74,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 31.74
+      },
+      {
+       "page": "/zh-hk/blog/food-packaging-printing-guide/",
+       "impressions": 36,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 30.03
+      }
+     ]
+    }
+   ],
+   "queries_protected": [
+    {
+     "query": "包裝食品 裡印",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 103,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 10.4441,
+     "rows": [
+      {
+       "page": "/zh-hk/product/food-boxes/",
+       "impressions": 48,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 3.35
+      },
+      {
+       "page": "/zh-hk/blog/food-packaging-printing-guide/",
+       "impressions": 43,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 3.86
+      },
+      {
+       "page": "/zh-hk/product/fruit-food-label-stickers/",
+       "impressions": 8,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 79.62
+      },
+      {
+       "page": "/zh-hk/blog/baby-food-packaging-box-printing-guide/",
+       "impressions": 2,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 46.5
+      },
+      {
+       "page": "/zh-hk/product/kraft-paper-packaging-box/",
+       "impressions": 2,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 9.5
+      }
+     ]
+    }
+   ],
+   "route_guardrail_queries": [
+    {
+     "query": "食品包裝袋印刷",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 92,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 25.3148,
+     "rows": [
+      {
+       "page": "/zh-hk/blog/food-packaging-printing-guide/",
+       "impressions": 54,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 12.37
+      },
+      {
+       "page": "/zh-hk/product/food-boxes/",
+       "impressions": 38,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 43.71
+      }
+     ]
+    }
+   ],
+   "comparison_urls": [
+    {
+     "url": "/zh-hk/blog/food-packaging-printing-guide/",
+     "why": "同簇 Blog；本卡只改 PDP 时 Blog 不动（若未来另卡改 Blog 须移出比较组）"
+    },
+    {
+     "url": "/zh-hk/category/packaging/",
+     "why": "同品类 category；本卡不改"
+    },
+    {
+     "url": "/zh-hk/product/kraft-paper-packaging-box/",
+     "why": "同包装簇 sibling PDP；本卡不改"
+    },
+    {
+     "url": "/zh-hk/product/fruit-food-label-stickers/",
+     "why": "在 食品印刷 查询行出现但非目标 PDP；本卡不改"
+    }
+   ],
+   "mde_draft": "pre-register at execution from baseline noise: baseline primary 425 imp / 0 clicks (PDP row 215 @13.78); zero-click baseline makes proportional CTR MDE undefined → early direction signal = PDP topmost position improves ≥2.0 and PDP row clicks ≥1 in two independent equal-length PT windows; formal outcome still query×page clicks/imps/CTR/topmost_position",
+   "confounders": [
+    "2026-12-30 D7 freeze lift / other deploy",
+    "food-packaging Blog separate card (if created) = cross-URL confounder",
+    "Chinese New Year / year-end season",
+    "price/MOQ truth change",
+    "SERP/algorithm update"
+   ],
+   "slices": "NOT_AVAILABLE_IN_2026-12-27_EXPORT (csv has only query,page,clicks,impressions,ctr,position; country/device/search_type must be pulled from same-slice export at execution; never infer)",
+   "window_plan": "baseline = GSC 28d effective 2026-11-29..2026-12-25 (27 data days, actual_data_end 2026-12-25); post window = equal-length complete PT days after deploy; D7/D14/D28 are observation nodes, not causal gates",
+   "decision_states": "SCALE | HOLD | FIX | STOP | INCONCLUSIVE per v2 §12.3: SCALE requires two independent windows same direction + comparison group not moving equally + protection intact + truth/inquiry quality no regression + human signoff; D28 never auto-SCALE",
+   "serp_status": "PENDING_APPROVED_SERP_CAPTURE (v2 禁止自动化 Google scraping；需合规人工/授权 SERP 记录)",
+   "status": "DRAFT_READ_ONLY (no src change; gate applies)"
+  },
+  {
+   "work_package_id": "WP2-EN-DOUJIN-SPEC-ANCHOR",
+   "existing_card": {
+    "id": "TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE",
+    "status": "SCHEDULED",
+    "approval_gate_satisfied": false,
+    "next_check": "2027-01-01",
+    "owner_lane": "ZP-daily-content",
+    "target": "/en/product/doujinshi-printing/ doujinshi printing 内链锚与规格相关性桥（不改 title/meta/H1）"
+   },
+   "existing_card_relation": "v2 §8.2：执行既有 doujin 卡（2027-01-01 门）；精确卡 ID 本轮解析为 TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE；另有 FIX-20261126-DOUJIN-SEMANTIC-FIX 为语义缺陷修复卡（非排名实验），在 D7 冻结期内不得与排名卡混批",
+   "target_url": "/en/product/doujinshi-printing/",
+   "observed_main_page": "/en/product/doujinshi-printing/",
+   "queries_primary": [
+    {
+     "query": "doujinshi printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 85,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 16.322,
+     "rows": [
+      {
+       "page": "/en/product/doujinshi-printing/",
+       "impressions": 71,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 12.85
+      },
+      {
+       "page": "/en/category/japan-doujin/",
+       "impressions": 14,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 33.93
+      }
+     ]
+    }
+   ],
+   "queries_protected": [
+    {
+     "query": "doujin printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 5,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 7.6,
+     "rows": [
+      {
+       "page": "/en/product/doujinshi-printing/",
+       "impressions": 5,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 7.6
+      }
+     ]
+    },
+    {
+     "query": "c109 doujin",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 83,
+     "query_total_clicks": 2,
+     "query_ctr_pct": 2.4096,
+     "query_cross_page_weighted_position": 5.66,
+     "rows": [
+      {
+       "page": "/en/comiket-c109/",
+       "impressions": 83,
+       "clicks": 2,
+       "ctr_pct": 2.41,
+       "position": 5.66
+      }
+     ]
+    },
+    {
+     "query": "c109 doujinshi",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 19,
+     "query_total_clicks": 3,
+     "query_ctr_pct": 15.7895,
+     "query_cross_page_weighted_position": 6.47,
+     "rows": [
+      {
+       "page": "/en/comiket-c109/",
+       "impressions": 19,
+       "clicks": 3,
+       "ctr_pct": 15.79,
+       "position": 6.47
+      }
+     ]
+    }
+   ],
+   "event_asset_isolation": {
+    "assets": [
+     "/en/comiket-c109/"
+    ],
+    "queries": [
+     "c109 doujin",
+     "c109 doujinshi",
+     "c109 doujinshi convention official website"
+    ],
+    "rule": "C109 活动资产单独测量，不与 doujin PDP 合并、不编辑 C109 任何文件"
+   },
+   "comparison_urls": [
+    {
+     "url": "/en/category/japan-doujin/",
+     "why": "同簇 category；仅当本卡选 B（只改 PDP）时不改；若选 A 改本页则必须移出比较组"
+    },
+    {
+     "url": "/en/product/perfect-bound-books/",
+     "why": "附近装订类 PDP（未改）"
+    },
+    {
+     "url": "/en/product/saddle-stitch-booklets/",
+     "why": "附近小册子 PDP（未改）"
+    },
+    {
+     "url": "/en/blog/doujin-circle-printing-guide/",
+     "why": "同域同人相关 Blog（未改）"
+    }
+   ],
+   "mde_draft": "baseline primary 76 imp / 0 clicks (PDP row 66 @12.36); early signal = PDP position into ≤10 sustained and clicks ≥1 in two independent equal-length PT windows; formal outcome = query×page clicks/imps/CTR/topmost_position",
+   "confounders": [
+    "C109 event traffic (isolated, not merged)",
+    "D7 freeze lift",
+    "year-end season",
+    "price/MOQ truth change",
+    "SERP/algorithm update"
+   ],
+   "slices": "NOT_AVAILABLE_IN_2026-12-27_EXPORT (csv has only query,page,clicks,impressions,ctr,position; country/device/search_type must be pulled from same-slice export at execution; never infer)",
+   "window_plan": "baseline = GSC 28d effective 2026-11-29..2026-12-25 (27 data days, actual_data_end 2026-12-25); post window = equal-length complete PT days after deploy; D7/D14/D28 are observation nodes, not causal gates",
+   "decision_states": "SCALE | HOLD | FIX | STOP | INCONCLUSIVE per v2 §12.3: SCALE requires two independent windows same direction + comparison group not moving equally + protection intact + truth/inquiry quality no regression + human signoff; D28 never auto-SCALE",
+   "serp_status": "PENDING_APPROVED_SERP_CAPTURE (v2 禁止自动化 Google scraping；需合规人工/授权 SERP 记录)",
+   "status": "DRAFT_READ_ONLY (no src change; gate applies)"
+  },
+  {
+   "work_package_id": "WP3-EN-CATALOG-BLOG-RFQ-BRIDGE",
+   "existing_card": {
+    "id": "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION",
+    "status": "SCHEDULED",
+    "approval_gate_satisfied": null,
+    "next_check": "2026-12-31",
+    "owner_lane": "ZP-k3-review",
+    "target": "en catalog China 簇 P1-3 PDP 改版 D7 后裁决，决定是否复制规格模块到 exercise-books / adhesive-posters"
+   },
+   "existing_card_relation": "v2 §8.3 指定 existing_experiment_id = TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION；按既有卡唯一范围执行",
+   "target_url": "/en/product/catalog-printing/",
+   "target_note": "PDP 仅作报价落点，不是本轮正文改写目标；不写 PDP title",
+   "observed_main_page": "/en/blog/catalog-printing-china-supplier-guide/",
+   "queries_primary": [
+    {
+     "query": "china catalog printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 97,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 14.9507,
+     "rows": [
+      {
+       "page": "/en/blog/catalog-printing-china-supplier-guide/",
+       "impressions": 83,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 13.46
+      },
+      {
+       "page": "/en/product/catalog-printing/",
+       "impressions": 12,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 21.17
+      },
+      {
+       "page": "/zh-hk/services/catalog-printing-china/",
+       "impressions": 2,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 39.5
+      }
+     ]
+    }
+   ],
+   "queries_secondary": [
+    {
+     "query": "catalog printing china",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 46,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 16.892,
+     "rows": [
+      {
+       "page": "/en/blog/catalog-printing-china-supplier-guide/",
+       "impressions": 41,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 15.83
+      },
+      {
+       "page": "/en/product/catalog-printing/",
+       "impressions": 5,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 25.6
+      }
+     ]
+    },
+    {
+     "query": "catalogue printing china",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 41,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 20.6593,
+     "rows": [
+      {
+       "page": "/en/product/catalog-printing/",
+       "impressions": 21,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 24.43
+      },
+      {
+       "page": "/en/blog/catalog-printing-china-supplier-guide/",
+       "impressions": 20,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 16.7
+      }
+     ]
+    },
+    {
+     "query": "catalogs printing china",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 9,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 28.4444,
+     "rows": [
+      {
+       "page": "/en/blog/catalog-printing-china-supplier-guide/",
+       "impressions": 5,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 17.8
+      },
+      {
+       "page": "/en/product/catalog-printing/",
+       "impressions": 4,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 41.75
+      }
+     ]
+    }
+   ],
+   "queries_protected": [
+    {
+     "query": "bulk catalog printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 31,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 23.71,
+     "rows": [
+      {
+       "page": "/en/product/catalog-printing/",
+       "impressions": 31,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 23.71
+      }
+     ]
+    },
+    {
+     "query": "wholesale catalog printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 26,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 26.38,
+     "rows": [
+      {
+       "page": "/en/product/catalog-printing/",
+       "impressions": 26,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 26.38
+      }
+     ]
+    }
+   ],
+   "comparison_urls": [
+    {
+     "url": "/en/product/catalog-printing/",
+     "why": "桥接落点 PDP；本轮非正文改写目标（若未来轮改 PDP 须重新登记比较组）"
+    },
+    {
+     "url": "/en/category/books/",
+     "why": "同印品类 category（未改）"
+    },
+    {
+     "url": "/en/product/perfect-bound-books/",
+     "why": "同印品 sibling PDP（未改）"
+    },
+    {
+     "url": "/en/blog/flyer-printing-guide/",
+     "why": "同站 en 长文 Blog（未改，作季节对照）"
+    }
+   ],
+   "mde_draft": "baseline primary 96 imp / 0 clicks (Blog row 83 @13.46; PDP 11 @21.82); primary outcome = Blog row query×page position/clicks; bridge click = secondary only (never an order); early signal = Blog position into ≤10 or clicks ≥1 in two windows",
+   "confounders": [
+    "PDP title/body not changed",
+    "catalogue/catalogs spelling variants not separate pages",
+    "D7 freeze lift",
+    "holiday season",
+    "SERP/algorithm update"
+   ],
+   "slices": "NOT_AVAILABLE_IN_2026-12-27_EXPORT (csv has only query,page,clicks,impressions,ctr,position; country/device/search_type must be pulled from same-slice export at execution; never infer)",
+   "window_plan": "baseline = GSC 28d effective 2026-11-29..2026-12-25 (27 data days, actual_data_end 2026-12-25); post window = equal-length complete PT days after deploy; D7/D14/D28 are observation nodes, not causal gates",
+   "decision_states": "SCALE | HOLD | FIX | STOP | INCONCLUSIVE per v2 §12.3: SCALE requires two independent windows same direction + comparison group not moving equally + protection intact + truth/inquiry quality no regression + human signoff; D28 never auto-SCALE",
+   "serp_status": "PENDING_APPROVED_SERP_CAPTURE (v2 禁止自动化 Google scraping；需合规人工/授权 SERP 记录)",
+   "status": "DRAFT_READ_ONLY (no src change; gate applies)"
+  },
+  {
+   "work_package_id": "WP4-EN-ADHESIVE-SPEC-RFQ",
+   "existing_card": {
+    "id": null,
+    "status": "CONDITIONAL_NO_SEPARATE_CARD",
+    "note": "v2 §8.4：与 TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION 路径关系先解析；不另建重复卡"
+   },
+   "dependency": {
+    "verdict": "LEARNING_DEPENDENCY_ON_CATALOG_PATH_A (保留 A→B)",
+    "evidence": "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION write_scope ②: 若 PDP 行已进 ≤20 → 把同类「采购规格清单」模块单变量复用到 adhesive-posters PDP；即 adhesive 复用 catalog 的已验收模块",
+    "consequence": "adhesive 不能独立过门；必须等 catalog 路径 A 达预定学习门后方可开卡；不得把 catalog 效果算给 adhesive"
+   },
+   "target_url": "/en/product/adhesive-posters/",
+   "observed_main_page": "/en/product/adhesive-posters/",
+   "queries_primary": [
+    {
+     "query": "adhesive posters",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 64,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 11.06,
+     "rows": [
+      {
+       "page": "/en/product/adhesive-posters/",
+       "impressions": 64,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 11.06
+      }
+     ]
+    }
+   ],
+   "queries_secondary": [
+    {
+     "query": "self adhesive poster printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 15,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 17.53,
+     "rows": [
+      {
+       "page": "/en/product/adhesive-posters/",
+       "impressions": 15,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 17.53
+      }
+     ]
+    },
+    {
+     "query": "adhesive poster print",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 11,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 15.55,
+     "rows": [
+      {
+       "page": "/en/product/adhesive-posters/",
+       "impressions": 11,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 15.55
+      }
+     ]
+    },
+    {
+     "query": "adhesive poster printing",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 17,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 29.12,
+     "rows": [
+      {
+       "page": "/en/product/adhesive-posters/",
+       "impressions": 17,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 29.12
+      }
+     ]
+    },
+    {
+     "query": "peel and stick posters wholesale",
+     "status": "OBSERVED_QUERY_PAGE_ROWS",
+     "query_total_impressions": 49,
+     "query_total_clicks": 0,
+     "query_ctr_pct": 0.0,
+     "query_cross_page_weighted_position": 42.04,
+     "rows": [
+      {
+       "page": "/en/product/adhesive-posters/",
+       "impressions": 49,
+       "clicks": 0,
+       "ctr_pct": 0.0,
+       "position": 42.04
+      }
+     ]
+    }
+   ],
+   "comparison_urls": [
+    {
+     "url": "/en/product/a2-posters/",
+     "why": "同 category posters sibling PDP（未改）"
+    },
+    {
+     "url": "/en/product/outdoor-posters/",
+     "why": "同 category posters sibling PDP（未改）"
+    },
+    {
+     "url": "/en/category/posters/",
+     "why": "同 category（未改）"
+    }
+   ],
+   "mde_draft": "baseline primary 64 imp / 0 clicks (PDP 64 @11.14); 位次接近首页，clicks/CTR 为重要结果指标；early signal = position ≤10 sustained + clicks ≥1 in two independent windows",
+   "confounders": [
+    "catalog module reuse (A→B dependency)",
+    "D7 freeze lift",
+    "year-end season",
+    "price/MOQ truth change",
+    "SERP/algorithm update"
+   ],
+   "slices": "NOT_AVAILABLE_IN_2026-12-27_EXPORT (csv has only query,page,clicks,impressions,ctr,position; country/device/search_type must be pulled from same-slice export at execution; never infer)",
+   "window_plan": "baseline = GSC 28d effective 2026-11-29..2026-12-25 (27 data days, actual_data_end 2026-12-25); post window = equal-length complete PT days after deploy; D7/D14/D28 are observation nodes, not causal gates",
+   "decision_states": "SCALE | HOLD | FIX | STOP | INCONCLUSIVE per v2 §12.3: SCALE requires two independent windows same direction + comparison group not moving equally + protection intact + truth/inquiry quality no regression + human signoff; D28 never auto-SCALE",
+   "serp_status": "PENDING_APPROVED_SERP_CAPTURE (v2 禁止自动化 Google scraping；需合规人工/授权 SERP 记录)",
+   "status": "DRAFT_READ_ONLY (no src change; gate applies)"
+  }
+ ],
+ "wp5_ja": {
+  "status": "DRAFT_READ_ONLY_PROTECT_ONLY",
+  "clusters": [
+   "small-batch",
+   "die-cut",
+   "transparent",
+   "food-boxes",
+   "waterproof"
+  ],
+  "words": [
+   {
+    "query": "ラベル 印刷 小ロット",
+    "target": "/ja/product/small-batch-stickers/",
+    "cluster": "small-batch",
+    "baseline_v2": "64 @8.05 / 68"
+   },
+   {
+    "query": "ステッカー印刷 小ロット ロゴ",
+    "target": "/ja/product/small-batch-stickers/",
+    "cluster": "small-batch",
+    "baseline_v2": "19 @10.16 / 19"
+   },
+   {
+    "query": "型抜きステッカー",
+    "target": "/ja/product/die-cut-stickers/",
+    "cluster": "die-cut",
+    "baseline_v2": "20 @7.55 / 20"
+   },
+   {
+    "query": "透明ステッカー",
+    "target": "/ja/product/transparent-stickers/",
+    "cluster": "transparent",
+    "baseline_v2": "18 @2.17 / 18"
+   },
+   {
+    "query": "食品パッケージ 製作",
+    "target": "/ja/product/food-boxes/",
+    "cluster": "food-boxes",
+    "baseline_v2": "17 @6.65 / 17"
+   },
+   {
+    "query": "パッケージ 印刷 食品",
+    "target": "/ja/product/food-boxes/",
+    "cluster": "food-boxes",
+    "baseline_v2": "16 @5.06 / 16"
+   },
+   {
+    "query": "防水ステッカー",
+    "target": "/ja/product/waterproof-stickers/",
+    "cluster": "waterproof",
+    "baseline_v2": "31 @14.00 / 31"
+   }
+  ],
+  "serp_status": "PENDING_APPROVED_SERP_CAPTURE (same-country / same-device)",
+  "note": "本批只做保护与只读基线；不先改 title；中文质量修复未完成前不另开日语排名实验"
+ },
+ "read_only_boundary": "zero src change, zero queue status edit, zero SERP scraping, zero push"
+}

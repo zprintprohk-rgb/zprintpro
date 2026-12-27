@@ -1,0 +1,11 @@
+{
+ "cards": [
+  "WP1-ZH-FOOD-SPEC-RFQ",
+  "WP2-EN-DOUJIN-SPEC-ANCHOR",
+  "WP3-EN-CATALOG-BLOG-RFQ-BRIDGE",
+  "WP4-EN-ADHESIVE-SPEC-RFQ"
+ ],
+ "queries_extracted": 20,
+ "wp5_words": 7,
+ "csv_sha": "6741a6514ebac406f4d8a8aeb499aa66bbf693c3061e4d034f09983911f7c38b"
+}
