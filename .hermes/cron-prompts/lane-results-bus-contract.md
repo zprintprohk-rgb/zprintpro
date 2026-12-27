@@ -43,7 +43,7 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 
 1. `start` 返回非 0（10=前置不过 / 11=锁被占用）→ **不调用内容工作**，直接写 `VERDICT: BLOCKED` + 原因 + `scripts\lane-bus.cmd finish --verdict BLOCKED --reason ...`。
 2. `finish` 返回 6 = 当日报告缺失或缺 `VERDICT/CONSUMED/DELIVERED/NEXT`，或 `VERDICT` 不是 `OK/PARTIAL/NO_OP` —— **不得**用 AUTO-FILL 或补一行假记录绕过；先把报告写对。
-3. 本脚本**不做 git commit/push**（提交仍走会话自己的 safe-push 口径）；不要在 lane 里再起第二个提交者。
+3. 本脚本**不做 git commit/push**；车道会话在沙箱内同样**严禁执行 `git add` / `git commit` / `git push` / `safe-push.mjs`**（沙箱内 git 写 index / 跑 bash pre-commit 钩子必触发 `approval/asked`，headless 无人批准即永久冻结，12-25 weekly 与 12-27 blog 实证）。有文件交付时改为写交付清单 JSON（见 §十四），随后照常 `finish`；提交与推送统一由 host 非沙箱 `scripts/host-lane-finalize.py` 收口。
 4. 收尾报告里必须多写一行：`BUS: started=<HH:MM> finished=<HH:MM> verdict=<OK|PARTIAL|NO_OP|BLOCKED|FAILED>`，
    下一轮 `run-context` 与 `dsh-reconcile-<date>.json` 才能把你这一轮和报告对上。
 5. 若本机/沙箱连 shell 都跑不了（先换解释器重试）：在报告首段写 `BUS: UNAVAILABLE(<原因>)`，**不得**声称已写总线，也**不得**因此跳过业务 Flow。
@@ -98,7 +98,7 @@ manifest 会记录请求窗、**实际数据末日**（GSC 滞后 2–3 天，�
 ### 5. KPI 口径（K3 §0.37 显式下沉到车道可读位置）与线上探针纪律
 - **自然搜索 KPI = GSC 点击、曝光、CTR、平均排名 + 固定词集带钱词首页词数（pos≤10）与关键词行数**。property（date 维度）、page、query×page 三层指标**分开报告、绝不互算覆盖率**；`actual_data_end` 与请求窗末日分开写；`en` 是语言站不是国家过滤（没有 `country`×`page` 数据时不得说「美国用户搜索习惯如何」）。`NO_VISIBLE_QUERY_ROW_NOT_ZERO` ≠ 0 需求。
 - **不再向 K3 请求 GA4、008、询盘台账或订单/ROI 对齐拍板**。weekly 内联 prompt 中「主指标是每周合格询盘数」按 K3 §0.37 调整为：业务终态参考（无人工台账写 `UNKNOWN`、不作每周验收阻塞项）；**每周执行与排名验收 KPI 以 GSC 点击/曝光/CTR/平均排名与固定带钱词首页词数为准**。主链路（搜索/AI → 落地页 → 规格与预期管理 → WhatsApp/邮件/报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款）的 CTA 预填与可到达性仍照常检查。
-- **线上探针 UA**：HTTP 请求统一带 `Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)`——默认 Python-urllib UA 会拿到 HTTP 200 的 Cloudflare `Just a moment...` 假页。判断字符串命中须区分主内容 vs 页脚/related 卡片等共享区；FAQ schema↔可见文字须逐条比对。`git commit` 走精确 pathspec 与仓库门童，push 只走 `node scripts/safe-push.mjs`（遵守攒批与远端防撞窗），绝不 `--no-verify` 或 raw `git push`。
+- **线上探针 UA**：HTTP 请求统一带 `Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)`——默认 Python-urllib UA 会拿到 HTTP 200 的 Cloudflare `Just a moment...` 假页。判断字符串命中须区分主内容 vs 页脚/related 卡片等共享区；FAQ schema↔可见文字须逐条比对。git 提交与 push **仅由 host 非沙箱 `scripts/host-lane-finalize.py` 执行**（走精确 pathspec 与仓库门童，push 只走 `node scripts/safe-push.mjs`，绝不 `--no-verify` 或 raw `git push`）；DSH 车道会话内禁止执行任何 git 写操作。
 
 ### 6. GEO 官方第一方基线（W-GEO-GSC）与 P2-5 指纹轮换
 - 依据 Google 官方 AI features 文档（2026-12-10 更新）与 GSC Generative AI performance report 官方说明：① SEO 在 Google Search 仍适用，重视独特、非商品化内容；② 不需要 `llms.txt`、特殊 AI schema、机械 chunking 或为 fan-out 变体批量造页；③ 官方报告提供 **clicks / impressions / CTR**，维度为 **Pages / Countries / Dates / Devices**，可导出。该报告与传统 `query×page` 位次表是不同数据集，**不得相加、互替或冒充逐词排名**。
@@ -438,3 +438,52 @@ SKU SEO 只改 `zprintpro-sku-seo-data.csv` 后运行 `scripts/csv-to-sku-seo.mj
    d. 接管后不杀会话、不删锁记录；挂起会话若事后被批准，其 commit 将因 index 已清而空跑（幂等无害）；watchdog 下一轮照常回收陈旧锁。
 3. **车道侧预防**（lane prompt 已含）：优先在沙箱内完成可沙箱步骤；需要 danger-full-access 的 commit/push 每会话只重试一次，第二次必改走「报告 + 等授权」，不得反复发起 approval。
 4. **部署连续性红线**：任何一天 20:00 +08 时若远端 main 自 48h 前仍无新部署且有已验证待上线 src 变更，watchdog 报告必须把「站点部署停滞」列为 problems 项，不得只写字道 verdict。
+
+## 十三、K3 2026-12-27 20:16 拍板：P0 真值修复严格等 12-30 冻解 + 已批准包只走 host 沙箱外执行（DSH 五车道必读）
+
+> 来源：K3 2026-12-27 20:16 指令采纳推荐①（严格等 12-30 冻解后执行，避免污染刚上线的月曆观察窗），并批准 W1＋W1m 与最优推荐并入的 P0-Fm，授权 host 清理陈旧队列卡。host 已完成 queue-only 清理与备份（详见 `docs/assets/2026-12-27/queue-cleanup-backup/cleanup-result-summary.json` 与 `docs/2026-12-27-country-sliced-flywheel-and-lane-selfheal-report.md` 补充记录）。
+
+1. **冻解前硬边界（至 2026-12-30 00:00 +08 前）**：任何 DSH 车道不得修改或夹带以下 P0 相关文件的 `src/` 变更（无论写入还是 staged 残留）：
+   - `src/data/products-content.ts`、`src/data/sku-seo-data.ts`、`src/data/product-faqs.ts`、`src/data/products.ts` 中的 `waterproof-stickers`、`fruit-food-label-stickers` 相关条目；pet-food `pet-food-sticker-printing-guide`（W3 与 W2 **尚未获批准**，即使 12-30 后也不得自动执行，须另获 K3 批准）。
+   - **月曆 D7 观察保护**：`/en/blog/calendar-printing-guide/`（`en.json` 的 `calendar-printing-guide` 条目）已于 `2026-12-27 17:21 +08` 部署上线，卡 `TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG` 已 `DONE_DEPLOYED`，D7 节点 `2027-01-03`。冻结窗内**严禁重做或再次修改该条目**；下一 blog 自然窗 `2027-01-02 20:17` 只做幂等核验。`FIX-20261126-ROLLUP-NAMING-ALIGNMENT` 仍为 `SCHEDULED`、`approval_gate_satisfied=false`（next_check `2026-12-30`），不等于获批。
+2. **已批准延期执行卡（只归 host，不交 DSH 车道写码）**：`QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE`（`status=SCHEDULED`、`next_check=2026-12-30`、`approval_gate_satisfied=true`、`owner_lane=host-manual-session`）。DSH 五车道不得自行把它改为 READY、不得认领执行、不得手工改写其逐字稿。
+   - 12-30 起由 host/获授权主控会话在 DSH 沙箱外执行：
+     1) 核查 `lane.lock` 不存在、`SESSION_LOCK.md` 双条件锁协议满足、并发会话 ≥15 min 无写入；
+     2) 跑 `python scripts/apply-waterproof-w1-package.py`（默认 dry-run，核对锚点）；确认无误后跑 `python scripts/apply-waterproof-w1-package.py --apply`（脚本内置 `<2026-12-30` 硬拒绝 exit 20，沙箱测试已全部通过，证据 `docs/assets/2026-12-27/w1-package-apply-script-verification.json`）；
+     3) 跑本地 guards 与 `npx tsc --noEmit` 与本地 SSR 探针，确认 title/H1/canonical 未变、6 个 URL 目标正文/meta 与批准稿逐字一致；
+     4) 精确 pathspec 提交本批文件（绝不 `git add -A`、绝不 stage 他人 dirty 的 `public/sitemap*.xml`），经 `scripts/safe-push.mjs` 攒批一次 push，做 CF verify-deploy 与线上生产探针；把本卡与结果登记为 `DONE_DEPLOYED`（登记实际部署时间作为后续排名实验 confounder）。
+3. **12-31 waterproof 桥接卡顺序锁**：`TASK-20261231-WATERPROOF-OUTDOOR-STICKER-BRIDGE` 已加 `depends_on_card="QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE"`。在 W1 真值包上线并完成线上验收前不得执行；W1 上线后桥接卡须另开干净 PT 窗口并刷新 query×page 基线，不得与 W1 混成同一变量窗口。原有 gate=false 与 SCHEDULED 状态保持不变。
+4. **preflight / board 本地修复说明**：`scripts/lane-preflight.py`（统一 UTF-8 解码与 stderr 摘要）与 `scripts/build-coordination-board.py`（唯一临时文件原子替换 + 并发重试）已在本地磁盘修复并通过 `scripts/selftest-lane-board-preflight.py`（12 并发进程＋并发读 12/12 PASS）。`lane-bus start` 会自动使用本地修复版；不得回滚这两个本地脚本到旧版。注意 `build-coordination-board.py` 被 `.gitignore` 的 `scripts/build-*.py` 忽略，commit 须由 host 显式加例外或 `git add -f` 单独提交，车道不得代提交它。
+
+
+## 十四、DSH 车道“沙箱内交付＋host 非沙箱提交”收口协议（2026-12-27 起生效，根治 commit approval 死锁）
+
+> 背景根因：切到 DSH schedule 触发后，Windows wrapper 在 host 侧跑 `lane-git-commit.py` 的链路随 `\ZP-*` Disabled 不再执行；契约原先要求“提交走会话自己的 safe-push 口径”，迫使车道在 `workspace-write` 沙箱里跑 `git commit`（写 `.git/index` + bash pre-commit），必触发 `approval/asked` 永久冻结（12-25 weekly、12-27 blog 同款），是“内容写完却 3 天没部署”的直接原因。本节取代 §十二.3 中“车道可自行尝试 commit/push”的表述。
+
+1. **车道沙箱内唯一收尾动作（禁止 git 写操作）**：
+   - 车道完成内容修改与本地 guards（guard 在沙箱内可跑则沙箱内跑；JSON/slug/内链断言必须通过）后，**不要运行 `git add` / `git commit` / `git push` / `safe-push.mjs`**，也不要为 git 写操作申请 `danger-full-access`。
+   - 用 file/write 工具把本批**精确相对路径**写入 `.hermes/logs/deliverables-<本车道名>-<YYYY-MM-DD>.json`（UTF-8、合法 JSON）：
+     ```json
+     {
+       "lane": "ZP-daily-content",
+       "date": "2026-12-27",
+       "card_id": "对应队列 task_id（纯报告/无卡可省）",
+       "files": ["src/data/example.ts", ".hermes/reports/example-verify.json"],
+       "note": "已通过的 guard 名称与结果摘要"
+     }
+     ```
+     只列本轮自己改动的文件，不列他人文件，不列 `public/sitemap*.xml` 或共享运行时状态（`lane-runs.jsonl` / `lane-status*` / `run-context-*` / `coordination-board.json` 等）。纯只读或 NO_OP 不写清单（若旧清单残留，覆盖写本轮真实清单或保持空 `files`）。
+   - 当日报告 `DELIVERED` 行列出同一文件集合与 guard 结果，明确写 `PRODUCTION_DEPLOY: PENDING_HOST_FINALIZE`（未由 host 提交前不得写已上线）。
+   - 最后照常 `scripts\lane-bus.cmd finish ...`：`dsh-lane-bus.py` 会自动读取清单写入总线 `files` 并标 `host_finalize=PENDING_HOST_FINALIZE`，同时释放锁。**完成 finish 即算车道工作完成，不需等 commit。**
+
+2. **host 非沙箱统一收口（`scripts/host-lane-finalize.py`）**：
+   - host / 获授权主控会话在车道 `finish` 且 `lane.lock` 已释放后执行：先默认 dry-run（`python scripts/host-lane-finalize.py --lane <lane>`）核对清单，再 `--apply` 执行。
+   - 严格只提交清单内文件（`git add -- <清单>` + `git commit ... -- <清单>`，真实跑 pre-commit 钩子，绝不 `--no-verify`）；若存在他人已 staged 的非本批文件则拒绝执行（`FOREIGN_STAGED_FILES_ABORT`），绝不代撤或夹带。
+   - **`src/` 门禁**：清单含 `src/` 文件时必须 `--card <task_id>`（或 manifest `card_id`）指向 `strategy-task-queue.json` 中 `approval_gate_satisfied is True` 且 `next_check` 含已到期 ISO 日期（`<= 执行日`）的卡；冻解前 §十三 的 P0 卡只有 `2026-12-30` 到期后才可能过门。任一路径被拒或缺失即整批拒提（不半包上线）。
+   - **push 与 CF 配额**：默认仅当本次提交含 `src/` 文件时才调用 `node scripts/safe-push.mjs`（默认 `origin_ssh`，内置 10min 防撞与攒批门）；纯报告/docs 提交默认只本地 commit 攒批（`SKIPPED_NON_SRC_LOCAL_BATCH`），不单独触发 Cloudflare Pages build。绝不 raw `git push`。
+   - **总线不重复**：回执写 `.hermes/logs/host-finalize-runs.jsonl` 与 `.hermes/logs/host-finalize-latest.json`（`host_finalize` 汇总查询以这两个文件为准），**不向 `lane-runs.jsonl` 追加第二条 run 行**，不干扰自然轮 verdict 与幂等键计数。
+   - 同一清单重复跑 `--apply` 若发现无 diff（已被接管或已提交）返回 `ALREADY_COMMITTED_NO_DIFF`，幂等无害。
+
+3. **watchdog 与 k3-review 的对账口径更新**：
+   - 除 DSH delivery / session turn / `lane-runs.jsonl` / 当日报告外，增加核对 `host-finalize-runs.jsonl` 与 `git ls-remote origin_ssh main`：车道已 `PENDING_HOST_FINALIZE` 而 host 尚未收口时记为待办（提示 host 执行 finalizer），**不得**归因成“车道偷懒未 commit”或要求车道在沙箱里补跑 git。
+   - 12-27 之前遗留的挂起会话 `approval/asked`（如 blog 会话 `4d2e6c0c-2fac-416c-95c9-e4e8a5e4120b`）：其 staged 交付已由 host 在 `5235bdab` 接管上线，K3 或 host 可在 DSH 桌面直接 **reject / 关闭该 approval**（或保持挂起不处理，不影响后续新会话）；不要点 approve 触发重复动作。

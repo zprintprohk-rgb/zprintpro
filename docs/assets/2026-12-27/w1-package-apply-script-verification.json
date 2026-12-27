@@ -1,0 +1,34 @@
+{
+  "real_dry_run_ok": true,
+  "real_pre_freeze_apply_blocked_exit": 20,
+  "sandbox_apply_result": {
+    "ok": true,
+    "applied": true,
+    "sandbox": true,
+    "changed_files": [
+      "src/data/products-content.ts",
+      "src/data/sku-seo-data.ts",
+      "src/data/product-faqs.ts",
+      "src/data/products.ts",
+      "zprintpro-sku-seo-data.csv"
+    ],
+    "generator_dry_run_tail": "与 ts 现值一致 (0 漂移)\n[gen] 块替换: 83 (字节级变化 2)\n[gen] 断言 PASS: A 锚位 / B key 数守恒 / C ts-only 逐字 / D body+faqs 保留 / E 全量重解析一致\n[gen] 预览: .hermes\\_regen-merge-preview.ts\n[gen] DRY-RUN 完成 (不写 src), 加 --apply 生效\n\n",
+    "generator_apply_tail": "析一致\n[gen] 预览: .hermes\\_regen-merge-preview.ts\n[gen] 已写入 src\\data\\sku-seo-data.ts (备份: .hermes\\_bak-sku-seo-before-merge-1798373966314.ts)\n[gen] 字节级变化块: fruit-food-label-stickers, waterproof-stickers\n\n",
+    "verified": {
+      "bodies_exact_after_regen": true,
+      "meta_descriptions_exact_and_mirrored": true,
+      "title_and_h1_unchanged": true,
+      "price_moq_fields_unchanged": true,
+      "faq_answers_replaced": 12
+    },
+    "backup_dir": ".hermes\\tmp\\w1-package-backup-2026-12-27-1798373965"
+  },
+  "sandbox_diff_line_counts": {
+    "src/data/products.ts": 2,
+    "src/data/product-faqs.ts": 24,
+    "src/data/sku-seo-data.ts": 18,
+    "src/data/products-content.ts": 308
+  },
+  "post_apply_regen_idempotent_zero_change": true,
+  "sandbox_temp_dir_cleaned": true
+}

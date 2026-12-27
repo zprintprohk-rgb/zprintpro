@@ -1,0 +1,126 @@
+{
+  "hkg": {
+    "country_filter": "hkg",
+    "page_locale": "zh-hk",
+    "formula": "identical to scripts/money-keyword-page-map.py fixed_set_summary: per-query impression-weighted position across locale pages (aggregationType auto byPage caveat applies to API query+page slice) <= 10",
+    "fixed_total": 126,
+    "observed": 122,
+    "no_row": 4,
+    "T1_le10_wpos": 16,
+    "T2_11_20_wpos": 20,
+    "T3_21_50_wpos": 65,
+    "T4_gt50_wpos": 21,
+    "fixed_visible_clicks_sum": 12,
+    "fixed_visible_imps_sum": 12036,
+    "t1_words_sample": [
+      [
+        "邊度有紙袋買",
+        7.42,
+        "/zh-hk/product/handle-bags/"
+      ],
+      [
+        "a1 印刷 即日",
+        6.04,
+        "/zh-hk/"
+      ],
+      [
+        "證書紙",
+        8.5,
+        "/zh-hk/blog/certificate-printing-guide/"
+      ],
+      [
+        "大信封",
+        5.93,
+        "/zh-hk/product/large-envelopes/"
+      ],
+      [
+        "a2 印刷 即日",
+        6.94,
+        "/zh-hk/"
+      ],
+      [
+        "月曆大小",
+        1.5,
+        "/zh-hk/blog/calendar-sizes-print-reference/"
+      ],
+      [
+        "利是封2027",
+        8.55,
+        "/zh-hk/blog/cny-2027-red-packet-printing-guide/"
+      ],
+      [
+        "證書紙材質",
+        2.5,
+        "/zh-hk/blog/certificate-printing-guide/"
+      ],
+      [
+        "2027利是封",
+        9.07,
+        "/zh-hk/blog/cny-2027-red-packet-printing-guide/"
+      ],
+      [
+        "月曆尺寸",
+        1.5,
+        "/zh-hk/blog/calendar-sizes-print-reference/"
+      ],
+      [
+        "牛皮紙盒",
+        5.13,
+        "/zh-hk/product/kraft-paper-packaging-box/"
+      ],
+      [
+        "大紙袋",
+        8.36,
+        "/zh-hk/product/large-bags/"
+      ],
+      [
+        "同人本印刷",
+        5.17,
+        "/zh-hk/blog/doujin-circle-printing-guide/"
+      ],
+      [
+        "透明貼紙印刷",
+        5.8,
+        "/zh-hk/product/transparent-stickers/"
+      ],
+      [
+        "banner 即日",
+        10.0,
+        "/zh-hk/blog/rush-printing-hk-guide/"
+      ],
+      [
+        "澳門易拉架尺寸",
+        10.0,
+        "/zh-hk/blog/roll-up-banner-printing-guide/"
+      ]
+    ]
+  },
+  "usa": {
+    "country_filter": "usa",
+    "page_locale": "en",
+    "formula": "identical to scripts/money-keyword-page-map.py fixed_set_summary: per-query impression-weighted position across locale pages (aggregationType auto byPage caveat applies to API query+page slice) <= 10",
+    "fixed_total": 213,
+    "observed": 90,
+    "no_row": 123,
+    "T1_le10_wpos": 12,
+    "T2_11_20_wpos": 27,
+    "T3_21_50_wpos": 46,
+    "T4_gt50_wpos": 5,
+    "fixed_visible_clicks_sum": 0,
+    "fixed_visible_imps_sum": 1171
+  },
+  "jpn": {
+    "country_filter": "jpn",
+    "page_locale": "ja",
+    "formula": "identical to scripts/money-keyword-page-map.py fixed_set_summary: per-query impression-weighted position across locale pages (aggregationType auto byPage caveat applies to API query+page slice) <= 10",
+    "fixed_total": 12,
+    "observed": 12,
+    "no_row": 0,
+    "T1_le10_wpos": 2,
+    "T2_11_20_wpos": 2,
+    "T3_21_50_wpos": 4,
+    "T4_gt50_wpos": 4,
+    "fixed_visible_clicks_sum": 0,
+    "fixed_visible_imps_sum": 427
+  }
+}

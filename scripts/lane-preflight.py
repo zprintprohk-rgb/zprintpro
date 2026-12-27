@@ -42,6 +42,24 @@ LOCK_STALE_SECONDS = 3600          # 超过 = 陈旧锁, 可夺 (与 lane 墙钟
 BUS = "lane-runs.jsonl"
 
 
+def run_utf8(cmd, cwd, timeout):
+    """统一 UTF-8 解码子进程输出（2026-12-27 修复）。
+
+    项目内 Python 脚本均在开头 reconfigure stdout/stderr 为 UTF-8。Windows 上裸用
+    `text=True` 默认按 GBK(cp936) 解码，遇到含中文系统错误（如 WinError 32）的 stderr 会
+    抛 UnicodeDecodeError —— 它是 ValueError 子类，不在 (OSError, SubprocessError) 捕获内，
+    导致 preflight 异常中断且真实根因丢失。
+    """
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", timeout=timeout)
+
+
+def compact_tail(text, limit=300):
+    """压缩多行为单行并保留尾部关键错误信息，避免 output suppressed 黑盒。"""
+    flat = " ".join((text or "").split())
+    return flat[-limit:] if len(flat) > limit else flat
+
+
 def idempotency_key(lane, intent, target, day=None):
     """P3-10 幂等键: (intent + target + day) 三元组的稳定哈希。
 
@@ -180,10 +198,9 @@ def check_repo(repo):
         if not os.path.exists(os.path.join(repo, f)):
             return False, f"仓库结构不完整, 缺 {f} (疑似空 worktree -> 9/17 空转同类风险)"
     try:
-        r = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=repo,
-                           capture_output=True, text=True, timeout=20)
+        r = run_utf8(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=repo, timeout=20)
         branch = (r.stdout or "").strip()
-    except (OSError, subprocess.SubprocessError) as e:  # noqa: BLE001
+    except (OSError, ValueError, subprocess.SubprocessError) as e:  # noqa: BLE001
         return False, f"git 不可用: {e}"
     if r.returncode != 0:
         return False, "git rev-parse 失败 (仓库损坏?)"
@@ -364,12 +381,12 @@ def main():
     status_refresh_detail = "not_needed"
     if not status or status_was_stale:
         try:
-            refresh = subprocess.run([shutil.which("node") or "node", "scripts/lane-status.mjs", "--days=7", "--quiet"],
-                                     cwd=repo, capture_output=True, text=True, timeout=120)
+            refresh = run_utf8([shutil.which("node") or "node", "scripts/lane-status.mjs", "--days=7", "--quiet"],
+                               cwd=repo, timeout=120)
             status_refresh_detail = f"exit={refresh.returncode}"
             if refresh.returncode not in (0, 1):
-                status_refresh_detail += f"; stderr={refresh.stderr[-300:]}"
-        except (OSError, subprocess.SubprocessError) as e:
+                status_refresh_detail += f"; stderr={compact_tail(refresh.stderr, 300)}"
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
             status_refresh_detail = f"failed={type(e).__name__}"
         status = read_json(status_path)
     checks.append({"name": "lane_status_available", "ok": status is not None,
@@ -383,13 +400,13 @@ def main():
     if review_period:
         feedback_script = os.path.join(repo, "scripts", "strategy-feedback.py")
         try:
-            fr = subprocess.run([sys.executable, feedback_script, "--period", review_period,
-                                 "--date", today, "--repo", repo, "--write-queue"],
-                                cwd=repo, capture_output=True, text=True, timeout=120)
+            fr = run_utf8([sys.executable, feedback_script, "--period", review_period,
+                           "--date", today, "--repo", repo, "--write-queue"],
+                          cwd=repo, timeout=120)
             feedback_ok = fr.returncode == 0
             feedback_detail = (f"periodic {review_period} review generated" if feedback_ok
-                               else f"strategy-feedback exited {fr.returncode}; output suppressed")
-        except (OSError, subprocess.SubprocessError) as e:
+                               else f"strategy-feedback exited {fr.returncode}: {compact_tail(fr.stderr) or compact_tail(fr.stdout) or 'no stderr/stdout'}")
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
             feedback_ok = False
             feedback_detail = f"strategy-feedback failed: {type(e).__name__}"
         checks.append({"name": "periodic_strategy_review", "ok": feedback_ok, "detail": feedback_detail})
@@ -403,12 +420,12 @@ def main():
     board_path = os.path.join(repo, ".hermes", "logs", "coordination-board.json")
     board_script = os.path.join(repo, "scripts", "build-coordination-board.py")
     try:
-        br = subprocess.run([sys.executable, board_script, "--repo", repo, "--date", today],
-                            cwd=repo, capture_output=True, text=True, timeout=120)
+        br = run_utf8([sys.executable, board_script, "--repo", repo, "--date", today],
+                      cwd=repo, timeout=120)
         board_ok = br.returncode == 0
         board_detail = ("coordination board rebuilt" if board_ok
-                        else f"build-coordination-board exited {br.returncode}; output suppressed")
-    except (OSError, subprocess.SubprocessError) as e:
+                        else f"build-coordination-board exited {br.returncode}: {compact_tail(br.stderr) or compact_tail(br.stdout) or 'no stderr/stdout'}")
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
         board_ok = False
         board_detail = f"build-coordination-board failed: {type(e).__name__}"
     if board_ok:

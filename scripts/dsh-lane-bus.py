@@ -10,7 +10,9 @@
   → 「有交付, 证据链 PARTIAL」。lane-status 把这类日子误判 MISSING, 看门狗又只能看 Windows。
 
 本脚本把 DSH 轮次接回同一套证据链 (start = preflight + 锁 + run-context; finish = bus 行 + 释放锁),
-且**不做 git commit/push** —— 提交仍由会话自己的 safe-push 流程负责, 避免两个提交者抢 index。
+且**不做 git commit/push** —— 车道沙箱内同样禁止 git 提交（必触发 approval 死锁）；
+交付清单由车道写 `.hermes/logs/deliverables-<lane>-<day>.json`，收尾由 host 非沙箱
+`scripts/host-lane-finalize.py` 按清单精确提交（含 src 才走 safe-push）。
 
 用法 (车道会话在开工/收尾各跑一次):
   python scripts/dsh-lane-bus.py start  --lane ZP-daily-content
@@ -377,6 +379,30 @@ def cmd_start(lane, intent, target, dry_run):
     return 0
 
 
+def load_deliverables_manifest(repo, lane, day):
+    """读取车道沙箱写出的交付清单 (纯 JSON, 不经 git)。返回 (files, manifest_rel_or_None, err_or_None)。"""
+    rel = f".hermes/logs/deliverables-{lane}-{day}.json"
+    path = os.path.join(repo, rel)
+    if not os.path.isfile(path):
+        return [], None, None
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            m = json.load(fh)
+    except (OSError, ValueError) as e:
+        return [], rel, f"MANIFEST_UNREADABLE({type(e).__name__})"
+    if not isinstance(m, dict) or m.get("lane") != lane:
+        return [], rel, f"MANIFEST_LANE_MISMATCH({m.get('lane') if isinstance(m, dict) else type(m).__name__})"
+    files = m.get("files")
+    if not isinstance(files, list) or len(files) > 200 or not all(isinstance(x, str) and x.strip() for x in files):
+        return [], rel, "MANIFEST_FILES_INVALID"
+    clean = []
+    for x in files:
+        nx = x.replace("\\", "/").strip()
+        if nx not in clean:
+            clean.append(nx)
+    return clean, rel, None
+
+
 def cmd_finish(lane, verdict, reason, note, delivered, dry_run):
     fz = load_finalizer()
     day = time.strftime("%Y-%m-%d")
@@ -412,6 +438,9 @@ def cmd_finish(lane, verdict, reason, note, delivered, dry_run):
             print(f"[dsh-bus] verdict 必须是 {fz.FINALIZABLE_VERDICTS} 之一 (读到的: {final!r})", file=sys.stderr)
             return 6
 
+    m_files, m_rel, m_err = load_deliverables_manifest(REPO, lane, day)
+    host_finalize = ("PENDING_HOST_FINALIZE" if m_files and not m_err
+                     else ("MANIFEST_INVALID_HOST_CHECK" if m_err else "NO_FILES_DECLARED"))
     record = {
         "run_id": f"{lane}-{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}",
         "lane": lane,
@@ -431,13 +460,15 @@ def cmd_finish(lane, verdict, reason, note, delivered, dry_run):
         "guard": {"ok": True},
         "report": report_rel,
         "report_auto_generated": auto_report,
-        "files": [],
+        "files": m_files,
         "pushed": False,
         "head": "",
         "source": os.path.basename(__file__),
         "note": note or "",
         "delivered_summary": delivered or "",
-        "host_finalize": "DEFERRED_TO_SESSION_SAFE_PUSH",
+        "deliverables_manifest": m_rel,
+        "manifest_error": m_err or "",
+        "host_finalize": host_finalize,
     }
     out = {"action": "finish", "lane": lane, "day": day, "verdict": final,
            "report": report_rel, "dry_run": bool(dry_run), "record": record}
@@ -627,6 +658,18 @@ def cmd_selftest():
         n_after = len([json.loads(x) for x in open(bp, encoding="utf-8").read().splitlines() if x.strip()])
         checks.append(("existing_terminal_clears_lock_without_duplicate_bus",
                        rc_e == 0 and out_e["status"] == "LOCK_CLEARED_EXISTING_TERMINAL" and n_before == n_after - 1 and not os.path.exists(lp)))
+
+        mf_files, mf_rel, mf_err = load_deliverables_manifest(tmp, lane, day)
+        checks.append(("manifest_missing_ok", mf_files == [] and mf_rel is None and mf_err is None))
+        mf_path = os.path.join(tmp, f".hermes/logs/deliverables-{lane}-{day}.json")
+        with open(mf_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"lane": lane, "date": day, "files": ["src/a.ts", "src/a.ts", "docs/b.md"]}, fh)
+        mf_files, mf_rel, mf_err = load_deliverables_manifest(tmp, lane, day)
+        checks.append(("manifest_valid_deduped", mf_files == ["src/a.ts", "docs/b.md"] and mf_rel and mf_err is None))
+        with open(mf_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"lane": "ZP-other", "files": ["src/a.ts"]}, fh)
+        mf_files, _, mf_err = load_deliverables_manifest(tmp, lane, day)
+        checks.append(("manifest_wrong_lane_rejected", mf_files == [] and bool(mf_err)))
     finally:
         shutil.rmtree(os.path.join(REPO, ".hermes", "tmp", f"selftest-dsh-bus-{os.getpid()}"), ignore_errors=True)
 

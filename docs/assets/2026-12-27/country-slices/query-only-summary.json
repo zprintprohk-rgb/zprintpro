@@ -1,0 +1,41 @@
+{
+  "hkg": {
+    "query_only_rows": 959,
+    "visible_q_imps": 12790,
+    "visible_q_clicks": 56,
+    "fixed_note": "country filter + all-page queries matching fixed zh-hk strings (query-only dimension includes clicks from non-locale pages if query shared — labeled cross-locale)",
+    "fixed_q_observed": 122,
+    "fixed_T1_le10_query_pos": 21,
+    "fixed_T2": 19,
+    "fixed_T3": 69,
+    "fixed_T4": 13,
+    "fixed_visible_clicks": 12,
+    "fixed_visible_imps": 9283
+  },
+  "jpn": {
+    "query_only_rows": 493,
+    "visible_q_imps": 3060,
+    "visible_q_clicks": 6,
+    "fixed_note": "country filter + all-page queries matching fixed ja strings (query-only dimension includes clicks from non-locale pages if query shared — labeled cross-locale)",
+    "fixed_q_observed": 12,
+    "fixed_T1_le10_query_pos": 2,
+    "fixed_T2": 2,
+    "fixed_T3": 4,
+    "fixed_T4": 4,
+    "fixed_visible_clicks": 0,
+    "fixed_visible_imps": 428
+  },
+  "usa": {
+    "query_only_rows": 567,
+    "visible_q_imps": 2300,
+    "visible_q_clicks": 3,
+    "fixed_note": "country filter + all-page queries matching fixed en strings (query-only dimension includes clicks from non-locale pages if query shared — labeled cross-locale)",
+    "fixed_q_observed": 90,
+    "fixed_T1_le10_query_pos": 12,
+    "fixed_T2": 27,
+    "fixed_T3": 46,
+    "fixed_T4": 5,
+    "fixed_visible_clicks": 0,
+    "fixed_visible_imps": 1153
+  }
+}

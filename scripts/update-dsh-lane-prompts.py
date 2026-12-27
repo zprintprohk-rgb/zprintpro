@@ -41,6 +41,9 @@ COMMON_REQUIRED = [
     "scripts\\lane-bus.cmd finish --lane ",
     "2026-12-20-three-site-money-word-review-and-next-flywheel-strategy.md",
     "2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy.md",
+    "2026-12-25-three-site-money-keyword-homepage-flywheel-v2-execution-strategy.md",
+    "deliverables-",
+    "host-lane-finalize.py",
     "fixed_set_summary",
     "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
     "Disabled",
@@ -214,8 +217,11 @@ def main() -> int:
         default=ROOT / ".tmp" / "dsh-prompt-update-20261225" / ".credentials.yaml",
         help="workspace-local credential copy; never printed or included in evidence",
     )
+    parser.add_argument("--evidence-dir", type=Path, default=EVIDENCE,
+                        help="证据输出目录 (指定独立目录防覆盖历史 before 快照)")
     args = parser.parse_args()
 
+    evidence_dir = args.evidence_dir
     prompts = load_prompts()
     plan = {
         "generated_at": now_iso(),
@@ -225,7 +231,7 @@ def main() -> int:
         "direct_schedule_store_write": False,
         "lanes": prompts,
     }
-    dump(EVIDENCE / "dsh-lane-prompt-update-plan.json", plan)
+    dump(evidence_dir / "dsh-lane-prompt-update-plan.json", plan)
     print(f"PREPARE PASS: {len(prompts)} inline prompts validated")
     for lane, item in prompts.items():
         print(f"  {lane}: {item['characters']} chars sha256={item['sha256'][:12]}")
@@ -248,7 +254,7 @@ def main() -> int:
             create = target.get("create", {})
             assert create.get("cwd", "").lower() == str(ROOT).lower(), f"{lane}: wrong cwd"
             before[lane] = entry
-        dump(EVIDENCE / "dsh-lane-prompt-before.json", {"generated_at": now_iso(), "authority": rpc.authority, "entries": before})
+        dump(evidence_dir / "dsh-lane-prompt-before.json", {"generated_at": now_iso(), "authority": rpc.authority, "entries": before})
 
         for lane, schedule_id, _ in LANES:
             previous = before[lane]
@@ -267,8 +273,8 @@ def main() -> int:
             print(f"UPDATED + VERIFIED: {lane}")
     finally:
         if before:
-            dump(EVIDENCE / "dsh-lane-prompt-before.json", {"generated_at": now_iso(), "authority": rpc.authority, "entries": before})
-        dump(EVIDENCE / "dsh-lane-prompt-update-verification.json", {
+            dump(evidence_dir / "dsh-lane-prompt-before.json", {"generated_at": now_iso(), "authority": rpc.authority, "entries": before})
+        dump(evidence_dir / "dsh-lane-prompt-update-verification.json", {
             "generated_at": now_iso(),
             "authority": rpc.authority,
             "verified_count": len(after),

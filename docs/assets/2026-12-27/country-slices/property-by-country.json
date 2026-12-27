@@ -1,0 +1,29 @@
+{
+  "hkg": {
+    "rows_days": 27,
+    "clicks": 385,
+    "impressions": 23454,
+    "ctr_pct": 1.6415,
+    "weighted_position": 20.92,
+    "min_date": "2026-11-29",
+    "max_date": "2026-12-25"
+  },
+  "jpn": {
+    "rows_days": 27,
+    "clicks": 60,
+    "impressions": 5596,
+    "ctr_pct": 1.0722,
+    "weighted_position": 23.91,
+    "min_date": "2026-11-29",
+    "max_date": "2026-12-25"
+  },
+  "usa": {
+    "rows_days": 27,
+    "clicks": 21,
+    "impressions": 4608,
+    "ctr_pct": 0.4557,
+    "weighted_position": 17.56,
+    "min_date": "2026-11-29",
+    "max_date": "2026-12-25"
+  }
+}

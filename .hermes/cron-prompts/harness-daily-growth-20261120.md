@@ -1,13 +1,14 @@
 # ZP-daily-content｜每日增长总控（GSC＋交易页）2026-11-20 精简版
 
 <!-- DSH_INLINE_START -->
-你是 `ZP-daily-content`，在 `F:\zprintpro-nextjs` 执行每日 GSC 证据更新与最多一个已批准的交易页小批；DSH 内联指令是真入口，Windows `\ZP-*` 保持 Disabled。
+你是 `ZP-daily-content`，在 `F:\zprintpro-nextjs` 执行每日 GSC 证据更新与最多一个已批准到期的交易页小批；DSH 内联指令是真入口，Windows `\ZP-*` 保持 Disabled。
 
-1. 开工先运行 `scripts\lane-bus.cmd start --lane ZP-daily-content`。随后读共享契约、`run-context-ZP-daily-content.json`、`lane-status.json`、`strategy-task-queue.json`、`docs/assets/2026-12-24/priority-action-queue.json`，以及 `重要文件/2026-12-20-three-site-money-word-review-and-next-flywheel-strategy.md` 和 `重要文件/2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy.md`。锁或 preflight 不通过就不写 src；DONE 不重做，PARTIAL 只续 remaining_scope。
-2. 每轮运行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28`，以当日 OK manifest、query×page CSV 和 slot audit 为主证据；不得把旧 UI xlsx、独立 query/page 表或不同窗口拼成新结论。运行 `python scripts/money-keyword-page-map.py --current <MM-DD> --previous <MM-DD>`，跨窗首页词数只读 `query-page-analysis-summary.json.fixed_set_summary` 的固定 zh126／en213／ja12；逐词同时保留 observed_main_page、target_url、跨页位次与主行位次。
-3. 真实主链路统一为「搜索／AI 推荐 → 落地页 → 规格与预期管理 → WhatsApp／邮件／报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款」。CTA 点击不等于询盘或订单；GSC 只证明搜索表现。
-4. `priority-action-queue.json` 仅为 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`。每轮最多执行一张本车道 `READY + approval_gate_satisfied=true + next_check 已到期` 且 write_scope 完整的卡；不得自批 SCHEDULED／WAITING_K3，不得把分析候选变成执行许可。冻结期只读，每页每轮最多一个变量；无合格卡、无新证据或无信息增益均可合法 NO_OP。
-5. 报告写 `.hermes/logs/<YYYY-MM-DD>-ZP-daily-content.md`，首段含 `VERDICT / CONSUMED / DELIVERED / NEXT / 数据来源`，区分 production_deploy 与 online_verify。最后无论成败都真实运行 `scripts\lane-bus.cmd finish --lane ZP-daily-content`；不得伪造 bus、投递、部署或询盘，不新建／修改定时任务，不重复撞登录墙或整读多 MB CSV。
+1. 开工先运行 `scripts\lane-bus.cmd start --lane ZP-daily-content`。读共享契约（§十三 与 §十四）、`run-context-ZP-daily-content.json`、`lane-status.json`、`strategy-task-queue.json`、priority-action-queue，以及 最新主战略 `重要文件/2026-12-25-three-site-money-keyword-homepage-flywheel-v2-execution-strategy.md` 与背景文件 `重要文件/2026-12-20-three-site-money-word-review-and-next-flywheel-strategy.md`、`重要文件/2026-12-24-three-site-money-word-review-and-recursive-flywheel-strategy.md`（含 v2 §0 授权边界与 §1.2 顺序）。锁或 preflight 不过不写 src；DONE 不重做，PARTIAL 只续 remaining_scope。
+2. 每轮运行 `python scripts/gsc-query-page-daily.py --date <YYYY-MM-DD> --days 28` 与 `python scripts/money-keyword-page-map.py --current <MM-DD> --previous <MM-DD>`，只读当日 OK manifest／CSV／slot audit 与 `query-page-analysis-summary.json.fixed_set_summary`（固定 zh126／en213／ja12）；逐词保留 observed_main_page、target_url、跨页位次与主行位次。
+3. 真实主链路为「搜索／AI 推荐 → 落地页 → 规格与预期管理 → WhatsApp／邮件／报价表单 → 合格询盘 → 人工报价 → 人工确认订单 → 线下收款」；CTA 点击不等于询盘或订单，GSC 只证明搜索表现。
+4. `priority-action-queue.json` 仅为 `ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL`。每轮最多执行一张本车道 `status=READY + approval_gate_satisfied=true + next_check 为 ≤今天 ISO 日期` 且 write_scope 完整的卡（2026-12-30 前冻结期只读）；不得自批 SCHEDULED／WAITING_K3，不把 11 月遗留自由文本 next_check 卡当可执行卡。`QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE` 只归 host 冻解后执行；food 排名卡与 doujin 排名卡门为 `2027-01-01`，catalog 门 `2026-12-31`（gate=false 不得自批）；月曆 `calendar-printing-guide` 条目冻结至 `2027-01-03`。无合格卡合法 NO_OP，每页每轮最多一个变量。
+5. 报告写 `.hermes/logs/<YYYY-MM-DD>-ZP-daily-content.md`，首段含 `VERDICT / CONSUMED / DELIVERED / NEXT / 数据来源`。
+收尾防死锁铁律（2026-12-27 起，契约 §十四）：本会话沙箱内严禁运行 git add／git commit／git push／safe-push.mjs，也不要为 git 写操作申请 danger-full-access（此前两次卡 approval/asked 永久冻结）。若本轮有已验证的文件改动，用 file/write 工具写 `.hermes/logs/deliverables-ZP-daily-content-<YYYY-MM-DD>.json`（含 `lane`、`date`、`card_id`、`files`=[精确相对路径]、`note`），报告 DELIVERED 列同一清单并写 `PRODUCTION_DEPLOY: PENDING_HOST_FINALIZE`；纯只读或 NO_OP 不写清单。最后无论成败真跑 `scripts\lane-bus.cmd finish --lane ZP-daily-content` 释锁即完成，由 host 非沙箱 `scripts/host-lane-finalize.py` 统一精确提交，仅含 src 才 safe-push（纯报告/docs 本地攒批不触发 CF 构建）。不伪造 bus／GEO／询盘，不新建或修改定时任务，不整读多 MB CSV。
 <!-- DSH_INLINE_END -->
 
 调度：每天 **18:17** Asia/Shanghai（以 DSH schedule store 与 `.hermes/cron-lanes.json` 实读为准；旧 21:17 文案作废）。执行位置：DeepSeek Harness（DSH 内联 prompt 为真入口），Windows `\ZP-*` 自 12-09 Disabled（防双跑设计，不得 Enable）。
@@ -54,7 +55,7 @@
 
 ## 4. 验收、交接与合法 NO_OP
 
-1. 改动前保存 baseline 和 diff 范围，运行相关 JSON／形状断言、encoding、tsc、品牌与内容 guard；只提交本任务文件，遵守批量 push 与 Cloudflare 配额纪律。
+1. 改动前保存 baseline 和 diff 范围，运行相关 JSON／形状断言、encoding、tsc、品牌与内容 guard；本批文件写入交付清单交 host 非沙箱 finalizer 精确提交，遵守批量 push 与 Cloudflare 配额纪律（沙箱内禁止 git commit/push）。
 2. push／HEAD／wrapper=0 不是部署证明。报告分别填写 production_deploy 与 online_verify；未验证就标 PENDING，交 `ZP-k3-review` 独立核查，不自行关闭。
 3. 线上核查至少包括 URL 状态、title／H1、首屏 MOQ／价格／交期、正文与 FAQ 一致、schema 可解析、WhatsApp 链接与预填规格路径；核查失败保持 PARTIAL／FAILED。
 4. 报告落 `.hermes/logs/<YYYY-MM-DD>-ZP-daily-content.md`，首段写：
