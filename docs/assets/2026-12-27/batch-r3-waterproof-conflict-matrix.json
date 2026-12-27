@@ -1,0 +1,145 @@
+{
+ "schema_version": "batch-r3-waterproof-conflict-matrix-v1",
+ "audit_date": "2026-12-27",
+ "read_only": true,
+ "truth_fields": {
+  "waterproof-stickers": {
+   "basePrice": 0.22,
+   "basePrice_en": 0.32,
+   "basePrice_ja": 41,
+   "minQuantity": 10,
+   "price_range": "HK$0.22-1.0/張",
+   "material": "PVC 防水／PP 合成紙；可覆啞膜或光膜",
+   "features_durability": "戶外短期耐候（无年限数字）",
+   "turnaround": "5-7 天交期，DHL 全球 2-4 天（description）"
+  },
+  "removable-stickers": {
+   "basePrice": 0.45,
+   "basePrice_en": 0.37,
+   "basePrice_ja": 46,
+   "minQuantity": 10,
+   "price_range": "HK$0.45-1.60/張",
+   "material": "PP 合成紙／PET 透明膜；可移膠",
+   "features_reusable": "3–5 次重貼（24 小時初黏測試）",
+   "turnaround": "打樣時效以報價確認為準",
+   "truth_contains_absolute_claim": "products.ts name/title_zh/description/features 仍写「無殘膠/不留殘膠/leaves no residue」→ 真值源本身需 K3 拍板改措辞"
+  }
+ },
+ "claim_counts_by_file": {
+  "src/data/products.ts": {
+   "無殘膠": 2,
+   "不留殘膠": 3,
+   "no residue": 2,
+   "3 年": 1
+  },
+  "src/data/sku-seo-data.ts": {
+   "無殘膠": 8,
+   "不留殘膠": 3,
+   "no residue": 1,
+   "3 年": 10,
+   "3-5 年": 9,
+   "5-7 年": 4,
+   "80°C": 2,
+   "洗碗機": 1,
+   "食品級膠水": 10,
+   "3.4 mil": 12,
+   "2.6 mil": 12
+  },
+  "src/data/category-seo-content.ts": {
+   "不留殘膠": 2,
+   "no residue": 2,
+   "3 年": 4,
+   "3-5 年": 1
+  },
+  "src/data/pillar-content.ts": {
+   "無殘膠": 1
+  },
+  "src/data/product-faqs.ts": {
+   "不留殘膠": 1,
+   "3-5 年": 1,
+   "5-7 年": 1
+  },
+  "src/data/products-content.ts": {
+   "不留殘膠": 6,
+   "no residue": 3,
+   "3 年": 22,
+   "3-5 年": 2
+  },
+  "src/data/product-specs-i18n.ts": {
+   "不留殘膠": 2
+  },
+  "src/data/print-method-policy.ts": {
+   "無殘膠": 1
+  },
+  "src/data/blog-data/zh-hk.json (content 汇总)": {
+   "無殘膠": 1,
+   "不留殘膠": 3,
+   "3 年": 48,
+   "3-5 年": 14,
+   "5-7 年": 11,
+   "80°C": 5,
+   "洗碗機": 4
+  },
+  "src/data/blog-data/en.json (content 汇总)": {
+   "no residue": 4,
+   "80°C": 5
+  },
+  "src/data/blog-data/ja.json (content 汇总)": {
+   "3 年": 49,
+   "3-5 年": 15,
+   "5-7 年": 11,
+   "80°C": 5
+  }
+ },
+ "matrix": [
+  {
+   "id": "WP-DURABILITY-YEARS",
+   "severity": "high",
+   "claim": "戶外 3 年不褪色 / 室內 5 年 / 3-5 年 / 5-7 年 / 80°C 洗碗機循環",
+   "where": "sku-seo-data(zh/en/ja desc+body), products-content.ts(3年×22), category-seo-content.ts, product-faqs.ts, blog zh/en/ja 大量",
+   "truth": "products.ts 无年限声明，仅 features『戶外短期耐候』→ 冲突",
+   "fix_direction": "删除全部年限与 80°C 洗碗机表述，改『短期戶外耐候；戶外使用邊界按材質與訂單確認』"
+  },
+  {
+   "id": "RM-ABSOLUTE-RESIDUE",
+   "severity": "high",
+   "claim": "「無殘膠 / 不留殘膠 / no residue」绝对承诺",
+   "where": "products.ts(自身) + sku-seo-data(title/h1/name/body) + products-content.ts + product-faqs.ts + product-specs-i18n.ts + pillar-content.ts + print-method-policy.ts + blog zh/en",
+   "truth": "products.ts 自身含该表述；v2 §9.1 与 TASK-20261231 write_scope 明文禁写『绝不残胶』类绝对承诺 → 需 K3 拍板改真值源措辞",
+   "fix_direction": "改风险边界措辞：『可移除背膠；殘膠風險視表面、張貼時間與移除方式，按訂單確認』；title/H1/name 同步处理（属 SEO 字段变更，需单独逐字稿）"
+  },
+  {
+   "id": "RM-MATERIAL-MISMATCH",
+   "severity": "high",
+   "claim": "sku-seo-data removable body 材质写 PVC 防水/可移 BOPP 透明 2.6mil/銅版紙 70磅 + 食品級膠水",
+   "where": "sku-seo-data(zh body), en desc『Vinyl or PP』, ja desc『防水 PVC/コート/透明』",
+   "truth": "products.ts specs: PP 合成紙／PET 透明膜；可移膠 → 材质列表冲突; 『食品級膠水』无来源",
+   "fix_direction": "材质列表按 products.ts specs 重写；删除『食品級膠水/間接食品接觸』或改按訂單確認"
+  },
+  {
+   "id": "RM-REMOVAL-90DAY",
+   "severity": "medium",
+   "claim": "en desc『90-day removal』",
+   "where": "sku-seo-data en description",
+   "truth": "products.ts 无此参数 → 无来源",
+   "fix_direction": "删除 90-day 声明或按订单确认表述"
+  },
+  {
+   "id": "PRICE-MOQ-CONSISTENT",
+   "severity": "info",
+   "claim": "价格/MOQ 与真值一致",
+   "where": "sku-seo title zh HK$0.22起 / 10張起, en $0.32 10 MOQ, ja ¥41 10枚; removable HK$0.45起 10張, en $0.37, ja ¥46",
+   "truth": "products.ts basePrice 0.22/0.45, basePrice_en 0.32/0.37, basePrice_ja 41/46, minQuantity 10 → 全部一致",
+   "fix_direction": "无需改价；后续修改不得触碰这些数字"
+  },
+  {
+   "id": "TURNAROUND-PARTIAL",
+   "severity": "medium",
+   "claim": "交期：waterproof sku-seo『5-7 個工作天』vs products desc『5-7 天交期』一致；removable sku-seo『交期以報價確認』vs products title『時效以報價確認』一致",
+   "where": "sku-seo-data, products.ts",
+   "truth": "无冲突；但 products-content/category 等文件另有不同交期表述需开工时逐处核（未列入本轮扫描）",
+   "fix_direction": "执行卡开工时对 removable/waterproof 全字段做交期一致性复核"
+  }
+ ],
+ "repair_gate": "quality_repair_package draft only; src/data frozen until 2026-12-30 D7 lift; 取决于「改真值源 products.ts 措辞」需 K3 拍板；removable 排名实验须 P0 线上验收后另开干净窗"
+}
