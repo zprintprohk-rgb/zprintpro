@@ -1,0 +1,32 @@
+{
+ "pet_food_findings": {
+  "zh-hk": [
+   "zh-hk-MD-TABLE",
+   "zh-hk-BROKEN-SLASH",
+   "zh-hk-UNSOURCED-CLAIMS",
+   "zh-hk-MOQ-MISMATCH"
+  ],
+  "en": [
+   "en-MD-TABLE",
+   "en-BROKEN-SLASH",
+   "en-MALFORMED-H2",
+   "en-UNSOURCED-CLAIMS",
+   "en-MOQ-MISMATCH"
+  ],
+  "ja": [
+   "ja-MD-TABLE",
+   "ja-UNSOURCED-CLAIMS"
+  ]
+ },
+ "p0b_findings": [
+  "REM-ABS-RESIDUE",
+  "REM-SUPERLATIVE",
+  "WP-DURABILITY-UNQUALIFIED"
+ ],
+ "d4_queries": [
+  "月曆印刷",
+  "月曆訂製",
+  "訂做月曆",
+  "月曆"
+ ]
+}

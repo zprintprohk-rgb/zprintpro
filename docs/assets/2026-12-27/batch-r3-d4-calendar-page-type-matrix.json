@@ -1,0 +1,118 @@
+{
+ "schema_version": "batch-r3-d4-calendar-matrix-v1",
+ "audit_date": "2026-12-27",
+ "read_only": true,
+ "skus": [
+  "calendars",
+  "custom-calendars",
+  "desk-calendars",
+  "magnetic-calendars",
+  "mini-calendars",
+  "photo-frame-calendars",
+  "wall-calendars"
+ ],
+ "queries": [
+  {
+   "query": "月曆印刷",
+   "total_impressions": 764,
+   "total_clicks": 0,
+   "rows": [
+    {
+     "page": "/zh-hk/product/custom-calendars/",
+     "impressions": 341,
+     "position": 23.03
+    },
+    {
+     "page": "/zh-hk/category/calendars/",
+     "impressions": 245,
+     "position": 40.07
+    },
+    {
+     "page": "/zh-hk/blog/calendar-printing-guide/",
+     "impressions": 139,
+     "position": 44.95
+    },
+    {
+     "page": "/zh-hk/blog/corporate-calendar-customization-2027/",
+     "impressions": 32,
+     "position": 70.03
+    },
+    {
+     "page": "/zh-hk/blog/2027-monthly-calendar-printing-timetable/",
+     "impressions": 7,
+     "position": 8.29
+    }
+   ]
+  },
+  {
+   "query": "月曆訂製",
+   "total_impressions": 318,
+   "total_clicks": 0,
+   "rows": [
+    {
+     "page": "/zh-hk/product/custom-calendars/",
+     "impressions": 191,
+     "position": 28.89
+    },
+    {
+     "page": "/zh-hk/category/calendars/",
+     "impressions": 73,
+     "position": 48.36
+    },
+    {
+     "page": "/zh-hk/blog/corporate-calendar-customization-2027/",
+     "impressions": 45,
+     "position": 55.87
+    },
+    {
+     "page": "/zh-hk/blog/calendar-printing-guide/",
+     "impressions": 9,
+     "position": 62.0
+    }
+   ]
+  },
+  {
+   "query": "訂做月曆",
+   "total_impressions": 0,
+   "total_clicks": 0,
+   "rows": []
+  },
+  {
+   "query": "月曆",
+   "total_impressions": 3,
+   "total_clicks": 0,
+   "rows": [
+    {
+     "page": "/zh-hk/category/calendars/",
+     "impressions": 3,
+     "position": 77.67
+    }
+   ]
+  }
+ ],
+ "drift_note": "12-25 基线 PDP 346@22.62 → 12-26 341@23.03；category 241@40.26 → 245@40.07（窗口滚动，结构未变）",
+ "page1_asset_note": "/zh-hk/blog/2027-monthly-calendar-printing-timetable/ 7 imp @8.29（唯一月曆词首页行）",
+ "decision_status": "D4 = 先 SERP 复核后 K3 终裁（v2 §9.5）；SERP 待合规源；本矩阵只预注册页型分工",
+ "page_type_matrix": [
+  {
+   "page_type": "PDP custom-calendars",
+   "role": "主词主承接（月曆印刷/月曆訂製 PDP 行）",
+   "constraint": "PDP/category 不同轮改（v2 §9.5 硬保护）"
+  },
+  {
+   "page_type": "category/calendars",
+   "role": "泛词与品类导航",
+   "constraint": "不同轮改"
+  },
+  {
+   "page_type": "blog calendar-printing-guide",
+   "role": "信息词与答案资产",
+   "constraint": "月曆尺寸/大小 Blog 为硬保护词"
+  },
+  {
+   "page_type": "blog 2027 timetable",
+   "role": "时效/档期词（首页行 @8.29）",
+   "constraint": "D7 冻结，9/15 类硬截止语言季资产"
+  }
+ ]
+}

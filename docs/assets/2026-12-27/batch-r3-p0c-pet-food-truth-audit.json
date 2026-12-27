@@ -1,0 +1,212 @@
+{
+ "schema_version": "batch-r3-p0c-pet-food-audit-v1",
+ "slug": "pet-food-sticker-printing-guide",
+ "audit_date": "2026-12-27",
+ "read_only": true,
+ "pdp_truth": {
+  "slug": "fruit-food-label-stickers",
+  "basePrice": "0.22",
+  "minQuantity": "500",
+  "material": "食品級 BOPP／PE／PLA；大豆油墨"
+ },
+ "locales": {
+  "zh-hk": {
+   "present": true,
+   "content_chars": 2728,
+   "meta_in_blog_posts_ts": null,
+   "findings": [
+    {
+     "id": "zh-hk-MD-TABLE",
+     "severity": "high",
+     "type": "literal_markdown_table",
+     "count": 1,
+     "evidence": [
+      "| 目的地 | 標準 | 特快 | ⏎ |--------|------|------|"
+     ],
+     "note": "blog renderer has no markdown-table converter; clients see raw pipe rows"
+    },
+    {
+     "id": "zh-hk-BROKEN-SLASH",
+     "severity": "high",
+     "type": "broken_sentence",
+     "evidence": [
+      "A：要求印刷商提供 / EU LFGB 認證油墨證書，並確認標籤只貼喺包裝外層（Outer Surface）。如需直接"
+     ],
+     "note": "orphan '/ EU LFGB' — likely stripped cert name left half-sentence"
+    },
+    {
+     "id": "zh-hk-UNSOURCED-CLAIMS",
+     "severity": "high",
+     "type": "unsourced_claims",
+     "claims": [
+      {
+       "type": "third_party_ink_brand",
+       "count": 1
+      },
+      {
+       "type": "certification_assertion",
+       "count": 3
+      },
+      {
+       "type": "unsourced_survey_number",
+       "count": 2
+      },
+      {
+       "type": "fsc_product_claim",
+       "count": 1
+      }
+     ],
+     "note": "§0.23/§0.36.2: no verifiable source; certify claims must become order-confirmation wording or be removed"
+    },
+    {
+     "id": "zh-hk-MOQ-MISMATCH",
+     "severity": "high",
+     "type": "moq_truth_mismatch",
+     "evidence": [
+      "起印量方面，模切貼紙 100 張起，標準防水貼紙 500 張起，定制形狀 1,000 張起。100 張模切 log",
+      "DA / EU LFGB 認證大豆油墨，500 張起印，4 色，1 專色印刷，順豐速遞香港 1-2 工作天，DHL 全球 7-10"
+     ],
+     "pdp_truth_minQuantity": null,
+     "note": "逐 SKU 对照：「標準防水貼紙 500 張起」与 fruit-food-label-stickers PDP minQuantity=500 一致；「模切貼紙 100 張起」与 die-cut-stickers PDP minQuantity=10 不一致；「定制形狀 1,000 張起」无对应 SKU 真值。修复须逐条对齐 products.ts 或删除，不得批量猜改"
+    }
+   ]
+  },
+  "en": {
+   "present": true,
+   "content_chars": 5769,
+   "meta_in_blog_posts_ts": null,
+   "findings": [
+    {
+     "id": "en-MD-TABLE",
+     "severity": "high",
+     "type": "literal_markdown_table",
+     "count": 1,
+     "evidence": [
+      "| Destination | Standard | Express | ⏎ |-------------|--------"
+     ],
+     "note": "blog renderer has no markdown-table converter; clients see raw pipe rows"
+    },
+    {
+     "id": "en-BROKEN-SLASH",
+     "severity": "high",
+     "type": "broken_sentence",
+     "evidence": [
+      "A: Require your printer to provide / EU LFGB ink Certification, and confirm labels a"
+     ],
+     "note": "orphan '/ EU LFGB' — likely stripped cert name left half-sentence"
+    },
+    {
+     "id": "en-MALFORMED-H2",
+     "severity": "medium",
+     "type": "malformed_heading",
+     "evidence": [
+      "<h2>2026 Pet Food Market Trends . Three trends shape pet food packaging in 2026:"
+     ]
+    },
+    {
+     "id": "en-UNSOURCED-CLAIMS",
+     "severity": "high",
+     "type": "unsourced_claims",
+     "claims": [
+      {
+       "type": "third_party_ink_brand",
+       "count": 1
+      },
+      {
+       "type": "certification_assertion",
+       "count": 2
+      },
+      {
+       "type": "unsourced_survey_number",
+       "count": 1
+      },
+      {
+       "type": "unsourced_market_stat",
+       "count": 1
+      },
+      {
+       "type": "regulatory_citation_unverified",
+       "count": 2
+      },
+      {
+       "type": "fsc_product_claim",
+       "count": 1
+      }
+     ],
+     "note": "§0.23/§0.36.2: no verifiable source; certify claims must become order-confirmation wording or be removed"
+    },
+    {
+     "id": "en-MOQ-MISMATCH",
+     "severity": "high",
+     "type": "moq_truth_mismatch",
+     "evidence": [
+      "MOQs: die-cut 100 pieces, standard waterproof 500 pieces, custom",
+      "shape 1,000 pieces. 100 die-cut logo stickers ~US$0.25-0.4",
+      "nd die-cut stickers from 500 pieces, with FDA / EU LFGB certified soy-based"
+     ],
+     "pdp_truth_minQuantity": null,
+     "note": "逐 SKU 对照：「標準防水貼紙 500 張起」与 fruit-food-label-stickers PDP minQuantity=500 一致；「模切貼紙 100 張起」与 die-cut-stickers PDP minQuantity=10 不一致；「定制形狀 1,000 張起」无对应 SKU 真值。修复须逐条对齐 products.ts 或删除，不得批量猜改"
+    }
+   ]
+  },
+  "ja": {
+   "present": true,
+   "content_chars": 3100,
+   "meta_in_blog_posts_ts": null,
+   "findings": [
+    {
+     "id": "ja-MD-TABLE",
+     "severity": "high",
+     "type": "literal_markdown_table",
+     "count": 1,
+     "evidence": [
+      "| 仕向地 | 標準 | 速達 | ⏎ |--------|------|------|"
+     ],
+     "note": "blog renderer has no markdown-table converter; clients see raw pipe rows"
+    },
+    {
+     "id": "ja-UNSOURCED-CLAIMS",
+     "severity": "high",
+     "type": "unsourced_claims",
+     "claims": [
+      {
+       "type": "third_party_ink_brand",
+       "count": 1
+      },
+      {
+       "type": "regulatory_citation_unverified",
+       "count": 1
+      },
+      {
+       "type": "fsc_product_claim",
+       "count": 1
+      }
+     ],
+     "note": "§0.23/§0.36.2: no verifiable source; certify claims must become order-confirmation wording or be removed"
+    }
+   ]
+  }
+ },
+ "guard_evidence": "check-brand-mentions.mjs --strict A-class 0 hits (Siegwerk not in watchlist -> manual §0.23 judgment still applies)",
+ "pdp_truths": {
+  "fruit-food-label-stickers": {
+   "slug": "fruit-food-label-stickers",
+   "basePrice": "0.22",
+   "minQuantity": "500",
+   "material": "食品級 BOPP／PE／PLA；大豆油墨"
+  },
+  "die-cut-stickers": {
+   "slug": "die-cut-stickers",
+   "basePrice": "0.58",
+   "minQuantity": "10",
+   "material": "PVC／PP 合成紙／透明 PET；可覆膜"
+  },
+  "waterproof-stickers": {
+   "slug": "waterproof-stickers",
+   "basePrice": "0.22",
+   "minQuantity": "10",
+   "material": "PVC 防水／PP 合成紙；可覆啞膜或光膜"
+  }
+ },
+ "repair_gate": "quality_repair_package draft only; src/data/blog-data/*.json frozen until 2026-12-30 D7 lift; meta/title fixes need separate K3 approval per §7.3; blog lane currently owns en.json (calendar card)"
+}

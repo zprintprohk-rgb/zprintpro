@@ -1,0 +1,49 @@
+{
+ "schema_version": "batch-r3-p0b-waterproof-removable-audit-v1",
+ "audit_date": "2026-12-27",
+ "read_only": true,
+ "removable_stickers": {
+  "pdp_truth": {
+   "slug": "removable-stickers",
+   "basePrice": "0.45",
+   "minQuantity": "10",
+   "material": "PP 合成紙／PET 透明膜；可移膠"
+  },
+  "findings": [
+   {
+    "id": "REM-ABS-RESIDUE",
+    "severity": "high",
+    "type": "absolute_promise",
+    "claim": "移除後不留殘膠 / no residue（zh ×3、en ×2、ja ×1 处）",
+    "rule": "TASK-20261231-WATERPROOF-OUTDOOR-STICKER-BRIDGE write_scope 明文禁写『绝不残胶』类绝对承诺；v2 §9.1 removable 只写可移除场景与残胶风险边界",
+    "repair_direction": "改为风险边界表述（表面/时间/移除条件按订单确认），逐句重写不整批替换"
+   },
+   {
+    "id": "REM-SUPERLATIVE",
+    "severity": "medium",
+    "type": "superlative_claim",
+    "claim": "「最X/best」类表述 ×2（en/zh）",
+    "repair_direction": "撤除或改为可验证描述"
+   }
+  ]
+ },
+ "waterproof_stickers": {
+  "pdp_truth": {
+   "slug": "waterproof-stickers",
+   "basePrice": "0.22",
+   "minQuantity": "10",
+   "material": "PVC 防水／PP 合成紙；可覆啞膜或光膜"
+  },
+  "findings": [
+   {
+    "id": "WP-DURABILITY-UNQUALIFIED",
+    "severity": "medium",
+    "type": "unqualified_durability",
+    "claim": "「防水防曬耐磨，適合戶外使用」未限定寿命/条件（zh 1 处主描述，en/ja 同步）",
+    "repair_direction": "户外寿命按真值并加使用边界（表面/时长/订单确认）；不写无来源年限"
+   }
+  ]
+ },
+ "baseline_route_note": "戶外貼紙 12-24 基线：waterproof PDP 151@18.29 / removable PDP 132@31.31（既有卡 write_scope 证据）",
+ "repair_gate": "quality_repair_package draft; src frozen until 2026-12-30; second-wave A experiment needs P0 online acceptance + clean PT window + K3"
+}
