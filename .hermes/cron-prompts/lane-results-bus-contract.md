@@ -425,3 +425,16 @@ SKU SEO 只改 `zprintpro-sku-seo-data.csv` 后运行 `scripts/csv-to-sku-seo.mj
 1. **K3-20261226-01（DONE by host）**：`scripts/money-keyword-page-map.py` 与 `scripts/build-priority-action-queue.py` 的 `--selftest` 临时目录处理已加固——优先系统 temp（创建+写+删三探通过才用，否则回退 `.hermes/tmp`）；清理带 ACL chmod 重试，失败只打 `RESIDUE_WARNING` 不阻塞、绝不需要提权；两 selftest 启动时自动清扫本脚本前缀历史残留（`wm-selftest-*` / `priority-queue-*`，仅限系统 temp、仓库根、`.hermes/tmp` 三个已知位置）。实测：两 selftest 默认权限 **exit 0**（16/16 与 PASS）；`.hermes/tmp` 与仓库根该类残留 **0**（4 个历史残留已由启动自清移除，根目录空壳 `tmp0zmksbfc` 已 rmdir）；`git status` 无该类 untracked；原 selftest 检查能力未减（16 项全过）。12-25 weekly 那种「清理 4 个 selftest 残留 → danger-full-access approval/asked → 无回 应 → stale lock → FAILED」死链不再可能由此产生。
 2. **K3-20261226-02（DONE by host，lane 等效命令文件化）**：`scripts/verify-k32-natural-run.mjs` 的 `findZstdCapableNode()` 现记录每个候选的探测失败原因（含 spawnSync `EPERM`），全部失败时报错信息包含逐候选原因 + **可重跑的 bundled-node 等效命令**（`"%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\primary-runtime\dependencies\node\bin\node.exe" scripts/verify-k32-natural-run.mjs <原参数>`）。host 环境实测：默认 node `--selftest` = **11/11 PASS exit 0**（无回归）；`--date=2026-12-26 --lane=ZP-k3-review` 实跑 = **exit 0 `VERIFIED_PASS`**。DSH lane 沙箱 EPERM 为外部限制（卡内明示允许文件化等效命令路线）；expectedModel / verdict 门禁 / 输出栏位 / `.dsh` 配置均未改。
 3. **边界**：两卡均零 `src/`、零页面、零 queue 状态、零 schedule 变更、零模型/sandbox 配置变更、零 push；今晚 18:07 watchdog / 18:17 daily / 20:17 blog 照常自然轮，daily 收尾把两卡记 `ALREADY_DONE`（evidence = 本节 + git log 对应 commit）；weekly 下一自然轮 2027-01-01 19:23 按卡内 7/14/28d retest 观察不再出现 approval 死链。
+
+## 十二、车道 approval/asked 死锁处置协议（2026-12-27 起生效，host + watchdog 适用）
+
+> 背景：12-25 weekly 与 12-27 blog 两次同款事故——车道会话在「跳出 workspace-write 沙箱执行 git commit/push」时发 `approval/asked`，headless 无应答 → 会话冻结、无 finish、锁陈旧、**站点连续多日无部署**（12-24 13:13 后 CF 无 build，K3 12-27 指出）。
+
+1. **检测判据**（watchdog / host 任一适用）：目标 lane 会话 zstd 日志存在 `approval/asked` 帧 且 其后 `session` 最后帧时间冻结 >60 min；或 lane.lock 持有 >3600s 且当日无该 lane 报告。
+2. **host 处置 SOP**（顺序执行，不得跳步）：
+   a. 只读取证：解 zstd 会话日志，确认「守卫/JSON 校验是否已 PASS、staged 内容是否与卡 write_scope 一致」，写成 forensics 文件落 `docs/assets/<日期>/`；
+   b. 报告 K3 二选一：**A** K3 在 DSH 桌面端批准该 approval（车道自行闭环）；**B** 授权 host 接管最后机械步骤（commit + push，须引用 forensics 证据，不得代写内容、不得绕钩子）；
+   c. host 接管提交时：只提交车道已 staged 的自有交付（先 `git diff --cached --name-only` 核验无外夹带），commit message 标注卡 ID + 「completed by host after lane approval deadlock」+ forensics 路径；
+   d. 接管后不杀会话、不删锁记录；挂起会话若事后被批准，其 commit 将因 index 已清而空跑（幂等无害）；watchdog 下一轮照常回收陈旧锁。
+3. **车道侧预防**（lane prompt 已含）：优先在沙箱内完成可沙箱步骤；需要 danger-full-access 的 commit/push 每会话只重试一次，第二次必改走「报告 + 等授权」，不得反复发起 approval。
+4. **部署连续性红线**：任何一天 20:00 +08 时若远端 main 自 48h 前仍无新部署且有已验证待上线 src 变更，watchdog 报告必须把「站点部署停滞」列为 problems 项，不得只写字道 verdict。
