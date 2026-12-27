@@ -255,8 +255,8 @@
    "approval_gate": "K3 administrator action; no automatic retry",
    "owner_lane": "K3-admin",
    "status": "BLOCKED_INFRA",
-   "next_check": "2026-11-21",
-   "result": "Recurred on 2026-11-20; existing task retained and updated. Recurrence is not resolution; no automatic close or permission expansion.",
+   "next_check": "2026-12-26",
+   "result": "Recurred on 2026-12-25; existing task retained and updated. Recurrence is not resolution; no automatic close or permission expansion.",
    "recurrence_observations": [
     {
      "observation_key": "weekly|2026-10-30|FIX-WEEKLY-2026-10-30-ZP-weekly-meta-a9b34876",
@@ -281,10 +281,22 @@
       "Get-ScheduledTaskInfo -TaskName ZP-weekly-meta"
      ],
      "result": "Dispatched by weekly review from observed SCHEDULER_FAILED; not a completed fix"
+    },
+    {
+     "observation_key": "weekly|2026-12-25|FIX-WEEKLY-2026-12-25-ZP-weekly-meta-ead8e092",
+     "observed_at": "2026-12-25",
+     "period": "weekly",
+     "proposed_task_id": "FIX-WEEKLY-2026-12-25-ZP-weekly-meta-ead8e092",
+     "evidence": [
+      ".hermes/logs/lane-status.json",
+      ".hermes/logs/lane-runs.jsonl",
+      "Get-ScheduledTaskInfo -TaskName ZP-weekly-meta"
+     ],
+     "result": "Dispatched by weekly review from observed SCHEDULER_FAILED; not a completed fix"
     }
    ],
-   "recurrence_count": 2,
-   "last_seen": "2026-11-20"
+   "recurrence_count": 3,
+   "last_seen": "2026-12-25"
   },
   {
    "task_id": "FIX-WEEKLY-2026-10-28-ZP-blog-deepfix-4231b4bd",
@@ -305,8 +317,8 @@
    "approval_gate": "K3 administrator action; no automatic retry",
    "owner_lane": "K3-admin",
    "status": "BLOCKED_INFRA",
-   "next_check": "2026-11-28",
-   "result": "Recurred on 2026-11-27; existing task retained and updated. Recurrence is not resolution; no automatic close or permission expansion.",
+   "next_check": "2026-12-26",
+   "result": "Recurred on 2026-12-25; existing task retained and updated. Recurrence is not resolution; no automatic close or permission expansion.",
    "recurrence_observations": [
     {
      "observation_key": "weekly|2026-10-30|FIX-WEEKLY-2026-10-30-ZP-blog-deepfix-73a3f1eb",
@@ -355,10 +367,22 @@
       "Get-ScheduledTask -TaskName ZP-blog-deepfix | Get-ScheduledTaskInfo"
      ],
      "result": "Dispatched by weekly review from observed MISSING; not a completed fix"
+    },
+    {
+     "observation_key": "weekly|2026-12-25|FIX-WEEKLY-2026-12-25-ZP-blog-deepfix-464db627",
+     "observed_at": "2026-12-25",
+     "period": "weekly",
+     "proposed_task_id": "FIX-WEEKLY-2026-12-25-ZP-blog-deepfix-464db627",
+     "evidence": [
+      ".hermes/logs/lane-status.json",
+      ".hermes/logs/lane-runs.jsonl",
+      "Get-ScheduledTaskInfo -TaskName ZP-blog-deepfix"
+     ],
+     "result": "Dispatched by weekly review from observed SCHEDULER_FAILED; not a completed fix"
     }
    ],
-   "recurrence_count": 4,
-   "last_seen": "2026-11-27"
+   "recurrence_count": 5,
+   "last_seen": "2026-12-25"
   },
   {
    "task_id": "FIX-WEEKLY-2026-10-28-ZP-monthly-matrix-725c87e3",
@@ -2120,7 +2144,10 @@
    "target": "en 高曝光零点击规格词簇 AEO 直答与首屏速查资产（calendar sizes / paper bag thickness）",
    "evidence": [
     "docs/assets/2026-12-23/next-stage-task-cards.json",
-    "docs/assets/2026-12-23/keyword-page-evidence-master.json"
+    "docs/assets/2026-12-23/keyword-page-evidence-master.json",
+    "docs/assets/2026-12-27/blog-lane-hang-forensics-2026-12-27.md",
+    "docs/assets/2026-12-27/postdeploy-calendar-module-verify.json",
+    "git commit 5235bdab"
    ],
    "score": 80,
    "score_model": "k3-cards-to-queue-bridge-v1",
@@ -2129,9 +2156,9 @@
    ],
    "approval_gate": "门控到期日 2026-12-26（未到不得提前执行）; 每周最多一篇 Blog 单变量（blog 车道既有规则）；不改交易页 title；尺寸/克重数值用站内已核实规格参数表 [2026-12-24 host 增补] ① 目标 slug 已纠正为 calendar-sizes-print-reference（原卡写的 calendar-sizes-reference 在 en.json 不存在，若照写会产生死链）；② 严格单篇单变量（只改 calendar-printing-guide 一键，不改第二篇、不改交易页 title、不改 blog-data title/meta 除非本卡明确为首屏正文模块且过 blog 门禁——本卡仅动正文 content 内模块，不动 title 字段）；③ 开工前先复查 flywheel-learning-ledger 与最新 k3 冻结名单，确认该文未被新批次冻结；尺寸数值只用站内已核实规格参数表，禁新造数字。 [2026-12-24 晚 host 门禁钉死] 本卡属 blog 内联 A 旧文局部正文模块单变量（不是 12 段整篇重写、不是 B 新写、不动 title/description 字段）。原内联「必跑 blog-quality-12-rules-guard」退出码门由 guard_commands 的 single-blog-module-guard.js 取代（口径见共享契约 §7）：必须 post_verify exit 0。本卡只准用 verified_specs_source 的 products.ts specs 尺寸/材质数值，不新增其他未核实尺寸；严禁为过段 6 编造客户案例、严禁硬塞 LinkedIn/FDA 去清存量 seg 6/7 FAIL。SCHEDULED 卡本身车道不得自改 READY，须 host/主控或最新 k3-review 明确 bounded T 卡放行且在 12-26 或之后执行。 [2026-12-25 晨 host 预放行（覆盖上句『由 host 在 12-26 或之后翻 READY』的时点约定）] host 已于 2026-12-25 晨核验收口并置 status=READY、approval_gate_satisfied=true：① calendar-printing-guide content 自 2026-12-13 commit 5f39471e 起未变（content sha256 前 12 位 d73a48c3afdd，至 12-26 已清洁超 12 天，满足清洁 D7）；② 该 slug 未出现在 flywheel-learning-ledger.json 冻结/实验记录中；③ single-blog-module-guard.js 自检 12/12 PASS。硬执行日期下限仍为 next_check=2026-12-26：2026-12-25 当天任何车道均不得执行本卡；2026-12-26 20:17 ZP-blog-deepfix 自然轮可消费本卡（owner_lane 与状态已对齐）。lane 自身仍不得改写 status/write_scope/next_check；若执行时 lane.lock/SESSION_LOCK 冲突、规格真值缺失或 guard 未 exit 0，写证据充分的 NO_OP，不得另选其他 Blog slug。",
    "owner_lane": "ZP-blog-deepfix",
-   "status": "READY",
-   "next_check": "2026-12-26",
-   "result": "[2026-12-25 晨 host 预放行] 已置 READY + approval_gate_satisfied=true（队列唯一 READY 且 gate=true 的卡，全队列 READY 由 5 变 6，其余 5 张旧 READY 卡仍 approval_gate_satisfied=false）。本卡属 owner_lane=ZP-blog-deepfix 且 next_check=2026-12-26：daily-content 内联 C 限定 owner_lane=ZP-daily-content 且内联 D 禁止写 Blog，k3-review 内联规定不改 src/不写 Blog，故 12-25 各轮不会误执行本卡。实际执行与线上验收留待 2026-12-26 轮次，结果待回填。",
+   "status": "DONE_DEPLOYED",
+   "next_check": "2027-01-03 (D7 from actual deploy 2026-12-27); blog natural window 2027-01-02 20:17 must only do idempotent verify, not redo",
+   "result": "[2026-12-25 晨 host 预放行] 已置 READY + approval_gate_satisfied=true（队列唯一 READY 且 gate=true 的卡，全队列 READY 由 5 变 6，其余 5 张旧 READY 卡仍 approval_gate_satisfied=false）。本卡属 owner_lane=ZP-blog-deepfix 且 next_check=2026-12-26：daily-content 内联 C 限定 owner_lane=ZP-daily-content 且内联 D 禁止写 Blog，k3-review 内联规定不改 src/不写 Blog，故 12-25 各轮不会误执行本卡。实际执行与线上验收留待 2026-12-26 轮次，结果待回填。\n[2026-12-27 host takeover + DONE_DEPLOYED] blog 车道 12-27 15:46 投递、15:49 guard PASS (single-blog-module-guard failures=[]) 后于 15:50:22 卡在 out-of-sandbox commit 的 approval/asked 死锁；K3 指出 CF 三天未更新后 host 透明接管最后机械步骤：commit 5235bdab 17:18:43 推送 (25 commits 1 build)、CF Pages check-run success 17:21:38、线上探针 200 且模块/链接/JSON-LD 全命中、title/desc 未变；forensics docs/assets/2026-12-27/blog-lane-hang-forensics-2026-12-27.md；live verify docs/assets/2026-12-27/postdeploy-calendar-module-verify.json；下一 blog 自然窗 2027-01-02 20:17 只做幂等核验。",
    "original_write_scope": [
     "第一轮只改 calendar-printing-guide（或 calendar sizes 实测主承接的 guide 页，按开工时 GSC 主行决定）首屏直答 + 尺寸速查表 + 与 calendar-sizes-reference 文的双向分工锚文本；paper bag 簇下一周再单独做"
    ],
@@ -2159,7 +2186,13 @@
     },
     "link_target_check": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/ HTTP 200、canonical 自指；当前 calendar-printing-guide 正文中指向它的链接数为 0（已有 28 个 href，含 custom/wall/desk-calendars PDP 链接）"
    },
-   "released_by_host_at": "2026-12-25T10:00:00+08:00"
+   "released_by_host_at": "2026-12-25T10:00:00+08:00",
+   "host_takeover": true,
+   "deployed_at": "2026-12-27T17:21:38+08:00",
+   "deployed_commit": "5235bdab",
+   "deployed_remote_main_before": "8fef4bb2",
+   "deployed_remote_main_after": "5235bdab",
+   "cf_check_run_conclusion": "success"
   },
   {
    "task_id": "TASK-20261225-WEEKLY-FIXED-SET-AND-GEO-GSC",
@@ -2716,8 +2749,8 @@
  ],
  "last_review": {
   "period": "weekly",
-  "date": "2026-11-27",
-  "report": ".hermes/logs/periodic-review-weekly-2026-11-27.json"
+  "date": "2026-12-25",
+  "report": ".hermes/logs/periodic-review-weekly-2026-12-25.json"
  },
  "commercial_truth_decision": {
   "decision_id": "CT-20261113-D1-D6",

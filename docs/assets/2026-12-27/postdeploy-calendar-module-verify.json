@@ -1,0 +1,46 @@
+{
+ "schema_version": "postdeploy-verify-v1",
+ "verified_at": "2026-12-27T18:14:00+08:00",
+ "commit": "5235bdab",
+ "card": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+ "cf_pages_check_run": {
+  "status": "completed",
+  "conclusion": "success",
+  "completed_at": "2026-12-27T09:21:38Z"
+ },
+ "probes": {
+  "https://zprintpro.com/en/blog/calendar-printing-guide/?cb=5235bdab": {
+   "http": 200,
+   "bytes": 212023
+  },
+  "https://zprintpro.com/en/blog/calendar-sizes-print-reference/": {
+   "http": 200
+  },
+  "https://zprintpro.com/zh-hk/": {
+   "http": 200
+  },
+  "https://zprintpro.com/en/": {
+   "http": 200
+  },
+  "https://zprintpro.com/ja/": {
+   "http": 200
+  }
+ },
+ "content_checks": {
+  "module_heading_count": 2,
+  "wall_size_text_count": 4,
+  "desk_size_text_count": 4,
+  "one_way_link_href_count": 1,
+  "quick_answer_in_module": true,
+  "module_before_types_section": true,
+  "json_ld_blocks": 12,
+  "json_ld_types": {
+   "FAQPage": true,
+   "Article": true,
+   "BreadcrumbList": true
+  },
+  "title_unchanged_marker": "2027 Calendar Printing Guide: Wall &amp; Desk Calendar Sizes"
+ },
+ "note": "探针 UA=ZP-TruthAudit/1.0 (default curl UA returns 403 via WAF by design). cf-cache-status DYNAMIC -> content is straight from the new deployment.",
+ "boundary": "technical deploy PASS only; no ranking/CTR/click claim (D7/D14/D28 observation only, actual deploy 2026-12-27 17:21 +08)"
+}

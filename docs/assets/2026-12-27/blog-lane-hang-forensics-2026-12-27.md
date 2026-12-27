@@ -38,3 +38,13 @@
   - 12-10 三个 `M` 文件经 `git diff` 复核为 stat 脏（内容与 HEAD 一致），已 `update-index --refresh`，不入提交；
   - 挂起会话（4d2e6c0c）未杀、锁未动；若 K3 之后在该会话批准，其 `git commit` 将因 index 已清而空跑（幂等无害），或 K3 可直接 reject 该 approval。
 - push 走唯一入口 `node scripts/safe-push.mjs`，与既有 10 个本地 commit 合并 **1 次 CF build**；push 后执行 verify-deploy + 线上探针。
+
+## 部署验收结果（2026-12-27 18:14 +08 实测）
+
+- safe-push `8fef4bb2..5235bdab` 成功（25 commits → 1 次 CF build）；CF Pages check-run **success** @ 2026-12-27T09:21:38Z（= 17:21:38 +08）。
+- 线上探针（UA `ZP-TruthAudit/1.0`，`cf-cache-status: DYNAMIC`）：
+  - `/en/blog/calendar-printing-guide/?cb=5235bdab` → 200（212,023 B）；模块标题 ×2、尺寸行 wall/desk 命中、单向链 `href="/en/blog/calendar-sizes-print-reference/"` ×1、quick-answer 在模块窗口内、模块位于「Which calendar types…」之前；
+  - `/en/blog/calendar-sizes-print-reference/` 200；`/zh-hk/` `/en/` `/ja/` 全 200；
+  - title 未变（`2027 Calendar Printing Guide: Wall & Desk Calendar Sizes`），desc 156 字；JSON-LD 12 块（FAQPage/Article/BreadcrumbList 齐）。
+- 记账：`TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG` → `DONE_DEPLOYED`（host_takeover=true, deployed_at 2026-12-27T17:21:38+08）；D7 观察节点 = 2027-01-03；下一 blog 自然窗 2027-01-02 20:17 只做幂等核验。
+- watchdog 18:07 已独立对账：blog 陈旧锁回收（row 216 FAILED recovered）、CF success 记录一致、k3 迟 222 分钟且 preflight BLOCKED。
