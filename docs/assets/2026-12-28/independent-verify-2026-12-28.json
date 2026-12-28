@@ -1,0 +1,717 @@
+{
+ "date": "2026-12-28",
+ "generated_at": "2026-12-28T12:12:10+08:00",
+ "schema_version": "k3-independent-verify-2026-12-28-v1",
+ "trigger": {
+  "trigger_layer": "DSH schedule (lane-status trigger_layers.dsh active_lanes=5; windows=DISABLED_BY_DESIGN)",
+  "schedule_id": "schedule-a06b8b25-9676-46b2-8c75-1c6e2ff0423e",
+  "status": "active",
+  "scheduled_at_utc": "2026-12-28T04:05:00.000Z",
+  "delivered_at_utc": "2026-12-28T04:05:00.324Z",
+  "delay_minutes": 0,
+  "target_session": "session-1807a085-3988-47e0-ae5e-d77249f5ecad",
+  "this_session": "session-1807a085-3988-47e0-ae5e-d77249f5ecad",
+  "target_matches_this_session": true,
+  "next_scheduled_at_utc": "2026-12-29T04:05:00.000Z",
+  "model_header": {
+   "time_ms": 1798430700460,
+   "time_local": "2026-12-28T12:05:00.460+08:00",
+   "provider": "deepseek-official",
+   "model": "deepseek-flash",
+   "reasoningEffort": "high",
+   "headers_after_delivery": 1
+  },
+  "midflight_verifier_status": "RUNNING_OR_AWAITING_REPORT",
+  "midflight_verifier_exit": 3
+ },
+ "bus": {
+  "start_run_id": "ZP-k3-review-20261228T120505-9384",
+  "idempotency_key": "14b80296d378358c",
+  "preflight_exit": 0,
+  "lock_acquired_at": "2026-12-28 12:05:05",
+  "stale_lock_recovery": "NO_LOCK",
+  "rows_before_finish": 218,
+  "run_context": ".hermes/logs/run-context-ZP-k3-review.json",
+  "report": ".hermes/logs/2026-12-28-ZP-k3-review.md"
+ },
+ "gsc": {
+  "requested_window": {
+   "start_date": "2026-11-30",
+   "end_date": "2026-12-27",
+   "days": 28
+  },
+  "actual_data_end": "2026-12-26",
+  "effective_data_window": {
+   "start_date": "2026-11-30",
+   "end_date": "2026-12-26",
+   "days_with_data": 27
+  },
+  "bundle_status": "OK",
+  "methods_agree": true,
+  "qxp_manifest_status": "OK",
+  "csv_sha256": "9c25c1be37900868d34c7fafaa800a6478c7b9c27ee3645dddffc49562b50c6f",
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "qxp_stats": {
+   "rows": 3167,
+   "queries": 2380,
+   "pages": 361,
+   "clicks": 77,
+   "impressions": 24528,
+   "coverage_status": "COVERAGE_NOT_COMPARABLE"
+  },
+  "verdicts": {
+   "BLOG_SWALLOWS": 11,
+   "INTENDED_HOLDS": 20,
+   "SPLIT": 4,
+   "INTENDED_ABSENT": 6,
+   "NO_DATA": 11
+  },
+  "property_28d": {
+   "rows": 27,
+   "clicks": 527.0,
+   "impressions": 41968.0,
+   "ctr_pct": 1.2557,
+   "weighted_position": 20.3216
+  },
+  "page_28d": {
+   "rows": 604,
+   "clicks": 535.0,
+   "impressions": 47177.0,
+   "ctr_pct": 1.134,
+   "weighted_position": 21.4113
+  },
+  "query_page_28d": {
+   "rows": 3167,
+   "clicks": 77.0,
+   "impressions": 24528.0,
+   "ctr_pct": 0.3139,
+   "weighted_position": 32.1952
+  },
+  "prev_property_28d": {
+   "rows": 27,
+   "clicks": 529.0,
+   "impressions": 41922.0,
+   "ctr_pct": 1.2619,
+   "weighted_position": 20.2184
+  },
+  "prev_page_28d": {
+   "rows": 604,
+   "clicks": 536.0,
+   "impressions": 47057.0,
+   "ctr_pct": 1.139,
+   "weighted_position": 21.2919
+  },
+  "prev_query_page_28d": {
+   "rows": 3155,
+   "clicks": 77.0,
+   "impressions": 24248.0,
+   "ctr_pct": 0.3176,
+   "weighted_position": 32.0966
+  },
+  "prev_actual_data_end": "2026-12-25",
+  "prev_requested_window": {
+   "start_date": "2026-11-29",
+   "end_date": "2026-12-26",
+   "days": 28
+  },
+  "fixed_set_summary_current": {
+   "zh-hk": {
+    "fixed_total": 126,
+    "observed": 124,
+    "no_row": 2,
+    "T1_le10": 19,
+    "T2_11_20": 20,
+    "T3_21_50": 65,
+    "T4_gt50": 20,
+    "clicks": 14,
+    "impressions": 12584,
+    "ctr_pct": 0.1113,
+    "impression_weighted_position": 36.1965,
+    "non_brand_observed": 124,
+    "non_brand_T1_le10": 19,
+    "non_brand_clicks": 14,
+    "non_brand_impressions": 12584,
+    "mm_pattern_fixed_queries": 0,
+    "mm_pattern_observed_rows": 0,
+    "mm_pattern_observed_impressions": 0,
+    "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+   },
+   "en": {
+    "fixed_total": 213,
+    "observed": 104,
+    "no_row": 109,
+    "T1_le10": 11,
+    "T2_11_20": 33,
+    "T3_21_50": 53,
+    "T4_gt50": 7,
+    "clicks": 2,
+    "impressions": 2018,
+    "ctr_pct": 0.0991,
+    "impression_weighted_position": 25.5634,
+    "non_brand_observed": 104,
+    "non_brand_T1_le10": 11,
+    "non_brand_clicks": 2,
+    "non_brand_impressions": 2018,
+    "mm_pattern_fixed_queries": 43,
+    "mm_pattern_observed_rows": 0,
+    "mm_pattern_observed_impressions": 0,
+    "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+   },
+   "ja": {
+    "fixed_total": 12,
+    "observed": 12,
+    "no_row": 0,
+    "T1_le10": 2,
+    "T2_11_20": 2,
+    "T3_21_50": 4,
+    "T4_gt50": 4,
+    "clicks": 0,
+    "impressions": 434,
+    "ctr_pct": 0.0,
+    "impression_weighted_position": 45.1325,
+    "non_brand_observed": 12,
+    "non_brand_T1_le10": 2,
+    "non_brand_clicks": 0,
+    "non_brand_impressions": 434,
+    "mm_pattern_fixed_queries": 0,
+    "mm_pattern_observed_rows": 0,
+    "mm_pattern_observed_impressions": 0,
+    "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+   }
+  },
+  "fixed_set_summary_previous": {
+   "zh-hk": {
+    "fixed_total": 126,
+    "observed": 124,
+    "no_row": 2,
+    "T1_le10": 18,
+    "T2_11_20": 21,
+    "T3_21_50": 65,
+    "T4_gt50": 20,
+    "clicks": 15,
+    "impressions": 12434,
+    "ctr_pct": 0.1206,
+    "impression_weighted_position": 36.0897,
+    "non_brand_observed": 124,
+    "non_brand_T1_le10": 18,
+    "non_brand_clicks": 15,
+    "non_brand_impressions": 12434,
+    "mm_pattern_fixed_queries": 0,
+    "mm_pattern_observed_rows": 0,
+    "mm_pattern_observed_impressions": 0,
+    "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+   },
+   "en": {
+    "fixed_total": 213,
+    "observed": 106,
+    "no_row": 107,
+    "T1_le10": 11,
+    "T2_11_20": 32,
+    "T3_21_50": 54,
+    "T4_gt50": 9,
+    "clicks": 2,
+    "impressions": 2054,
+    "ctr_pct": 0.0974,
+    "impression_weighted_position": 25.7506,
+    "non_brand_observed": 106,
+    "non_brand_T1_le10": 11,
+    "non_brand_clicks": 2,
+    "non_brand_impressions": 2054,
+    "mm_pattern_fixed_queries": 43,
+    "mm_pattern_observed_rows": 0,
+    "mm_pattern_observed_impressions": 0,
+    "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+   },
+   "ja": {
+    "fixed_total": 12,
+    "observed": 12,
+    "no_row": 0,
+    "T1_le10": 2,
+    "T2_11_20": 2,
+    "T3_21_50": 4,
+    "T4_gt50": 4,
+    "clicks": 0,
+    "impressions": 427,
+    "ctr_pct": 0.0,
+    "impression_weighted_position": 44.9097,
+    "non_brand_observed": 12,
+    "non_brand_T1_le10": 2,
+    "non_brand_clicks": 0,
+    "non_brand_impressions": 427,
+    "mm_pattern_fixed_queries": 0,
+    "mm_pattern_observed_rows": 0,
+    "mm_pattern_observed_impressions": 0,
+    "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+   }
+  },
+  "fixed_set_delta": {
+   "zh-hk": {
+    "observed": 0,
+    "no_row": 0,
+    "T1_le10": 1,
+    "T2_11_20": -1,
+    "T3_21_50": 0,
+    "T4_gt50": 0,
+    "clicks": -1,
+    "impressions": 150,
+    "ctr_pct": -0.0093,
+    "impression_weighted_position": 0.1068
+   },
+   "en": {
+    "observed": -2,
+    "no_row": 2,
+    "T1_le10": 0,
+    "T2_11_20": 1,
+    "T3_21_50": -1,
+    "T4_gt50": -2,
+    "clicks": 0,
+    "impressions": -36,
+    "ctr_pct": 0.0017,
+    "impression_weighted_position": -0.1872
+   },
+   "ja": {
+    "observed": 0,
+    "no_row": 0,
+    "T1_le10": 0,
+    "T2_11_20": 0,
+    "T3_21_50": 0,
+    "T4_gt50": 0,
+    "clicks": 0,
+    "impressions": 7,
+    "ctr_pct": 0.0,
+    "impression_weighted_position": 0.2228
+   }
+  },
+  "t1_promotions": [
+   {
+    "locale": "zh-hk",
+    "query": "戶外可移貼紙",
+    "prev_position": "10.165",
+    "cur_position": "9.9711",
+    "main_position": "8.39",
+    "impressions": "37.0",
+    "observed_main_page": "/zh-hk/product/removable-stickers/"
+   }
+  ],
+  "band_moves": [
+   {
+    "locale": "zh-hk",
+    "query": "戶外可移貼紙",
+    "prev_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+    "cur_band": "G1_NEAR_OR_ON_PAGE1+INTENDED_HOLDS",
+    "prev_cross_page_position": "10.165",
+    "cur_cross_page_position": "9.9711",
+    "prev_impressions": "36.0",
+    "cur_impressions": "37.0",
+    "prev_main_position": "8.59",
+    "cur_main_position": "8.39",
+    "observed_main_page": "/zh-hk/product/removable-stickers/"
+   },
+   {
+    "locale": "zh-hk",
+    "query": "海報",
+    "prev_band": "G3_PAGE2_TO_PAGE3+BLOG_SWALLOWS_OR_ASSISTS",
+    "cur_band": "G2_PAGE1_TO_PAGE2+BLOG_SWALLOWS_OR_ASSISTS",
+    "prev_cross_page_position": "22.6214",
+    "cur_cross_page_position": "18.4467",
+    "prev_impressions": "21.0",
+    "cur_impressions": "18.0",
+    "prev_main_position": "20.47",
+    "cur_main_position": "20.86",
+    "observed_main_page": "/zh-hk/blog/retail-shop-poster-printing-guide/"
+   },
+   {
+    "locale": "zh-hk",
+    "query": "食品包裝印刷",
+    "prev_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+    "cur_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "prev_cross_page_position": "19.688",
+    "cur_cross_page_position": "20.0989",
+    "prev_impressions": "432.0",
+    "cur_impressions": "445.0",
+    "prev_main_position": "13.86",
+    "cur_main_position": "13.85",
+    "observed_main_page": "/zh-hk/product/food-boxes/"
+   },
+   {
+    "locale": "zh-hk",
+    "query": "冊子印刷",
+    "prev_band": "G4_DEEP_REBUILD+BLOG_SWALLOWS_OR_ASSISTS",
+    "cur_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "prev_cross_page_position": "34.0",
+    "cur_cross_page_position": "29.5",
+    "prev_impressions": "5.0",
+    "cur_impressions": "6.0",
+    "prev_main_position": "27.0",
+    "cur_main_position": "7.0",
+    "observed_main_page": "/zh-hk/category/books/"
+   },
+   {
+    "locale": "zh-hk",
+    "query": "海報印刷",
+    "prev_band": "G4_DEEP_REBUILD+ROUTE_SPLIT_OR_MISMATCH",
+    "cur_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "prev_cross_page_position": "42.1145",
+    "cur_cross_page_position": "41.8489",
+    "prev_impressions": "427.0",
+    "cur_impressions": "414.0",
+    "prev_main_position": "35.82",
+    "cur_main_position": "44.75",
+    "observed_main_page": "/zh-hk/category/posters/"
+   },
+   {
+    "locale": "en",
+    "query": "catalogue printing china",
+    "prev_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "cur_band": "G2_PAGE1_TO_PAGE2+INTENDED_HOLDS",
+    "prev_cross_page_position": "20.6593",
+    "cur_cross_page_position": "19.7959",
+    "prev_impressions": "41.0",
+    "cur_impressions": "44.0",
+    "prev_main_position": "24.43",
+    "cur_main_position": "22.24",
+    "observed_main_page": "/en/product/catalog-printing/"
+   },
+   {
+    "locale": "en",
+    "query": "desk calendar sizes",
+    "prev_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "cur_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "prev_cross_page_position": "30.202",
+    "cur_cross_page_position": "27.78",
+    "prev_impressions": "10.0",
+    "cur_impressions": "9.0",
+    "prev_main_position": "19.17",
+    "cur_main_position": "19.17",
+    "observed_main_page": "/en/blog/calendar-printing-guide/"
+   },
+   {
+    "locale": "en",
+    "query": "average calendar size",
+    "prev_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "cur_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "prev_cross_page_position": "31.999",
+    "cur_cross_page_position": "28.3738",
+    "prev_impressions": "10.0",
+    "cur_impressions": "8.0",
+    "prev_main_position": "43.0",
+    "cur_main_position": "41.6",
+    "observed_main_page": "/en/blog/calendar-sizes-print-reference/"
+   },
+   {
+    "locale": "en",
+    "query": "calendar standard size",
+    "prev_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "cur_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "prev_cross_page_position": "30.4444",
+    "cur_cross_page_position": "24.8333",
+    "prev_impressions": "9.0",
+    "cur_impressions": "6.0",
+    "prev_main_position": "14.6",
+    "cur_main_position": "12.5",
+    "observed_main_page": "/en/blog/calendar-printing-guide/"
+   },
+   {
+    "locale": "en",
+    "query": "book printing hong kong",
+    "prev_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "cur_band": "G3_PAGE2_TO_PAGE3+INTENDED_HOLDS",
+    "prev_cross_page_position": "36.0",
+    "cur_cross_page_position": "25.5",
+    "prev_impressions": "1.0",
+    "cur_impressions": "2.0",
+    "prev_main_position": "36.0",
+    "cur_main_position": "25.5",
+    "observed_main_page": "/en/product/perfect-bound-books/"
+   },
+   {
+    "locale": "en",
+    "query": "k12 textbook pre-press production",
+    "prev_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "cur_band": "NO_VISIBLE_ROW",
+    "prev_cross_page_position": "46.67",
+    "cur_cross_page_position": "",
+    "prev_impressions": "6.0",
+    "cur_impressions": "",
+    "prev_main_position": "46.67",
+    "cur_main_position": "",
+    "observed_main_page": "NO_VISIBLE_QUERY_ROW"
+   },
+   {
+    "locale": "en",
+    "query": "print a2 poster",
+    "prev_band": "G4_DEEP_REBUILD+INTENDED_HOLDS",
+    "cur_band": "NO_VISIBLE_ROW",
+    "prev_cross_page_position": "76.0",
+    "cur_cross_page_position": "",
+    "prev_impressions": "1.0",
+    "cur_impressions": "",
+    "prev_main_position": "76.0",
+    "cur_main_position": "",
+    "observed_main_page": "NO_VISIBLE_QUERY_ROW"
+   }
+  ],
+  "independent_recount_validation": "PASS: all raw-locale and fixed-set fields match query-page-analysis-summary.json; 126/213/12 unique queries preserved.",
+  "note": "query-page subset != property total; no coverage percentage; actual_data_end 2026-12-26 excludes the 2026-12-27 17:21 +08 deploy."
+ },
+ "priority_queue": {
+  "generated_at": "2026-12-28T12:06:57+08:00",
+  "source_window": "2026-11-30..2026-12-27",
+  "requested_end_date": "2026-12-27",
+  "actual_data_end": "2026-12-26",
+  "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL",
+  "counts": {
+   "HOLD": 19,
+   "BRIDGE": 18,
+   "CTR": 14,
+   "DEPTH": 110,
+   "OBSERVE": 190
+  },
+  "prev_counts": {
+   "HOLD": 18,
+   "BRIDGE": 18,
+   "CTR": 14,
+   "DEPTH": 116,
+   "OBSERVE": 185
+  },
+  "fixed_query_count": 351,
+  "source_csv_sha256": "9c25c1be37900868d34c7fafaa800a6478c7b9c27ee3645dddffc49562b50c6f",
+  "prev_actual_data_end": "2026-12-25"
+ },
+ "deployment": {
+  "github_main": "5235bdabe50f3e508b333b392957fc2050970aef",
+  "github_main_checked_via": "GIT_SSH_COMMAND=C:/Windows/System32/OpenSSH/ssh.exe git ls-remote origin_ssh main (exit 0)",
+  "cloudflare_check_run": "success",
+  "cloudflare_details": "https://github.com/zprintprohk-rgb/zprintpro/runs/161057929552",
+  "verify_deploy_exit": 0,
+  "last_push_event": {
+   "sha": "5235bdabe50f3e508b333b392957fc2050970aef",
+   "pushed_at": "2026-12-27T09:18:43.233Z"
+  },
+  "local_head": "b956007790f7007ef0ff4dae8e19e8c2936381bf",
+  "local_ahead": 11,
+  "src_or_public_diff_vs_remote": [],
+  "worktree_src_status": "",
+  "host_finalize_runs_present": false,
+  "host_finalize_latest_present": false,
+  "statement": "remote main 5235bdab with CF Pages check-run success is the last verified deployed commit (calendar guide module, CF 2026-12-27T09:21:38Z). Local host commit b9560077 is 11 commits ahead of remote, contains no src/public diff, was not pushed per host 2026-12-28 11:07 decision (wait for W1 on 12-30). Local backlog deployment is NOT_VERIFIED; our own deliverables are PENDING_HOST_FINALIZE."
+ },
+ "queue_state": {
+  "generated_at": "2026-12-25T10:05:00+08:00",
+  "task_count": 102,
+  "status_counts": {
+   "BLOCKED_INFRA": 6,
+   "DONE": 47,
+   "CLOSED_BY_K3_S0.37": 1,
+   "CANCELLED": 2,
+   "CLOSED_RESOLVED": 1,
+   "SCHEDULED": 26,
+   "WAITING_K3": 10,
+   "MERGED_INTO_BIGBATCH": 1,
+   "DONE_DEPLOYED": 6,
+   "CLOSED_BY_K3": 1,
+   "CLOSED_SUPERSEDED": 1
+  },
+  "ready_task_ids": [],
+  "gate_true": [
+   {
+    "task_id": "TASK-20261226-AEO-SPEC-CTR-CALENDAR-PAPERBAG",
+    "status": "DONE_DEPLOYED",
+    "owner_lane": "ZP-blog-deepfix",
+    "next_check": "2027-01-03 (D7 from actual deploy 2026-12-27); blog natural window 2027-01-02 20:17 must only do idempotent verify, not redo"
+   },
+   {
+    "task_id": "TASK-20261225-RUSH-FORM-API-CONTRACT-REPAIR",
+    "status": "DONE_DEPLOYED",
+    "owner_lane": "manual-session（拍板後 host 單批執行，禁止排程車道自行改 src）",
+    "next_check": "2026-12-25"
+   },
+   {
+    "task_id": "TASK-WA-GENERIC-PREFILL-LABEL-LEAK",
+    "status": "DONE_DEPLOYED",
+    "owner_lane": "manual-session（拍板後 host 單批執行）",
+    "next_check": "2026-12-25"
+   },
+   {
+    "task_id": "TASK-20261228-C109-PREEVENT-EXPECTATION-GATE",
+    "status": "DONE_DEPLOYED",
+    "owner_lane": "manual-session（K3 二選一拍板後執行）",
+    "next_check": "2026-12-28"
+   },
+   {
+    "task_id": "QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE",
+    "status": "SCHEDULED",
+    "owner_lane": "host-manual-session",
+    "next_check": "2026-12-30"
+   }
+  ],
+  "note": "No READY task; only gate-true non-done is QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE (SCHEDULED, host-manual-session, next_check 2026-12-30) - NOT ours to execute."
+ },
+ "live_probe": {
+  "evaluated_at": "2026-12-28T12:12:10+08:00",
+  "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+  "all_pass": true,
+  "http_map": {
+   "/en/blog/calendar-printing-guide/": 200,
+   "/en/blog/calendar-sizes-print-reference/": 200,
+   "/en/product/wall-calendars/": 200,
+   "/en/product/desk-calendars/": 200,
+   "/en/product/custom-calendars/": 200,
+   "/en/category/calendars/": 200,
+   "/en/quote/": 200,
+   "/en/contact/": 200
+  },
+  "main_url": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+  "main_http": 200,
+  "main_bytes": 212350,
+  "main_sha256": "ace280768a136b5767fe2211143b20f03e336b354e08621676b0ac15afb7df54",
+  "main_cf_cache_status": "DYNAMIC",
+  "title": "2027 Calendar Printing Guide: Wall & Desk Calendar Sizes",
+  "meta_description": "Calendar printing for UK, US and AU teams: wall and desk calendars from US$1.00/pc, 1-pc minimum, free layout, 7-10 day lead time. Free quote in 30 seconds.",
+  "h1": [
+   "2027 Calendar Printing Guide: Wall & Desk Calendar Sizes"
+  ],
+  "canonical": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+  "hreflang": [
+   "en",
+   "ja",
+   "x-default",
+   "zh-HK",
+   "zh-Hant-HK"
+  ],
+  "robots_meta": [
+   [
+    "robots",
+    "index, follow"
+   ]
+  ],
+  "jsonld_blocks": 6,
+  "jsonld_types": {
+   "WebSite": 1,
+   "SearchAction": 1,
+   "Article": 1,
+   "Person": 1,
+   "Organization": 1,
+   "ImageObject": 1,
+   "WebPage": 1,
+   "BreadcrumbList": 1,
+   "ListItem": 3,
+   "SpeakableSpecification": 1,
+   "FAQPage": 1,
+   "Question": 7,
+   "Answer": 7,
+   "HowTo": 1,
+   "HowToStep": 5
+  },
+  "faq_pairs": 7,
+  "faq_q_in_visible": 7,
+  "faq_a_in_visible": 7,
+  "faq_a_core_in_visible": 7,
+  "wa_links": 4,
+  "wa_link_hrefs": [
+   "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20a%20quote%20for%20%222027%20Calendar%20Printing%20Guide%3A%20Wall%20%26%20Desk%20Calendar%20Sizes%22.%0ASource%3A%20blog-calendar-printing-guide#src=blog-calendar-printing-guide",
+   "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+   "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+  ],
+  "mailto_links_on_blog": 0,
+  "email_protection_links_on_blog": 3,
+  "email_decoded_ok": true,
+  "email_protected_decoded": [
+   "zprintpro@outlook.com"
+  ],
+  "quote_anchors": 5,
+  "contact_anchors": 10,
+  "calendar_sizes_ref_anchors": 1,
+  "dead_slug_hrefs": [],
+  "main_checks": {
+   "http_200": true,
+   "title_expected": true,
+   "meta_desc_prefix": true,
+   "canonical_self": true,
+   "h1_present": true,
+   "hreflang_present": true,
+   "noindex_absent": true,
+   "module_h2_count": 1,
+   "quick_answer_present": true,
+   "markers": {
+    "What calendar sizes are available for printing?": true,
+    "Quick answer: what size should a printed calendar be?": true,
+    "A3 (297×420mm)": true,
+    "A4 (210×297mm)": true,
+    "A5 (148×210mm)": true,
+    "A3, A4 or a fully custom size": true,
+    "250–300gsm coated or matte paper": true,
+    "200–250gsm coated paper or card": true,
+    "250–300gsm art or coated paper": true
+   },
+   "all_markers_present": true,
+   "link_to_sizes_reference": 1,
+   "dead_slug_absent": true,
+   "faq_pairs": 7,
+   "faq_visible_match": true,
+   "wa_links": 4,
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_protection_links": 3,
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 10,
+   "cta_paths_present": true
+  },
+  "link_target": {
+   "http": 200,
+   "title": "Calendar Sizes 2027: Complete Print Reference | ZprintPro",
+   "h1": [
+    "Calendar Sizes 2027: Complete Print Reference"
+   ],
+   "canonical": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+   "ok": true
+  },
+  "pdp_checks": {
+   "/en/product/wall-calendars/": {
+    "http": 200,
+    "tokens": {
+     "A3": true,
+     "A4": true,
+     "297": true,
+     "420": true,
+     "210": true,
+     "250": true,
+     "300": true
+    },
+    "all_present": true
+   },
+   "/en/product/desk-calendars/": {
+    "http": 200,
+    "tokens": {
+     "A5": true,
+     "A4": true,
+     "148": true,
+     "210": true,
+     "200": true,
+     "250": true
+    },
+    "all_present": true
+   },
+   "/en/product/custom-calendars/": {
+    "http": 200,
+    "tokens": {
+     "A3": true,
+     "A4": true,
+     "250": true,
+     "300": true
+    },
+    "all_present": true
+   }
+  },
+  "contact_page_mailto": [],
+  "contact_page_email_protection_links": 4,
+  "note": "The blog page exposes email via 3 Cloudflare email-protection anchors (decoded zprintpro@outlook.com); raw mailto is 0 because Cloudflare rewrites it. CTA anchor presence only - no click, inquiry, quote, order or revenue claim."
+ },
+ "new_bounded_cards": [],
+ "boundaries": [
+  "no src/public/Blog writes; no queue/ledger/schedule manual edits; no git add/commit/push",
+  "priority-action-queue and GSC metrics are ANALYSIS_ONLY; no inquiry/order/revenue claim",
+  "12-30 freeze: P0 W1 package host-only; calendar D7 2027-01-03; no SCALE"
+ ]
+}

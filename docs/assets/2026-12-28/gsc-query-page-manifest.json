@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-28",
+  "generated_at": "2026-12-28T12:06:34+08:00",
+  "status": "OK",
+  "source_type": "GSC Search Analytics API dimensions=query,page",
+  "requested_window": {
+    "start_date": "2026-11-30",
+    "end_date": "2026-12-27",
+    "days": 28
+  },
+  "files": {
+    "csv": "docs\\assets\\2026-12-28\\gsc-query-page-28d.csv",
+    "audit_json": "docs\\assets\\2026-12-28\\slot-audit-28d.json",
+    "digest": "docs\\assets\\2026-12-28\\slot-audit-digest.md"
+  },
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "coverage_note": "query×page is a joined-dimension subset; no same-window property total was supplied, so no coverage percentage is claimed.",
+  "csv_sha256": "9c25c1be37900868d34c7fafaa800a6478c7b9c27ee3645dddffc49562b50c6f",
+  "stats": {
+    "rows": 3167,
+    "distinct_queries": 2380,
+    "distinct_pages": 361,
+    "clicks": 77.0,
+    "impressions": 24528.0
+  },
+  "verdicts": {
+    "BLOG_SWALLOWS": 11,
+    "INTENDED_HOLDS": 20,
+    "SPLIT": 4,
+    "INTENDED_ABSENT": 6,
+    "NO_DATA": 11
+  }
+}
