@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_date": "2026-12-28",
-  "generated_at": "2026-12-28T12:06:34+08:00",
+  "generated_at": "2026-12-28T18:17:52+08:00",
   "status": "OK",
   "source_type": "GSC Search Analytics API dimensions=query,page",
   "requested_window": {
