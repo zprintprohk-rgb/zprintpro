@@ -2974,6 +2974,63 @@
       "exit_criteria": "本地 guards（tsc、brand-mentions --strict、content/FAQ guards）通过 + 生成器二次 dry-run 字节级变化 0 + 经 safe-push.mjs 批量推送且 CF build success + 线上生产探针 6 个 URL（waterproof 与 fruit-food 各三语）200：body/meta 目标字段与逐字稿一致、无旧年限/80°C/Sticker Mule/LINE/无来源认证词、title/H1 与改前一致；priceDisplay 摘要卡与 title 价格列为已知 W2 挂账项如实登记，不谎报全价格一致；质量修复后排名变化只记 confounder。",
       "result": "",
       "created_at": "2026-12-27T20:20:12.328100+08:00"
+    },
+    {
+      "task_id": "TASK-20270104-D4-CUSTOM-CALENDAR-SPEC-MODULE",
+      "source_strategy": "重要文件/2026-12-25-three-site-money-keyword-homepage-flywheel-v2-execution-strategy.md §1.2 D4 / §9.5 + K3 2026-12-28 按最优推荐执行拍板",
+      "market": "zh-hk",
+      "target": "/zh-hk/product/custom-calendars/ 单 URL 单变量「规格—报价输入决策模块」+ 指向 category 规格对比的自然内链（不同轮改 category、不改 title/meta/H1）",
+      "write_scope": [
+        "src/data/products-content.ts (仅 custom-calendars zh-hk 条目 longDescription 或指定模块字段)",
+        "src/components/ 不新增共享组件（优先复用已验证数据结构）"
+      ],
+      "approval_gate": "D4 方向已由 K3 2026-12-28 拍板（PDP custom-calendars 主承接月曆印刷/月曆訂製/訂制月曆）；代码上线仍需：单变量逐字稿获批 + approval_gate_satisfied=true + next_check=2027-01-04 到期 + 清洁 PT 窗 + lane.lock/SESSION_LOCK 双条件满足",
+      "approval_gate_satisfied": false,
+      "status": "SCHEDULED",
+      "owner_lane": "host-manual-session",
+      "next_check": "2027-01-04",
+      "priority_rank": 30,
+      "created_at": "2026-12-28T11:25:00+08:00",
+      "k3_decision_20261228": {
+        "direction": "PDP /zh-hk/product/custom-calendars/ 为主承接；/zh-hk/category/calendars/ 保留泛品类导航与异体字月歷印刷协同；Blog 只作信息决策支持",
+        "hkg_evidence_28d_actual_end_20261225": {
+          "月曆印刷": {
+            "pdp_imp": 325,
+            "pdp_wpos": 24.14,
+            "cat_imp": 245,
+            "cat_wpos": 39.83,
+            "pdp_clicks": 0
+          },
+          "月曆訂製": {
+            "pdp_imp": 197,
+            "pdp_wpos": 27.87,
+            "cat_imp": 83,
+            "cat_wpos": 47.76,
+            "pdp_clicks": 0
+          },
+          "訂制月曆": {
+            "pdp_imp": 74,
+            "pdp_wpos": 29.45,
+            "cat_imp": 30,
+            "cat_wpos": 57.3,
+            "pdp_clicks": 0
+          },
+          "月歷印刷_variant": {
+            "cat_imp": 114,
+            "cat_wpos": 29.21,
+            "pdp_imp": 99,
+            "pdp_wpos": 31.86
+          }
+        },
+        "timing_reason": "排 12-30 冻解之后但避开 12-30 当天 W1 质量包；等 en calendar-printing-guide D7(2027-01-03) 落点，并避开 12-31 catalog / 01-01 food & doujin 门首波 WIP，放 2027-01-04 清洁窗",
+        "serp_caveat": "12-26 手工 SERP 快照仅作诊断（Google 判定 IP 为深圳，counts_as_r2_same_country_device_serp=false）；前 9 名产品/系列页占多数（E-print 1本起 HK$38 等），Shopping 轮播+local pack 明显；执行前仍需合规同地区 SERP 记录，但不据此单独改 title",
+        "do_not_touch": [
+          "title/meta/H1 冻结不动",
+          "category/calendars 与 PDP 不同轮改",
+          "/en/blog/calendar-printing-guide/ 与 en.json 对应条目冻结至 2027-01-03",
+          "middleware 301 映射"
+        ]
+      }
     }
   ],
   "last_review": {
