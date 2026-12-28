@@ -156,6 +156,7 @@ class RuntimeTests(unittest.TestCase):
     def test_lane_status_latest_failure_overrides_earlier_ok(self):
         day = dt.date.today().isoformat()
         self.write("scripts/lane-status.mjs", (ROOT / "scripts" / "lane-status.mjs").read_text(encoding="utf-8"))
+        self.write("scripts/dsh-delivery-index.mjs", (ROOT / "scripts" / "dsh-delivery-index.mjs").read_text(encoding="utf-8"))
         self.write(".hermes/cron-lanes.json", json.dumps({"lanes": [{
             "task": LANE, "schedule": {"kind": "DAILY"}, "start": "00:00",
             "reportGlob": "*-daily-content.md"
@@ -183,6 +184,7 @@ class RuntimeTests(unittest.TestCase):
         day = today.isoformat()
         yesterday = (today - dt.timedelta(days=1)).isoformat()
         self.write("scripts/lane-status.mjs", (ROOT / "scripts" / "lane-status.mjs").read_text(encoding="utf-8"))
+        self.write("scripts/dsh-delivery-index.mjs", (ROOT / "scripts" / "dsh-delivery-index.mjs").read_text(encoding="utf-8"))
         self.write(".hermes/cron-lanes.json", json.dumps({"lanes": [{
             "task": LANE, "schedule": {"kind": "DAILY"}, "start": "00:00",
             "reportGlob": "*-daily-content.md"
@@ -220,6 +222,7 @@ class RuntimeTests(unittest.TestCase):
     def test_lane_status_prefers_real_ok_over_newer_placeholder(self):
         day = dt.date.today().isoformat()
         self.write("scripts/lane-status.mjs", (ROOT / "scripts" / "lane-status.mjs").read_text(encoding="utf-8"))
+        self.write("scripts/dsh-delivery-index.mjs", (ROOT / "scripts" / "dsh-delivery-index.mjs").read_text(encoding="utf-8"))
         self.write(".hermes/cron-lanes.json", json.dumps({"lanes": [{
             "task": LANE, "schedule": {"kind": "DAILY"}, "start": "00:00",
             "reportGlob": "*-daily-content.md"
@@ -242,6 +245,7 @@ class RuntimeTests(unittest.TestCase):
     def test_blocked_same_idempotency_key_is_not_duplicate_consumption(self):
         day = dt.date.today().isoformat()
         self.write("scripts/lane-status.mjs", (ROOT / "scripts" / "lane-status.mjs").read_text(encoding="utf-8"))
+        self.write("scripts/dsh-delivery-index.mjs", (ROOT / "scripts" / "dsh-delivery-index.mjs").read_text(encoding="utf-8"))
         self.write(".hermes/cron-lanes.json", json.dumps({"lanes": [{
             "task": LANE, "schedule": {"kind": "DAILY"}, "start": "00:00",
             "reportGlob": "*-daily-content.md"
@@ -524,6 +528,7 @@ class RuntimeTests(unittest.TestCase):
         today = dt.date.today()
         days = [(today - dt.timedelta(days=1)).isoformat(), today.isoformat()]
         self.write("scripts/lane-status.mjs", (ROOT / "scripts" / "lane-status.mjs").read_text(encoding="utf-8"))
+        self.write("scripts/dsh-delivery-index.mjs", (ROOT / "scripts" / "dsh-delivery-index.mjs").read_text(encoding="utf-8"))
         self.write(".hermes/cron-lanes.json", json.dumps({"lanes": [{
             "task": LANE, "schedule": {"kind": "DAILY"}, "start": "00:00",
             "reportGlob": "*-daily-content.md",
@@ -557,6 +562,7 @@ class RuntimeTests(unittest.TestCase):
         yesterday = (dt.date.today() - dt.timedelta(days=1)).isoformat()
         other = "ZP-gsc-feedback"
         self.write("scripts/lane-status.mjs", (ROOT / "scripts" / "lane-status.mjs").read_text(encoding="utf-8"))
+        self.write("scripts/dsh-delivery-index.mjs", (ROOT / "scripts" / "dsh-delivery-index.mjs").read_text(encoding="utf-8"))
         self.write(".hermes/cron-lanes.json", json.dumps({"lanes": [
             {"task": LANE, "schedule": {"kind": "DAILY"}, "start": "00:00", "reportGlob": "*-daily-content.md"},
             {"task": other, "schedule": {"kind": "DAILY"}, "start": "00:00", "reportGlob": "*-gsc-feedback.md"},
@@ -661,6 +667,7 @@ class RuntimeTests(unittest.TestCase):
         today = self.prepare_coordination_fixture([{
             "task_id": "READY-COORDINATED", "status": "READY", "owner_lane": LANE,
             "target": "海報印刷 bounded truth fixture", "score": 88, "next_check": DAY,
+            "approval_gate_satisfied": True,
             "approval_gate": "approved fixture", "write_scope": [".hermes/logs/"], "evidence": ["fixture"],
         }])
         result = self.run_coordination_preflight()
@@ -678,7 +685,9 @@ class RuntimeTests(unittest.TestCase):
     def test_coordination_board_never_promotes_gated_task_states(self):
         self.prepare_coordination_fixture([
             {"task_id": "READY-ONE", "status": "READY", "owner_lane": LANE, "score": 10,
-             "target": "approved fixture", "write_scope": [".hermes/logs/"]},
+             "target": "approved fixture", "write_scope": [".hermes/logs/"], "approval_gate_satisfied": True},
+            {"task_id": "READY-NO-GATE", "status": "READY", "owner_lane": LANE, "score": 95,
+             "target": "unapproved legacy READY fixture", "write_scope": [".hermes/logs/"]},
             {"task_id": "WAITING-ONE", "status": "WAITING_K3", "owner_lane": LANE, "score": 100,
              "target": "unapproved structural change", "approval_gate": "WAITING_K3"},
             {"task_id": "HOLD-ONE", "status": "MEASURE_HOLD", "owner_lane": LANE, "score": 99,
@@ -689,13 +698,17 @@ class RuntimeTests(unittest.TestCase):
         board = json.loads((self.repo / ".hermes/logs/coordination-board.json").read_text(encoding="utf-8"))
         self.assertEqual(board["lane_assignments"][LANE], ["READY-ONE"])
         states = {row["task_id"]: row["status"] for row in board["tasks"]}
+        self.assertEqual(states["READY-NO-GATE"], "PROPOSED")
         self.assertEqual(states["WAITING-ONE"], "WAITING_K3")
         self.assertEqual(states["HOLD-ONE"], "MEASURE_HOLD")
+        # Derived proposals (GSC-FIX / VERIFY) never appear in any lane assignment list.
+        self.assertFalse(any(t["source"] != "strategy_task_queue"
+                             for t in sum(board["lane_assignment_details"].values(), [])))
 
     def test_coordination_missing_gsc_degrades_without_blocking_preflight(self):
         self.prepare_coordination_fixture([{
             "task_id": "READY-NO-GSC", "status": "READY", "owner_lane": LANE,
-            "target": "教科書印刷 fixture", "write_scope": [".hermes/logs/"],
+            "target": "教科書印刷 fixture", "write_scope": [".hermes/logs/"], "approval_gate_satisfied": True,
         }])
         result = self.run_coordination_preflight()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

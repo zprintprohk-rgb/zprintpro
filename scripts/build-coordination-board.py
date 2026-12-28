@@ -26,9 +26,10 @@ BOARD_REL = ".hermes/logs/coordination-board.json"
 QUEUE_REL = ".hermes/logs/strategy-task-queue.json"
 BLOG_REL = ".hermes/cron-prompts/blog-money-keyword-queue.json"
 STATUS_REL = ".hermes/logs/lane-status.json"
+# Active five DSH native-schedule lanes only (gsc-feedback and monthly-matrix retired 2026-11-23).
 LANES = [
-    "ZP-gsc-feedback", "ZP-weekly-meta", "ZP-daily-content",
-    "ZP-blog-deepfix", "ZP-k3-review", "ZP-monthly-matrix",
+    "ZP-daily-content", "ZP-weekly-meta",
+    "ZP-blog-deepfix", "ZP-k3-review",
     "ZP-cron-watchdog",
 ]
 ACTIVE_STATUSES = {"READY", "WAITING_K3", "BLOCKED_INFRA", "SCHEDULED", "MEASURE_HOLD"}
@@ -44,13 +45,11 @@ QUERY_MAP = {
     "PRIMARY-URL": ["海報印刷", "喜帖印刷"],
 }
 LANE_CONTRACT = {
-    "ZP-gsc-feedback": "Produce same-calibre GSC evidence, query/page attribution and anomaly handoffs; never auto-write articles.",
     "ZP-weekly-meta": "Run weekly review and prepare bounded title/snippet proposals; production changes require SERP and truth gates.",
-    "ZP-daily-content": "Repair approved transaction-page commercial truth and procurement paths; do not redo DONE history.",
-    "ZP-blog-deepfix": "Consume at most one bounded existing-article information-gap task; no generic long article without information gain.",
-    "ZP-k3-review": "Coordinate daily, verify deployment/live assertions independently, and reconcile queue evidence without self-approval.",
-    "ZP-monthly-matrix": "Run monthly evidence review and propose resource reallocation; do not backfill missing historical runs.",
-    "ZP-cron-watchdog": "Reconcile scheduler, bus, wrapper log and same-day report; alert on coordination-board build failure.",
+    "ZP-daily-content": "Run merged daily GSC evidence chain and at most one approved due transaction-page batch; do not redo DONE history.",
+    "ZP-blog-deepfix": "Consume at most one bounded approved existing-article information-gap task; no generic long article without information gain.",
+    "ZP-k3-review": "Independently verify deployment/live assertions and reconcile queue evidence without self-approval or src edits.",
+    "ZP-cron-watchdog": "Reconcile DSH delivery, session turn/model header, bus start-finish, same-day report and host-finalize ledger.",
 }
 
 
@@ -247,7 +246,11 @@ def normalize_queue_task(task, rows, gsc_source, window, blog_items):
         upstream.append(task["decision_record"])
     if queries and gsc_source:
         upstream.append(gsc_source)
-    status = task.get("status") or "UNKNOWN"
+    raw_status = task.get("status") or "UNKNOWN"
+    gate_ok = task.get("approval_gate_satisfied") is True
+    # Defense in depth: a legacy queue row with status=READY but gate not explicitly True
+    # is shown as PROPOSED, never handed to preflight's ready_tasks.
+    status = "READY" if (raw_status == "READY" and gate_ok) else ("PROPOSED" if raw_status == "READY" else raw_status)
     return {
         "task_id": task.get("task_id"),
         "source": "strategy_task_queue",
@@ -256,6 +259,8 @@ def normalize_queue_task(task, rows, gsc_source, window, blog_items):
         "baseline": baseline_for(queries, rows, gsc_source, window),
         "owner_lane": task.get("owner_lane") or "manual",
         "status": status,
+        "approval_gate_satisfied": gate_ok,
+        "next_check": task.get("next_check"),
         "priority": _priority_score(task.get("score")),
         "upstream_inputs": upstream,
         "approval_gate": task.get("approval_gate") or "NO_IMPLICIT_APPROVAL",
@@ -309,7 +314,8 @@ def derive_gsc_tasks(gsc, gsc_source, window, rows, constraints, run_day, serp_s
         route = "FIX" if page1_fix else "MEASURE"
         constraint = constraints.get(query) or {}
         recheck = constraint.get("recheck_after")
-        status = "READY"
+        # Derived GSC candidates are proposals, never self-approved READY tasks (v2 §0.2 / §10).
+        status = "PROPOSED"
         retry_at = run_day
         gate = (
             "Proposal only until real SERP features/title/snippet and commercial truth are verified; no automatic title/meta rewrite. "
@@ -321,7 +327,7 @@ def derive_gsc_tasks(gsc, gsc_source, window, rows, constraints, run_day, serp_s
             status = "MEASURE_HOLD"
             retry_at = recheck
             gate = f"Retest is not due until {recheck}; do not overlay snippet/title/content variables. " + gate
-        owner = "ZP-weekly-meta" if page1_fix else "ZP-gsc-feedback"
+        owner = "ZP-weekly-meta" if page1_fix else "ZP-daily-content"
         tasks.append({
             "task_id": gsc_task_id(route, run_day, query),
             "source": "latest_gsc_delta",
@@ -330,6 +336,7 @@ def derive_gsc_tasks(gsc, gsc_source, window, rows, constraints, run_day, serp_s
             "baseline": baseline_for([query], rows, gsc_source, window),
             "owner_lane": owner,
             "status": status,
+            "approval_gate_satisfied": False,
             "priority": (95 if page1_fix else 80) + min(float(current.get("impressions") or 0) / 1000.0, 1.0),
             "upstream_inputs": [gsc_source, BLOG_REL],
             "approval_gate": gate,
@@ -365,7 +372,8 @@ def derive_online_verify_tasks(queue_tasks, normalized, rows, gsc_source, window
             "query": queries,
             "baseline": baseline_for(queries, rows, gsc_source, window),
             "owner_lane": "ZP-k3-review",
-            "status": "READY",
+            "status": "PROPOSED",
+            "approval_gate_satisfied": False,
             "priority": 99.0,
             "upstream_inputs": [QUEUE_REL, ".hermes/logs/lane-runs.jsonl", raw.get("production_deploy", {}).get("evidence")],
             "approval_gate": "Read-only production/deployment verification; do not redo the source change or infer deployment from git push.",
@@ -421,7 +429,8 @@ def build(repo, run_day):
     tasks.sort(key=lambda task: (-float(task.get("priority") or 0), str(task.get("task_id"))))
     assignments = {lane: [] for lane in LANES}
     for task in tasks:
-        if task.get("status") != "READY" or task.get("owner_lane") not in assignments:
+        if (task.get("status") != "READY" or task.get("approval_gate_satisfied") is not True
+                or task.get("owner_lane") not in assignments):
             continue
         retry_at = task.get("retry_at")
         if retry_at and retry_at > run_day:

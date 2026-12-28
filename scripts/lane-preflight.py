@@ -429,10 +429,27 @@ def main():
         board_ok = False
         board_detail = f"build-coordination-board failed: {type(e).__name__}"
     if board_ok:
-        board = read_json(board_path)
+        # Windows transient PermissionError while another lane's preflight os.replace()s the same
+        # board: retry briefly (never retry torn content past retry budget silently; JSONDecodeError
+        # is already collapsed to None by read_json and re-read from atomic target).
+        for attempt in range(20):
+            board = read_json(board_path)
+            if isinstance(board, dict) and isinstance(board.get("tasks"), list):
+                break
+            board = None
+            time.sleep(0.03)
         if board is None:
+            # One clean rebuild fallback if target was missing/corrupt beyond transient lock.
+            try:
+                run_utf8([sys.executable, board_script, "--repo", repo, "--date", today],
+                         cwd=repo, timeout=120)
+                board = read_json(board_path)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                board = None
+        if not (isinstance(board, dict) and isinstance(board.get("tasks"), list)):
+            board = None
             board_ok = False
-            board_detail = "coordination-board.json missing or invalid after builder exit=0"
+            board_detail = "coordination-board.json missing or invalid after retries and one rebuild"
     checks.append({"name": "coordination_board", "ok": board_ok, "detail": board_detail})
     if not board_ok:
         blocked = blocked or board_detail
@@ -527,7 +544,7 @@ def main():
         },
         "instructions_to_lane": [
             "先读本文件与 .hermes/logs/lane-status.json, 再决定今天做什么 (契约第 -1 优先级)",
-            "必须先消费 coordination.ready_tasks 与共享板的上游证据; 只有 status=READY 且 owner_lane=本车道的任务可执行",
+            "必须先消费 coordination.ready_tasks 与共享板的上游证据; 只有 status=READY 且 approval_gate_satisfied=true 且 owner_lane=本车道的任务可执行 (PROPOSED 一律不可执行)",
             "WAITING_K3/BLOCKED_INFRA/SCHEDULED/MEASURE_HOLD 不得被本车道改写为 READY; 复测未到不得叠加新变量",
             "缺 GSC/周报等可选输入时保留 available=false 与 NO_CURRENT_BASELINE; 不得造数, 也不得退回独立选词/独立写文",
             "FOLLOW_UP_PARTIAL 只处理报告 NEXT, 不重做 DELIVERED; 其他 retry_queue 项才按 RETRY_OF(<run_id>) 恢复",

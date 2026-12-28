@@ -79,14 +79,29 @@ def test_concurrent_builders_and_reader() -> dict:
     stop = threading.Event()
     read_errors = []
 
+    def read_once_with_os_lock_retry():
+        # Torn content (JSONDecodeError) must fail IMMEDIATELY. On Windows, os.replace can briefly
+        # block open() with PermissionError/SharingViolation for a few ms; only transient OS lock
+        # errors get a bounded retry budget.
+        last_os_err = None
+        for _ in range(25):
+            try:
+                txt = out.read_text(encoding="utf-8")
+            except (PermissionError, FileNotFoundError) as e:
+                last_os_err = e
+                time.sleep(0.01)
+                continue
+            if txt:
+                json.loads(txt)  # JSONDecodeError propagates immediately (atomicity violation)
+            return True
+        raise AssertionError(f"persistent OS lock beyond 250ms budget: {last_os_err}")
+
     def reader_loop():
         # Continuously open/read the target file during os.replace to simulate concurrent readers
         while not stop.is_set():
             try:
-                txt = out.read_text(encoding="utf-8")
-                if txt:
-                    json.loads(txt)
-            except Exception as e:  # transient reader timing should never happen with atomic replace
+                read_once_with_os_lock_retry()
+            except Exception as e:
                 read_errors.append(f"{type(e).__name__}: {e}")
             time.sleep(0.01)
 
@@ -109,6 +124,7 @@ def test_concurrent_builders_and_reader() -> dict:
         failed = [(rc, se[-300:]) for rc, se in results if rc != 0]
         assert not failed, f"concurrent builder failures: {failed}"
         assert not read_errors, f"reader saw torn/missing file: {read_errors[:3]}"
+        read_once_with_os_lock_retry()
         final_board = json.loads(out.read_text(encoding="utf-8"))
         assert final_board.get("schema_version") == 1 and isinstance(final_board.get("tasks"), list)
         leftovers = [f for f in os.listdir(tmp_dir) if f.endswith(".tmp")]
