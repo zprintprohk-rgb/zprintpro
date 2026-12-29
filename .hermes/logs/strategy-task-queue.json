@@ -2006,7 +2006,8 @@
           "B：K3 先向工厂确认具体截单/数量参数后再按确认值批准"
         ],
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
-      }
+      },
+      "host_note_2026_12_29": "host 2026-12-29 冲突提示（不改 status/gate/next_check）：目标 URL /zh-hk/services/rush-printing-delivery/ 正是 EXP-1222-RUSH-SVC 的观察 URL（需 actual_data_end>=2026-12-30，lag2 下预计 2027-01-01 满窗）。12-30 到期不等于可改；须等 EXP-1222-RUSH-SVC exit 0 复测落账＋K3 拍板本卡逐字稿后再开干净窗。"
     },
     {
       "task_id": "P1-20261208-EN-SMALLBATCH-NEARP1",
@@ -2132,7 +2133,8 @@
           "B：K3 关闭旧卡，以 12-30/01-01 新证书卡体系为准"
         ],
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
-      }
+      },
+      "host_note_2026_12_29": "host 2026-12-29 冲突提示（不改 status/gate/next_check）：目标 /zh-hk/product/certificates/ 同时受 EXP-1223-CERT-PDP-ZH 未满窗保护及 TASK-20261230-CERT-GENERIC-FAQ-TRUTH 同 URL 串行约束（v2 §8.6 同 URL 两模块禁止并行）。须等证书实验 D7 读数完成，且与 FAQ 卡二选一单变量先后串行，K3 批准后再执行。"
     },
     {
       "task_id": "P1-20261208-ZH-HOME-HKPRINT",
@@ -2228,7 +2230,8 @@
       "original_next_check": "2026-12-23",
       "approval_gate_satisfied": false,
       "exact_retest_command": "python scripts/cohort-exact-window-retest.py --run --all --days 7 --start-mode clean",
-      "exact_retest_registry": "scripts/cohort-exact-experiments.json"
+      "exact_retest_registry": "scripts/cohort-exact-experiments.json",
+      "host_note_2026_12_29": "host 2026-12-29：12-29 已跑 --all 得 exit 4 DATA_NOT_YET_COMPLETE（10/10 均 4–6/7 个完整后测 PT 日，actual_data_end=2026-12-27）。自 12-30 起改用单实验分批评估（注意 --experiment 与 --all 互斥，--all 会覆盖 --experiment）：python scripts/cohort-exact-window-retest.py --run --experiment <ID> --days 7 --start-mode clean（可逗号分隔多个或重复 --experiment）。门槛：EXP-1222-EN-CATALOG-PDP 需 actual_data_end>=2026-12-28；EXP-1222-CALENDAR-PDP 需 >=2026-12-29；其余 8 个均需 >=2026-12-30。若 GSC lag 维持 2 天，预计 12-30 / 12-31 / 2027-01-01 三档 12:05 拉数后分别满足（以 actual_data_end 机器值为准，不以日历硬判）。对已 exit 0 的单实验按卡规则读数并记 ledger；未满足 exit 4 的继续 DATA_NOT_YET_COMPLETE。未改本卡 status/gate/next_check。"
     },
     {
       "task_id": "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
@@ -2252,7 +2255,8 @@
       "result": "",
       "original_next_check": "2026-12-29",
       "approval_gate_satisfied": false,
-      "original_approval_gate": "门控到期日 2026-12-29（未到不得提前执行）; ① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认"
+      "original_approval_gate": "门控到期日 2026-12-29（未到不得提前执行）; ① D7（12-29）前不动 title/meta/H1；② 确认 food-boxes 不在其他冻结窗；③ 价格/MOQ 仅用 products.ts（minQ 100、HK$2.5 起）与已批准口径；打样/交期以报价确认",
+      "host_note_2026_12_29": "host 2026-12-29 门禁与互斥提示（不改 status/gate/next_check）：① food-boxes PDP 正处 EXP-1223-FOODBOX-TRUTH-PDP（需 actual_data_end>=2026-12-30，lag2 下预计 2027-01-01 12:05 GSC 刷新后才可能满足）。2027-01-01 上午不得仅凭 next_check 到期开工；必须先由 k3 单实验复测确认该实验 exit 0。② v2 §8.1 WP1 首个变量为 PDP 单模块（规格—报价输入模块，food-boxes PDP only），Blog→PDP 锚桥属跨 URL 变量须另开独立卡；本卡 target 若含 Blog 桥接，执行前须收窄 write_scope 并重新过 K3 逐字批准。③ v2 保护词：包裝食品 裡印 PDP @3.48、食品印刷 Blog @8.88 不动。gate 保持 false 直至 K3 批准逐字稿。"
     },
     {
       "task_id": "TASK-20261230-RUSH-EXACT-QUERY-BRIDGE",
@@ -2276,7 +2280,8 @@
       "result": "",
       "original_next_check": "2026-12-30",
       "approval_gate_satisfied": false,
-      "original_approval_gate": "门控到期日 2026-12-30（未到不得提前执行）; 错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块"
+      "original_approval_gate": "门控到期日 2026-12-30（未到不得提前执行）; 错开 P1-2 rush 批次 D7（12-29）复测窗后再启动；不改 rush title/meta；只动 Blog 正文中桥接模块",
+      "host_note_2026_12_29": "host 2026-12-29 耦合提示（不改 status/gate/next_check）：向 rush 服务页新增精确锚内链属于跨 URL 内链变量（v2 §8.6 同批互相新增内链不算独立）。rush 服务页 EXP-1222-RUSH-SVC 需 actual_data_end>=2026-12-30 才满 7 个完整后测 PT 日；建议等该实验 D7 读数完成后再排此 Blog→服务页桥，避免把内链效果与 rush 实验混杂。gate 仍 false。"
     },
     {
       "task_id": "TASK-20261226-CERT-GUIDE-TRUTH-AND-MOQ-ALIGN",
@@ -2417,7 +2422,8 @@
       "owner_lane": "ZP-k3-review",
       "status": "SCHEDULED",
       "next_check": "2026-12-31",
-      "result": ""
+      "result": "",
+      "host_note_2026_12_29": "host 2026-12-29 v2 对齐提示（不改 status/gate/next_check）：v2 §1.3 D3 与 §8.3 WP3 已正式裁决路径 A：保 Blog（/en/blog/catalog-printing-china-supplier-guide/），在 Blog 近首次供应商讨论处加「正式询价前请准备」规格清单模块＋自然锚指向 PDP 报价落点（PDP 为报价落点，本轮不改正文/title），不是先在 PDP 上改。WP4 adhesive posters 若复用 catalog 已验证模块须等 catalog 学习门（A→B 串行），不可独立同时跑。另 EXP-1222-EN-CATALOG-PDP（/en/product/catalog-printing/）需 actual_data_end>=2026-12-28 方可单实验读数（预计 12-30 12:05 后满足），先完成该 PDP 实验读数再动 catalog 同簇 Blog/PDP 路由实验。本卡 gate 非 true，不得自动执行。"
     },
     {
       "task_id": "TASK-20270105-ZH-BOOKS-DEEP-EVIDENCE-30D",
@@ -2490,7 +2496,8 @@
           "2027-01-27"
         ]
       },
-      "pre_execution_notes": "只读盘点确认：skuMoneyFAQs.certificates=2，educational coreFaqs=8（generalProductFAQs 共 8 条而非注释写 6）。V9 中 conv 只被 conv?.orderFlow 使用，故 conv=null 类型安全。comparisonTable 的 Certificates 100 pcs 在线上 HTML 实测 0，不列线上缺陷。"
+      "pre_execution_notes": "只读盘点确认：skuMoneyFAQs.certificates=2，educational coreFaqs=8（generalProductFAQs 共 8 条而非注释写 6）。V9 中 conv 只被 conv?.orderFlow 使用，故 conv=null 类型安全。comparisonTable 的 Certificates 100 pcs 在线上 HTML 实测 0，不列线上缺陷。",
+      "host_note_2026_12_29": "host 2026-12-29 冲突告警（不改 status/gate/next_check）：① /zh-hk/product/certificates/ 正处 EXP-1223-CERT-PDP-ZH 观察窗（首个完整后测 PT 日 2026-12-24，需 actual_data_end>=2026-12-30，lag2 下预计 2027-01-01 才有满窗数据）；12-30 执行会直接污染该实验。② write_scope 改 src/app/[locale]/product/[slug]/page.tsx 与 ProductPageV9.tsx 时若只判 slug==='certificates' 而未加 locale==='zh-hk'，会同时改动 /en/product/certificates/，污染 EXP-1223-CERT-PDP-EN（同需 actual_data_end>=2026-12-30）。建议：等两个证书实验均 exit 0 复测完成（预计 01-01 后）＋ K3 明确批准（gate=true）后再排清洁窗执行；门禁保持关闭。"
     },
     {
       "task_id": "TASK-20261230-RUSH-EN-JA-LOCALE-FAQ-I18N",
@@ -2521,7 +2528,8 @@
           "2027-01-27"
         ]
       },
-      "pre_execution_notes": "RushFaq.tsx 当前接受 locale prop 但忽略它并直接 map RUSH.faqs，标题也硬编码中文；RUSH.faqs 为 zh-only。原 00e4e6ec 前的 en/ja schema 含旧硬时效文案，不可原样回退；en/ja 新 FAQ 必须从现行条件化真值翻译。"
+      "pre_execution_notes": "RushFaq.tsx 当前接受 locale prop 但忽略它并直接 map RUSH.faqs，标题也硬编码中文；RUSH.faqs 为 zh-only。原 00e4e6ec 前的 en/ja schema 含旧硬时效文案，不可原样回退；en/ja 新 FAQ 必须从现行条件化真值翻译。",
+      "host_note_2026_12_29": "host 2026-12-29 耦合提示（不改 status/gate/next_check）：本卡编辑 rush-data.ts / RushFaq.tsx / rush page.tsx。虽然声明 zh 数组保持现值，但同属 rush 服务页共享模块，须先沙盒 diff 证明 /zh-hk/services/rush-printing-delivery/ 可见 FAQ 与 FAQPage JSON-LD 完全不变（且页面 HTML 除 en/ja 目标块外零差异），否则需等 EXP-1222-RUSH-SVC（actual_data_end>=2026-12-30）读数完成。gate 仍 false，须 K3 批准。"
     },
     {
       "task_id": "TASK-20270106-RUSH-EN-RESIDUAL-BODY-I18N",
@@ -2883,7 +2891,8 @@
       "result": "",
       "approval_gate_satisfied": false,
       "depends_on_card": "QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE",
-      "dependency_note": "Before executing this bridge/ranking card: prerequisite quality repair card QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE must be DONE_DEPLOYED and live-verified; then open a separate clean PT window and refresh query×page baseline so W1 quality repair and bridge variable are never mixed in one attribution window. approval_gate_satisfied and status unchanged."
+      "dependency_note": "Before executing this bridge/ranking card: prerequisite quality repair card QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE must be DONE_DEPLOYED and live-verified; then open a separate clean PT window and refresh query×page baseline so W1 quality repair and bridge variable are never mixed in one attribution window. approval_gate_satisfied and status unchanged.",
+      "host_note_2026_12_29": "host 2026-12-29 强避让建议（不改 status/gate/next_check）：目标 URL /zh-hk/product/waterproof-stickers/ 与 W1 包（QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE，计划 12-30 冻解后由 host 执行）完全同 URL！v2 §8.6 规定同 URL 两轮变量严格串行；v2 §7.4 规定 waterproof 排名实验只能在 P0 质量修复线上验收后另开干净窗；v2 §9.1 将其列在第二波 waterproof/removable 意图分工。且 W1 逐字稿正文已含「防水與可移貼紙不要混淆」模块，内容部分重叠。强烈建议推迟到 W1 上线 D7（约 2027-01-06）后另开干净窗，并与 W1 实测数据对比后由 K3 重审是否仍需本卡。"
     },
     {
       "task_id": "TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE",
@@ -2907,7 +2916,8 @@
       "status": "SCHEDULED",
       "next_check": "2027-01-01",
       "result": "",
-      "approval_gate_satisfied": false
+      "approval_gate_satisfied": false,
+      "host_note_2026_12_29": "host 2026-12-29 候选就绪评估（不改 status/gate/next_check）：目标 /en/product/doujinshi-printing/ 不在 10 个精确复测实验 URL 清单内，是 2027-01-01 门禁后相对干净的第一波候选（v2 §8.2 WP2）。执行前须：① K3 批准 A 或 B 单变量逐字稿（禁 A+B 同轮）；② 保护 doujin printing PDP 5 曝光 @7.60、doujinshi printing PDP 60 曝光 @12.77 及 C109 页（c109 doujin @5.34），不改 C109 页 title/正文；③ 避开 01-01 当日 blog/weekly 其他可能耦合内链包。gate 仍 false。"
     },
     {
       "task_id": "TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE",

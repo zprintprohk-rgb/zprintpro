@@ -1,0 +1,120 @@
+{
+  "generated_at_local": "2026-12-29T20:20:00+08:00",
+  "mode": "HOST_READ_ONLY_AND_SANDBOX_VERIFICATION_ONLY_REAL_SRC_UNTOUCHED",
+  "w1_sandbox_preflight": {
+    "command": "python scripts/apply-waterproof-w1-package.py --apply --sandbox-root .hermes/tmp/w1-sandbox-20261229",
+    "sandbox_apply_exit": 0,
+    "script_internal_assertions": {
+      "bodies_exact_after_regen": true,
+      "meta_descriptions_exact_and_mirrored": true,
+      "title_and_h1_unchanged": true,
+      "price_moq_fields_unchanged": true,
+      "faq_answers_replaced": 12
+    },
+    "official_generator": "scripts/csv-to-sku-seo.mjs dry-run + --apply both rc=0 inside sandbox",
+    "typescript_transpile_module_syntax_errors": {
+      "src/data/products-content.ts": 0,
+      "src/data/sku-seo-data.ts": 0,
+      "src/data/product-faqs.ts": 0,
+      "src/data/products.ts": 0
+    },
+    "independent_diff_audit": {
+      "sku_seo_data_ts": "exactly 9 single-line changes: waterproof-stickers zh/en/ja body+description (6) + fruit-food-label-stickers zh/en/ja description (3); title/h1/keywords unchanged",
+      "products_ts": "only waterproof-stickers (category_slug=stickers) description/descriptionEn/descriptionJa; price/MOQ/features untouched",
+      "products_content_ts": "only waterproof-stickers longDescription/longDescriptionEn/longDescriptionJa",
+      "product_faqs_ts": "4 FAQ items x 3 locales = 12 answers: 2 SKU-specific in skuMoneyFAQs (waterproof) + 2 in shared stickersFAQs (coreProductFAQMap['stickers'])"
+    },
+    "shared_coupling_finding": "stickersFAQs is coreProductFAQMap['stickers'] consumed by product/[slug]/page.tsx (coreFaqs -> allFaqs + faqJsonLd) and ProductPageV9.tsx, so the 2 shared FAQ answer changes apply to ALL stickers category PDPs (zh-hk/en/ja), NOT only waterproof-stickers. Must be registered as a shared-category confounder for removable-stickers / small-batch-stickers PDP experiments and FAQ cards.",
+    "freeze_gate_real_repo": "real repo --apply still hard-blocked (exit 20) before 2026-12-30; real src/ verified clean after sandbox test"
+  },
+  "exact_retest_experiments_2026_12_29": [
+    {
+      "experiment": "EXP-1222-RUSH-SVC",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 6.7367
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 5,
+      "first_full_post_pt_day": "2026-12-23",
+      "page_pos_delta": -0.2833
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-HUB",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 1.3019
+    },
+    {
+      "experiment": "EXP-1222-BOOKS-HUB-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": -3.5616
+    },
+    {
+      "experiment": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 1.4369
+    },
+    {
+      "experiment": "EXP-1222-EN-STICKERS-HUB",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 4.6742
+    },
+    {
+      "experiment": "EXP-1222-EN-CATALOG-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 6,
+      "first_full_post_pt_day": "2026-12-22",
+      "page_pos_delta": -4.7881
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": -13.2273
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-EN",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 21.2857
+    },
+    {
+      "experiment": "EXP-1223-FOODBOX-TRUTH-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 0.5045
+    }
+  ],
+  "single_experiment_cli_verified": {
+    "command": "python scripts/cohort-exact-window-retest.py --run --experiment EXP-1222-EN-CATALOG-PDP --days 7 --start-mode clean --out-dir .hermes/tmp/retest-single-check",
+    "result_decision": "MEASURE_INCOMPLETE_WINDOW (6/7 at actual_data_end=2026-12-27)",
+    "files_written": [
+      "EXP-1222-EN-CATALOG-PDP.json"
+    ],
+    "rule": "DO NOT pass --all together with --experiment (--all overwrites selection in script line 700-701)"
+  }
+}
