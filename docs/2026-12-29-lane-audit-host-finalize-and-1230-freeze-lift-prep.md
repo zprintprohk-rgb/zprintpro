@@ -152,3 +152,15 @@ host 已于 12-29 晚实测单实验只读命令（输出到 gitignored `.hermes
 数据来源：DSH `C:\Users\Administrator\.dsh\storages\schedule.json`、`C:\Users\Administrator\.dsh\sessions\--F-zprintpro-nextjs--\session-6b138863…/session-15506091…/session-a62b582c…\session.v4.jsonl.zstd` 事件流解码、`.hermes/logs/lane-runs.jsonl`、`host-finalize-runs.jsonl`、DeepSeek 官方 `https://api.deepseek.com/user/balance`（2026-12-29 20:05:26 实测）、`docs/assets/2026-12-29/gsc-bundle-manifest.json`（generated 18:17:58）、`gsc-query-page-manifest.json`（generated 18:18:07）、`query-page-analysis-summary.json`（`fixed_set_summary`，generated 18:18:11）、`.hermes/reports/exact-retest-2026-12-29/*.json`、`docs/assets/2026-12-29/calendar-guide-reprobe-raw-2026-12-29.json`、W1 沙盒实测与 TypeScript transpile/diff 审计、`.hermes/logs/strategy-task-queue.json` 与 `重要文件/2026-12-25-three-site-money-keyword-homepage-flywheel-v2-execution-strategy.md`。
 
 校准日期：2026-12-29，校准状态：已校准。
+
+---
+
+## 七、本轮合并推送回执（2026-12-29 晚）
+
+- 推送入口：`node scripts/safe-push.mjs origin_ssh`（预推送全部门童通过，12 段骨架检查 PASS=324 FAIL=0 WARN=0）。
+- 推送范围：`69118549..7dea998b main -> main`（5 个非 src 提交：`7a8f882c` 与本轮 `6e4e5df0`、`838d3560`、`4088c1ff`、`7dea998b`；推送前断言 `git diff --name-only origin_ssh/main..HEAD -- src public` 为空，无页面代码变更）。
+- Cloudflare Pages：首次轮询 `in_progress`（构建约 7–8 分钟），最终 `verify-deploy.mjs 7dea998b…` 返回 **`CF Pages: success`**（最终部署 check-run `runs/162482552654`）。
+- 线上探针（UA `ZP-TruthAudit/1.0`）：`/zh-hk/`、`/en/`、`/ja/`、`/en/blog/calendar-printing-guide/`、`/zh-hk/product/waterproof-stickers/` 5/5 HTTP 200，`cf-cache-status=DYNAMIC`。
+- 远端 `main` 现为 `7dea998be6f0795a2826b060360a0f952e4038d8`；本节回执与 `push-events.jsonl` 仅做**本地**留档提交、不二次推送（攒批纪律，避免纯文档回执多烧 1 次 CF 构建），将随明日 W1 上线批次一并推远端。
+
+数据来源：本节同前文（`safe-push.mjs` 输出、`verify-deploy.mjs` 对 GitHub check-run API 实测轮询结果与线上 HTTP 实测）。校准日期：2026-12-29，校准状态：已校准。
