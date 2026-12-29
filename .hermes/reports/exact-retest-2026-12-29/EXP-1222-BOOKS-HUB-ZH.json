@@ -1,0 +1,154 @@
+{
+  "experiment": "EXP-1222-BOOKS-HUB-ZH",
+  "title": "P1-1 zh 書刊 category/books 交易化承接与双向内链",
+  "locale": "zh-hk",
+  "page_urls": [
+    "https://zprintpro.com/zh-hk/category/books/"
+  ],
+  "schedule": {
+    "start_mode": "clean",
+    "window_days": 7,
+    "last_touch_label": "12-23 类目 FAQ schema stripInlineMd",
+    "last_touch_cf_completed_at_utc": "2026-12-23T12:09:55Z",
+    "last_touch_live_at_pt": "2026-12-23 04:09:55 -0800",
+    "last_touch_live_at_shanghai": "2026-12-23 20:09:55 +0800",
+    "batch_first_full_pt_day": "2026-12-22",
+    "first_full_post_pt_day": "2026-12-24",
+    "pre_window_pt": {
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "days": 7
+    },
+    "post_window_pt": {
+      "start": "2026-12-24",
+      "end": "2026-12-30",
+      "days": 7
+    },
+    "post_end_minus_pre_end_days": 7,
+    "projected_earliest_shanghai_data_ready_lag2": "2027-01-01",
+    "projected_earliest_shanghai_data_ready_lag3": "2027-01-02",
+    "projection_disclaimer": "lag2/lag3 日期是按 2026-12-24 实测滞后推算的最早到达日（非承诺）；正式判定只认执行当日 API 实测 actual_data_end。",
+    "strategy_calendar_d7": "2026-12-29"
+  },
+  "actual_data_end_meta": {
+    "generated_at_local": "2026-12-29T12:06:57.445520+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-27",
+    "local_bundle_actual_data_end": "2026-12-27",
+    "actual_data_end": "2026-12-27",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "scope": "DISJOINT_MATCHED_WINDOW_PAGE_AND_QUERY_PAGE_NOT_CAUSAL",
+  "multi_variable_confounders": [
+    "12-22 04:10–04:37(+08) 与 12-23 20:09(+08) 多轮改动共享模板/类目数据",
+    "主词書刊印刷当前跨页主行由 Blog book-buying-guide 承接（~41.88），hub 自身更深",
+    "多变量"
+  ],
+  "window_status": "INCOMPLETE_POST_WINDOW",
+  "decision": "MEASURE_INCOMPLETE_WINDOW",
+  "decision_grade_direction_only": false,
+  "scale_allowed": false,
+  "requires_k3_signoff_for_any_scale": true,
+  "reason": "post full PT days available = 4/7 at verified actual_data_end 2026-12-27; need actual_data_end >= 2026-12-30 before reading any direction",
+  "actual_data_end": "2026-12-27",
+  "full_post_pt_days_available": 4,
+  "full_post_pt_days_required": 7,
+  "missing_full_post_pt_days": 3,
+  "pre_days": 7,
+  "post_window_defined_days": 7,
+  "windows_disjoint_and_equal_length": true,
+  "methods_agree": true,
+  "property_date_gap_count": 0,
+  "property_date_gaps_sample": [],
+  "page_metrics_all_queries": {
+    "pre": {
+      "rows": 7,
+      "clicks": 1.0,
+      "impressions": 168.0,
+      "ctr_pct": 0.5952,
+      "weighted_position": 50.7798
+    },
+    "post": {
+      "rows": 4,
+      "clicks": 0.0,
+      "impressions": 110.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 47.2182
+    },
+    "position_delta_negative_is_better": -3.5616,
+    "ctr_delta_pp": -0.5952
+  },
+  "page_metrics_by_url": {
+    "https://zprintpro.com/zh-hk/category/books/": {
+      "pre": {
+        "rows": 7,
+        "clicks": 1.0,
+        "impressions": 168.0,
+        "ctr_pct": 0.5952,
+        "weighted_position": 50.7798
+      },
+      "post": {
+        "rows": 4,
+        "clicks": 0.0,
+        "impressions": 110.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 47.2182
+      }
+    }
+  },
+  "query_page_cohort_intersection": {
+    "pairs": 10,
+    "pre": {
+      "clicks": 0.0,
+      "impressions": 142.0,
+      "weighted_position": 57.0845
+    },
+    "post": {
+      "clicks": 0.0,
+      "impressions": 95.0,
+      "weighted_position": 51.3158
+    },
+    "direction_counts": {
+      "improved": 8,
+      "degraded": 2,
+      "flat": 0
+    }
+  },
+  "pair_churn_matched_window": {
+    "pre_unique_pairs": 13,
+    "post_unique_pairs": 13,
+    "lost_pairs": 3,
+    "added_pairs": 3,
+    "lost_impression_mass_ratio": 0.034,
+    "significant_lost_ratio": 0.0,
+    "routing_loss_signal": false,
+    "window_mismatch_present": false,
+    "pre_all_selected_query_page_sums": {
+      "clicks": 0.0,
+      "impressions": 147.0,
+      "weighted_position": 55.8027
+    },
+    "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+  },
+  "watch_queries": {
+    "書刊印刷": {
+      "pre_present_in_query_page_rows": true,
+      "post_present_in_query_page_rows": true,
+      "pre": {
+        "clicks": 0.0,
+        "impressions": 45.0,
+        "weighted_position": 52.1556
+      },
+      "post": {
+        "clicks": 0.0,
+        "impressions": 23.0,
+        "weighted_position": 38.3913
+      },
+      "position_delta_negative_is_better": -13.7643,
+      "note": null
+    }
+  }
+}

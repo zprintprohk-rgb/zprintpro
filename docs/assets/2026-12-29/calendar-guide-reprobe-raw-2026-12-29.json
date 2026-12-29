@@ -1,0 +1,862 @@
+{
+ "schema_version": "k3-online-probe-v1",
+ "requested_at": "2026-12-29T12:07:47+08:00",
+ "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+ "pages": {
+  "/en/blog/calendar-printing-guide/": {
+   "url": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+   "requested_at": "2026-12-29T12:07:47+08:00",
+   "http": 200,
+   "bytes": 212350,
+   "sha256": "0176f5d25eefbd57446ca4ee748fe388b090ea007532515ac188aaf4c007e371",
+   "elapsed_ms": 1105,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f0bd89825333-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__blog__calendar-printing-guide.html",
+   "ok": true,
+   "title": "2027 Calendar Printing Guide: Wall & Desk Calendar Sizes",
+   "meta_description": "Calendar printing for UK, US and AU teams: wall and desk calendars from US$1.00/pc, 1-pc minimum, free layout, 7-10 day lead time. Free quote in 30 seconds.",
+   "canonical": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+   "h1": [
+    "2027 Calendar Printing Guide: Wall & Desk Calendar Sizes"
+   ],
+   "h2_count": 10,
+   "hreflang": [
+    "en",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 6,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Article": 1,
+    "Person": 1,
+    "Organization": 1,
+    "ImageObject": 1,
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "SpeakableSpecification": 1,
+    "FAQPage": 1,
+    "Question": 7,
+    "Answer": 7,
+    "HowTo": 1,
+    "HowToStep": 5
+   },
+   "faq_pages": 1,
+   "faq_pairs": 7,
+   "faq_q_in_visible": 7,
+   "faq_a_in_visible": 7,
+   "faq_a_core_in_visible": 7,
+   "faq_sample": [
+    {
+     "q": "How much does calendar printing cost per piece?",
+     "a": "2027 wall and desk calendars start at US$1.00/pc and depend on trim size, paper weight and quantity, with A3 or A4 pages on 250-300gsm coated or matte art paper",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "What is the minimum order for calendars?",
+     "a": "1 pc minimum order; bulk offset from 300 (tier pricing applies, where tiered quantity pricing applies. Offset becomes more cost-effective as volume rises, so re",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "Is it too late to order calendars in September?",
+     "a": "No. Standard production is 7-10 business days after proof approval, so a September order still lands well before December. Q4 is peak season and capacity is all",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    }
+   ],
+   "faq_miss": [],
+   "anchor_total": 151,
+   "email_text_count": 0,
+   "wa_links": 4,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20a%20quote%20for%20%222027%20Calendar%20Printing%20Guide%3A%20Wall%20%26%20Desk%20Calendar%20Sizes%22.%0ASource%3A%20blog-calendar-printing-guide#src=blog-calendar-printing-guide",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 10,
+   "calendar_sizes_ref_anchors": 1,
+   "dead_slug_hrefs": []
+  },
+  "/en/blog/calendar-sizes-print-reference/": {
+   "url": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+   "requested_at": "2026-12-29T12:07:50+08:00",
+   "http": 200,
+   "bytes": 181183,
+   "sha256": "a8ba428e87f850651c1980436dfd3f705bbdd19a0b25a5b4537e182384ca00dc",
+   "elapsed_ms": 1073,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f0d0fb7f84cc-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__blog__calendar-sizes-print-reference.html",
+   "ok": true,
+   "title": "Calendar Sizes 2027: Complete Print Reference | ZprintPro",
+   "meta_description": "2027 calendar size reference: desk 150×180mm & 200×230mm, wall A3/A2, card 100×150mm, mini 85×55mm, magnetic 0.5/1mm. 1-copy MOQ from US$0.40, DHL 2-4 days.",
+   "canonical": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+   "h1": [
+    "Calendar Sizes 2027: Complete Print Reference"
+   ],
+   "h2_count": 12,
+   "hreflang": [
+    "en",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 5,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Article": 1,
+    "Person": 1,
+    "Organization": 1,
+    "ImageObject": 1,
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "SpeakableSpecification": 1,
+    "HowTo": 1,
+    "HowToStep": 6
+   },
+   "faq_pages": 0,
+   "faq_pairs": 0,
+   "faq_q_in_visible": 0,
+   "faq_a_in_visible": 0,
+   "faq_a_core_in_visible": 0,
+   "faq_sample": [],
+   "faq_miss": [],
+   "anchor_total": 127,
+   "email_text_count": 0,
+   "wa_links": 3,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I%27d%20like%20calendar%20size%20specs%20and%20a%20quote#src=blog-calendar-sizes-2027&sku=wall-calendars",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 3,
+   "contact_anchors": 9,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  },
+  "/en/product/wall-calendars/": {
+   "url": "https://zprintpro.com/en/product/wall-calendars/",
+   "requested_at": "2026-12-29T12:07:53+08:00",
+   "http": 200,
+   "bytes": 238656,
+   "sha256": "a8ce7663950bb8b71aa0bd023ad0ad68050e6c7ca0a8996428c53355fbeeb35d",
+   "elapsed_ms": 626,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f0e22a2c90e4-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__product__wall-calendars.html",
+   "ok": true,
+   "title": "Wall Calendars | 1 MOQ $0.40 Bulk 300+ | ZprintPro",
+   "meta_description": "Wall calendars in standard A3/A2 with a 13-page design (cover + 12 months), single-copy MOQ on 300g coated or matte stock, wire-o or saddle-stitch binding; the back of each month carries your company info. Free layout and holiday marking, DHL delivery (timing confirmed at quote), 30-second AI quote.",
+   "canonical": "https://zprintpro.com/en/product/wall-calendars/",
+   "h1": [
+    "Wall Calendars from 1 | A3/A2 13-Page | ZprintPro"
+   ],
+   "h2_count": 6,
+   "hreflang": [
+    "en",
+    "en-AU",
+    "en-GB",
+    "en-US",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 9,
+    "Answer": 9,
+    "HowTo": 1,
+    "HowToStep": 5,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 9,
+   "faq_q_in_visible": 9,
+   "faq_a_in_visible": 9,
+   "faq_a_core_in_visible": 9,
+   "faq_sample": [
+    {
+     "q": "Minimum order and price for wall calendars?",
+     "a": "From 1 copy at HK$3-8 each by size, page count, stock and quantity; 3-5 business days.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "Which sizes and page counts?",
+     "a": "A3 or A2 wall format with 13 pages (cover plus 12 months); A4 and custom sizes on request.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "What are wall calendars used for?",
+     "a": "Home and office use, year-end client gifting and year-round brand presence in shops; corporate versions can carry a different message on each month.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    }
+   ],
+   "faq_miss": [],
+   "anchor_total": 101,
+   "email_text_count": 0,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Wall%20Calendars%20%7C%20Wall%20%26%20Desk%20Calendars%202027%20services.%0AQuantity%3A%201%20pc%0ACategory%3A%20Calendars%0ASKU%3A%20CL-001%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-wall-calendars#src=pdp-wall-calendars&sku=Wall%20Calendars%20%7C%20Wall%20%26%20Desk%20Calendars%202027&qty=1 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  },
+  "/en/product/desk-calendars/": {
+   "url": "https://zprintpro.com/en/product/desk-calendars/",
+   "requested_at": "2026-12-29T12:07:56+08:00",
+   "http": 200,
+   "bytes": 237995,
+   "sha256": "a8df007c204663fdcd063751a77a7808d4c906008e81f89c4304dbc2e9809802",
+   "elapsed_ms": 1501,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f0f24d5077c5-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__product__desk-calendars.html",
+   "ok": true,
+   "title": "Desk Calendars | 1 MOQ $0.40 Bulk 300+ | ZprintPro",
+   "meta_description": "Desk calendars on a sturdy triangular easel base, A5/A4 footprints with 1-2mm greyboard, single-copy MOQ on 200-250g coated or card stock, saddle-stitch or perfect bound. The steady everyday ad slot for counters, receptions and desks. Free layout, DHL delivery (timing confirmed at quote), 30-second AI quote.",
+   "canonical": "https://zprintpro.com/en/product/desk-calendars/",
+   "h1": [
+    "Desk Calendars from 1 | Triangular Easel | ZprintPro"
+   ],
+   "h2_count": 6,
+   "hreflang": [
+    "en",
+    "en-AU",
+    "en-GB",
+    "en-US",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 9,
+    "Answer": 9,
+    "HowTo": 1,
+    "HowToStep": 5,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 9,
+   "faq_q_in_visible": 9,
+   "faq_a_in_visible": 9,
+   "faq_a_core_in_visible": 9,
+   "faq_sample": [
+    {
+     "q": "How much do desk calendars cost?",
+     "a": "Desk calendars start from HK$3-8 each at 1-piece MOQ, depending on pages and stock. Standard 3-5 business days production, delivery across Hong Kong.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "What is the minimum order for desk calendars?",
+     "a": "From 1 piece with no plate fee; unit price drops sharply from 100 pieces, ideal for corporate gifting.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "What styles and sizes are available?",
+     "a": "Triangle stand with greyboard base, plus photo-frame and magnetic variants; A5/A6 layouts standard, 2027 grids fully customisable.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    }
+   ],
+   "faq_miss": [],
+   "anchor_total": 101,
+   "email_text_count": 0,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Desk%20Calendars%20%7C%20Wall%20%26%20Desk%20Calendars%202027%20services.%0AQuantity%3A%201%20pc%0ACategory%3A%20Calendars%0ASKU%3A%20CL-002%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-desk-calendars#src=pdp-desk-calendars&sku=Desk%20Calendars%20%7C%20Wall%20%26%20Desk%20Calendars%202027&qty=1 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  },
+  "/en/product/custom-calendars/": {
+   "url": "https://zprintpro.com/en/product/custom-calendars/",
+   "requested_at": "2026-12-29T12:08:00+08:00",
+   "http": 200,
+   "bytes": 239959,
+   "sha256": "ac3163a9faafba8120d8b78216a7c072e808f611ced617167374cb18cfa7e760",
+   "elapsed_ms": 666,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f109cc855e05-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__product__custom-calendars.html",
+   "ok": true,
+   "title": "Custom Calendars 2027 | 1 MOQ + $0.40/pc | ZprintPro",
+   "meta_description": "Fully custom calendars: twelve months, twelve layouts - product shots, promo dates and brand story page by page, single-copy MOQ on 250-300g art or coated stock with optional foil, spot UV and wire-o; variable data prints different branch or staff info per page. Free layout, DHL delivery (timing confirmed at quote), 30-second AI quote.",
+   "canonical": "https://zprintpro.com/en/product/custom-calendars/",
+   "h1": [
+    "Custom Calendars from 1 | 12 Branded Layouts | ZprintPro"
+   ],
+   "h2_count": 6,
+   "hreflang": [
+    "en",
+    "en-AU",
+    "en-GB",
+    "en-US",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 9,
+    "Answer": 9,
+    "HowTo": 1,
+    "HowToStep": 5,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 9,
+   "faq_q_in_visible": 9,
+   "faq_a_in_visible": 9,
+   "faq_a_core_in_visible": 9,
+   "faq_sample": [
+    {
+     "q": "How much is a custom calendar?",
+     "a": "Custom calendars start at HK$3-8 each from 1 piece; standard 7-10 business days, with 12-panel or variable-data foil options.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "What is the MOQ for custom calendars?",
+     "a": "1 piece minimum — practical for test runs and corporate samples; 100+ unlocks bulk pricing.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "Can you do 12 panels and foil stamping?",
+     "a": "Yes — 12 monthly panels, foil stamping, spot UV and variable data (per-copy names or numbering) are all available; specify at order.",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    }
+   ],
+   "faq_miss": [],
+   "anchor_total": 101,
+   "email_text_count": 0,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Custom%20Calendars%20%7C%20Wall%20%26%20Desk%20Calendars%202027%20services.%0AQuantity%3A%201%20pc%0ACategory%3A%20Calendars%0ASKU%3A%20CL-003%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-custom-calendars#src=pdp-custom-calendars&sku=Custom%20Calendars%20%7C%20Wall%20%26%20Desk%20Calendars%202027&qty=1 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  },
+  "/en/category/calendars/": {
+   "url": "https://zprintpro.com/en/category/calendars/",
+   "requested_at": "2026-12-29T12:08:02+08:00",
+   "http": 200,
+   "bytes": 308228,
+   "sha256": "32f70de238560a833b5a6d31d43a8dd73b2d581c8ffc9548a08fe4e65fd79878",
+   "elapsed_ms": 708,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f1196d370964-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__category__calendars.html",
+   "ok": true,
+   "title": "Calendar Printing 2027 from $0.40 | 1 MOQ | ZprintPro",
+   "meta_description": "Custom calendar printing 2027, 1 MOQ, bulk offset for large runs. Desk & wall calendars + foil hardcover + corporate logo. Free proof in 4h, DHL 2-4 day USA.…",
+   "canonical": "https://zprintpro.com/en/category/calendars/",
+   "h1": [
+    "Custom Calendars 2027 Q4 Peak · 1 MOQ Bulk 300+ Desk Wall Hardcover Foil · USA Corporate Gifts"
+   ],
+   "h2_count": 13,
+   "hreflang": [
+    "en",
+    "en-AU",
+    "en-GB",
+    "en-US",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 7,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 8,
+    "CollectionPage": 1,
+    "ItemList": 1,
+    "Product": 6,
+    "Brand": 6,
+    "Offer": 6,
+    "MerchantReturnPolicy": 6,
+    "Organization": 1,
+    "ContactPoint": 1,
+    "HowTo": 1,
+    "HowToStep": 5,
+    "SpeakableSpecification": 1,
+    "FAQPage": 1,
+    "Question": 22,
+    "Answer": 22
+   },
+   "faq_pages": 1,
+   "faq_pairs": 22,
+   "faq_q_in_visible": 22,
+   "faq_a_in_visible": 22,
+   "faq_a_core_in_visible": 22,
+   "faq_sample": [
+    {
+     "q": "How much does custom calendar printing cost?",
+     "a": "Desk, wall, and card calendars start from $0.40 per piece for single digital copies (HK$3-8 band for standard sizes), and 300+ offset runs bring the unit price ",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "How long does calendar printing take, and when should I order 2027 calendars?",
+     "a": "Standard turnaround is 3-5 days for digital printing and 5-7 days for offset, plus 2-4 business days worldwide via DHL Express / FedEx. For 2027 corporate calen",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    },
+    {
+     "q": "What types of custom calendars can I print?",
+     "a": "Desk calendars (easel), wall calendars in A3/A2, postcard-size calendar cards, planner calendars, and magnetic fridge calendars. Standard sizes run from 150×180",
+     "q_in_visible": true,
+     "a_in_visible": true,
+     "a_core_in_visible": true
+    }
+   ],
+   "faq_miss": [],
+   "anchor_total": 134,
+   "email_text_count": 0,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20a%20quote%20for%20%5Bcalendar%20type%3A%20desk%20%2F%20wall%20%2F%20card%5D%20calendars%2C%20size%20%5B____%20mm%5D%2C%20quantity%20%5B____%20pcs%5D%2C%20with%20%5Bfinishing%3A%20foil%20%2F%20spot%20UV%20%2F%20none%5D.%20Please%20share%20pricing%20and%20lead%20time%2C%20thanks!",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20category-sidebar#src=category-sidebar",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 4,
+   "contact_anchors": 11,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  },
+  "/en/quote/": {
+   "url": "https://zprintpro.com/en/quote/",
+   "requested_at": "2026-12-29T12:08:05+08:00",
+   "http": 200,
+   "bytes": 54973,
+   "sha256": "7868b386af1aeeeb3fc736b4dcae8c792b373727767d7164bf8c12f3b973e0f9",
+   "elapsed_ms": 666,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f12978348523-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__quote.html",
+   "ok": true,
+   "title": "Get a Free Quote | ZprintPro",
+   "meta_description": "Fill out the form to get a free printing quote, reply within 2 hours",
+   "canonical": "https://zprintpro.com/en/quote/",
+   "h1": [],
+   "h2_count": 0,
+   "hreflang": [
+    "en",
+    "ja",
+    "zh-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 1,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1
+   },
+   "faq_pages": 0,
+   "faq_pairs": 0,
+   "faq_q_in_visible": 0,
+   "faq_a_in_visible": 0,
+   "faq_a_core_in_visible": 0,
+   "faq_sample": [],
+   "faq_miss": [],
+   "anchor_total": 84,
+   "email_text_count": 0,
+   "wa_links": 2,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 2,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 2,
+   "contact_anchors": 9,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  },
+  "/en/contact/": {
+   "url": "https://zprintpro.com/en/contact/",
+   "requested_at": "2026-12-29T12:08:07+08:00",
+   "http": 200,
+   "bytes": 104483,
+   "sha256": "dbe9b3526d315b4559f403f35a01c036dfc4702f3f53feddfa15b84d3b8bd884",
+   "elapsed_ms": 644,
+   "cf_cache_status": "DYNAMIC",
+   "cf_ray": "a715f1366f6711e1-HKG",
+   "age": null,
+   "server": "cloudflare",
+   "attempt": 1,
+   "html_file": "F:\\zprintpro-nextjs\\.hermes\\tmp\\k3-review-2026-12-29\\html\\en__contact.html",
+   "ok": true,
+   "title": "Free Custom Printing Quote · 30s Response | ZprintPro USA / UK / AU",
+   "meta_description": "Get a free custom printing quote in 30 seconds. Stickers, packaging boxes, paper bags, books, posters. Global delivery to US / UK / AU / CA, lead time confirmed at quote. WhatsApp support. No setup fees.",
+   "canonical": "https://zprintpro.com/en/contact/",
+   "h1": [
+    "Free Custom Printing Quote"
+   ],
+   "h2_count": 3,
+   "hreflang": [
+    "en",
+    "ja",
+    "x-default",
+    "zh-HK",
+    "zh-Hant-HK"
+   ],
+   "robots_meta": [
+    [
+     "robots",
+     "index, follow"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 2,
+   "jsonld_types": {
+    "WebSite": 2,
+    "SearchAction": 1,
+    "Organization": 2,
+    "ContactPoint": 1,
+    "ContactPage": 1,
+    "LocalBusiness": 1,
+    "PostalAddress": 1,
+    "OpeningHoursSpecification": 1,
+    "Place": 6
+   },
+   "faq_pages": 0,
+   "faq_pairs": 0,
+   "faq_q_in_visible": 0,
+   "faq_a_in_visible": 0,
+   "faq_a_core_in_visible": 0,
+   "faq_sample": [],
+   "faq_miss": [],
+   "anchor_total": 91,
+   "email_text_count": 0,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20zprintpro.com"
+   ],
+   "mailto_links": 0,
+   "mailto_hrefs": [],
+   "email_protection_links": 4,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 3,
+   "contact_anchors": 9,
+   "calendar_sizes_ref_anchors": 0,
+   "dead_slug_hrefs": []
+  }
+ },
+ "summary": {
+  "evaluated_at": "2026-12-29T12:08:09+08:00",
+  "all_pass": true,
+  "main_checks": {
+   "http_200": true,
+   "title_expected": true,
+   "meta_desc_prefix": true,
+   "canonical_self": true,
+   "h1_present": true,
+   "hreflang_present": true,
+   "noindex_absent": true,
+   "module_h2_count": 1,
+   "quick_answer_present": true,
+   "markers": {
+    "What calendar sizes are available for printing?": true,
+    "Quick answer: what size should a printed calendar be?": true,
+    "A3 (297×420mm)": true,
+    "A4 (210×297mm)": true,
+    "A5 (148×210mm)": true,
+    "A3, A4 or a fully custom size": true,
+    "250–300gsm coated or matte paper": true,
+    "200–250gsm coated paper or card": true,
+    "250–300gsm art or coated paper": true
+   },
+   "all_markers_present": true,
+   "link_to_sizes_reference": 1,
+   "dead_slug_absent": true,
+   "faq_pairs": 7,
+   "faq_visible_match": true,
+   "wa_links": 4,
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_protection_links": 3,
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 10,
+   "cta_paths_present": true
+  },
+  "link_target": {
+   "http": 200,
+   "title": "Calendar Sizes 2027: Complete Print Reference | ZprintPro",
+   "h1": [
+    "Calendar Sizes 2027: Complete Print Reference"
+   ],
+   "canonical": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+   "ok": true
+  },
+  "pdp_checks": {
+   "/en/product/wall-calendars/": {
+    "http": 200,
+    "tokens": {
+     "A3": true,
+     "A4": true,
+     "297": true,
+     "420": true,
+     "210": true,
+     "250": true,
+     "300": true
+    },
+    "all_present": true
+   },
+   "/en/product/desk-calendars/": {
+    "http": 200,
+    "tokens": {
+     "A5": true,
+     "A4": true,
+     "148": true,
+     "210": true,
+     "200": true,
+     "250": true
+    },
+    "all_present": true
+   },
+   "/en/product/custom-calendars/": {
+    "http": 200,
+    "tokens": {
+     "A3": true,
+     "A4": true,
+     "250": true,
+     "300": true
+    },
+    "all_present": true
+   }
+  },
+  "http_map": {
+   "/en/blog/calendar-printing-guide/": 200,
+   "/en/blog/calendar-sizes-print-reference/": 200,
+   "/en/product/wall-calendars/": 200,
+   "/en/product/desk-calendars/": 200,
+   "/en/product/custom-calendars/": 200,
+   "/en/category/calendars/": 200,
+   "/en/quote/": 200,
+   "/en/contact/": 200
+  }
+ }
+}

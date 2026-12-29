@@ -1,0 +1,154 @@
+{
+  "experiment": "EXP-1222-CALENDAR-HUB",
+  "title": "月曆 category hub 在 12-08 四 hub 批与 12-23 calendarsContent FAQ 改动后的表现",
+  "locale": "zh-hk",
+  "page_urls": [
+    "https://zprintpro.com/zh-hk/category/calendars/"
+  ],
+  "schedule": {
+    "start_mode": "clean",
+    "window_days": 7,
+    "last_touch_label": "12-23 calendarsContent FAQ 调整",
+    "last_touch_cf_completed_at_utc": "2026-12-23T12:09:55Z",
+    "last_touch_live_at_pt": "2026-12-23 04:09:55 -0800",
+    "last_touch_live_at_shanghai": "2026-12-23 20:09:55 +0800",
+    "batch_first_full_pt_day": "2026-12-24",
+    "first_full_post_pt_day": "2026-12-24",
+    "pre_window_pt": {
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "days": 7
+    },
+    "post_window_pt": {
+      "start": "2026-12-24",
+      "end": "2026-12-30",
+      "days": 7
+    },
+    "post_end_minus_pre_end_days": 7,
+    "projected_earliest_shanghai_data_ready_lag2": "2027-01-01",
+    "projected_earliest_shanghai_data_ready_lag3": "2027-01-02",
+    "projection_disclaimer": "lag2/lag3 日期是按 2026-12-24 实测滞后推算的最早到达日（非承诺）；正式判定只认执行当日 API 实测 actual_data_end。",
+    "strategy_calendar_d7": "2026-12-29"
+  },
+  "actual_data_end_meta": {
+    "generated_at_local": "2026-12-29T12:06:57.445520+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-27",
+    "local_bundle_actual_data_end": "2026-12-27",
+    "actual_data_end": "2026-12-27",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "scope": "DISJOINT_MATCHED_WINDOW_PAGE_AND_QUERY_PAGE_NOT_CAUSAL",
+  "multi_variable_confounders": [
+    "与 EXP-1208-HUB-4（D28=2027-01-05）时间窗重叠",
+    "12-23 T2 对 calendarsContent FAQ 的改动",
+    "多变量"
+  ],
+  "window_status": "INCOMPLETE_POST_WINDOW",
+  "decision": "MEASURE_INCOMPLETE_WINDOW",
+  "decision_grade_direction_only": false,
+  "scale_allowed": false,
+  "requires_k3_signoff_for_any_scale": true,
+  "reason": "post full PT days available = 4/7 at verified actual_data_end 2026-12-27; need actual_data_end >= 2026-12-30 before reading any direction",
+  "actual_data_end": "2026-12-27",
+  "full_post_pt_days_available": 4,
+  "full_post_pt_days_required": 7,
+  "missing_full_post_pt_days": 3,
+  "pre_days": 7,
+  "post_window_defined_days": 7,
+  "windows_disjoint_and_equal_length": true,
+  "methods_agree": true,
+  "property_date_gap_count": 0,
+  "property_date_gaps_sample": [],
+  "page_metrics_all_queries": {
+    "pre": {
+      "rows": 7,
+      "clicks": 0.0,
+      "impressions": 175.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 35.3829
+    },
+    "post": {
+      "rows": 4,
+      "clicks": 0.0,
+      "impressions": 92.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 36.6848
+    },
+    "position_delta_negative_is_better": 1.3019,
+    "ctr_delta_pp": 0.0
+  },
+  "page_metrics_by_url": {
+    "https://zprintpro.com/zh-hk/category/calendars/": {
+      "pre": {
+        "rows": 7,
+        "clicks": 0.0,
+        "impressions": 175.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 35.3829
+      },
+      "post": {
+        "rows": 4,
+        "clicks": 0.0,
+        "impressions": 92.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 36.6848
+      }
+    }
+  },
+  "query_page_cohort_intersection": {
+    "pairs": 4,
+    "pre": {
+      "clicks": 0.0,
+      "impressions": 139.0,
+      "weighted_position": 38.5468
+    },
+    "post": {
+      "clicks": 0.0,
+      "impressions": 87.0,
+      "weighted_position": 37.8966
+    },
+    "direction_counts": {
+      "improved": 3,
+      "degraded": 1,
+      "flat": 0
+    }
+  },
+  "pair_churn_matched_window": {
+    "pre_unique_pairs": 9,
+    "post_unique_pairs": 4,
+    "lost_pairs": 5,
+    "added_pairs": 0,
+    "lost_impression_mass_ratio": 0.0795,
+    "significant_lost_ratio": 0.2,
+    "routing_loss_signal": false,
+    "window_mismatch_present": false,
+    "pre_all_selected_query_page_sums": {
+      "clicks": 0.0,
+      "impressions": 151.0,
+      "weighted_position": 39.596
+    },
+    "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+  },
+  "watch_queries": {
+    "月曆印刷": {
+      "pre_present_in_query_page_rows": true,
+      "post_present_in_query_page_rows": true,
+      "pre": {
+        "clicks": 0.0,
+        "impressions": 60.0,
+        "weighted_position": 36.1833
+      },
+      "post": {
+        "clicks": 0.0,
+        "impressions": 28.0,
+        "weighted_position": 41.25
+      },
+      "position_delta_negative_is_better": 5.0667,
+      "note": null
+    }
+  }
+}

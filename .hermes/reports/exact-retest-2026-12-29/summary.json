@@ -1,0 +1,95 @@
+{
+  "manifest": {
+    "generated_at_local": "2026-12-29T12:06:57.445520+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-27",
+    "local_bundle_actual_data_end": "2026-12-27",
+    "actual_data_end": "2026-12-27",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "summary": [
+    {
+      "experiment": "EXP-1222-RUSH-SVC",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 6.7367
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 5,
+      "first_full_post_pt_day": "2026-12-23",
+      "page_pos_delta": -0.2833
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-HUB",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 1.3019
+    },
+    {
+      "experiment": "EXP-1222-BOOKS-HUB-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": -3.5616
+    },
+    {
+      "experiment": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 1.4369
+    },
+    {
+      "experiment": "EXP-1222-EN-STICKERS-HUB",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 4.6742
+    },
+    {
+      "experiment": "EXP-1222-EN-CATALOG-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 6,
+      "first_full_post_pt_day": "2026-12-22",
+      "page_pos_delta": -4.7881
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-ZH",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": -13.2273
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-EN",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 21.2857
+    },
+    {
+      "experiment": "EXP-1223-FOODBOX-TRUTH-PDP",
+      "decision": "MEASURE_INCOMPLETE_WINDOW",
+      "window_status": "INCOMPLETE_POST_WINDOW",
+      "full_post_days_available": 4,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": 0.5045
+    }
+  ]
+}

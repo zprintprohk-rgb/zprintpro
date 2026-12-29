@@ -1,0 +1,95 @@
+{
+ "evaluated_at": "2026-12-29T12:08:09+08:00",
+ "all_pass": true,
+ "main_checks": {
+  "http_200": true,
+  "title_expected": true,
+  "meta_desc_prefix": true,
+  "canonical_self": true,
+  "h1_present": true,
+  "hreflang_present": true,
+  "noindex_absent": true,
+  "module_h2_count": 1,
+  "quick_answer_present": true,
+  "markers": {
+   "What calendar sizes are available for printing?": true,
+   "Quick answer: what size should a printed calendar be?": true,
+   "A3 (297×420mm)": true,
+   "A4 (210×297mm)": true,
+   "A5 (148×210mm)": true,
+   "A3, A4 or a fully custom size": true,
+   "250–300gsm coated or matte paper": true,
+   "200–250gsm coated paper or card": true,
+   "250–300gsm art or coated paper": true
+  },
+  "all_markers_present": true,
+  "link_to_sizes_reference": 1,
+  "dead_slug_absent": true,
+  "faq_pairs": 7,
+  "faq_visible_match": true,
+  "wa_links": 4,
+  "wa_number_ok": true,
+  "mailto_links": 0,
+  "email_protection_links": 3,
+  "email_decoded_ok": true,
+  "quote_anchors": 5,
+  "contact_anchors": 10,
+  "cta_paths_present": true
+ },
+ "link_target": {
+  "http": 200,
+  "title": "Calendar Sizes 2027: Complete Print Reference | ZprintPro",
+  "h1": [
+   "Calendar Sizes 2027: Complete Print Reference"
+  ],
+  "canonical": "https://zprintpro.com/en/blog/calendar-sizes-print-reference/",
+  "ok": true
+ },
+ "pdp_checks": {
+  "/en/product/wall-calendars/": {
+   "http": 200,
+   "tokens": {
+    "A3": true,
+    "A4": true,
+    "297": true,
+    "420": true,
+    "210": true,
+    "250": true,
+    "300": true
+   },
+   "all_present": true
+  },
+  "/en/product/desk-calendars/": {
+   "http": 200,
+   "tokens": {
+    "A5": true,
+    "A4": true,
+    "148": true,
+    "210": true,
+    "200": true,
+    "250": true
+   },
+   "all_present": true
+  },
+  "/en/product/custom-calendars/": {
+   "http": 200,
+   "tokens": {
+    "A3": true,
+    "A4": true,
+    "250": true,
+    "300": true
+   },
+   "all_present": true
+  }
+ },
+ "http_map": {
+  "/en/blog/calendar-printing-guide/": 200,
+  "/en/blog/calendar-sizes-print-reference/": 200,
+  "/en/product/wall-calendars/": 200,
+  "/en/product/desk-calendars/": 200,
+  "/en/product/custom-calendars/": 200,
+  "/en/category/calendars/": 200,
+  "/en/quote/": 200,
+  "/en/contact/": 200
+ }
+}
