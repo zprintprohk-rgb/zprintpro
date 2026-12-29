@@ -1,0 +1,346 @@
+{
+  "run_at": "2026-12-29 18:18:32 +0800",
+  "caliber": "CTR=sum(clk)/sum(imp); weighted position=sum(pos*imp)/sum(imp); never row-mean",
+  "api_supply": {
+    "status": "OK",
+    "generated_at": "2026-12-29T18:17:58+08:00",
+    "requested_window": {
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-28",
+      "days": 28
+    },
+    "actual_data_end": "2026-12-27",
+    "effective_data_window": {
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-27",
+      "days_with_data": 27
+    },
+    "source": "GSC Search Analytics API; same-day 28d bundle refreshed by ZP-daily-content at 2026-12-29T18:17:58+08:00"
+  },
+  "independent_recount": {
+    "property": {
+      "rows": 27,
+      "clicks": 518.0,
+      "impressions": 41973.0,
+      "ctr_pct": 1.2341,
+      "weighted_position": 20.4292,
+      "distinct_keys": 27,
+      "csv_sha256": "7bfbf9a2a647f683b4f5a180ef2792e88d206110d0a71c4983f1263a1ca28181",
+      "sha_matches_bundle": true,
+      "manifest_method_a": {
+        "rows": 27,
+        "clicks": 518.0,
+        "impressions": 41973.0,
+        "ctr_pct": 1.2341,
+        "weighted_position": 20.4292
+      },
+      "manifest_method_b": {
+        "distinct_keys": 1,
+        "clicks": 518.0,
+        "impressions": 41973.0,
+        "weighted_position": 20.4292
+      },
+      "all_methods_agree": true
+    },
+    "page": {
+      "rows": 606,
+      "clicks": 526.0,
+      "impressions": 47219.0,
+      "ctr_pct": 1.114,
+      "weighted_position": 21.5417,
+      "distinct_keys": 606,
+      "csv_sha256": "d3de2a168bcb0847a027b2ae686e4ede6091ba887e5334ee83b42c7eadf541b6",
+      "sha_matches_bundle": true,
+      "manifest_method_a": {
+        "rows": 606,
+        "clicks": 526.0,
+        "impressions": 47219.0,
+        "ctr_pct": 1.114,
+        "weighted_position": 21.5417
+      },
+      "manifest_method_b": {
+        "distinct_keys": 1,
+        "clicks": 526.0,
+        "impressions": 47219.0,
+        "weighted_position": 21.5417
+      },
+      "all_methods_agree": true
+    },
+    "query_page": {
+      "rows": 3175,
+      "clicks": 76.0,
+      "impressions": 24728.0,
+      "ctr_pct": 0.3073,
+      "weighted_position": 32.3774,
+      "distinct_keys": 3175,
+      "csv_sha256": "e69839afe8f3e86bc0c396ff94bf0867f0297e697a081b714a73fb1c5a27ec71",
+      "sha_matches_bundle": true,
+      "manifest_method_a": {
+        "rows": 3175,
+        "clicks": 76.0,
+        "impressions": 24728.0,
+        "ctr_pct": 0.3073,
+        "weighted_position": 32.3774
+      },
+      "manifest_method_b": {
+        "distinct_keys": 2391,
+        "clicks": 76.0,
+        "impressions": 24728.0,
+        "weighted_position": 32.3774
+      },
+      "all_methods_agree": true,
+      "sha_matches_qxp_manifest": true,
+      "sha_matches_priority_queue": true
+    },
+    "property_last7_rows": {
+      "rows": 7,
+      "clicks": 99.0,
+      "impressions": 10926.0,
+      "ctr_pct": 0.9061,
+      "weighted_position": 21.9279
+    },
+    "property_previous_round_last7_rows": {
+      "rows": 7,
+      "clicks": 113.0,
+      "impressions": 10969.0,
+      "ctr_pct": 1.0302,
+      "weighted_position": 21.6893
+    },
+    "property_preceding_disjoint7_rows": {
+      "rows": 7,
+      "clicks": 164.0,
+      "impressions": 11404.0,
+      "ctr_pct": 1.4381,
+      "weighted_position": 20.1321
+    },
+    "property_last_row": {
+      "rows": 1,
+      "clicks": 13.0,
+      "impressions": 1533.0,
+      "ctr_pct": 0.848,
+      "weighted_position": 22.28,
+      "date": "2026-12-27"
+    },
+    "property_prev_row": {
+      "rows": 1,
+      "clicks": 13.0,
+      "impressions": 1357.0,
+      "ctr_pct": 0.958,
+      "weighted_position": 24.01,
+      "date": "2026-12-26"
+    },
+    "property_first_date": "2026-12-01",
+    "property_last_date": "2026-12-27"
+  },
+  "query_page_manifest_today": {
+    "status": "OK",
+    "generated_at": "2026-12-29T18:18:07+08:00",
+    "requested_window": {
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-28",
+      "days": 28
+    },
+    "stats": {
+      "rows": 3175,
+      "distinct_queries": 2391,
+      "distinct_pages": 363,
+      "clicks": 76.0,
+      "impressions": 24728.0
+    },
+    "verdicts": {
+      "BLOG_SWALLOWS": 10,
+      "INTENDED_HOLDS": 19,
+      "SPLIT": 5,
+      "INTENDED_ABSENT": 6,
+      "NO_DATA": 12
+    },
+    "csv_sha256": "e69839afe8f3e86bc0c396ff94bf0867f0297e697a081b714a73fb1c5a27ec71",
+    "sha_matches_csv": true
+  },
+  "priority_action_queue_check": {
+    "generated_at": "2026-12-29T18:18:12+08:00",
+    "source_date": "2026-12-29",
+    "source_window": "2026-12-01..2026-12-28",
+    "requested_end_date": "2026-12-28",
+    "actual_data_end": "2026-12-27",
+    "bundle_actual_data_end": "2026-12-27",
+    "actual_data_end_matches_bundle": true,
+    "source_csv_sha256": "e69839afe8f3e86bc0c396ff94bf0867f0297e697a081b714a73fb1c5a27ec71",
+    "sha_matches_qxp_csv": true,
+    "counts": {
+      "HOLD": 19,
+      "BRIDGE": 18,
+      "CTR": 15,
+      "DEPTH": 109,
+      "OBSERVE": 190
+    },
+    "authority": "ANALYSIS_ONLY_NOT_EXECUTION_APPROVAL"
+  },
+  "fixed_set_summary": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 123,
+      "no_row": 3,
+      "T1_le10": 19,
+      "T2_11_20": 20,
+      "T3_21_50": 67,
+      "T4_gt50": 17,
+      "clicks": 13,
+      "impressions": 12692,
+      "ctr_pct": 0.1024,
+      "impression_weighted_position": 36.3862,
+      "non_brand_observed": 123,
+      "non_brand_T1_le10": 19,
+      "non_brand_clicks": 13,
+      "non_brand_impressions": 12692,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 104,
+      "no_row": 109,
+      "T1_le10": 10,
+      "T2_11_20": 34,
+      "T3_21_50": 53,
+      "T4_gt50": 7,
+      "clicks": 3,
+      "impressions": 1975,
+      "ctr_pct": 0.1519,
+      "impression_weighted_position": 25.731,
+      "non_brand_observed": 104,
+      "non_brand_T1_le10": 10,
+      "non_brand_clicks": 3,
+      "non_brand_impressions": 1975,
+      "mm_pattern_fixed_queries": 43,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 2,
+      "T2_11_20": 2,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 448,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 45.8137,
+      "non_brand_observed": 12,
+      "non_brand_T1_le10": 2,
+      "non_brand_clicks": 0,
+      "non_brand_impressions": 448,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    }
+  },
+  "fixed_set_delta_vs_previous_1228": {
+    "zh-hk": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "T3_21_50": 2,
+      "T4_gt50": -3,
+      "observed": -1,
+      "no_row": 1,
+      "clicks": -1,
+      "impressions": 108,
+      "ctr_pct": -0.0089,
+      "impression_weighted_position": 0.1897
+    },
+    "en": {
+      "T1_le10": -1,
+      "T2_11_20": 1,
+      "T3_21_50": 0,
+      "T4_gt50": 0,
+      "observed": 0,
+      "no_row": 0,
+      "clicks": 1,
+      "impressions": -43,
+      "ctr_pct": 0.0528,
+      "impression_weighted_position": 0.1676
+    },
+    "ja": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "T3_21_50": 0,
+      "T4_gt50": 0,
+      "observed": 0,
+      "no_row": 0,
+      "clicks": 0,
+      "impressions": 14,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 0.6812
+    }
+  },
+  "previous_bundle_comparison": {
+    "previous_actual_data_end": "2026-12-26",
+    "current_actual_data_end": "2026-12-27",
+    "window_note": "adjacent 28d rolling windows overlap heavily; descriptive only, not causal or decision-grade",
+    "previous": {
+      "property": {
+        "rows": 27,
+        "clicks": 527.0,
+        "impressions": 41968.0,
+        "ctr_pct": 1.2557,
+        "weighted_position": 20.3216
+      },
+      "page": {
+        "rows": 604,
+        "clicks": 535.0,
+        "impressions": 47177.0,
+        "ctr_pct": 1.134,
+        "weighted_position": 21.4113
+      },
+      "query_page": {
+        "rows": 3167,
+        "clicks": 77.0,
+        "impressions": 24528.0,
+        "ctr_pct": 0.3139,
+        "weighted_position": 32.1952
+      }
+    },
+    "current": {
+      "property": {
+        "rows": 27,
+        "clicks": 518.0,
+        "impressions": 41973.0,
+        "ctr_pct": 1.2341,
+        "weighted_position": 20.4292
+      },
+      "page": {
+        "rows": 606,
+        "clicks": 526.0,
+        "impressions": 47219.0,
+        "ctr_pct": 1.114,
+        "weighted_position": 21.5417
+      },
+      "query_page": {
+        "rows": 3175,
+        "clicks": 76.0,
+        "impressions": 24728.0,
+        "ctr_pct": 0.3073,
+        "weighted_position": 32.3774
+      }
+    }
+  },
+  "xlsx_ui": {
+    "used_for_this_round_conclusion": false,
+    "note": "old UI xlsx intentionally not used; API bundle is primary evidence"
+  },
+  "validation": {
+    "all_dimensions_methods_agree": true,
+    "prop_last_date_eq_actual_data_end": true,
+    "sha_cross_checks": {
+      "property": true,
+      "page": true,
+      "query_page": true
+    }
+  }
+}

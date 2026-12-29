@@ -1,0 +1,661 @@
+{
+  "run_at": "2026-12-29 18:18:33 +0800",
+  "source": "docs/assets/2026-12-29/gsc-query-page-28d.csv",
+  "window": "2026-12-01..2026-12-27",
+  "requested_window": "2026-12-01..2026-12-28",
+  "actual_data_end": "2026-12-27",
+  "freshness": "fresh same-day round (status OK; sha256 verified by this lane)",
+  "caliber": "query -> max-impressions page -> main-page imps>=10 -> disjoint bands by that page position: G1 <=10.5; G2 (10.5,16]; G3 (16,30]; G4 >30; per-band aggregates are main-page clicks/impressions; method B Counter agrees; same caliber as 2026-12-28 artifact",
+  "totals": {
+    "rows": 3175,
+    "clicks": 76,
+    "impressions": 24728
+  },
+  "distinct_queries": 2391,
+  "distinct_pages": 363,
+  "kept_queries": 316,
+  "band_sum_check": 316,
+  "method_b_counter": {
+    "G1": 62,
+    "G3": 87,
+    "G4": 129,
+    "G2": 38
+  },
+  "method_b_agrees": true,
+  "bands": {
+    "G1": {
+      "queries": 62,
+      "clicks": 40.0,
+      "impressions": 2010.0,
+      "zero_click": 50,
+      "top_zero_click": [
+        {
+          "query": "c109 日期",
+          "page": "https://zprintpro.com/zh-hk/comiket-c109/",
+          "impressions": 171.0,
+          "clicks": 0.0,
+          "position": 10.43
+        },
+        {
+          "query": "flash collect alipay",
+          "page": "https://zprintpro.com/en/payment-methods/",
+          "impressions": 106.0,
+          "clicks": 0.0,
+          "position": 6.75
+        },
+        {
+          "query": "ラベル 印刷 小ロット",
+          "page": "https://zprintpro.com/ja/product/small-batch-stickers/",
+          "impressions": 67.0,
+          "clicks": 0.0,
+          "position": 7.15
+        },
+        {
+          "query": "alipay flash collect",
+          "page": "https://zprintpro.com/en/payment-methods/",
+          "impressions": 53.0,
+          "clicks": 0.0,
+          "position": 7.53
+        },
+        {
+          "query": "small batch stickers",
+          "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+          "impressions": 51.0,
+          "clicks": 0.0,
+          "position": 8.27
+        },
+        {
+          "query": "包裝食品 裡印",
+          "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+          "impressions": 50.0,
+          "clicks": 0.0,
+          "position": 3.1
+        },
+        {
+          "query": "大信封",
+          "page": "https://zprintpro.com/zh-hk/product/large-envelopes/",
+          "impressions": 29.0,
+          "clicks": 0.0,
+          "position": 5.9
+        },
+        {
+          "query": "a2 印刷 即日",
+          "page": "https://zprintpro.com/zh-hk/",
+          "impressions": 26.0,
+          "clicks": 0.0,
+          "position": 6.42
+        },
+        {
+          "query": "膠片餐牌",
+          "page": "https://zprintpro.com/zh-hk/product/pvc-menus/",
+          "impressions": 26.0,
+          "clicks": 0.0,
+          "position": 8.85
+        },
+        {
+          "query": "small batch sticker printing",
+          "page": "https://zprintpro.com/en/product/small-batch-stickers/",
+          "impressions": 25.0,
+          "clicks": 0.0,
+          "position": 6.8
+        }
+      ]
+    },
+    "G2": {
+      "queries": 38,
+      "clicks": 0.0,
+      "impressions": 1313.0,
+      "zero_click": 38,
+      "top_zero_click": [
+        {
+          "query": "食品包裝印刷",
+          "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+          "impressions": 222.0,
+          "clicks": 0.0,
+          "position": 13.92
+        },
+        {
+          "query": "學校印刷",
+          "page": "https://zprintpro.com/zh-hk/blog/campus-education-printing-pillar-guide/",
+          "impressions": 94.0,
+          "clicks": 0.0,
+          "position": 13.97
+        },
+        {
+          "query": "china catalog printing",
+          "page": "https://zprintpro.com/en/blog/catalog-printing-china-supplier-guide/",
+          "impressions": 79.0,
+          "clicks": 0.0,
+          "position": 13.41
+        },
+        {
+          "query": "doujinshi printing",
+          "page": "https://zprintpro.com/en/product/doujinshi-printing/",
+          "impressions": 72.0,
+          "clicks": 0.0,
+          "position": 12.75
+        },
+        {
+          "query": "adhesive posters",
+          "page": "https://zprintpro.com/en/product/adhesive-posters/",
+          "impressions": 68.0,
+          "clicks": 0.0,
+          "position": 10.56
+        },
+        {
+          "query": "可移貼紙",
+          "page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+          "impressions": 64.0,
+          "clicks": 0.0,
+          "position": 13.44
+        },
+        {
+          "query": "食品包裝袋印刷",
+          "page": "https://zprintpro.com/zh-hk/blog/food-packaging-printing-guide/",
+          "impressions": 58.0,
+          "clicks": 0.0,
+          "position": 12.98
+        },
+        {
+          "query": "paper bag print file requirements",
+          "page": "https://zprintpro.com/en/blog/paper-bag-printing-guide/",
+          "impressions": 51.0,
+          "clicks": 0.0,
+          "position": 15.14
+        },
+        {
+          "query": "zprint",
+          "page": "https://zprintpro.com/en/",
+          "impressions": 41.0,
+          "clicks": 0.0,
+          "position": 11.22
+        },
+        {
+          "query": "standard calendar size",
+          "page": "https://zprintpro.com/en/blog/calendar-printing-guide/",
+          "impressions": 32.0,
+          "clicks": 0.0,
+          "position": 11.0
+        }
+      ]
+    },
+    "G3": {
+      "queries": 87,
+      "clicks": 0.0,
+      "impressions": 3517.0,
+      "zero_click": 87,
+      "top_zero_click": [
+        {
+          "query": "月曆印刷",
+          "page": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+          "impressions": 352.0,
+          "clicks": 0.0,
+          "position": 24.11
+        },
+        {
+          "query": "包裝盒訂製",
+          "page": "https://zprintpro.com/zh-hk/category/packaging/",
+          "impressions": 227.0,
+          "clicks": 0.0,
+          "position": 29.93
+        },
+        {
+          "query": "月曆訂製",
+          "page": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+          "impressions": 209.0,
+          "clicks": 0.0,
+          "position": 27.35
+        },
+        {
+          "query": "訂做紙袋",
+          "page": "https://zprintpro.com/zh-hk/category/paper-bags/",
+          "impressions": 172.0,
+          "clicks": 0.0,
+          "position": 26.88
+        },
+        {
+          "query": "貼紙設計",
+          "page": "https://zprintpro.com/zh-hk/blog/sticker-design/",
+          "impressions": 124.0,
+          "clicks": 0.0,
+          "position": 23.65
+        },
+        {
+          "query": "禮盒訂製",
+          "page": "https://zprintpro.com/zh-hk/product/rigid-boxes/",
+          "impressions": 121.0,
+          "clicks": 0.0,
+          "position": 27.79
+        },
+        {
+          "query": "食品包裝訂製",
+          "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+          "impressions": 117.0,
+          "clicks": 0.0,
+          "position": 20.03
+        },
+        {
+          "query": "月歷印刷",
+          "page": "https://zprintpro.com/zh-hk/category/calendars/",
+          "impressions": 117.0,
+          "clicks": 0.0,
+          "position": 28.73
+        },
+        {
+          "query": "食品印刷",
+          "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+          "impressions": 112.0,
+          "clicks": 0.0,
+          "position": 16.45
+        },
+        {
+          "query": "包裝盒印刷",
+          "page": "https://zprintpro.com/zh-hk/product/food-boxes/",
+          "impressions": 100.0,
+          "clicks": 0.0,
+          "position": 23.92
+        }
+      ]
+    },
+    "G4": {
+      "queries": 129,
+      "clicks": 2.0,
+      "impressions": 5592.0,
+      "zero_click": 127,
+      "top_zero_click": [
+        {
+          "query": "戶外貼紙",
+          "page": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+          "impressions": 179.0,
+          "clicks": 0.0,
+          "position": 32.03
+        },
+        {
+          "query": "印刷",
+          "page": "https://zprintpro.com/zh-hk/",
+          "impressions": 177.0,
+          "clicks": 0.0,
+          "position": 43.77
+        },
+        {
+          "query": "紙袋印刷",
+          "page": "https://zprintpro.com/zh-hk/category/paper-bags/",
+          "impressions": 157.0,
+          "clicks": 0.0,
+          "position": 30.71
+        },
+        {
+          "query": "宣傳單張印刷",
+          "page": "https://zprintpro.com/zh-hk/category/flyers/",
+          "impressions": 142.0,
+          "clicks": 0.0,
+          "position": 41.29
+        },
+        {
+          "query": "宣傳單張",
+          "page": "https://zprintpro.com/zh-hk/category/flyers/",
+          "impressions": 128.0,
+          "clicks": 0.0,
+          "position": 45.15
+        },
+        {
+          "query": "印刷紙袋",
+          "page": "https://zprintpro.com/zh-hk/category/paper-bags/",
+          "impressions": 116.0,
+          "clicks": 0.0,
+          "position": 36.69
+        },
+        {
+          "query": "貼紙印刷",
+          "page": "https://zprintpro.com/zh-hk/category/stickers/",
+          "impressions": 114.0,
+          "clicks": 0.0,
+          "position": 43.98
+        },
+        {
+          "query": "易拉架印刷",
+          "page": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+          "impressions": 109.0,
+          "clicks": 0.0,
+          "position": 52.45
+        },
+        {
+          "query": "易拉架",
+          "page": "https://zprintpro.com/zh-hk/blog/roll-up-banner-printing-guide/",
+          "impressions": 103.0,
+          "clicks": 0.0,
+          "position": 45.73
+        },
+        {
+          "query": "紙袋訂製",
+          "page": "https://zprintpro.com/zh-hk/category/paper-bags/",
+          "impressions": 95.0,
+          "clicks": 0.0,
+          "position": 33.22
+        }
+      ]
+    }
+  },
+  "fixed_set_summary_1229": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 123,
+      "no_row": 3,
+      "T1_le10": 19,
+      "T2_11_20": 20,
+      "T3_21_50": 67,
+      "T4_gt50": 17,
+      "clicks": 13,
+      "impressions": 12692,
+      "ctr_pct": 0.1024,
+      "impression_weighted_position": 36.3862,
+      "non_brand_observed": 123,
+      "non_brand_T1_le10": 19,
+      "non_brand_clicks": 13,
+      "non_brand_impressions": 12692,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 104,
+      "no_row": 109,
+      "T1_le10": 10,
+      "T2_11_20": 34,
+      "T3_21_50": 53,
+      "T4_gt50": 7,
+      "clicks": 3,
+      "impressions": 1975,
+      "ctr_pct": 0.1519,
+      "impression_weighted_position": 25.731,
+      "non_brand_observed": 104,
+      "non_brand_T1_le10": 10,
+      "non_brand_clicks": 3,
+      "non_brand_impressions": 1975,
+      "mm_pattern_fixed_queries": 43,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 2,
+      "T2_11_20": 2,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 448,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 45.8137,
+      "non_brand_observed": 12,
+      "non_brand_T1_le10": 2,
+      "non_brand_clicks": 0,
+      "non_brand_impressions": 448,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    }
+  },
+  "previous_round_comparison": {
+    "source_file": "docs/assets/2026-12-28/query-page-analysis-summary.json",
+    "previous_actual_data_end": "2026-12-26",
+    "fixed_set": {
+      "zh-hk": {
+        "T1_le10": {
+          "previous": 19,
+          "current": 19,
+          "delta": 0
+        },
+        "T2_11_20": {
+          "previous": 20,
+          "current": 20,
+          "delta": 0
+        },
+        "T3_21_50": {
+          "previous": 65,
+          "current": 67,
+          "delta": 2
+        },
+        "T4_gt50": {
+          "previous": 20,
+          "current": 17,
+          "delta": -3
+        },
+        "observed": {
+          "previous": 124,
+          "current": 123,
+          "delta": -1
+        },
+        "no_row": {
+          "previous": 2,
+          "current": 3,
+          "delta": 1
+        },
+        "clicks": {
+          "previous": 14,
+          "current": 13,
+          "delta": -1
+        },
+        "impressions": {
+          "previous": 12584,
+          "current": 12692,
+          "delta": 108
+        },
+        "ctr_pct": {
+          "previous": 0.1113,
+          "current": 0.1024,
+          "delta": -0.0089
+        },
+        "impression_weighted_position": {
+          "previous": 36.1965,
+          "current": 36.3862,
+          "delta": 0.1897
+        }
+      },
+      "en": {
+        "T1_le10": {
+          "previous": 11,
+          "current": 10,
+          "delta": -1
+        },
+        "T2_11_20": {
+          "previous": 33,
+          "current": 34,
+          "delta": 1
+        },
+        "T3_21_50": {
+          "previous": 53,
+          "current": 53,
+          "delta": 0
+        },
+        "T4_gt50": {
+          "previous": 7,
+          "current": 7,
+          "delta": 0
+        },
+        "observed": {
+          "previous": 104,
+          "current": 104,
+          "delta": 0
+        },
+        "no_row": {
+          "previous": 109,
+          "current": 109,
+          "delta": 0
+        },
+        "clicks": {
+          "previous": 2,
+          "current": 3,
+          "delta": 1
+        },
+        "impressions": {
+          "previous": 2018,
+          "current": 1975,
+          "delta": -43
+        },
+        "ctr_pct": {
+          "previous": 0.0991,
+          "current": 0.1519,
+          "delta": 0.0528
+        },
+        "impression_weighted_position": {
+          "previous": 25.5634,
+          "current": 25.731,
+          "delta": 0.1676
+        }
+      },
+      "ja": {
+        "T1_le10": {
+          "previous": 2,
+          "current": 2,
+          "delta": 0
+        },
+        "T2_11_20": {
+          "previous": 2,
+          "current": 2,
+          "delta": 0
+        },
+        "T3_21_50": {
+          "previous": 4,
+          "current": 4,
+          "delta": 0
+        },
+        "T4_gt50": {
+          "previous": 4,
+          "current": 4,
+          "delta": 0
+        },
+        "observed": {
+          "previous": 12,
+          "current": 12,
+          "delta": 0
+        },
+        "no_row": {
+          "previous": 0,
+          "current": 0,
+          "delta": 0
+        },
+        "clicks": {
+          "previous": 0,
+          "current": 0,
+          "delta": 0
+        },
+        "impressions": {
+          "previous": 434,
+          "current": 448,
+          "delta": 14
+        },
+        "ctr_pct": {
+          "previous": 0.0,
+          "current": 0.0,
+          "delta": 0.0
+        },
+        "impression_weighted_position": {
+          "previous": 45.1325,
+          "current": 45.8137,
+          "delta": 0.6812
+        }
+      }
+    },
+    "bands": {
+      "G1": {
+        "previous": 63,
+        "current": 62
+      },
+      "G2": {
+        "previous": 41,
+        "current": 38
+      },
+      "G3": {
+        "previous": 89,
+        "current": 87
+      },
+      "G4": {
+        "previous": 127,
+        "current": 129
+      }
+    },
+    "t1_changes": [
+      {
+        "locale": "zh-hk",
+        "query": "冊子印刷",
+        "previous_T1": false,
+        "current_T1": true,
+        "previous": {
+          "impressions": "6.0",
+          "clicks": "0.0",
+          "query_weighted_position": "29.5",
+          "observed_main_page": "/zh-hk/category/books/",
+          "main_position": "7.0",
+          "recommended_primary_page": "/zh-hk/category/books/",
+          "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+        },
+        "current": {
+          "impressions": "2.0",
+          "clicks": "0.0",
+          "query_weighted_position": "7.0",
+          "observed_main_page": "/zh-hk/category/books/",
+          "main_position": "7.0",
+          "recommended_primary_page": "/zh-hk/category/books/",
+          "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+        }
+      },
+      {
+        "locale": "zh-hk",
+        "query": "戶外可移貼紙",
+        "previous_T1": true,
+        "current_T1": false,
+        "previous": {
+          "impressions": "37.0",
+          "clicks": "0.0",
+          "query_weighted_position": "9.9711",
+          "observed_main_page": "/zh-hk/product/removable-stickers/",
+          "main_position": "8.39",
+          "recommended_primary_page": "/zh-hk/product/removable-stickers/",
+          "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+        },
+        "current": {
+          "impressions": "33.0",
+          "clicks": "0.0",
+          "query_weighted_position": "10.3939",
+          "observed_main_page": "/zh-hk/product/removable-stickers/",
+          "main_position": "8.92",
+          "recommended_primary_page": "/zh-hk/product/removable-stickers/",
+          "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+        }
+      },
+      {
+        "locale": "en",
+        "query": "a4 flyer",
+        "previous_T1": true,
+        "current_T1": false,
+        "previous": {
+          "impressions": "3.0",
+          "clicks": "0.0",
+          "query_weighted_position": "9.0",
+          "observed_main_page": "/en/product/a4-flyers/",
+          "main_position": "9.0",
+          "recommended_primary_page": "/en/product/a4-flyers/",
+          "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+        },
+        "current": {
+          "impressions": "3.0",
+          "clicks": "0.0",
+          "query_weighted_position": "14.67",
+          "observed_main_page": "/en/product/a4-flyers/",
+          "main_position": "14.67",
+          "recommended_primary_page": "/en/product/a4-flyers/",
+          "data_status": "OBSERVED_QUERY_PAGE_ROWS"
+        }
+      }
+    ],
+    "note": "adjacent 28d rolling windows overlap heavily; band/T1 shifts descriptive only, not causal or decision-grade"
+  },
+  "payment_navigation_warning": "alipay/flash collect route to payment-methods is navigation noise; excluded from SEO effect attribution and no page/title action; lower position shifts not SEO gain/loss",
+  "synthetic_mm_pattern": "43 en fixed queries mechanical mm combinations observed rows=0; NO_VISIBLE_QUERY_ROW_NOT_ZERO; excluded from SEO attribution"
+}

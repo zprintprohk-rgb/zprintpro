@@ -1,0 +1,26 @@
+{
+  "lane": "ZP-cron-watchdog",
+  "date": "2026-12-29",
+  "mode": "APPLY",
+  "card_id": null,
+  "declared_files": [
+    ".hermes/logs/2026-12-29-ZP-cron-watchdog.md"
+  ],
+  "allowed_files": [
+    ".hermes/logs/2026-12-29-ZP-cron-watchdog.md"
+  ],
+  "rejected_files": {},
+  "missing_files": [],
+  "status": "COMMITTED",
+  "applied": true,
+  "committed": true,
+  "head": "838d35608118832d0354acf28e8a220b4ea0f1bc",
+  "committed_files": [
+    ".hermes/logs/2026-12-29-ZP-cron-watchdog.md"
+  ],
+  "has_src": false,
+  "pushed": false,
+  "push_status": "SKIPPED_NON_SRC_LOCAL_BATCH",
+  "push_rc": null,
+  "finished_at": "2026-12-29T20:06:41+0800"
+}

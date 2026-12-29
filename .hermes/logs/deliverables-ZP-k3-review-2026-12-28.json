@@ -1,0 +1,29 @@
+{
+  "lane": "ZP-k3-review",
+  "date": "2026-12-28",
+  "files": [
+    ".hermes/logs/2026-12-28-ZP-k3-review.md",
+    "docs/assets/2026-12-28/calendar-guide-reprobe-raw-2026-12-28.json",
+    "docs/assets/2026-12-28/en-category-opportunity-summary.csv",
+    "docs/assets/2026-12-28/en-money-keyword-page-map.csv",
+    "docs/assets/2026-12-28/fixed-en213-keyword-page-map.csv",
+    "docs/assets/2026-12-28/fixed-zh126-keyword-page-map.csv",
+    "docs/assets/2026-12-28/ga4-organic-landing-28d.csv",
+    "docs/assets/2026-12-28/gsc-bundle-manifest.json",
+    "docs/assets/2026-12-28/gsc-page-28d.csv",
+    "docs/assets/2026-12-28/gsc-property-28d.csv",
+    "docs/assets/2026-12-28/gsc-query-page-28d.csv",
+    "docs/assets/2026-12-28/gsc-query-page-manifest.json",
+    "docs/assets/2026-12-28/hub-experiment-same-query-page-comparison.csv",
+    "docs/assets/2026-12-28/independent-gsc-recount.json",
+    "docs/assets/2026-12-28/independent-verify-2026-12-28.json",
+    "docs/assets/2026-12-28/ja-dynamic-discovered-keyword-map.csv",
+    "docs/assets/2026-12-28/ja-protective-keyword-page-map.csv",
+    "docs/assets/2026-12-28/priority-action-queue.json",
+    "docs/assets/2026-12-28/query-page-analysis-summary.json",
+    "docs/assets/2026-12-28/slot-audit-28d.json",
+    "docs/assets/2026-12-28/slot-audit-digest.md",
+    "docs/assets/2026-12-28/zh-hk-money-keyword-page-map.csv"
+  ],
+  "note": "ZP-k3-review 2026-12-28 deliverables: report + 19 GSC/KPI data artifacts from the 4 exit-0 GSC scripts + fresh 8-URL ZP-TruthAudit online probe raw JSON + consolidated independent-verify JSON. Pure docs/data only; no src/public/Blog edits, no git commit/push; host to finalize via scripts/host-lane-finalize.py per contract §14. PRODUCTION_DEPLOY: PENDING_HOST_FINALIZE."
+}
