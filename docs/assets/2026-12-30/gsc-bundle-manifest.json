@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "run_date": "2026-12-30",
+  "generated_at": "2026-12-30T12:07:22+08:00",
+  "status": "OK",
+  "trigger": "ZP-20261213-P0-002 (same-day three-dimension supply)",
+  "source_type": "GSC Search Analytics API (service account, sc-domain:zprintpro.com)",
+  "requested_window": {
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-29",
+    "days": 28
+  },
+  "caliber_rules": [
+    "property / page / query×page are three different sets: never compute a coverage percentage between them",
+    "weighted_position = sum(position*impressions)/sum(impressions), never a plain mean of row positions",
+    "no_data is BLOCKED_DATA_SUPPLY, never zero demand and never silently replaced by an older file",
+    "sample time is recorded so an earlier same-day report cannot contradict a later one"
+  ],
+  "dimensions": {
+    "property": {
+      "dimension": "date",
+      "file": "docs\\assets\\2026-12-30\\gsc-property-28d.csv",
+      "fetch_exit": 0,
+      "status": "OK",
+      "sha256": "e7962df6379c70fcf59b5fd1612b2502672a3623f8b10c8e54fbc17382aaf3c4",
+      "bytes": 861,
+      "rows": 27,
+      "method_a": {
+        "rows": 27,
+        "clicks": 510.0,
+        "impressions": 42075.0,
+        "ctr_pct": 1.2121,
+        "weighted_position": 20.5027
+      },
+      "method_b": {
+        "distinct_keys": 1,
+        "clicks": 510.0,
+        "impressions": 42075.0,
+        "weighted_position": 20.5027
+      },
+      "methods_agree": true,
+      "distinct_keys": 1,
+      "actual_data_end": "2026-12-28",
+      "days_with_data": 27,
+      "window_note": "ACTUAL_DATA_ENDS_BEFORE_REQUESTED_END (GSC publication lag)"
+    },
+    "page": {
+      "dimension": "page",
+      "file": "docs\\assets\\2026-12-30\\gsc-page-28d.csv",
+      "fetch_exit": 0,
+      "status": "OK",
+      "sha256": "5ebab9d03f3e244243549e64edb2901801df4e50a94a8471be55e78e2e11bbef",
+      "bytes": 42185,
+      "rows": 600,
+      "method_a": {
+        "rows": 600,
+        "clicks": 516.0,
+        "impressions": 47335.0,
+        "ctr_pct": 1.0901,
+        "weighted_position": 21.6149
+      },
+      "method_b": {
+        "distinct_keys": 1,
+        "clicks": 516.0,
+        "impressions": 47335.0,
+        "weighted_position": 21.6149
+      },
+      "methods_agree": true,
+      "distinct_keys": 1
+    },
+    "query_page": {
+      "dimension": "query,page",
+      "file": "docs\\assets\\2026-12-30\\gsc-query-page-28d.csv",
+      "fetch_exit": 0,
+      "status": "OK",
+      "sha256": "7e2d8d0094c25cf4235e4046211725314b57ac28408bb274a99fb7365c8652bf",
+      "bytes": 274942,
+      "rows": 3173,
+      "method_a": {
+        "rows": 3173,
+        "clicks": 76.0,
+        "impressions": 24995.0,
+        "ctr_pct": 0.3041,
+        "weighted_position": 32.4872
+      },
+      "method_b": {
+        "distinct_keys": 2387,
+        "clicks": 76.0,
+        "impressions": 24995.0,
+        "weighted_position": 32.4872
+      },
+      "methods_agree": true,
+      "distinct_keys": 2387,
+      "distinct_query_page_pairs": 3173,
+      "duplicate_pairs": 0
+    }
+  },
+  "sampling": {
+    "sampled_at": "2026-12-30T12:07:12+08:00",
+    "note": "files listed here existed at sampled_at; a later lane may add newer files"
+  },
+  "coverage_status": "COVERAGE_NOT_COMPARABLE",
+  "actual_data_end": "2026-12-28",
+  "window_note": "ACTUAL_DATA_ENDS_BEFORE_REQUESTED_END (GSC publication lag)",
+  "effective_data_window": {
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-28",
+    "days_with_data": 27
+  }
+}
