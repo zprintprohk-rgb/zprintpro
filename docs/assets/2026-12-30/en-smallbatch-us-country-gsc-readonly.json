@@ -1,0 +1,225 @@
+{
+  "source": "GSC Search Analytics API read-only via scripts/fetch_gsc_data.py client",
+  "window": "2026-12-02..2026-12-28",
+  "dataState": "final",
+  "data": {
+    "small batch stickers": [
+      {
+        "keys": [
+          "gbr"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "keys": [
+          "usa"
+        ],
+        "clicks": 0,
+        "impressions": 50,
+        "ctr": 0,
+        "position": 8.5
+      }
+    ],
+    "small batch sticker printing": [
+      {
+        "keys": [
+          "aus"
+        ],
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6.333333333333333
+      },
+      {
+        "keys": [
+          "idn"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "keys": [
+          "nzl"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "keys": [
+          "usa"
+        ],
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 7.277777777777778
+      },
+      {
+        "keys": [
+          "zaf"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      }
+    ],
+    "__page_country_summary__": [
+      {
+        "keys": [
+          "aus"
+        ],
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6.333333333333333
+      },
+      {
+        "keys": [
+          "egy"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "keys": [
+          "gab"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 22
+      },
+      {
+        "keys": [
+          "gbr"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "keys": [
+          "idn"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "keys": [
+          "isr"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "keys": [
+          "nzl"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "keys": [
+          "pak"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "keys": [
+          "per"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 83
+      },
+      {
+        "keys": [
+          "usa"
+        ],
+        "clicks": 0,
+        "impressions": 93,
+        "ctr": 0,
+        "position": 10.075268817204302
+      },
+      {
+        "keys": [
+          "zaf"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      }
+    ]
+  },
+  "url_inspection_api_readonly": {
+    "https://zprintpro.com/en/product/small-batch-stickers/": {
+      "error": "<HttpError 403 when requesting https://searchconsole.googleapis.com/v1/urlInspection/index:inspect?alt=json returned \"You do not own this site, or the inspected URL is not part of this property.\". Details: \"You do not own this site, or the inspected URL is not part of this property.\">"
+    },
+    "https://zprintpro.com/en/product/catalog-printing/": {
+      "error": "<HttpError 403 when requesting https://searchconsole.googleapis.com/v1/urlInspection/index:inspect?alt=json returned \"You do not own this site, or the inspected URL is not part of this property.\". Details: \"You do not own this site, or the inspected URL is not part of this property.\">"
+    },
+    "https://zprintpro.com/en/product/doujinshi-printing/": {
+      "error": "<HttpError 403 when requesting https://searchconsole.googleapis.com/v1/urlInspection/index:inspect?alt=json returned \"You do not own this site, or the inspected URL is not part of this property.\". Details: \"You do not own this site, or the inspected URL is not part of this property.\">"
+    }
+  },
+  "binomial_zero_click_probabilities": {
+    "single_query_50_imp_at_2pct": 0.3642,
+    "single_query_50_imp_at_3pct": 0.2181,
+    "page_usa_93_imp_at_2pct": 0.1528,
+    "page_usa_93_imp_at_3pct": 0.0589
+  },
+  "url_inspection_retry_with_domain_property": {
+    "https://zprintpro.com/en/product/small-batch-stickers/": {
+      "verdict": "PASS",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-25T01:54:54Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://zprintpro.com/en/product/small-batch-stickers/",
+      "userCanonical": "https://zprintpro.com/en/product/small-batch-stickers/"
+    },
+    "https://zprintpro.com/en/product/doujinshi-printing/": {
+      "verdict": "PASS",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-25T02:32:11Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://zprintpro.com/en/product/doujinshi-printing/",
+      "userCanonical": "https://zprintpro.com/en/product/doujinshi-printing/"
+    }
+  },
+  "live_html_title_sources_comparison": {
+    "title_tag": "Small Batch Stickers from $0.45 | 10pcs | ZprintPro",
+    "h1": "Small Batch Stickers 10+ | No Setup | ZprintPro",
+    "og_title": "Small Batch Stickers / Label Printing | Waterproof &amp; Die-Cut Labels | 智印港",
+    "og_site_name": null,
+    "twitter_title": "ZprintPro | Custom Printing Service Online",
+    "jsonld_product_names": [
+      "Small Batch Stickers / Label Printing"
+    ]
+  },
+  "websearch_cache_observation": {
+    "authority_note": "WebSearch 快照日期标注 2026-11-28，属缓存/索引代理而非实时 Google US SERP 截图；不能单独当作 Google 当前展示证明",
+    "cached_title_seen": "Small Batch Stickers / Label Printing | Waterproof & Die-Cut Labels | 智印港",
+    "note": "该前缀与 live_html_title_sources_comparison 中的 nameEn / JSON-LD Product.name 来源高度吻合（若 JSON-LD name 含该字符串）"
+  }
+}

@@ -1982,8 +1982,8 @@
       ],
       "approval_gate": "WAITING_K3: 确认 MOQ 与单位、11:00/18:00 适用条件、确稿与付款、A4<=200/A5<=400、当日/翌日边界、是否无自取、附加费、报价入口",
       "owner_lane": "ZP-daily-content",
-      "status": "WAITING_K3",
-      "next_check": "2026-12-30",
+      "status": "SCHEDULED",
+      "next_check": "2027-01-01",
       "result": "",
       "decision_sheet": "K3 须逐项拍板 rush 服务页真值口径；未拍板前禁止执行层动工",
       "cleanup_history": [
@@ -2011,6 +2011,18 @@
       "host_decision_update_2026_12_30": {
         "host_recommendation": "改选/确认 A 但延后至 EXP-1222-RUSH-SVC D7 读数完成后执行",
         "reason": "12-29 GSC（actual_data_end=12-27）：即日印刷主承接是 Blog rush-printing-hk-guide（30 imp @10.73），服务页仅 2 imp @22.50；即日急件主承接也是 Blog（19 imp @9.26）与首页（12 imp @10.58）。改服务页属真值止损（不承诺未核实 11:00/A4≤200 硬数字），不会直接把 Blog 的词推上首页。且服务页正处 EXP-1222-RUSH-SVC（需 actual_data_end>=2026-12-30，预计 01-01 满窗）。建议拍 A（保守条件化真值、仅服务页单文件单变量、不动 title/H1）＋排期至 01-01 rush 实验读数后，Blog 冲词另案处理。"
+      },
+      "approval_gate_satisfied": false,
+      "k3_decision_2026_12_30": {
+        "at": "2026-12-30T15:55:55+08:00",
+        "decision": "APPROVED_DIRECTION_A_DEFERRED_UNTIL_D7_AND_VERBATIM",
+        "k3_quote": "按最优推荐执行 同时最好是PDP做主承接页",
+        "approved_scope": "仅 /zh-hk/services/rush-printing-delivery/ 服务页可见真值/答案模块的条件化口径修正（不写未核实的 11:00/18:00/A4<=200 固定硬承诺；不动 title/H1/meta）",
+        "still_required_before_execution": [
+          "EXP-1222-RUSH-SVC 单实验精确窗口复测 exit 0（当前 12-30 12:07 读数 5/7 完整后测 PT 日，需 actual_data_end>=2026-12-30，预计 01-01 12:05 后满足）",
+          "host 依据该页已核实价格表/现有条件字段产出逐字 HTML 并经 K3 确认（或 K3 授权 host 按 A 保守口径直接定稿）",
+          "执行后另开干净窗测量；用户『最好是 PDP 做主承接』对 rush 无独立 PDP SKU，rush 服务页即交易落地页；即日印刷 Blog 主承接词不强行用本卡抢切"
+        ]
       }
     },
     {
@@ -2029,9 +2041,9 @@
       ],
       "approval_gate": "WAITING_K3: 先由执行层做线上幂等复核 FIX-20261125-SMALLBATCH-WORDING-RESIDUAL；K3 确认单变量面 (首屏答案 OR description) 与真实字段值 (MOQ/单位/材质/proof/production/shipping/RFQ)",
       "owner_lane": "ZP-daily-content",
-      "status": "WAITING_K3",
+      "status": "CLOSED_BY_K3",
       "next_check": "2026-12-30",
-      "result": "",
+      "result": "CLOSED_BY_K3 2026-12-30（K3 拍板『按最优推荐执行』采纳只读 CTR 诊断路径，不改 description/首屏/title）：只读诊断已完成。① 主承接即目标 PDP（符合 K3 PDP 主承接偏好）：12-30 GSC query×page（actual_data_end=12-28）small batch stickers PDP 50 imp @8.36、small batch sticker printing PDP 23 imp @7.22，均已在 T1 且都是 v2 全局 HOLD #4/#9。② GSC 官方 country=usa 维度（12-02..12-28, dataState=final）：USA 位次 small batch stickers 8.50（50 imp 0 点击）、small batch sticker printing 7.28（18 imp 0 点击），排除了国家均值稀释；整页美国 93 imp 0 点击。③ 统计显著性诚实标注：单样本 n=50 在假设真实 CTR 2% 下出现 0 点击的概率为 36.42%（3% CTR 下 21.81%）；整页 n=93 在 2% CTR 下 P(0)=15.28%（3% 下 5.89%）——小样本 0 点击本身尚非统计显著异常，不宜冒失改首页词文案。④ 确诊真实技术缺陷：本页 <title> 为 Small Batch Stickers from $0.45 | 10pcs | ZprintPro，但线上 og:title 却是 Small Batch Stickers / Label Printing | Waterproof & Die-Cut Labels | 智印港（带中文品牌且与 <title> 不同），twitter:title 为全站通用兜底，WebSearch 索引代理标题恰与 og:title 一致；Google URL Inspection 实测 lastCrawlTime=2026-12-25T01:54:54Z。根因是 page.tsx generateMetadata 覆盖 skuSeo title 时漏同步 openGraph/twitter（影响 84 SKU × 3 locale = 252 URL）。该模板级修复已单独打包（docs/assets/2026-12-30/pdp-og-metadata-mismatch-fix-pack.json，沙盒 tsc exit 0）待 K3 拍板后单批上线，本旧文案卡不再单独改 description/首屏。",
       "decision_sheet": "单变量二选一须 K3 点名；禁止两面同改",
       "cleanup_history": [
         {
@@ -2057,7 +2069,9 @@
       "host_decision_update_2026_12_30": {
         "host_recommendation": "不批原 A（剥离 FIX-20261125），建议改走只读 CTR 诊断（不碰 description/title）",
         "reason": "12-29 GSC：small batch stickers 主行 PDP 51 imp @8.27、small batch sticker printing 主行 PDP 25 imp @6.80 —— 两个核心词都已在首页 T1（且都是 v2 §6.1 全局 HOLD #4/#9），问题是 0 点击（CTR）而非排名未进首页。原 brief A 捆绑的 FIX-20261125-SMALLBATCH-WORDING-RESIDUAL 会改 product-faqs.ts / pillar-content.ts / products-content.ts / ProductPageV9.tsx 等跨 URL 共享文件，破坏单变量并叠加 W1（12-30 已改 stickersFAQs 共享 FAQ）混杂。建议只批准只读美国 SERP/国家切片 CTR 诊断（v2 §11.2），暂不修改首屏/description/title；若诊断后需改文案另立单变量卡。"
-      }
+      },
+      "approval_gate_satisfied": false,
+      "diagnosis_evidence_2026_12_30": "docs/assets/2026-12-30/en-smallbatch-us-country-gsc-readonly.json"
     },
     {
       "task_id": "P1-20261208-ZH-REMOVABLE-STICKERS",
@@ -2075,9 +2089,9 @@
       ],
       "approval_gate": "WAITING_K3: 补表面材质、使用时长、移除条件、曲面/粗糙面限制、打样口径；禁止出现『绝不残胶』类绝对化承诺",
       "owner_lane": "ZP-daily-content",
-      "status": "WAITING_K3",
-      "next_check": "2026-12-30",
-      "result": "",
+      "status": "SCHEDULED",
+      "next_check": "2027-01-06",
+      "result": "STEP_1_DONE_DEPLOYED（K3 12-30 拍板按推荐 A-拆步 执行第 1 步质量真值修复）：commit 625facece175d690b34e1bd8681999c2b3d143bf，safe-push 8eb20204..625facec（合并 W1 证据与 k3 午间数据一次构建），CF Pages success runs/163119885839。精确改动：src/data/products.ts 仅 removable-stickers 的 description/descriptionEn/descriptionJa/description_zh 与 features[0]，并同步 src/data/product-specs-i18n.ts 中 SPEC_I18N 对应唯一映射键 zh-hk/en/ja 值（原英文 also 含 without residue 绝对词一并改条件边界）。本地 tsc --noEmit exit 0、brand-mentions --strict 0 命中、pre-commit 0 red。线上验收 docs/assets/2026-12-30/removable-step1-live-verification.json all_pass=true（剥离 script 后真实 DOM 断言：三语 title/H1/meta description/og:title 与改动前基线 100% 不变；H1 下方首屏正文逐字等于新批准文案；三语 features 第一条 <li> 精确等于新本地化文本，en/ja DOM 无中文键回退）。剩余未执行范围（本卡 gate 保持 false）：① title/H1/meta description 中旧「無殘膠/No Residue/不殘膠」字样未动，须另立单独卡走 TSV 源头与 50–57 title 当量/单独 K3 逐字批准（注意当前 zh H1 来自 sku-seo-data.h1，本身是一整句旧 description 长句，建议一并优化）；② products-content.ts longDescription（如 en \"peel off cleanly without residue\"）及 longDescription 内嵌 FAQ（如 \"up to 90 days without residue\"）中的残留绝对承诺未在本批清理——线上探针已证实仍存在，建议与 Step 2 正文模块分开另立真值清理卡；③ W1（12-30 09:00 上线）共享 stickersFAQs 与内链混杂已登记。",
       "cleanup_history": [
         {
           "at": "2026-12-27T20:20:12.328100+08:00",
@@ -2103,7 +2117,8 @@
       "host_decision_update_2026_12_30": {
         "host_recommendation": "选 A（去绝对化＋正文边界），但拆分质量修复与正文模块并错开 W1 干净窗；title 另案",
         "reason": "12-29 GSC：可移貼紙主行 PDP 64 imp @13.44（词总 91 imp 0 clk），戶外可移貼紙主行 PDP 25 imp @8.92（v2 21 项保护 #2）。线上 title 与 products.ts 真值源自带『無殘膠/no residue』绝对词。W1（12-30 上线）已改共享 stickersFAQs（覆盖本 PDP 的 FAQ schema）并新增 waterproof→removable 内链。建议：若 K3 优先真值止损，先单批只做 products.ts 去绝对化措辞校准（风险边界表述），title/H1 含无殘膠的改词另立 50–57 当量卡（不同批）；正文表面/时长/移除条件模块另排干净窗（并预注册保护 戶外可移貼紙 @8.92）。"
-      }
+      },
+      "approval_gate_satisfied": false
     },
     {
       "task_id": "P1-20261208-ZH-CERTIFICATES",
@@ -2122,9 +2137,9 @@
       ],
       "approval_gate": "WAITING_K3: 确认 PDP 强化字段 (规格/纸张/数量/工艺/打样) 与 blog 精准锚位置",
       "owner_lane": "ZP-daily-content",
-      "status": "WAITING_K3",
+      "status": "CLOSED_BY_K3",
       "next_check": "2026-12-30",
-      "result": "",
+      "result": "CLOSED_BY_K3 2026-12-30（K3 拍板『按最优推荐执行』采纳推荐选项 B 关闭旧卡）：原卡 write_scope 同时改 certificates PDP 与 Blog 内链属跨 URL 双变量，且 12-30 GSC（actual_data_end=12-28）证实證書印刷及全局 HOLD 證書紙/證書紙材質的主承接均在 Blog /zh-hk/blog/certificate-printing-guide/（Blog 保护资产不动）。同时避开 EXP-1223-CERT-PDP-ZH/EN 未满窗与 12-30 FAQ 卡 / 01-01 meta 卡窗口。证书簇后续统一走『实验 D7 读数完成 → 批准后的单变量卡严格串行』。关于 K3『最好是 PDP 做主承接页』偏好：已记入队列顶层 k3_directives_2026_12_30；证书若要从当前 Blog 主承接转向 PDP 主承接，须另立有 Blog 保护词的受控桥接方案经 K3 拍板，不在本卡强行切换。",
       "cleanup_history": [
         {
           "at": "2026-12-27T20:20:12.328100+08:00",
@@ -2150,7 +2165,8 @@
       "host_decision_update_2026_12_30": {
         "host_recommendation": "建议选 B（关闭/合并旧卡进统一证书序列），不要按原 write_scope 双 URL 混改",
         "reason": "12-29 GSC：證書印刷主承接是 Blog /zh-hk/blog/certificate-printing-guide/（9 imp @9.44，v2 21 项保护 #6），PDP 仅 2 imp @23.00；全局 HOLD 證書紙（Blog @8.62，40 imp 1 clk）与 證書紙材質（Blog @3.05，19 imp）主承接也全在这篇 Blog！原卡 write_scope 同时改 PDP 与 Blog 内链，既跨 URL 又触及 Blog 高保护资产；同时撞 EXP-1223-CERT-PDP-ZH/EN（actual_data_end>=12-30 未满窗）与 12-30 证书 FAQ 卡、01-01 证书 zh meta / en title 卡。建议关闭本旧卡（选 B），证书簇统一按『证书实验 D7 读数（预计 01-01）→ 批准后的单变量 meta/title/FAQ 卡严格串行』推进，Blog 保护行不拿来改锚。"
-      }
+      },
+      "approval_gate_satisfied": false
     },
     {
       "task_id": "P1-20261208-ZH-HOME-HKPRINT",
@@ -2168,9 +2184,9 @@
       ],
       "approval_gate": "WAITING_K3: 核对深圳实体表述、跨境服务边界、香港交付承诺边界与报价路径；不大幅改已守住模块",
       "owner_lane": "ZP-daily-content",
-      "status": "WAITING_K3",
+      "status": "CLOSED_BY_K3",
       "next_check": "2026-12-30",
-      "result": "",
+      "result": "CLOSED_BY_K3 2026-12-30（K3 拍板『按最优推荐执行』采纳推荐选项 B）：首页 /zh-hk/ 保持不动（未做任何代码修改），关闭本卡。理由：香港印刷 12-30 仍由首页承接但样本小，首页同时背负 banner 即日 等 v2 保护行，多品类总入口单改正文变量外溢大；WIP 容量优先给 PDP 单 URL 包（符合 K3 PDP 主承接偏好）。",
       "cleanup_history": [
         {
           "at": "2026-12-27T20:20:12.328100+08:00",
@@ -2195,7 +2211,8 @@
       "host_decision_update_2026_12_30": {
         "host_recommendation": "推荐 B（首页保持不动/暂缓关闭本卡），若 K3 坚持只准 A 单句边界真值校准",
         "reason": "12-29 GSC：香港印刷 19 imp @11.16（主承接 /zh-hk/ 自身）；同时首页还背着 v2 21 项保护 #19 banner 即日（@9.00）以及 即日急件 12 imp @10.58 等行。首页是多品类总入口，正文模块牵一发动多词，且 title 受 TITLE_WINDOW_FROZEN 保护；12-30 仅改一句实体/交付边界文案对把 香港印刷 从 11.16 推进首页的证据很弱（v2 §6.1/§11 不支持为位次臆测频繁动首页）。推荐 B 保持首页稳定；如 K3 出于公司实体/跨境边界真值目的必须修，则仅批准 A 的单句条件化校准（不动 title/H1/价格锚点/首屏模块）。"
-      }
+      },
+      "approval_gate_satisfied": false
     },
     {
       "task_id": "FIX-20261214-PAPERBAG-MOQ-Q22-ALIGN",
@@ -2251,7 +2268,8 @@
       "approval_gate_satisfied": false,
       "exact_retest_command": "python scripts/cohort-exact-window-retest.py --run --all --days 7 --start-mode clean",
       "exact_retest_registry": "scripts/cohort-exact-experiments.json",
-      "host_note_2026_12_29": "host 2026-12-29：12-29 已跑 --all 得 exit 4 DATA_NOT_YET_COMPLETE（10/10 均 4–6/7 个完整后测 PT 日，actual_data_end=2026-12-27）。自 12-30 起改用单实验分批评估（注意 --experiment 与 --all 互斥，--all 会覆盖 --experiment）：python scripts/cohort-exact-window-retest.py --run --experiment <ID> --days 7 --start-mode clean（可逗号分隔多个或重复 --experiment）。门槛：EXP-1222-EN-CATALOG-PDP 需 actual_data_end>=2026-12-28；EXP-1222-CALENDAR-PDP 需 >=2026-12-29；其余 8 个均需 >=2026-12-30。若 GSC lag 维持 2 天，预计 12-30 / 12-31 / 2027-01-01 三档 12:05 拉数后分别满足（以 actual_data_end 机器值为准，不以日历硬判）。对已 exit 0 的单实验按卡规则读数并记 ledger；未满足 exit 4 的继续 DATA_NOT_YET_COMPLETE。未改本卡 status/gate/next_check。"
+      "host_note_2026_12_29": "host 2026-12-29：12-29 已跑 --all 得 exit 4 DATA_NOT_YET_COMPLETE（10/10 均 4–6/7 个完整后测 PT 日，actual_data_end=2026-12-27）。自 12-30 起改用单实验分批评估（注意 --experiment 与 --all 互斥，--all 会覆盖 --experiment）：python scripts/cohort-exact-window-retest.py --run --experiment <ID> --days 7 --start-mode clean（可逗号分隔多个或重复 --experiment）。门槛：EXP-1222-EN-CATALOG-PDP 需 actual_data_end>=2026-12-28；EXP-1222-CALENDAR-PDP 需 >=2026-12-29；其余 8 个均需 >=2026-12-30。若 GSC lag 维持 2 天，预计 12-30 / 12-31 / 2027-01-01 三档 12:05 拉数后分别满足（以 actual_data_end 机器值为准，不以日历硬判）。对已 exit 0 的单实验按卡规则读数并记 ledger；未满足 exit 4 的继续 DATA_NOT_YET_COMPLETE。未改本卡 status/gate/next_check。",
+      "host_note_2026_12_30_pm": "12-30 12:05 k3 已跑 --all：actual_data_end=2026-12-28，EXP-1222-EN-CATALOG-PDP 已 7/7 满窗 decision=DIRECTION_IMPROVING（page weighted pos 21.1452→16.4775，−4.6677，impressions 62→178，clicks 0→0，9 improved/2 degraded pair；scale_allowed=false、direction only）。其余 9 项未完成；请 k3 在 12-31 与 01-01 的 12:05 自然窗用不带 --all 的 --experiment 命令把已达 actual_data_end 门槛的实验逐个跑出结果（例如 12-31 跑 EXP-1222-CALENDAR-PDP 若 actual_data_end>=2026-12-29，01-01 跑其余 8 个若 actual_data_end>=2026-12-30），避免 --all 因其他未满实验把已成熟实验卡在 exit 4。注意在剩余 8 个实验 D7 读数完成前，host 不得上线全局 page.tsx og:title 元数据同步（防止改证书/食品盒 PDP 的 og:title 污染剩余窗）。"
     },
     {
       "task_id": "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE",
@@ -2936,11 +2954,20 @@
       "status": "SCHEDULED",
       "next_check": "2027-01-01",
       "result": "",
-      "approval_gate_satisfied": false,
+      "approval_gate_satisfied": true,
       "host_note_2026_12_29": "host 2026-12-29 候选就绪评估（不改 status/gate/next_check）：目标 /en/product/doujinshi-printing/ 不在 10 个精确复测实验 URL 清单内，是 2027-01-01 门禁后相对干净的第一波候选（v2 §8.2 WP2）。执行前须：① K3 批准 A 或 B 单变量逐字稿（禁 A+B 同轮）；② 保护 doujin printing PDP 5 曝光 @7.60、doujinshi printing PDP 60 曝光 @12.77 及 C109 页（c109 doujin @5.34），不改 C109 页 title/正文；③ 避开 01-01 当日 blog/weekly 其他可能耦合内链包。gate 仍 false。",
       "host_decision_update_2026_12_30": {
         "host_recommendation": "推荐选 B（PDP 正文单字段模块），逐字稿已备好待 K3 勾选",
         "reason": "逐字稿见 docs/assets/2026-12-30/wp2-doujin-option-b-verbatim-draft.json（DRAFT_PROPOSED_NOT_APPROVED）。目标 PDP 不在 10 个精确复测实验内；主词 doujinshi printing 主行 72 imp @12.75 单页承接，保护 doujin printing @7.60 与 C109 两行。仍须 K3 拍板选 B（或 A）后才可将 approval_gate_satisfied 置 true，并与 01-01 其他 src 批次错批。"
+      },
+      "k3_decision_2026_12_30": {
+        "at": "2026-12-30T15:55:55+08:00",
+        "decision": "APPROVED_OPTION_B_VERBATIM_DRAFT",
+        "k3_quote": "按最优推荐执行 同时最好是PDP做主承接页",
+        "approved_draft_file": "docs/assets/2026-12-30/wp2-doujin-option-b-verbatim-draft.json",
+        "execution_owner": "host-manual-session (在 DSH 沙箱外单批执行，不走 daily 自动 READY 抢跑；因此 status 保持 SCHEDULED)",
+        "earliest_next_check": "2027-01-01",
+        "sequencing_rule": "按卡 next_check>=2027-01-01 且与 og 元数据修复错批：推荐先做全局 og:title 修复（须先等 01-01 剩余 8 实验 D7 读数后单批上线），再隔清洁间隔（约 01-03/01-04 独立 host 批）上线 doujin B，避免 og:title 变化在 doujin D7 窗内叠加混杂。"
       }
     },
     {
@@ -3080,6 +3107,29 @@
           "middleware 301 映射"
         ]
       }
+    },
+    {
+      "task_id": "QUALITY-20270101-PDP-OG-METADATA-SYNC",
+      "source_strategy": "2026-12-30 host live investigation: PDP og:title 与 <title> 错位（page.tsx 覆盖 skuSeo 漏同步 openGraph/twitter），K3 拍板包",
+      "market": "all 3 locales PDP template metadata (title sync alignment; <title>/meta unchanged)",
+      "target": "src/app/[locale]/product/[slug]/page.tsx generateMetadata og/twitter sync（影响 252 个 skuSeo locale URL 的 og:title/og:description/twitter:title/description，<title> 与 meta description 字节不变）",
+      "evidence": [
+        "docs/2026-12-30-pdp-og-title-mismatch-root-cause-and-k3-pack.md",
+        "docs/assets/2026-12-30/pdp-og-metadata-mismatch-fix-pack.json",
+        "docs/assets/2026-12-30/pdp-og-fix-sandbox-tsc-result.json（沙盒全仓 tsc exit 0）"
+      ],
+      "score": 90,
+      "score_model": "host-og-title-brand-mismatch-root-cause",
+      "status": "SCHEDULED",
+      "approval_gate_satisfied": false,
+      "next_check": "2027-01-01",
+      "owner_lane": "host-manual-session",
+      "write_scope": [
+        "仅 src/app/[locale]/product/[slug]/page.tsx 的 generateMetadata 内指定 old_block_exact → new_block_verified（见 fix-pack JSON）；严禁混入 seo.ts 的 og:image 404 修改或任何页面正文/title/meta 改动"
+      ],
+      "approval_gate": "须 K3 明确批准 P0-META-OG-PDP-TITLE-SYNC-20261230 及 A→B 排队顺序后，由 host 置 approval_gate_satisfied=true；执行前须确认剩余 8 个 D7 实验已读数或获 K3 明确豁免，且在独立 src 批次单独 safe-push，上线后跑 ≥12 PDP 基线 <title>/meta 不变与 og/twitter 同步探针。",
+      "result": "",
+      "created_at": "2026-12-30T15:57:40+08:00"
     }
   ],
   "last_review": {
@@ -3200,6 +3250,16 @@
           "k3_decision_brief"
         ]
       }
+    ]
+  },
+  "k3_directives_2026_12_30": {
+    "at": "2026-12-30T15:55:55+08:00",
+    "by": "K3",
+    "verbatim_quote": "按最优推荐执行 同时最好是PDP做主承接页",
+    "applied_principles": [
+      "交易型带钱词目标落地页（target_url）默认优先选择 PDP（产品详情页）作为主承接页，与 K3 12-28 月曆 D4 PDP 主承接拍板一致。",
+      "同时必须如实并列报告 observed_main_page（Google 当前实际主承接页）与 target_url；既有 Blog/category 已守住的高位/HOLD 资产不删文、不改 canonical 强切，而是通过桥接模块/自然内链把买家导向 PDP，避免伤现有资产。",
+      "本轮已执行/排队项均对齐 PDP 优先：removable Step 1 直接改 removable PDP 首屏真值；WP2 doujin 选 B（直接强化 doujinshi PDP）；证书旧卡关闭以避免 Blog+PDP 双 URL 混改，证书未来若要让 PDP 取代 Blog 成为主承接须另立有保护的迁移/桥接方案经 K3 拍板。"
     ]
   }
 }

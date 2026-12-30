@@ -1,0 +1,63 @@
+{
+  "verified_at_local": "2026-12-30T15:56:59+0800",
+  "commit_sha": "625facece175d690b34e1bd8681999c2b3d143bf",
+  "cf_check_run": "https://github.com/zprintprohk-rgb/zprintpro/runs/163119885839",
+  "method_note": "All DOM assertions run on HTML after stripping <script> tags (RSC Flight payload excluded from DOM text checks).",
+  "all_pass": true,
+  "results": [
+    {
+      "url": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+      "status": 200,
+      "checks": {
+        "http_200": true,
+        "title_unchanged": true,
+        "h1_unchanged": true,
+        "meta_description_unchanged": true,
+        "og_title_unchanged_scope_isolated": true,
+        "hero_description_matches_new_approved": true,
+        "rendered_li_feature_exact_match": true,
+        "no_chinese_feature_key_in_rendered_dom": true
+      },
+      "all_pass": true,
+      "remaining_out_of_scope_claims_still_present": {
+        "body_or_faq_without_residue_or_90day": true
+      }
+    },
+    {
+      "url": "https://zprintpro.com/en/product/removable-stickers/",
+      "status": 200,
+      "checks": {
+        "http_200": true,
+        "title_unchanged": true,
+        "h1_unchanged": true,
+        "meta_description_unchanged": true,
+        "og_title_unchanged_scope_isolated": true,
+        "hero_description_matches_new_approved": true,
+        "rendered_li_feature_exact_match": true,
+        "no_chinese_feature_key_in_rendered_dom": true
+      },
+      "all_pass": true,
+      "remaining_out_of_scope_claims_still_present": {
+        "body_or_faq_without_residue_or_90day": true
+      }
+    },
+    {
+      "url": "https://zprintpro.com/ja/product/removable-stickers/",
+      "status": 200,
+      "checks": {
+        "http_200": true,
+        "title_unchanged": true,
+        "h1_unchanged": true,
+        "meta_description_unchanged": true,
+        "og_title_unchanged_scope_isolated": true,
+        "hero_description_matches_new_approved": true,
+        "rendered_li_feature_exact_match": true,
+        "no_chinese_feature_key_in_rendered_dom": true
+      },
+      "all_pass": true,
+      "remaining_out_of_scope_claims_still_present": {
+        "body_or_faq_without_residue_or_90day": true
+      }
+    }
+  ]
+}

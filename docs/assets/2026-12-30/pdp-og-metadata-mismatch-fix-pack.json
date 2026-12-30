@@ -1,0 +1,45 @@
+{
+  "status": "DRAFT_PROPOSED_NOT_APPROVED",
+  "approval_gate_satisfied": false,
+  "generated_at_local": "2026-12-30T15:55:38.545203+08:00",
+  "proposed_package_id": "P0-META-OG-PDP-TITLE-SYNC-20261230",
+  "priority_recommendation": "P0-A2（在 8 个未满 D7 实验读数完成之后的独立单批上线，不与任何页面内容包同批）",
+  "root_cause_verified": [
+    "src/lib/seo.ts 第 984–986 行：openGraph.title 写死为 `${name} | ${siteConfig.name}`，其中 siteConfig.name = 智印港（zh 品牌默认名），导致 en/ja PDP 的 og:title 也全部带中文品牌 | 智印港；且 openGraph.description 来自 baseDesc.slice(0,100) 拼接（线上实测出现 '...shoFree design help...' 断句乱码）；该函数不返回 twitter 字段。",
+    "src/app/[locale]/product/[slug]/page.tsx 原 121–138 行：当 skuSeo（或 coreSeo）存在时，用 ...metadata 展开后只覆盖顶层 title 和 description，未同步 openGraph.title/description，也未覆盖根布局默认的 twitter:title（实测 en 页 twitter:title = 'ZprintPro | Custom Printing Service Online'，ja 页 = 'ZprintPro | 印刷サービス'）。",
+    "后果（已线上实测 + 官方 GSC API 证实）：每个有 skuSeo 的 PDP 页面同时存在 3 套标题身份（<title>、og:title、twitter:title）且 og:title 带中文品牌。以 /en/product/small-batch-stickers/ 为例，GSC URL Inspection API 实测该页 INDEXING_ALLOWED、lastCrawlTime=2026-12-25T01:54:54Z（抓取很新），WebSearch 索引代理标题与线上 og:title 一字不差（Small Batch Stickers / Label Printing | Waterproof & Die-Cut Labels | 智印港），而非线上 <title>（Small Batch Stickers from $0.45 | 10pcs | ZprintPro）——强烈指向 Google SERP title link 取用了 og:title（因果方向明确标注为观察相关性 + 字段一致铁证，非 Google 官方内部日志）。"
+  ],
+  "blast_radius": {
+    "file": "src/app/[locale]/product/[slug]/page.tsx（仅 generateMetadata 函数内 1 处块替换，不动组件渲染逻辑）",
+    "sku_seo_entries": 84,
+    "locale_title_pairs": 252,
+    "note": "同时覆盖 coreSeo / rushDescriptions 分支（均走同一同步返回）。所有 <title> 与 <meta name='description'> 字符串与原优先级逐字节保持一致（代码用 baseTitleStr/baseDescriptionStr 保证非 null string）。变更字段仅为 openGraph.title/description/siteName 与 twitter.title/description/card。"
+  },
+  "target_file": "src/app/[locale]/product/[slug]/page.tsx",
+  "old_block_exact": "  // 优先：SKU 级 SEO 数据（来自 zprintpro-sku-seo-data.csv）— 78 个 SKU\n  const skuSeo = getSkuSeo(slug);\n  if (skuSeo?.seo?.[locale]) {\n    return {\n      ...metadata,\n      title: skuSeo.seo[locale].title || metadata.title,\n      description: skuSeo.seo[locale].description || metadata.description,\n      // 2026-10-12 B1a: meta keywords 渲染全站移除 (spam 指纹去毒)\n    };\n  }\n\n  // 兼容：核心分类 SEO（5 个）— 旧路径\n  const coreSeo = getProductSeo(slug);\n  if (coreSeo?.[locale]) {\n    return {\n      ...metadata,\n      title: coreSeo[locale].title || metadata.title,\n      description: coreSeo[locale].description || metadata.description,\n      // 2026-10-12 B1a: meta keywords 渲染全站移除 (spam 指纹去毒)\n    };\n  }\n\n  if (rushDescriptions[locale]?.[product.category_slug]) {\n    return {\n      ...metadata,\n      description: rushDescriptions[locale][product.category_slug],\n    };\n  }\n  \n  return metadata;",
+  "new_block_verified": "  // 优先：SKU 级 SEO 数据（来自 zprintpro-sku-seo-data.csv）\n  // 修复（K3 拍板后）：覆盖顶层 title/description 时同步 openGraph 与 twitter，消除 og:title 残留旧 name + 智印港后缀、twitter:title 通用兜底问题\n  // <title> 与 <meta name=\"description\"> 取值优先级与原文逐字一致（skuSeo > coreSeo > rushDescriptions 的 description 覆盖 > base metadata）\n  const skuSeo = getSkuSeo(slug);\n  const coreSeo = getProductSeo(slug);\n  const baseTitleStr = typeof metadata.title === 'string' ? metadata.title : '';\n  const baseDescriptionStr = typeof metadata.description === 'string' ? metadata.description : '';\n  let resolvedTitle: string = baseTitleStr;\n  let resolvedDescription: string = baseDescriptionStr;\n  let hasMetadataOverride = false;\n  if (skuSeo?.seo?.[locale]) {\n    resolvedTitle = skuSeo.seo[locale].title || baseTitleStr;\n    resolvedDescription = skuSeo.seo[locale].description || baseDescriptionStr;\n    hasMetadataOverride = true;\n  } else if (coreSeo?.[locale]) {\n    resolvedTitle = coreSeo[locale].title || baseTitleStr;\n    resolvedDescription = coreSeo[locale].description || baseDescriptionStr;\n    hasMetadataOverride = true;\n  } else if (rushDescriptions[locale]?.[product.category_slug]) {\n    resolvedDescription = rushDescriptions[locale][product.category_slug];\n    hasMetadataOverride = true;\n  }\n  if (!hasMetadataOverride) {\n    return metadata;\n  }\n  const baseOpenGraph = metadata.openGraph && typeof metadata.openGraph === 'object' ? metadata.openGraph : {};\n  return {\n    ...metadata,\n    title: resolvedTitle,\n    description: resolvedDescription,\n    openGraph: {\n      ...baseOpenGraph,\n      title: resolvedTitle,\n      description: resolvedDescription,\n      siteName: locale === 'zh-hk' ? '智印港' : 'ZprintPro',\n    },\n    twitter: {\n      card: 'summary_large_image' as const,\n      title: resolvedTitle,\n      description: resolvedDescription,\n    },\n  };",
+  "sandbox_tsc_verification": {
+    "method": "复制全量 src + tsconfig.json 到 gitignored .hermes/tmp/og-patch-sim，junction node_modules，应用替换块后跑全仓 npx tsc --noEmit --incremental false -p <sandbox tsconfig>",
+    "exit_code": 0,
+    "note": "迭代过程中真实 tsc 曾抓出 metadata.title 的 null 联合类型错误，已用 baseTitleStr/baseDescriptionStr 修正并复跑到 exit 0 才定稿。"
+  },
+  "separate_finding_not_bundled": {
+    "og_image_404": "src/lib/seo.ts 第 991 行 openGraph.images 固定拼 `${siteConfig.url}/images/products/${slug}.webp`；线上 doujinshi-printing 与 small-batch-stickers 的 og:image meta 实测为该 URL，且 HEAD 请求均返回 HTTP 404 Not Found。按单变量纪律不混入本补丁，建议后续另立 og:image 真图修复卡（用 getProductMainImage(product, locale) 同源图）。"
+  },
+  "why_not_today_2026_12_30": [
+    "1) 这是 252 URL 的模板级耦合元数据变更（v2 §8.6 coupled_experiment），且 og:title 是 Google SERP title link 的候选来源之一，在证书（zh/en certificates PDP）、food-boxes 等仍在跑的 8 个精确复测实验（需 actual_data_end>=2026-12-30）未读数前上线，会改变这些实验页的 og:title/潜在 SERP 标题，污染剩余 8 个 D7 观察窗。",
+    "2) K3 已于 12-30 15:44 要求『最好是 PDP 做主承接页』；修复 og:title 使 Google 更可能展示已定为 PDP 主承接的 <title>（en/ja 带 ZprintPro 而非 智印港），正符合 K3 品牌与 PDP 战略方向，但须等剩余实验读数保护期后单批上线并申报为耦合修复。"
+  ],
+  "recommended_execution_sequence": [
+    "步骤 0（今天 12-30 已完成）：removable Step 1（products.ts 单 SKU 去绝对化）与纯只读诊断已执行；未碰 page.tsx。",
+    "步骤 1（2027-01-01 12:05 k3 刷新 GSC 后，机器门槛 actual_data_end>=2026-12-30）：k3/host 以 --experiment 跑完剩余 8 个实验 D7 复测（另 EXP-1222-CALENDAR-PDP 需 actual_data_end>=2026-12-29，预计 12-31 12:05 后可先单跑）。未 exit 0 的实验仍保持 DATA_NOT_YET_COMPLETE，不能伪造完成。",
+    "步骤 2（全部或剩余可放行窗口确认后、独立 src 批次，预计 01-01 晚或 01-02）：host 应用本包逐字替换块到真实 page.tsx → npx tsc --noEmit → guards → 单独一次 safe-push → CF success → 线上抽查 ≥12 个 PDP（含 en/ja/zh、HOLD 与非 HOLD）断言：<title> 与 meta description 与上线前 100% 相等、og:title == <title>、twitter:title == <title>、og:site_name（en/ja 为 ZprintPro、zh 为 智印港）、canonical/hreflang/JSON-LD 不变。",
+    "步骤 3（在步骤 2 之后另隔清洁间隔，建议 ≥48h 或明确独立窗口，预计 01-03/01-04）：再单独放行已获批的 WP2 doujin B 包（避免 og 变更在 doujin B 的 D7 窗内叠加混杂）。"
+  ],
+  "protected_verification_plan": {
+    "title_unchanged": "上线前抓取 ≥12 个代表 PDP 的 <title> 与 meta description 存 JSON，上线后逐字节相等",
+    "og_sync": "og:title 与 <title> 相等、twitter:title 与 <title> 相等、og:description 与 meta description 相等",
+    "brand_rule": "en/ja 的 og:title 与 og:site_name 不再出现『智印港』；zh-hk 为 智印港",
+    "business_boundary": "CTR 与点击改善在 D14/D28 同成员对照评估，不把上线即时报表当因果"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sandbox_tsc_exit": 0,
+  "sandbox_tsc_output": "",
+  "replacement_block_ts": "  // 优先：SKU 级 SEO 数据（来自 zprintpro-sku-seo-data.csv）\n  // 修复（K3 拍板后）：覆盖顶层 title/description 时同步 openGraph 与 twitter，消除 og:title 残留旧 name + 智印港后缀、twitter:title 通用兜底问题\n  // <title> 与 <meta name=\"description\"> 取值优先级与原文逐字一致（skuSeo > coreSeo > rushDescriptions 的 description 覆盖 > base metadata）\n  const skuSeo = getSkuSeo(slug);\n  const coreSeo = getProductSeo(slug);\n  const baseTitleStr = typeof metadata.title === 'string' ? metadata.title : '';\n  const baseDescriptionStr = typeof metadata.description === 'string' ? metadata.description : '';\n  let resolvedTitle: string = baseTitleStr;\n  let resolvedDescription: string = baseDescriptionStr;\n  let hasMetadataOverride = false;\n  if (skuSeo?.seo?.[locale]) {\n    resolvedTitle = skuSeo.seo[locale].title || baseTitleStr;\n    resolvedDescription = skuSeo.seo[locale].description || baseDescriptionStr;\n    hasMetadataOverride = true;\n  } else if (coreSeo?.[locale]) {\n    resolvedTitle = coreSeo[locale].title || baseTitleStr;\n    resolvedDescription = coreSeo[locale].description || baseDescriptionStr;\n    hasMetadataOverride = true;\n  } else if (rushDescriptions[locale]?.[product.category_slug]) {\n    resolvedDescription = rushDescriptions[locale][product.category_slug];\n    hasMetadataOverride = true;\n  }\n  if (!hasMetadataOverride) {\n    return metadata;\n  }\n  const baseOpenGraph = metadata.openGraph && typeof metadata.openGraph === 'object' ? metadata.openGraph : {};\n  return {\n    ...metadata,\n    title: resolvedTitle,\n    description: resolvedDescription,\n    openGraph: {\n      ...baseOpenGraph,\n      title: resolvedTitle,\n      description: resolvedDescription,\n      siteName: locale === 'zh-hk' ? '智印港' : 'ZprintPro',\n    },\n    twitter: {\n      card: 'summary_large_image' as const,\n      title: resolvedTitle,\n      description: resolvedDescription,\n    },\n  };",
+  "og_image_404_note": "seo.ts openGraph.images 固定拼 /images/products/{slug}.webp，线上 doujinshi/small-batch 实测 HEAD 404；未混入本 title/og 同步补丁，另列独立发现",
+  "live_og_image_meta_values": {
+    "https://zprintpro.com/en/product/doujinshi-printing/": [
+      "https://zprintpro.com/images/products/doujinshi-printing.webp"
+    ],
+    "https://zprintpro.com/en/product/small-batch-stickers/": [
+      "https://zprintpro.com/images/products/small-batch-stickers.webp"
+    ]
+  }
+}
