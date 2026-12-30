@@ -716,7 +716,7 @@ export const products: Product[] = [
     category: 'stickers',
     category_slug: 'stickers',
     name: '防水貼紙 / 戶外貼紙 訂製 | PVC 防水 / 異形貼紙', nameEn: 'Waterproof Stickers / Outdoor Stickers | Waterproof & Die-Cut', nameJa: '防水ステッカー / 屋外ステッカー | 防水ステッカー / ダイカット', title_zh: '防水貼紙 / 戶外貼紙 訂製 10個起印 · 時效以報價確認 · 智印港',
-    description: '防水貼紙 / 戶外貼紙 PVC材質，防水防曬耐磨，適合戶外使用、產品標籤、車身貼紙、設備標識、活動紀念。5-7 天交期，DHL 全球 2-4 天。', descriptionEn: 'Waterproof stickers / outdoor stickers PVC with excellent water, UV, and abrasion resistance. Perfect for outdoor use, product labels, car decals, equipment signs, event souvenirs. 5-7 day turnaround, DHL global 2-4 days.', descriptionJa: '防水ステッカー / 屋外ステッカー PVC、防水・UV・耐摩耗性に優れる。屋外使用、製品ラベル、車用ステッカー、設備サイン、記念品に最適。5-7日納期, DHL グローバル 2-4日。', description_zh: '防水貼紙 / 戶外貼紙 PVC材質，防水防曬耐磨，適合戶外使用、產品標籤、車身貼紙、設備標識、活動紀念。',
+    description: '防水貼紙 / 戶外貼紙 PVC 或 PP 合成紙面材，防水耐磨，適合戶外設備標識、產品包裝標貼與車身貼紙。10 張起印，交期與國際配送時效以正式報價確認為準。', descriptionEn: 'Waterproof stickers / outdoor stickers in PVC or PP synthetic stock — water- and abrasion-resistant for equipment labels, outdoor signage and product packaging. 10 pcs MOQ; lead time and international shipping confirmed at quote.', descriptionJa: '防水ステッカー / 屋外ステッカー。PVCまたはPP合成紙面材で耐水・耐摩耗性に優れ、設備表示・屋外ラベル・製品包装に適します。10枚から。納期と国際配送日数は正式見積もりで確認します。', description_zh: '防水貼紙 / 戶外貼紙 PVC材質，防水防曬耐磨，適合戶外使用、產品標籤、車身貼紙、設備標識、活動紀念。',
     features: [
       '面材：PVC 防水或 PP 合成紙，戶外短期耐候',
       '可選啞膜／光膜覆膜，提升耐磨與抗污',

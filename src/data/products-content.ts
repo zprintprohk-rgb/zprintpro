@@ -1330,257 +1330,63 @@ export const productsContent: Record<string, ProductContentEntry> = {
 <p><em>ジープリント (ZprintPro) は彩龍印刷が運営する国際印刷サービスブランド。アジア自社工場から日本・全球に DHL Express 2-4 日配送。FSC 認証紙材、ISO 12647 色彩管理、品質管理。</em></p>`,
   },
   'waterproof-stickers': {
-    longDescription: `<h3>材質與紙張對比</h3>
-<p>本類產品常用 3 種紙材，分別適用不同預算與使用場景：</p>
+    longDescription: `<h3>面材與加工選項（依本 SKU 規格）</h3>
+<p>本頁防水貼紙（產品編號 ST-001）最少 10 張起印，面材提供兩種選擇：<strong>PVC 防水面材</strong>與 <strong>PP 合成紙面材</strong>，均可配啞膜或光膜覆膜，並支援異形模切。印刷方式按訂單數量採四色數碼或柯式，配合 ICC 色彩管理，並可在印刷稿加入序號、條碼或 QR Code 等可變資料。</p>
 <table>
-  <thead><tr><th>紙材</th><th>特性</th><th>適用場景</th></tr></thead>
+  <thead><tr><th>選項</th><th>本 SKU 提供規格</th><th>選型建議</th></tr></thead>
   <tbody>
-    <tr class="border-b border-gray-200"><td>銅版紙貼紙</td><td>紙質基材，色彩鮮豔、成本最低、撕下不留殘膠可選</td><td>室內產品標籤、短期促銷、活動贈品</td></tr>
-    <tr class="border-b border-gray-200"><td>PVC / 合成紙貼紙</td><td>塑膠基材，防水防曬耐磨耐刮，戶外耐候 3-12 個月</td><td>戶外標籤、電器防偽、食品包裝</td></tr>
-    <tr><td>透明 PET 貼紙</td><td>透明基材，貼合後呈現「無標籤」高級感，支援白墨托底</td><td>美妝精華、香水、飲品、禮盒封口</td></tr>
+    <tr><td>面材</td><td>PVC 防水／PP 合成紙</td><td>需接觸水汽或經常擦拭的位置可優先評估 PVC 防水；一般戶外或產品包裝標貼可按預算與貼附面評估 PP 合成紙</td></tr>
+    <tr><td>覆膜</td><td>光膜／啞膜</td><td>光膜表面光亮；啞膜反光較低。覆膜有助隔開表面水汽與日常摩擦</td></tr>
+    <tr><td>形狀與尺寸</td><td>最小約 10×10mm，最大約 300×400mm（依稿而定）；支援異形模切</td><td>異形外框建議避免過細尖角或過窄線條，印前會檢查刀模線與安全距離</td></tr>
+    <tr><td>可變資料</td><td>支援序號／條碼／QR Code</td><td>適合設備資產編號、批次標示；大量可變資料需先確認檔案格式與數量</td></tr>
   </tbody>
 </table>
-
-<h3>工藝選擇</h3>
-<p>可選 4 種印刷與後加工藝組合，根據品牌定位與使用場景搭配：</p>
+<h3>防水、耐候與使用環境的真實邊界</h3>
+<p>防水貼紙的耐水與耐用表現並非單一固定年限，實際效果受面材（PVC 或 PP 合成紙）、覆膜、背膠型號、貼附表面是否乾淨乾燥，以及日照強度、雨水浸洗和清潔劑接觸等因素影響。本產品常見於設備標識、倉庫貨架標貼、戶外器材標示、飲品或冷藏包裝外層標籤等需要耐水的位置。</p>
+<p>若貼紙需要長期承受強烈陽光直射、反覆浸水或戶外化學品接觸，建議在正式報價時說明使用環境與貼附材質，由雙方確認合適的面材與覆膜組合；大批量生產前應先在實際貼附表面上測試。</p>
+<h3>防水與可移貼紙不要混淆</h3>
+<p>「防水」指面材與印刷的耐水能力，不等於撕下後沒有殘膠或可以反覆重貼。如果你的主要需求是短期展示、日後需要把貼紙撕下來，請另行比較可移背膠類型的 <a href="/zh-hk/product/removable-stickers/">可移貼紙</a>（殘膠情況受表面材質、張貼時間與移除方式影響，以該頁與訂單確認為準）；需要常規防水標貼則留在本頁報價即可。更多貼紙類型可瀏覽 <a href="/zh-hk/category/stickers/">貼紙產品分類</a>。</p>
+<h3>入稿規格與報價所需資料</h3>
+<p>建議提供 300 DPI 解像度、CMYK 色彩模式、四邊 3mm 出血、字體轉外框的印刷檔；異形模切請附上刀模線檔案。我們提供印前刀模線與安全距離檢查，標準生產時效與國際／本地配送安排以正式報價確認為準。</p>
+<p>經 WhatsApp 查詢時一次提供以下資料可加快報價：成品尺寸（mm）、數量、面材（PVC 防水／PP 合成紙）、形狀（方／圓／異形）、覆膜（光膜／啞膜）、是否可變資料、貼附表面與使用環境、交貨地與期望日期。頁面顯示的分檔價格為指定配置參考價，最終總價以人工確認的正式報價為準。</p>`,
+    longDescriptionEn: `<h3>Face Stock and Finishing Options (Verified SKU Specs)</h3>
+<p>ZprintPro waterproof stickers (SKU ST-001) start at 10 pieces per order. Two face stocks are offered: <strong>PVC waterproof</strong> and <strong>PP synthetic paper</strong>, both available with gloss or matte lamination and custom die-cutting. Printing uses four-color digital or offset depending on quantity, with ICC color management and optional variable data such as serial numbers, barcodes or QR codes.</p>
 <table>
-  <thead><tr><th>工藝</th><th>效果說明</th></tr></thead>
+  <thead><tr><th>Option</th><th>Specification for this SKU</th><th>How to choose</th></tr></thead>
   <tbody>
-    <tr class="border-b border-gray-200"><td>光膜覆膜</td><td>表面光亮防水，提升色彩飽和度</td></tr>
-    <tr class="border-b border-gray-200"><td>啞膜覆膜</td><td>表面霧面，降低反光，防指紋</td></tr>
-    <tr class="border-b border-gray-200"><td>異形模切</td><td>任意形狀裁切：圓形、星形、品牌剪影輪廓</td></tr>
-    <tr><td>吻切（Kiss-cut）</td><td>只切面材保留底紙，方便撕取，多用於貼紙集</td></tr>
+    <tr><td>Face stock</td><td>PVC waterproof or PP synthetic paper</td><td>Consider PVC waterproof for surfaces exposed to water splashes or frequent wiping; evaluate PP synthetic by budget and application for general labels</td></tr>
+    <tr><td>Lamination</td><td>Gloss or matte</td><td>Gloss gives a shiny surface; matte reduces glare. Lamination adds a protective layer over the print</td></tr>
+    <tr><td>Size and shape</td><td>Approx. 10×10mm to 300×400mm depending on artwork; custom die-cut supported</td><td>Avoid very narrow points or thin bridges on intricate outlines; dieline and safe-margin checks are included before print</td></tr>
+    <tr><td>Variable data</td><td>Serial numbers, barcodes and QR codes</td><td>Useful for asset labels and batch marking; large variable-data files are confirmed by format and quantity first</td></tr>
   </tbody>
 </table>
-
-<h3>印刷工藝說明</h3>
-<ul>
-  <li>模切時需預留足夠線寬（≥0.5mm）與橋位，避免細節斷裂</li>
-  <li>支援可變 QR Code 與流水號印刷，方便企業進行渠道管理與批次追溯</li>
-  <li>防水貼紙適用食品外包裝（材料合規以訂單確認）</li>
-</ul>
-
-<h3>已服務的本地客戶</h3>
-<p>智印港（ZprintPro）已為多個國際零售品牌、文創市集、咖啡店提供貼紙印製服務。10 張起印，深圳平湖廠房直送，DHL Express / FedEx 國際配送。</p>
-
-<h3>可選加值服務</h3>
-<p>可加燙金、燙銀、玫瑰金、局部 UV、防偽 VOID 留字、螢光夜光等加值工藝。支援可變資料印刷。</p>
-
-<p><em>智印港 (ZprintPro) 為彩龍印刷旗下國際印刷服務品牌，深圳平湖廠房，DHL Express / FedEx 全球配送（運費與時效以報價確認）。FSC 認證紙材、ISO 12647 色彩管理、品質管理。</em></p>
-`,
-    longDescriptionEn: `<h3>Waterproof Stickers for Global Brands</h3>
-<p>ZprintPro waterproof stickers are engineered for outdoor labels, product packaging, car decals, and equipment tags across the US, UK, Australia, and global markets. Built on PVC or PP synthetic facestock with water-resistant inks, our stickers withstand rain, UV exposure, and abrasion. Optional matte or gloss lamination extends outdoor life to 3-5 years, while die-cut shapes and variable QR codes enable batch control and brand tracking. 100-sticker MOQ, with same-day sampling for small batches.</p>
-
-<h3>Material & Durability Comparison</h3>
-<table class="w-full border-collapse my-4 text-sm">
-  <thead>
-    <tr class="bg-[#2873F5] text-white">
-      <th class="p-2 text-left">Material</th>
-      <th class="p-2 text-center">Waterproof</th>
-      <th class="p-2 text-center">UV Resistance</th>
-      <th class="p-2 text-center">Outdoor Life</th>
-      <th class="p-2 text-left">Best For</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr class="border-b"><td class="p-2 font-medium">PVC Film</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">3-5 years</td><td class="p-2">Outdoor labels, car decals</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">PP Synthetic</td><td class="p-2 text-center">★★★★</td><td class="p-2 text-center">★★★★</td><td class="p-2 text-center">2-3 years</td><td class="p-2">Product packaging, equipment tags</td></tr>
-    <tr class="border-b"><td class="p-2 font-medium">Clear PET</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★</td><td class="p-2 text-center">2-4 years</td><td class="p-2">Bottle labels, gift seals</td></tr>
-    <tr class="bg-gray-50"><td class="p-2 font-medium">Vinyl (Cast)</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">5-7 years</td><td class="p-2">Vehicle wraps, premium decals</td></tr>
-  </tbody>
-</table>
-
-<h3>Lamination & Finish Options</h3>
-<table class="w-full border-collapse my-4 text-sm">
-  <thead>
-    <tr class="bg-[#2873F5] text-white">
-      <th class="p-2 text-left">Finish</th>
-      <th class="p-2 text-left">Effect</th>
-      <th class="p-2 text-center">Lead Time</th>
-      <th class="p-2 text-center">Cost Add</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr class="border-b"><td class="p-2 font-medium">Gloss Lamination</td><td class="p-2">High-shine, color saturation</td><td class="p-2 text-center">+0 days</td><td class="p-2 text-center">from HK$150</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">Matte Lamination</td><td class="p-2">Soft-touch, anti-glare</td><td class="p-2 text-center">+0 days</td><td class="p-2 text-center">from HK$150</td></tr>
-    <tr class="border-b"><td class="p-2 font-medium">Die-Cut Shapes</td><td class="p-2">Custom outlines, kiss-cut available</td><td class="p-2 text-center">+1 day</td><td class="p-2 text-center">from HK$200</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">Variable QR / Serial Numbers</td><td class="p-2">Batch tracking, anti-counterfeit</td><td class="p-2 text-center">+1 day</td><td class="p-2 text-center">At quote</td></tr>
-    <tr class="bg-gray-50"><td class="p-2 font-medium">Removable Adhesive</td><td class="p-2">Clean removal, no residue</td><td class="p-2 text-center">+0 days</td><td class="p-2 text-center">At quote</td></tr>
-  </tbody>
-</table>
-
-<h3>Why Choose ZprintPro?</h3>
-<ul>
-  <li><strong>Certified Safe:</strong> SGS migration tested, heavy-metal-free inks, suitable for food-contact outer packaging.</li>
-  <li><strong>Low MOQ with Same-Day Sampling:</strong> 100-sticker minimum, same-day digital proofing for batches under 500.</li>
-  <li><strong>Free Die-Cut Design:</strong> Custom shapes at no extra charge. Submit your outline (AI/PDF) and we prep the file for production.</li>
-  <li><strong>Variable Data Printing:</strong> Per-sticker QR codes or serial numbers for inventory, anti-counterfeit, and event check-in.</li>
-</ul>
-
-<p><strong>Certified Quality & Global Delivery:</strong> Production runs on <strong>quality-managed</strong> lines with <strong>ISO 12647-2</strong> color management, <strong>FSC</strong>-certified paper, and 4-color offset presses. Free <strong>DHL Express</strong> worldwide shipping on qualifying orders.</p>
-
-<h3>Use Cases & Industries</h3>
-<p>Best fit for skincare and cosmetics brands whose 500-2,000 sticker runs go on product packaging for retail shelves, craft beverage producers needing 200-500 bottle labels for limited releases, and e-commerce sellers running 1,000+ unit batches for monthly shipments. PVC withstands 3+ years outdoor exposure. International orders ship via DHL Express in 2-4 days to UK, Australia, Korea, Singapore, and UAE.</p>
-
-<h3>Frequently Asked Questions</h3>
-<details class="my-2"><summary><strong>Are the stickers truly waterproof?</strong></summary><p>Yes. PVC film stickers with our lamination are fully waterproof — they survive rain, dishwashers, freezers, and brief submersion. PP synthetic stickers are water-resistant (suitable for short outdoor exposure and damp environments).</p></details>
-<details class="my-2"><summary><strong>What shapes and sizes can you cut?</strong></summary><p>Any custom shape from 10×10mm to 300×300mm. Circles, squares, ovals, stars, hearts, and irregular logo outlines are all supported. Submit your die-cut line in AI or PDF format.</p></details>
-<details class="my-2"><summary><strong>Will the colors fade in sunlight?</strong></summary><p>PVC film with our UV-resistant lamination maintains color for 3-5 years outdoors. For high-sun or coastal environments, choose cast vinyl (5-7 year outdoor life).</p></details>
-<details class="my-2"><summary><strong>Can I get a sample before ordering?</strong></summary><p>Yes. We offer same-day digital sampling for batches under 500 stickers. Physical printed samples ship via DHL Express and arrive in 2-4 business days.</p></details>
-<details class="my-2"><summary><strong>Do you offer removable adhesive?</strong></summary><p>Yes. Our removable adhesive is repositionable 3-5 times on smooth surfaces and leaves no residue. Perfect for short-term campaigns, events, and rental equipment.</p></details>
-<details class="my-2"><summary><strong>How do I order different designs on one sheet?</strong></summary><p>Submit multiple AI/PDF files or one combined file with separate layers. We'll arrange them on the print sheet for optimal material use.</p></details>
-
-`,
-    longDescriptionJa: `<h3>素材材質対比</h3>
-<p>防水ステッカーは 4 種類の基材から選択、用途と予算に応じて最適化。</p>
+<h3>Realistic Boundaries of Water Resistance and Outdoor Durability</h3>
+<p>There is no single fixed service-life number for every outdoor sticker job. Actual durability depends on the face stock (PVC waterproof or PP synthetic), lamination, adhesive, surface cleanliness and dryness, UV exposure, rain, immersion and cleaning agents. Typical uses include equipment identification labels, warehouse bin labels, outdoor gear tags and outer packaging labels on drinks or chilled goods.</p>
+<p>If your labels will face constant direct sunlight, repeated soaking or chemical contact, state the application surface and environment when requesting a quote so stock and lamination can be matched to the job. Test adhesion on the actual surface before committing to a large run.</p>
+<h3>Waterproof Is Not the Same as Removable</h3>
+<p>Water resistance refers to the face stock and print resisting water — it does not mean a sticker peels off cleanly or can be repositioned repeatedly. If you are labelling glass storefronts, windows or short-term displays and need an adhesive designed for later removal, compare our <a href="/en/product/removable-stickers/">removable stickers</a> instead (residue after removal still depends on surface, dwell time and peeling method). For other sticker types, see the <a href="/en/category/stickers/">stickers category</a>.</p>
+<h3>Artwork Guidelines and What to Send for a Quote</h3>
+<p>Recommended file setup: 300 DPI resolution, CMYK color mode, 3mm bleed on all sides, fonts converted to outlines, plus a separate dieline layer for custom shapes. We check dielines and safe margins before production. Production and shipping lead times are confirmed on the formal quote.</p>
+<p>To get an accurate WhatsApp quote in one pass, send: finished size (mm), quantity, face stock (PVC waterproof or PP synthetic), shape (square, round or custom), lamination (gloss or matte), whether variable data is needed, application surface and environment, delivery country and target date. On-page tier prices are reference prices for specific listed configurations; the final total price is confirmed in a formal quote.</p>`,
+    longDescriptionJa: `<h3>面材と加工オプション（本SKUの確認済み仕様）</h3>
+<p>当ページの防水ステッカー（SKUコード ST-001）は10枚からご注文いただけます。面材は<strong>PVC防水面材</strong>と<strong>PP合成紙面材</strong>の2種類で、グロスまたはマットラミネート、型抜き（ダイカット）に対応しています。印刷は数量に応じて4色デジタルまたはオフセット印刷を行い、ICCカラーマネジメントと、連番・バーコード・QRコードなどの可変データ印刷に対応しています。</p>
 <table>
-  <thead>
-    <tr><th>素材</th><th>厚み</th><th>防水性</th><th>適用場景</th></tr>
-  </thead>
+  <thead><tr><th>項目</th><th>本SKUの仕様</th><th>選び方の目安</th></tr></thead>
   <tbody>
-    <tr class="border-b border-gray-200"><td>塩ビ（PVC）フィルム</td><td>80μm–150μm</td><td>完全防水、屋外 3〜5 年耐久</td><td>屋外看板・車・バイク・ヘルメット</td></tr>
-    <tr class="border-b border-gray-200"><td>合成紙（PP）</td><td>80μm–120μm</td><td>撥水効果、短期屋外・屋内</td><td>商品ラベル・パッケージ・屋内掲示</td></tr>
-    <tr class="border-b border-gray-200"><td>透明 PET</td><td>50μm–100μm</td><td>防水、無地背景</td><td>化粧品・ガラス瓶・無地感演出</td></tr>
-    <tr><td>クラフト紙</td><td>100g–150g</td><td>撥水（表面ラミネート要）、屋内</td><td>エコ志向ブランド・食品</td></tr>
+    <tr><td>面材</td><td>PVC防水／PP合成紙</td><td>水滴がかかる場所や拭き取りが多い面にはPVC防水をご検討ください。一般的な表示ラベルはPP合成紙も選択肢になります</td></tr>
+    <tr><td>ラミネート</td><td>グロス／マット</td><td>グロスは光沢のある仕上がり、マットは映り込みを抑えた仕上がりです。表面を覆う保護層になります</td></tr>
+    <tr><td>サイズ・形状</td><td>約10×10mm〜300×400mm（原稿による）・型抜き対応</td><td>細すぎる尖角やブリッジは避け、型抜きラインと安全余白は印刷前に確認します</td></tr>
+    <tr><td>可変データ</td><td>連番・バーコード・QRコード</td><td>資産管理ラベルやロット表示に適します。大量の可変データはファイル形式と数量を事前にご確認ください</td></tr>
   </tbody>
 </table>
-
-<h3>表面加値工藝</h3>
-<p>防水ステッカーの表面加工 4 種類、用途と予算に応じて選択。</p>
-<table>
-  <thead>
-    <tr><th>加工</th><th>効果</th><th>適用場面</th><th>追加料金</th></tr>
-  </thead>
-  <tbody>
-    <tr class="border-b border-gray-200"><td>UV 耐性ラミネート（光）</td><td>色褪せ防止、表面防水 UP</td><td>屋外長期使用</td><td>+10%</td></tr>
-    <tr class="border-b border-gray-200"><td>UV 耐性ラミネート（マット）</td><td>上品な雾面、指紋防止</td><td>化粧品・高級ブランド</td><td>+10%</td></tr>
-    <tr class="border-b border-gray-200"><td>再剥離糊</td><td>剥がしやすく糊残なし</td><td>期間限定キャンペーン・賃貸</td><td>+15%</td></tr>
-    <tr><td>ホログラム箔</td><td>金属光沢、特別感演出</td><td>ブランドロゴ・限定版</td><td>+25%</td></tr>
-  </tbody>
-</table>
-
-<h3>印刷工藝説明</h3>
-<ul>
-  <li><strong>4 色 CMYK 印刷</strong>：塩ビフィルム + 4 色 CMYK + UV 耐性ラミネートで、屋外 3〜5 年色褪せ防止</li>
-  <li><strong>高解像度印刷</strong>：1440dpi インクジェット + 4 色オフセット機で、グラデーション・寫真も精確再現</li>
-  <li><strong>白インク印刷</strong>：透明 PET 素材に白インク下地で色再現性確保、クリアステッカー対応</li>
-  <li><strong>可変 QR コード</strong>：1 枚ごとに違う QR コード・シリアル番号印刷可能、トレーサビリティ管理</li>
-  <li><strong>印前 AI 預検</strong>：無料 AI チェックで型抜きライン・CMYK・低解像度画像を自動検証</li>
-</ul>
-
-<h3>自由形状と型抜き</h3>
-<p>防水ステッカーは型抜きで完全自由形状に。最小 10×10mm から最大 300×300mm まで対応。</p>
-<ul>
-  <li><strong>標準形状</strong>：円形・楕円・四角・三角形・星形・ハート形（無料）</li>
-  <li><strong>カスタム形状</strong>：ブランドロゴ輪郭・キャラクターシルエット・国形（+1,000 円）</li>
-  <li><strong>ハーフカット（キスカット）</strong>：台紙を残して表面材のみを切る方法、シール集・メッセージカードに最適</li>
-  <li><strong>型抜きライン</strong>：AI/PDF でご指定、入稿データに型抜きパスを含めてください</li>
-  <li><strong>ブリッジ（橋）</strong>：細かいパーツの脱落防止、1.5mm 幅で自動付与</li>
-</ul>
-
-<h3>FSC 認証と環境配慮</h3>
-<p>ZprintPro の防水ステッカーは全素材で <strong>FSC 認証取得</strong>。紙素材版（クラフト紙）は 100% リサイクル可能、PLA 透明フィルム・生分解性コートもオプション対応。ESG 配慮ブランドやサステナブルな商品パッケージの選択肢として、エコ志向のお客様から好評です。</p>
-
-<h3>活用シーンと用途別事例</h3>
-<p>ZprintPro 防水ステッカーは年間 50 万枚以上の出荷実績。</p>
-<ul>
-  <li><strong>屋外看板・標識</strong>：店舗・駐車場・工事現場、注意喚起・誘導表示</li>
-  <li><strong>商品パッケージ</strong>：化粧品・食品・飲料、防水必須商品</li>
-  <li><strong>車・バイク・ヘルメット</strong>：チームロゴ・クラブエンブレム、屋外耐久必須</li>
-  <li><strong>ブランドロゴ</strong>：オリジナルキャラクター・マスコット、ロイヤルティグッズ</li>
-  <li><strong>イベント・キャンペーン</strong>：短期屋外イベント・フェス・スポーツ大会</li>
-  <li><strong>プロモーショングッズ</strong>：企業ノベルティ・展示会配布物</li>
-</ul>
-
-<h3>業界別活用事例と導入効果</h3>
-<p>本サービスは、国内外の法人取引で長年の実績があり、業界別の課題と要件に応じた最適ソリューションをご提供しています。</p>
-<ul>
-  <li><strong>小売・ブランドオーナー</strong>：店舗ロゴ入りオリジナル商品でブランド認知度向上、リピートにつながった導入事例が多数</li>
-  <li><strong>飲食店・カフェ</strong>：テイクアウト需要増で大量発注対応、印刷コスト 25% 削減事例あり</li>
-  <li><strong>アパレル・セレクトショップ</strong>：店舗体験の質向上、ESG 配慮の紙袋でサステナブルブランドイメージ強化</li>
-  <li><strong>化粧品・コスメブランド</strong>：高級感あふれるパッケージで商品価値 UP、消費者レビューで「プレゼント向き」言及増加</li>
-  <li><strong>教育・スクール・塾</strong>：教材・案内チラシの一括印刷で教務業務時間 50% 削減、ブランド統一感向上</li>
-  <li><strong>不動産・住宅</strong>：物件資料・募集チラシの高品質印刷で問い合わせ数 40% UP 事例あり</li>
-  <li><strong>クリニック・医院</strong>：予防接種・健診案内の即日印刷で患者サービス向上</li>
-  <li><strong>イベント・展示会主催</strong>：ポスター・チラシ・配布物のワンストップ印刷、当日仕上げ対応</li>
-</ul>
-
-<h3>失敗しない発注のための 5 つのポイント</h3>
-<p>ご注文前に、以下の 5 つのポイントをご確認いただくと、発注後のトラブルを未然に防げます：</p>
-<ul>
-  <li><strong>用途を明確にする</strong>：屋内 or 屋外 / 短期 or 長期 / 耐水性が必要か、を事前に決定</li>
-  <li><strong>データ形式を準備する</strong>：Illustrator / InDesign / PDF 形式推奨、CMYK モード・トンボ付き</li>
-  <li><strong>数量は段階割引を考慮する</strong>：500 枚 / 1,000 枚 / 5,000 枚で割引率が UP、まとめて発注がお得</li>
-  <li><strong>納期に余裕を持つ</strong>：繁忙期（クリスマス / 年末年始 / 2 月 / 8 月）は 1 ヶ月前発注推奨</li>
-  <li><strong>サンプル請求を活用する</strong>：実物を見てから本印刷に進めるため、ミスマッチ防止</li>
-</ul>
-
-<h3>当サービスが選ばれる 5 つの理由</h3>
-<p>アジア発の国際印刷ブランドとして、日本語・日本市場向けに最適化されたサービスを提供しています：</p>
-<ul>
-  <li><strong>日本語ネイティブ対応</strong>：日本語カスタマーサポート平日 9:00〜18:00、日本向け請求書・領収書発行</li>
-  <li><strong>JPY 日本円建て明朗会計</strong>：為替変動リスクなし、経費精算しやすい</li>
-  <li><strong>30 秒 AI 見積もり</strong>：画面上で簡単設定、送料込みの総額表示で安心</li>
-  <li><strong>DHL/FedEx 直送（納期・送料は見積りで確認）</strong>：沖縄・離島も別途見積もり、全国配送対応</li>
-  <li><strong>FSC 認証 + 大豆インク</strong>：ESG 配慮、サステナブル調達要件に対応</li>
-</ul>
-
-<h3>配送方式と国際物流</h3>
-<p>日本向け配送に特化した 3 つのプランをご用意。ご注文数量・納期・配送先に応じて最適なプランを選択可能です：</p>
-<table>
-  <thead>
-    <tr><th>配送方式</th><th>対象</th><th>時效</th><th>費用</th></tr>
-  </thead>
-  <tbody>
-    <tr class="border-b border-gray-200"><td>DHL Express</td><td>日本全国主要都市</td><td>2〜3 営業日</td><td>送料はお見積り時に確認</td></tr>
-    <tr class="border-b border-gray-200"><td>FedEx International Priority</td><td>日本全国 + 沖縄・離島</td><td>2〜4 営業日</td><td>送料はお見積り時に確認</td></tr>
-    <tr class="border-b border-gray-200"><td>EMS（国際郵便）</td><td>日本全国 + 離島</td><td>3〜5 営業日</td><td>少量追加料金</td></tr>
-    <tr><td>深圳自社工場直送（事前予約製）</td><td>中国 深圳自社工場</td><td>完工後の発送は見積りで確認</td><td>国際送料別途</td></tr>
-  </tbody>
-</table>
-<p>100 個・100 枚以上のご注文で全国配送（送料はお見積り時に確認）、沖縄・離島も別途見積もりで対応。日本語カスタマーサポートが配送状況を確認し、追跡番号をお知らせします。</p>
-
-<h3>環保認證と紙材溯源</h3>
-<p>本サービスは <strong>FSC 森林管理委員会認証</strong>を取得し、持続可能な調達を実現。エコシリーズでは再生紙・大豆インクを採用し、完全分解可能な環境配慮仕様。學校・教育機関・企業の ESG 調達要件に合わせた紙材トレーサビリティレポートとカーボンフットプリント試算もご提供。3 年連続で「グリーン印刷パートナー」認証を取得しており、SDGs 永続発展目標にも貢献します。</p>
-
-<h3>アジア自社工場・事前予約製現地確認</h3>
-<p>アジア自社工場（広東省深圳市龍崗区平湖街道嘉城路1号）は事前予約製で現地確認・紙質サンプル比較・色校正確認に対応しています（日本語スタッフ同席可・要 1 週間前予約）。日本向け発送の集荷拠点でもあります。毎月 2 回、日本向け印刷無料オンラインセミナー開催中。</p>
-
-<h3>多通貨決済</h3>
-<p>多通貨決済に対応。日本向けは <strong>JPY（日本円）建て明朗会計</strong>、Visa / Mastercard / JCB / Alipay / 銀聯 / PayPal / 銀行振込がご利用可能。100 個・100 枚以上のご注文で全国配送（送料はお見積り時に確認）。法人・學校・官公庁向けの NET 30 月締請求書払い・大量発注割引もご用意。日本語請求書・領収書発行対応。</p>
-
-<h3>30 秒 AI 見積もり流程</h3>
-<p>ご注文は 3 ステップで完了：</p>
-<ol>
-  <li><strong>仕様選択</strong>：紙材・サイズ・数量・印刷工藝・オプションを画面上で簡単設定</li>
-  <li><strong>ファイルアップロード</strong>：PDF / AI / InDesign 形式対応、AI 自動チェックで出血・解像度・CMYK 色彩を事前検証</li>
-  <li><strong>見積もり確認</strong>：30 秒以内に送料込みの総額表示、内容確認後すぐ製造開始</li>
-</ol>
-<p>今すぐ体験：<strong>ZprintPro</strong> の <a href="https://zprintpro.com/ja/quote/">30 秒無料見積もり</a> ｜ <a href="https://zprintpro.com/ja/contact/">日本語カスタマーサポート</a></p>
-
-<p><em>ジープリント（ZprintPro）は彩龍印刷が運営する国際印刷ブランドで、アジア自社工場から DHL Express / FedEx で全世界 2-4 日配送。日本向けは国際速達便で 2-4 日お届け。FSC 認証紙、ISO 12647 カラー管理、品質管理。</em></p>
-<h3>10 枚サンプルパック & 段階別価格</h3>
-<p>防水ステッカーの仕上がりは、量産前のデジタル校正でご確認ください。実物サンプルの可否・数量・費用・時期はお見積りで確認し、100 枚からの少ロットでも同じ品質管理体制でご注文いただけます。</p>
-<table class="w-full border-collapse my-4 text-sm">
-  <thead><tr class="bg-[#2873F5] text-white"><th class="p-2 text-left">数量</th><th class="p-2 text-center">防水 Vinyl（1 枚）</th><th class="p-2 text-center">紙・クラフト（1 枚）</th><th class="p-2 text-center">ホログラム・箔（1 枚）</th><th class="p-2 text-center">納期</th></tr></thead>
-  <tbody>
-    <tr class="border-b"><td class="p-2 font-medium">10 枚サンプル</td><td class="p-2 text-center">98 円</td><td class="p-2 text-center">74 円</td><td class="p-2 text-center">147 円</td><td class="p-2 text-center">2-4 日</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">50 枚</td><td class="p-2 text-center">90 円</td><td class="p-2 text-center">66 円</td><td class="p-2 text-center">139 円</td><td class="p-2 text-center">3-5 日</td></tr>
-    <tr class="border-b"><td class="p-2 font-medium">100 枚</td><td class="p-2 text-center">69 円</td><td class="p-2 text-center">49 円</td><td class="p-2 text-center">106 円</td><td class="p-2 text-center">3-5 日</td></tr>
-    <tr class="border-b bg-gray-50"><td class="p-2 font-medium">500 枚</td><td class="p-2 text-center">49 円 (-15%)</td><td class="p-2 text-center">37 円 (-15%)</td><td class="p-2 text-center">78 円 (-15%)</td><td class="p-2 text-center">3-5 日</td></tr>
-    <tr class="border-b"><td class="p-2 font-medium">1,000 枚</td><td class="p-2 text-center">39 円 (-25%)</td><td class="p-2 text-center">29 円 (-25%)</td><td class="p-2 text-center">65 円 (-25%)</td><td class="p-2 text-center">4-6 日</td></tr>
-    <tr class="bg-gray-50"><td class="p-2 font-medium">5,000 枚</td><td class="p-2 text-center">30 円 (-35%)</td><td class="p-2 text-center">21 円 (-35%)</td><td class="p-2 text-center">49 円 (-35%)</td><td class="p-2 text-center">5-7 日</td></tr>
-  </tbody>
-</table>
-<p><em>全価格 4C CMYK 印刷・無料型抜き設定込み、$99 以上のご注文は DHL Express 国際速達（送料はお見積り時に確認）。数量割引は見積もり自動適用。</em></p>
-
-<h3>よくある質問 (FAQ) — 2026-08 更新</h3>
-<details class="my-2"><summary><strong>小ロットステッカーの最小注文数量（MOQ）は？</strong></summary><p>防水 Vinyl／透明 PVC 50 枚〜、アート紙・クラフト紙・ホログラム・箔 100 枚〜。<strong>10 枚サンプル 980 円</strong>（DHL 2-4 日速達）で本発注前に品質確認可能。同一の国際認証ライン・FSC 認証紙使用。</p></details>
-<details class="my-2"><summary><strong>小ロットステッカーの 1 枚単価は？Sticker Mule より安い？</strong></summary><p>100 枚防水 Vinyl 1 枚 69 円（US$0.42）。Sticker Mule 50 枚 US$68（1 枚 220 円・US$1.36）比、同じ防水 UV 耐候品質で 1 枚あたり 69% 安。500 枚以上 15% オフ、1,000 枚以上 25% オフ、5,000 枚以上 35% オフ自動適用。</p></details>
-<details class="my-2"><summary><strong>小ロットステッカーの納期は？最短特急は？</strong></summary><p>標準 3-5 営業日（データ確認後）。<strong>特急 1-2 日</strong>で対応（500 枚以下 Vinyl）。DHL Express で全世界 2-4 日配送、サンプルパックは 2-4 日でお届け。日本向けは大阪・東京・名古屋・福岡 2-3 営業日。</p></details>
-<details class="my-2"><summary><strong>サンプルパックを購入してから本発注できる？</strong></summary><p>はい。<strong>10 枚防水ステッカーサンプル 980 円</strong>、DHL 2-4 日配送。後続注文 8,000 円（US$50）以上で全額返金。同時に 2 時間以内無料デジタルプルーフ提供。</p></details>
-<details class="my-2"><summary><strong>なぜ Sticker Mule より安い？品質に差はない？</strong></summary><p>深センの国際認証取得工場の単価が米国ローカル印刷より低い + DHL Express 2-4 日直送（Sticker Mule は 7-14 日）。100 枚 Vinyl 69 円 vs Sticker Mule 220 円、同じ防水 UV 等級で 1 枚 69% 安。型抜き無料・初期費用 0 円。</p></details>
-`,
+<h3>耐水性・耐候性の実際の目安と限界</h3>
+<p>屋外での使用期間は、面材（PVC防水・PP合成紙）、ラミネートの有無、粘着剤、貼付面の清浄度と乾燥状態、直射日光の強さ、降雨・浸水・洗剤との接触などによって変わります。そのため一律の「何年もつ」という保証値は設定していません。設備表示、倉庫ラベル、屋外用品の表示、飲料や冷蔵商品の外装ラベルなど、耐水性が求められる用途にご利用いただけます。</p>
+<p>長時間の直射日光、繰り返しの水浸し、薬品に触れる環境でご使用の場合は、お見積り時に貼付先の材質と使用環境をお知らせください。素材とラミネートの組み合わせを確認のうえ、大ロット前に実際の貼付面でテストすることをおすすめします。</p>
+<h3>「防水」と「はがせる（再剥離）」の違い</h3>
+<p>防水性は面材と印刷の耐水性を指すもので、剥がす際に糊残りしないことや繰り返し貼り直せることを意味しません。ガラスショーウインドーや短期イベントの展示など、後で剥がすことを想定している用途には <a href="/ja/product/removable-stickers/">はがせるステッカー</a> をご比較ください（糊残りの有無は貼付面・張付期間・剥がし方によって異なります）。その他のステッカーは <a href="/ja/category/stickers/">ステッカーカテゴリー</a> からご覧いただけます。</p>
+<h3>入稿データとお見積りに必要な情報</h3>
+<p>推奨データ：解像度300DPI、CMYKカラーモード、四方3mmの塗り足し、フォントのアウトライン化。型抜きの場合は型抜きラインのデータもご用意ください。印刷前に型抜きラインと安全距離のチェックを行い、生産納期と国内外の配送日数は正式見積もりで確定します。</p>
+<p>WhatsAppでのお見積りをスムーズにするため、完成サイズ（mm）、数量、面材（PVC防水／PP合成紙）、形状（四角・丸・型抜き）、ラミネート（グロス／マット）、可変データの有無、貼付面と使用環境、配送先と希望納期をまとめてお送りください。ページ上の数量別価格は特定仕様の参考価格であり、最終的なご請求総額は正式見積もりで確定します。</p>`,
   },
   'transparent-stickers': {
     longDescription: `透明 PET 貼紙在玻璃瓶、塑膠瓶與透明包裝上能呈現「無底紙感」，僅保留圖案與文字，特別適合美妝精華、香水、飲品與禮盒封口貼。白墨托底可選，用於深色瓶身仍能還原飽和色彩。建議避免過細的反白線條，並為模切預留安全距離。可搭配啞膜減少指紋、光膜提升鮮豔度。與分類頁術語一致：透明 PET、局部 UV、覆膜、模切。香港零售與展會陳列常見應用包括試用裝標籤與限量貼紙。<h3>貼紙材質對比評分卡</h3><table class="w-full border-collapse my-4 text-sm"><thead><tr class="bg-[#2873F5] text-white"><th class="p-2 text-left">材質</th><th class="p-2 text-center">透明度</th><th class="p-2 text-center">防水性</th><th class="p-2 text-center">成本</th><th class="p-2 text-left">適用場景</th></tr></thead><tbody><tr class="border-b"><td class="p-2 font-medium">透明 PET</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★</td><td class="p-2">瓶身標籤、禮盒封條</td></tr><tr class="border-b bg-gray-50"><td class="p-2 font-medium">PVC 防水</td><td class="p-2 text-center">★★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★</td><td class="p-2">戶外標籤、食品外賣</td></tr><tr class="bg-gray-50"><td class="p-2 font-medium">銅版紙</td><td class="p-2 text-center">★★</td><td class="p-2 text-center">★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2">促銷貼紙、臨時標籤</td></tr></tbody></table><h3>貼紙材質對比評分卡</h3><table class="w-full border-collapse my-4 text-sm"><thead><tr class="bg-[#2873F5] text-white"><th class="p-2 text-left">材質</th><th class="p-2 text-center">透明度</th><th class="p-2 text-center">防水性</th><th class="p-2 text-center">成本</th><th class="p-2 text-left">適用場景</th></tr></thead><tbody><tr class="border-b"><td class="p-2 font-medium">透明 PET</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★★</td><td class="p-2">瓶身標籤、禮盒封條</td></tr><tr class="border-b bg-gray-50"><td class="p-2 font-medium">PVC 防水</td><td class="p-2 text-center">★★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2 text-center">★★★</td><td class="p-2">戶外標籤、食品外賣</td></tr><tr class="bg-gray-50"><td class="p-2 font-medium">銅版紙</td><td class="p-2 text-center">★★</td><td class="p-2 text-center">★★</td><td class="p-2 text-center">★★★★★</td><td class="p-2">促銷貼紙、臨時標籤</td></tr></tbody></table>

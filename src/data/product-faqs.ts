@@ -26,9 +26,9 @@ export const stickersFAQs: FAQItem[] = [
       'ja': '防水シールとPVCシールの違いは何ですか？',
     },
     answer: {
-      'zh-hk': '防水貼紙泛指具防水塗層的紙質貼紙，適合短期戶外使用；PVC貼紙則為塑膠材質，防水、防曬、耐磨，適合長期戶外或冷藏環境。兩者均可加做燙金工藝。如需產品包裝貼紙建議，歡迎聯絡我們。',
-      'en': 'Waterproof stickers generally refer to paper-based stickers with a water-resistant coating, suitable for short-term outdoor use. PVC stickers are plastic-based, offering full waterproofing, UV resistance, and durability for long-term outdoor or refrigerated environments. Both support foil stamping. Contact us for product packaging sticker recommendations.',
-      'ja': '防水シールは一般的に耐水コーティングされた紙素材で、短期間の屋外使用に適しています。PVCシールはプラスチック素材で、完全防水・UV耐性・耐久性に優れ、長期間の屋外や冷蔵環境に最適です。両方とも箔押し加工が可能です。',
+      'zh-hk': '防水貼紙是按耐水用途劃分的類別，可選 PVC 防水面材或 PP 合成紙面材（具體可選面材以各產品頁標示為準）；PVC 貼紙則特指以 PVC 塑膠為面材的貼紙。因此兩者並非簡單的「紙質對塑膠」對立關係。選材應看貼附表面、接觸水分與陽光的程度，以及是否需要日後移除；如需可移除用途，建議比較可移貼紙並確認表面與張貼條件。',
+      'en': 'Waterproof stickers describe water-resistant use and are offered in PVC waterproof or PP synthetic stock depending on the product page (check each SKU\'s listed materials); PVC stickers specifically use a PVC plastic face stock. They are not a simple paper-versus-plastic contrast. Choose by application surface, moisture and sunlight exposure, and whether the label needs to be removed later — for removal-intended use compare removable stickers.',
+      'ja': '防水ステッカーは耐水性という用途で分類されるもので、商品ページに応じてPVC防水面材やPP合成紙面材から選べます（選択できる面材は各商品ページの表記をご確認ください）。PVCステッカーはPVCプラスチックの面材を指すため、「紙製対プラスチック」の単純な対比ではありません。貼付面、水分や日光への曝露、後で剥がす必要があるかで選び、剥がす用途にははがせるステッカーをご比較ください。',
     },
   },
   {
@@ -38,9 +38,9 @@ export const stickersFAQs: FAQItem[] = [
       'ja': '少ロットのシール印刷は即日対応可能ですか？',
     },
     answer: {
-      'zh-hk': '可以。針對九龍、港島及新界客戶，少批量貼紙印刷（10-500張）提供順豐送貨上門，急件交期以 WhatsApp 報價確認。',
-      'en': 'Yes. Small-batch sticker printing (10-500 pcs) is available with rush production. Confirm your artwork before 12 PM (HKT) for same-day production at our Asia facility, then delivery to US addresses via DHL / FedEx with timing confirmed at quote.',
-      'ja': 'はい。少ロットシール印刷（10〜500枚）は即日生産対応可能です。正午までにデータを確定いただければ、当日生産を手配し、DHL・FedExによる配送日程はお見積り時に確定します。',
+      'zh-hk': '能否安排即日或特急生產，須視當時產能、稿件與刀模確認時間及送貨地區而定。請在落單前經 WhatsApp 提供數量、尺寸與期望交貨日期，我們會按當時排期回覆可行時間；未經確認前，標準交期與送貨安排一律以正式報價為準。',
+      'en': 'Same-day or rush production depends on current capacity, when artwork and dielines are approved, and the delivery address. Send quantity, size and target delivery date via WhatsApp before ordering so we can confirm a realistic schedule in writing; lead time and shipping are only confirmed on the formal quote.',
+      'ja': '即日・特急生産の可否は、稼働状況、データと型抜きラインの確定時間、配送先によって異なります。ご注文前に数量・サイズ・ご希望の納品日をWhatsAppでお送りいただければ、可能な日程をご回答します。納期と配送条件は正式見積もりでの確認をもって確定となります。',
     },
   },
   {
@@ -1117,9 +1117,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '防水ステッカーは何枚から？料金は？',
       },
       answer: {
-        'zh-hk': '智印港防水貼紙 10 張起印、HK$0.22 起/張，PVC 防水材質，3-5 個工作天交貨，港九新界滿 HK$500 免費速遞。',
-        en: 'ZprintPro prints waterproof PVC stickers from $0.32/pc at 10 MOQ, 3-5 business days plus free US shipping over $99. UV-resistant outdoor ink rated 3-5 years.',
-        ja: '10枚〜¥41〜、PVC防水素材、3-5営業日で全国配送。UV耐性インクで屋外3-5年。',
+        'zh-hk': '智印港防水貼紙 10 張起印，面材可選 PVC 防水或 PP 合成紙，支援異形模切與光膜／啞膜覆膜。單張價格隨數量檔位、尺寸與加工方式而變，請參考頁面分檔參考價，或經 WhatsApp 提供尺寸、材質與數量，以正式報價確認總價與交貨時間。',
+        en: 'ZprintPro waterproof stickers start at 10 pcs per order. Choose PVC waterproof or PP synthetic stock with gloss or matte lamination and custom die-cut shapes. Unit price depends on quantity tier, size and finishing; use the on-page tier table as a reference and confirm the final total price and lead time via WhatsApp quote.',
+        ja: 'ZprintProの防水ステッカーは10枚からご注文いただけます。PVC防水面材またはPP合成紙を選べ、グロス／マットラミネートや型抜きに対応します。単価は数量・サイズ・加工方法により異なるため、ページの数量別参考価格をご確認のうえ、WhatsAppでの正式見積もりで総額と納期をご確認ください。',
       },
     },
     {
@@ -1129,9 +1129,9 @@ export const skuMoneyFAQs: Record<string, FAQItem[]> = {
         ja: '防水ステッカーの屋外耐久年数は？',
       },
       answer: {
-        'zh-hk': 'PVC 防水貼紙配防 UV 油墨，戶外可用 3-5 年；室內 5-7 年。可加啞/光覆膜進一步防刮。',
-        en: 'PVC waterproof stickers with UV-resistant ink last 3-5 years outdoors and 5-7 years indoors; add matte or gloss lamination for extra scratch resistance.',
-        ja: 'PVC防水ステッカーはUV耐性インクで屋外3-5年、屋内5-7年。マット/グロスラミネートで耐擦性向上。',
+        'zh-hk': '戶外實際耐用時間沒有適用所有情況的固定數字，會受面材（PVC 防水或 PP 合成紙）、有否覆膜、背膠與貼附表面、日照強度、雨水浸洗及清潔劑影響。落單前請說明貼附位置與使用環境以確認合適的面材與覆膜組合；長期暴曬或頻繁水洗環境建議先在實際表面測試貼附效果。',
+        en: 'Outdoor service life depends on the chosen stock (PVC waterproof or PP synthetic), lamination, adhesive and surface preparation, plus UV exposure, rain and cleaning. Confirm the application environment before ordering to match stock and lamination; for constant sun or heavy wash-down use, test adhesion on your actual surface first.',
+        ja: '屋外での使用期間は、面材（PVC防水・PP合成紙）、ラミネート有無、粘着剤と貼付面の状態、日射・降雨・洗浄条件によって変わります。ご注文前に使用環境をお知らせいただき、合う面材とラミネートの組み合わせをご確認ください。直射日光や頻繁な水洗いがある場所では、実際の貼付面でのテストをおすすめします。',
       },
     },
   ],
