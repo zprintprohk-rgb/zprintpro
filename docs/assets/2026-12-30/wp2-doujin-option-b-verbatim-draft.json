@@ -1,0 +1,84 @@
+{
+  "status": "DRAFT_PROPOSED_NOT_APPROVED",
+  "approval_gate_satisfied": false,
+  "generated_at": "2026-12-30T09:00:13.430040+08:00",
+  "card_id": "TASK-20270101-DOUJINSHI-PDP-ANCHOR-BRIDGE",
+  "work_package_id_v2": "WP2-EN-DOUJIN-SPEC-ANCHOR",
+  "recommended_option": "B",
+  "option_b_vs_a_rationale": [
+    "B 只改 1 个文件 1 个字段（src/data/products-content.ts 的 doujinshi-printing.longDescriptionEn），1 URL 1 locale 1 变量；A 要给 /en/category/japan-doujin/ 或另一篇指南加内链，属于跨 URL 耦合变量且内链源对主词曝光仅 14 imp @33.93（12-29 GSC），信号弱。",
+    "线上 V9 PDP 由 page.tsx 第 166 行 productsContent 覆盖 products.ts 的 longDescriptionEn，再经 ProductPageV9 按 <h3> 切分为原生 <details> 手风琴（所有段均在 SSR HTML 内）。当前线上 Specifications 表只有材质/尺寸/印刷方式 3 行，缺装订页数区间、内页克重、数量档、出血/安全边距与生产/运输分离交期——本模块恰好补齐 products.ts 已核实但未在线上渲染的规格真值，不改 title/meta/H1/canonical、不动共享模板。"
+  ],
+  "target_file": "src/data/products-content.ts",
+  "entry_key": "doujinshi-printing",
+  "field": "longDescriptionEn",
+  "insert_mode": "replace_anchor_once",
+  "anchor": "<h3>Rush Production Before Comiket</h3>",
+  "replacement_prefix": "<h3>Binding, Page Count and Quote Checklist for Doujin Orders</h3>\n<p>Accurate doujinshi pricing depends on more than trim size alone. Page count, binding method, paper weight and interior colour mode all affect production setup and unit cost. Use the verified options below to specify your book, then confirm the final specification and total price in a formal quote before placing the order.</p>\n<table>\n  <thead><tr><th>Specification item</th><th>Verified options for this SKU (DJ-001)</th><th>What to confirm before quoting</th></tr></thead>\n  <tbody>\n    <tr><td>Trim size</td><td>A5 (148×210mm) or B5 (182×257mm); A4 available as an option</td><td>Confirm whether the page count includes the cover or interior pages only</td></tr>\n    <tr><td>Paper and colour</td><td>Standard configuration: 90gsm woodfree (uncoated) interior with 90gsm coated cover; standard is full-colour cover with monochrome interior, and a full-colour interior upgrade is available</td><td>State monochrome or full-colour interior pages and the total page count per book</td></tr>\n    <tr><td>Print method</td><td>Cover: offset 4-colour; interior: digital or offset printing depending on quantity</td><td>Provide quantity and whether pages are text-heavy or full-bleed illustrations</td></tr>\n    <tr><td>Binding and page range</td><td>Saddle stitch for 8–64 pages; perfect binding for 65+ pages</td><td>Confirm binding choice by page count; perfect-bound spine text is checked on the cover file</td></tr>\n    <tr><td>Quantity</td><td>MOQ 10 books; quantity tiers listed in this SKU's configuration are 10, 50, 100 and 500</td><td>This SKU is quote-based: unit price and total price are confirmed on the formal quote</td></tr>\n    <tr><td>File setup and margins</td><td>PDF / Illustrator / Photoshop files, CMYK colour mode, 300 DPI or above; 3mm bleed, 5mm safe margin from trim and 5mm binding margin for saddle stitch</td><td>Outline fonts in the PDF and prepare separate cover and interior files if applicable</td></tr>\n    <tr><td>Production and shipping</td><td>Standard production reference is 5–7 business days, confirmed per specification and production schedule; DHL Express shipping</td><td>Production lead time and courier transit time are confirmed separately on the formal quote; state event deadlines up front</td></tr>\n  </tbody>\n</table>\n<p>To get a quote in one round via the WhatsApp button or the quote form on this page, send: total page count (and whether the cover is included), trim size (A5, B5 or A4), interior colour (monochrome or full colour), binding (saddle stitch or perfect binding), quantity, delivery country and postal code (or full delivery address), required delivery date, and file status (print-ready PDF or files needing a pre-print check). Artwork checks, production lead time and delivery schedule are confirmed in writing before you confirm the order.</p>",
+  "verbatim_module_html": "<h3>Binding, Page Count and Quote Checklist for Doujin Orders</h3>\n<p>Accurate doujinshi pricing depends on more than trim size alone. Page count, binding method, paper weight and interior colour mode all affect production setup and unit cost. Use the verified options below to specify your book, then confirm the final specification and total price in a formal quote before placing the order.</p>\n<table>\n  <thead><tr><th>Specification item</th><th>Verified options for this SKU (DJ-001)</th><th>What to confirm before quoting</th></tr></thead>\n  <tbody>\n    <tr><td>Trim size</td><td>A5 (148×210mm) or B5 (182×257mm); A4 available as an option</td><td>Confirm whether the page count includes the cover or interior pages only</td></tr>\n    <tr><td>Paper and colour</td><td>Standard configuration: 90gsm woodfree (uncoated) interior with 90gsm coated cover; standard is full-colour cover with monochrome interior, and a full-colour interior upgrade is available</td><td>State monochrome or full-colour interior pages and the total page count per book</td></tr>\n    <tr><td>Print method</td><td>Cover: offset 4-colour; interior: digital or offset printing depending on quantity</td><td>Provide quantity and whether pages are text-heavy or full-bleed illustrations</td></tr>\n    <tr><td>Binding and page range</td><td>Saddle stitch for 8–64 pages; perfect binding for 65+ pages</td><td>Confirm binding choice by page count; perfect-bound spine text is checked on the cover file</td></tr>\n    <tr><td>Quantity</td><td>MOQ 10 books; quantity tiers listed in this SKU's configuration are 10, 50, 100 and 500</td><td>This SKU is quote-based: unit price and total price are confirmed on the formal quote</td></tr>\n    <tr><td>File setup and margins</td><td>PDF / Illustrator / Photoshop files, CMYK colour mode, 300 DPI or above; 3mm bleed, 5mm safe margin from trim and 5mm binding margin for saddle stitch</td><td>Outline fonts in the PDF and prepare separate cover and interior files if applicable</td></tr>\n    <tr><td>Production and shipping</td><td>Standard production reference is 5–7 business days, confirmed per specification and production schedule; DHL Express shipping</td><td>Production lead time and courier transit time are confirmed separately on the formal quote; state event deadlines up front</td></tr>\n  </tbody>\n</table>\n<p>To get a quote in one round via the WhatsApp button or the quote form on this page, send: total page count (and whether the cover is included), trim size (A5, B5 or A4), interior colour (monochrome or full colour), binding (saddle stitch or perfect binding), quantity, delivery country and postal code (or full delivery address), required delivery date, and file status (print-ready PDF or files needing a pre-print check). Artwork checks, production lead time and delivery schedule are confirmed in writing before you confirm the order.</p>",
+  "pre_apply_safety_assertions": [
+    "执行前重新核对 lane.lock 不存在、SESSION_LOCK.md 已释放、git diff 干净（除既有 sitemap）",
+    "必须仅在 doujinshi-printing 条目的 longDescriptionEn 字段内替换 anchor（注意 longDescription / longDescriptionJa 及其他 SKU 条目中也可能有相似文本，禁止全文全局 replace）",
+    "apply 前确认 approval_gate_satisfied 已由 K3/host 置 true 且状态符合 daily 合同（若走 daily 车道需 status=READY + owner_lane=ZP-daily-content + gate=true；若由 host 执行则记录 K3 拍板原文）",
+    "与 01-01 其他 src 批次错批（卡 approval_gate 要求在第 1 批证书 meta/title 与第 2 批 rush 门控项之后独立成批，推荐在 K3 拍板后的独立清洁窗口单批执行）"
+  ],
+  "post_apply_checks": [
+    "npx tsc --noEmit --incremental false",
+    "node scripts/check-brand-mentions.mjs --strict",
+    "沙盒或本地渲染断言：/en/product/doujinshi-printing/ 线上 HTML 含新 <h3> 标题，且 zh/ja 对应 PDP 不含英文新模块、title/meta/H1 与上线前基线完全一致"
+  ],
+  "truth_source_map": {
+    "size": "src/data/products.ts DJ-001 specs.size (line 6768): A5 (148×210mm) / B5 (182×257mm) / A4 (可選)",
+    "paper_color": "src/data/products.ts DJ-001 products.ts 内嵌 longDescriptionEn (lines 6814-6815) 与 products-content.ts longDescriptionEn: 90gsm uncoated/woodfree interior + 90gsm coated cover; full-color cover + mono interior standard with full-color upgrade",
+    "print_method": "src/data/products.ts DJ-001 specs.printMethod (line 6769)",
+    "binding_pages": "src/data/products.ts lines 6810-6811 / specs.finishing (line 6770): Saddle Stitch 8-64 pages, Perfect Binding 65+ pages",
+    "moq_tiers_quote": "src/data/products.ts DJ-001 minQuantity=10 (line 6721), quoteOnly=true (line 6722), variables.quantities 10/50/100/500 (lines 6783-6788)",
+    "artwork_margins": "products-content.ts longDescriptionEn FAQ (300dpi+, CMYK, AI/PS/PDF) + products.ts line 6817 (3mm bleed, 5mm safe zone, 5mm saddle-stitch binding margin)",
+    "turnaround": "src/data/products.ts turnaround (line 6723) 与 line 6819: standard production 5-7 business days confirmed per spec & schedule"
+  },
+  "queries_primary": {
+    "doujinshi printing": {
+      "window": "2026-12-01..2026-12-27 (actual_data_end=2026-12-27)",
+      "query_total_impressions": 86,
+      "query_total_clicks": 0,
+      "cross_page_position": 16.2,
+      "target_url": "/en/product/doujinshi-printing/",
+      "observed_main_page": "/en/product/doujinshi-printing/",
+      "main_page_impressions": 72,
+      "main_page_clicks": 0,
+      "main_page_position": 12.75
+    }
+  },
+  "queries_protected": {
+    "doujin printing": {
+      "registry": "v2 §6.2 #13 experiment-level protection (baseline 5 imp @7.60)",
+      "current_2026_12_29": "PDP main 5 imp @7.60 (all query impressions on this PDP)",
+      "guard_rule": "主行跌出 ≤10.5 或主承接 URL 偏离 /en/product/doujinshi-printing/ 时触发保护复核，优先停止/回滚本变量"
+    },
+    "c109 doujin": {
+      "registry": "v2 §6.1 全局 HOLD #2",
+      "current_2026_12_29": "主承接 /en/comiket-c109/ 83 imp / 3 clicks @6.00",
+      "guard_rule": "绝不改 C109 页；主承接 URL 必须保持 /en/comiket-c109/ 且位次不明显受损"
+    },
+    "c109 doujinshi": {
+      "registry": "v2 §8.2 WP2 同簇保护项",
+      "current_2026_12_29": "主承接 /en/comiket-c109/ 26 imp / 4 clicks @6.62",
+      "guard_rule": "主承接保持 C109 页"
+    },
+    "doujin manga / komik doujin (低样本 1 imp 行)": {
+      "current_2026_12_29": "各 1 imp 位于 PDP（@2.0 / @1.0），属 v2 §6.3 低样本观察，不为它们改文案，只列观察"
+    }
+  },
+  "explicit_non_goals": [
+    "不改 title/meta description/H1/canonical/hreflang/slug",
+    "不改 products.ts（注意 products.ts 内嵌的旧 longDescriptionEn 被 products-content.ts 覆盖，本卡只改有效渲染源 products-content.ts，绝不错改被覆盖的字段后宣称上线）",
+    "不碰 C109 任何文件、不写会场自取（venue pickup）承诺、不碰 checkout/cart/Airwallex",
+    "不在本卡同时做 A（内链桥）+ B（PDP 模块）；未来若要补 A 须另立新卡并错开 D7 窗"
+  ],
+  "measurement_plan": {
+    "nature": "单变量页面实验（/en/product/doujinshi-printing/，en only）",
+    "clean_window_rule": "上线前须确认该 URL 不在未结实验窗内（已核对 12-29 cohort-exact 10 实验 URL 清单，本 URL 不在其中）",
+    "retest": "上线后分别按等长 PT 前后窗在 D7 / D14 / D28 观察（非满窗写 INCONCLUSIVE / DATA_NOT_YET_COMPLETE，不自动 SCALE）",
+    "business_boundary": "GSC 点击/位次不冒充询盘或订单；询盘与订单看 WhatsApp/邮件/报价表单后的人工台账"
+  }
+}

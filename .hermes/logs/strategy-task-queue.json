@@ -2007,7 +2007,11 @@
         ],
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
       },
-      "host_note_2026_12_29": "host 2026-12-29 冲突提示（不改 status/gate/next_check）：目标 URL /zh-hk/services/rush-printing-delivery/ 正是 EXP-1222-RUSH-SVC 的观察 URL（需 actual_data_end>=2026-12-30，lag2 下预计 2027-01-01 满窗）。12-30 到期不等于可改；须等 EXP-1222-RUSH-SVC exit 0 复测落账＋K3 拍板本卡逐字稿后再开干净窗。"
+      "host_note_2026_12_29": "host 2026-12-29 冲突提示（不改 status/gate/next_check）：目标 URL /zh-hk/services/rush-printing-delivery/ 正是 EXP-1222-RUSH-SVC 的观察 URL（需 actual_data_end>=2026-12-30，lag2 下预计 2027-01-01 满窗）。12-30 到期不等于可改；须等 EXP-1222-RUSH-SVC exit 0 复测落账＋K3 拍板本卡逐字稿后再开干净窗。",
+      "host_decision_update_2026_12_30": {
+        "host_recommendation": "改选/确认 A 但延后至 EXP-1222-RUSH-SVC D7 读数完成后执行",
+        "reason": "12-29 GSC（actual_data_end=12-27）：即日印刷主承接是 Blog rush-printing-hk-guide（30 imp @10.73），服务页仅 2 imp @22.50；即日急件主承接也是 Blog（19 imp @9.26）与首页（12 imp @10.58）。改服务页属真值止损（不承诺未核实 11:00/A4≤200 硬数字），不会直接把 Blog 的词推上首页。且服务页正处 EXP-1222-RUSH-SVC（需 actual_data_end>=2026-12-30，预计 01-01 满窗）。建议拍 A（保守条件化真值、仅服务页单文件单变量、不动 title/H1）＋排期至 01-01 rush 实验读数后，Blog 冲词另案处理。"
+      }
     },
     {
       "task_id": "P1-20261208-EN-SMALLBATCH-NEARP1",
@@ -2049,6 +2053,10 @@
           "B：K3 指定首屏答案或 description 其中一个字段及真值数值后另出逐字稿"
         ],
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
+      },
+      "host_decision_update_2026_12_30": {
+        "host_recommendation": "不批原 A（剥离 FIX-20261125），建议改走只读 CTR 诊断（不碰 description/title）",
+        "reason": "12-29 GSC：small batch stickers 主行 PDP 51 imp @8.27、small batch sticker printing 主行 PDP 25 imp @6.80 —— 两个核心词都已在首页 T1（且都是 v2 §6.1 全局 HOLD #4/#9），问题是 0 点击（CTR）而非排名未进首页。原 brief A 捆绑的 FIX-20261125-SMALLBATCH-WORDING-RESIDUAL 会改 product-faqs.ts / pillar-content.ts / products-content.ts / ProductPageV9.tsx 等跨 URL 共享文件，破坏单变量并叠加 W1（12-30 已改 stickersFAQs 共享 FAQ）混杂。建议只批准只读美国 SERP/国家切片 CTR 诊断（v2 §11.2），暂不修改首屏/description/title；若诊断后需改文案另立单变量卡。"
       }
     },
     {
@@ -2091,6 +2099,10 @@
         ],
         "evidence_12_27": "removable zh PDP 385 曝光 2 点击 @24.94；`可移貼紙` 90 曝光主行 63 @13.1；本卡与 12-31 waterproof 卡存在互不抢跑约束",
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
+      },
+      "host_decision_update_2026_12_30": {
+        "host_recommendation": "选 A（去绝对化＋正文边界），但拆分质量修复与正文模块并错开 W1 干净窗；title 另案",
+        "reason": "12-29 GSC：可移貼紙主行 PDP 64 imp @13.44（词总 91 imp 0 clk），戶外可移貼紙主行 PDP 25 imp @8.92（v2 21 项保护 #2）。线上 title 与 products.ts 真值源自带『無殘膠/no residue』绝对词。W1（12-30 上线）已改共享 stickersFAQs（覆盖本 PDP 的 FAQ schema）并新增 waterproof→removable 内链。建议：若 K3 优先真值止损，先单批只做 products.ts 去绝对化措辞校准（风险边界表述），title/H1 含无殘膠的改词另立 50–57 当量卡（不同批）；正文表面/时长/移除条件模块另排干净窗（并预注册保护 戶外可移貼紙 @8.92）。"
       }
     },
     {
@@ -2134,7 +2146,11 @@
         ],
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
       },
-      "host_note_2026_12_29": "host 2026-12-29 冲突提示（不改 status/gate/next_check）：目标 /zh-hk/product/certificates/ 同时受 EXP-1223-CERT-PDP-ZH 未满窗保护及 TASK-20261230-CERT-GENERIC-FAQ-TRUTH 同 URL 串行约束（v2 §8.6 同 URL 两模块禁止并行）。须等证书实验 D7 读数完成，且与 FAQ 卡二选一单变量先后串行，K3 批准后再执行。"
+      "host_note_2026_12_29": "host 2026-12-29 冲突提示（不改 status/gate/next_check）：目标 /zh-hk/product/certificates/ 同时受 EXP-1223-CERT-PDP-ZH 未满窗保护及 TASK-20261230-CERT-GENERIC-FAQ-TRUTH 同 URL 串行约束（v2 §8.6 同 URL 两模块禁止并行）。须等证书实验 D7 读数完成，且与 FAQ 卡二选一单变量先后串行，K3 批准后再执行。",
+      "host_decision_update_2026_12_30": {
+        "host_recommendation": "建议选 B（关闭/合并旧卡进统一证书序列），不要按原 write_scope 双 URL 混改",
+        "reason": "12-29 GSC：證書印刷主承接是 Blog /zh-hk/blog/certificate-printing-guide/（9 imp @9.44，v2 21 项保护 #6），PDP 仅 2 imp @23.00；全局 HOLD 證書紙（Blog @8.62，40 imp 1 clk）与 證書紙材質（Blog @3.05，19 imp）主承接也全在这篇 Blog！原卡 write_scope 同时改 PDP 与 Blog 内链，既跨 URL 又触及 Blog 高保护资产；同时撞 EXP-1223-CERT-PDP-ZH/EN（actual_data_end>=12-30 未满窗）与 12-30 证书 FAQ 卡、01-01 证书 zh meta / en title 卡。建议关闭本旧卡（选 B），证书簇统一按『证书实验 D7 读数（预计 01-01）→ 批准后的单变量 meta/title/FAQ 卡严格串行』推进，Blog 保护行不拿来改锚。"
+      }
     },
     {
       "task_id": "P1-20261208-ZH-HOME-HKPRINT",
@@ -2175,6 +2191,10 @@
           "B：保持首页不动，关闭本卡"
         ],
         "freeze_constraint": "严格等 2026-12-30 D7 冻解后执行（K3 2026-12-27 20:16 拍板）"
+      },
+      "host_decision_update_2026_12_30": {
+        "host_recommendation": "推荐 B（首页保持不动/暂缓关闭本卡），若 K3 坚持只准 A 单句边界真值校准",
+        "reason": "12-29 GSC：香港印刷 19 imp @11.16（主承接 /zh-hk/ 自身）；同时首页还背着 v2 21 项保护 #19 banner 即日（@9.00）以及 即日急件 12 imp @10.58 等行。首页是多品类总入口，正文模块牵一发动多词，且 title 受 TITLE_WINDOW_FROZEN 保护；12-30 仅改一句实体/交付边界文案对把 香港印刷 从 11.16 推进首页的证据很弱（v2 §6.1/§11 不支持为位次臆测频繁动首页）。推荐 B 保持首页稳定；如 K3 出于公司实体/跨境边界真值目的必须修，则仅批准 A 的单句条件化校准（不动 title/H1/价格锚点/首屏模块）。"
       }
     },
     {
@@ -2917,7 +2937,11 @@
       "next_check": "2027-01-01",
       "result": "",
       "approval_gate_satisfied": false,
-      "host_note_2026_12_29": "host 2026-12-29 候选就绪评估（不改 status/gate/next_check）：目标 /en/product/doujinshi-printing/ 不在 10 个精确复测实验 URL 清单内，是 2027-01-01 门禁后相对干净的第一波候选（v2 §8.2 WP2）。执行前须：① K3 批准 A 或 B 单变量逐字稿（禁 A+B 同轮）；② 保护 doujin printing PDP 5 曝光 @7.60、doujinshi printing PDP 60 曝光 @12.77 及 C109 页（c109 doujin @5.34），不改 C109 页 title/正文；③ 避开 01-01 当日 blog/weekly 其他可能耦合内链包。gate 仍 false。"
+      "host_note_2026_12_29": "host 2026-12-29 候选就绪评估（不改 status/gate/next_check）：目标 /en/product/doujinshi-printing/ 不在 10 个精确复测实验 URL 清单内，是 2027-01-01 门禁后相对干净的第一波候选（v2 §8.2 WP2）。执行前须：① K3 批准 A 或 B 单变量逐字稿（禁 A+B 同轮）；② 保护 doujin printing PDP 5 曝光 @7.60、doujinshi printing PDP 60 曝光 @12.77 及 C109 页（c109 doujin @5.34），不改 C109 页 title/正文；③ 避开 01-01 当日 blog/weekly 其他可能耦合内链包。gate 仍 false。",
+      "host_decision_update_2026_12_30": {
+        "host_recommendation": "推荐选 B（PDP 正文单字段模块），逐字稿已备好待 K3 勾选",
+        "reason": "逐字稿见 docs/assets/2026-12-30/wp2-doujin-option-b-verbatim-draft.json（DRAFT_PROPOSED_NOT_APPROVED）。目标 PDP 不在 10 个精确复测实验内；主词 doujinshi printing 主行 72 imp @12.75 单页承接，保护 doujin printing @7.60 与 C109 两行。仍须 K3 拍板选 B（或 A）后才可将 approval_gate_satisfied 置 true，并与 01-01 其他 src 批次错批。"
+      }
     },
     {
       "task_id": "TASK-20270102-GUIDE-PAPER-BAG-GSM-AEO-BRIDGE",
@@ -2954,8 +2978,8 @@
       ],
       "score": 95,
       "score_model": "k3-explicitly-approved-quality-repair",
-      "status": "SCHEDULED",
-      "next_check": "2026-12-30",
+      "status": "DONE_DEPLOYED",
+      "next_check": "2027-01-06",
       "approval_gate_satisfied": true,
       "approval_gate": "范围已获 K3 2026-12-27 20:16 批准（W1+W1m，并按最优工程选择并入可选 P0-Fm 以合并一次 CSV regen 与一次部署）；K3 同时指定严格等 2026-12-30 D7 冻解后执行。仅允许 host/获授权主控会话在 DSH 沙箱外运行批准脚本执行；DSH 车道不得自升 READY、不得在车道内直接执行以免再触发 git commit approval 死锁。",
       "owner_lane": "host-manual-session",
@@ -2982,8 +3006,23 @@
         "zprintpro-sku-seo-data.csv（TAB 分隔；仅 waterproof 与 fruit-food 两行的 SEO描述 ZH/EN/JA 列）"
       ],
       "exit_criteria": "本地 guards（tsc、brand-mentions --strict、content/FAQ guards）通过 + 生成器二次 dry-run 字节级变化 0 + 经 safe-push.mjs 批量推送且 CF build success + 线上生产探针 6 个 URL（waterproof 与 fruit-food 各三语）200：body/meta 目标字段与逐字稿一致、无旧年限/80°C/Sticker Mule/LINE/无来源认证词、title/H1 与改前一致；priceDisplay 摘要卡与 title 价格列为已知 W2 挂账项如实登记，不谎报全价格一致；质量修复后排名变化只记 confounder。",
-      "result": "",
-      "created_at": "2026-12-27T20:20:12.328100+08:00"
+      "result": "DONE_DEPLOYED 2026-12-30：host 在冻解（2026-12-30 00:00 +08）后、无 lane.lock/SESSION_LOCK 占用空窗执行 `python scripts/apply-waterproof-w1-package.py --apply`（exit 0，5 文件精确变更；官方 csv-to-sku-seo.mjs 生成器确认仅 waterproof-stickers 与 fruit-food-label-stickers 两块字节变化；title/H1/keywords/价格/MOQ 零改动；不含未获批 W3 pet-food）。tsc --noEmit --incremental false exit 0、check-brand-mentions.mjs --strict 0 命中、pre-commit 门童 0 red。commit 8eb2020417d05caf5de4d036d9eb09f6164d3f0c 经 safe-push.mjs origin_ssh 单次合并推送（7dea998b..8eb20204，连同 1 个非 src 回执提交 d2079d15），Cloudflare Pages 部署 success（最终 check-run runs/162934911667，verify-deploy PASS）。线上验收 docs/assets/2026-12-30/w1-live-verification.json：10/10 URL all_pass=true（三语 waterproof 与 fruit-food-label title/H1 与部署前基线完全一致，新 longDescription <h3> 与新 meta description 逐字上线，旧 3 年不褪色/3-year fade/12 PM HKT/紙質防水塗層 硬承诺 0 残留，FAQPage JSON-LD 与可见 HTML 100% 匹配；4 个同簇 stickers PDP（zh/en removable、zh/en small-batch）共享新 FAQ 生效且 title/H1 未变）。已知混杂登记：stickersFAQs 为 coreProductFAQMap['stickers'] 共享数组，影响所有 stickers 类目 PDP 的 FAQ schema/可见 FAQ；另有 waterproof→removable/category 新内链；后续 waterproof/removable 排名实验须另开干净窗并将上述记为 confounder（v2 §7.4）。复测规则：部署约 2026-12-30 09:00 +08（PT 2026-12-29 17:00），首个完整后测 PT 日 2026-12-30；D7 节点 2027-01-06 先查线上与进度，正式等长 7 个完整后测 PT 日（12-30..2027-01-05）须 actual_data_end>=2027-01-05（lag2 预计 2027-01-07 前后满数据）再读数；排名变动记 confounder，不自动 SCALE。",
+      "created_at": "2026-12-27T20:20:12.328100+08:00",
+      "deploy_record_2026_12_30": {
+        "executed_by": "host non-sandbox main session (Kimi Work)",
+        "applier_exit": 0,
+        "commit_sha": "8eb2020417d05caf5de4d036d9eb09f6164d3f0c",
+        "pushed_range": "7dea998b..8eb20204",
+        "cf_pages_status": "success",
+        "cf_check_run": "https://github.com/zprintprohk-rgb/zprintpro/runs/162934911667",
+        "live_verification_file": "docs/assets/2026-12-30/w1-live-verification.json",
+        "live_verification_all_pass": true,
+        "urls_live_verified": 10,
+        "deploy_verified_at_local": "2026-12-30T09:02:42+08:00",
+        "first_full_post_pt_day": "2026-12-30",
+        "seven_full_pt_days_require_actual_data_end": "2027-01-05",
+        "confounder_shared_faqs": "stickersFAQs (coreProductFAQMap['stickers']) 2 answers changed across stickers category PDPs; waterproof PDP internal link to removable-stickers & stickers category added"
+      }
     },
     {
       "task_id": "TASK-20270104-D4-CUSTOM-CALENDAR-SPEC-MODULE",

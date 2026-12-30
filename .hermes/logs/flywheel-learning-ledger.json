@@ -2181,6 +2181,13 @@
       "action": "note",
       "id": "round-2026-12-29-daily",
       "summary": "12-29 daily legal NO_OP with fresh evidence. GSC three-dimension bundle OK actual_data_end=2026-12-27, independent recount agrees, qxp sha e69839af...ec71 matches bundle/qp manifest/queue. fixed_set T1 zh 19/126, en 10/213, ja 2/12. Queue daily eligible 0; READY=0, only gate=true SCHEDULED is host-only W1 next_check 2026-12-30. D7 freeze until 12-30 and calendar D7 until 2027-01-03 honored. Zero src/push/learning candidate."
+    },
+    {
+      "at": "2026-12-30T09:02:42+08:00",
+      "by": "host-manual-session (K3 approved QUALITY-20261230-WATERPROOF-TRUTH-W1-PACKAGE post-freeze execution)",
+      "action": "quality_repair_deployed_confounder_registered",
+      "id": "host-w1-package-deployed-2026-12-30",
+      "summary": "W1+W1m+P0-Fm truth repair package deployed & verified live (commit 8eb20204, CF runs/162934911667 success, 10/10 online checks PASS). Nature = quality_repair_package, NOT a ranking experiment (v2 §7.2): waterproof PDP title/H1/keywords/price/MOQ unchanged; fruit-food-label meta descriptions cleaned; 4 sticker FAQ answers replaced including 2 shared stickersFAQs entries affecting all stickers-category PDP FAQ schema/HTML. Registered as shared-category confounder; ranking experiments on waterproof/removable and stickers small-batch PDPs must use clean windows after this repair. No experiment verdict or SCALE changed. Next formal retest after actual_data_end>=2027-01-05."
     }
   ],
   "retest_gate_2026_11_20": {
