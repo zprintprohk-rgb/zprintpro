@@ -355,7 +355,7 @@ export const SPEC_I18N: Record<string, SpecI18nValue> = {
   "A6 (105×148mm) / A5 對摺 / 自訂站立": { 'zh-hk': "A6 (105×148mm) / A5 對摺 / 自訂站立", en: "A6 (105×148mm) / A5 folded / custom standing", ja: "A6（105×148mm）／A5 二つ折り／自立型カスタム" },
   "A1 (594×841mm) / A2 (420×594mm) / 自訂": { 'zh-hk': "A1 (594×841mm) / A2 (420×594mm) / 自訂", en: "A1 (594×841mm) / A2 (420×594mm) / custom", ja: "A1（594×841mm）／A2（420×594mm）／カスタム" },
   // 2026-12-23 T1 R4/R8 (zh-hk 原文保持 products.ts 逐字不變, en/ja 補齊本地化映射, 消除 fallback 中文 bullet / 中文材質)
-  "【可移膠】移除不留殘膠，保護車漆與玻璃表面": { 'zh-hk': "【可移膠】移除不留殘膠，保護車漆與玻璃表面", en: "Removable adhesive — clean removal without residue, protects car paint and glass surfaces", ja: "はがせる粘着剤 — 糊残りが少なく、車両塗装やガラス面を保護" },
+  "【可移膠】可移除背膠設計，方便後期撕除；殘膠情況視表面材質、張貼時間與移除方式而定": { 'zh-hk': "【可移膠】可移除背膠設計，方便後期撕除；殘膠情況視表面材質、張貼時間與移除方式而定", en: "Removable adhesive — designed for easier removal; residue depends on surface, dwell time and peeling method", ja: "はがせる粘着剤 — 剥がしやすい設計；糊残りは貼付面・張付期間・剥がし方により異なります" },
   "【PP/PET 面材】可選合成紙或透明膜，適配不同展示需求": { 'zh-hk': "【PP/PET 面材】可選合成紙或透明膜，適配不同展示需求", en: "PP/PET face stock — synthetic paper or clear film options for different display needs", ja: "PP/PET 面材 — 合成紙または透明フィルムから用途に合わせて選択" },
   "【3–5 次重貼】24 小時初黏測試，平滑面可反覆調整位置": { 'zh-hk': "【3–5 次重貼】24 小時初黏測試，平滑面可反覆調整位置", en: "Repositionable 3–5 times — 24-hour initial adhesion check on smooth surfaces for position adjustment", ja: "3〜5回の貼り直し対応 — 平滑面で初期接着を確認しながら位置調整が可能" },
   "【異形模切】支援任意形狀裁切，活動分區管理更方便": { 'zh-hk': "【異形模切】支援任意形狀裁切，活動分區管理更方便", en: "Custom die-cut shapes — cut to artwork outline for easier event zoning and sorting", ja: "型抜きカット — オリジナル形状に対応し、イベント別の仕分けを簡略化" },

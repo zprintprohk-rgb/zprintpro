@@ -880,9 +880,9 @@ export const products: Product[] = [
     category: 'stickers',
     category_slug: 'stickers',
     name: '可移貼紙(無殘膠) / 可移貼紙訂製 | 防水貼紙 / 異形貼紙', nameEn: 'Removable Stickers | Waterproof & Die-Cut Stickers', nameJa: 'はがせるステッカー | 防水ステッカー / ダイカット', title_zh: '可移貼紙訂製 玻璃不留膠 10張起印 · 智印港',
-    description: '特殊背膠設計，移除後不留殘膠，保護貼附表面。適合車窗、玻璃櫥窗、短期展覽。 適配行業:季節性推廣、活動短期宣傳、試用品包裝、玻璃櫥窗裝飾、學校活動、餐廳當日貼紙、零售促銷 適配行業：餐飲外賣、零售精品、跨境電商、美妝護膚、教育培訓、婚慶、品牌活動。', descriptionEn: 'Special adhesive design leaves no residue when removed. Perfect for car windows, glass displays, short-term exhibitions. Best for:seasonal campaigns, short-term event promo, sample packaging, glass window decoration, school activities, restaurant daily specials, retail promotions Best for: Food & Beverage, Retail, Cross-border E-commerce, Beauty & Skincare, Education & Training, Wedding, Brand Activations.', descriptionJa: '特殊粘着設計、剥がしても残りません。車窓、ガラス展示、短期展示会に最適。 適用業界:季節キャンペーン、短期イベントプロモーション、サンプル包装、ガラス窓装飾、学校行事、レストラン日替わり、小売プロモーション 適用業界：飲食・ケータリング、小売・ブティック、越境EC、美容・スキンケア、教育・研修、婚礼・冠婚葬祭、ブランドイベント。', description_zh: '特殊背膠設計，移除後不留殘膠，保護貼附表面。適合車窗、玻璃櫥窗、短期展覽。',
+    description: '可移貼紙採用可移除背膠設計，方便在短期展示後撕除，適合玻璃櫥窗、店舖海報與活動標示。PP 合成紙或 PET 透明膜面材可選，10 張起印；移除後殘膠與表面狀況受貼附材質、張貼時間、環境溫濕度及移除方式影響，大批量使用前建議先在實際表面小面積測試。價格與交期以正式報價確認為準。', descriptionEn: 'Removable stickers using an adhesive backing designed for easier removal after short-term displays, such as glass storefronts, shop promotions and event signage. Choose PP synthetic paper or PET clear film, from 10 pieces. Residue after removal depends on the surface material, dwell time, temperature and peeling method; test on a small area before applying large runs. Pricing and lead time are confirmed on the formal quote.', descriptionJa: '短期の展示後の剥がしやすさを考慮したはがせる粘着剤を使用し、ガラスショーウインドーや店舗の販促表示、イベント表示に適しています。PP合成紙またはPET透明フィルムを選択でき、10枚からご注文可能です。剥がした際の糊残りや表面状態は、貼付面の材質・張付期間・環境・剥がし方によって異なります。大ロット貼付前には目立たない場所でのテストをおすすめします。価格と納期は正式見積もりで確認します。', description_zh: '可移背膠設計，方便短期展示後移除。適合車窗、玻璃櫥窗、活動宣傳；移除後是否留有痕跡與貼附表面材質、張貼時間及移除方式有關，建議正式貼附前先做局部測試。',
     features: [
-      '【可移膠】移除不留殘膠，保護車漆與玻璃表面',
+      '【可移膠】可移除背膠設計，方便後期撕除；殘膠情況視表面材質、張貼時間與移除方式而定',
       '【PP/PET 面材】可選合成紙或透明膜，適配不同展示需求',
       '【3–5 次重貼】24 小時初黏測試，平滑面可反覆調整位置',
       '【異形模切】支援任意形狀裁切，活動分區管理更方便',
