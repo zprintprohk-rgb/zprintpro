@@ -36,9 +36,10 @@ const translations = {
       'stickers': '貼紙印刷',
       'packaging': '包裝盒訂製',
       'posters': '海報印刷',
+      'books': '書刊印刷',
       'educational': '學校印刷',
     },
-    navOrder: ['flyers', 'stickers', 'packaging', 'posters', 'educational', 'paper-bags'] as const,
+    navOrder: ['flyers', 'stickers', 'packaging', 'posters', 'books', 'educational'] as const,
   },
   en: {
     phone: '+86 198 8085 1334',
@@ -59,9 +60,10 @@ const translations = {
       'stickers': 'Stickers',
       'packaging': 'Packaging',
       'posters': 'Posters',
+      'books': 'Booklet Printing',
       'educational': 'School Printing',
     },
-    navOrder: ['flyers', 'stickers', 'packaging', 'posters', 'educational', 'paper-bags'] as const,
+    navOrder: ['flyers', 'stickers', 'packaging', 'posters', 'books', 'educational'] as const,
   },
   ja: {
     phone: '+86 198 8085 1334',
@@ -82,9 +84,10 @@ const translations = {
       'stickers': 'ステッカー印刷',
       'packaging': 'パッケージ印刷',
       'posters': 'ポスター印刷',
+      'books': '冊子印刷',
       'educational': '教科書印刷',
     },
-    navOrder: ['flyers', 'stickers', 'packaging', 'posters', 'educational', 'paper-bags'] as const,
+    navOrder: ['flyers', 'stickers', 'packaging', 'posters', 'books', 'educational'] as const,
   },
 };
 
@@ -95,6 +98,7 @@ const categorySubItems: Record<string, string[]> = {
   'packaging': ['cosmetic-boxes', 'food-boxes', 'mailer-boxes', 'folding-boxes', 'rigid-boxes', 'magnetic-closure-gift-box'],
   'posters': ['a2-posters', 'a1-posters', 'outdoor-posters', 'display-posters', 'art-posters', 'adhesive-posters'],
   'educational': ['exercise-books', 'certificates', 'school-flyers', 'textbooks'],
+  'books': ['catalog-printing', 'saddle-stitch-booklets', 'perfect-bound-books', 'hardcover-books', 'spiral-notebooks'],
 };
 
 // 印刷知識下拉菜單內容（文章分類）— 公司新聞置頂
@@ -111,6 +115,7 @@ const categoryCounts: Record<string, number> = {
   'packaging': 10,
   'posters': 6,
   'educational': 4,
+  'books': 5,
 };
 
 // 下拉菜單對齊偏移（居中以按鈕中心為基準，再偏移）
@@ -120,7 +125,8 @@ const dropdownOffsets: Record<string, string> = {
   'stickers': 'translateX(calc(-50% + 80px))',
   'packaging': 'translateX(-50%)',
   'posters': 'translateX(calc(-50% - 80px))',
-  'educational': 'translateX(calc(-50% - 160px))',
+  'educational': 'translateX(calc(-50% - 240px))',
+  'books': 'translateX(calc(-50% - 160px))',
   'blog': 'translateX(calc(-50% - 240px))',
 };
 
@@ -140,6 +146,7 @@ const subItemNames: Record<string, Record<string, string>> = {
     'a2-posters': 'A2海報', 'a1-posters': 'A1海報', 'outdoor-posters': '戶外海報',
     'display-posters': '展示海報', 'art-posters': '藝術海報', 'adhesive-posters': '背膠海報',
     'exercise-books': '練習簿', 'certificates': '證書', 'school-flyers': '學校傳單', 'textbooks': '教科書',
+    'catalog-printing': '畫冊印刷', 'saddle-stitch-booklets': '騎馬釘小冊子', 'perfect-bound-books': '無線膠裝書籍', 'hardcover-books': '精裝書籍', 'spiral-notebooks': '線圈筆記本',
   },
   en: {
     'kraft-paper-bags': 'Kraft Paper Bags', 'white-card-bags': 'White Card Bags', 'gift-bags': 'Gift Bags',
@@ -156,6 +163,7 @@ const subItemNames: Record<string, Record<string, string>> = {
     'a2-posters': 'A2 Posters', 'a1-posters': 'A1 Posters', 'outdoor-posters': 'Outdoor Posters',
     'display-posters': 'Display Posters', 'art-posters': 'Art Posters', 'adhesive-posters': 'Adhesive Posters',
     'exercise-books': 'Exercise Books', 'certificates': 'Certificates', 'school-flyers': 'School Flyers', 'textbooks': 'Textbooks',
+    'catalog-printing': 'Catalog Printing', 'saddle-stitch-booklets': 'Saddle-Stitch Booklets', 'perfect-bound-books': 'Perfect-Bound Books', 'hardcover-books': 'Hardcover Books', 'spiral-notebooks': 'Spiral Notebooks',
   },
   ja: {
     'kraft-paper-bags': 'クラフト紙袋', 'white-card-bags': '白卡紙袋', 'gift-bags': 'ギフトバッグ',
@@ -172,10 +180,23 @@ const subItemNames: Record<string, Record<string, string>> = {
     'a2-posters': 'A2ポスター', 'a1-posters': 'A1ポスター', 'outdoor-posters': '屋外ポスター',
     'display-posters': '展示ポスター', 'art-posters': 'アートポスター', 'adhesive-posters': '粘着ポスター',
     'exercise-books': 'ワークブック', 'certificates': '証明書', 'school-flyers': '学校チラシ', 'textbooks': '教科書',
+    'catalog-printing': 'カタログ印刷', 'saddle-stitch-booklets': '中綴じ冊子', 'perfect-bound-books': '無線綴じ書籍', 'hardcover-books': 'ハードカバー書籍', 'spiral-notebooks': 'スパイラルノート',
   },
 };
 
+const bookHeroImageSlugs = new Set([
+  'catalog-printing',
+  'saddle-stitch-booklets',
+  'perfect-bound-books',
+  'hardcover-books',
+  'spiral-notebooks',
+]);
+
 function getFeaturedImage(slug: string, locale: Locale): string {
+  // 书刊 5 SKU 没有 categories/{slug}.webp 命名图，使用 products.ts 对应的真实本地化主图路径。
+  if (bookHeroImageSlugs.has(slug)) {
+    return `/images/products/v28_5/${slug}/zprintpro-books-${slug}-${locale}-hero.webp`;
+  }
   return `/images/categories/${locale}/${slug}.webp`;
 }
 
@@ -195,6 +216,7 @@ const featuredDescs: Record<string, Record<string, string>> = {
     'a2-posters': '大圖輸出，色彩鮮豔', 'a1-posters': '展覽專用，視覺震撼', 'outdoor-posters': '防水防曬，戶外耐用',
     'display-posters': '展示專用，吸引眼球', 'art-posters': '藝術級印刷，色彩細膩', 'adhesive-posters': '背膠設計，即貼即用',
     'exercise-books': '教育專用，品質保證', 'certificates': '正式場合，尊貴體驗', 'school-flyers': '學校宣傳，信息傳遞', 'textbooks': '教學必備，知識傳承',
+    'catalog-printing': '頁數紙張 · 裝訂確認', 'saddle-stitch-booklets': '冊數尺寸 · 頁數確認', 'perfect-bound-books': '書脊頁數 · 用紙確認', 'hardcover-books': '封面材質 · 尺寸確認', 'spiral-notebooks': '內頁頁數 · 尺寸確認',
   },
   'en': {
     'kraft-paper-bags': 'Eco-friendly, min 100', 'white-card-bags': 'Premium, brand choice', 'gift-bags': 'Elegant, perfect gift',
@@ -211,6 +233,7 @@ const featuredDescs: Record<string, Record<string, string>> = {
     'a2-posters': 'Large, vivid colors', 'a1-posters': 'Exhibition ready', 'outdoor-posters': 'Waterproof, outdoor durable',
     'display-posters': 'Display, eye-catching', 'art-posters': 'Art-grade, fine colors', 'adhesive-posters': 'Self-adhesive, stick & go',
     'exercise-books': 'Education quality', 'certificates': 'Formal, prestigious', 'school-flyers': 'School promo, info delivery', 'textbooks': 'Teaching essential',
+    'catalog-printing': 'Pages, stock & binding options', 'saddle-stitch-booklets': 'Confirm pages and size', 'perfect-bound-books': 'Spine pages and paper', 'hardcover-books': 'Cover and size details', 'spiral-notebooks': 'Inner pages and size',
   },
   'ja': {
     'kraft-paper-bags': 'エコで耐久性あり', 'white-card-bags': '高級印刷，ブランド', 'gift-bags': 'ギフトに最適',
@@ -227,6 +250,7 @@ const featuredDescs: Record<string, Record<string, string>> = {
     'a2-posters': '大判鮮やか色彩', 'a1-posters': '展示会専用', 'outdoor-posters': '防水耐候、屋外対応',
     'display-posters': '展示注目集める', 'art-posters': 'アート級、繊細色彩', 'adhesive-posters': '粘着付き、貼るだけ',
     'exercise-books': '教育品質保証', 'certificates': '格式高級体験', 'school-flyers': '学校宣伝、情報発信', 'textbooks': '教育必須',
+    'catalog-printing': 'ページ・紙・製本確認', 'saddle-stitch-booklets': '部数・サイズ確認', 'perfect-bound-books': '背厚・ページ確認', 'hardcover-books': '表紙・サイズ確認', 'spiral-notebooks': '本文・サイズ確認',
   },
 };
 
