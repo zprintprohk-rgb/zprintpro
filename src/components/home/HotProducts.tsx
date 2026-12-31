@@ -9,6 +9,7 @@ import { Locale } from '@/lib/seo';
 import { shouldShowPrice, getQuoteLabel, convertToFromPrice, getPriceUnitWord, getDisplayAnchor, localizePriceUnitToken } from '@/lib/pricing';
 import { getProductMainImage } from '@/lib/product-image';
 import { products, categories, getProductDisplayTitle, getProductImageAlt } from '@/data/products';
+import { getSidebarVisualRank } from './sidebarCategoryVisualOrder';
 // Step 4 (方案 (a)): 規格材質值三語化 (查不到 -> fallback 中文原文)
 import { localizeSpecValue } from '@/data/product-specs-i18n';
 import { getWhatsAppLinkProps } from '@/lib/whatsapp';
@@ -143,7 +144,7 @@ export function HotProducts({ locale }: HotProductsProps) {
                 <span className="w-1 h-5 bg-white/80 rounded-full" />
                 <h3 className="font-semibold text-base">{t.categoryTitle}</h3>
               </div>
-              <div>
+              <div className="flex flex-col">
                 {categories.map((cat, idx) => {
                   const isEducational = cat.slug === 'educational';
                   const isActive = pathname.includes(`/category/${cat.slug}/`);
@@ -151,6 +152,7 @@ export function HotProducts({ locale }: HotProductsProps) {
                     <Link
                       key={cat.slug}
                       href={`${localePrefix}/category/${cat.slug}/`}
+                      style={{ order: getSidebarVisualRank(cat.slug) }}
                       className={`flex items-center justify-between px-4 ${isEducational ? 'py-5' : 'py-4'} text-[15.5px] transition-colors border-b border-gray-100 ${
                         isEducational
                           ? 'bg-gray-400 text-white hover:bg-[#2873F5]'
