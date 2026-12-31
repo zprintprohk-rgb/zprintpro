@@ -1,0 +1,149 @@
+{
+  "generated_for": "2026-12-13 strategy · weekly keyword page-map refresh (10.2#6)",
+  "generated_at": "2026-12-31T12:06:45+08:00",
+  "source": {
+    "current_bundle": "2026-12-31",
+    "current": "docs\\assets\\2026-12-31\\gsc-query-page-28d.csv",
+    "current_sha256": "2e53bfd007691a8b4f1ea3e9ae0005463e7cb4765e06d5abb751c5124347947e",
+    "previous_bundle": "2026-12-30",
+    "previous": "docs\\assets\\2026-12-30\\gsc-query-page-28d.csv",
+    "previous_sha256": "7e2d8d0094c25cf4235e4046211725314b57ac28408bb274a99fb7365c8652bf",
+    "current_window": "2026-12-03..2026-12-30",
+    "method": "sum(position*impressions)/sum(impressions); observed main = highest impressions within locale, ties by better position"
+  },
+  "joined_dimension_totals": {
+    "rows": 3169,
+    "queries": 2392,
+    "pages": 366,
+    "clicks": 77,
+    "impressions": 25266,
+    "coverage_status": "COVERAGE_NOT_COMPARABLE"
+  },
+  "locales": {
+    "zh-hk": {
+      "query_page_rows": 1552,
+      "distinct_queries": 973,
+      "distinct_pages": 166,
+      "clicks": 57,
+      "impressions": 17325,
+      "ctr_pct": 0.329,
+      "impression_weighted_position": 33.506,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    },
+    "en": {
+      "query_page_rows": 1121,
+      "distinct_queries": 1001,
+      "distinct_pages": 117,
+      "clicks": 14,
+      "impressions": 4774,
+      "ctr_pct": 0.2933,
+      "impression_weighted_position": 25.8154,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    },
+    "ja": {
+      "query_page_rows": 495,
+      "distinct_queries": 470,
+      "distinct_pages": 82,
+      "clicks": 6,
+      "impressions": 3166,
+      "ctr_pct": 0.1895,
+      "impression_weighted_position": 37.4773,
+      "coverage_status": "JOINED_DIMENSION_SUBSET_NOT_PROPERTY_TOTAL"
+    }
+  },
+  "map_rows": {
+    "zh-hk": 141,
+    "en": 148,
+    "ja": 12,
+    "ja_dynamic_discovered": 11
+  },
+  "kpi_rule": "T1/T2/T3/T4 and page-1 keyword counts MUST be read from fixed_set_summary (same query membership across windows); dynamic map_rows T1 counts mix membership changes and must not be compared across windows as SEO effect (lesson: 2026-12-20 false 'en T1 9->15' from member drift).",
+  "fixed_baseline_sources": {
+    "zh-hk": "docs/assets/2026-12-13/fixed-keyword-baseline/zh-hk-money-keyword-page-map.csv",
+    "en": "docs/assets/2026-12-13/fixed-keyword-baseline/en-money-keyword-page-map.csv",
+    "ja": "docs/assets/2026-12-13/fixed-keyword-baseline/ja-protective-keyword-page-map.csv"
+  },
+  "fixed_set_summary": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 123,
+      "no_row": 3,
+      "T1_le10": 20,
+      "T2_11_20": 20,
+      "T3_21_50": 66,
+      "T4_gt50": 17,
+      "clicks": 14,
+      "impressions": 12867,
+      "ctr_pct": 0.1088,
+      "impression_weighted_position": 36.5826,
+      "non_brand_observed": 123,
+      "non_brand_T1_le10": 20,
+      "non_brand_clicks": 14,
+      "non_brand_impressions": 12867,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 102,
+      "no_row": 111,
+      "T1_le10": 9,
+      "T2_11_20": 32,
+      "T3_21_50": 53,
+      "T4_gt50": 8,
+      "clicks": 3,
+      "impressions": 1948,
+      "ctr_pct": 0.154,
+      "impression_weighted_position": 26.0044,
+      "non_brand_observed": 102,
+      "non_brand_T1_le10": 9,
+      "non_brand_clicks": 3,
+      "non_brand_impressions": 1948,
+      "mm_pattern_fixed_queries": 43,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 2,
+      "T2_11_20": 2,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 460,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 46.6399,
+      "non_brand_observed": 12,
+      "non_brand_T1_le10": 2,
+      "non_brand_clicks": 0,
+      "non_brand_impressions": 460,
+      "mm_pattern_fixed_queries": 0,
+      "mm_pattern_observed_rows": 0,
+      "mm_pattern_observed_impressions": 0,
+      "position_band_rule": "bands use cross-page query_weighted_position; check main_position for the specific landing page's own position"
+    }
+  },
+  "en_category_scope_note": "en-category-opportunity-summary.visible_queries counts ALL visible query rows matching topic regex (incl. <min_imps and spec/other queries); mapped_queries_in_map counts queries present in filtered en_money map. Different scopes, not an error.",
+  "focus_anchor": "not applicable (current bundle != 2026-12-12)",
+  "en_categories_no_visible_rows": [
+    "place-cards"
+  ],
+  "same_query_page_comparison": {
+    "rows": 96,
+    "cohort": "intersection of 2026-12-31 x 2026-12-30 hub pages; new rows excluded; descriptive only, not causal"
+  },
+  "boundaries": [
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "query×page subset must not be compared as a coverage ratio to property or page dimensions",
+    "locale en is not a country filter; no US-only query×page claim",
+    "observed_main_page and recommended_primary_page are separate fields",
+    "GSC visibility metrics are not qualified inquiries, orders, revenue, or ROI",
+    "fixed_set_summary cross-page weighted position != specific page's own position (main_position); report both",
+    "synthetic_mm_pattern flags mechanical size-combination queries (e.g. 190x260mm) whose disappearance shifts dynamic averages without SEO action"
+  ]
+}

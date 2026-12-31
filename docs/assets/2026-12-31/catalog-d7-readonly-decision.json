@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "decided_at": "2026-12-31T12:12:00+08:00",
+  "decided_by": "ZP-k3-review",
+  "mode": "READ_ONLY",
+  "card_id": "TASK-20261231-EN-CATALOG-D7-GATED-EXPANSION",
+  "owner_lane_in_queue": "ZP-k3-review",
+  "experiment": "EXP-1222-EN-CATALOG-PDP",
+  "target_url": "https://zprintpro.com/en/product/catalog-printing/",
+  "actual_data_end": "2026-12-29",
+  "window_status": "COMPLETE_DISJOINT_PRE_POST",
+  "full_post_pt_days_available": 7,
+  "full_post_pt_days_required": 7,
+  "methods_agree": true,
+  "scale_allowed": false,
+  "direction": "DIRECTION_IMPROVING",
+  "readonly_verdict": "HOLD_NO_MODULE_REPLICATION",
+  "authority": "READ_ONLY_NOT_EXECUTION_APPROVAL",
+  "write_scope_action": "NONE",
+  "replication_approved": false,
+  "queue_mutated": false,
+  "card_status_after": "SCHEDULED",
+  "approval_gate_satisfied_after": "NOT_TRUE",
+  "src_modified": false,
+  "reasons": [
+    "Only one complete D7 window exists; no second independent window / learning gate has been met.",
+    "PDP page clicks remain 0 and the experiment is direction-only with multi-variable confounders; scale_allowed=false.",
+    "Watch queries reversed on small samples: china catalog printing 13.0->17.25 (1->8 impressions), catalog printing china 11.0->12.4 (1->5 impressions).",
+    "Latest 28d query-page data still puts the Blog as observed main page for china catalog printing: Blog 68 impressions @14.35 vs PDP 11 impressions @19.55; PDP is the target quote destination, not the observed main ranking page.",
+    "v2 path A authorizes preparing a Blog quote bridge only as a separate controlled card with owner, verbatim copy, protection registry and clean window; it does not authorize copying the PDP module to adhesive-posters or exercise-books today."
+  ],
+  "evidence": [
+    {
+      "path": ".hermes/reports/exact-retest-2026-12-31-catalog-gate/EXP-1222-EN-CATALOG-PDP.json",
+      "sha256": "9a2613bf48334e75af75c756b98b360558f7d89a9f4232f2348ebc997c4e0349"
+    },
+    {
+      "path": "docs/assets/2026-12-31/query-page-analysis-summary.json"
+    },
+    {
+      "path": "docs/assets/2026-12-31/priority-action-queue.json"
+    }
+  ],
+  "next": "Keep card SCHEDULED and gate not satisfied; no module replication or src write. Optional future v2 path-A Blog quote bridge requires a separate bounded card, clean window and approvals. Continue read-only observation; do not claim SCALE or inquiry/order impact."
+}

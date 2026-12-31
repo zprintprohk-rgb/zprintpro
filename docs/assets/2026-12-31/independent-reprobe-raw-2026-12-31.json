@@ -1,0 +1,2925 @@
+{
+ "schema_version": "k3-online-probe-2026-12-31-v1",
+ "requested_at": "2026-12-31T12:10:09+08:00",
+ "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+ "pages": {
+  "/zh-hk/product/waterproof-stickers/": {
+   "url": "https://zprintpro.com/zh-hk/product/waterproof-stickers/",
+   "requested_at": "2026-12-31T12:10:09+08:00",
+   "http": 200,
+   "bytes": 268223,
+   "sha256": "10d6c0799437a06e3c9f36c6f5de9c64bf379a4d132bef364f17316b2a488a28",
+   "elapsed_ms": 655,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "防水貼紙 可移貼紙 戶外抗UV 10張起 HK$0.22起 | 智印港",
+   "meta_description": "防水貼紙 10 張起印，可選 PVC 防水或 PP 合成紙面材，支援啞膜／光膜覆膜、異形模切與可變資料印刷。適合設備標識、戶外標貼與產品包裝；交期與運費以正式報價確認。",
+   "canonical": "https://zprintpro.com/zh-hk/product/waterproof-stickers/",
+   "h1": [
+    "防水貼紙 | PVC/PP合成紙 異形切割"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/waterproof-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/waterproof-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/waterproof-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 14,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 5,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 5,
+    "GeoCoordinates": 5,
+    "LocalBusiness": 1,
+    "ContactPoint": 1,
+    "OpeningHoursSpecification": 2,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 11,
+    "Answer": 11,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 11,
+   "faq_q_in_visible": 11,
+   "faq_a_core_in_visible": 11,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 107,
+   "wa_links": 7,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E5%88%B7%E6%9C%8D%E5%8B%99%EF%BC%9A%20",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Afooter-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Aheader-top#src=header-top",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E6%88%B6%E5%A4%96%E8%B2%BC%E7%B4%99%20%E8%A8%82%E8%A3%BD%20%7C%20PVC%20%E9%98%B2%E6%B0%B4%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E6%95%B8%E9%87%8F%EF%BC%9A10%20%E5%BC%B5%0A%E5%93%81%E9%A1%9E%EF%BC%9A%E8%B2%BC%E7%B4%99%E5%8D%B0%E5%88%B7%20%2F%20%E9%80%8F%E6%98%8E%E8%B2%BC%20%2F%20%E9%98%B2%E6%B0%B4%E8%B2%BC%0ASKU%3A%20ST-001%0A%E4%BA%A4%E8%B2%A8%E5%9C%B0%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%AA%94%E6%A1%88%E7%8B%80%E6%85%8B%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E4%BE%86%E6%BA%90%EF%BC%9Apdp-waterproof-stickers#src=pdp-waterproof-stickers&sku=%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E6%88%B6%E5%A4%96%E8%B2%BC%E7%B4%99%20%E8%A8%82%E8%A3%BD%20%7C%20PVC%20%E9%98%B2%E6%B0%B4%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99&qty=10 張"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 6,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/en/product/waterproof-stickers/": {
+   "url": "https://zprintpro.com/en/product/waterproof-stickers/",
+   "requested_at": "2026-12-31T12:10:11+08:00",
+   "http": 200,
+   "bytes": 265910,
+   "sha256": "eff686ab5415d290ca406f92d3e95bb5f134f39bf3902af5b4dcb06d81bcf24b",
+   "elapsed_ms": 746,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "Waterproof Stickers | PVC | 10 MOQ $0.32 | ZprintPro",
+   "meta_description": "Waterproof stickers from 10 pcs MOQ in PVC or PP synthetic stock, with gloss or matte lamination, custom die-cut and variable data printing. Lead time and shipping confirmed at quote.",
+   "canonical": "https://zprintpro.com/en/product/waterproof-stickers/",
+   "h1": [
+    "Waterproof Stickers | Outdoor PVC | ZprintPro"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/waterproof-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/waterproof-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/waterproof-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 11,
+    "Answer": 11,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 11,
+   "faq_q_in_visible": 11,
+   "faq_a_core_in_visible": 11,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 105,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Waterproof%20Stickers%20%2F%20Outdoor%20Stickers%20%7C%20Waterproof%20%26%20Die-Cut%20services.%0AQuantity%3A%2010%20pc%0ACategory%3A%20Stickers%20%2F%20Waterproof%20%2F%20Transparent%0ASKU%3A%20ST-001%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-waterproof-stickers#src=pdp-waterproof-stickers&sku=Waterproof%20Stickers%20%2F%20Outdoor%20Stickers%20%7C%20Waterproof%20%26%20Die-Cut&qty=10 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 6,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/ja/product/waterproof-stickers/": {
+   "url": "https://zprintpro.com/ja/product/waterproof-stickers/",
+   "requested_at": "2026-12-31T12:10:14+08:00",
+   "http": 200,
+   "bytes": 282224,
+   "sha256": "deb0a3149b04e543701dc0d198d98ca4adc56d68cbc181b9ceef33d057281dba",
+   "elapsed_ms": 1438,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "防水ステッカー | PVC ダイカット | 10枚 ¥41〜 | ZprintPro",
+   "meta_description": "防水ステッカー10枚から。PVC防水またはPP合成紙の面材に、マット／グロスラミネート・型抜き・可変データ印刷に対応。納期・送料は正式見積もりで確認します。",
+   "canonical": "https://zprintpro.com/ja/product/waterproof-stickers/",
+   "h1": [
+    "防水ステッカー｜PVC防水・屋外対応｜ZprintPro"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/waterproof-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/waterproof-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/waterproof-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/waterproof-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 5,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 11,
+    "Answer": 11,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 11,
+   "faq_q_in_visible": 11,
+   "faq_a_core_in_visible": 11,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 106,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20footer-mobile)#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20header-top)#src=header-top",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E9%98%B2%E6%B0%B4%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E5%B1%8B%E5%A4%96%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%7C%20%E9%98%B2%E6%B0%B4%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E3%83%80%E3%82%A4%E3%82%AB%E3%83%83%E3%83%88%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%95%B0%E9%87%8F%EF%BC%9A10%20%E6%9E%9A%0A%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%EF%BC%9A%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E9%80%8F%E6%98%8E%20%2F%20%E9%98%B2%E6%B0%B4%0ASKU%3A%20ST-001%0A%E7%B4%8D%E5%93%81%E5%85%88%EF%BC%9A%E6%9C%AA%E5%AE%9A%0A%E5%B8%8C%E6%9C%9B%E7%B4%8D%E6%9C%9F%EF%BC%9A%E6%9C%AA%E5%AE%9A%0A%E3%83%87%E3%83%BC%E3%82%BF%E7%8A%B6%E6%B3%81%EF%BC%9A%E6%9C%AA%E5%AE%9A%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20pdp-waterproof-stickers)#src=pdp-waterproof-stickers&sku=%E9%98%B2%E6%B0%B4%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E5%B1%8B%E5%A4%96%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%7C%20%E9%98%B2%E6%B0%B4%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E3%83%80%E3%82%A4%E3%82%AB%E3%83%83%E3%83%88&qty=10 枚"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 6,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/zh-hk/product/fruit-food-label-stickers/": {
+   "url": "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/",
+   "requested_at": "2026-12-31T12:10:17+08:00",
+   "http": 200,
+   "bytes": 213183,
+   "sha256": "05635b413f309bd3fe097118efa532ee7ccd259f49c80ce62d405ce54dd367fe",
+   "elapsed_ms": 1549,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "水果及食品標籤印刷｜防水防油｜500張起 HK$0.22起｜智印港",
+   "meta_description": "水果及食品包裝標籤印刷，500 張起訂，可選 BOPP、PE 或 PLA 面材，支援防水防油覆膜、異形模切與可變條碼。交期與配送安排以正式報價確認。",
+   "canonical": "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/",
+   "h1": [
+    "水果及食品標籤印刷 | 防水防油 食品接觸安全"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/fruit-food-label-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 14,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 5,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 5,
+    "GeoCoordinates": 5,
+    "LocalBusiness": 1,
+    "ContactPoint": 1,
+    "OpeningHoursSpecification": 2,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 9,
+    "Answer": 9,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 9,
+   "faq_q_in_visible": 9,
+   "faq_a_core_in_visible": 9,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 103,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E5%88%B7%E6%9C%8D%E5%8B%99%EF%BC%9A%20",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Afooter-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Aheader-top#src=header-top",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E6%B0%B4%E6%9E%9C%E8%B2%BC%E7%B4%99%E9%A3%9F%E5%93%81%E6%A8%99%E7%B1%A4%E5%8D%B0%E5%88%B7%20%7C%20%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E6%95%B8%E9%87%8F%EF%BC%9A500%20%E5%BC%B5%0A%E5%93%81%E9%A1%9E%EF%BC%9A%E8%B2%BC%E7%B4%99%E5%8D%B0%E5%88%B7%20%2F%20%E9%80%8F%E6%98%8E%E8%B2%BC%20%2F%20%E9%98%B2%E6%B0%B4%E8%B2%BC%0ASKU%3A%20ST-009%0A%E4%BA%A4%E8%B2%A8%E5%9C%B0%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%AA%94%E6%A1%88%E7%8B%80%E6%85%8B%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E4%BE%86%E6%BA%90%EF%BC%9Apdp-fruit-food-label-stickers#src=pdp-fruit-food-label-stickers&sku=%E6%B0%B4%E6%9E%9C%E8%B2%BC%E7%B4%99%E9%A3%9F%E5%93%81%E6%A8%99%E7%B1%A4%E5%8D%B0%E5%88%B7%20%7C%20%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99&qty=500 張"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/en/product/fruit-food-label-stickers/": {
+   "url": "https://zprintpro.com/en/product/fruit-food-label-stickers/",
+   "requested_at": "2026-12-31T12:10:21+08:00",
+   "http": 200,
+   "bytes": 212048,
+   "sha256": "a6b296ff1a22b755e3ca7c529d855ffd135038482e267865504f2edb92593794",
+   "elapsed_ms": 750,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "Fruit & Food Label Stickers | 500 MOQ $0.23 | ZprintPro",
+   "meta_description": "Fruit and food packaging label stickers from 500 pcs MOQ, available in BOPP, PE or PLA stocks with protective lamination, custom die-cutting and variable barcodes. Lead time and shipping confirmed at quote.",
+   "canonical": "https://zprintpro.com/en/product/fruit-food-label-stickers/",
+   "h1": [
+    "Fruit & Food Label Stickers | Food-Safe Stock | ZprintPro"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/fruit-food-label-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 9,
+    "Answer": 9,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 9,
+   "faq_q_in_visible": 9,
+   "faq_a_core_in_visible": 9,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 102,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Fruit%20%26%20Food%20Label%20Stickers%20%7C%20Waterproof%20%26%20Die-Cut%20Stickers%20services.%0AQuantity%3A%20500%20pc%0ACategory%3A%20Stickers%20%2F%20Waterproof%20%2F%20Transparent%0ASKU%3A%20ST-009%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-fruit-food-label-stickers#src=pdp-fruit-food-label-stickers&sku=Fruit%20%26%20Food%20Label%20Stickers%20%7C%20Waterproof%20%26%20Die-Cut%20Stickers&qty=500 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/ja/product/fruit-food-label-stickers/": {
+   "url": "https://zprintpro.com/ja/product/fruit-food-label-stickers/",
+   "requested_at": "2026-12-31T12:10:23+08:00",
+   "http": 200,
+   "bytes": 224007,
+   "sha256": "0a9d95443ce31deaed5c14b724bce51885eec880269837f0ef589b554f37461a",
+   "elapsed_ms": 793,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "フルーツ・食品ラベル印刷｜防水 耐油｜500枚〜｜ZprintPro",
+   "meta_description": "フルーツ・食品包装ラベルの印刷。500枚から、BOPP・PE・PLAの3素材から選択可。保護ラミネート、型抜き、可変バーコードに対応。納期と配送条件は正式見積もりで確認します。",
+   "canonical": "https://zprintpro.com/ja/product/fruit-food-label-stickers/",
+   "h1": [
+    "フルーツ・食品ラベル印刷 | 防水・耐油 冷蔵対応"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/fruit-food-label-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/fruit-food-label-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 5,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 9,
+    "Answer": 9,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 9,
+   "faq_q_in_visible": 9,
+   "faq_a_core_in_visible": 9,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 103,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%BB%E9%A3%9F%E5%93%81%E3%83%A9%E3%83%99%E3%83%AB%E3%82%B7%E3%83%BC%E3%83%AB%20%7C%20%E9%98%B2%E6%B0%B4%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E3%83%80%E3%82%A4%E3%82%AB%E3%83%83%E3%83%88%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%95%B0%E9%87%8F%EF%BC%9A500%20%E6%9E%9A%0A%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%EF%BC%9A%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E9%80%8F%E6%98%8E%20%2F%20%E9%98%B2%E6%B0%B4%0ASKU%3A%20ST-009%0A%E7%B4%8D%E5%93%81%E5%85%88%EF%BC%9A%E6%9C%AA%E5%AE%9A%0A%E5%B8%8C%E6%9C%9B%E7%B4%8D%E6%9C%9F%EF%BC%9A%E6%9C%AA%E5%AE%9A%0A%E3%83%87%E3%83%BC%E3%82%BF%E7%8A%B6%E6%B3%81%EF%BC%9A%E6%9C%AA%E5%AE%9A%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20pdp-fruit-food-label-stickers)#src=pdp-fruit-food-label-stickers&sku=%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%BB%E9%A3%9F%E5%93%81%E3%83%A9%E3%83%99%E3%83%AB%E3%82%B7%E3%83%BC%E3%83%AB%20%7C%20%E9%98%B2%E6%B0%B4%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC%20%2F%20%E3%83%80%E3%82%A4%E3%82%AB%E3%83%83%E3%83%88&qty=500 枚",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20footer-mobile)#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20header-top)#src=header-top"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/zh-hk/product/removable-stickers/": {
+   "url": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "requested_at": "2026-12-31T12:10:26+08:00",
+   "http": 200,
+   "bytes": 283138,
+   "sha256": "c0381bd3fc584e3a715ee8c39b043f001c18c4affafe33a474e8a3e915d86445",
+   "elapsed_ms": 823,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "可移貼紙 戶外貼紙 無殘膠 10個起 HK$0.45起 | 智印港",
+   "meta_description": "可移貼紙/不殘膠貼紙 10 張起。採用 防水 PVC/銅版紙/透明料 高品質材質，支援 圓/方/異形 多種規格，提供 4 色 CMYK 全彩印刷、logo 圖案自由設計。生產交期以報價確認，港九新界滿 HK$500 免費速遞，順豐速遞上門。專業團隊、價格透明，企業活動、店舖推廣首選。",
+   "canonical": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+   "h1": [
+    "特殊背膠設計，移除後不留殘膠，保護貼附表面。適合車窗、玻璃櫥窗、短期展覽。智印港提供專業可移貼紙(無殘膠)服務，香港本地印刷，品質保證，價格透明。"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/removable-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/removable-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/removable-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/removable-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/removable-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/removable-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 14,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 5,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 5,
+    "GeoCoordinates": 5,
+    "LocalBusiness": 1,
+    "ContactPoint": 1,
+    "OpeningHoursSpecification": 2,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 13,
+    "Answer": 13,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 13,
+   "faq_q_in_visible": 13,
+   "faq_a_core_in_visible": 13,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 103,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E5%88%B7%E6%9C%8D%E5%8B%99%EF%BC%9A%20",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Afooter-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Aheader-top#src=header-top",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8F%AF%E7%A7%BB%E8%B2%BC%E7%B4%99(%E7%84%A1%E6%AE%98%E8%86%A0)%20%2F%20%E5%8F%AF%E7%A7%BB%E8%B2%BC%E7%B4%99%E8%A8%82%E8%A3%BD%20%7C%20%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E6%95%B8%E9%87%8F%EF%BC%9A10%20%E5%BC%B5%0A%E5%93%81%E9%A1%9E%EF%BC%9A%E8%B2%BC%E7%B4%99%E5%8D%B0%E5%88%B7%20%2F%20%E9%80%8F%E6%98%8E%E8%B2%BC%20%2F%20%E9%98%B2%E6%B0%B4%E8%B2%BC%0ASKU%3A%20ST-003%0A%E4%BA%A4%E8%B2%A8%E5%9C%B0%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%AA%94%E6%A1%88%E7%8B%80%E6%85%8B%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E4%BE%86%E6%BA%90%EF%BC%9Apdp-removable-stickers#src=pdp-removable-stickers&sku=%E5%8F%AF%E7%A7%BB%E8%B2%BC%E7%B4%99(%E7%84%A1%E6%AE%98%E8%86%A0)%20%2F%20%E5%8F%AF%E7%A7%BB%E8%B2%BC%E7%B4%99%E8%A8%82%E8%A3%BD%20%7C%20%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99&qty=10 張"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/en/product/removable-stickers/": {
+   "url": "https://zprintpro.com/en/product/removable-stickers/",
+   "requested_at": "2026-12-31T12:10:29+08:00",
+   "http": 200,
+   "bytes": 281801,
+   "sha256": "57723200242689790667c5cd737640d4476b796313d0272e6f7e92ef764add7b",
+   "elapsed_ms": 969,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "Removable Stickers | No Residue | 10pcs $0.37 | ZprintPro",
+   "meta_description": "Removable stickers that peel off cleanly. Vinyl or PP, repositionable adhesive. 10-MOQ per design, 90-day removal | Free Design | shipping confirmed at quote",
+   "canonical": "https://zprintpro.com/en/product/removable-stickers/",
+   "h1": [
+    "Removable Stickers 10+ | No Residue | ZprintPro"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/removable-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/removable-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/removable-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/removable-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/removable-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/removable-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 13,
+    "Answer": 13,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 13,
+   "faq_q_in_visible": 13,
+   "faq_a_core_in_visible": 13,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 101,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Removable%20Stickers%20%7C%20Waterproof%20%26%20Die-Cut%20Stickers%20services.%0AQuantity%3A%2010%20pc%0ACategory%3A%20Stickers%20%2F%20Waterproof%20%2F%20Transparent%0ASKU%3A%20ST-003%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-removable-stickers#src=pdp-removable-stickers&sku=Removable%20Stickers%20%7C%20Waterproof%20%26%20Die-Cut%20Stickers&qty=10 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/zh-hk/product/small-batch-stickers/": {
+   "url": "https://zprintpro.com/zh-hk/product/small-batch-stickers/",
+   "requested_at": "2026-12-31T12:10:31+08:00",
+   "http": 200,
+   "bytes": 287250,
+   "sha256": "d691ad0dcf0a6dd1abdf81954053bd53ca5c31a883ccec5dd26e030781cd6182",
+   "elapsed_ms": 740,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "小批量貼紙 10 張起 HK$38/A4 | 防水 PVC 異形切割 | 智印港",
+   "meta_description": "小批量貼紙印刷 10 張起印 HK$38/A4, 無開版費。防水 PVC / 透明 BOPP / 銅版紙 3 大材質, 異形切割 + 燙金 + UV 表面處理。3-5 天交貨, 免費 2 小時數碼打稿, 港九新界 HK$500 免費順豐。30 秒 AI 報價, WhatsApp +86 198 8085 1334 2 小時內回覆。",
+   "canonical": "https://zprintpro.com/zh-hk/product/small-batch-stickers/",
+   "h1": [
+    "最低A4尺寸起印，無需大量庫存壓力。適合初創品牌、活動宣傳、個人創作。智印港提供專業小批量貼紙服務，香港本地印刷，品質保證，價格透明。"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/small-batch-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/small-batch-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/small-batch-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/small-batch-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/small-batch-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/small-batch-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 14,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 5,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 5,
+    "GeoCoordinates": 5,
+    "LocalBusiness": 1,
+    "ContactPoint": 1,
+    "OpeningHoursSpecification": 2,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 11,
+    "Answer": 11,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 11,
+   "faq_q_in_visible": 11,
+   "faq_a_core_in_visible": 11,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 104,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E5%88%B7%E6%9C%8D%E5%8B%99%EF%BC%9A%20",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Afooter-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Aheader-top#src=header-top",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%B0%8F%E6%89%B9%E9%87%8F%E8%B2%BC%E7%B4%99%20%2F%20label%20printing%20%7C%20%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E6%95%B8%E9%87%8F%EF%BC%9A10%20A4%0A%E5%93%81%E9%A1%9E%EF%BC%9A%E8%B2%BC%E7%B4%99%E5%8D%B0%E5%88%B7%20%2F%20%E9%80%8F%E6%98%8E%E8%B2%BC%20%2F%20%E9%98%B2%E6%B0%B4%E8%B2%BC%0ASKU%3A%20ST-004%0A%E4%BA%A4%E8%B2%A8%E5%9C%B0%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E6%AA%94%E6%A1%88%E7%8B%80%E6%85%8B%EF%BC%9A%E5%BE%85%E5%A1%AB%0A%E4%BE%86%E6%BA%90%EF%BC%9Apdp-small-batch-stickers#src=pdp-small-batch-stickers&sku=%E5%B0%8F%E6%89%B9%E9%87%8F%E8%B2%BC%E7%B4%99%20%2F%20label%20printing%20%7C%20%E9%98%B2%E6%B0%B4%E8%B2%BC%E7%B4%99%20%2F%20%E7%95%B0%E5%BD%A2%E8%B2%BC%E7%B4%99&qty=10 A4"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/en/product/small-batch-stickers/": {
+   "url": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "requested_at": "2026-12-31T12:10:35+08:00",
+   "http": 200,
+   "bytes": 298554,
+   "sha256": "0a333f38654ae09b7d2ff984899fbeceb6bcdd1853b3c822679bc6ca40250049",
+   "elapsed_ms": 778,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "Small Batch Stickers from $0.45 | 10pcs | ZprintPro",
+   "meta_description": "Custom small batch stickers from 10 pcs at $0.45/pc (A4 paper/kraft sheet; vinyl and foil priced higher). No setup fees. Waterproof PVC / BOPP / coated paper, die-cut any shape, foil + UV finish. Production and delivery timing confirmed at quote. 30s AI quote, WhatsApp 2h reply.",
+   "canonical": "https://zprintpro.com/en/product/small-batch-stickers/",
+   "h1": [
+    "Small Batch Stickers 10+ | No Setup | ZprintPro"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/product/small-batch-stickers/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/product/small-batch-stickers/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/product/small-batch-stickers/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/product/small-batch-stickers/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/product/small-batch-stickers/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/product/small-batch-stickers/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 8,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Product": 1,
+    "Brand": 1,
+    "ProcureAction": 1,
+    "Organization": 15,
+    "Offer": 1,
+    "QuantitativeValue": 1,
+    "Place": 10,
+    "MerchantReturnPolicy": 1,
+    "ImageObject": 4,
+    "PostalAddress": 4,
+    "GeoCoordinates": 4,
+    "ContactPoint": 1,
+    "BreadcrumbList": 1,
+    "ListItem": 3,
+    "FAQPage": 1,
+    "Question": 11,
+    "Answer": 11,
+    "HowTo": 1,
+    "HowToStep": 6,
+    "SpeakableSpecification": 1
+   },
+   "faq_pages": 1,
+   "faq_pairs": 11,
+   "faq_q_in_visible": 11,
+   "faq_a_core_in_visible": 11,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 103,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20Small%20Batch%20Stickers%20%2F%20Label%20Printing%20%7C%20Waterproof%20%26%20Die-Cut%20Labels%20services.%0AQuantity%3A%2010%20pc%0ACategory%3A%20Stickers%20%2F%20Waterproof%20%2F%20Transparent%0ASKU%3A%20ST-004%0ADelivery%20location%3A%20to%20be%20confirmed%0AExpected%20date%3A%20to%20be%20confirmed%0AArtwork%20status%3A%20to%20be%20confirmed%0ASource%3A%20pdp-small-batch-stickers#src=pdp-small-batch-stickers&sku=Small%20Batch%20Stickers%20%2F%20Label%20Printing%20%7C%20Waterproof%20%26%20Die-Cut%20Labels&qty=10 pc",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 5,
+   "contact_anchors": 9,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   }
+  },
+  "/zh-hk/": {
+   "url": "https://zprintpro.com/zh-hk/",
+   "requested_at": "2026-12-31T12:10:38+08:00",
+   "http": 200,
+   "bytes": 231573,
+   "sha256": "77c73061d42f1546a30cc8c9b2b3843e0492dd932890719753545becac7162de",
+   "elapsed_ms": 979,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "智印港 | 香港印刷公司 | 急件印刷·即日交貨 | 貼紙/單張/包裝盒",
+   "meta_description": "智印港是香港印刷公司 — 專注急件印刷及即日交貨服務。提供高質素貼紙、傳單印刷、包裝盒印刷、紙袋、海報等。線上30秒獲取初步報價，複雜需求由專人人工核價。全港免費送貨，最快即日交付，交期以報價確認。",
+   "canonical": "https://zprintpro.com/zh-hk/",
+   "h1": [
+    "香港本地印刷公司 · 即日交貨"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 2,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Organization": 1,
+    "PostalAddress": 2,
+    "Place": 8,
+    "ContactPoint": 1,
+    "LocalBusiness": 1,
+    "GeoCoordinates": 1,
+    "OpeningHoursSpecification": 1
+   },
+   "faq_pages": 0,
+   "faq_pairs": 0,
+   "faq_q_in_visible": 0,
+   "faq_a_core_in_visible": 0,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 187,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E5%88%B7%E6%9C%8D%E5%8B%99%EF%BC%9A%20",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%A9%A2%E5%8D%B0%E5%88%B7%E5%A0%B1%E5%83%B9",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Afooter-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Aheader-top#src=header-top",
+    "https://wa.me/8619880851334?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AB%AE%E8%A9%A2%E5%8D%B0%E5%88%B7%E7%9A%84%E5%A0%B1%E5%83%B9%E3%80%82%0A%E4%BE%86%E6%BA%90%EF%BC%9Ahot-products#src=hot-products"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 3,
+   "contact_anchors": 24,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   },
+   "desktop_nav": [
+    [
+     "宣傳單張",
+     "flyers"
+    ],
+    [
+     "貼紙印刷",
+     "stickers"
+    ],
+    [
+     "包裝盒訂製",
+     "packaging"
+    ],
+    [
+     "海報印刷",
+     "posters"
+    ],
+    [
+     "書刊印刷",
+     "books"
+    ],
+    [
+     "學校印刷",
+     "educational"
+    ]
+   ],
+   "main_cards": [
+    [
+     "貼紙印刷 防水 / 透明 / 燙金 查看全部",
+     "stickers"
+    ],
+    [
+     "宣傳單張 A4/A5 傳單 · 最快即日 查看全部",
+     "flyers"
+    ],
+    [
+     "包裝盒印刷 禮盒 / 彩盒 / 郵寄盒 查看全部",
+     "packaging"
+    ],
+    [
+     "小冊子・書刊印刷 小冊子／畫冊／書籍規格與裝訂 查看全部",
+     "books"
+    ],
+    [
+     "海報印刷 A2/A1 大海報 · 最快即日 查看全部",
+     "posters"
+    ]
+   ],
+   "sidebar_links": [
+    {
+     "slug": "stickers",
+     "href": "/zh-hk/category/stickers/",
+     "text": "貼紙印刷 / 透明貼 / 防水貼 9",
+     "inline_orders": 0
+    },
+    {
+     "slug": "flyers",
+     "href": "/zh-hk/category/flyers/",
+     "text": "宣傳單張印刷 7",
+     "inline_orders": 1
+    },
+    {
+     "slug": "packaging",
+     "href": "/zh-hk/category/packaging/",
+     "text": "包裝盒訂製 12",
+     "inline_orders": 2
+    },
+    {
+     "slug": "posters",
+     "href": "/zh-hk/category/posters/",
+     "text": "海報印刷 6",
+     "inline_orders": 4
+    },
+    {
+     "slug": "paper-bags",
+     "href": "/zh-hk/category/paper-bags/",
+     "text": "紙袋印刷 / 訂做紙袋 6",
+     "inline_orders": 6
+    },
+    {
+     "slug": "greeting-cards",
+     "href": "/zh-hk/category/greeting-cards/",
+     "text": "賀卡印刷 6",
+     "inline_orders": 7
+    },
+    {
+     "slug": "banners",
+     "href": "/zh-hk/category/banners/",
+     "text": "噴繪廣告 4",
+     "inline_orders": 8
+    },
+    {
+     "slug": "books",
+     "href": "/zh-hk/category/books/",
+     "text": "小冊子・書刊印刷 5",
+     "inline_orders": 3
+    },
+    {
+     "slug": "menus",
+     "href": "/zh-hk/category/menus/",
+     "text": "餐牌印刷 4",
+     "inline_orders": 9
+    },
+    {
+     "slug": "envelopes",
+     "href": "/zh-hk/category/envelopes/",
+     "text": "信封印刷 4",
+     "inline_orders": 10
+    },
+    {
+     "slug": "calendars",
+     "href": "/zh-hk/category/calendars/",
+     "text": "月曆印刷 6",
+     "inline_orders": 11
+    },
+    {
+     "slug": "red-packets",
+     "href": "/zh-hk/category/red-packets/",
+     "text": "利是封印刷 6",
+     "inline_orders": 12
+    },
+    {
+     "slug": "educational",
+     "href": "/zh-hk/category/educational/",
+     "text": "學校印刷・證書 5",
+     "inline_orders": 5
+    },
+    {
+     "slug": "japan-doujin",
+     "href": "/zh-hk/category/japan-doujin/",
+     "text": "同人誌印刷・周邊 1",
+     "inline_orders": 13
+    },
+    {
+     "slug": "wedding-invitations",
+     "href": "/zh-hk/category/wedding-invitations/",
+     "text": "喜帖印刷 2",
+     "inline_orders": 14
+    },
+    {
+     "slug": "place-cards",
+     "href": "/zh-hk/category/place-cards/",
+     "text": "枱卡 / 酒水牌 / 座位卡印刷 1",
+     "inline_orders": 15
+    }
+   ],
+   "sidebar_visual_order": [
+    "stickers",
+    "flyers",
+    "packaging",
+    "books",
+    "posters",
+    "educational",
+    "paper-bags",
+    "greeting-cards",
+    "banners",
+    "menus",
+    "envelopes",
+    "calendars",
+    "red-packets",
+    "japan-doujin",
+    "wedding-invitations",
+    "place-cards"
+   ],
+   "category_links_total": 55,
+   "json_ld_count": 2
+  },
+  "/en/": {
+   "url": "https://zprintpro.com/en/",
+   "requested_at": "2026-12-31T12:10:41+08:00",
+   "http": 200,
+   "bytes": 228722,
+   "sha256": "b3a9193db79095ceacfcb4260be6ec86dc6d2fd4e99fb9310772460595b4dd56",
+   "elapsed_ms": 770,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "Custom Printing Service USA · Free Shipping $99+ · Free Proof | ZprintPro",
+   "meta_description": "Custom printing service for USA businesses. Stickers, packaging boxes, paper bags, flyers, posters. 30-second AI quote. Free US shipping on $99+. Free design proof in 4h. 5-7 day DHL delivery.",
+   "canonical": "https://zprintpro.com/en/",
+   "h1": [
+    "Custom Printing Delivered · Same-Day Rush Available"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 2,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Organization": 1,
+    "PostalAddress": 2,
+    "Place": 12,
+    "ContactPoint": 1,
+    "LocalBusiness": 1,
+    "OpeningHoursSpecification": 1
+   },
+   "faq_pages": 0,
+   "faq_pairs": 0,
+   "faq_q_in_visible": 0,
+   "faq_a_core_in_visible": 0,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 185,
+   "wa_links": 5,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=Hi%2C%20I%20would%20like%20a%20printing%20quote",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20footer-mobile#src=footer-mobile",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20header-top#src=header-top",
+    "https://wa.me/8619880851334?text=Hi%2C%20I'd%20like%20to%20inquire%20about%20printing%20services.%0ASource%3A%20hot-products#src=hot-products"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 3,
+   "contact_anchors": 24,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   },
+   "desktop_nav": [
+    [
+     "Flyers",
+     "flyers"
+    ],
+    [
+     "Stickers",
+     "stickers"
+    ],
+    [
+     "Packaging",
+     "packaging"
+    ],
+    [
+     "Posters",
+     "posters"
+    ],
+    [
+     "Booklet Printing",
+     "books"
+    ],
+    [
+     "School Printing",
+     "educational"
+    ]
+   ],
+   "main_cards": [
+    [
+     "Stickers Waterproof, clear & foil View All",
+     "stickers"
+    ],
+    [
+     "Flyers A4/A5 · same-day available View All",
+     "flyers"
+    ],
+    [
+     "Packaging Gift, mailer & folding boxes View All",
+     "packaging"
+    ],
+    [
+     "Booklet Printing Booklets, catalogs & bound books View All",
+     "books"
+    ],
+    [
+     "Posters A2/A1 large format · same-day View All",
+     "posters"
+    ]
+   ],
+   "sidebar_links": [
+    {
+     "slug": "stickers",
+     "href": "/en/category/stickers/",
+     "text": "Stickers / Waterproof / Transparent 9",
+     "inline_orders": 0
+    },
+    {
+     "slug": "flyers",
+     "href": "/en/category/flyers/",
+     "text": "Flyers 7",
+     "inline_orders": 1
+    },
+    {
+     "slug": "packaging",
+     "href": "/en/category/packaging/",
+     "text": "Packaging Boxes 12",
+     "inline_orders": 2
+    },
+    {
+     "slug": "posters",
+     "href": "/en/category/posters/",
+     "text": "Posters 6",
+     "inline_orders": 4
+    },
+    {
+     "slug": "paper-bags",
+     "href": "/en/category/paper-bags/",
+     "text": "Paper Bags / Custom 6",
+     "inline_orders": 6
+    },
+    {
+     "slug": "greeting-cards",
+     "href": "/en/category/greeting-cards/",
+     "text": "Greeting Cards 6",
+     "inline_orders": 7
+    },
+    {
+     "slug": "banners",
+     "href": "/en/category/banners/",
+     "text": "Banners 4",
+     "inline_orders": 8
+    },
+    {
+     "slug": "books",
+     "href": "/en/category/books/",
+     "text": "Booklet Printing 5",
+     "inline_orders": 3
+    },
+    {
+     "slug": "menus",
+     "href": "/en/category/menus/",
+     "text": "Menus 4",
+     "inline_orders": 9
+    },
+    {
+     "slug": "envelopes",
+     "href": "/en/category/envelopes/",
+     "text": "Envelopes 4",
+     "inline_orders": 10
+    },
+    {
+     "slug": "calendars",
+     "href": "/en/category/calendars/",
+     "text": "Calendars 6",
+     "inline_orders": 11
+    },
+    {
+     "slug": "red-packets",
+     "href": "/en/category/red-packets/",
+     "text": "Red Packets 6",
+     "inline_orders": 12
+    },
+    {
+     "slug": "educational",
+     "href": "/en/category/educational/",
+     "text": "School Printing 5",
+     "inline_orders": 5
+    },
+    {
+     "slug": "japan-doujin",
+     "href": "/en/category/japan-doujin/",
+     "text": "Doujinshi & Anime Goods 1",
+     "inline_orders": 13
+    },
+    {
+     "slug": "wedding-invitations",
+     "href": "/en/category/wedding-invitations/",
+     "text": "Wedding Invitations 2",
+     "inline_orders": 14
+    },
+    {
+     "slug": "place-cards",
+     "href": "/en/category/place-cards/",
+     "text": "Place Cards / Drink Tokens 1",
+     "inline_orders": 15
+    }
+   ],
+   "sidebar_visual_order": [
+    "stickers",
+    "flyers",
+    "packaging",
+    "books",
+    "posters",
+    "educational",
+    "paper-bags",
+    "greeting-cards",
+    "banners",
+    "menus",
+    "envelopes",
+    "calendars",
+    "red-packets",
+    "japan-doujin",
+    "wedding-invitations",
+    "place-cards"
+   ],
+   "category_links_total": 55,
+   "json_ld_count": 2
+  },
+  "/ja/": {
+   "url": "https://zprintpro.com/ja/",
+   "requested_at": "2026-12-31T12:10:43+08:00",
+   "http": 200,
+   "bytes": 236495,
+   "sha256": "a191511201023c3a60aaf5bf4abfb1956389f2465b9acd85dfbaa5867825c243",
+   "elapsed_ms": 817,
+   "cf_cache_status": "DYNAMIC",
+   "content_type": "text/html; charset=utf-8",
+   "attempt": 1,
+   "ok": true,
+   "title": "ZprintPro | 印刷通販 | ステッカー・チラシ・パッケージ印刷 | 即日対応・最短3日納品",
+   "meta_description": "ZprintProはプロの印刷通販サービス。高品質ステッカー印刷、チラシ印刷、パッケージボックスカスタマイズ、紙袋・ラベル・ポスター印刷に対応。30秒でオンライン即時見積もり、複雑な案件も専門スタッフが丁寧に対応。最短即日発送可能、3〜5営業日でお届け。全国配送無料。",
+   "canonical": "https://zprintpro.com/ja/",
+   "h1": [
+    "国内印刷 · 最短3日納品 · エコ素材対応"
+   ],
+   "hreflang": [
+    [
+     "en-AU",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "en-GB",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "en-US",
+     "https://zprintpro.com/en/"
+    ],
+    [
+     "ja",
+     "https://zprintpro.com/ja/"
+    ],
+    [
+     "x-default",
+     "https://zprintpro.com/zh-hk/"
+    ],
+    [
+     "zh-Hant-HK",
+     "https://zprintpro.com/zh-hk/"
+    ]
+   ],
+   "noindex": false,
+   "jsonld_blocks": 2,
+   "jsonld_parse_errors": 0,
+   "jsonld_types": {
+    "WebSite": 1,
+    "SearchAction": 1,
+    "Organization": 1,
+    "PostalAddress": 2,
+    "Place": 2,
+    "ContactPoint": 1,
+    "LocalBusiness": 1,
+    "OpeningHoursSpecification": 1
+   },
+   "faq_pages": 0,
+   "faq_pairs": 0,
+   "faq_q_in_visible": 0,
+   "faq_a_core_in_visible": 0,
+   "faq_miss_q": [],
+   "faq_miss_a_core": [],
+   "anchor_total": 188,
+   "wa_links": 6,
+   "wa_link_hrefs": [
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20doujin-grid)#src=doujin-grid",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20footer-mobile)#src=footer-mobile",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20header-top)#src=header-top",
+    "https://wa.me/8619880851334?text=%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82ZprintPro%20%E3%82%B5%E3%82%A4%E3%83%88%E3%82%88%E3%82%8A%E5%8D%B0%E5%88%B7%E3%81%AE%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%A7%E3%81%AE%E3%81%94%E5%AF%BE%E5%BF%9C%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82(Source%3A%20hot-products)#src=hot-products",
+    "https://wa.me/8619880851334?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81%E5%8D%B0%E5%88%B7%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%97%E3%81%BE%E3%81%99"
+   ],
+   "wa_number_ok": true,
+   "mailto_links": 0,
+   "email_text_count": 0,
+   "email_protection_links": 3,
+   "email_protected_decoded": [
+    "zprintpro@outlook.com"
+   ],
+   "email_decoded_ok": true,
+   "quote_anchors": 3,
+   "contact_anchors": 24,
+   "forbidden_hits": {
+    "3 年不褪色": false,
+    "3-year outdoor fade resistance": false,
+    "屋外3年の褪色対応": false,
+    "防水貼紙泛指具防水塗層的紙質貼紙": false,
+    "12 PM (HKT)": false
+   },
+   "desktop_nav": [
+    [
+     "チラシ印刷",
+     "flyers"
+    ],
+    [
+     "ステッカー印刷",
+     "stickers"
+    ],
+    [
+     "パッケージ印刷",
+     "packaging"
+    ],
+    [
+     "ポスター印刷",
+     "posters"
+    ],
+    [
+     "冊子印刷",
+     "books"
+    ],
+    [
+     "教科書印刷",
+     "educational"
+    ]
+   ],
+   "main_cards": [
+    [
+     "ステッカー印刷 防水・透明・箔押し すべて見る",
+     "stickers"
+    ],
+    [
+     "チラシ印刷 A4/A5・短納期対応 すべて見る",
+     "flyers"
+    ],
+    [
+     "パッケージ印刷 ギフト・宅配・組立箱 すべて見る",
+     "packaging"
+    ],
+    [
+     "冊子印刷・書籍 冊子・カタログ・書籍の仕様確認 すべて見る",
+     "books"
+    ],
+    [
+     "ポスター印刷 A2/A1 大判・短納期 すべて見る",
+     "posters"
+    ]
+   ],
+   "sidebar_links": [
+    {
+     "slug": "stickers",
+     "href": "/ja/category/stickers/",
+     "text": "ステッカー / 透明 / 防水 9",
+     "inline_orders": 0
+    },
+    {
+     "slug": "flyers",
+     "href": "/ja/category/flyers/",
+     "text": "チラシ印刷 7",
+     "inline_orders": 1
+    },
+    {
+     "slug": "packaging",
+     "href": "/ja/category/packaging/",
+     "text": "パッケージ印刷 12",
+     "inline_orders": 2
+    },
+    {
+     "slug": "posters",
+     "href": "/ja/category/posters/",
+     "text": "ポスター印刷 6",
+     "inline_orders": 4
+    },
+    {
+     "slug": "paper-bags",
+     "href": "/ja/category/paper-bags/",
+     "text": "紙袋印刷 / カスタム 6",
+     "inline_orders": 6
+    },
+    {
+     "slug": "greeting-cards",
+     "href": "/ja/category/greeting-cards/",
+     "text": "グリーティングカード・年賀状 6",
+     "inline_orders": 7
+    },
+    {
+     "slug": "banners",
+     "href": "/ja/category/banners/",
+     "text": "バナー印刷 4",
+     "inline_orders": 8
+    },
+    {
+     "slug": "books",
+     "href": "/ja/category/books/",
+     "text": "冊子印刷・書籍 5",
+     "inline_orders": 3
+    },
+    {
+     "slug": "menus",
+     "href": "/ja/category/menus/",
+     "text": "メニュー印刷 4",
+     "inline_orders": 9
+    },
+    {
+     "slug": "envelopes",
+     "href": "/ja/category/envelopes/",
+     "text": "封筒印刷 4",
+     "inline_orders": 10
+    },
+    {
+     "slug": "calendars",
+     "href": "/ja/category/calendars/",
+     "text": "カレンダー印刷 6",
+     "inline_orders": 11
+    },
+    {
+     "slug": "red-packets",
+     "href": "/ja/category/red-packets/",
+     "text": "ポチ袋印刷 6",
+     "inline_orders": 12
+    },
+    {
+     "slug": "educational",
+     "href": "/ja/category/educational/",
+     "text": "教科書印刷・証明書 5",
+     "inline_orders": 5
+    },
+    {
+     "slug": "japan-doujin",
+     "href": "/ja/category/japan-doujin/",
+     "text": "同人誌・アニメグッズ 1",
+     "inline_orders": 13
+    },
+    {
+     "slug": "wedding-invitations",
+     "href": "/ja/category/wedding-invitations/",
+     "text": "結婚式招待状 2",
+     "inline_orders": 14
+    },
+    {
+     "slug": "place-cards",
+     "href": "/ja/category/place-cards/",
+     "text": "席札 / ドリンクトークン 1",
+     "inline_orders": 15
+    }
+   ],
+   "sidebar_visual_order": [
+    "stickers",
+    "flyers",
+    "packaging",
+    "books",
+    "posters",
+    "educational",
+    "paper-bags",
+    "greeting-cards",
+    "banners",
+    "menus",
+    "envelopes",
+    "calendars",
+    "red-packets",
+    "japan-doujin",
+    "wedding-invitations",
+    "place-cards"
+   ],
+   "category_links_total": 55,
+   "json_ld_count": 2
+  }
+ },
+ "summary": {
+  "evaluated_at": "2026-12-31T12:11:28+08:00",
+  "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+  "w1_urls": 10,
+  "w1_pass_count": 10,
+  "w1_all_pass": true,
+  "w1_per_url": {
+   "/zh-hk/product/waterproof-stickers/": {
+    "http": 200,
+    "bytes": 268223,
+    "title": "防水貼紙 可移貼紙 戶外抗UV 10張起 HK$0.22起 | 智印港",
+    "h1": [
+     "防水貼紙 | PVC/PP合成紙 異形切割"
+    ],
+    "meta_description": "防水貼紙 10 張起印，可選 PVC 防水或 PP 合成紙面材，支援啞膜／光膜覆膜、異形模切與可變資料印刷。適合設備標識、戶外標貼與產品包裝；交期與運費以正式報價確認。",
+    "canonical": "https://zprintpro.com/zh-hk/product/waterproof-stickers/",
+    "faq_pairs": 11,
+    "faq_q_in_visible": 11,
+    "faq_a_core_in_visible": 11,
+    "wa_links": 7,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 6,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true,
+     "meta_description_matches_approved": true,
+     "spec_tokens_all_present": true,
+     "new_h3_present": true
+    },
+    "all_pass": true
+   },
+   "/en/product/waterproof-stickers/": {
+    "http": 200,
+    "bytes": 265910,
+    "title": "Waterproof Stickers | PVC | 10 MOQ $0.32 | ZprintPro",
+    "h1": [
+     "Waterproof Stickers | Outdoor PVC | ZprintPro"
+    ],
+    "meta_description": "Waterproof stickers from 10 pcs MOQ in PVC or PP synthetic stock, with gloss or matte lamination, custom die-cut and variable data printing. Lead time and shipping confirmed at quote.",
+    "canonical": "https://zprintpro.com/en/product/waterproof-stickers/",
+    "faq_pairs": 11,
+    "faq_q_in_visible": 11,
+    "faq_a_core_in_visible": 11,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 6,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true,
+     "meta_description_matches_approved": true,
+     "spec_tokens_all_present": true,
+     "new_h3_present": true
+    },
+    "all_pass": true
+   },
+   "/ja/product/waterproof-stickers/": {
+    "http": 200,
+    "bytes": 282224,
+    "title": "防水ステッカー | PVC ダイカット | 10枚 ¥41〜 | ZprintPro",
+    "h1": [
+     "防水ステッカー｜PVC防水・屋外対応｜ZprintPro"
+    ],
+    "meta_description": "防水ステッカー10枚から。PVC防水またはPP合成紙の面材に、マット／グロスラミネート・型抜き・可変データ印刷に対応。納期・送料は正式見積もりで確認します。",
+    "canonical": "https://zprintpro.com/ja/product/waterproof-stickers/",
+    "faq_pairs": 11,
+    "faq_q_in_visible": 11,
+    "faq_a_core_in_visible": 11,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 6,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true,
+     "meta_description_matches_approved": true,
+     "spec_tokens_all_present": true,
+     "new_h3_present": true
+    },
+    "all_pass": true
+   },
+   "/zh-hk/product/fruit-food-label-stickers/": {
+    "http": 200,
+    "bytes": 213183,
+    "title": "水果及食品標籤印刷｜防水防油｜500張起 HK$0.22起｜智印港",
+    "h1": [
+     "水果及食品標籤印刷 | 防水防油 食品接觸安全"
+    ],
+    "meta_description": "水果及食品包裝標籤印刷，500 張起訂，可選 BOPP、PE 或 PLA 面材，支援防水防油覆膜、異形模切與可變條碼。交期與配送安排以正式報價確認。",
+    "canonical": "https://zprintpro.com/zh-hk/product/fruit-food-label-stickers/",
+    "faq_pairs": 9,
+    "faq_q_in_visible": 9,
+    "faq_a_core_in_visible": 9,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true,
+     "meta_description_matches_approved": true,
+     "spec_tokens_all_present": true
+    },
+    "all_pass": true
+   },
+   "/en/product/fruit-food-label-stickers/": {
+    "http": 200,
+    "bytes": 212048,
+    "title": "Fruit & Food Label Stickers | 500 MOQ $0.23 | ZprintPro",
+    "h1": [
+     "Fruit & Food Label Stickers | Food-Safe Stock | ZprintPro"
+    ],
+    "meta_description": "Fruit and food packaging label stickers from 500 pcs MOQ, available in BOPP, PE or PLA stocks with protective lamination, custom die-cutting and variable barcodes. Lead time and shipping confirmed at quote.",
+    "canonical": "https://zprintpro.com/en/product/fruit-food-label-stickers/",
+    "faq_pairs": 9,
+    "faq_q_in_visible": 9,
+    "faq_a_core_in_visible": 9,
+    "wa_links": 5,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true,
+     "meta_description_matches_approved": true,
+     "spec_tokens_all_present": true
+    },
+    "all_pass": true
+   },
+   "/ja/product/fruit-food-label-stickers/": {
+    "http": 200,
+    "bytes": 224007,
+    "title": "フルーツ・食品ラベル印刷｜防水 耐油｜500枚〜｜ZprintPro",
+    "h1": [
+     "フルーツ・食品ラベル印刷 | 防水・耐油 冷蔵対応"
+    ],
+    "meta_description": "フルーツ・食品包装ラベルの印刷。500枚から、BOPP・PE・PLAの3素材から選択可。保護ラミネート、型抜き、可変バーコードに対応。納期と配送条件は正式見積もりで確認します。",
+    "canonical": "https://zprintpro.com/ja/product/fruit-food-label-stickers/",
+    "faq_pairs": 9,
+    "faq_q_in_visible": 9,
+    "faq_a_core_in_visible": 9,
+    "wa_links": 5,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true,
+     "meta_description_matches_approved": true,
+     "spec_tokens_all_present": true
+    },
+    "all_pass": true
+   },
+   "/zh-hk/product/removable-stickers/": {
+    "http": 200,
+    "bytes": 283138,
+    "title": "可移貼紙 戶外貼紙 無殘膠 10個起 HK$0.45起 | 智印港",
+    "h1": [
+     "特殊背膠設計，移除後不留殘膠，保護貼附表面。適合車窗、玻璃櫥窗、短期展覽。智印港提供專業可移貼紙(無殘膠)服務，香港本地印刷，品質保證，價格透明。"
+    ],
+    "meta_description": "可移貼紙/不殘膠貼紙 10 張起。採用 防水 PVC/銅版紙/透明料 高品質材質，支援 圓/方/異形 多種規格，提供 4 色 CMYK 全彩印刷、logo 圖案自由設計。生產交期以報價確認，港九新界滿 HK$500 免費速遞，順豐速遞上門。專業團隊、價格透明，企業活動、店舖推廣首選。",
+    "canonical": "https://zprintpro.com/zh-hk/product/removable-stickers/",
+    "faq_pairs": 13,
+    "faq_q_in_visible": 13,
+    "faq_a_core_in_visible": 13,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true
+    },
+    "all_pass": true
+   },
+   "/en/product/removable-stickers/": {
+    "http": 200,
+    "bytes": 281801,
+    "title": "Removable Stickers | No Residue | 10pcs $0.37 | ZprintPro",
+    "h1": [
+     "Removable Stickers 10+ | No Residue | ZprintPro"
+    ],
+    "meta_description": "Removable stickers that peel off cleanly. Vinyl or PP, repositionable adhesive. 10-MOQ per design, 90-day removal | Free Design | shipping confirmed at quote",
+    "canonical": "https://zprintpro.com/en/product/removable-stickers/",
+    "faq_pairs": 13,
+    "faq_q_in_visible": 13,
+    "faq_a_core_in_visible": 13,
+    "wa_links": 5,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true
+    },
+    "all_pass": true
+   },
+   "/zh-hk/product/small-batch-stickers/": {
+    "http": 200,
+    "bytes": 287250,
+    "title": "小批量貼紙 10 張起 HK$38/A4 | 防水 PVC 異形切割 | 智印港",
+    "h1": [
+     "最低A4尺寸起印，無需大量庫存壓力。適合初創品牌、活動宣傳、個人創作。智印港提供專業小批量貼紙服務，香港本地印刷，品質保證，價格透明。"
+    ],
+    "meta_description": "小批量貼紙印刷 10 張起印 HK$38/A4, 無開版費。防水 PVC / 透明 BOPP / 銅版紙 3 大材質, 異形切割 + 燙金 + UV 表面處理。3-5 天交貨, 免費 2 小時數碼打稿, 港九新界 HK$500 免費順豐。30 秒 AI 報價, WhatsApp +86 198 8085 1334 2 小時內回覆。",
+    "canonical": "https://zprintpro.com/zh-hk/product/small-batch-stickers/",
+    "faq_pairs": 11,
+    "faq_q_in_visible": 11,
+    "faq_a_core_in_visible": 11,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true
+    },
+    "all_pass": true
+   },
+   "/en/product/small-batch-stickers/": {
+    "http": 200,
+    "bytes": 298554,
+    "title": "Small Batch Stickers from $0.45 | 10pcs | ZprintPro",
+    "h1": [
+     "Small Batch Stickers 10+ | No Setup | ZprintPro"
+    ],
+    "meta_description": "Custom small batch stickers from 10 pcs at $0.45/pc (A4 paper/kraft sheet; vinyl and foil priced higher). No setup fees. Waterproof PVC / BOPP / coated paper, die-cut any shape, foil + UV finish. Production and delivery timing confirmed at quote. 30s AI quote, WhatsApp 2h reply.",
+    "canonical": "https://zprintpro.com/en/product/small-batch-stickers/",
+    "faq_pairs": 11,
+    "faq_q_in_visible": 11,
+    "faq_a_core_in_visible": 11,
+    "wa_links": 5,
+    "wa_number_ok": true,
+    "mailto_links": 0,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 5,
+    "contact_anchors": 9,
+    "forbidden_hits": {},
+    "checks": {
+     "http_200": true,
+     "title_nonempty": true,
+     "h1_nonempty": true,
+     "title_matches_baseline": true,
+     "h1_matches_baseline": true,
+     "canonical_self": true,
+     "noindex_absent": true,
+     "jsonld_no_parse_errors": true,
+     "faq_pairs_gt0": true,
+     "faq_q_all_visible": true,
+     "faq_a_core_all_visible": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true,
+     "forbidden_clean": true
+    },
+    "all_pass": true
+   }
+  },
+  "homepages": {
+   "/zh-hk/": {
+    "http": 200,
+    "bytes": 231573,
+    "title": "智印港 | 香港印刷公司 | 急件印刷·即日交貨 | 貼紙/單張/包裝盒",
+    "h1": [
+     "香港本地印刷公司 · 即日交貨"
+    ],
+    "meta_description": "智印港是香港印刷公司 — 專注急件印刷及即日交貨服務。提供高質素貼紙、傳單印刷、包裝盒印刷、紙袋、海報等。線上30秒獲取初步報價，複雜需求由專人人工核價。全港免費送貨，最快即日交付，交期以報價確認。",
+    "canonical": "https://zprintpro.com/zh-hk/",
+    "desktop_nav": [
+     [
+      "宣傳單張",
+      "flyers"
+     ],
+     [
+      "貼紙印刷",
+      "stickers"
+     ],
+     [
+      "包裝盒訂製",
+      "packaging"
+     ],
+     [
+      "海報印刷",
+      "posters"
+     ],
+     [
+      "書刊印刷",
+      "books"
+     ],
+     [
+      "學校印刷",
+      "educational"
+     ]
+    ],
+    "main_cards": [
+     [
+      "貼紙印刷 防水 / 透明 / 燙金 查看全部",
+      "stickers"
+     ],
+     [
+      "宣傳單張 A4/A5 傳單 · 最快即日 查看全部",
+      "flyers"
+     ],
+     [
+      "包裝盒印刷 禮盒 / 彩盒 / 郵寄盒 查看全部",
+      "packaging"
+     ],
+     [
+      "小冊子・書刊印刷 小冊子／畫冊／書籍規格與裝訂 查看全部",
+      "books"
+     ],
+     [
+      "海報印刷 A2/A1 大海報 · 最快即日 查看全部",
+      "posters"
+     ]
+    ],
+    "sidebar_dom_order": [
+     "/zh-hk/category/stickers/",
+     "/zh-hk/category/flyers/",
+     "/zh-hk/category/packaging/",
+     "/zh-hk/category/posters/",
+     "/zh-hk/category/paper-bags/",
+     "/zh-hk/category/greeting-cards/",
+     "/zh-hk/category/banners/",
+     "/zh-hk/category/books/",
+     "/zh-hk/category/menus/",
+     "/zh-hk/category/envelopes/",
+     "/zh-hk/category/calendars/",
+     "/zh-hk/category/red-packets/",
+     "/zh-hk/category/educational/",
+     "/zh-hk/category/japan-doujin/",
+     "/zh-hk/category/wedding-invitations/",
+     "/zh-hk/category/place-cards/"
+    ],
+    "sidebar_inline_orders": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     3,
+     9,
+     10,
+     11,
+     12,
+     5,
+     13,
+     14,
+     15
+    ],
+    "sidebar_css_visual_order": [
+     "stickers",
+     "flyers",
+     "packaging",
+     "books",
+     "posters",
+     "educational",
+     "paper-bags",
+     "greeting-cards",
+     "banners",
+     "menus",
+     "envelopes",
+     "calendars",
+     "red-packets",
+     "japan-doujin",
+     "wedding-invitations",
+     "place-cards"
+    ],
+    "category_links_total": 55,
+    "json_ld_count": 2,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 3,
+    "contact_anchors": 24,
+    "checks": {
+     "http_200": true,
+     "title_unchanged": true,
+     "meta_description_unchanged": true,
+     "ssr_h1_unchanged": true,
+     "canonical_unchanged": true,
+     "hreflang_unchanged": true,
+     "noindex_absent": true,
+     "jsonld_parse_ok": true,
+     "desktop_nav_exact_new_order": true,
+     "paper_bags_removed_desktop_nav": true,
+     "books_before_educational": true,
+     "book_label_matches": true,
+     "main_cards_new_order": true,
+     "main_cards_only_fourth_replaced": true,
+     "sidebar_dom_order_unchanged": true,
+     "sidebar_all_inline_orders_present": true,
+     "sidebar_css_visual_order_exact": true,
+     "category_links_total_unchanged": true,
+     "json_ld_count_unchanged": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true
+    },
+    "all_pass": true
+   },
+   "/en/": {
+    "http": 200,
+    "bytes": 228722,
+    "title": "Custom Printing Service USA · Free Shipping $99+ · Free Proof | ZprintPro",
+    "h1": [
+     "Custom Printing Delivered · Same-Day Rush Available"
+    ],
+    "meta_description": "Custom printing service for USA businesses. Stickers, packaging boxes, paper bags, flyers, posters. 30-second AI quote. Free US shipping on $99+. Free design proof in 4h. 5-7 day DHL delivery.",
+    "canonical": "https://zprintpro.com/en/",
+    "desktop_nav": [
+     [
+      "Flyers",
+      "flyers"
+     ],
+     [
+      "Stickers",
+      "stickers"
+     ],
+     [
+      "Packaging",
+      "packaging"
+     ],
+     [
+      "Posters",
+      "posters"
+     ],
+     [
+      "Booklet Printing",
+      "books"
+     ],
+     [
+      "School Printing",
+      "educational"
+     ]
+    ],
+    "main_cards": [
+     [
+      "Stickers Waterproof, clear & foil View All",
+      "stickers"
+     ],
+     [
+      "Flyers A4/A5 · same-day available View All",
+      "flyers"
+     ],
+     [
+      "Packaging Gift, mailer & folding boxes View All",
+      "packaging"
+     ],
+     [
+      "Booklet Printing Booklets, catalogs & bound books View All",
+      "books"
+     ],
+     [
+      "Posters A2/A1 large format · same-day View All",
+      "posters"
+     ]
+    ],
+    "sidebar_dom_order": [
+     "/en/category/stickers/",
+     "/en/category/flyers/",
+     "/en/category/packaging/",
+     "/en/category/posters/",
+     "/en/category/paper-bags/",
+     "/en/category/greeting-cards/",
+     "/en/category/banners/",
+     "/en/category/books/",
+     "/en/category/menus/",
+     "/en/category/envelopes/",
+     "/en/category/calendars/",
+     "/en/category/red-packets/",
+     "/en/category/educational/",
+     "/en/category/japan-doujin/",
+     "/en/category/wedding-invitations/",
+     "/en/category/place-cards/"
+    ],
+    "sidebar_inline_orders": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     3,
+     9,
+     10,
+     11,
+     12,
+     5,
+     13,
+     14,
+     15
+    ],
+    "sidebar_css_visual_order": [
+     "stickers",
+     "flyers",
+     "packaging",
+     "books",
+     "posters",
+     "educational",
+     "paper-bags",
+     "greeting-cards",
+     "banners",
+     "menus",
+     "envelopes",
+     "calendars",
+     "red-packets",
+     "japan-doujin",
+     "wedding-invitations",
+     "place-cards"
+    ],
+    "category_links_total": 55,
+    "json_ld_count": 2,
+    "wa_links": 5,
+    "wa_number_ok": true,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 3,
+    "contact_anchors": 24,
+    "checks": {
+     "http_200": true,
+     "title_unchanged": true,
+     "meta_description_unchanged": true,
+     "ssr_h1_unchanged": true,
+     "canonical_unchanged": true,
+     "hreflang_unchanged": true,
+     "noindex_absent": true,
+     "jsonld_parse_ok": true,
+     "desktop_nav_exact_new_order": true,
+     "paper_bags_removed_desktop_nav": true,
+     "books_before_educational": true,
+     "book_label_matches": true,
+     "main_cards_new_order": true,
+     "main_cards_only_fourth_replaced": true,
+     "sidebar_dom_order_unchanged": true,
+     "sidebar_all_inline_orders_present": true,
+     "sidebar_css_visual_order_exact": true,
+     "category_links_total_unchanged": true,
+     "json_ld_count_unchanged": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true
+    },
+    "all_pass": true
+   },
+   "/ja/": {
+    "http": 200,
+    "bytes": 236495,
+    "title": "ZprintPro | 印刷通販 | ステッカー・チラシ・パッケージ印刷 | 即日対応・最短3日納品",
+    "h1": [
+     "国内印刷 · 最短3日納品 · エコ素材対応"
+    ],
+    "meta_description": "ZprintProはプロの印刷通販サービス。高品質ステッカー印刷、チラシ印刷、パッケージボックスカスタマイズ、紙袋・ラベル・ポスター印刷に対応。30秒でオンライン即時見積もり、複雑な案件も専門スタッフが丁寧に対応。最短即日発送可能、3〜5営業日でお届け。全国配送無料。",
+    "canonical": "https://zprintpro.com/ja/",
+    "desktop_nav": [
+     [
+      "チラシ印刷",
+      "flyers"
+     ],
+     [
+      "ステッカー印刷",
+      "stickers"
+     ],
+     [
+      "パッケージ印刷",
+      "packaging"
+     ],
+     [
+      "ポスター印刷",
+      "posters"
+     ],
+     [
+      "冊子印刷",
+      "books"
+     ],
+     [
+      "教科書印刷",
+      "educational"
+     ]
+    ],
+    "main_cards": [
+     [
+      "ステッカー印刷 防水・透明・箔押し すべて見る",
+      "stickers"
+     ],
+     [
+      "チラシ印刷 A4/A5・短納期対応 すべて見る",
+      "flyers"
+     ],
+     [
+      "パッケージ印刷 ギフト・宅配・組立箱 すべて見る",
+      "packaging"
+     ],
+     [
+      "冊子印刷・書籍 冊子・カタログ・書籍の仕様確認 すべて見る",
+      "books"
+     ],
+     [
+      "ポスター印刷 A2/A1 大判・短納期 すべて見る",
+      "posters"
+     ]
+    ],
+    "sidebar_dom_order": [
+     "/ja/category/stickers/",
+     "/ja/category/flyers/",
+     "/ja/category/packaging/",
+     "/ja/category/posters/",
+     "/ja/category/paper-bags/",
+     "/ja/category/greeting-cards/",
+     "/ja/category/banners/",
+     "/ja/category/books/",
+     "/ja/category/menus/",
+     "/ja/category/envelopes/",
+     "/ja/category/calendars/",
+     "/ja/category/red-packets/",
+     "/ja/category/educational/",
+     "/ja/category/japan-doujin/",
+     "/ja/category/wedding-invitations/",
+     "/ja/category/place-cards/"
+    ],
+    "sidebar_inline_orders": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     3,
+     9,
+     10,
+     11,
+     12,
+     5,
+     13,
+     14,
+     15
+    ],
+    "sidebar_css_visual_order": [
+     "stickers",
+     "flyers",
+     "packaging",
+     "books",
+     "posters",
+     "educational",
+     "paper-bags",
+     "greeting-cards",
+     "banners",
+     "menus",
+     "envelopes",
+     "calendars",
+     "red-packets",
+     "japan-doujin",
+     "wedding-invitations",
+     "place-cards"
+    ],
+    "category_links_total": 55,
+    "json_ld_count": 2,
+    "wa_links": 6,
+    "wa_number_ok": true,
+    "email_protection_links": 3,
+    "email_decoded_ok": true,
+    "quote_anchors": 3,
+    "contact_anchors": 24,
+    "checks": {
+     "http_200": true,
+     "title_unchanged": true,
+     "meta_description_unchanged": true,
+     "ssr_h1_unchanged": true,
+     "canonical_unchanged": true,
+     "hreflang_unchanged": true,
+     "noindex_absent": true,
+     "jsonld_parse_ok": true,
+     "desktop_nav_exact_new_order": true,
+     "paper_bags_removed_desktop_nav": true,
+     "books_before_educational": true,
+     "book_label_matches": true,
+     "main_cards_new_order": true,
+     "main_cards_only_fourth_replaced": true,
+     "sidebar_dom_order_unchanged": true,
+     "sidebar_all_inline_orders_present": true,
+     "sidebar_css_visual_order_exact": true,
+     "category_links_total_unchanged": true,
+     "json_ld_count_unchanged": true,
+     "wa_present": true,
+     "wa_number_ok": true,
+     "email_path_ok": true,
+     "quote_anchor_present": true
+    },
+    "all_pass": true
+   }
+  },
+  "homepage_all_pass": true,
+  "book_product_urls": 15,
+  "book_product_urls_all_200": true,
+  "books_category_urls": 3,
+  "books_category_urls_all_200": true,
+  "image_urls": 9,
+  "image_urls_all_200_image": true,
+  "link_checks": [
+   {
+    "url": "https://zprintpro.com/zh-hk/product/catalog-printing/",
+    "requested_at": "2026-12-31T12:10:46+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/product/saddle-stitch-booklets/",
+    "requested_at": "2026-12-31T12:10:47+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/product/perfect-bound-books/",
+    "requested_at": "2026-12-31T12:10:49+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/product/hardcover-books/",
+    "requested_at": "2026-12-31T12:10:50+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/product/spiral-notebooks/",
+    "requested_at": "2026-12-31T12:10:52+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/zh-hk/category/books/",
+    "requested_at": "2026-12-31T12:10:54+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/en/product/catalog-printing/",
+    "requested_at": "2026-12-31T12:10:55+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/en/product/saddle-stitch-booklets/",
+    "requested_at": "2026-12-31T12:10:57+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/en/product/perfect-bound-books/",
+    "requested_at": "2026-12-31T12:10:59+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/en/product/hardcover-books/",
+    "requested_at": "2026-12-31T12:11:00+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/en/product/spiral-notebooks/",
+    "requested_at": "2026-12-31T12:11:02+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/en/category/books/",
+    "requested_at": "2026-12-31T12:11:04+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/ja/product/catalog-printing/",
+    "requested_at": "2026-12-31T12:11:05+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+    "requested_at": "2026-12-31T12:11:07+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/ja/product/perfect-bound-books/",
+    "requested_at": "2026-12-31T12:11:08+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/ja/product/hardcover-books/",
+    "requested_at": "2026-12-31T12:11:10+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/ja/product/spiral-notebooks/",
+    "requested_at": "2026-12-31T12:11:12+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/ja/category/books/",
+    "requested_at": "2026-12-31T12:11:13+08:00",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 0,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/catalog-printing/zprintpro-books-catalog-printing-zh-hk-hero.webp",
+    "requested_at": "2026-12-31T12:11:15+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 108120,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/saddle-stitch-booklets/zprintpro-books-saddle-stitch-booklets-zh-hk-hero.webp",
+    "requested_at": "2026-12-31T12:11:17+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 87792,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/perfect-bound-books/zprintpro-books-perfect-bound-books-zh-hk-hero.webp",
+    "requested_at": "2026-12-31T12:11:18+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 74172,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/catalog-printing/zprintpro-books-catalog-printing-en-hero.webp",
+    "requested_at": "2026-12-31T12:11:19+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 105264,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/saddle-stitch-booklets/zprintpro-books-saddle-stitch-booklets-en-hero.webp",
+    "requested_at": "2026-12-31T12:11:20+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 70356,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/perfect-bound-books/zprintpro-books-perfect-bound-books-en-hero.webp",
+    "requested_at": "2026-12-31T12:11:22+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 91808,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/catalog-printing/zprintpro-books-catalog-printing-ja-hero.webp",
+    "requested_at": "2026-12-31T12:11:23+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 65668,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/saddle-stitch-booklets/zprintpro-books-saddle-stitch-booklets-ja-hero.webp",
+    "requested_at": "2026-12-31T12:11:25+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 47218,
+    "attempt": 1,
+    "ok": true
+   },
+   {
+    "url": "https://zprintpro.com/images/products/v28_5/perfect-bound-books/zprintpro-books-perfect-bound-books-ja-hero.webp",
+    "requested_at": "2026-12-31T12:11:26+08:00",
+    "http": 200,
+    "content_type": "image/webp",
+    "bytes": 89790,
+    "attempt": 1,
+    "ok": true
+   }
+  ],
+  "http_map": {
+   "/zh-hk/product/waterproof-stickers/": 200,
+   "/en/product/waterproof-stickers/": 200,
+   "/ja/product/waterproof-stickers/": 200,
+   "/zh-hk/product/fruit-food-label-stickers/": 200,
+   "/en/product/fruit-food-label-stickers/": 200,
+   "/ja/product/fruit-food-label-stickers/": 200,
+   "/zh-hk/product/removable-stickers/": 200,
+   "/en/product/removable-stickers/": 200,
+   "/zh-hk/product/small-batch-stickers/": 200,
+   "/en/product/small-batch-stickers/": 200,
+   "/zh-hk/": 200,
+   "/en/": 200,
+   "/ja/": 200
+  }
+ }
+}

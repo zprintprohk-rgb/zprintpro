@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-31T12:06:48+08:00",
+  "source_csv": "docs\\assets\\2026-12-31\\gsc-query-page-28d.csv",
+  "source_sha256": "2e53bfd007691a8b4f1ea3e9ae0005463e7cb4765e06d5abb751c5124347947e",
+  "window": "2026-12-03..2026-12-30",
+  "requested_end_date": "2026-12-30",
+  "actual_data_end": "2026-12-29",
+  "effective_data_window": "2026-12-03..2026-12-29",
+  "actual_data_end_source": "gsc-bundle-manifest.json:dimensions.property.actual_data_end (cross-checked against property CSV last date and SHA-256)",
+  "method": "Independent csv.DictReader recomputation; position=sum(position×impressions)/sum(impressions).",
+  "joined_dimension_subset": {
+    "rows": 3169,
+    "queries": 2392,
+    "pages": 366,
+    "clicks": 77,
+    "impressions": 25266,
+    "ctr_pct": 0.3048,
+    "impression_weighted_position": 32.5493
+  },
+  "locales": {
+    "zh-hk": {
+      "rows": 1552,
+      "queries": 973,
+      "pages": 166,
+      "clicks": 57,
+      "impressions": 17325,
+      "ctr_pct": 0.329,
+      "impression_weighted_position": 33.506
+    },
+    "en": {
+      "rows": 1121,
+      "queries": 1001,
+      "pages": 117,
+      "clicks": 14,
+      "impressions": 4774,
+      "ctr_pct": 0.2933,
+      "impression_weighted_position": 25.8154
+    },
+    "ja": {
+      "rows": 495,
+      "queries": 470,
+      "pages": 82,
+      "clicks": 6,
+      "impressions": 3166,
+      "ctr_pct": 0.1895,
+      "impression_weighted_position": 37.4773
+    }
+  },
+  "fixed_set_summary": {
+    "zh-hk": {
+      "fixed_total": 126,
+      "observed": 123,
+      "no_row": 3,
+      "T1_le10": 20,
+      "T2_11_20": 20,
+      "T3_21_50": 66,
+      "T4_gt50": 17,
+      "clicks": 14,
+      "impressions": 12867,
+      "ctr_pct": 0.1088,
+      "impression_weighted_position": 36.5826
+    },
+    "en": {
+      "fixed_total": 213,
+      "observed": 102,
+      "no_row": 111,
+      "T1_le10": 9,
+      "T2_11_20": 32,
+      "T3_21_50": 53,
+      "T4_gt50": 8,
+      "clicks": 3,
+      "impressions": 1948,
+      "ctr_pct": 0.154,
+      "impression_weighted_position": 26.0044
+    },
+    "ja": {
+      "fixed_total": 12,
+      "observed": 12,
+      "no_row": 0,
+      "T1_le10": 2,
+      "T2_11_20": 2,
+      "T3_21_50": 4,
+      "T4_gt50": 4,
+      "clicks": 0,
+      "impressions": 460,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 46.6399
+    }
+  },
+  "fixed_set_delta_vs_previous": {
+    "zh-hk": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "clicks": 2,
+      "impressions": 83,
+      "ctr_pct": 0.0149,
+      "impression_weighted_position": 0.129
+    },
+    "en": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "clicks": 0,
+      "impressions": -28,
+      "ctr_pct": 0.0022,
+      "impression_weighted_position": 0.1414
+    },
+    "ja": {
+      "T1_le10": 0,
+      "T2_11_20": 0,
+      "clicks": 0,
+      "impressions": 8,
+      "ctr_pct": 0.0,
+      "impression_weighted_position": 0.3274
+    }
+  },
+  "validation": "PASS: all raw-locale and fixed-set fields match query-page-analysis-summary.json; 126/213/12 unique queries preserved.",
+  "limitations": [
+    "28-day rolling query×page subset, not 2026-12-29 single day or property total",
+    "NO_VISIBLE_QUERY_ROW_NOT_ZERO",
+    "GSC visibility is not inquiry/order/revenue",
+    "en is a locale, not a country filter"
+  ]
+}
