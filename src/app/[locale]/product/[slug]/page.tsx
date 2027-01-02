@@ -116,36 +116,48 @@ export async function generateMetadata({
   
   const metadata = generateProductMetadata(locale, product.name, product.nameEn, product.nameJa, product.description, product.descriptionEn, product.descriptionJa, product.slug, categoryName, product.price_range);
   
-  // 优先：SKU 级 SEO 数据（来自 zprintpro-sku-seo-data.csv）— 78 个 SKU
+  // 优先：SKU 级 SEO 数据（来自 zprintpro-sku-seo-data.csv）
+  // 修复（K3 拍板后）：覆盖顶层 title/description 时同步 openGraph 与 twitter，消除 og:title 残留旧 name + 智印港后缀、twitter:title 通用兜底问题
+  // <title> 与 <meta name="description"> 取值优先级与原文逐字一致（skuSeo > coreSeo > rushDescriptions 的 description 覆盖 > base metadata）
   const skuSeo = getSkuSeo(slug);
-  if (skuSeo?.seo?.[locale]) {
-    return {
-      ...metadata,
-      title: skuSeo.seo[locale].title || metadata.title,
-      description: skuSeo.seo[locale].description || metadata.description,
-      // 2026-10-12 B1a: meta keywords 渲染全站移除 (spam 指纹去毒)
-    };
-  }
-
-  // 兼容：核心分类 SEO（5 个）— 旧路径
   const coreSeo = getProductSeo(slug);
-  if (coreSeo?.[locale]) {
-    return {
-      ...metadata,
-      title: coreSeo[locale].title || metadata.title,
-      description: coreSeo[locale].description || metadata.description,
-      // 2026-10-12 B1a: meta keywords 渲染全站移除 (spam 指纹去毒)
-    };
+  const baseTitleStr = typeof metadata.title === 'string' ? metadata.title : '';
+  const baseDescriptionStr = typeof metadata.description === 'string' ? metadata.description : '';
+  let resolvedTitle: string = baseTitleStr;
+  let resolvedDescription: string = baseDescriptionStr;
+  let hasMetadataOverride = false;
+  if (skuSeo?.seo?.[locale]) {
+    resolvedTitle = skuSeo.seo[locale].title || baseTitleStr;
+    resolvedDescription = skuSeo.seo[locale].description || baseDescriptionStr;
+    hasMetadataOverride = true;
+  } else if (coreSeo?.[locale]) {
+    resolvedTitle = coreSeo[locale].title || baseTitleStr;
+    resolvedDescription = coreSeo[locale].description || baseDescriptionStr;
+    hasMetadataOverride = true;
+  } else if (rushDescriptions[locale]?.[product.category_slug]) {
+    resolvedDescription = rushDescriptions[locale][product.category_slug];
+    hasMetadataOverride = true;
   }
-
-  if (rushDescriptions[locale]?.[product.category_slug]) {
-    return {
-      ...metadata,
-      description: rushDescriptions[locale][product.category_slug],
-    };
+  if (!hasMetadataOverride) {
+    return metadata;
   }
-  
-  return metadata;
+  const baseOpenGraph = metadata.openGraph && typeof metadata.openGraph === 'object' ? metadata.openGraph : {};
+  return {
+    ...metadata,
+    title: resolvedTitle,
+    description: resolvedDescription,
+    openGraph: {
+      ...baseOpenGraph,
+      title: resolvedTitle,
+      description: resolvedDescription,
+      siteName: locale === 'zh-hk' ? '智印港' : 'ZprintPro',
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: resolvedTitle,
+      description: resolvedDescription,
+    },
+  };
 }
 
 // 产品详情页组件
