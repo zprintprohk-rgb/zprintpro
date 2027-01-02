@@ -1,0 +1,164 @@
+{
+  "experiment": "EXP-1222-EN-STICKERS-HUB",
+  "title": "P1-4 en stickers hub 真值保护与后续材料名/价格阶梯修正",
+  "locale": "en",
+  "page_urls": [
+    "https://zprintpro.com/en/category/stickers/"
+  ],
+  "schedule": {
+    "start_mode": "clean",
+    "window_days": 7,
+    "last_touch_label": "12-23 en Roll Labels 材质清理",
+    "last_touch_cf_completed_at_utc": "2026-12-23T12:09:55Z",
+    "last_touch_live_at_pt": "2026-12-23 04:09:55 -0800",
+    "last_touch_live_at_shanghai": "2026-12-23 20:09:55 +0800",
+    "batch_first_full_pt_day": "2026-12-23",
+    "first_full_post_pt_day": "2026-12-24",
+    "pre_window_pt": {
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "days": 7
+    },
+    "post_window_pt": {
+      "start": "2026-12-24",
+      "end": "2026-12-30",
+      "days": 7
+    },
+    "post_end_minus_pre_end_days": 7,
+    "projected_earliest_shanghai_data_ready_lag2": "2027-01-01",
+    "projected_earliest_shanghai_data_ready_lag3": "2027-01-02",
+    "projection_disclaimer": "lag2/lag3 日期是按 2026-12-24 实测滞后推算的最早到达日（非承诺）；正式判定只认执行当日 API 实测 actual_data_end。",
+    "strategy_calendar_d7": "2026-12-29"
+  },
+  "actual_data_end_meta": {
+    "generated_at_local": "2027-01-02T13:31:53.467185+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-31",
+    "local_bundle_actual_data_end": null,
+    "actual_data_end": "2026-12-31",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "scope": "DISJOINT_MATCHED_WINDOW_PAGE_AND_QUERY_PAGE_NOT_CAUSAL",
+  "multi_variable_confounders": [
+    "6d0c1695 等共享 HubPriceLadder 改动延迟至 12-23 12:26(+08) 才首次 push",
+    "12-23 20:09(+08) 又修 en stickers 中文材质词",
+    "en small batch sticker printing 主行属 PDP（T1 HOLD 8.75），与 category hub 不同页",
+    "多变量",
+    "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+  ],
+  "window_status": "COMPLETE_DISJOINT_PRE_POST",
+  "decision": "CHECK_ROUTING_LOSS",
+  "decision_grade_direction_only": false,
+  "scale_allowed": false,
+  "requires_k3_signoff_for_any_scale": true,
+  "reason": "matched-length windows but impression-weighted lost mass 66.7% / significant lost ratio 0.0% exceeds 20%; check page routing before reading direction",
+  "actual_data_end": "2026-12-31",
+  "full_post_pt_days_available": 7,
+  "full_post_pt_days_required": 7,
+  "missing_full_post_pt_days": 0,
+  "pre_days": 7,
+  "post_window_defined_days": 7,
+  "windows_disjoint_and_equal_length": true,
+  "methods_agree": true,
+  "property_date_gap_count": 0,
+  "property_date_gaps_sample": [],
+  "page_metrics_all_queries": {
+    "pre": {
+      "rows": 6,
+      "clicks": 0.0,
+      "impressions": 11.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 26.9091
+    },
+    "post": {
+      "rows": 6,
+      "clicks": 0.0,
+      "impressions": 17.0,
+      "ctr_pct": 0.0,
+      "weighted_position": 24.0
+    },
+    "position_delta_negative_is_better": -2.9091,
+    "ctr_delta_pp": 0.0
+  },
+  "page_metrics_by_url": {
+    "https://zprintpro.com/en/category/stickers/": {
+      "pre": {
+        "rows": 6,
+        "clicks": 0.0,
+        "impressions": 11.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 26.9091
+      },
+      "post": {
+        "rows": 6,
+        "clicks": 0.0,
+        "impressions": 17.0,
+        "ctr_pct": 0.0,
+        "weighted_position": 24.0
+      }
+    }
+  },
+  "query_page_cohort_intersection": {
+    "pairs": 1,
+    "pre": {
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "weighted_position": 52.0
+    },
+    "post": {
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "weighted_position": 60.5
+    },
+    "direction_counts": {
+      "improved": 0,
+      "degraded": 1,
+      "flat": 0
+    }
+  },
+  "pair_churn_matched_window": {
+    "pre_unique_pairs": 3,
+    "post_unique_pairs": 3,
+    "lost_pairs": 2,
+    "added_pairs": 2,
+    "lost_impression_mass_ratio": 0.6667,
+    "significant_lost_ratio": 0.0,
+    "routing_loss_signal": true,
+    "window_mismatch_present": false,
+    "pre_all_selected_query_page_sums": {
+      "clicks": 0.0,
+      "impressions": 3.0,
+      "weighted_position": 52.6667
+    },
+    "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+  },
+  "watch_queries": {
+    "sticker printing": {
+      "pre_present_in_query_page_rows": true,
+      "post_present_in_query_page_rows": true,
+      "pre": {
+        "clicks": 0.0,
+        "impressions": 1.0,
+        "weighted_position": 52.0
+      },
+      "post": {
+        "clicks": 0.0,
+        "impressions": 2.0,
+        "weighted_position": 60.5
+      },
+      "position_delta_negative_is_better": 8.5,
+      "note": null
+    },
+    "custom stickers": {
+      "pre_present_in_query_page_rows": false,
+      "post_present_in_query_page_rows": false,
+      "pre": null,
+      "post": null,
+      "position_delta_negative_is_better": null,
+      "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+    }
+  }
+}

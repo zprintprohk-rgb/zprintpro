@@ -1,0 +1,1162 @@
+{
+  "schema_version": "k3-online-verify-2027-01-02-v1",
+  "verified_at": "2027-01-02T13:37:30+08:00",
+  "ua": "Mozilla/5.0 (compatible; ZP-TruthAudit/1.0)",
+  "scope": "readonly live probe; no POST/email; 2027-01-01 had no lane delivery (none to reprobe), so this is routine key-asset recheck",
+  "checks": [
+    {
+      "path": "/zh-hk/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/category/books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/category/books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/category/books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/catalog-printing/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/saddle-stitch-booklets/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/perfect-bound-books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/hardcover-books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/spiral-notebooks/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/catalog-printing/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/saddle-stitch-booklets/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/perfect-bound-books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/hardcover-books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/spiral-notebooks/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/product/catalog-printing/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/product/saddle-stitch-booklets/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/product/perfect-bound-books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/product/hardcover-books/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/ja/product/spiral-notebooks/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/custom-calendars/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/category/calendars/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/food-boxes/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/category/posters/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/services/rush-printing-delivery/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/zh-hk/product/certificates/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/certificates/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/product/doujinshi-printing/",
+      "all_pass": true,
+      "failed": []
+    },
+    {
+      "path": "/en/category/stickers/",
+      "all_pass": true,
+      "failed": []
+    }
+  ],
+  "pages": {
+    "/zh-hk/": {
+      "http": 200,
+      "bytes": 231573,
+      "title": "智印港 | 香港印刷公司 | 急件印刷·即日交貨 | 貼紙/單張/包裝盒",
+      "h1": [
+        "香港本地印刷公司 · 即日交貨"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/",
+      "jsonld_blocks": 2,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 0,
+      "faq_pairs": 0,
+      "faq_q_in_visible": 0,
+      "faq_a_core_in_visible": 0,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 3,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "desktop_nav_matches_4016ff8a": true,
+        "main_cards_order_ok": true,
+        "sidebar_dom_order_ok": true,
+        "sidebar_visual_order_ok": true,
+        "sidebar_inline_orders_ok": true
+      },
+      "all_pass": true
+    },
+    "/en/": {
+      "http": 200,
+      "bytes": 228722,
+      "title": "Custom Printing Service USA · Free Shipping $99+ · Free Proof | ZprintPro",
+      "h1": [
+        "Custom Printing Delivered · Same-Day Rush Available"
+      ],
+      "canonical": "https://zprintpro.com/en/",
+      "jsonld_blocks": 2,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 0,
+      "faq_pairs": 0,
+      "faq_q_in_visible": 0,
+      "faq_a_core_in_visible": 0,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 3,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "desktop_nav_matches_4016ff8a": true,
+        "main_cards_order_ok": true,
+        "sidebar_dom_order_ok": true,
+        "sidebar_visual_order_ok": true,
+        "sidebar_inline_orders_ok": true
+      },
+      "all_pass": true
+    },
+    "/ja/": {
+      "http": 200,
+      "bytes": 236495,
+      "title": "ZprintPro | 印刷通販 | ステッカー・チラシ・パッケージ印刷 | 即日対応・最短3日納品",
+      "h1": [
+        "国内印刷 · 最短3日納品 · エコ素材対応"
+      ],
+      "canonical": "https://zprintpro.com/ja/",
+      "jsonld_blocks": 2,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 0,
+      "faq_pairs": 0,
+      "faq_q_in_visible": 0,
+      "faq_a_core_in_visible": 0,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 3,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "desktop_nav_matches_4016ff8a": true,
+        "main_cards_order_ok": true,
+        "sidebar_dom_order_ok": true,
+        "sidebar_visual_order_ok": true,
+        "sidebar_inline_orders_ok": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/category/books/": {
+      "http": 200,
+      "bytes": 340563,
+      "title": "書刊印刷 10本起・騎馬釘/膠裝/精裝 教材繪本急印 | 智印港",
+      "h1": [
+        "香港書刊印刷 — 騎馬釘小冊子 / 膠裝書 / 精裝書 / 螺旋裝 / 兒童繪本"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/category/books/",
+      "jsonld_blocks": 7,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 23,
+      "faq_q_in_visible": 23,
+      "faq_a_core_in_visible": 20,
+      "wa_links": 7,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/category/books/": {
+      "http": 200,
+      "bytes": 318597,
+      "title": "Custom Book Printing | 10 MOQ from $1.84 | ZprintPro",
+      "h1": [
+        "Custom Book Printing Free Shipping $99+ · 10 MOQ Saddle Stitch, Perfect Bound & Hardcover · USA"
+      ],
+      "canonical": "https://zprintpro.com/en/category/books/",
+      "jsonld_blocks": 7,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 18,
+      "faq_q_in_visible": 18,
+      "faq_a_core_in_visible": 18,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/ja/category/books/": {
+      "http": 200,
+      "bytes": 340131,
+      "title": "冊子印刷｜10部〜・中綴じ・無線綴じ・上製本｜ZprintPro",
+      "h1": [
+        "冊子印刷 カスタム — 中綴じ / 無線綴じ / 上製本 / スパイラル / 絵本"
+      ],
+      "canonical": "https://zprintpro.com/ja/category/books/",
+      "jsonld_blocks": 7,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 18,
+      "faq_q_in_visible": 18,
+      "faq_a_core_in_visible": 18,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/catalog-printing/": {
+      "http": 200,
+      "bytes": 260423,
+      "title": "畫冊印刷 | 騎馬釘 膠裝 多規格 | 10本起印 HK$24起 | 智印港",
+      "h1": [
+        "畫冊印刷"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/catalog-printing/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/saddle-stitch-booklets/": {
+      "http": 200,
+      "bytes": 292222,
+      "title": "騎馬釘書刊 小冊子印刷 覆膜 10本起印 HK$6起 | 智印港",
+      "h1": [
+        "騎馬釘小冊子"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/saddle-stitch-booklets/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 11,
+      "faq_q_in_visible": 11,
+      "faq_a_core_in_visible": 11,
+      "wa_links": 7,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/perfect-bound-books/": {
+      "http": 200,
+      "bytes": 288329,
+      "title": "無線膠裝書籍印刷 | 覆膜 膠裝 | 10本起印 HK$16起 | 智印港",
+      "h1": [
+        "平整書脊，可印刷書名。適合頁數較多的書籍、雜誌。智印港提供專業無線膠裝書籍服務，香港本地印刷，品質保證，價格透明。"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/perfect-bound-books/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 7,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/hardcover-books/": {
+      "http": 200,
+      "bytes": 260889,
+      "title": "精裝書籍印刷 | 硬殼燙金 | 10本起印 HK$40起 | 智印港",
+      "h1": [
+        "硬殼精裝，高檔耐用。適合珍藏版書籍、企業年鑑。智印港提供專業精裝書籍服務，香港本地印刷，品質保證，價格透明。"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/hardcover-books/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/spiral-notebooks/": {
+      "http": 200,
+      "bytes": 216775,
+      "title": "線圈筆記本 | A4/A5 線圈/螺旋裝 | 10本起 HK$8起 | 智印港",
+      "h1": [
+        "線圈裝訂，可180度平攤。適合筆記本、工作手冊。智印港提供專業線圈筆記本服務，香港本地印刷，品質保證，價格透明。"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/spiral-notebooks/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/catalog-printing/": {
+      "http": 200,
+      "bytes": 262595,
+      "title": "China Catalog Printing Supplier | 10 MOQ $4.6 | ZprintPro",
+      "h1": [
+        "China Catalog Printing Supplier 10+ | ZprintPro"
+      ],
+      "canonical": "https://zprintpro.com/en/product/catalog-printing/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/saddle-stitch-booklets/": {
+      "http": 200,
+      "bytes": 284069,
+      "title": "Saddle Stitch Booklet Printing | 10 MOQ $1.84 | ZprintPro",
+      "h1": [
+        "Saddle Stitch Booklet Printing from 10 Copies | ZprintPro"
+      ],
+      "canonical": "https://zprintpro.com/en/product/saddle-stitch-booklets/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 11,
+      "faq_q_in_visible": 11,
+      "faq_a_core_in_visible": 11,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/perfect-bound-books/": {
+      "http": 200,
+      "bytes": 280285,
+      "title": "Perfect Bound Book Printing | 10 MOQ $4.60 | ZprintPro",
+      "h1": [
+        "Perfect Bound Book Printing from 10 Copies | ZprintPro"
+      ],
+      "canonical": "https://zprintpro.com/en/product/perfect-bound-books/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/hardcover-books/": {
+      "http": 200,
+      "bytes": 257978,
+      "title": "Hardcover Book Printing | 10 MOQ $13.80 | ZprintPro",
+      "h1": [
+        "Hardcover Book Printing from 10 Copies | ZprintPro"
+      ],
+      "canonical": "https://zprintpro.com/en/product/hardcover-books/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/spiral-notebooks/": {
+      "http": 200,
+      "bytes": 214927,
+      "title": "Spiral Notebook Printing | 10 MOQ $2.76 | ZprintPro",
+      "h1": [
+        "Spiral Notebook Printing from 10 Copies | ZprintPro"
+      ],
+      "canonical": "https://zprintpro.com/en/product/spiral-notebooks/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/ja/product/catalog-printing/": {
+      "http": 200,
+      "bytes": 260360,
+      "title": "カタログ印刷 箔押し ラミネート 10冊〜 ¥644〜 | ZprintPro",
+      "h1": [
+        "カタログ印刷｜製本・部数・納期相談"
+      ],
+      "canonical": "https://zprintpro.com/ja/product/catalog-printing/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/ja/product/saddle-stitch-booklets/": {
+      "http": 200,
+      "bytes": 292609,
+      "title": "中綴じ冊子 ラミネート・中綴じ・10冊〜 ¥258〜 | ZprintPro",
+      "h1": [
+        "中綴じ冊子印刷 10冊から対応｜A4/A5 ページ数・用紙選び"
+      ],
+      "canonical": "https://zprintpro.com/ja/product/saddle-stitch-booklets/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 11,
+      "faq_q_in_visible": 11,
+      "faq_a_core_in_visible": 11,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/ja/product/perfect-bound-books/": {
+      "http": 200,
+      "bytes": 284805,
+      "title": "無線綴じ本 小ロット ラミネート 10冊〜 ¥644〜 | ZprintPro",
+      "h1": [
+        "無線綴じ本印刷｜ラミネート 小ロット 10冊〜 ¥644〜"
+      ],
+      "canonical": "https://zprintpro.com/ja/product/perfect-bound-books/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 6,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/ja/product/hardcover-books/": {
+      "http": 200,
+      "bytes": 262825,
+      "title": "上製本｜箔押し 見返し付き｜10冊〜 ¥1932〜｜ZprintPro",
+      "h1": [
+        "上製本・ハードカバー書籍印刷｜箔押し・部数相談"
+      ],
+      "canonical": "https://zprintpro.com/ja/product/hardcover-books/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/ja/product/spiral-notebooks/": {
+      "http": 200,
+      "bytes": 228451,
+      "title": "リングノート｜YO綴じ スパイラル｜10冊〜 ¥386〜｜ZprintPro",
+      "h1": [
+        "リングノート印刷｜YO綴じ スパイラル 10冊〜 ¥386〜"
+      ],
+      "canonical": "https://zprintpro.com/ja/product/spiral-notebooks/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/custom-calendars/": {
+      "http": 200,
+      "bytes": 240065,
+      "title": "月曆印刷・月曆訂製 | 1本起 HK$3起 座枱曆 掛曆 | 智印港",
+      "h1": [
+        "月曆印刷・月曆訂製 — 座枱曆 / 掛曆 / 月曆卡 十二版面，企業LOGO 燙金可選，1 本起印"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/custom-calendars/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 9,
+      "faq_q_in_visible": 9,
+      "faq_a_core_in_visible": 9,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/category/calendars/": {
+      "http": 200,
+      "bytes": 328880,
+      "title": "月曆印刷 2027 | 1本起印・燙金精裝・免費設計 | 智印港",
+      "h1": [
+        "香港月曆印刷定製 2027 Q4旺季 — 座檯月曆 / 掛牆月曆 / 企業LOGO / 燙金精裝"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/category/calendars/",
+      "jsonld_blocks": 7,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 27,
+      "faq_q_in_visible": 27,
+      "faq_a_core_in_visible": 27,
+      "wa_links": 7,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 4,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/food-boxes/": {
+      "http": 200,
+      "bytes": 286339,
+      "title": "食品包裝盒印刷 訂製 100個起 HK$2.5 防油紙卡 | 智印港",
+      "h1": [
+        "紙質食品包裝印刷訂製｜食品紙盒・食品紙袋・防油紙卡｜食品級"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/food-boxes/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/category/posters/": {
+      "http": 200,
+      "bytes": 327626,
+      "title": "海報印刷 A0/A1/A2・大圖1張起・防水PVC・MTR 燈箱 | 智印港",
+      "h1": [
+        "香港 A2 海報印刷 — A1/A2 海報 / 戶外海報 / 展覽海報 / 大圖輸出"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/category/posters/",
+      "jsonld_blocks": 6,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 12,
+      "faq_q_in_visible": 12,
+      "faq_a_core_in_visible": 12,
+      "wa_links": 7,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/services/rush-printing-delivery/": {
+      "http": 200,
+      "bytes": 120886,
+      "title": "即日印刷・即日急件｜18:00 截單・翌日 12:00 送到 | 智印港",
+      "h1": [
+        "即日印刷・即日急件 — 今晚 6 點前 落單，聽日中午 12 點前 到"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/services/rush-printing-delivery/",
+      "jsonld_blocks": 4,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 6,
+      "faq_q_in_visible": 6,
+      "faq_a_core_in_visible": 6,
+      "wa_links": 8,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 2,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/zh-hk/product/certificates/": {
+      "http": 200,
+      "bytes": 253373,
+      "title": "證書印刷 | 專業印刷 品質保證 | 10張起 HK$8起 | 智印港",
+      "h1": [
+        "香港證書印刷 — 畢業證書 / 獎狀 / 校友會證書 / 培訓證書 · 練習冊 · 校徽定制 · 品質保證 · 智印港"
+      ],
+      "canonical": "https://zprintpro.com/zh-hk/product/certificates/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/certificates/": {
+      "http": 200,
+      "bytes": 254218,
+      "title": "Certificates | 10 MOQ $2.76 | 4-Day Proof | ZprintPro",
+      "h1": [
+        "Certificate Printing for Diplomas, Awards & Training Programs"
+      ],
+      "canonical": "https://zprintpro.com/en/product/certificates/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 5,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/product/doujinshi-printing/": {
+      "http": 200,
+      "bytes": 198946,
+      "title": "Doujinshi Printing Comiket | 10 MOQ | USA | ZprintPro",
+      "h1": [
+        "Doujinshi Printing for Comiket & Doujin Events"
+      ],
+      "canonical": "https://zprintpro.com/en/product/doujinshi-printing/",
+      "jsonld_blocks": 8,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 10,
+      "faq_q_in_visible": 10,
+      "faq_a_core_in_visible": 10,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 5,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    },
+    "/en/category/stickers/": {
+      "http": 200,
+      "bytes": 323854,
+      "title": "Small Batch Sticker Printing US$0.45 · 10 MOQ | ZprintPro",
+      "h1": [
+        "Small Batch Sticker Printing Free Shipping $99+ · 10 MOQ Die-Cut Vinyl Waterproof · Made for USA Small Business"
+      ],
+      "canonical": "https://zprintpro.com/en/category/stickers/",
+      "jsonld_blocks": 6,
+      "jsonld_parse_errors": 0,
+      "faq_pages": 1,
+      "faq_pairs": 19,
+      "faq_q_in_visible": 19,
+      "faq_a_core_in_visible": 19,
+      "wa_links": 6,
+      "wa_number_ok": true,
+      "email_decoded_ok": true,
+      "quote_anchors": 4,
+      "checks": {
+        "http_200": true,
+        "title_nonempty": true,
+        "h1_nonempty": true,
+        "canonical_self": true,
+        "noindex_absent": true,
+        "jsonld_no_parse_errors": true,
+        "wa_number_ok": true,
+        "email_path_ok": true,
+        "quote_anchor_present": true,
+        "wa_links_gt0": true,
+        "email_readable": true
+      },
+      "all_pass": true
+    }
+  },
+  "all_pass": true,
+  "pages_total": 30,
+  "pages_pass": 30
+}

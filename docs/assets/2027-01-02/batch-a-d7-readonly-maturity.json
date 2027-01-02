@@ -1,0 +1,990 @@
+{
+  "schema_version": "batch-a-d7-readonly-maturity-2027-01-02-v1",
+  "generated_at": "2027-01-02T13:38:52+08:00",
+  "lane": "ZP-k3-review",
+  "authority": "READ_ONLY_MATURITY_REPORT_NOT_EXECUTION_APPROVAL_NOT_QUEUE_GATE_MUTATION",
+  "batch_a_card": {
+    "task_id": "QUALITY-20270101-PDP-OG-METADATA-SYNC",
+    "status_observed": "SCHEDULED",
+    "approval_gate_satisfied_observed": false,
+    "owner_lane_observed": "host-manual-session",
+    "execution_owner": "host / authorized main session only, in no-lane.lock clean window",
+    "note": "K3 2026-12-30 21:03 approved A->B queueing without D7 exemption; this lane only reports D7 maturity and does not mutate the queue gate."
+  },
+  "threshold": {
+    "required_actual_data_end": "2026-12-30",
+    "actual_data_end_this_run": "2026-12-31",
+    "required_full_post_pt_days": 7,
+    "all_8_experiments_exit_0": true,
+    "all_8_have_7_of_7_full_post_pt_days": true,
+    "all_8_methods_agree": true
+  },
+  "counts": {
+    "required_experiments": 8,
+    "completed_readings": 8,
+    "direction_improving": 1,
+    "direction_mixed": 2,
+    "check_routing_loss": 5,
+    "direction_degraded": 0,
+    "scale_allowed_true": 0,
+    "with_header_4016ff8a_confounder": 8
+  },
+  "consumed_no_rerun": [
+    {
+      "experiment": "EXP-1222-CALENDAR-PDP",
+      "reason": "host already ran full-window D7 on 2026-12-31 (DIRECTION_IMPROVING, scale_allowed=false); per instruction consumed only, not rerun.",
+      "evidence": ".hermes/reports/exact-retest-2026-12-31/EXP-1222-CALENDAR-PDP.json"
+    },
+    {
+      "experiment": "EXP-1222-EN-CATALOG-PDP",
+      "reason": "formal READ_ONLY decision HOLD_NO_MODULE_REPLICATION on 2026-12-31; per instruction not rerun.",
+      "evidence": "docs/assets/2026-12-31/catalog-d7-readonly-decision.json"
+    }
+  ],
+  "interpretation_rules": [
+    "exit 0 means window/data contract satisfied, not causal proof and not SCALE.",
+    "All 8 current D7 readings carry the shared 2026-12-31 4016ff8a Header internal-link set confounder (books hub additionally gains a direct desktop nav link); consume as confounded direction only.",
+    "CHECK_ROUTING_LOSS means loss-ratio alarm triggered; check page routing/structure churn before reading direction; it is not a SUCCESS or FAILURE verdict.",
+    "Batch A deploy and Batch B doujin sequencing remain host-only; D7 completion here is only the data-maturity gate input."
+  ],
+  "experiments": [
+    {
+      "experiment": "EXP-1222-BOOKS-HUB-ZH",
+      "title": "P1-1 zh 書刊 category/books 交易化承接与双向内链",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/category/books/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-BOOKS-HUB-ZH",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-BOOKS-HUB-ZH/EXP-1222-BOOKS-HUB-ZH.json",
+      "experiment_json_sha256": "85a203a90b27d6821da6d16493c981f7a78e8fe10ebd6e89a42266a6b06e6fe1",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-BOOKS-HUB-ZH/summary.json",
+      "summary_json_sha256": "0a2bbe4309ecd48dc4ac70b0ede3bce165c60895b7a3797a1cf5d7fdc4773f65",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "DIRECTION_IMPROVING",
+      "reason": "page weighted position improved by -3.6458 (6 pair improved / 4 degraded); direction only, not SCALE",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 7,
+          "clicks": 1.0,
+          "impressions": 168.0,
+          "ctr_pct": 0.5952,
+          "weighted_position": 50.7798
+        },
+        "post": {
+          "rows": 7,
+          "clicks": 1.0,
+          "impressions": 194.0,
+          "ctr_pct": 0.5155,
+          "weighted_position": 47.134
+        },
+        "position_delta_negative_is_better": -3.6458,
+        "ctr_delta_pp": -0.0797
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 10,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 142.0,
+          "weighted_position": 57.0845
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 166.0,
+          "weighted_position": 50.7711
+        },
+        "direction_counts": {
+          "improved": 6,
+          "degraded": 4,
+          "flat": 0
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 13,
+        "post_unique_pairs": 13,
+        "lost_pairs": 3,
+        "added_pairs": 3,
+        "lost_impression_mass_ratio": 0.034,
+        "significant_lost_ratio": 0.0,
+        "routing_loss_signal": false,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 147.0,
+          "weighted_position": 55.8027
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "書刊印刷": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 45.0,
+            "weighted_position": 52.1556
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 42.0,
+            "weighted_position": 33.9286
+          },
+          "position_delta_negative_is_better": -18.227,
+          "note": null
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "12-22 04:10–04:37(+08) 与 12-23 20:09(+08) 多轮改动共享模板/类目数据",
+        "主词書刊印刷当前跨页主行由 Blog book-buying-guide 承接（~41.88），hub 自身更深",
+        "多变量",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": true
+    },
+    {
+      "experiment": "EXP-1222-CALENDAR-HUB",
+      "title": "月曆 category hub 在 12-08 四 hub 批与 12-23 calendarsContent FAQ 改动后的表现",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/category/calendars/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-CALENDAR-HUB",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-CALENDAR-HUB/EXP-1222-CALENDAR-HUB.json",
+      "experiment_json_sha256": "b38ff904c5e3dbf9891349015c98cabf62fda492307934083dbc3b795885ecb8",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-CALENDAR-HUB/summary.json",
+      "summary_json_sha256": "701e1d0a64d10fd776e450a99382cea635151a69a48f2f9ead6c2bb35364d1e1",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "DIRECTION_MIXED",
+      "reason": "mixed page/pair signals (pos delta 0.422, 2/2/0)",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 7,
+          "clicks": 0.0,
+          "impressions": 175.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 35.3829
+        },
+        "post": {
+          "rows": 7,
+          "clicks": 0.0,
+          "impressions": 164.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 35.8049
+        },
+        "position_delta_negative_is_better": 0.422,
+        "ctr_delta_pp": 0.0
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 4,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 139.0,
+          "weighted_position": 38.5468
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 150.0,
+          "weighted_position": 38.1933
+        },
+        "direction_counts": {
+          "improved": 2,
+          "degraded": 2,
+          "flat": 0
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 9,
+        "post_unique_pairs": 4,
+        "lost_pairs": 5,
+        "added_pairs": 0,
+        "lost_impression_mass_ratio": 0.0795,
+        "significant_lost_ratio": 0.2,
+        "routing_loss_signal": false,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 151.0,
+          "weighted_position": 39.596
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "月曆印刷": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 60.0,
+            "weighted_position": 36.1833
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 49.0,
+            "weighted_position": 40.3265
+          },
+          "position_delta_negative_is_better": 4.1432,
+          "note": null
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "与 EXP-1208-HUB-4（D28=2027-01-05）时间窗重叠",
+        "12-23 T2 对 calendarsContent FAQ 的改动",
+        "多变量",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": true
+    },
+    {
+      "experiment": "EXP-1222-EN-STICKERS-HUB",
+      "title": "P1-4 en stickers hub 真值保护与后续材料名/价格阶梯修正",
+      "locale": "en",
+      "page_urls": [
+        "https://zprintpro.com/en/category/stickers/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-EN-STICKERS-HUB",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-EN-STICKERS-HUB/EXP-1222-EN-STICKERS-HUB.json",
+      "experiment_json_sha256": "c5ae2643e32ad9776d99c63a64045d43a14701558f4f7f6fbb129d71245deb10",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-EN-STICKERS-HUB/summary.json",
+      "summary_json_sha256": "89c4491fa3253c9975531817fdfa0eedba3a335a798769972d24c659c85523bd",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "CHECK_ROUTING_LOSS",
+      "reason": "matched-length windows but impression-weighted lost mass 66.7% / significant lost ratio 0.0% exceeds 20%; check page routing before reading direction",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 6,
+          "clicks": 0.0,
+          "impressions": 11.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 26.9091
+        },
+        "post": {
+          "rows": 6,
+          "clicks": 0.0,
+          "impressions": 17.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 24.0
+        },
+        "position_delta_negative_is_better": -2.9091,
+        "ctr_delta_pp": 0.0
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 1,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "weighted_position": 52.0
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "weighted_position": 60.5
+        },
+        "direction_counts": {
+          "improved": 0,
+          "degraded": 1,
+          "flat": 0
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 3,
+        "post_unique_pairs": 3,
+        "lost_pairs": 2,
+        "added_pairs": 2,
+        "lost_impression_mass_ratio": 0.6667,
+        "significant_lost_ratio": 0.0,
+        "routing_loss_signal": true,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 3.0,
+          "weighted_position": 52.6667
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "sticker printing": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 1.0,
+            "weighted_position": 52.0
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 2.0,
+            "weighted_position": 60.5
+          },
+          "position_delta_negative_is_better": 8.5,
+          "note": null
+        },
+        "custom stickers": {
+          "pre_present_in_query_page_rows": false,
+          "post_present_in_query_page_rows": false,
+          "pre": null,
+          "post": null,
+          "position_delta_negative_is_better": null,
+          "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "6d0c1695 等共享 HubPriceLadder 改动延迟至 12-23 12:26(+08) 才首次 push",
+        "12-23 20:09(+08) 又修 en stickers 中文材质词",
+        "en small batch sticker printing 主行属 PDP（T1 HOLD 8.75），与 category hub 不同页",
+        "多变量",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": false
+    },
+    {
+      "experiment": "EXP-1222-RUSH-SVC",
+      "title": "P1-2 即日印刷 rush 服务页承接（含 12-23 T2 rush FAQ schema 重叠）",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/services/rush-printing-delivery/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-RUSH-SVC",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-RUSH-SVC/EXP-1222-RUSH-SVC.json",
+      "experiment_json_sha256": "948d026517464839dfa20fd149207b868837f8f6c36209acd0cc9c151e636110",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1222-RUSH-SVC/summary.json",
+      "summary_json_sha256": "617c94478da5bbc7e92a6096a90f1dbc613841a6eba479629d5c1a54bb9dbc17",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "CHECK_ROUTING_LOSS",
+      "reason": "matched-length windows but impression-weighted lost mass 41.2% / significant lost ratio 0.0% exceeds 20%; check page routing before reading direction",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 7,
+          "clicks": 5.0,
+          "impressions": 127.0,
+          "ctr_pct": 3.937,
+          "weighted_position": 9.5512
+        },
+        "post": {
+          "rows": 7,
+          "clicks": 2.0,
+          "impressions": 126.0,
+          "ctr_pct": 1.5873,
+          "weighted_position": 16.127
+        },
+        "position_delta_negative_is_better": 6.5758,
+        "ctr_delta_pp": -2.3497
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 5,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 10.0,
+          "weighted_position": 28.1
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 35.0,
+          "weighted_position": 37.6571
+        },
+        "direction_counts": {
+          "improved": 4,
+          "degraded": 1,
+          "flat": 0
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 11,
+        "post_unique_pairs": 8,
+        "lost_pairs": 6,
+        "added_pairs": 3,
+        "lost_impression_mass_ratio": 0.4118,
+        "significant_lost_ratio": 0.0,
+        "routing_loss_signal": true,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 1.0,
+          "impressions": 17.0,
+          "weighted_position": 23.2941
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "即日印刷": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": false,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 2.0,
+            "weighted_position": 22.5
+          },
+          "post": null,
+          "position_delta_negative_is_better": null,
+          "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+        },
+        "即日急件": {
+          "pre_present_in_query_page_rows": false,
+          "post_present_in_query_page_rows": true,
+          "pre": null,
+          "post": {
+            "clicks": 0.0,
+            "impressions": 1.0,
+            "weighted_position": 33.0
+          },
+          "position_delta_negative_is_better": null,
+          "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "同页在 12-22 12:30 与 12-23 20:09(+08) 两次上线，间隔不足 17 小时",
+        "即日印刷 query×page 同时由 rush blog（pos~10.61）与首页（~9.00）承接，服务页 query 行稀疏",
+        "多变量批次，只出方向不作单变量因果",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": false
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-EN",
+      "title": "证书批 certificates en PDP 真值修正（D7 后 en 4-Day Proof title 单变量前基线）",
+      "locale": "en",
+      "page_urls": [
+        "https://zprintpro.com/en/product/certificates/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-CERT-PDP-EN",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-CERT-PDP-EN/EXP-1223-CERT-PDP-EN.json",
+      "experiment_json_sha256": "5c1077ea2834064f9303a3e7e8e331e382464a653652285b8307e73f7d605600",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-CERT-PDP-EN/summary.json",
+      "summary_json_sha256": "d62a4478a633539975bc6e0fc5f19830e69239c3b665aac6928a4cdd35791f5a",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "CHECK_ROUTING_LOSS",
+      "reason": "matched-length windows but impression-weighted lost mass 50.0% / significant lost ratio 0.0% exceeds 20%; check page routing before reading direction",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 4,
+          "clicks": 0.0,
+          "impressions": 6.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 9.0
+        },
+        "post": {
+          "rows": 7,
+          "clicks": 0.0,
+          "impressions": 37.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 38.3243
+        },
+        "position_delta_negative_is_better": 29.3243,
+        "ctr_delta_pp": 0.0
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 1,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "weighted_position": 26.0
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 1.0,
+          "weighted_position": 73.0
+        },
+        "direction_counts": {
+          "improved": 0,
+          "degraded": 1,
+          "flat": 0
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 2,
+        "post_unique_pairs": 21,
+        "lost_pairs": 1,
+        "added_pairs": 20,
+        "lost_impression_mass_ratio": 0.5,
+        "significant_lost_ratio": 0.0,
+        "routing_loss_signal": true,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 2.0,
+          "weighted_position": 16.0
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "certificate printing": {
+          "pre_present_in_query_page_rows": false,
+          "post_present_in_query_page_rows": true,
+          "pre": null,
+          "post": {
+            "clicks": 0.0,
+            "impressions": 4.0,
+            "weighted_position": 33.0
+          },
+          "position_delta_negative_is_better": null,
+          "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "en 当前 SEO描述 仍含 Free 4-hour proof / DHL 2-4 days 未动；若与 4-Day Proof title 同批改 en meta，则 title+meta 双变量混杂（卡中已禁止同批改 en meta）",
+        "en title 仍含 4-Day Proof（冻结至 D7 后单变量）",
+        "多变量",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": false
+    },
+    {
+      "experiment": "EXP-1223-CERT-PDP-ZH",
+      "title": "证书批 certificates zh PDP 真值与 FAQ 修正（D7 后证书 zh meta 单变量前基线）",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/product/certificates/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-CERT-PDP-ZH",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-CERT-PDP-ZH/EXP-1223-CERT-PDP-ZH.json",
+      "experiment_json_sha256": "dfe828605ac8ea38c83fc1f98800286c11f9b2d599f1d62ef1362fac3ea4c3ed",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-CERT-PDP-ZH/summary.json",
+      "summary_json_sha256": "ef67eef5926642cbb6a54ab3d336313456d5f19557378157cf4e823bd273f8d6",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "CHECK_ROUTING_LOSS",
+      "reason": "matched-length windows but impression-weighted lost mass 100.0% / significant lost ratio 0.0% exceeds 20%; check page routing before reading direction",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 6,
+          "clicks": 0.0,
+          "impressions": 22.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 20.2273
+        },
+        "post": {
+          "rows": 4,
+          "clicks": 1.0,
+          "impressions": 17.0,
+          "ctr_pct": 5.8824,
+          "weighted_position": 8.0588
+        },
+        "position_delta_negative_is_better": -12.1685,
+        "ctr_delta_pp": 5.8824
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 0,
+        "pre": {
+          "clicks": 0,
+          "impressions": 0,
+          "weighted_position": null
+        },
+        "post": {
+          "clicks": 0,
+          "impressions": 0,
+          "weighted_position": null
+        },
+        "direction_counts": {
+          "improved": 0,
+          "degraded": 0,
+          "flat": 0
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 2,
+        "post_unique_pairs": 3,
+        "lost_pairs": 2,
+        "added_pairs": 3,
+        "lost_impression_mass_ratio": 1.0,
+        "significant_lost_ratio": 0.0,
+        "routing_loss_signal": true,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 6.0,
+          "weighted_position": 47.6667
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "證書印刷": {
+          "pre_present_in_query_page_rows": false,
+          "post_present_in_query_page_rows": true,
+          "pre": null,
+          "post": {
+            "clicks": 0.0,
+            "impressions": 1.0,
+            "weighted_position": 16.0
+          },
+          "position_delta_negative_is_better": null,
+          "note": "NO_VISIBLE_PAIR_IN_ONE_WINDOW_NOT_ZERO_DEMAND"
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "同批 82d59a3c 修改 certificate-printing-guide Blog 价格与付款条款（Blog 行 pos~9.62 与 PDP ~23 分流）",
+        "12-24 已知残留泛用 FAQ 50-100 MOQ 与 school orderFlow 计划在 D7 后 T2 修复（TASK-20261230-CERT-GENERIC-FAQ-TRUTH），若先修 FAQ 再改 zh meta 会改变量顺序",
+        "多变量真值批",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": false
+    },
+    {
+      "experiment": "EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "title": "P2-1/P2-1b zh 海報 posters hub 单一主承接、价格阶梯与对比表（含延迟推送修正）",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/category/posters/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-DEFERRED-POSTERS-HUB-ZH",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-DEFERRED-POSTERS-HUB-ZH/EXP-1223-DEFERRED-POSTERS-HUB-ZH.json",
+      "experiment_json_sha256": "7076962540edb055d254bdfa95ec3116bd2db1fd36d19fbe342f0404e7e96c41",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-DEFERRED-POSTERS-HUB-ZH/summary.json",
+      "summary_json_sha256": "aceda97dd3dc15b0f0693a23ae3ad6db663155713919978c61b8a6f2162cb3ce",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "CHECK_ROUTING_LOSS",
+      "reason": "matched-length windows but impression-weighted lost mass 21.6% / significant lost ratio 20.0% exceeds 20%; check page routing before reading direction",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 7,
+          "clicks": 0.0,
+          "impressions": 116.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 28.5431
+        },
+        "post": {
+          "rows": 7,
+          "clicks": 0.0,
+          "impressions": 87.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 26.6092
+        },
+        "position_delta_negative_is_better": -1.9339,
+        "ctr_delta_pp": 0.0
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 8,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 76.0,
+          "weighted_position": 33.2895
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 75.0,
+          "weighted_position": 27.44
+        },
+        "direction_counts": {
+          "improved": 5,
+          "degraded": 2,
+          "flat": 1
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 21,
+        "post_unique_pairs": 10,
+        "lost_pairs": 13,
+        "added_pairs": 2,
+        "lost_impression_mass_ratio": 0.2165,
+        "significant_lost_ratio": 0.2,
+        "routing_loss_signal": true,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 97.0,
+          "weighted_position": 31.6289
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "海報印刷": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 25.0,
+            "weighted_position": 36.56
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 17.0,
+            "weighted_position": 31.6471
+          },
+          "position_delta_negative_is_better": -4.9129,
+          "note": null
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "关键 P2-1b 提交（1f754584/6d0c1695/031e73dc 等 7 个 src 提交）未在 12-22 推送，实际随 0dbdb735 于 12-23 12:26(+08) 首次 push、CF 12:28:26 上线",
+        "12-23 T2 category schema stripInlineMd 后续叠加",
+        "海報类目 hub 与 a2-posters PDP 分流（海報印刷 PDP 主行 ~34.72）",
+        "多变量",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": false
+    },
+    {
+      "experiment": "EXP-1223-FOODBOX-TRUTH-PDP",
+      "title": "food-boxes PDP 在 12-16 G1 直答与 12-23 FAQ/body 真值改动后的复测窗口",
+      "locale": "zh-hk",
+      "page_urls": [
+        "https://zprintpro.com/zh-hk/product/food-boxes/"
+      ],
+      "out_dir": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-FOODBOX-TRUTH-PDP",
+      "experiment_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-FOODBOX-TRUTH-PDP/EXP-1223-FOODBOX-TRUTH-PDP.json",
+      "experiment_json_sha256": "1dbed8030dd89543689d3ff8ffbab956f7e55ad8f038cd92e600a84b97fa7dd2",
+      "summary_json": ".hermes/reports/exact-retest-2027-01-02-EXP-1223-FOODBOX-TRUTH-PDP/summary.json",
+      "summary_json_sha256": "9f84da4c89365cefe39ee5fb73e5c114be408d3f7f0746ab5c1d148a6769622e",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "decision": "DIRECTION_MIXED",
+      "reason": "mixed page/pair signals (pos delta 0.244, 2/4/2)",
+      "scale_allowed": false,
+      "requires_k3_signoff_for_any_scale": true,
+      "actual_data_end": "2026-12-31",
+      "full_post_pt_days_available": 7,
+      "full_post_pt_days_required": 7,
+      "windows_disjoint_and_equal_length": true,
+      "methods_agree": true,
+      "property_date_gap_count": 0,
+      "pre_window_pt": {
+        "start": "2026-12-17",
+        "end": "2026-12-23",
+        "days": 7
+      },
+      "post_window_pt": {
+        "start": "2026-12-24",
+        "end": "2026-12-30",
+        "days": 7
+      },
+      "page_metrics_all_queries": {
+        "pre": {
+          "rows": 7,
+          "clicks": 0.0,
+          "impressions": 187.0,
+          "ctr_pct": 0.0,
+          "weighted_position": 20.3316
+        },
+        "post": {
+          "rows": 7,
+          "clicks": 1.0,
+          "impressions": 205.0,
+          "ctr_pct": 0.4878,
+          "weighted_position": 20.5756
+        },
+        "position_delta_negative_is_better": 0.244,
+        "ctr_delta_pp": 0.4878
+      },
+      "query_page_cohort_intersection": {
+        "pairs": 8,
+        "pre": {
+          "clicks": 0.0,
+          "impressions": 169.0,
+          "weighted_position": 21.6095
+        },
+        "post": {
+          "clicks": 0.0,
+          "impressions": 180.0,
+          "weighted_position": 20.3778
+        },
+        "direction_counts": {
+          "improved": 2,
+          "degraded": 4,
+          "flat": 2
+        }
+      },
+      "pair_churn_matched_window": {
+        "pre_unique_pairs": 10,
+        "post_unique_pairs": 9,
+        "lost_pairs": 2,
+        "added_pairs": 1,
+        "lost_impression_mass_ratio": 0.0174,
+        "significant_lost_ratio": 0.0,
+        "routing_loss_signal": false,
+        "window_mismatch_present": false,
+        "pre_all_selected_query_page_sums": {
+          "clicks": 0.0,
+          "impressions": 172.0,
+          "weighted_position": 21.4302
+        },
+        "note": "pre/post 等长且均为完整 PT 日；lost/added 只作结构变化参考，绝不把新增行算作同词同对增长"
+      },
+      "watch_queries": {
+        "食品包裝印刷": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 51.0,
+            "weighted_position": 14.3137
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 56.0,
+            "weighted_position": 15.2679
+          },
+          "position_delta_negative_is_better": 0.9542,
+          "note": null
+        },
+        "食品包裝訂製": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 32.0,
+            "weighted_position": 17.6562
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 37.0,
+            "weighted_position": 18.2703
+          },
+          "position_delta_negative_is_better": 0.6141,
+          "note": null
+        },
+        "食品印刷": {
+          "pre_present_in_query_page_rows": true,
+          "post_present_in_query_page_rows": true,
+          "pre": {
+            "clicks": 0.0,
+            "impressions": 28.0,
+            "weighted_position": 20.9286
+          },
+          "post": {
+            "clicks": 0.0,
+            "impressions": 26.0,
+            "weighted_position": 13.7692
+          },
+          "position_delta_negative_is_better": -7.1594,
+          "note": null
+        }
+      },
+      "header_4016ff8a_confounder_present": true,
+      "multi_variable_confounders": [
+        "12-16 与 12-23 两轮正文/FAQ 改动仅隔 7 天，清洁单变量窗口只能从最后改动后的完整 PT 日开始",
+        "食品包裝印刷 由 Blog（pos~7.82）与 PDP（~13.67）双页承接",
+        "TASK-20261229-FOOD-PACKAGING-G2-BRIDGE 已按本复测门改至 2027-01-01 最早门禁",
+        "2026-12-31 commit 4016ff8a（K3 09:23 新拍板）：共享桌面 Header 移除 paper-bags、加入 books 于 educational 前，改变全站页首内链集合；books hub 还直接获得 books 主导航链。本次原 D7 只能作带混杂读数，不作干净因果或 SCALE"
+      ],
+      "direction_grade_only": true
+    }
+  ]
+}

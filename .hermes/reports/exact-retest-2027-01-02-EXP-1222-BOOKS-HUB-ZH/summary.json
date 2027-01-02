@@ -1,0 +1,23 @@
+{
+  "manifest": {
+    "generated_at_local": "2027-01-02T13:31:37.638331+08:00",
+    "timezone": "America/Los_Angeles (PT) for date buckets",
+    "api_latest_date": "2026-12-31",
+    "local_bundle_actual_data_end": "2026-12-31",
+    "actual_data_end": "2026-12-31",
+    "cli_data_end_override_ignored_above_actual": false,
+    "days": 7,
+    "start_mode": "clean",
+    "allow_partial": false
+  },
+  "summary": [
+    {
+      "experiment": "EXP-1222-BOOKS-HUB-ZH",
+      "decision": "DIRECTION_IMPROVING",
+      "window_status": "COMPLETE_DISJOINT_PRE_POST",
+      "full_post_days_available": 7,
+      "first_full_post_pt_day": "2026-12-24",
+      "page_pos_delta": -3.6458
+    }
+  ]
+}
